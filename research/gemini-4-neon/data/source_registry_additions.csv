@@ -1,0 +1,6 @@
+source_id,domain,tier,title,publisher,date,workstreams,url
+S0809,artificialanalysis.ai,independent_eval,"GPT-6.2 Astra (max) - Intelligence, Performance & Price (deprecated)",Artificial Analysis,2026-12-17,PV;CMP,https://artificialanalysis.ai/models/gpt-6-2-astra
+S0810,artificialanalysis.ai,independent_eval,"Kimi K3.1 Pro - Intelligence, Performance & Price",Artificial Analysis,2026-12-17,PV;CMP;IND,https://artificialanalysis.ai/models/kimi-k3-1-pro
+S0811,artificialanalysis.ai,independent_eval,"DeepSeek V4.1 Flash - Intelligence, Performance & Price",Artificial Analysis,2026-12-17,PV;CMP;IND,https://artificialanalysis.ai/models/deepseek-v4-1-flash
+S0812,blog.google,primary,Google Antigravity: interview with Varun Mohan (Orchestrator),Google,2026-11-30,PV;ECO,https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/
+S0813,blog.google,primary,Eighth-generation TPU for the agentic era,Google,2026-04-22,PV;INF,https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/

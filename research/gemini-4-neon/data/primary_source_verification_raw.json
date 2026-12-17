@@ -1,0 +1,1175 @@
+[
+ {
+  "source": "blog.google",
+  "result": {
+   "source": "blog.google (Google's official blog): Gemini 4 Neon/Argon/Carbon/Hydrogen launch posts, Alphabet earnings CEO remarks (Q4 2025, Q1\u2013Q3 2026), Gemini agent expansion (9 Dec 2026), Gemini app 1B users, TPU 8 and Ironwood posts, Fairwind, Gemini 4 Live, Antigravity interview",
+   "access_notes": "I could reach blog.google directly with plain HTTP GET. Every page returned HTTP 200 as server-rendered HTML, so no JS workaround was needed. I extracted text with python html.parser, and took dates from the JSON-LD datePublished/dateModified fields. I found the URLs through https://blog.google/rss/, https://blog.google/sitemap.xml (a sitemap index) and https://blog.google/en-us/sitemap.xml (12,023 URLs).\nPages read:\n- introducing-gemini-4-neon: published 2026-11-18. The page says \"Last updated November 23, 2026\" and dateModified is 2026-11-24.\n- gemini-4-argon: 2026-09-30.\n- introducing-gemini-4-argon: 2026-10-13.\n- gemini-4-argon-availability: 2026-10-13.\n- introducing-gemini-4-carbon: 2026-10-28.\n- gemini-4-carbon-now-available: 2026-11-10.\n- introducing-gemini-4-hydrogen: 2026-11-12.\n- gemini-4-neon-builders: 2026-11-24.\n- google-antigravity-varun-mohan: 2026-11-30.\n- alphabet-earnings-q4-2025 (2026-02-04), q1-2026 (2026-04-29), q2-2026 (2026-07-22), q3-2026 (2026-10-28).\n- gemini-agent-expansion: 2026-12-09.\n- new-gemini-agent: 2026-12-14.\n- one-billion-monthly-users: 2026-08-11.\n- eighth-generation-tpu-agentic-era: 2026-04-22.\n- tpu-8i-max-and-8tx: 2026-11-09.\n- ironwood-tpu-age-of-inference: 2025-04-09. The old /products/google-cloud/ URL redirects to /innovation-and-ai/infrastructure-and-cloud/google-cloud/.\n- fairwind-program: published 2026-09-02; the sitemap lastmod is 2026-10-28.\n- gemini-4-live-gemini-4-live-translate: 2026-12-02.\n- google-ai-updates-november-2026, search-ai-transformation-2026, gemini-chrome-skills-update.\nNone of the fetched blog posts mention ARC-AGI. I found no blog.google post dated 4\u20135 Dec 2026 carrying Pichai's \"100T tokens in about two weeks\" claim; that figure is only in X and press reports. I did not fetch abc.xyz. I made no requests to any other host.",
+   "checks": [
+    {
+     "claim": "Gemini 4 Neon launched 18 Nov 2026 on Gemini API/AI Studio, Gemini for business, Antigravity, Gemini app (AI Pro/Ultra)",
+     "report_value": "2026-11-18; Gemini API, AI Studio, Gemini for business, Antigravity, Gemini app (AI Pro/Ultra)",
+     "primary_value": "Published Nov 18, 2026 (datePublished 2026-11-18T21:00Z); same surfaces",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+     "csv_file": "release_timeline.csv",
+     "excerpt": "Gemini 4 Neon is rolling out today in the Gemini API in Google AI Studio, Gemini for business (via API and model dropdown), for paid Google AI Pro and Ultra subscribers in Google Antigravity, and for Pro and Ultra subscribers in the Gemini app.",
+     "note": "The page also shows 'Last updated November 23, 2026'."
+    },
+    {
+     "claim": "Neon list price $3 input / $15 output per 1M tokens",
+     "report_value": "3.0 / 15.0 USD per Mtok, effective 2026-11-18",
+     "primary_value": "$3 / $15 per million tokens",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+     "csv_file": "pricing.csv",
+     "excerpt": "The model is priced at $3 per million input tokens ($0.15 per million cached input tokens, a 95% discount) and $15 per million output tokens, with a 1 million-token context window."
+    },
+    {
+     "claim": "Neon cached input $0.15/Mtok and 1M-token context window",
+     "report_value": "0.15 USD/Mtok cached; context 1048576",
+     "primary_value": "$0.15 cached (95% discount); '1 million-token context window'",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+     "csv_file": "pricing.csv",
+     "excerpt": "$0.15 per million cached input tokens, a 95% discount ... with a 1 million-token context window"
+    },
+    {
+     "claim": "Google claims Neon has a 32% lower cost per task than Carbon at the default high level, against an unspecified Carbon setting",
+     "report_value": "32% lower cost per task vs Carbon at HIGH (vendor claim; Carbon baseline unspecified)",
+     "primary_value": "32% lower cost per task than Carbon at the default high thinking level; Carbon setting not stated",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+     "csv_file": "claim_verification_ledger.csv",
+     "excerpt": "At its default high thinking level, it pairs a high Artificial Analysis Intelligence Index score with a 32% lower cost per task than Carbon."
+    },
+    {
+     "claim": "Report: Google's own materials do not contain a '50\u201380% lower cost per task than top competing models' claim (report line ~266; ledger TEC-21, CMP-08, ADO-X05, STR-X07)",
+     "report_value": "'later checks could not find it in Google's own materials'; 'No checker found Google claiming 50-80% lower cost per task'",
+     "primary_value": "Google's launch post does make this claim, at the high thinking level, on the Vals Index and Agent Arena",
+     "status": "contradicted",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+     "csv_file": "claim_verification_ledger.csv",
+     "excerpt": "It also sits on the Pareto frontier on both the Vals index and Agent Arena at high, with roughly 50% to 80% lower cost per task than top competing frontier models.",
+     "note": "The same paragraph adds: 'still costing 36%+ less per task than competing models at their highest setting' (xhigh). The page was last updated 23 Nov, so the sentence may have been added after first publication; I could not check this. The claim should be reclassified as a Google vendor claim."
+    },
+    {
+     "claim": "Neon scores 61 on the AA Intelligence Index at xhigh, ranked #3",
+     "report_value": "61, rank 3 (AA v5.0.1, 2026-11-18)",
+     "primary_value": "#3 overall with a score of 61 at xhigh",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+     "csv_file": "aa_index_snapshots.csv",
+     "excerpt": "Neon ranks ahead of comparable models and #3 overall with a score of 61 on the Artificial Analysis Intelligence Index at its xhigh thinking level"
+    },
+    {
+     "claim": "Neon AA Coding Agent Index (cited in Google's launch)",
+     "report_value": "59 (xhigh, Antigravity CLI)",
+     "primary_value": "58.6, #1 overall",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+     "csv_file": "benchmarks.csv",
+     "excerpt": "ranking #1 overall on the Artificial Analysis Coding Agent Index (58.6)",
+     "note": "Matches 59 within rounding. It also supports the '58.64' near-tie the report says it could not re-find."
+    },
+    {
+     "claim": "Neon Terminal-Bench 4.1 per Google launch table",
+     "report_value": "65.2%",
+     "primary_value": "65.2%",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+     "csv_file": "benchmarks.csv",
+     "excerpt": "with a score of 65.2% on Terminal-Bench 4.1"
+    },
+    {
+     "claim": "Neon SWE-sweep: 12.8% on the mini-SWE harness, 39.0% on the Antigravity harness",
+     "report_value": "12.8% / 39.0%",
+     "primary_value": "12.8% / 39.0%",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+     "csv_file": "benchmarks.csv",
+     "excerpt": "On SWE-sweep, it already leads on the mini-SWE harness (12.8%) and more than triples to a state-of-the-art 39.0% in Google Antigravity"
+    },
+    {
+     "claim": "Neon FrontierCode 2.0",
+     "report_value": "46.2%",
+     "primary_value": "46.2% (at default high setting)",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+     "csv_file": "benchmarks.csv",
+     "excerpt": "46.2% (at its default high setting) on FrontierCode 2.0"
+    },
+    {
+     "claim": "Neon Zapier AutomationBench",
+     "report_value": "56.3%",
+     "primary_value": "56.3%, #1 overall",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+     "csv_file": "benchmarks.csv",
+     "excerpt": "It achieves #1 overall on both Zapier's AutomationBench (56.3%) and Andon Labs' Vending-Bench 2 ($16,843)"
+    },
+    {
+     "claim": "Neon SEC-bench Pro 90.5% (Carbon 88.2%)",
+     "report_value": "90.5% (Carbon 88.2%)",
+     "primary_value": "Neon 90.5% (Neon post); Carbon 88.2% (Carbon post)",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+     "csv_file": "benchmarks.csv",
+     "excerpt": "Neon achieves state-of-the-art performance on SEC-bench Pro (90.5%) ... / Carbon post: 'Carbon achieves a state-of-the-art 88.2% on SEC-bench Pro'"
+    },
+    {
+     "claim": "Neon HLE-Diamond 71.3% (xhigh; Google table)",
+     "report_value": "71.3%",
+     "primary_value": "71.3% (thinking level not stated)",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+     "csv_file": "benchmarks.csv",
+     "excerpt": "Neon is best in class on Terminal-Bench Science (70.5%), RiemannBench (84.0%), and HLE-Diamond (71.3%).",
+     "note": "This settles the attribution: the figure is Google's own claim. The post does not specify xhigh."
+    },
+    {
+     "claim": "Neon Vals Index 70.87%, rank #2 at launch",
+     "report_value": "70.87%, rank #2",
+     "primary_value": "70.9%, #2",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+     "csv_file": "benchmarks.csv",
+     "excerpt": "on benchmarks like the Vals Index, it ranks #2 (70.9%)"
+    },
+    {
+     "claim": "Neon CursorBench 4.1 65.4% and GraphWalks 95.2% (Google launch table)",
+     "report_value": "65.4% / 95.2%",
+     "primary_value": "Neither value appears in the blog text",
+     "status": "not_found",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+     "csv_file": "benchmarks.csv",
+     "note": "The values may be in an image or benchmark table on the post that the HTML text does not carry. The CSV cites deepmind.google and emergent.sh for them."
+    },
+    {
+     "claim": "Neon ARC-AGI-2 93.8%",
+     "report_value": "93.8% (ARC Prize verified)",
+     "primary_value": "No ARC-AGI figure in any fetched blog.google post",
+     "status": "not_found",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+     "csv_file": "benchmarks.csv",
+     "note": "This is an ARC Prize figure, not a Google claim, so blog.google cannot confirm or refute it."
+    },
+    {
+     "claim": "Gemini 4 Argon announced 30 Sep 2026 (vetted cyber defenders and internal teams first) at $2/$10 introductory price",
+     "report_value": "2026-09-30; cyber defenders/internal first; $2/$10 intro",
+     "primary_value": "Published 2026-09-30; rolling out to trusted cyber defenders via Fairwind; already used internally; $2/$10 introductory",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
+     "csv_file": "release_timeline.csv",
+     "excerpt": "Today, we're announcing our new frontier model, Gemini 4 Argon, which is rolling out to a set of trusted cyber defenders through our Fairwind Program ... Argon will launch at an introductory price of $2 per million input tokens and $10 per million output tokens"
+    },
+    {
+     "claim": "Argon broadly available 13 Oct 2026 (paid API, AI Studio, Gemini app for AI Pro+) at $2/$10 intro",
+     "report_value": "2026-10-13; $2/$10 promo",
+     "primary_value": "Published 2026-10-13: API paid tier; Antigravity for AI Ultra only; Gemini app and AI Mode for AI Ultra and Pro; $2/$10 introductory",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
+     "csv_file": "pricing.csv",
+     "excerpt": "Gemini 4 Argon is now globally available today for developers and enterprises via the API ... The model launches today at an introductory price of $2 per million input tokens and $10 per million output tokens"
+    },
+    {
+     "claim": "Gemini 4 Carbon announced 28 Oct 2026 (vetted cyber defenders first), $2/$10 intro, AA Intelligence Index 59 (#1)",
+     "report_value": "2026-10-28; AA 59 rank 1",
+     "primary_value": "Published 2026-10-28; subset of cyber defenders first; same $2/$10 intro as Argon; '#1 ... at 59'",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
+     "csv_file": "release_timeline.csv",
+     "excerpt": "Carbon ranks #1 on the recently updated v5.0 of Artificial Analysis Intelligence Index at 59 ... Starting this week, we will make Carbon available to a subset of cyber defenders"
+    },
+    {
+     "claim": "Carbon GA to paying developers and AI Ultra on 10 Nov 2026 at $2/$10 promo",
+     "report_value": "2026-11-10; paying developers + AI Ultra",
+     "primary_value": "Published 2026-11-10: API for all paying developers and enterprises at the same introductory price; Gemini app and AI Mode for AI Ultra",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+     "csv_file": "release_timeline.csv",
+     "excerpt": "Gemini 4 Carbon is available via the API in Google AI Studio and Gemini for business for all paying developers and enterprises, at the same introductory price ... Try Carbon starting today in the Gemini app and AI Mode in Search if you're a Google AI Ultra subscriber."
+    },
+    {
+     "claim": "Gemini 4 Hydrogen launched 12 Nov 2026 with free API tier at $1.50/$7.50",
+     "report_value": "2026-11-12; $1.50/$7.50; free API tier",
+     "primary_value": "Published 2026-11-12; $1.50/$7.50 flat across 1M context; available on 'all tiers' of AI Studio and the Gemini API",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+     "csv_file": "pricing.csv",
+     "excerpt": "for all tiers of Google AI Studio, the Gemini API ... priced flat across its entire 1 million-token context window at $1.50 per million input tokens and $7.50 per million output tokens"
+    },
+    {
+     "claim": "Neon is paywalled on consumer surfaces; Hydrogen serves free users",
+     "report_value": "Neon paywalled on every consumer surface; Hydrogen serves free user base",
+     "primary_value": "Neon: AI Pro/Ultra in the Gemini app. Hydrogen: free users via auto model selection",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+     "excerpt": "In the Gemini app, free users will get access to Gemini 4 Hydrogen via auto model selection when it's the appropriate model for the prompt."
+    },
+    {
+     "claim": "Q3 2026 (28 Oct): first-party model APIs processing nearly 32B tokens per minute",
+     "report_value": "32 billion tokens/minute (nearly), 2026-10-28",
+     "primary_value": "nearly 32 billion tokens per minute, 40% more than last quarter",
+     "status": "confirmed",
+     "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
+     "csv_file": "adoption.csv",
+     "excerpt": "Our first-party model APIs are now processing nearly 32 billion tokens per minute \u2014 40% more than last quarter and more than four times what we processed a year ago."
+    },
+    {
+     "claim": "Q3 2026 (28 Oct): Gemini app at 1B monthly users",
+     "report_value": "1000 million users, 2026-10-28",
+     "primary_value": "'one billion users' (the Q3 remarks do not say 'monthly')",
+     "status": "confirmed",
+     "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
+     "csv_file": "adoption.csv",
+     "excerpt": "The Gemini app is now at one billion users and is the fastest-growing product in Google's history.",
+     "note": "The Q3 post also states 'Google Cloud revenues grew 103%', matching the report's +103%."
+    },
+    {
+     "claim": "Q3 2026 earnings remarks gave AI Overviews / AI Mode user counts",
+     "report_value": "AI Mode/AI Overviews user figures in adoption.csv are dated May\u2013Jul 2026 (none dated Q3)",
+     "primary_value": "The Q3 remarks give no AI Overviews or AI Mode user count. They give only usage colour: queries 3x longer, 1 in 5 multimodal, 50B+ visual searches per month",
+     "status": "not_found",
+     "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
+     "csv_file": "adoption.csv",
+     "excerpt": "Queries in AI Mode are on average three times longer than traditional searches, and one in five AI Mode searches globally use voice, images, or documents."
+    },
+    {
+     "claim": "Gemini app reached 1B monthly users on 11 Aug 2026, with more than 100M on iOS",
+     "report_value": "1000 million MAU; iOS 100 million (more than), 2026-08-11",
+     "primary_value": "surpassed 1 billion monthly users; 100 million+ active users on iOS",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/products/gemini-app/one-billion-monthly-users/",
+     "csv_file": "adoption.csv",
+     "excerpt": "The Gemini app has officially surpassed 1 billion monthly users ... There are 100 million+ active users on iOS"
+    },
+    {
+     "claim": "Gemini app MAU of 400M in 2025-05 (row cites the 1B-users post)",
+     "report_value": "400 million, 2025-05",
+     "primary_value": "The 1B-users post contains no 400M or May 2025 figure",
+     "status": "not_found",
+     "url": "https://blog.google/innovation-and-ai/products/gemini-app/one-billion-monthly-users/",
+     "csv_file": "adoption.csv",
+     "note": "The row's second source (the I/O 2026 India post) was not checked."
+    },
+    {
+     "claim": "Q2 2026 (22 Jul): Gemini app 950M MAU; ~22B API tokens/min; 9M+ monthly developers",
+     "report_value": "950M MAU; 22B tokens/min; 9M developers (2026-07-22)",
+     "primary_value": "950M MAU; approximately 22B tokens per minute (up from 16B); more than 9M developers per month",
+     "status": "confirmed",
+     "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/",
+     "csv_file": "adoption.csv",
+     "excerpt": "More than 9 million developers are building each month ... Our model APIs are now processing approximately 22 billion tokens per minute. That's up from 16 billion just a quarter ago. ... the Gemini app, which now has 950 million monthly active users",
+     "note": "The 22B row cites techrepublic; this primary source confirms it. The post also confirms the Q1 figure of 16B/min."
+    },
+    {
+     "claim": "AI Mode 1B+ monthly users (row dated 2026-05-19, citing the Q2 2026 blog)",
+     "report_value": "1000 million (more than), dated 2026-05-19",
+     "primary_value": "The Q2 remarks (22 Jul 2026) say AI Mode 'surpassed 1 billion monthly active users'. The post gives no May date",
+     "status": "partially",
+     "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/",
+     "csv_file": "adoption.csv",
+     "excerpt": "Since expanding AI Mode globally last October, we've surpassed 1 billion monthly active users.",
+     "note": "The value matches, but the cited source supports a 2026-07-22 date, not 2026-05-19."
+    },
+    {
+     "claim": "Nearly 500 Google Cloud customers processing >1T tokens per year (row dated 2026-10)",
+     "report_value": "500 (nearly), 2026-10",
+     "primary_value": "The Q2 2026 remarks (22 Jul) already state nearly 500 Cloud customers at more than 1T tokens in the last year",
+     "status": "partially",
+     "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/",
+     "csv_file": "adoption.csv",
+     "excerpt": "Nearly 500 Cloud customers have each processed more than 1 trillion tokens in the last year",
+     "note": "The value matches; the first-disclosure date is July 2026, earlier than the row's date."
+    },
+    {
+     "claim": "Q4 2025 (4 Feb 2026): Gemini app 750M+ MAU; 10B tokens/min; 325M paid subscriptions; 8M+ Gemini Enterprise seats at 2,800+ companies",
+     "report_value": "750M; 10B/min; 325M; 8M seats; 2,800 companies",
+     "primary_value": "over 750M MAU; over 10B tokens/min (up from 7B); over 325M paid subscriptions; more than 8M paid seats to more than 2,800 companies",
+     "status": "confirmed",
+     "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q4-2025/",
+     "csv_file": "adoption.csv",
+     "excerpt": "our Gemini App now has over 750 million monthly active users ... now process over 10 billion tokens per minute ... sold more than 8 million paid seats of Gemini Enterprise ... to more than 2,800 companies"
+    },
+    {
+     "claim": "Q1 2026 (29 Apr): 16B tokens/min; 350M paid subscriptions",
+     "report_value": "16 billion tokens/minute; 350 million subscriptions",
+     "primary_value": "more than 16B tokens/min (up from 10B); 350M paid subscriptions",
+     "status": "confirmed",
+     "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q1-2026/",
+     "csv_file": "adoption.csv",
+     "excerpt": "Overall the number of paid subscriptions has now reached 350 million ... Our first-party models now process more than 16 billion tokens per minute via direct API use"
+    },
+    {
+     "claim": "Pichai: Neon passed 100T cumulative API tokens in about two weeks, '50% faster' than prior models (4\u20135 Dec)",
+     "report_value": "100T tokens in ~2 weeks; 50% faster; 2026-12-04",
+     "primary_value": "The 9 Dec blog post says Neon crossed 100T tokens 50% faster than previous models. It gives no 'two weeks' timeframe and no date for the crossing",
+     "status": "partially",
+     "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+     "csv_file": "adoption.csv",
+     "excerpt": "In particular, the feedback on Neon has been super strong, crossing 100 trillion tokens 50% faster than our previous models.",
+     "note": "The '~2 weeks' framing and the 4\u20135 Dec date come from X and press, not blog.google. The blog wording is 'our previous models', not 'any of our prior models'."
+    },
+    {
+     "claim": "Antigravity daily active users up more than 60%",
+     "report_value": "60% (more than), 2026-12-04",
+     "primary_value": "up over 60% and growing (blog, 9 Dec)",
+     "status": "confirmed",
+     "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+     "csv_file": "adoption.csv",
+     "excerpt": "Antigravity daily active users are now up over 60% and growing, AI Mode in Search is running on Neon and more."
+    },
+    {
+     "claim": "Google AI Ultra paid subscriptions more than doubled since the Gemini 4 launch",
+     "report_value": "2x (more than), 2026-12-04",
+     "primary_value": "Not stated in any fetched blog.google post",
+     "status": "not_found",
+     "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+     "csv_file": "adoption.csv"
+    },
+    {
+     "claim": "9 Dec 2026: Gemini agent (running on Neon) begins phased global rollout to Workspace and Gemini Enterprise",
+     "report_value": "2026-12-09; agent runs on Neon (per Google Cloud post)",
+     "primary_value": "Published 2026-12-09: global expansion of the Gemini agent for business into Workspace confirmed. The blog.google post does not say the agent runs on Neon; it says 'AI Mode in Search is running on Neon'",
+     "status": "partially",
+     "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+     "csv_file": "release_timeline.csv",
+     "excerpt": "starting today, we're expanding access globally with new capabilities ... Today, we're bringing the Gemini agent directly into Google Workspace ... your administrator can opt to also include Anthropic Claude Opus 5.5 and Claude Sonnet 5.5 today, with OpenAI models rolling out inside the Gemini agent in preview next week",
+     "note": "The date and Workspace rollout are confirmed, and so is the report's note that admins can add Anthropic/OpenAI models. The 'running on Neon' attribution rests on the cloud.google.com post (not fetched). The blog describes the rollout as global expansion; the word 'phased' does not appear."
+    },
+    {
+     "claim": "Neon powers Search AI Mode (rolled out early Dec for AI Pro/Ultra)",
+     "report_value": "Neon in Search AI Mode for AI Pro/Ultra, ~2026-12-04",
+     "primary_value": "The 9 Dec post says 'AI Mode in Search is running on Neon'. No subscriber-tier or rollout-date detail",
+     "status": "partially",
+     "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+     "csv_file": "release_timeline.csv",
+     "excerpt": "AI Mode in Search is running on Neon and more."
+    },
+    {
+     "claim": "Antigravity 'Orchestrator (Neon)' mode: Neon plans, Hydrogen executes",
+     "report_value": "Neon plans and Hydrogen executes (confirmed)",
+     "primary_value": "The Neon launch post says Neon acts as Orchestrator directing parallel Hydrogen subagents. The 30 Nov Antigravity post describes Orchestrator as switching between Carbon and Hydrogen",
+     "status": "partially",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+     "excerpt": "Neon: 'acting as a fast, high-judgment Orchestrator directing parallel Hydrogen subagents in Google Antigravity' / Antigravity post: 'we built Orchestrator, which dynamically switches between Carbon and Hydrogen inside a single task'",
+     "note": "Orchestrator is not Neon-exclusive: Google's own Antigravity post describes a Carbon-plus-Hydrogen variant."
+    },
+    {
+     "claim": "TPU 8t/8i announced 22 Apr 2026: 8t superpod of 9,600 chips, ~2 PB shared HBM, 121 EFLOPs; up to 2x perf/watt vs Ironwood; 8i 288 GB HBM and 384 MB SRAM",
+     "report_value": "9600 chips; 2 PB; 121 EFLOPs; 2x perf/W; 288 GB; 384 MB",
+     "primary_value": "Same values",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/",
+     "csv_file": "infrastructure.csv",
+     "excerpt": "A single TPU 8t superpod now scales to 9,600 chips and two petabytes of shared high bandwidth memory ... 121 ExaFlops ... TPU 8i pairs 288 GB of high-bandwidth memory with 384 MB of on-chip SRAM ... up to two times better performance-per-watt over the previous generation, Ironwood."
+    },
+    {
+     "claim": "TPU 8t performance vs Ironwood ~2.8x (ITPro)",
+     "report_value": "2.8x (approx.)",
+     "primary_value": "'nearly 3x the compute performance per pod'",
+     "status": "partially",
+     "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/",
+     "csv_file": "infrastructure.csv",
+     "excerpt": "delivers nearly 3x the compute performance per pod over the previous generation",
+     "note": "Google's own wording is 'nearly 3x' and is per pod, not per chip."
+    },
+    {
+     "claim": "TPU 8t/8i general availability not confirmed as of 17 Dec 2026",
+     "report_value": "not confirmed (disputed)",
+     "primary_value": "The April post promised GA 'later this year'. The 9 Nov post (TPU 8i Max / 8tx) makes no GA statement for 8t/8i",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/tpu-8i-max-and-8tx/",
+     "csv_file": "infrastructure.csv",
+     "excerpt": "Both chips will be generally available later this year (April post)",
+     "note": "The 9 Nov 2026 blog adds TPU 8i Max and TPU 8tx ('first time we have introduced four TPU systems in a single year'). The report does not appear to mention them."
+    },
+    {
+     "claim": "Ironwood specs: 4,614 TFLOPs/chip, 192 GB HBM, 7.37 TB/s, 9,216-chip pod, 42.5 EFLOPs",
+     "report_value": "4614 TFLOPs; 192 GB; 7.37 TB/s; 9216 chips; 42.5 EFLOPs",
+     "primary_value": "Same values",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference/",
+     "csv_file": "infrastructure.csv",
+     "excerpt": "Each individual chip boasts peak compute of 4,614 TFLOPs ... 192 GB per chip ... reaching 7.37 TB/s per chip ... 9,216 chips per pod for a total of 42.5 Exaflops"
+    },
+    {
+     "claim": "Fairwind cyber-defense program (~650 partners) launched 2 Sep 2026 with Gemini 3.8 Flash",
+     "report_value": "2026-09-02; ~650 partners",
+     "primary_value": "Published 2026-09-02 with Gemini 3.8 Flash Cyber; page states 'more than 650 participating partners'",
+     "status": "partially",
+     "url": "https://blog.google/innovation-and-ai/technology/safety-security/fairwind-program/",
+     "csv_file": "release_timeline.csv",
+     "excerpt": "We have more than 650 participating partners globally",
+     "note": "The sitemap lastmod is 2026-10-28, so the 650 figure may come from a later update rather than the launch-day text."
+    },
+    {
+     "claim": "Gemini 4 Live and Live Translate launched 2 Dec 2026",
+     "report_value": "2026-12-02",
+     "primary_value": "Published 2026-12-02; 'rolling out starting today'",
+     "status": "confirmed",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+     "csv_file": "release_timeline.csv",
+     "excerpt": "Today we're announcing Gemini 4 Live and Gemini 4 Live Translate.",
+     "note": "The Live pricing ($0.75/$4.50; $12 audio out) does not appear on this blog post; the CSV cites 9to5google."
+    }
+   ]
+  },
+  "recheck": {
+   "verdicts": [
+    {
+     "claim": "Report: Google's own materials do not contain a '50\u201380% lower cost per task than top competing models' claim (report line 266 and line 2212; ledger TEC-21, CMP-08, ADO-X05, STR-X07)",
+     "upheld": true,
+     "correct_value": "The Neon launch post makes this claim. It is a vendor claim at the default high thinking level, on the Vals Index and Agent Arena, and it does not name the competing models. The same paragraph also claims '36%+ less per task than competing models at their highest setting' at xhigh, and 32% lower cost per task than Carbon at high. The page metadata shows datePublished 2026-11-18T21:00Z and dateModified 2026-11-24T23:07Z, and the visible text reads 'updated November 23, 2026'. I could not tell whether the sentence was in the first version.",
+     "excerpt": "\"It also sits on the Pareto frontier on both the Vals index and Agent Arena at high, with roughly 50% to 80% lower cost per task than top competing frontier models. ... while still costing 36%+ less per task than competing models at their highest setting.\" Also: \"At its default high thinking level, it pairs a high Artificial Analysis Intelligence Index score with a 32% lower cost per task than Carbon.\"",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+     "recommended_fix": "Report line 266: replace 'Secondary reports also attribute to Google a claim of 50\u201380% below top competing models, but later checks could not find it in Google's own materials [REL-14][CMP-08] *[vendor claim]*.' with 'Google's launch post (updated 23 Nov) also says that at high, Neon sits on the Pareto frontier on the Vals Index and Agent Arena \"with roughly 50% to 80% lower cost per task than top competing frontier models\", and that at xhigh it costs \"36%+ less per task than competing models at their highest setting\". The competitors are not named [[6]](#ref-6) *[vendor claim]*.' Report line 2212: replace 'No source was found for the \"50\u201380% lower than rivals\" lead in the brief.' with 'Google's launch post does claim roughly 50\u201380% lower cost per task than top competitors (high setting, Vals Index and Agent Arena; vendor claim, comparators unnamed).' Ledger TEC-21: change 'was not found in any source' and 'the 50-80% lead was not found' to 'appears in Google's launch post as a vendor claim (Vals/Agent Arena, high)'. Also note that the 32%-vs-Carbon figure is now confirmed on the primary source. CMP-08: delete 'The premise that this is Google's claim is itself unverified' and the 'did not find Google making' sentence. ADO-X05 and STR-X07: delete 'No checker found Google claiming 50-80% lower cost per task' and the 'scouted' framing. Add source URL https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/ to each."
+    },
+    {
+     "claim": "AI Mode 1B+ monthly users (adoption.csv row 29 dated 2026-05-19, citing the Q2 2026 blog)",
+     "upheld": false,
+     "correct_value": "The 2026-05-19 date is correct. Google's I/O 2026 posts of 19 May 2026 state that AI Mode surpassed 1B monthly active users, and the Q2 remarks (22 Jul) repeat it. The only weakness is the citation: the row cites a 2025 TechCrunch article and the July post, not the May primary.",
+     "excerpt": "I/O 2026 (Pichai, May 19, 2026): \"in just a year, it's already surpassed 1 billion monthly active users.\" Search I/O post (May 19, 2026): \"Just one year after its debut, AI Mode has surpassed one billion monthly users\". Q2 remarks (Jul 22, 2026): \"we've surpassed 1 billion monthly active users.\"",
+     "url": "https://blog.google/innovation-and-ai/sundar-pichai-io-2026/",
+     "recommended_fix": "Value and date need no change. Optional citation fix in adoption.csv row 29: replace source_url 'https://techcrunch.com/2025/07/23/...' with 'https://blog.google/innovation-and-ai/sundar-pichai-io-2026/ | https://blog.google/products-and-platforms/products/search/search-io-2026/' and keep the Q2 2026 URL as a restatement."
+    },
+    {
+     "claim": "Nearly 500 Google Cloud customers processing >1T tokens per year (adoption.csv row 24 dated 2026-10; report line 742 '(Oct)')",
+     "upheld": false,
+     "correct_value": "Nearly 500 is correct. Google first disclosed it in the Q2 2026 remarks of 22 Jul 2026. The Q3 2026 remarks (28 Oct) do not repeat or update the figure. The October row reflects a later restatement (ITBrief, Cloud CEO) and is not wrong, and either date puts it before Neon, which is the report's point.",
+     "excerpt": "Q2 2026 (Jul 22): \"Nearly 500 Cloud customers have each processed more than 1 trillion tokens in the last year ... more than 2,000 enterprises consumed over 100 billion tokens.\"",
+     "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/",
+     "recommended_fix": "None required. Optionally, add the primary URL https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/ to row 24 and note 'first disclosed 2026-07-22'. Report line 742 could read '(first disclosed Jul; restated Oct)'."
+    },
+    {
+     "claim": "Pichai: Neon passed 100T cumulative API tokens in about two weeks, '50% faster' than prior models (4\u20135 Dec; adoption.csv rows 30\u201331)",
+     "upheld": false,
+     "correct_value": "The 9 Dec blog.google post independently confirms the 100T and '50% faster' figures. It gives neither a timeframe nor a crossing date, and it does not contradict them. The '~2 weeks' framing and the 4\u20135 Dec date come from Pichai's X post via 9to5Google, which the rows already cite and tag as vendor_claim. The blog says 'than our previous models', where the X-post quote has 'any of our prior models'.",
+     "excerpt": "\"the feedback on Neon has been super strong, crossing 100 trillion tokens 50% faster than our previous models.\"",
+     "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+     "recommended_fix": "None required. Optionally, add https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/ as a corroborating primary source for 100T and '50% faster' in adoption.csv rows 30\u201331."
+    },
+    {
+     "claim": "9 Dec 2026: Gemini agent (running on Neon) begins phased global rollout to Workspace and Gemini Enterprise (release_timeline.csv row 82; report lines 727, 1218)",
+     "upheld": false,
+     "correct_value": "The row also cites the Google Cloud post, which I fetched (HTTP 200). That post confirms both points the other agent questioned: 'Phased global rollout' starting December 9, and that the agent is 'optimized for Gemini 4 Neon'. It also says the agent routes dynamically across Argon and Hydrogen, so 'running on Neon' simplifies slightly. Admins can opt in to Claude Opus 5.5 and Sonnet 5.5, with OpenAI models in preview the following week.",
+     "excerpt": "Cloud post: \"Phased global rollout: Starting December 9, the Gemini agent begins a phased global rollout across web and mobile\"; \"The Gemini agent is tuned for Gemini 4 Neon on frontier-level reasoning and multi-step synthesis, while routing dynamically across Gemini 4 Argon and Gemini 4 Hydrogen.\"",
+     "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent",
+     "recommended_fix": "None for the date or 'phased'. Optional precision fix at report line 1218: replace 'Google Cloud's post reportedly describes the agent as running on Neon [[8]](#ref-8)[[103]](#ref-103) *[corroborated]*, though the independent checker did not re-verify that link.' with 'Google Cloud's post says the agent is \"optimized for Gemini 4 Neon\", routing routine steps dynamically to Argon and Hydrogen [[8]](#ref-8) *[confirmed]*.' In release_timeline.csv row 82, '(running on Neon)' could become '(optimized for Neon; routes across Argon/Hydrogen)'."
+    },
+    {
+     "claim": "Neon powers Search AI Mode (rolled out early Dec for AI Pro/Ultra; release_timeline.csv row 80)",
+     "upheld": false,
+     "correct_value": "blog.google supports only a general statement that 'AI Mode in Search is running on Neon'. That is consistent with the report's AI Pro/Ultra opt-in framing (Hydrogen default), which rests on cited secondary sources, and does not contradict it. No blog.google post I checked gives tier or date details.",
+     "excerpt": "\"AI Mode in Search is running on Neon and more.\" (9 Dec 2026)",
+     "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+     "recommended_fix": "None. Optionally, add the 9 Dec blog.google URL as a primary Google mention of Neon in AI Mode. Do not use it to support the tier or date details."
+    },
+    {
+     "claim": "Antigravity 'Orchestrator (Neon)' mode: Neon plans, Hydrogen executes (report line 819 calls 'Antigravity's Orchestrator mode' Neon-specific)",
+     "upheld": true,
+     "correct_value": "The 'Orchestrator (Neon)' variant does exist, and the Neon launch post confirms that Neon acts as Orchestrator directing parallel Hydrogen subagents. Orchestrator itself is not Neon-specific, though: Google's 30 Nov Antigravity post (Varun Mohan) describes Orchestrator as switching between Carbon and Hydrogen. Lines 801 and 1218 say 'Orchestrator (Neon)' and are fine. Line 819 needs a caveat.",
+     "excerpt": "Neon post: \"acting as a fast, high-judgment Orchestrator directing parallel Hydrogen subagents in Google Antigravity\". Antigravity post (Nov 30, 2026): \"we built Orchestrator, which dynamically switches between Carbon and Hydrogen inside a single task.\"",
+     "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+     "recommended_fix": "Report line 819: replace \"Antigravity's Orchestrator mode (Neon plans, Hydrogen executes)\" with \"Antigravity's 'Orchestrator (Neon)' variant (Neon plans, Hydrogen executes; Google also describes a Carbon-plus-Hydrogen Orchestrator, so the mode itself is not Neon-exclusive)\". Add https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/ as a source."
+    },
+    {
+     "claim": "TPU 8t performance vs Ironwood ~2.8x (infrastructure.csv row 10, ITPro)",
+     "upheld": true,
+     "correct_value": "Google's own wording is 'nearly 3x the compute performance per pod over the previous generation'. It is per pod, not per chip, and it compares FP4 with FP8 (121 EF vs 42.5 EF is about 2.85x). The report body (line 944) already explains this correctly. The CSV row is the problem: its attribute 'performance vs Ironwood' does not say per pod, and it cites only a secondary source.",
+     "excerpt": "\"we have crafted a system that delivers nearly 3x the compute performance per pod over the previous generation\"",
+     "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/",
+     "recommended_fix": "infrastructure.csv row 10: set attribute to 'compute performance per pod vs Ironwood', value '3', unit 'x (nearly; per pod; FP4 vs FP8, not like-for-like)', and source_url 'https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/ | https://www.itpro.com/uk/infrastructure/google-cloud-eighth-generation-tpu-8t-8i-ai-inference-training'. The report text needs no change."
+    },
+    {
+     "claim": "Fairwind cyber-defense program (~650 partners) launched 2 Sep 2026 with Gemini 3.8 Flash (release_timeline.csv row 43; report line 285)",
+     "upheld": false,
+     "correct_value": "Confirmed: datePublished 2026-09-02, launched with Gemini 3.8 Flash Cyber and CodeMender. The page currently says 'more than 650 participating partners', and its dateModified is 2026-10-28. I could not reproduce a different launch-day partner count, so the claim that the figure is a later update is speculative. The report's '~650' slightly understates 'more than 650'.",
+     "excerpt": "\"We have more than 650 participating partners globally\"; \"our most advanced cyber model, Gemini 3.8 Flash Cyber, with our CodeMender harness\"",
+     "url": "https://blog.google/innovation-and-ai/technology/safety-security/fairwind-program/",
+     "recommended_fix": "None required. Optional wording tweak: change '~650 partners' / 'about 650 partners' to 'more than 650 partners (per the page as last modified 28 Oct 2026)' in release_timeline.csv row 43 and report line 285."
+    }
+   ]
+  }
+ },
+ {
+  "source": "sec.gov",
+  "result": {
+   "source": "SEC EDGAR (www.sec.gov), Alphabet Inc CIK 0001652044: Q2/Q3 2026 10-Qs, Q3 2026 8-K Ex. 99.1, FY2025 10-K",
+   "access_notes": "I could not verify anything because www.sec.gov blocked every request. I sent three HTTP GETs to the EDGAR company browse pages (cgi-bin/browse-edgar for type=10-Q, 8-K and 10-K, CIK 0001652044) using the required UA \"Mozilla/5.0 (research verification)\". Each returned the same 4,819-byte block page titled \"SEC.gov | Your Request Originates from an Undeclared Automated Tool\", with the text \"SEC reserves the right to limit requests originating from undeclared automated tools. Your request has been identified as part of a network of automated tools outside of the acceptable policy and will be managed until...\". I retried the 10-Q page once with a generic UA (\"ResearchVerificationClient/1.0\") and got the same block page. SEC asks automated clients for a declared contact (e.g. an email) in the User-Agent, which the task rules forbid me to send. My next step would have fetched the Archives documents the CSV cites (goog-20260930.htm in accession 000165204426000084, the index of accession 000165204426000080) and a header check on data.sec.gov. The Claude Code auto-mode permission classifier denied that step as unauthorized access. I did not retry it or work around it. As a result, no filing index, 10-Q, 10-K or 8-K exhibit was read, and no primary-source number could be checked. Every check below is marked unreachable; report_value is taken from data/alphabet_quarterly.csv, data/alphabet_capex_annual.csv and report/Gemini-4-Neon-Report.md. To complete this, a user-approved declared SEC User-Agent (company name plus contact email, per SEC fair-access policy) or a manually downloaded copy of the filings would be needed. Project files were not modified.",
+   "checks": [
+    {
+     "claim": "Q3 2026 total revenue",
+     "report_value": "$127.58B",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm",
+     "csv_file": "alphabet_quarterly.csv",
+     "note": "SEC returned 'Undeclared Automated Tool' block page; the fetch of the Archives document was denied by the permission classifier"
+    },
+    {
+     "claim": "Q3 2026 Google Search & other revenue",
+     "report_value": "$63.35B",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm",
+     "csv_file": "alphabet_quarterly.csv",
+     "note": "SEC blocked automated access"
+    },
+    {
+     "claim": "Q3 2026 YouTube ads revenue",
+     "report_value": "$11.21B",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm",
+     "csv_file": "alphabet_quarterly.csv",
+     "note": "SEC blocked automated access"
+    },
+    {
+     "claim": "Q3 2026 Google Cloud revenue $30.7B, +103% YoY",
+     "report_value": "$30.7B; +103%",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm",
+     "csv_file": "alphabet_quarterly.csv",
+     "note": "SEC blocked automated access. Internal consistency only: 30.7/15.2 (Q3 2025 CSV value) = 2.02x, i.e. about +102%, consistent with +103% given rounding of the inputs. This is not primary verification."
+    },
+    {
+     "claim": "Q3 2026 Google Cloud operating income",
+     "report_value": "$11.1B",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000084/goog-20260930.htm",
+     "csv_file": "alphabet_quarterly.csv",
+     "note": "SEC blocked automated access"
+    },
+    {
+     "claim": "Q3 2026 total operating income and operating margin",
+     "report_value": "$40.58B; 31.8%",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm",
+     "csv_file": "alphabet_quarterly.csv",
+     "note": "SEC blocked automated access. Internally, 40.58/127.58 = 31.8%."
+    },
+    {
+     "claim": "Q3 2026 capex",
+     "report_value": "$51.4B",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000084/goog-20260930.htm",
+     "csv_file": "alphabet_quarterly.csv",
+     "note": "SEC blocked automated access"
+    },
+    {
+     "claim": "Q3 2026 Cloud backlog $560.8B; total RPO $567.7B; just over 55% recognised in ~24 months; $16.8B Crux AI related-party RPO",
+     "report_value": "$560.8B backlog; $567.7B RPO",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000084/goog-20260930.htm",
+     "csv_file": "alphabet_quarterly.csv",
+     "note": "SEC blocked automated access; the 10-Q RPO note could not be read"
+    },
+    {
+     "claim": "Q3 2026 free cash flow",
+     "report_value": "-$9.07B",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm",
+     "note": "SEC blocked automated access; operating cash flow could not be read either"
+    },
+    {
+     "claim": "Q2 2026 free cash flow",
+     "report_value": "-$5.85B to -$5.9B",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001652044&type=10-Q&dateb=&owner=include&count=40",
+     "note": "The filing list was blocked, so the Q2 2026 10-Q / 8-K accession could not even be identified"
+    },
+    {
+     "claim": "Q2 2026 revenue, Search & other, Cloud revenue, Cloud OI, operating income/margin, capex, backlog",
+     "report_value": "119.8 / 63.27 / 24.8 / 8.81 / 40.77 (34.0%) / 44.9 / 514 ($B)",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001652044&type=10-Q&dateb=&owner=include&count=40",
+     "csv_file": "alphabet_quarterly.csv",
+     "note": "SEC blocked automated access"
+    },
+    {
+     "claim": "Q1 2026 revenue, Cloud revenue, operating margin, capex, backlog",
+     "report_value": "109.9 / 20.03 / 36.1% / 35.7 / 460 ($B)",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001652044&type=10-Q&dateb=&owner=include&count=40",
+     "csv_file": "alphabet_quarterly.csv",
+     "note": "SEC blocked automated access"
+    },
+    {
+     "claim": "YTD Q1-Q3 2026 capex",
+     "report_value": "$132.0B",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000084/goog-20260930.htm",
+     "note": "SEC blocked automated access. Internally, 35.7 + 44.9 + 51.4 = 132.0, consistent with the CSV. This is not primary verification."
+    },
+    {
+     "claim": "FY2024 capex",
+     "report_value": "$52.5B",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000010/googexhibit991q42024.htm",
+     "csv_file": "alphabet_capex_annual.csv",
+     "note": "SEC blocked automated access"
+    },
+    {
+     "claim": "FY2025 capex",
+     "report_value": "$91.4B",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001652044&type=10-K&dateb=&owner=include&count=40",
+     "csv_file": "alphabet_capex_annual.csv",
+     "note": "FY2025 10-K list was blocked"
+    },
+    {
+     "claim": "2026 capex guidance $195-205B (set 22 Jul 2026, held 28 Oct 2026)",
+     "report_value": "$195-205B",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001652044&type=8-K&dateb=&owner=include&count=40",
+     "csv_file": "alphabet_capex_annual.csv",
+     "note": "SEC blocked automated access. Guidance is usually given on the earnings call rather than in the 8-K exhibit."
+    },
+    {
+     "claim": "8-K/10-Q mention of Anthropic or TPU capacity commitments",
+     "report_value": "Report: Anthropic compute spend flows partly to Google Cloud; Alphabet holds Anthropic equity",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000084/goog-20260930.htm",
+     "note": "Could not search the filings for 'Anthropic' or 'TPU' because SEC blocked automated access"
+    }
+   ]
+  },
+  "recheck": null
+ },
+ {
+  "source": "artificialanalysis.ai",
+  "result": {
+   "source": "artificialanalysis.ai (Artificial Analysis): LLM leaderboard, model pages, Intelligence Index evaluation and methodology pages, launch articles",
+   "access_notes": "All artificialanalysis.ai GETs returned HTTP 200 (fetched 2026-12-17). The pages are Next.js server-rendered: the visible HTML text holds the headline numbers, and the self.__next_f.push RSC payloads hold the unrounded JSON fields (intelligenceIndex, intelligenceIndexCostPerTask, intelligenceIndexTimePerTask, per-benchmark scores). URLs read: / ; /leaderboards/models ; /evaluations/artificial-analysis-intelligence-index ; /methodology/intelligence-benchmarking (has a Version History section) ; /changelog ; /models/gemini-4-neon ; /models/gemini-4-carbon ; /models/gpt-6-3-astra ; /models/gpt-6-2-astra ; /models/gpt-6-2-sol ; /models/claude-opus-5-5 ; /models/claude-fable-5-2 ; /articles/gemini-4-neon-intelligence-gain (18 Nov 2026) ; /articles/gpt-6-3-astra-new-number-two-intelligence (11 Dec 2026) ; /articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol (17 Nov 2026) ; /articles/gemini-4-carbon-new-number-1 (28 Oct 2026). Every page states 'Artificial Analysis Intelligence Index v5.0.2'. None has an explicit 'as of' date. The newest item in the home-page changelog is dated 17 Dec. The leaderboard defaults to 'Status: Current', so the deprecated GPT-6.2 Astra is not in the default table, but its model page still shows a v5.0.2 score. No other hosts were needed. Scratch files are in /tmp/claude-0/s/960317565850/scratchpad/verify/aa/. Project files compared: /home/user/Australia-Game-/research/gemini-4-neon/data/aa_index_snapshots.csv, /home/user/Australia-Game-/research/gemini-4-neon/data/benchmarks.csv, /home/user/Australia-Game-/research/gemini-4-neon/report/Gemini-4-Neon-Report.md. No project files were edited.",
+   "checks": [
+    {
+     "claim": "Claude Fable 5.2 (max) AA Intelligence Index = 65 (v5.0.2), #1",
+     "report_value": "65, rank 1",
+     "primary_value": "65 (raw 64.766), #1 / 111",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/leaderboards/models",
+     "csv_file": "data/aa_index_snapshots.csv",
+     "excerpt": "Claude Fable 5.2 Max, Default Fallback 65 $26.54 41.8 ... ; model page: 'Intelligence # 1 / 111 65'"
+    },
+    {
+     "claim": "GPT-6.3 Astra (max) AA index = 64, #2",
+     "report_value": "64, rank 2",
+     "primary_value": "64 (raw 64.030), #2 / 111",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+     "csv_file": "data/aa_index_snapshots.csv",
+     "excerpt": "GPT-6.3 Astra (Max) scores 64 on the Artificial Analysis Intelligence Index; article: 'GPT-6.3 Astra gains 2 points over GPT-6.2 Astra to 64, behind only Claude Fable 5.2 (65) and still ahead of Gemini 4 Neon (62)'"
+    },
+    {
+     "claim": "GPT-6.3 Astra other effort levels: persistent 63, xhigh 62, high 61, medium 57, low 43",
+     "report_value": "63/62/61/57/43",
+     "primary_value": "62.96/62.17/61.05/57.24/43.24 (rounds to 63/62/61/57/43)",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/leaderboards/models",
+     "csv_file": "data/aa_index_snapshots.csv",
+     "excerpt": "\"GPT-6.3 Astra (Persistent)\"...\"intelligenceIndex\":62.9643; (Xhigh) 62.1655; (High) 61.0520; (Medium) 57.2415; (Low) 43.2449"
+    },
+    {
+     "claim": "Gemini 4 Neon (xhigh) = 62 on AA v5.0.2",
+     "report_value": "62 (v5.0.2)",
+     "primary_value": "62 (raw 61.550); index labelled v5.0.2",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+     "csv_file": "data/aa_index_snapshots.csv",
+     "excerpt": "Gemini 4 Neon (Xhigh) scores 62 on the Artificial Analysis Intelligence Index ... Artificial Analysis Intelligence Index v5.0.2 incorporates 9 evaluations",
+     "note": "The raw value is 61.55, so the 61-to-62 change is half a point that crossed a rounding boundary, not a full point."
+    },
+    {
+     "claim": "Neon scored 61 at launch (v5.0.1) and was 3rd behind Fable 5.2 and GPT-6.2 Astra; the move to 62 is version drift, not a re-test",
+     "report_value": "61 at launch, #3; drift v5.0.1 -> v5.0.2",
+     "primary_value": "Launch article: 61, 3rd overall. Version History: v5.0.2 replaced TB4.0 with TB4.1 and regraded all models on existing attempts.",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain",
+     "csv_file": "data/aa_index_snapshots.csv",
+     "excerpt": "Neon (xhigh) scores 61 on the Artificial Analysis Intelligence Index, 1 point ahead of Gemini 4 Carbon (high) and 3rd overall, behind GPT-6.2 Astra (max) and Claude Fable 5.2 (max). Methodology: 'Version 5.0.2 November 2026 to current Replaced Terminal-Bench 4.0 with Terminal-Bench 4.1 ... regraded all models on their existing attempts'",
+     "note": "The article itself does not name 'v5.0.1'; the launch version is inferred from the methodology Version History (v5.0.1 and v5.0.2 both November 2026)."
+    },
+    {
+     "claim": "Neon per-effort scores on AA model page: high 60, medium 55, low 44",
+     "report_value": "60 / 55 / 44",
+     "primary_value": "59.82 / 54.91 / 44.08 (rounds to 60 / 55 / 44)",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/leaderboards/models",
+     "csv_file": "data/aa_index_snapshots.csv",
+     "excerpt": "\"Gemini 4 Neon (High)\"...\"intelligenceIndex\":59.8209; (Medium) 54.9128; (Low) 44.0832"
+    },
+    {
+     "claim": "Gemini 4 Carbon (high) = 60",
+     "report_value": "60 (labelled v5.0.1 in report/CSV)",
+     "primary_value": "60 (raw 60.127) on current v5.0.2 page, #12 / 111",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+     "csv_file": "data/aa_index_snapshots.csv",
+     "excerpt": "Gemini 4 Carbon (High) scores 60 on the Artificial Analysis Intelligence Index",
+     "note": "The value is unchanged on v5.0.2, so the report's caveat that the panel mixes v5.0.1 and v5.0.2 is no longer needed for Carbon."
+    },
+    {
+     "claim": "Gemini 4 Carbon = 59 at launch on AA v5.0 and #1",
+     "report_value": "59, rank 1 (2026-10-28)",
+     "primary_value": "59, new #1 on v5",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/articles/gemini-4-carbon-new-number-1",
+     "csv_file": "data/aa_index_snapshots.csv",
+     "excerpt": "Gemini 4 Carbon is the new #1 on the Artificial Analysis Intelligence Index v5 ... Gemini 4 Carbon scores 59 on Intelligence Index v5"
+    },
+    {
+     "claim": "Claude Opus 5.5 (max) = 59",
+     "report_value": "59 (labelled v5.0.1)",
+     "primary_value": "59 (raw 59.125) on current v5.0.2 page, #14 / 111",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+     "csv_file": "data/aa_index_snapshots.csv",
+     "excerpt": "Claude Opus 5.5 (Max, Default Fallback) scores 59 on the Artificial Analysis Intelligence Index"
+    },
+    {
+     "claim": "GPT-6.2 Sol (max) = 57",
+     "report_value": "57 (labelled v5.0.1)",
+     "primary_value": "57 (raw 57.258) on current v5.0.2 page, #17 / 111",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+     "csv_file": "data/aa_index_snapshots.csv",
+     "excerpt": "Intelligence # 17 / 111 57; leaderboard 'GPT-6.2 Sol Max 57 $1.01 10.2'"
+    },
+    {
+     "claim": "GPT-6.2 Astra (max) = 62; report says its v5.0.2 score was not found",
+     "report_value": "62 (v5.0.1); 'v5.0.2 score was not found'",
+     "primary_value": "62 on current v5.0.2 model page (raw 62.189); model marked deprecated",
+     "status": "partially",
+     "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+     "csv_file": "data/aa_index_snapshots.csv",
+     "excerpt": "This model is deprecated. ... GPT-6.2 Astra (Max) scores 62 on the Artificial Analysis Intelligence Index ... Intelligence # 5 / 111 62",
+     "note": "The value 62 matches. The report's statement that no v5.0.2 score exists is now outdated: the v5.0.2 score is published at 62.19, which is above Neon's 61.55."
+    },
+    {
+     "claim": "Neon's current rank: 'about #3, or #4 if its tie with GPT-6.2 Astra breaks against it' (#3-4 by distinct model)",
+     "report_value": "#3-4 by distinct model",
+     "primary_value": "#9 / 111 by model and effort variant. #3 on the default 'Current' leaderboard (Fable 65, GPT-6.3 Astra 64, Neon 62). #4 by distinct model if the deprecated GPT-6.2 Astra (62.19 > 61.55) is counted.",
+     "status": "partially",
+     "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+     "csv_file": "data/aa_index_snapshots.csv",
+     "excerpt": "Model summary Intelligence # 9 / 111 62; leaderboard: 'Claude Fable 5.2 ... 65 ... GPT-6.3 Astra Max 64 ... Gemini 4 Neon Xhigh 62 ... Gemini 4 Carbon High 60'",
+     "note": "The range is right, but the tie is now settled: on raw scores GPT-6.2 Astra (max) is ahead of Neon, so Neon is #4 counting deprecated models and #3 among current ones. The 8 variants above Neon are Fable max, xhigh and high; GPT-6.3 Astra max, persistent and xhigh; and GPT-6.2 Astra max and xhigh."
+    },
+    {
+     "claim": "Index version is v5.0.2",
+     "report_value": "v5.0.2",
+     "primary_value": "v5.0.2 ('November 2026 to current')",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+     "excerpt": "Version History Version 5.0.2 November 2026 to current ... Version 5.0.1 November 2026 Incorporated grading robustness improvements from the CritPt authors and regraded all models on CritPt v2"
+    },
+    {
+     "claim": "Cost per AA index task: Gemini 4 Neon (xhigh) $6.44",
+     "report_value": "$6.44",
+     "primary_value": "$6.44 (6.4448)",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "On average, it costs $6.44 per task to evaluate Gemini 4 Neon (Xhigh) on the Intelligence Index."
+    },
+    {
+     "claim": "Cost per AA index task: GPT-6.3 Astra (max) $6.13 (one AA page reportedly showed $5.88)",
+     "report_value": "$6.13 ($5.88 flagged as disputed)",
+     "primary_value": "$6.13 on the model page, leaderboard and article; $5.88 not seen",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "On average, it costs $6.13 per task to evaluate GPT-6.3 Astra (Max) on the Intelligence Index.",
+     "note": "The current model page shows $6.13, not $5.88, so the 'disputed' $5.88 variant cannot be reproduced."
+    },
+    {
+     "claim": "Cost per AA index task: Gemini 4 Carbon (high) $7.76 at standard pricing",
+     "report_value": "$7.76",
+     "primary_value": "$7.76 (7.7555)",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "On average, it costs $7.76 per task to evaluate Gemini 4 Carbon (High) on the Intelligence Index.; Carbon article: 'With standard pricing, Gemini 4 Carbon costs $7.76 per Intelligence Index task'"
+    },
+    {
+     "claim": "Cost per AA index task: Claude Fable 5.2 (max) $26.54",
+     "report_value": "$26.54",
+     "primary_value": "$26.54 (26.5386)",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "it costs $26.54 per task to evaluate Claude Fable 5.2 (Max, Default Fallback)"
+    },
+    {
+     "claim": "Cost per AA index task: Claude Opus 5.5 ~$10.04 (labelled estimate)",
+     "report_value": "~$10.04 (est.)",
+     "primary_value": "$10.04 (10.0364), published directly by AA",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "On average, it costs $10.04 per task to evaluate Claude Opus 5.5 (Max, Default Fallback) on the Intelligence Index.",
+     "note": "The figure is primary-sourced, so the report's 'estimate' label (CSV status 'estimate', D03-Q28) can be upgraded to confirmed."
+    },
+    {
+     "claim": "Cost per AA index task: GPT-6.2 Astra (max) ~$4.00 (estimate read off a chart)",
+     "report_value": "~$4.00 (est.)",
+     "primary_value": "$4.00 (3.9979)",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "On average, it costs $4.00 per task to evaluate GPT-6.2 Astra (Max) on the Intelligence Index.",
+     "note": "Now primary-sourced, so the 'estimate' label can be upgraded."
+    },
+    {
+     "claim": "Cost per AA index task: GPT-6.2 Sol (max) ~$1.01 (estimate)",
+     "report_value": "~$1.01 (est.)",
+     "primary_value": "$1.01 (1.0144)",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "it costs $1.01 per task to evaluate GPT-6.2 Sol (Max)"
+    },
+    {
+     "claim": "Neon at high effort costs $3.74 per AA task (report says 'not re-checked in verification') and matches Carbon (high) at 60",
+     "report_value": "$3.74; score 60",
+     "primary_value": "$3.74 (3.7427); score 60 (59.82); launch article says Neon high matches Carbon high at less than half the cost",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/leaderboards/models",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "Gemini 4 Neon (high) ... \"value\":3.7427499092845027,\"displayValue\":\"$$3.74\"; article: 'At high effort, Neon matches Carbon (high) at less than half the Cost per Task using Carbon's standard (non-discounted) pricing.'",
+     "note": "Now re-checked against the primary source, so the report's 'not re-checked in verification' caveats can be removed."
+    },
+    {
+     "claim": "Neon xhigh vs Carbon high: ~17% lower cost per task, +1 point (launch); now 62 vs 60",
+     "report_value": "$6.44 vs $7.76, ~17% lower; 61 vs 60 at launch",
+     "primary_value": "$6.44 vs $7.76 (-17.0%); 61 vs 60 at launch; now 62 vs 60",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "It costs $6.44 per task, ~17% less than Carbon ($7.76 at non-discounted pricing)"
+    },
+    {
+     "claim": "Neon low effort costs $0.75 per AA task",
+     "report_value": "$0.75",
+     "primary_value": "$0.88 (0.8819)",
+     "status": "contradicted",
+     "url": "https://artificialanalysis.ai/leaderboards/models",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "\"name\":\"Gemini 4 Neon (Low)\" ... \"intelligenceIndexCostPerTask\":0.8818959310856311",
+     "note": "AA shows $0.88 now. $0.75 came from a secondary source (lindy.ai) and may reflect an earlier snapshot, but it does not match the current primary value."
+    },
+    {
+     "claim": "Neon ~21 minutes per AA index task (xhigh)",
+     "report_value": "~21 min",
+     "primary_value": "~21 min in the 18 Nov launch article; 19.1 min on the current model page",
+     "status": "partially",
+     "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "Launch article: 'takes ~21 minutes per task, ~40% less than Carbon (~36 minutes)'. Current page: 'At 19.1 minutes per Intelligence Index task, Gemini 4 Neon (Xhigh) is notably slow'",
+     "note": "The launch figure is confirmed, but the current value is 19.1 min, and Carbon (high) is now 24.0 min rather than ~36."
+    },
+    {
+     "claim": "Neon output speed ~110 tok/s (xhigh)",
+     "report_value": "~110 tok/s",
+     "primary_value": "~110 at launch; 123 tok/s on the current model page",
+     "status": "partially",
+     "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "Launch article: 'higher output speed (~110 vs ~57 output tokens per second)'; current page: 'Output speed 123 tok/s'"
+    },
+    {
+     "claim": "Neon time to first answer token ~56.5 s at xhigh (estimate)",
+     "report_value": "~56.5 s (est.)",
+     "primary_value": "51.39 s",
+     "status": "contradicted",
+     "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+     "excerpt": "Time to first answer token 51.39s",
+     "note": "The report labels this a secondary-source estimate, and the current primary value is lower. It is a live metric that changes over time."
+    },
+    {
+     "claim": "Neon (xhigh) AA Coding Agent Index = 59 with Antigravity CLI; cost per task $6.86",
+     "report_value": "59",
+     "primary_value": "59 (indexScore 0.5864); mean cost $6.86",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "With Antigravity CLI, Neon (xhigh) scores 59 on the Artificial Analysis Coding Agent Index ... Gemini 4 Neon in Antigravity has an average Cost per Task of $6.86"
+    },
+    {
+     "claim": "HLE-Diamond: Neon xhigh 71.3% (attribution unclear), Neon high 68.4%, Carbon high 69.1%",
+     "report_value": "71.3 / 68.4 / 69.1",
+     "primary_value": "AA leaderboard data: Neon xhigh 0.713, Neon high 0.684, Carbon high 0.691",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/leaderboards/models",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "\"Gemini 4 Neon (Xhigh)\" ... \"hle-diamond\":0.713; (High) \"hle-diamond\":0.684; \"Gemini 4 Carbon (High)\" \"hle-diamond\":0.691",
+     "note": "AA's own data shows exactly 71.3% for Neon xhigh, so the 'attribution unclear' flag in benchmarks.csv can be resolved: AA publishes this value."
+    },
+    {
+     "claim": "Terminal-Bench 4.1-AA (medium): GPT-6.3 Astra 60.6%, Gemini 4 Neon 55.1% (attributed to the OpenAI announcement)",
+     "report_value": "60.6 / 55.1",
+     "primary_value": "AA data: GPT-6.3 Astra (Medium) 0.6061; Gemini 4 Neon (Medium) 0.5505",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/leaderboards/models",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "\"GPT-6.3 Astra (Medium)\" \"terminalbench-4-1\":0.606060...; \"Gemini 4 Neon (Medium)\" \"terminalbench-4-1\":0.550505...",
+     "note": "These values match AA's own measured TB4.1 scores, so they can be cited to AA directly instead of as a vendor claim."
+    },
+    {
+     "claim": "GPT-6.2 Astra announced as #2 at 62, overtaking Carbon (60) and Opus 5.5 (59); GPT-6.2 Sol at 57",
+     "report_value": "62 / 60 / 59 / 57 (2026-11-17)",
+     "primary_value": "Article: Carbon 60, Opus 5.5 59, Sol 57, GPT-6.2 Astra '+5 from GPT-6 Astra'; GPT-6.3 article implies GPT-6.2 Astra = 62",
+     "status": "confirmed",
+     "url": "https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol",
+     "csv_file": "data/aa_index_snapshots.csv",
+     "excerpt": "GPT-6.2 Astra jumps 5 points from GPT-6 Astra, overtaking Gemini 4 Carbon (60) and Claude Opus 5.5 (59) at their top effort settings. GPT-6.2 Sol gains 2 points at 57"
+    },
+    {
+     "claim": "Other Gemini 4 family and peer AA scores in the CSV: Hydrogen top 54 (disputed), Argon high 51 (estimate), Muse Wonder max 44 (disputed), Kimi K3.1 Pro 46 (estimate), DeepSeek V4.1 Flash max 40 (disputed)",
+     "report_value": "54 / 51 / 44 / 46 / 40",
+     "primary_value": "Leaderboard: Hydrogen Xhigh 54, Argon High 51, Muse Wonder Max 44, Kimi K3.1 Pro 47, DeepSeek V4.1 Flash 1214 Max 41",
+     "status": "partially",
+     "url": "https://artificialanalysis.ai/leaderboards/models",
+     "csv_file": "data/aa_index_snapshots.csv",
+     "excerpt": "Gemini 4 Hydrogen Xhigh 54 $3.16 ... Gemini 4 Argon High 51 $7.06 ... Kimi K3.1 Pro 47 $3.68 ... Muse Wonder Max 44 $6.95 ... DeepSeek V4.1 Flash 1214 Max 41 $0.86",
+     "note": "Hydrogen 54, Argon 51 and Muse Wonder 44 are confirmed. Kimi K3.1 Pro is 47, not 46, and DeepSeek V4.1 Flash (1214 build, evaluated 15 Dec) is 41, not 40. Grok 4.7 xhigh now shows 35 on v5.0.2, against 46 on its release-time version in the CSV."
+    }
+   ]
+  },
+  "recheck": {
+   "verdicts": [
+    {
+     "claim": "GPT-6.2 Astra (max) = 62; report says its v5.0.2 score was not found",
+     "upheld": true,
+     "correct_value": "62 on AA v5.0.2 (unrounded 62.189304); model now marked deprecated; xhigh 61.76",
+     "excerpt": "'This model is deprecated. We still benchmark its performance, but less often...' / 'Model summary Intelligence # 5 / 111 62' / 'GPT-6.2 Astra (Max) scores 62 on the Artificial Analysis Intelligence Index' / embedded JSON \"name\":\"GPT-6.2 Astra (Max)\" ... \"intelligenceIndex\":62.189304109902 (page methodology: 'Intelligence Index v5.0.2 incorporates 9 evaluations')",
+     "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+     "recommended_fix": "Report line 530: replace \"GPT-6.2 Astra's v5.0.2 score was not found [RD-05] *[inference]*.\" with \"On v5.0.2, AA's GPT-6.2 Astra page (the model is now marked deprecated) shows 62, or 62.19 unrounded, just above Neon's 61.55 (AA model pages, 17 Dec) *[confirmed]*.\" Add a CSV row to aa_index_snapshots.csv: 2026-12-17,GPT-6.2 Astra (max) [AA v5.0.2; deprecated],OpenAI,62,3 (by distinct model; incl. deprecated),observed_confirmed,https://artificialanalysis.ai/models/gpt-6-2-astra,RD-04;RD-05. The existing v5.0.1 row (62) stays correct."
+    },
+    {
+     "claim": "Neon's current rank: 'about #3, or #4 if its tie with GPT-6.2 Astra breaks against it' (#3-4 by distinct model)",
+     "upheld": true,
+     "correct_value": "#9/111 by model and effort variant (AA model page). #3 by distinct model on AA's default 'Status: Current' leaderboard (Fable 5.2 65, GPT-6.3 Astra 64, Neon 62). #4 by distinct model if the deprecated GPT-6.2 Astra is counted (62.19 > 61.55).",
+     "excerpt": "Neon page: 'Model summary Intelligence # 9 / 111 62'; leaderboard ('Status : Current'): 'Gemini 4 Neon Xhigh 62 $6.44 19.1 51.39 1M ... Gemini 4 Carbon High 60 $7.76 24.0 63.09'. The leaderboard JSON has no GPT-6.2 Astra entries. Raw scores above 61.55: Fable max 64.77, xhigh 62.22, high 61.87; GPT-6.3 Astra max 64.03, persistent 62.96, xhigh 62.17; GPT-6.2 Astra max 62.19, xhigh 61.76 (8 variants).",
+     "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+     "recommended_fix": "Lines 449, 530, 1613 and 2239: replace the 'tie / #3-4' wording with \"By distinct model, Neon ranks #3 among AA's current models (Fable 5.2 65, GPT-6.3 Astra 64, Neon 62). It ranks #4 if the deprecated GPT-6.2 Astra is counted, whose v5.0.2 score of 62.19 is just above Neon's 61.55. By model-and-effort variant, AA ranks Neon #9 of 111 (17 Dec).\" In line 1613, drop 'Neon ties GPT-6.2 Astra at 62'. In the aa_index_snapshots.csv Neon v5.0.2 row, set rank to \"3 (current models) / 4 (incl. deprecated GPT-6.2 Astra) / #9 of 111 variants\". The range was right, but the tie no longer holds."
+    },
+    {
+     "claim": "Neon low effort costs $0.75 per AA task",
+     "upheld": true,
+     "correct_value": "$0.88 (0.8818959) per Intelligence Index task, low effort, score 44 (44.08)",
+     "excerpt": "Leaderboard JSON: \"name\":\"Gemini 4 Neon (Low)\" ... \"intelligenceIndex\":44.0831506204565 ... \"intelligenceIndexCostPerTask\":0.8818959310856311; the Neon model page chart has 'label':'Gemini 4 Neon (low)' ... 'value':0.8818959310856311",
+     "url": "https://artificialanalysis.ai/leaderboards/models",
+     "recommended_fix": "benchmarks.csv line 94: change score 0.75 to 0.88, as_of 2026-12-17, status observed_confirmed, source_url https://artificialanalysis.ai/models/gemini-4-neon, setting 'low; earlier secondary relay (lindy.ai) gave $0.75'. Report line 410: replace \"Neon low costs $0.75 for a score of 44 [[22]] *[corroborated]*\" with \"Neon low costs $0.88 per task for a score of 44 on AA (17 Dec; an earlier secondary relay gave $0.75) *[confirmed]*\". Separately, the high-effort $3.74 now checks out on the primary (3.7427), so the '(not re-checked in verification)' note on lines 410 and 563 can be removed."
+    },
+    {
+     "claim": "Neon ~21 minutes per AA index task (xhigh)",
+     "upheld": true,
+     "correct_value": "~21 min in AA's 18 Nov launch article (confirmed); 19.1 min on the current AA model page (1147.1 s). Carbon (high) now 24.0 min (launch article: ~36).",
+     "excerpt": "Launch article: 'takes ~21 minutes per task, ~40% less than Carbon (~36 minutes)'; model page: 'At 19.1 minutes per Intelligence Index task, Gemini 4 Neon (Xhigh) is notably slow compared with the median of 11.0 minutes'; Carbon page: 'At 24.0 minutes per Intelligence Index task, Gemini 4 Carbon (High) is notably slow'",
+     "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+     "recommended_fix": "This is a caveat, not an error: the launch figure is correct. Lines 346, 424, 470, 563, 1488 and 1701: change 'about 21 minutes per AA task' to 'about 21 minutes per AA task at launch (19.1 minutes on AA's live page as of 17 Dec)'. benchmarks.csv line 103: append to setting 'launch article; live AA model page shows 19.1 min on 2026-12-17 (Carbon high 24.0)'. Alternatively, add a 2026-12-17 row with value 19.1."
+    },
+    {
+     "claim": "Neon output speed ~110 tok/s (xhigh)",
+     "upheld": true,
+     "correct_value": "~110 tok/s at launch (AA article); 123 tok/s on the current AA model page. Carbon (high) now 85 tok/s (launch: ~57).",
+     "excerpt": "Launch article: 'higher output speed (~110 vs ~57 output tokens per second)'; model page: 'Time to first answer token 51.39s Output speed 123 tok/s 19.1'; Carbon page: 'Output speed 85 tok/s'",
+     "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+     "recommended_fix": "This is a caveat only. Lines 346 and 424: change 'about 110 tok/s against Carbon's ~57' to 'about 110 tok/s against Carbon's ~57 at launch (AA live page, 17 Dec: 123 vs 85 tok/s)'. benchmarks.csv line 104: add 'launch; live AA page 123 tok/s on 2026-12-17' to setting, and add the AA launch article URL as the source."
+    },
+    {
+     "claim": "Neon time to first answer token ~56.5 s at xhigh (estimate)",
+     "upheld": true,
+     "correct_value": "51.39 s (AA model page, 17 Dec; a live 5-day rolling metric)",
+     "excerpt": "'Model summary ... Performance # 86 / 110 Time to first answer token 51.39s Output speed 123 tok/s'; the leaderboard row reads 'Gemini 4 Neon Xhigh 62 $6.44 19.1 51.39'",
+     "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+     "recommended_fix": "Report line 424: replace \"time to first answer token is about 56.5 s at xhigh [[176]] *[estimate]*\" with \"time to first answer token is 51.39 s at xhigh on AA's live measurement (17 Dec; a rolling metric, and an earlier secondary relay gave ~56.5 s) *[confirmed]*\"."
+    },
+    {
+     "claim": "Other Gemini 4 family and peer AA scores in the CSV: Hydrogen top 54 (disputed), Argon high 51 (estimate), Muse Wonder max 44 (disputed), Kimi K3.1 Pro 46 (estimate), DeepSeek V4.1 Flash max 40 (disputed)",
+     "upheld": true,
+     "correct_value": "Hydrogen (xhigh) 54 (54.07); Argon (high) 51 (50.51); Muse Wonder (max) 44 (43.73); Kimi K3.1 Pro 47 (46.55; #1 open weights); DeepSeek V4.1 Flash 1214 (max) 41 (40.64). The 1214 build was released in December 2026 and is the only V4.1 Flash entry now on AA, so the original September build's 39-40 cannot be re-checked. Grok 4.7 (xhigh) is 35 (35.37) on the current index.",
+     "excerpt": "Leaderboard: 'Kimi K3.1 Pro 47 $3.68 35.7 169.08 ... Muse Wonder Max 44 $6.95 ... DeepSeek V4.1 Flash 1214 Max 41 $0.86 ... Grok 4.7 Xhigh 35 $12.43'; 'Kimi K3.1 Pro is the highest-ranked open weights model with an Intelligence Index score of 47'; DeepSeek page: 'Released December 2026 DeepSeek V4.1 Flash 1214 ... Intelligence # 2 / 38 41'; JSON: Hydrogen (Xhigh) 54.0707, Argon (High) 50.5132, Muse Wonder (Max) 43.7263, Kimi K3.1 Pro 46.5536",
+     "url": "https://artificialanalysis.ai/leaderboards/models",
+     "recommended_fix": "In aa_index_snapshots.csv: (1) Kimi K3.1 Pro: change 46 to 47 and status estimate to observed_confirmed, source https://artificialanalysis.ai/models/kimi-k3-1-pro. (2) Hydrogen 54: label it 'Gemini 4 Hydrogen (xhigh)' and set status to observed_confirmed. (3) Argon (high) 51: set status to observed_confirmed. (4) Muse Wonder (max) 44: set status to observed_confirmed. (5) DeepSeek: keep the 40 row for the September build, and add 2026-12-17,DeepSeek V4.1 Flash 1214 (max) [AA v5.0.2; December build],DeepSeek,41,,observed_confirmed,https://artificialanalysis.ai/models/deepseek-v4-1-flash. (6) Optionally add Grok 4.7 (xhigh) [AA v5.0.2] = 35. In the report, line 609 becomes \"Kimi K3.1 Pro is the top open-weight model on AA at 47 [AA, 17 Dec] *[confirmed]*. DeepSeek V4.1 Flash scored 39-40 at its September release, and its December 1214 build scores 41 *[confirmed]*. That leaves open weights about 15 AA points below Neon.\" Line 1613: 'Kimi K3.1 Pro at about 46' becomes 'Kimi K3.1 Pro at 47', and add '(35 on the current v5.0.2 index)' after 'Grok 4.7 at 46 (at release)'. Line 2254: note the 41 for the 1214 build."
+    }
+   ]
+  }
+ },
+ {
+  "source": "lmarena.ai",
+  "result": {
+   "source": "lmarena.ai (LMArena / Arena)",
+   "access_notes": "Nothing on lmarena.ai could be read. Every path tried returns HTTP 301 from Cloudflare to the same path on arena.ai. Paths tried: /, /leaderboard, /leaderboard/text, /leaderboard/webdev, /leaderboard/text/overview, /robots.txt, /sitemap.xml, /api/leaderboard, /blog and /changelog. For example, 'location: https://arena.ai/leaderboard'. The agent proxy refused the follow-up requests to arena.ai: 'arena.ai:443 \u2014 connect_rejected, HTTP 403 (this session's network settings don't allow this host)'. arena.ai is not on the allowed-host list, so I did not try other mirrors or hosts. No HTML, embedded JSON (__NEXT_DATA__) or API JSON came back from either host, so no primary-source value could be read. Every check below is therefore 'unreachable'. The report's canonical source URLs for the Arena rows also point to arena.ai (for example https://arena.ai/leaderboard/chat/text/models/gpt-6.3-astra-max-uaqj and https://arena.ai/leaderboard/chat/text), so they could not be reached either. To verify these rows, arena.ai would need to be added to the allowed hosts. Side notes from the local files, not from the primary source: (1) data/release_timeline.csv has no rows mentioning Arena. (2) The brief calls Carbon 1527, Argon 1520 and Opus 5.5 1507 'Dec 2026' figures, but data/benchmarks.csv dates them 2026-11-22. They come from a secondary source (fourweekmba.com, RD-14), and the report also presents them as 22 Nov (report line 545). (3) The report labels the disputed ~1523 Neon figure RD-12 at line 536 and RD-13 at line 2247, which is an internal inconsistency. Scratch directory: /tmp/claude-0/s/960317565850/scratchpad/verify/lmarena/ (the downloaded files are empty).",
+   "checks": [
+    {
+     "claim": "GPT-6.3 Astra (Max) is #1 of 430 on Arena text at 1549 Elo (undated snapshot after 2026-12-11)",
+     "report_value": "1549, rank #1 of 430 (observed_confirmed, RD-13)",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://lmarena.ai/leaderboard/text -> 301 https://arena.ai/leaderboard/text (proxy 403)",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "",
+     "note": "The row's source URL, https://arena.ai/leaderboard/chat/text/models/gpt-6.3-astra-max-uaqj, is on the blocked host arena.ai."
+    },
+    {
+     "claim": "Gemini 4 Neon (xHigh) is #5 on Arena text at 1511 Elo (after 2026-12-11)",
+     "report_value": "1511, rank #5 (observed_confirmed, RD-13)",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://lmarena.ai/leaderboard/text -> 301 https://arena.ai/leaderboard/text (proxy 403)",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "",
+     "note": "Report lines 449 and 536 tag this [confirmed]. It could not be re-verified from the primary source in this pass."
+    },
+    {
+     "claim": "Size of the Arena text board is 430 models in December (427 on 22 Nov)",
+     "report_value": "430 (Dec); 427 (2026-11-22)",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://lmarena.ai/leaderboard -> 301 https://arena.ai/leaderboard (proxy 403)",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": ""
+    },
+    {
+     "claim": "Gemini 4 Carbon (High) is #1 on Arena text at 1527 Elo",
+     "report_value": "1527, rank #1, dated 2026-11-22 (observed_corroborated, secondary source fourweekmba)",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://lmarena.ai/leaderboard/text -> 301 https://arena.ai/leaderboard/text (proxy 403)",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "",
+     "note": "The brief calls this a Dec 2026 figure, but the CSV and the report (line 545) date it 22 Nov."
+    },
+    {
+     "claim": "Gemini 4 Argon (High) is #2 on Arena text at 1520 Elo",
+     "report_value": "1520, rank #2, 2026-11-22 (observed_corroborated)",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://lmarena.ai/leaderboard/text -> 301 https://arena.ai/leaderboard/text (proxy 403)",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": ""
+    },
+    {
+     "claim": "Gemini 4 Neon (xHigh) is #3 on Arena text at 1512 Elo on 22 Nov",
+     "report_value": "1512, rank #3, 2026-11-22 (observed_corroborated)",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://lmarena.ai/leaderboard/text -> 301 https://arena.ai/leaderboard/text (proxy 403)",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": ""
+    },
+    {
+     "claim": "Meta Muse Wonder (Max) is #4 on Arena text at 1512 Elo (level with Neon)",
+     "report_value": "1512, rank #4, 2026-11-22; report line 1755 also says about 1513 after Astra",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://lmarena.ai/leaderboard/text -> 301 https://arena.ai/leaderboard/text (proxy 403)",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": ""
+    },
+    {
+     "claim": "Claude Opus 5.5 (High) is the top Anthropic entry on Arena text at 1507 Elo",
+     "report_value": "1507, 2026-11-22 (observed_corroborated)",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://lmarena.ai/leaderboard/text -> 301 https://arena.ai/leaderboard/text (proxy 403)",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "",
+     "note": "The brief calls this a Dec figure; the CSV dates it 2026-11-22."
+    },
+    {
+     "claim": "Gemini 4 Carbon was #1 on Arena text at 1528 in early November",
+     "report_value": "1528, rank #1, 2026-11 (observed_corroborated, af.net)",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://lmarena.ai/leaderboard/text -> 301 https://arena.ai/leaderboard/text (proxy 403)",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": ""
+    },
+    {
+     "claim": "Gemini 4 Neon (High) launch-day Arena text snapshot of 1518 Elo",
+     "report_value": "1518, 2026-11-18 (observed_corroborated)",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://lmarena.ai/leaderboard/text -> 301 https://arena.ai/leaderboard/text (proxy 403)",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": ""
+    },
+    {
+     "claim": "An undated aggregator figure of about 1523 for Neon on Arena text is disputed and omitted",
+     "report_value": "~1523 treated as disputed / do not use (report line 536 cites RD-12; line 2247 cites RD-13)",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://lmarena.ai/leaderboard/text -> 301 https://arena.ai/leaderboard/text (proxy 403)",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": "",
+     "note": "The primary board could not be reached to settle the dispute. The report cites two different ledger IDs for this item."
+    },
+    {
+     "claim": "Google's Arena text #1 (Carbon) lasted until about 11 December, when GPT-6.3 Astra took #1",
+     "report_value": "Carbon #1 until ~2026-12-11 (inference)",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://lmarena.ai/leaderboard -> 301 https://arena.ai/leaderboard (proxy 403)",
+     "csv_file": "data/release_timeline.csv",
+     "excerpt": "",
+     "note": "release_timeline.csv has no Arena rows. The claim appears in report line 2030."
+    },
+    {
+     "claim": "GPT-6.3 Astra is #1 on Arena WebDev at 1951 Elo",
+     "report_value": "1951, rank #1, 2026-12-13 (observed_corroborated)",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://lmarena.ai/leaderboard/webdev -> 301 https://arena.ai/leaderboard/webdev (proxy 403)",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": ""
+    },
+    {
+     "claim": "Claude Opus 5.5 is on Arena WebDev at 1818 Elo (133 behind Astra)",
+     "report_value": "1818, 2026-12-13 (estimate)",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://lmarena.ai/leaderboard/webdev -> 301 https://arena.ai/leaderboard/webdev (proxy 403)",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": ""
+    },
+    {
+     "claim": "Gemini 4 Neon (xhigh) is on Arena WebDev at about 1765 (#5), or 1759 (#7) on another tracker",
+     "report_value": "1765 #5 (disputed; alternative 1759 #7)",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://lmarena.ai/leaderboard/webdev -> 301 https://arena.ai/leaderboard/webdev (proxy 403)",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": ""
+    },
+    {
+     "claim": "Arena Expert scores from an aggregator snapshot: Carbon 1558, Opus 5.5 1554, Neon 1551",
+     "report_value": "1558 / 1554 / 1551, 2026-12-16 (estimate)",
+     "primary_value": "",
+     "status": "unreachable",
+     "url": "https://lmarena.ai/leaderboard -> 301 https://arena.ai/leaderboard (proxy 403)",
+     "csv_file": "data/benchmarks.csv",
+     "excerpt": ""
+    }
+   ]
+  },
+  "recheck": null
+ }
+]

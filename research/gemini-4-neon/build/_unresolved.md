@@ -16,7 +16,7 @@
 - build/charts.py fig03: the AA panel subtitle says 'AA v5.0.2, 11–17 Dec 2026' but plots Carbon 60, Opus 59 and Sol 57, which are v5.0.1 (17 Nov) values. The chart subtitle should be corrected. I only caveated it in the caption.
 - Table 4.3 lists the pre-Neon Arena values (Carbon 1526, Argon 1522, Muse Wonder 1511, 9 Nov). These come only from dossier 03 (CMP-11, aggregator S0062, unverified) and are not in benchmarks.csv. They were kept because they are dossier-sourced and dated.
 - OpenAI's Terminal-Bench 61.2% / 67.3% row is kept in the chapter's table as 'not re-found'. DATA_GAPS omits these values as unverified. The editor may prefer to drop the row.
-- The Kimi K3.1 Pro AA score of about 46 is sourced in the dataset to an AA model page that is not in the registry. The chapter cites S0476 (morphllm), which may only indirectly support the AA value.
+- Resolved 17 Dec: the Kimi K3.1 Pro AA score is 47 (AA v5.0.2), sourced to S0810. The chapter cites S0476 (morphllm), which may only indirectly support the AA value.
 ## Chapter 5
 - The 90M (Oct 2024) and 350M (Mar 2025) MAU figures come from court documents. The tag stays [[corroborated]] because these are litigation disclosures, not Google promotion; RC-16 notes that 350M was not re-checked.
 - ADO-03 in dossier 04 says Google defines MAU as anyone who opens and interacts with the app. RC-16 in remediation says Google does not publish its MAU definition. The chapter follows RC-16, which takes precedence.

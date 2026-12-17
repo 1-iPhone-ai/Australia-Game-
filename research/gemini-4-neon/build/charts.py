@@ -96,7 +96,7 @@ def fig_benchmarks():
             out.append((model, val))
         return out
     panels = [
-        ("Artificial Analysis Intelligence Index", "Fable/Astra/Neon: v5.0.2 (Dec); Carbon/Opus/Sol: last recorded v5.0.1 (17 Nov)", [("Claude Fable 5.2", 65), ("GPT-6.3 Astra", 64), ("Gemini 4 Neon", 62), ("Gemini 4 Carbon", 60), ("Claude Opus 5.5", 59), ("GPT-6.2 Sol", 57)], (40, 70), "aa"),
+        ("Artificial Analysis Intelligence Index", "All v5.0.2; re-checked on AA model pages, 17 Dec", [("Claude Fable 5.2", 65), ("GPT-6.3 Astra", 64), ("Gemini 4 Neon", 62), ("Gemini 4 Carbon", 60), ("Claude Opus 5.5", 59), ("GPT-6.2 Sol", 57)], (40, 70), "aa"),
         ("Epoch Capabilities Index", "Epoch AI, 16 Dec 2026", [("GPT-6.3 Astra", 175), ("Claude Fable 5.2", 172), ("GPT-6.2 Astra", 171), ("Gemini 4 Neon", 170), ("Claude Opus 5.5", 167), ("Gemini 4 Argon", 166)], (155, 178), "eci"),
         ("Vals Index (%)", "Vals AI; Neon at launch 18 Nov, Astra 11 Dec", [("GPT-6.3 Astra", 71.7), ("Claude Fable 5.2", 71.31), ("Gemini 4 Neon", 70.87), ("Claude Sonnet 5.5", 70.85), ("Gemini 4 Carbon", 70.45)], (66, 73), "vals"),
         ("LMArena text (Elo)", "Dec 2026 snapshot after Astra; Carbon from 22 Nov", [("GPT-6.3 Astra", 1549), ("Gemini 4 Carbon", 1527), ("Gemini 4 Argon", 1520), ("Gemini 4 Neon", 1511), ("Claude Opus 5.5", 1507)], (1480, 1560), "arena"),
@@ -128,19 +128,19 @@ def fig_prepost():
     fig, (a, b) = plt.subplots(1, 2, figsize=(12, 5), gridspec_kw={"width_ratios": [1.25, 1]})
     # (a) AA index slope: pre-Neon (17 Nov), Neon launch (18 Nov), post-Astra (11 Dec)
     series = {
-        "Claude Fable 5.2": [65, 65, 65], "GPT-6.3 Astra": [None, None, 64], "GPT-6.2 Astra": [62, 62, None],
-        "Gemini 4 Neon": [None, 61, 62], "Gemini 4 Carbon": [60, 60, None], "Claude Opus 5.5": [59, 59, None], "GPT-6.2 Sol": [57, 57, None]}
+        "Claude Fable 5.2": [65, 65, 65], "GPT-6.3 Astra": [None, None, 64], "GPT-6.2 Astra (deprecated)": [62, 62, 62],
+        "Gemini 4 Neon": [None, 61, 62], "Gemini 4 Carbon": [60, 60, 60], "Claude Opus 5.5": [59, 59, 59], "GPT-6.2 Sol": [57, 57, 57]}
     xs = [0, 1, 2]
     for m, vals in series.items():
         c = ENTITY[org_of(m)]; neon = "Neon" in m
         pts = [(x, v) for x, v in zip(xs, vals) if v is not None]
-        a.plot([p[0] for p in pts], [p[1] for p in pts], color=c, lw=2.6 if neon else 1.6, alpha=1 if neon or "6.3" in m or "Fable" in m else .55, marker="o", ms=7 if neon else 5, markeredgecolor="white")
+        a.plot([p[0] for p in pts], [p[1] for p in pts], color=c, lw=2.6 if neon else 1.6, alpha=1 if neon or "6.3" in m or "Fable" in m else .55, marker="o", ms=7 if neon else 5, markeredgecolor="white", zorder=4 if neon else 2)
         lx, lv = pts[-1]
-        a.text(lx + 0.06, lv, m, va="center", fontsize=8, color=TEXT, fontweight="bold" if neon else "normal")
+        a.text(lx + 0.06, lv + {"GPT-6.2 Astra (deprecated)": 0.32, "Gemini 4 Neon": -0.32}.get(m, 0), m, va="center", fontsize=8, color=TEXT, fontweight="bold" if neon else "normal")
     a.set_xticks(xs); a.set_xticklabels(["Pre-Neon\n17 Nov (AA v5.0.1)", "Neon launch\n18 Nov (AA v5.0.1)", "Post-Astra\n11–17 Dec (AA v5.0.2)"])
     a.set_xlim(-0.2, 2.9); a.set_ylim(55, 67); a.set_ylabel("AA Intelligence Index")
     a.set_title("Neon entered at #3 and slipped to #3–4 within 23 days")
-    a.text(0, 1.015, "Neon 61→62 is index-version drift (v5.0.1→v5.0.2), not a re-test. Lines end where a model's last snapshot was recorded.", transform=a.transAxes, fontsize=7.2, color=TEXT2)
+    a.text(0, 1.015, "Neon 61→62 is index-version drift (v5.0.1→v5.0.2), not a re-test. Dec values re-read on AA pages, 17 Dec; unrounded, GPT-6.2 Astra 62.19 > Neon 61.55.", transform=a.transAxes, fontsize=7.2, color=TEXT2)
     # (b) generation over generation ARC-AGI-2
     gens = [("3 Pro\nNov '25", 31.1), ("3.1 Pro\nFeb '26", 77.1), ("4 Argon\nOct '26", 91.3), ("4 Carbon\nNov '26", 94.2), ("4 Neon\nNov '26", 93.8)]
     x = np.arange(len(gens))
@@ -256,7 +256,7 @@ def fig_infra():
     # price-performance scatter
     pts = [("Gemini 4 Neon (xhigh)", 6.44, 61), ("Gemini 4 Neon (high)", 3.74, 60), ("Gemini 4 Carbon (high)", 7.76, 60), ("GPT-6.3 Astra (max)", 6.13, 64),
            ("Claude Fable 5.2 (max)", 26.54, 65), ("Claude Opus 5.5", 10.04, 59), ("GPT-6.2 Sol (max)", 1.01, 57)]
-    est = {"Claude Opus 5.5", "GPT-6.2 Sol (max)"}
+    est = set()  # all costs confirmed on AA model pages, 17 Dec 2026
     for m, c, s in pts:
         col = ENTITY[org_of(m)]; e = m in est
         b.scatter(c, s, s=80 if "Neon" in m else 55, color="white" if e else col, edgecolor=col, linewidth=1.8, zorder=3)
@@ -265,7 +265,7 @@ def fig_infra():
     b.set_xscale("log"); b.set_xticks([1, 2, 5, 10, 20, 30]); b.set_xticklabels(["$1", "$2", "$5", "$10", "$20", "$30"])
     b.set_xlabel("Cost per AA Intelligence Index task (USD, log scale)"); b.set_ylabel("AA Intelligence Index"); b.set_ylim(54, 67)
     b.set_title("Price-performance: Neon is on the efficient frontier — but so is Astra", fontsize=10, pad=16)
-    b.text(0, 1.015, "* hollow = estimate. Index versions v5.0.1/v5.0.2 mixed; read as approximate positions.", transform=b.transAxes, fontsize=7, color=TEXT2)
+    b.text(0, 1.015, "Costs confirmed on AA model pages, 17 Dec. Index versions v5.0.1/v5.0.2 mixed; read as approximate positions.", transform=b.transAxes, fontsize=7, color=TEXT2)
     fig.tight_layout(w_pad=3)
     source(fig, "Source: canonical alphabet_capex_annual.csv, alphabet_quarterly.csv, benchmarks.csv, aa_index_snapshots.csv (Artificial Analysis).")
     save(fig, "fig07_infrastructure_compute_economics", OUT)
@@ -418,8 +418,8 @@ def fig_dashboard():
     ax.set_yticks(range(5)); ax.set_yticklabels([m for m, _ in rows], fontsize=7.8); ax.set_xlim(50, 68); ax.grid(axis="y", visible=False)
     ax.set_title("1 · Capability: AA Index (latest recorded)", fontsize=9.5)
     # cost/task
-    ax = fig.add_subplot(gs[0, 1]); rows = [("Fable 5.2", 26.54), ("Opus 5.5*", 10.04), ("Carbon", 7.76), ("Neon", 6.44), ("Astra 6.3", 6.13)][::-1]
-    cmap = {"Fable 5.2": "Anthropic", "Opus 5.5*": "Anthropic", "Carbon": "Google", "Neon": "Google", "Astra 6.3": "OpenAI"}
+    ax = fig.add_subplot(gs[0, 1]); rows = [("Fable 5.2", 26.54), ("Opus 5.5", 10.04), ("Carbon", 7.76), ("Neon", 6.44), ("Astra 6.3", 6.13)][::-1]
+    cmap = {"Fable 5.2": "Anthropic", "Opus 5.5": "Anthropic", "Carbon": "Google", "Neon": "Google", "Astra 6.3": "OpenAI"}
     ax.barh(range(5), [v for _, v in rows], color=[ENTITY[cmap[m]] for m, _ in rows], height=0.55, edgecolor="white", linewidth=1.5)
     for i, (m, v) in enumerate(rows): ax.text(v + 0.4, i, f"${v:g}", va="center", fontsize=8)
     ax.set_yticks(range(5)); ax.set_yticklabels([m for m, _ in rows], fontsize=7.8); ax.set_xlim(0, 31); ax.grid(axis="y", visible=False)
@@ -449,7 +449,7 @@ def fig_dashboard():
     ax.text(0, 1.03, "29 Nov: Google > Anthropic for one day", transform=ax.transAxes, fontsize=7, color=TEXT2)
     ax.set_title("6 · Dev pull: Google % of OpenRouter spend", fontsize=9.5, pad=14)
     fig.suptitle("Gemini 4 Neon impact dashboard: capability, efficiency, reach, monetisation, investment, developer pull", x=0.01, ha="left", fontsize=12, fontweight="bold", y=0.985)
-    fig.text(0.01, 0.015, "Source: canonical dataset (aa_index_snapshots, benchmarks, adoption, alphabet_quarterly, openrouter). * Opus 5.5 cost/task is an estimate.\nPanel 1 mixes AA v5.0.2 (Fable, Astra, Neon) and v5.0.1 (Carbon, Opus) snapshots. Panels 3–5 are pre-Neon by construction (no post-launch disclosure yet).", fontsize=7, color=TEXT2)
+    fig.text(0.01, 0.015, "Source: canonical dataset (aa_index_snapshots, benchmarks, adoption, alphabet_quarterly, openrouter). Panels 1–2 re-checked on AA model pages, 17 Dec (index v5.0.2).\nPanels 3–5 are pre-Neon by construction (no post-launch disclosure yet).", fontsize=7, color=TEXT2)
     save(fig, "fig01_executive_dashboard", OUT)
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ This chapter answers the report's central question item by item. Each section gi
 **Confidence: medium-high.**
 
 - **Lineage.** Neon is "adapted from" Carbon and scores at Carbon's level. It scored 61 on AA at launch against Carbon's 60, and 93.8% on ARC-AGI-2 against Carbon's 94.2% [S0102][S0796][S0795] [[corroborated]]. The generational leap came earlier, with Gemini 3.1 Pro, Argon and Carbon [S0259][S0794] [[confirmed]].
-- **Efficiency.** Neon's genuine advance is cost. At high effort it reaches Carbon's score for about half of Carbon's AA cost per task ($3.74, not re-checked in verification), measured at Carbon's post-1 December price [S0447] [[corroborated]]. Neon at xhigh against Carbon at high saves about 17% ($6.44 vs $7.76) [S0102][S0101] [[confirmed]].
+- **Efficiency.** Neon's genuine advance is cost. At high effort it reaches Carbon's score for about half of Carbon's AA cost per task ($3.74), measured at Carbon's post-1 December price [S0447][S0109] [[confirmed]]. Neon at xhigh against Carbon at high saves about 17% ($6.44 vs $7.76) [S0102][S0101] [[confirmed]].
 - **Gaps.** The gaps fall on the dimensions Google stresses. Coding leads depend on the harness [S0691] [[vendor claim]]. Computer use trails [S0146] [[estimate]]. No METR or ARC-AGI-3 result exists for Neon, and METR has measured no Gemini 4 model [S0468][S0097] [[confirmed]]. The safety determinations were carried forward from Argon [S0636] [[corroborated]].
 
 ## 14.2 Google's position in frontier AI competition

@@ -14,6 +14,7 @@ from collections import Counter, OrderedDict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEC = f"{ROOT}/report/sections"
 REG = {r["source_id"]: r for r in csv.DictReader(open(f"{ROOT}/data/source_registry.csv"))}
+REG.update({r["source_id"]: r for r in csv.DictReader(open(f"{ROOT}/data/source_registry_additions.csv"))})
 TAGS = ["confirmed", "corroborated", "vendor claim", "estimate", "inference", "disputed", "forecast"]
 TAGCLS = {"confirmed": "c", "corroborated": "co", "vendor claim": "vc", "estimate": "e", "inference": "i", "disputed": "d", "forecast": "f"}
 
@@ -56,11 +57,20 @@ def appendix_verification():
     for k, v in tiers.most_common(): t.append(f"| {k.replace('_', ' ')} | {v} | {D.get(k, '')} |")
     t += ["", "## A.6 Material corrections made during verification", "",
           "- **Neon pricing:** $3/$15 per 1M tokens is Neon's *list* price. The \"$2/$10 introductory, then $4/$20\" schedule applied to Argon and Carbon, not Neon.",
-          "- **Neon cost vs Carbon:** Google's −32% cost-per-task claim compares with Artificial Analysis's independent ≈−17% ($6.44 vs $7.76). No source was found for the \"50–80% lower than rivals\" lead in the brief.",
+          "- **Neon cost vs Carbon:** Google's −32% cost-per-task claim compares with Artificial Analysis's independent ≈−17% ($6.44 vs $7.76). Google's launch post does also claim roughly 50–80% lower cost per task than unnamed top competitors (high setting, Vals Index and Agent Arena); this is a vendor claim with unnamed comparators; on AA's index Neon high ($3.74) is only about 7% below GPT-6.2 Astra ($4.00) and about 39% below GPT-6.3 Astra ($6.13).",
           "- **AA index 61 → 62:** this reflects an index-version change (v5.0.1 → v5.0.2), not a re-test.",
           "- **Infrastructure:** TPU 8t/8i (April 2026) replaced stale \"no v8\" findings. Ironwood HBM bandwidth was corrected to 7.37 TB/s. 2026 capex guidance follows the path $175–185B → $180–190B → $195–205B.",
           "- **Financials:** Q3 2026 net income $26.17B; equity-investment loss ≈$8.7B (not ≈$8.2B, and not attributable to SpaceX alone without a filing). First negative-FCF quarter: Q2 2026 (−$5.85B) rather than Q3.",
           "- **\"Code red\":** no 2026 OpenAI \"code red\" was found. The documented one followed Gemini 3 (18 Nov 2025), which shares Neon's calendar date, so the two are easy to conflate.", ""]
+    P = list(csv.DictReader(open(f"{ROOT}/data/primary_source_verification_2026-12-17.csv")))
+    t += ["## A.7 Primary-source check (17 December 2026)", "",
+          "After network access to the primary hosts was opened, one agent per source fetched it directly (read-only GET requests) and checked the canonical data; a second agent independently re-fetched every contradicted or partial finding. Full results: `data/primary_source_verification_2026-12-17.csv`.", "",
+          "| Source | Confirmed | Partially | Contradicted | Not found | Unreachable |", "|---|---|---|---|---|---|"]
+    for src in dict.fromkeys(r["source"] for r in P):
+        c = Counter(r["status"] for r in P if r["source"] == src)
+        t.append(f"| {src} | {c['confirmed']} | {c['partially']} | {c['contradicted']} | {c['not_found']} | {c['unreachable']} |")
+    rc = Counter(r["recheck"] for r in P if r["recheck"])
+    t += ["", f"Re-check outcome: {rc['upheld']} discrepancies upheld and corrected in the report; {rc['not upheld']} not upheld (false alarms or already disclosed). SEC EDGAR rejected automated requests, LMArena now redirects to arena.ai (not on the allowed network) and abc.xyz returned HTTP 403 to a reachability test (no agent was assigned to it), so Alphabet financials and Arena scores remain sourced from secondary reporting.", ""]
     return "\n".join(t)
 
 def appendix_gaps():
@@ -82,7 +92,7 @@ def appendix_files():
             "| `dossiers/10–14` | Remediation and re-verification dossiers |",
             "| `data/*.csv` | Canonical verified dataset (11 files) + `DATASET_README.md`, `DATA_GAPS.md` |",
             "| `data/claim_verification_ledger.csv` | Claim-level ledger (442 claims) |",
-            "| `data/source_registry.csv` | Source registry (808 unique sources, tiered) |",
+            "| `data/source_registry.csv` | Source registry (808 unique sources, tiered) plus `data/source_registry_additions.csv` (sources added in the 17 Dec primary-source check) |",
             "| `data/workstream_results.json`, `remediation_results.json` | Raw structured agent outputs |",
             "| `models/scenario_model.py` | 2026E–2030 scenario model (assumptions A1–A7) |",
             "| `models/scenario_outputs.{csv,json}`, `sensitivity_fcf2030.csv` | Model outputs |",
@@ -144,7 +154,7 @@ def build(mode, only=None):
         k = '<div class="kpis">' + "".join(f'<div class="kpi"><div class="t">{t}</div><div class="v">{html.escape(v)}</div><div class="l">{html.escape(l)}</div></div>' for v, l, t in KPIS) + "</div>"
     text = text.replace("{{kpis}}", k)
     # references
-    refs = ["# References", "", "Numbered in order of first citation. Each source carries its registry ID and tier. The full registry of 808 sources consulted is in `data/source_registry.csv`.", ""]
+    refs = ["# References", "", "Numbered in order of first citation. Each source carries its registry ID and tier. The full registry of sources consulted is in `data/source_registry.csv` (808) and `data/source_registry_additions.csv` (added in the 17 Dec primary-source check).", ""]
     for sid, n in ref_no.items():
         r = REG[sid]
         title = (r["title"] or r["domain"]).replace("|", "-").strip()

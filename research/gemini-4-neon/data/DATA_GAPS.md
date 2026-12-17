@@ -8,6 +8,8 @@ The dossiers are in `../dossiers/`. Remediation dossiers 10–14 take precedence
 
 ---
 
+> **17 Dec primary-source check.** blog.google and Artificial Analysis were read directly on 17 Dec and several conflicts below were resolved (see `primary_source_verification_2026-12-17.csv`). SEC EDGAR, abc.xyz and LMArena (now arena.ai) still could not be read, so the financial and Arena gaps remain.
+
 ## 1. Conflicting values
 
 Each entry gives the value(s) used in the CSVs, then the competing value(s) and their sources.
@@ -17,9 +19,9 @@ Each entry gives the value(s) used in the CSVs, then the competing value(s) and 
 | # | Item | Value A (source) | Value B (source) | Treatment in CSVs |
 |---|---|---|---|---|
 | 1 | Neon AA Intelligence Index (xhigh) | 61, rank #3, AA v5.0.1 launch article, 2026-11-18 (artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain) | 62, AA v5.0.2 model and comparison pages, Dec 2026 (artificialanalysis.ai/models/gemini-4-neon; FourWeekMBA relay) | Both rows kept in `aa_index_snapshots.csv`. The change is version drift, not a re-test (RD-01) |
-| 2 | Neon current AA rank | About #3, or #4 if the tie with GPT-6.2 Astra (62) breaks against it (RD-05, inference) | "#2 globally" (AlphaSignal headline; this actually refers to the Vals Index) | Rank given as "3-4 (by distinct model)" |
-| 3 | Gemini 4 Hydrogen AA Index | 54 (dossiers 02/03, AA model page artificialanalysis.ai/models/gemini-4-hydrogen) | Not found in two remediation searches (RD-06) | Kept, marked `disputed` |
-| 4 | Gemini 4 Argon AA Index | 53 on the pre-v5 index (AA, 2026-09-30, confirmed) | About 50 implied on v5 (Carbon "9 points above"); 51 on an AA page of uncertain version; 52.6 "at launch" (dossier 03) | 53 marked `observed_confirmed`; 50 and 51 marked `estimate` |
+| 2 | Neon current AA rank | #3 among current models; #4 counting the deprecated GPT-6.2 Astra (62.19 vs 61.55 unrounded); #9 of 111 variants (AA pages, 17 Dec, resolved) | "#2 globally" (AlphaSignal headline; this actually refers to the Vals Index) | Rank given as "3 (current) / 4 (incl. deprecated) / 9 of 111 variants" |
+| 3 | Gemini 4 Hydrogen AA Index | 54 (xhigh; AA v5.0.2, 54.07, read directly 17 Dec) | Not found in two remediation searches (RD-06) | Resolved: 54 `observed_confirmed` |
+| 4 | Gemini 4 Argon AA Index | 53 on the pre-v5 index (AA, 2026-09-30, confirmed) | About 50 implied on v5 (Carbon "9 points above"); 51 on an AA page of uncertain version; 52.6 "at launch" (dossier 03) | 53 marked `observed_confirmed`; 51 now `observed_confirmed` (Argon high, AA v5.0.2, read directly 17 Dec); 50 stays `estimate` |
 | 5 | Neon cost per task vs Carbon | -32% (Google vendor claim, Neon high vs an unspecified Carbon baseline) | -17% (AA: $6.44 xhigh vs $7.76); about -29.6% (implied by Vals); about -60% (Silicon Report); "less than half" at Carbon's $4/$20 (Capital & Compute, single source) | Only AA's absolute $/task values are in the CSVs. The percentages are not stored |
 | 6 | Neon Vals Index | 70.87% (#2 of 42, launch, vals.ai model page) | 69.8% (v2.3 page, 11-18); 69.23% at $7.40 (11-25 leaderboard); 70.9% (aggregator, 12-05); 69.76% at $7.36 (12-15, dossier 02, **not re-found**) | 70.87% `observed_confirmed`; 69.8% and 69.23% `disputed`; 69.76% omitted |
 | 7 | Carbon Vals Index | 70.45% at $10.51 (vals.ai, 11-16; dossier 02) | 69.27% (#4, dossier 03) | 70.45% kept as `disputed`. They may be different index versions |
@@ -29,13 +31,13 @@ Each entry gives the value(s) used in the CSVs, then the competing value(s) and 
 | 11 | Neon Epoch ECI | 170, about #4 (epoch.ai, about 12-16) | 171.58, #2 (Epoch data of 12-06 via FourWeekMBA); 171.8 (Pydantic) | All kept with dates. ECI is refit as data arrives |
 | 12 | "ECI 171.8" for GPT-6.3 Astra | OpenAI's own "Epoch Capabilities Index v1.2" composite (system card) | Epoch's own ECI = 175 | Stored as separate benchmarks; do not mix them |
 | 13 | Neon Terminal-Bench 4.1 | 65.2% (Google table, vendor) | 63.64% (Vals, 12-10, mini-SWE-agent); 55.1% (TB 4.1-AA medium, OpenAI-attributed); 61.2% (OpenAI launch table / BenchLM, **not re-found**); 65.15% / 63.64% (llmleaderboard) | 65.2, 63.64 and 55.1 kept, each with its harness. 61.2 omitted |
-| 14 | GPT-6.3 Astra cost per AA task | $6.13 (AA article) | $5.88 (one AA model-page table) | $6.13 kept; $5.88 noted in the setting text |
+| 14 | GPT-6.3 Astra cost per AA task | $6.13 (AA article; also model page and leaderboard on 17 Dec) | $5.88 (one relayed AA table; not seen on AA's pages on 17 Dec) | $6.13 kept |
 | 15 | Neon AA time per task | 21 min (AA) | 23.4 min (US Tech Automations) | 21 kept; 23.4 noted |
-| 16 | Muse Wonder AA Index | 44 (current AA page) | 52 (v4.3.2 launch coverage); 43 (v5 blog) | 44 and 52 both `disputed` |
-| 17 | DeepSeek V4.1 Flash AA Index | 40 | 39 | 40 kept as `disputed` |
+| 16 | Muse Wonder AA Index | 44 (AA v5.0.2, 43.73, read directly 17 Dec) | 52 (v4.3.2 launch coverage); 43 (v5 blog) | 44 `observed_confirmed`; 52 stays `disputed` |
+| 17 | DeepSeek V4.1 Flash AA Index | 40 (September build) | 39 | 40 kept as `disputed` for the September build; the December 1214 build scores 41 on v5.0.2 (`observed_confirmed`, 17 Dec) |
 | 18 | ARC-AGI-2 Neon entry date | 2026-11-18 (arcprize.org/results) | About 2026-11-24 (ARC Prize X post) | 2026-11-18 used |
 | 19 | Neon Arena WebDev | 1765 (#5) | 1759 (#7, other tracker) | 1765 kept as `disputed` |
-| 20 | Neon AA Coding Agent Index | 59 (Google launch citing AA) | 58.64 (tie with Fable 5.2 at 58.47; not re-found) | 59 kept |
+| 20 | Neon AA Coding Agent Index | 59 (Google launch: "58.6", #1; AA data 0.5864, 17 Dec) | 58.64 (tie with Fable 5.2 at 58.47) | 59 kept; 58.64 now consistent with AA's own data |
 
 ### Adoption, usage and OpenRouter
 

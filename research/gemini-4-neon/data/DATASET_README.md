@@ -275,3 +275,7 @@ Notes:
 
 ## Known issue: claim_ref numbering for remediation dossier 13 (RD-xx)
 The canonical CSVs' `claim_ref` values for RD-xx items (benchmarks.csv, aa_index_snapshots.csv, pricing.csv, openrouter.csv) are offset from the RD numbering in `claim_verification_ledger.csv` for some rows. For example, the CSV uses RD-13 for Arena 1549 where the ledger has RD-12. The values and source URLs in the CSVs are unaffected. When tracing an RD reference, match on the claim text in the ledger, not the id alone. The report chapters cite ledger ids.
+
+## Primary-source check (17 Dec 2026)
+
+`primary_source_verification_2026-12-17.csv` records one row per check made directly against blog.google, artificialanalysis.ai, www.sec.gov and lmarena.ai. Columns: source, claim, report value, primary value, status, re-check outcome, URL, excerpt. `primary_source_verification_raw.json` holds the full agent output, including the recommended fixes. Rows corrected as a result carry `claim_ref` `PV-AA`, or have their `status` and `source_url` updated in place: `benchmarks.csv`, `aa_index_snapshots.csv` and `infrastructure.csv`. Sources first cited in this check are in `source_registry_additions.csv` (S0809–S0813; the AA leaderboard re-read on 17 Dec is cited as the existing S0106).
