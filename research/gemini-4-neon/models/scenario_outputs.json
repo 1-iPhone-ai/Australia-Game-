@@ -1,0 +1,330 @@
+{
+ "meta": {
+  "fy2025_actual": {
+   "search": 224.56,
+   "youtube": 40.379999999999995,
+   "cloud": 58.78,
+   "other": 79.09,
+   "total": 402.81
+  },
+  "q4_2026_estimate": {
+   "search": 70.59159893992933,
+   "youtube": 12.455555555555557,
+   "cloud": 35.74934210526316,
+   "other": 23.794066042385403,
+   "total": 142.59056264313344
+  },
+  "fy2026_estimate": {
+   "search": 257.6115989399293,
+   "youtube": 44.61555555555556,
+   "cloud": 111.27934210526317,
+   "other": 86.36406604238539,
+   "total": 499.87056264313344
+  },
+  "ocf_margin_ytd2026": 0.35596730855351544,
+  "capex_2026_assumed": 200.0,
+  "base_fcf_2030": 51.18907775608818,
+  "sensitivity_base_fcf_2030": [
+   {
+    "driver": "Capex \u00b115%",
+    "low": -45.0,
+    "high": 45.0
+   },
+   {
+    "driver": "Cloud growth \u00b110pp/yr",
+    "low": -39.40392601599996,
+    "high": 49.04178532399999
+   },
+   {
+    "driver": "OCF margin \u00b13pp",
+    "low": -27.725453507059626,
+    "high": 27.725453507059626
+   },
+   {
+    "driver": "Search growth \u00b13pp/yr",
+    "low": -13.992216038635263,
+    "high": 15.214101238870512
+   },
+   {
+    "driver": "YouTube & Other growth \u00b14pp/yr",
+    "low": -9.75911305384244,
+    "high": 10.894748705710185
+   }
+  ],
+  "assumptions": {
+   "A1": "Q4 2026 segment revenue grows YoY at each segment's Q3 2026 YoY rate.",
+   "A2": "2026 capex = $200B midpoint of $195-205B guidance.",
+   "A3": "OCF margin 2026E = 2026 YTD OCF / revenue (OCF = reported FCF + capex).",
+   "A4": "2027 capex: guidance is only 'significantly higher'; BofA ~$300B and Wedbush ~$315B are analyst estimates near the base/accelerated paths.",
+   "A7": "OCF margin (operating cash flow / revenue) excludes capex and depreciation: 2024 ~36%, 2026 YTD 35.6%. Scenario paths 32% / 36-38% / 38-41%.",
+   "A5": "Cloud 2027 growth anchored to backlog: $560.8B RPO with just over 55% expected within 24 months (~$154B/yr average), which supports ~$160-200B 2027 Cloud revenue.",
+   "A6": "'Other' is a residual (total minus Search, YouTube ads, Cloud): subscriptions, platforms & devices, network, Other Bets, hedging."
+  }
+ },
+ "scenarios": {
+  "conservative": {
+   "rows": [
+    {
+     "year": 2025,
+     "search": 224.56,
+     "youtube": 40.379999999999995,
+     "cloud": 58.78,
+     "other": 79.09,
+     "total": 402.81,
+     "capex": 91.4,
+     "ocf": null,
+     "fcf": null,
+     "kind": "actual"
+    },
+    {
+     "year": 2026,
+     "search": 257.6115989399293,
+     "youtube": 44.61555555555556,
+     "cloud": 111.27934210526317,
+     "other": 86.36406604238539,
+     "total": 499.87056264313344,
+     "capex": 200.0,
+     "ocf": 177.93757880920765,
+     "fcf": -22.06242119079235,
+     "kind": "estimate"
+    },
+    {
+     "year": 2027,
+     "search": 267.9160628975265,
+     "youtube": 47.2924888888889,
+     "cloud": 161.3550460526316,
+     "other": 90.68226934450466,
+     "total": 567.2458671835517,
+     "capex": 230,
+     "ocf": 187.19113617057207,
+     "fcf": -42.808863829427935,
+     "kind": "forecast"
+    },
+    {
+     "year": 2028,
+     "search": 273.27438415547704,
+     "youtube": 50.13003822222223,
+     "cloud": 201.69380756578948,
+     "other": 95.2163828117299,
+     "total": 620.3146127552186,
+     "capex": 210,
+     "ocf": 198.50067608166995,
+     "fcf": -11.499323918330049,
+     "kind": "forecast"
+    },
+    {
+     "year": 2029,
+     "search": 273.27438415547704,
+     "youtube": 53.13784051555557,
+     "cloud": 237.99869292763157,
+     "other": 99.9772019523164,
+     "total": 664.3881195509806,
+     "capex": 200,
+     "ocf": 212.6041982563138,
+     "fcf": 12.604198256313794,
+     "kind": "forecast"
+    },
+    {
+     "year": 2030,
+     "search": 270.54164031392224,
+     "youtube": 56.3261109464889,
+     "cloud": 273.6984968667763,
+     "other": 104.97606204993222,
+     "total": 705.5423101771197,
+     "capex": 200,
+     "ocf": 225.7735392566783,
+     "fcf": 25.773539256678305,
+     "kind": "forecast"
+    }
+   ],
+   "cum_capex_26_30": 1040.0,
+   "cum_fcf_26_30": -37.992871425558235,
+   "rev_2030": 705.5423101771197,
+   "cloud_2030": 273.6984968667763,
+   "search_2030": 270.54164031392224,
+   "fcf_2030": 25.773539256678305,
+   "capex_intensity_2030": 0.283469888502919,
+   "incremental_rev_2030_vs_2025_per_capex_dollar": 0.29108875978569204,
+   "gemini_mau_2030_bn": 1.3,
+   "ai_mode_share_2030": "15-25%",
+   "aa_rank": "#3-5 (follower)",
+   "desc": "AI answers cannibalise query monetisation; model leadership rotates away; Cloud growth normalises fast as backlog conversion slows; capex cut back to ~$200B under investor pressure."
+  },
+  "base": {
+   "rows": [
+    {
+     "year": 2025,
+     "search": 224.56,
+     "youtube": 40.379999999999995,
+     "cloud": 58.78,
+     "other": 79.09,
+     "total": 402.81,
+     "capex": 91.4,
+     "ocf": null,
+     "fcf": null,
+     "kind": "actual"
+    },
+    {
+     "year": 2026,
+     "search": 257.6115989399293,
+     "youtube": 44.61555555555556,
+     "cloud": 111.27934210526317,
+     "other": 86.36406604238539,
+     "total": 499.87056264313344,
+     "capex": 200.0,
+     "ocf": 177.93757880920765,
+     "fcf": -22.06242119079235,
+     "kind": "estimate"
+    },
+    {
+     "year": 2027,
+     "search": 280.796642844523,
+     "youtube": 48.630955555555566,
+     "cloud": 178.0469473684211,
+     "other": 94.13683198620008,
+     "total": 601.6113777546997,
+     "capex": 280,
+     "ocf": 216.58009599169188,
+     "fcf": -63.41990400830812,
+     "kind": "forecast"
+    },
+    {
+     "year": 2028,
+     "search": 303.26037427208485,
+     "youtube": 53.00774155555557,
+     "cloud": 249.2657263157895,
+     "other": 102.60914686495809,
+     "total": 708.142989008388,
+     "capex": 300,
+     "ocf": 262.0129059331035,
+     "fcf": -37.987094066896475,
+     "kind": "forecast"
+    },
+    {
+     "year": 2029,
+     "search": 324.4886004711308,
+     "youtube": 57.778438295555574,
+     "cloud": 324.04544421052634,
+     "other": 111.84397008280433,
+     "total": 818.156453060017,
+     "capex": 300,
+     "ocf": 310.8994521628065,
+     "fcf": 10.899452162806483,
+     "kind": "forecast"
+    },
+    {
+     "year": 2030,
+     "search": 343.95791649939866,
+     "youtube": 62.97849774215558,
+     "cloud": 395.33544193684213,
+     "other": 121.90992739025673,
+     "total": 924.1817835686531,
+     "capex": 300,
+     "ocf": 351.1890777560882,
+     "fcf": 51.18907775608818,
+     "kind": "forecast"
+    }
+   ],
+   "cum_capex_26_30": 1380.0,
+   "cum_fcf_26_30": -61.38088934710228,
+   "rev_2030": 924.1817835686531,
+   "cloud_2030": 395.33544193684213,
+   "search_2030": 343.95791649939866,
+   "fcf_2030": 51.18907775608818,
+   "capex_intensity_2030": 0.32461146208874003,
+   "incremental_rev_2030_vs_2025_per_capex_dollar": 0.37780564026714,
+   "gemini_mau_2030_bn": 1.8,
+   "ai_mode_share_2030": "30-45%",
+   "aa_rank": "#1-3 (co-leader, rotating)",
+   "desc": "Search grows high-single-digit as AI Mode monetisation closes part of the gap; Gemini 4 family keeps Google within ~1 model-cycle of the frontier; Cloud converts its $560.8B backlog; capex rises ~40% in 2027 then plateaus at ~$300B."
+  },
+  "accelerated": {
+   "rows": [
+    {
+     "year": 2025,
+     "search": 224.56,
+     "youtube": 40.379999999999995,
+     "cloud": 58.78,
+     "other": 79.09,
+     "total": 402.81,
+     "capex": 91.4,
+     "ocf": null,
+     "fcf": null,
+     "kind": "actual"
+    },
+    {
+     "year": 2026,
+     "search": 257.6115989399293,
+     "youtube": 44.61555555555556,
+     "cloud": 111.27934210526317,
+     "other": 86.36406604238539,
+     "total": 499.87056264313344,
+     "capex": 200.0,
+     "ocf": 177.93757880920765,
+     "fcf": -22.06242119079235,
+     "kind": "estimate"
+    },
+    {
+     "year": 2027,
+     "search": 288.52499081272083,
+     "youtube": 49.96942222222223,
+     "cloud": 200.3028157894737,
+     "other": 97.59139462789548,
+     "total": 636.3886234523122,
+     "capex": 320,
+     "ocf": 241.82767691187865,
+     "fcf": -78.17232308812135,
+     "kind": "forecast"
+    },
+    {
+     "year": 2028,
+     "search": 320.26273980212017,
+     "youtube": 55.9657528888889,
+     "cloud": 300.45422368421055,
+     "other": 110.27827592952188,
+     "total": 786.9609923047415,
+     "capex": 360,
+     "ocf": 314.7843969218966,
+     "fcf": -45.21560307810341,
+     "kind": "forecast"
+    },
+    {
+     "year": 2029,
+     "search": 352.28901378233223,
+     "youtube": 62.681643235555576,
+     "cloud": 414.6268286842105,
+     "other": 124.61445180035972,
+     "total": 954.211937502458,
+     "capex": 390,
+     "ocf": 391.22689437600775,
+     "fcf": 1.226894376007749,
+     "kind": "forecast"
+    },
+    {
+     "year": 2030,
+     "search": 383.99502502274214,
+     "youtube": 70.20344042382226,
+     "cloud": 530.7223407157895,
+     "other": 140.81433053440648,
+     "total": 1125.7351366967605,
+     "capex": 410,
+     "ocf": 461.5514060456718,
+     "fcf": 51.5514060456718,
+     "kind": "forecast"
+    }
+   ],
+   "cum_capex_26_30": 1680.0,
+   "cum_fcf_26_30": -92.67204693533756,
+   "rev_2030": 1125.7351366967605,
+   "cloud_2030": 530.7223407157895,
+   "search_2030": 383.99502502274214,
+   "fcf_2030": 51.5514060456718,
+   "capex_intensity_2030": 0.3642064519750722,
+   "incremental_rev_2030_vs_2025_per_capex_dollar": 0.43031258136711936,
+   "gemini_mau_2030_bn": 2.5,
+   "ai_mode_share_2030": "50-70%",
+   "aa_rank": "#1 (sustained leader)",
+   "desc": "Google sustains frontier leadership plus a structural cost-per-task advantage; agentic commerce/ads monetise AI Mode at or above classic Search; TPU external sales scale; Cloud becomes the largest hyperscaler AI platform."
+  }
+ }
+}

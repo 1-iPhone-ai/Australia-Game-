@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="755.97324pt" height="443.943477pt" viewBox="0 0 755.97324 443.943477" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-17T09:34:11.619474</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 443.943477 
+L 755.97324 443.943477 
+L 755.97324 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 109.08 365.05775 
+L 722.88 365.05775 
+L 722.88 54.59375 
+L 109.08 54.59375 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 109.08 291.526803 
+L 722.88 291.526803 
+" clip-path="url(#pbecd5f8a5e)" style="fill: none; stroke: #e6e6e6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 109.08 209.82575 
+L 722.88 209.82575 
+" clip-path="url(#pbecd5f8a5e)" style="fill: none; stroke: #e6e6e6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 109.08 128.124697 
+L 722.88 128.124697 
+" clip-path="url(#pbecd5f8a5e)" style="fill: none; stroke: #e6e6e6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 561.883279 365.05775 
+L 561.883279 54.59375 
+" clip-path="url(#pbecd5f8a5e)" style="fill: none; stroke: #257de0; stroke-opacity: 0.35; stroke-linecap: square"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_5"/>
+     <g id="text_1">
+      <text style="font-size: 9.5px; font-family: 'Inter'; text-anchor: middle; fill: #666666" x="169.45377" y="377.760875" transform="rotate(-0 169.45377 377.760875)">1 Sep</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_6"/>
+     <g id="text_2">
+      <text style="font-size: 9.5px; font-family: 'Inter'; text-anchor: middle; fill: #666666" x="320.388197" y="377.760875" transform="rotate(-0 320.388197 377.760875)">1 Oct</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_7"/>
+     <g id="text_3">
+      <text style="font-size: 9.5px; font-family: 'Inter'; text-anchor: middle; fill: #666666" x="476.35377" y="377.760875" transform="rotate(-0 476.35377 377.760875)">1 Nov</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 9.5px; font-family: 'Inter'; text-anchor: middle; fill: #666666" x="627.288197" y="377.760875" transform="rotate(-0 627.288197 377.760875)">1 Dec</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9"/>
+     <g id="text_5">
+      <text style="font-size: 9.5px; font-family: 'Inter'; fill: #666666" transform="translate(692.9198 377.760875)">17 Dec</text>
+      <text style="font-size: 9.5px; font-family: 'Inter'; fill: #666666" transform="translate(691.166011 389.255504)">(cutoff)</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="patch_3">
+    <path d="M 109.08 365.05775 
+L 722.88 365.05775 
+" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Inter'; text-anchor: end; fill: #191919" x="149.32918" y="295.164498" transform="rotate(-0 149.32918 295.164498)">Google</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Inter'; text-anchor: end; fill: #191919" x="149.32918" y="213.463445" transform="rotate(-0 149.32918 213.463445)">OpenAI</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Inter'; text-anchor: end; fill: #191919" x="149.32918" y="131.762393" transform="rotate(-0 149.32918 131.762393)">Anthropic</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m28889a35e9" d="M 0 2.915476 
+C 0.773193 2.915476 1.514823 2.608283 2.061553 2.061553 
+C 2.608283 1.514823 2.915476 0.773193 2.915476 0 
+C 2.915476 -0.773193 2.608283 -1.514823 2.061553 -2.061553 
+C 1.514823 -2.608283 0.773193 -2.915476 0 -2.915476 
+C -0.773193 -2.915476 -1.514823 -2.608283 -2.061553 -2.061553 
+C -2.608283 -1.514823 -2.915476 -0.773193 -2.915476 0 
+C -2.915476 0.773193 -2.608283 1.514823 -2.061553 2.061553 
+C -1.514823 2.608283 -0.773193 2.915476 0 2.915476 
+z
+" style="stroke: #ffffff; stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#pbecd5f8a5e)">
+     <use xlink:href="#m28889a35e9" x="184.547213" y="209.82575" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="patch_4">
+    <path d="M 184.547213 196.395511 
+Q 184.547213 202.112215 184.547213 207.82892 
+" style="fill: none; stroke: #b8b8b8; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(163.663838 181.944694)">GPT-6 Astra</text>
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(172.325213 190.656413)">04 Sep</text>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="m0e9f1116c5" d="M 0 2.915476 
+C 0.773193 2.915476 1.514823 2.608283 2.061553 2.061553 
+C 2.608283 1.514823 2.915476 0.773193 2.915476 0 
+C 2.915476 -0.773193 2.608283 -1.514823 2.061553 -2.061553 
+C 1.514823 -2.608283 0.773193 -2.915476 0 -2.915476 
+C -0.773193 -2.915476 -1.514823 -2.608283 -2.061553 -2.061553 
+C -2.608283 -1.514823 -2.915476 -0.773193 -2.915476 0 
+C -2.915476 0.773193 -2.608283 1.514823 -2.061553 2.061553 
+C -1.514823 2.608283 -0.773193 2.915476 0 2.915476 
+z
+" style="stroke: #ffffff; stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#pbecd5f8a5e)">
+     <use xlink:href="#m0e9f1116c5" x="275.107869" y="128.124697" style="fill: #00b894; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="patch_5">
+    <path d="M 275.107869 114.694458 
+Q 275.107869 120.411163 275.107869 126.127867 
+" style="fill: none; stroke: #b8b8b8; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(259.842744 100.243642)">Opus 5.5</text>
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(263.091744 108.955361)">22 Sep</text>
+   </g>
+   <g id="PathCollection_3">
+    <defs>
+     <path id="m5dfe57df3d" d="M 0 2.915476 
+C 0.773193 2.915476 1.514823 2.608283 2.061553 2.061553 
+C 2.608283 1.514823 2.915476 0.773193 2.915476 0 
+C 2.915476 -0.773193 2.608283 -1.514823 2.061553 -2.061553 
+C 1.514823 -2.608283 0.773193 -2.915476 0 -2.915476 
+C -0.773193 -2.915476 -1.514823 -2.608283 -2.061553 -2.061553 
+C -2.608283 -1.514823 -2.915476 -0.773193 -2.915476 0 
+C -2.915476 0.773193 -2.608283 1.514823 -2.061553 2.061553 
+C -1.514823 2.608283 -0.773193 2.915476 0 2.915476 
+z
+" style="stroke: #ffffff; stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#pbecd5f8a5e)">
+     <use xlink:href="#m5dfe57df3d" x="315.357049" y="291.526803" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="patch_6">
+    <path d="M 315.357049 278.096563 
+Q 315.357049 283.813268 315.357049 289.529973 
+" style="fill: none; stroke: #b8b8b8; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(285.022549 263.645747)">Argon announced</text>
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(303.236862 272.357466)">30 Sep</text>
+   </g>
+   <g id="PathCollection_4">
+    <g clip-path="url(#pbecd5f8a5e)">
+     <use xlink:href="#m5dfe57df3d" x="380.761967" y="291.526803" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="patch_7">
+    <path d="M 374.40401 313.20871 
+Q 377.301646 303.327191 380.199282 293.445673 
+" style="fill: none; stroke: #b8b8b8; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(354.325297 324.104526)">Argon GA</text>
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(360.012172 332.816245)">13 Oct</text>
+   </g>
+   <g id="PathCollection_5">
+    <g clip-path="url(#pbecd5f8a5e)">
+     <use xlink:href="#m5dfe57df3d" x="456.22918" y="291.526803" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="patch_8">
+    <path d="M 425.970813 273.837586 
+Q 440.23753 282.177991 454.504247 290.518396 
+" style="fill: none; stroke: #b8b8b8; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(373.303392 260.377705)">Carbon announced</text>
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(394.49558 269.089424)">28 Oct</text>
+   </g>
+   <g id="PathCollection_6">
+    <g clip-path="url(#pbecd5f8a5e)">
+     <use xlink:href="#m5dfe57df3d" x="456.22918" y="291.526803" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="patch_9">
+    <path d="M 436.786963 313.627421 
+Q 445.847103 303.328457 454.907242 293.029494 
+" style="fill: none; stroke: #b8b8b8; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(408.662733 324.104526)">Q3 results</text>
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(414.62017 332.816245)">28 Oct</text>
+   </g>
+   <g id="PathCollection_7">
+    <g clip-path="url(#pbecd5f8a5e)">
+     <use xlink:href="#m5dfe57df3d" x="461.260328" y="291.526803" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="patch_10">
+    <path d="M 476.389839 253.445027 
+Q 469.193995 271.557346 461.99815 289.669665 
+" style="fill: none; stroke: #b8b8b8; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(454.704418 239.135431)">GOOGL −12.6%</text>
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(469.957168 247.84715)">29 Oct</text>
+   </g>
+   <g id="PathCollection_8">
+    <g clip-path="url(#pbecd5f8a5e)">
+     <use xlink:href="#m0e9f1116c5" x="516.602951" y="128.124697" style="fill: #00b894; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="patch_11">
+    <path d="M 505.946049 114.280061 
+Q 510.664382 120.40976 515.382715 126.539459 
+" style="fill: none; stroke: #b8b8b8; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(480.907236 100.243642)">Fable 5.2</text>
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(484.137673 108.955361)">09 Nov</text>
+   </g>
+   <g id="PathCollection_9">
+    <g clip-path="url(#pbecd5f8a5e)">
+     <use xlink:href="#m5dfe57df3d" x="521.634098" y="291.526803" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="patch_12">
+    <path d="M 510.442677 276.079069 
+Q 515.452314 282.993966 520.46195 289.908864 
+" style="fill: none; stroke: #b8b8b8; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(482.855321 262.011726)">Carbon GA</text>
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(489.937196 270.723445)">10 Nov</text>
+   </g>
+   <g id="PathCollection_10">
+    <g clip-path="url(#pbecd5f8a5e)">
+     <use xlink:href="#m5dfe57df3d" x="531.696393" y="291.526803" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="patch_13">
+    <path d="M 538.05435 313.20871 
+Q 535.156715 303.327191 532.259079 293.445673 
+" style="fill: none; stroke: #b8b8b8; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(525.020939 324.104526)">Hydrogen</text>
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(530.262314 332.816245)">12 Nov</text>
+   </g>
+   <g id="PathCollection_11">
+    <g clip-path="url(#pbecd5f8a5e)">
+     <use xlink:href="#m28889a35e9" x="556.852131" y="209.82575" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="patch_14">
+    <path d="M 556.852131 196.395511 
+Q 556.852131 202.112215 556.852131 207.82892 
+" style="fill: none; stroke: #b8b8b8; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(524.195069 181.944694)">GPT-6.2 Astra / Sol</text>
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(545.513819 190.656413)">17 Nov</text>
+   </g>
+   <g id="PathCollection_12">
+    <defs>
+     <path id="me658e871ce" d="M 0 4.743416 
+C 1.257969 4.743416 2.464584 4.24362 3.354102 3.354102 
+C 4.24362 2.464584 4.743416 1.257969 4.743416 0 
+C 4.743416 -1.257969 4.24362 -2.464584 3.354102 -3.354102 
+C 2.464584 -4.24362 1.257969 -4.743416 0 -4.743416 
+C -1.257969 -4.743416 -2.464584 -4.24362 -3.354102 -3.354102 
+C -4.24362 -2.464584 -4.743416 -1.257969 -4.743416 0 
+C -4.743416 1.257969 -4.24362 2.464584 -3.354102 3.354102 
+C -2.464584 4.24362 -1.257969 4.743416 0 4.743416 
+z
+" style="stroke: #ffffff; stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#pbecd5f8a5e)">
+     <use xlink:href="#me658e871ce" x="561.883279" y="291.526803" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="patch_15">
+    <path d="M 561.883279 248.009647 
+Q 561.883279 268.768212 561.883279 289.526777 
+" style="fill: none; stroke: #b8b8b8; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter'; fill: #191919" transform="translate(532.233279 232.406378)">NEON LAUNCH</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter'; fill: #191919" transform="translate(548.779529 242.086066)">18 Nov</text>
+   </g>
+   <g id="PathCollection_13">
+    <g clip-path="url(#pbecd5f8a5e)">
+     <use xlink:href="#m0e9f1116c5" x="561.883279" y="128.124697" style="fill: #00b894; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="patch_16">
+    <path d="M 567.104436 114.558837 
+Q 564.852684 120.409446 562.600933 126.260054 
+" style="fill: none; stroke: #b8b8b8; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(554.066511 100.243642)">IPO priced</text>
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(560.417699 108.955361)">18 Nov</text>
+   </g>
+   <g id="PathCollection_14">
+    <g clip-path="url(#pbecd5f8a5e)">
+     <use xlink:href="#m0e9f1116c5" x="566.914426" y="128.124697" style="fill: #00b894; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="patch_17">
+    <path d="M 584.675842 145.430408 
+Q 576.511705 137.475738 568.347568 129.521069 
+" style="fill: none; stroke: #b8b8b8; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(569.465124 155.800358)">ANT +17% day 1</text>
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(585.567811 164.512076)">19 Nov</text>
+   </g>
+   <g id="PathCollection_15">
+    <g clip-path="url(#pbecd5f8a5e)">
+     <use xlink:href="#m5dfe57df3d" x="617.225902" y="291.526803" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="patch_18">
+    <path d="M 617.225902 274.82899 
+Q 617.225902 282.177088 617.225902 289.525185 
+" style="fill: none; stroke: #b8b8b8; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(549.440714 260.377705)">OpenRouter: Google &gt; Anthropic (1 day)</text>
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(604.961152 269.089424)">29 Nov</text>
+   </g>
+   <g id="PathCollection_16">
+    <g clip-path="url(#pbecd5f8a5e)">
+     <use xlink:href="#m5dfe57df3d" x="627.288197" y="291.526803" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="patch_19">
+    <path d="M 617.710705 313.300912 
+Q 622.096687 303.329529 626.482668 293.358146 
+" style="fill: none; stroke: #b8b8b8; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(569.903754 324.104526)">Argon/Carbon → $4/$20</text>
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(600.693317 332.816245)">01 Dec</text>
+   </g>
+   <g id="PathCollection_17">
+    <g clip-path="url(#pbecd5f8a5e)">
+     <use xlink:href="#m5dfe57df3d" x="667.537377" y="291.526803" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="patch_20">
+    <path d="M 686.850188 332.924865 
+Q 677.616368 313.131669 668.382548 293.338473 
+" style="fill: none; stroke: #b8b8b8; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(647.41299 343.712779)">Workspace agent on Neon</text>
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(680.423302 352.424497)">09 Dec</text>
+   </g>
+   <g id="PathCollection_18">
+    <g clip-path="url(#pbecd5f8a5e)">
+     <use xlink:href="#m28889a35e9" x="677.599672" y="209.82575" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="patch_21">
+    <path d="M 677.599672 196.395511 
+Q 677.599672 202.112215 677.599672 207.82892 
+" style="fill: none; stroke: #b8b8b8; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(653.673735 181.944694)">GPT-6.3 Astra</text>
+    <text style="font-size: 7.2px; font-family: 'Inter'; fill: #191919" transform="translate(666.905422 190.656413)">11 Dec</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 8.5px; font-family: 'Inter'; text-anchor: start; fill: #666666" x="109.08" y="46.334177" transform="rotate(-0 109.08 46.334177)">High-significance model releases, rollouts and market events (canonical release_timeline.csv). Vertical rule = Neon launch, 18 Nov 2026.</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="109.08" y="30.59375" transform="rotate(-0 109.08 30.59375)">Frontier release race, Sep–Dec 2026: four Gemini 4 models in seven weeks</text>
+   </g>
+  </g>
+  <g id="text_29">
+   <text style="font-size: 7px; font-family: 'Inter'; text-anchor: start; fill: #666666" x="18" y="424.255" transform="rotate(-0 18 424.255)">Source: canonical dataset release_timeline.csv (observed_confirmed / observed_corroborated events; vendor-claim and estimate events excluded).</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pbecd5f8a5e">
+   <rect x="109.08" y="54.59375" width="613.8" height="310.464"/>
+  </clipPath>
+ </defs>
+</svg>

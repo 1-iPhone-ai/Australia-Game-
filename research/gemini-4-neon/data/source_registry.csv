@@ -1,0 +1,809 @@
+source_id,domain,tier,title,publisher,date,workstreams,url
+S0001,247wallst.com,secondary,,,,RA,https://247wallst.com/investing/2026/05/05/a-bigger-2027-capex-wave-may-be-coming-and-googles-hint-could-be-the-first-real-tell-from-the-hyperscalers/
+S0002,247wallst.com,secondary,,,,RE,https://247wallst.com/investing/2026/10/01/alphabet-slips-after-gemini-4-argon-launch-as-tech-sector-rises-microsoft-holds-steady-amazon-dips/
+S0003,9to5google.com,primary,,,,RE,https://9to5google.com/2024/04/25/alphabet-q1-2024-earnings/
+S0004,9to5google.com,primary,,,,RE,https://9to5google.com/2024/07/23/alphabet-q2-2024-earnings/
+S0005,9to5google.com,primary,,,,RE,https://9to5google.com/2024/10/29/alphabet-q3-2024-earnings/
+S0006,9to5google.com,primary,,,,RE,https://9to5google.com/2025/02/04/alphabet-q4-2024-earnings/
+S0007,9to5google.com,primary,,,,RE,https://9to5google.com/2025/04/24/alphabet-q1-2025-earnings/
+S0008,9to5google.com,primary,,,,RE,https://9to5google.com/2025/07/23/alphabet-q2-2025-earnings/
+S0009,9to5google.com,primary,Gemini app 650 million users,9to5Google,2025-10-29,ADO;RC,https://9to5google.com/2025/10/29/gemini-app-650-million-users/
+S0010,9to5google.com,primary,,,,RE,https://9to5google.com/2026/02/04/alphabet-q4-2025-earnings/
+S0011,9to5google.com,primary,,,,RB,https://9to5google.com/2026/06/08/google-ai-plus-price-drop/
+S0012,9to5google.com,primary,,,,RB,https://9to5google.com/2026/08/05/demis-hassabis-deepmind/
+S0013,9to5google.com,primary,,,,RC,https://9to5google.com/2026/08/11/gemini-app-1-billion/
+S0014,9to5google.com,primary,,,,RA;RB;RC;RE,https://9to5google.com/2026/10/28/alphabet-q3-2026-earnings/
+S0015,9to5google.com,primary,"Gemini 4 Carbon rolling out to Gemini app for AI Ultra, Argon remains",9to5Google,2026-11-10,ECO;REL,https://9to5google.com/2026/11/10/gemini-app-4-carbon/
+S0016,9to5google.com,primary,"Google announces Gemini 4 Hydrogen, rolling out to Gemini app",9to5Google,2026-11-12,ECO,https://9to5google.com/2026/11/12/gemini-4-hydrogen-launch/
+S0017,9to5google.com,primary,"Google launches Gemini 4 Neon with Carbon quality at Flash speeds, live for AI Pro",9to5Google,2026-11-18,ADO;CMP;ECO;REL;STR,https://9to5google.com/2026/11/18/gemini-4-neon-announcement/
+S0018,9to5google.com,primary,Gemini 4 Live,9to5Google,2026-12-02,REL,https://9to5google.com/2026/12/02/gemini-4-live/
+S0019,9to5google.com,primary,"Gemini 4 Neon pushes usage to 'all time highs,' Sundar Pichai says",9to5Google,2026-12-04,ADO;ECO;IND;RD;REL;STR,https://9to5google.com/2026/12/04/gemini-4-neon-pushes-usage-to-all-time-highs-sundar-pichai-says/
+S0020,9to5google.com,primary,Gemini 4 Neon now available for AI Mode in Google Search,9to5Google,2026-12-04,TEC,https://9to5google.com/2026/12/04/gemini-4-neon/
+S0021,9to5google.com,primary,Gemini 4 Neon is a hit as the AI era spawns harrowing potential security threats,9to5Google,2026-12-06,IND,https://9to5google.com/2026/12/06/gemini-4-neon-is-a-hit-as-the-ai-era-spawns-harrowing-new-security-threats/
+S0022,9to5mac.com,secondary,,,,RB,https://9to5mac.com/2026/01/12/apples-new-google-gemini-deal-sounds-bigger-better-than-expected/
+S0023,9to5mac.com,secondary,,,,RC,https://9to5mac.com/2026/09/22/anthropic-upgrades-claude-with-new-opus-5-5-model-details-here/
+S0024,9to5mac.com,secondary,OpenAI announces GPT-6.3 Astra: What's new,9to5Mac,2026-12-11,IND,https://9to5mac.com/2026/12/11/openai-gpt-6-3-astra-announcement/
+S0025,abc.xyz,primary,,,,RE,https://abc.xyz/2024-q3-earnings-call/
+S0026,abc.xyz,primary,"Alphabet Investor Relations (10-K 2024, quarterly earnings 2024-2025)",Alphabet,2024-2026,INF,https://abc.xyz/investor/
+S0027,abc.xyz,primary,,,,RE,https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-Date-of-Fourth-Quarter-and-Fiscal-Year-2025-Financial-Results-Conference-Call-2026-_PQVrgzUKX/default.aspx
+S0028,abcnews.com,secondary,,,,RE,https://abcnews.com/Business/wireStory/googles-q2-earnings-11211b-beat-wall-streets-expectations-134997984
+S0029,about.fb.com,secondary,,,,RC,https://about.fb.com/news/2026/04/introducing-muse-spark/
+S0030,about.fb.com,secondary,Introducing Muse Wonder and Muse Wonder Full,Meta,2026-10-12,CMP;STR,https://about.fb.com/news/2026/10/introducing-muse-wonder-models/
+S0031,adexchanger.com,secondary,,,,RB,https://www.adexchanger.com/platforms/the-court-just-unsealed-judge-brinkemas-remedies-decision-in-the-google-ad-tech-antitrust-case-heres-your-tldr/
+S0032,af.net,secondary,Gemini 4 Hydrogen matches Neon at 43/43 on Plotly benchmark for $6.36,AF.NET,2026-11,TEC,https://af.net/realtime/gemini-4-hydrogen-matches-neon-at-43-43-on-plotly-benchmark-for-6-36/
+S0033,af.net,independent_eval,,,,RD,https://af.net/realtime/google-gemini-4-carbon-leads-lmarena-text-leaderboard-with-1528-score/
+S0034,af.net,secondary,,,,IND,https://af.net/realtime/google-launches-gemini-4-neon-priced-at-3-per-million-input-tokens/
+S0035,afaqs.com,secondary,,,,RE,https://www.afaqs.com/news/media/alphabets-q2-revenue-jumps-24-to-1198-billion-as-ai-powers-search-cloud-and-youtube-12190610
+S0036,agentspulse.github.io,secondary,,,,CMP;TEC,https://agentspulse.github.io/tutorials/gemini-4-neon-benchmarks/
+S0037,agihunt.info,secondary,Gemini 4 Neon model card spotted staged (leak),AGI Hunt,2026-11,REL,https://agihunt.info/en/p/1a1f0138c7a3dd020af3d893f93
+S0038,agihunt.info,secondary,,,,REL,https://agihunt.info/en/p/1a1fe0a84060a1ac8f2d461121a
+S0039,ahmetbalaman.com,secondary,Is Gemini 4 Neon Free? API Pricing and Plan Access,ahmetbalaman.com,2026-11,REL,https://ahmetbalaman.com/en/blog/is-gemini-4-neon-free-pricing-who-can-use-it-en/
+S0040,ahmetbalaman.com,secondary,"What Is Gemini 4 Neon? Specs, Price and Benchmarks",Ahmet Balaman,2026-11,TEC,https://ahmetbalaman.com/en/blog/what-is-gemini-4-neon-en/
+S0041,ai-model-timeline.org,secondary,"Gemini 4 Argon: Benchmarks, Pricing & Release Date",AI Model Timeline,2026-10,TEC,https://ai-model-timeline.org/models/google-gemini-4-argon
+S0042,ai-model-timeline.org,secondary,"Gemini 4 Carbon: Benchmarks, Pricing & Release Date",AI Model Timeline,2026-11,TEC,https://ai-model-timeline.org/models/google-gemini-4-carbon
+S0043,ai-model-timeline.org,secondary,"Gemini 4 Neon: Benchmarks, Pricing & Release Date",AI Model Timeline,2026-11-22,TEC,https://ai-model-timeline.org/models/google-gemini-4-neon
+S0044,ai.meta.com,secondary,,,,RC,https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/
+S0045,aiagentskit.com,secondary,,,,REL,https://aiagentskit.com/blog/antigravity-usage-limits-by-plan/
+S0046,aicoder.com,secondary,"Alphabet Q3 2026: Google Cloud up 103%, first-party model APIs near 32B tokens per minute",AICoder,2026-10-28,ADO;IND;INF;STR,https://aicoder.com/news/news-20261028-alphabet-q3-2026-google-cloud-103-percent-32b-tokens-per-minute-gemini-app-1b-users
+S0047,aicrier.com,secondary,Gemini 4 Neon logs 77% coding traffic,AICrier,2026-12,IND,https://aicrier.com/post/1ddk7t53qcmzw5y9eppz
+S0048,aicrier.com,secondary,Gemini 4 Neon drives Google OpenRouter spend surge,AICrier,2026-12,IND,https://aicrier.com/post/wrmcq3dsvp9vv8d8e49x
+S0049,aimagazine.com,secondary,OpenAI Hits 'Code Red' After Google's Gemini 3,AI Magazine,2025-12,IND,https://aimagazine.com/news/openai-hits-code-red-after-googles-gemini-3
+S0050,aimatter.in,independent_eval,Gemini 4 Neon gives Google 51.5% of OpenRouter spend,AI Matter,2026-12-01,ADO,https://aimatter.in/2026/12/01/gemini-4-neon-gives-google-51-5-of-openrouter/
+S0051,aionx.co,secondary,,,,REL,https://aionx.co/gemini-advanced-reviews/gemini-4-argon-deprecation-carbon/
+S0052,aireleasetracker.com,secondary,,,,RD,https://aireleasetracker.com/benchmark/terminal-bench-4.1-aa-medium
+S0053,aireleasetracker.com,secondary,,,,RD,https://aireleasetracker.com/md/benchmark/vals-index-v2.3
+S0054,aistudio.google.com,primary,,,,REL,https://aistudio.google.com/docs/models
+S0055,aistudio.google.com,primary,Gemini 4 Neon - Gemini API,Google AI Studio,2026-11,ADO;CMP,https://aistudio.google.com/docs/models/gemini-4-neon
+S0056,aistudio.google.com,primary,What's new in Gemini 4 Neon - Gemini API,Google AI Studio docs,2026-11-18,REL,https://aistudio.google.com/docs/whats-new-gemini-4-neon
+S0057,aiweekly.co,secondary,,,,RA,https://aiweekly.co/alerts/alphabet-posts-1276b-q3-with-google-cloud-up-103-to-307b-as-2027-capex-set-to
+S0058,aiweekly.co,secondary,Google adds Gemini 4 Neon to Search AI Mode for paid tiers,AI Weekly,2026-12,CMP;ECO,https://aiweekly.co/alerts/google-opens-gemini-4-neon-in-search-ai-mode-to-ai-pro-and-ultra-subscribers
+S0059,aljazeera.com,secondary,,,,RC,https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo
+S0060,aljazeera.com,secondary,,,,RB,https://www.aljazeera.com/news/2026/9/2/us-judge-rejects-bid-to-break-up-googles-ad-business
+S0061,almcorp.com,secondary,Google's AI Overviews and Publisher Traffic: Antitrust Filing Reveals 58% Click Decline,ALM Corp,2026,ECO,https://almcorp.com/blog/google-ai-overviews-publisher-traffic-decline-antitrust-lawsuit-analysis/
+S0062,alphamoat.ai,independent_eval,LMArena Text Leaderboard (November 2026),AlphaMoat,2026-11,CMP,https://www.alphamoat.ai/en/ranking/lmarena-text
+S0063,alphasignal.ai,secondary,OpenAI's GPT-6.3 Astra Tops Arena's Text Leaderboard at $0.18 per Task,AlphaSignal,2026-12,CMP,https://alphasignal.ai/news/openai-s-gpt-6-3-astra-tops-arena-s-text-leaderboard-at-0-18-per-task
+S0064,alphasignal.ai,secondary,Vals AI's CUA-Bench Reveals Claude Opus 5.5 Tops Rivals at Just 43.59%,AlphaSignal,2026-12,CMP,https://alphasignal.ai/news/vals-ai-s-cua-bench-reveals-claude-opus-5-5-tops-rivals-at-just-43-59
+S0065,americanbazaaronline.com,secondary,,,,FIN,https://americanbazaaronline.com/2026/10/30/alphabet-loses-nearly-500-billion-in-market-value-as-ai-spending-and-weak-results-rattle-investors-491174/
+S0066,analyticsindiamag.com,secondary,Gemini Neon wins over developers as Claude comes under fire,Analytics India Magazine,2026-12,ADO,https://analyticsindiamag.com/ai-trends/gemini-neon-wins-over-developers-as-claude-comes-under-fire
+S0067,androidauthority.com,secondary,Gemini 4 Live and Live Translate launch,Android Authority,2026-12-02,ECO,https://androidauthority.com/gemini-4-live-and-live-translate-launch-3742277/
+S0068,androidauthority.com,secondary,,,,RE,https://www.androidauthority.com/alphabet-q3-2024-revenue-3495216/
+S0069,androidauthority.com,secondary,Gemini 4 Neon is ready to get some work done for AI Pro power users,Android Authority,2026-11,ECO,https://www.androidauthority.com/gemini-4-neon-3736931/
+S0070,androidauthority.com,secondary,"Gemini 4 Neon explained: What it is, who gets it, and how it compares",Android Authority,2026-11,ECO,https://www.androidauthority.com/gemini-4-neon-explained-3743500/
+S0071,androidauthority.com,secondary,I spent 48 hours comparing Siri AI to Gemini,Android Authority,2026,ECO;STR,https://www.androidauthority.com/siri-ai-vs-gemini-hands-on-comparison-3677330/
+S0072,androidcentral.com,secondary,,,,RE,https://androidcentral.com/apps-software/alphabet-q2-2024-earnings
+S0073,androidguys.com,secondary,Google's November 2026 Pixel Drop Brings Smarter Gemini Features,AndroidGuys,2026-11,ECO,https://androidguys.com/news/googles-november-2026-pixel-drop-brings-smarter-gemini-features-ai-calling-and-new-pixel-watch-tools/
+S0074,androidheadlines.com,secondary,,,,ECO,https://androidheadlines.com/2026/11/google-gemini-4-neon-release-pricing-features.html
+S0075,androidheadlines.com,secondary,Google Launches Gemini 4 Live and Live Translate,Android Headlines,2026-12,ECO,https://androidheadlines.com/2026/12/google-gemini-4-live-translate-launch.html
+S0076,androidheadlines.com,secondary,,,,RB,https://www.androidheadlines.com/2025/12/googles-antitrust-fallout-is-official-judge-finalizes-the-remedies.html
+S0077,androidheadlines.com,secondary,Google Brings Gemini 4 Neon to Search AI Mode for AI Pro and Ultra Subscribers,Android Headlines,2026-12,ADO;CMP;ECO;IND;REL;STR,https://www.androidheadlines.com/2026/12/gemini-4-neon-google-search-ai-mode-subscribers.html
+S0078,anthropic.com,primary,Claude Haiku 5.5,Anthropic,2026-10-07,CMP,https://anthropic.com/claude-haiku-5-5
+S0079,anthropic.com,primary,,,,RC,https://anthropic.com/news/google-broadcom-partnership-compute
+S0080,anthropic.com,primary,Claude Opus 5.5,Anthropic,2026-09-22,CMP,https://www.anthropic.com/claude/opus
+S0081,anthropic.com,primary,,,,RC,https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation
+S0082,anthropic.com,primary,Expanding our use of Google Cloud TPUs and Services,Anthropic,2025-10-23,INF;STR,https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services
+S0083,anthropic.com,primary,,,,RA,https://www.anthropic.com/news/google-broadcom-partnership-compute
+S0084,anthropic.com,primary,"Microsoft, NVIDIA and Anthropic announce strategic partnerships",Anthropic,2025-11-18,INF;STR,https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships
+S0085,antigravity.google,secondary,Gemini 4 Neon in Google Antigravity,Google Antigravity,2026-11-18,ECO;REL,https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/
+S0086,antigravity.google,secondary,Choose a model (Antigravity docs),Google Antigravity,2026-12,ECO,https://antigravity.google/docs/models/
+S0087,aol.com,secondary,,,,RE,https://www.aol.com/entertainment/youtube-q4-ad-sales-hit-211203805.html
+S0088,aol.com,secondary,,,,RA,https://www.aol.com/finance/broadcom-long-term-google-tpu-155634665.html
+S0089,aol.com,secondary,,,,RA,https://www.aol.com/news/openai-turns-googles-ai-chips-212622961.html
+S0090,api.finexus.net,secondary,,,,ECO,https://api.finexus.net/api/news/events/2738a674-bf88-4d1e-95ad-380c41ccb6e2/html
+S0091,apidog.com,secondary,"Gemini 4 Argon Pricing: $2/$10 Intro, $4/$20 After",Apidog,2026-10,REL,https://apidog.com/blog/gemini-4-argon-pricing/
+S0092,apidog.com,secondary,"Gemini 4 Neon Pricing: $3 Input, $15 Output",Apidog,2026-11,REL,https://apidog.com/blog/gemini-4-neon-pricing/
+S0093,apier.ai,secondary,Which Gemini model is best? Gemini 4 Hydrogen vs Argon vs Carbon vs Neon,Apier AI,2026-11,TEC,https://apier.ai/blog/gemini-4-models-compared
+S0094,archyde.com,secondary,,,,ADO;ECO;REL,https://www.archyde.com/neon-processes-100t-tokens-antigravity-users-up-60/
+S0095,archyde.com,secondary,"Wisevoter: Gemini 4 Neon Added to Search AI Mode for Pro, Ultra Users",Archyde,2026-12,REL,https://www.archyde.com/wisevoter-gemini-4-neon-added-to-search-ai-mode-for-pro-ultra-users/
+S0096,arcprize.org,independent_eval,,,,CMP;RD;STR;TEC,https://arcprize.org/results
+S0097,arcprize.org,independent_eval,Gemini 4 Neon - ARC-AGI Results,ARC Prize,2026-11,TEC,https://arcprize.org/results/google-gemini-4-neon
+S0098,arena.ai,secondary,Text Arena leaderboard,Arena,2026-12,CMP,https://arena.ai/leaderboard/chat/text
+S0099,arena.ai,secondary,,,,RD,https://arena.ai/leaderboard/chat/text/models/gpt-6.3-astra-max-uaqj
+S0100,artificialanalysis.ai,independent_eval,,,,RD,https://artificialanalysis.ai/articles/gemini-4-argon-google-top-three-labs
+S0101,artificialanalysis.ai,independent_eval,,,,RD,https://artificialanalysis.ai/articles/gemini-4-carbon-new-number-1
+S0102,artificialanalysis.ai,independent_eval,Google continues to accelerate its release cadence with Gemini 4 Neon,Artificial Analysis,2026-11,ADO;CMP;IND;INF;RD;REL;STR;TEC,https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain
+S0103,artificialanalysis.ai,independent_eval,OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task,Artificial Analysis,2026-12-11,CMP;INF;RD;STR;TEC,https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence
+S0104,artificialanalysis.ai,independent_eval,,,,RD,https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol
+S0105,artificialanalysis.ai,independent_eval,Gemini 4 Neon intelligence gain,Artificial Analysis,2026-11-18,ADO,https://artificialanalysis.ai/ja/articles/gemini-4-neon-intelligence-gain
+S0106,artificialanalysis.ai,independent_eval,LLM Leaderboard,Artificial Analysis,2026-12,CMP,https://artificialanalysis.ai/leaderboards/models
+S0107,artificialanalysis.ai,independent_eval,,,,RD,https://artificialanalysis.ai/models/comparisons/gemini-4-neon-vs-claude-fable-5-2
+S0108,artificialanalysis.ai,independent_eval,Gemini 4 Hydrogen / Argon model pages,Artificial Analysis,2026-12,CMP;TEC,https://artificialanalysis.ai/models/gemini-4-hydrogen
+S0109,artificialanalysis.ai,independent_eval,"Gemini 4 Neon - Intelligence, Performance & Price",,2026-12,ADO;CMP;IND;REL;STR;TEC,https://artificialanalysis.ai/models/gemini-4-neon
+S0110,artificialanalysis.ai,independent_eval,,,,RD,https://artificialanalysis.ai/models/gpt-6-3-astra
+S0111,artificialanalysis.ai,independent_eval,Muse Wonder Models,Artificial Analysis,2026-12,CMP;STR,https://artificialanalysis.ai/models/muse-wonder
+S0112,atomicagent.io,secondary,Qwen 4 Max vs Kimi K3.1 Pro,Atomic Agent,2026,CMP,https://atomicagent.io/blog/qwen-4-max-vs-kimi-k3-1-pro/
+S0113,au.investing.com,secondary,Earnings call transcript: Alphabet Q3 2026 profit miss sparks 10% after-hours drop,Investing.com,2026-10,ECO,https://au.investing.com/news/stock-market-news/earnings-call-transcript-alphabet-q3-2026-profit-miss-sparks-10-afterhours-drop-93CH-4723217
+S0114,axios.com,tier1_press,,,,RC,https://axios.com/2026/07/08/spacexai-grok-new-model
+S0115,axios.com,primary,,,,RB;REL;STR,https://axios.com/2026/08/05/google-deepmind-demis-hassabis-ai
+S0116,axios.com,tier1_press,,,,REL,https://axios.com/2026/08/13/google-gemini-37-flash
+S0117,axios.com,tier1_press,,,,RC,https://axios.com/2026/09/29/scoop-openais-annual-recurring-revenue-nears-70b
+S0118,axios.com,tier1_press,,,,RA,https://www.axios.com/2025/12/22/google-alphabet-data-center-intersect-power-deal
+S0119,axios.com,tier1_press,,,,RA,https://www.axios.com/2026/06/30/google-ai-boom-emissions-power-use
+S0120,barchart.com,secondary,,,,RA,https://www.barchart.com/story/news/1664867/google-just-warned-of-a-significant-increase-in-2027-capex-why-googl-stock-investors-dont-seem-to-care
+S0121,barchart.com,secondary,,,,RE,https://www.barchart.com/story/news/2589677/why-alphabet-googl-shares-are-getting-obliterated-today
+S0122,barchart.com,secondary,,,,RE,https://www.barchart.com/story/news/30766885/alphabets-nasdaqgoogl-q4-earnings-results-revenue-in-line-with-expectations-but-stock-drops
+S0123,barchart.com,secondary,,,,RE,https://www.barchart.com/story/news/32043025/alphabets-nasdaqgoogl-q1-beats-on-revenue
+S0124,barchart.com,secondary,,,,RE,https://www.barchart.com/story/news/32043557/alphabet-googl-q1-2025-earnings-call
+S0125,barchart.com,secondary,,,,RB;STR,https://www.barchart.com/story/news/3325976/why-alphabet-googl-stock-is-falling-today
+S0126,beinsure.com,secondary,,,,RB,https://beinsure.com/news/alphabet-nasdaq-googl-stock-performance-following-brins-ai-expansion/
+S0127,beinsure.com,secondary,,,,RD,https://beinsure.com/news/openai-launches-gpt-6.3-astra-with-native-audio-video-and-persistent-ai/
+S0128,benchleader.com,secondary,AA Intelligence Index v5 (Dec 2026),BenchLeader,2026-12,CMP,https://www.benchleader.com/benchmarks/aa_intelligence_index_v5
+S0129,benchleader.com,secondary,,,,TEC,https://www.benchleader.com/benchmarks/agents
+S0130,benchleader.com,secondary,,,,CMP,https://www.benchleader.com/benchmarks/arc_agi_3
+S0131,benchleader.com,secondary,Epoch Capabilities Index leaderboard (Nov 2026),BenchLeader,2026-11-12,CMP,https://www.benchleader.com/benchmarks/epoch_eci
+S0132,benchleader.com,independent_eval,LMArena leaderboard (December 2026),BenchLeader,2026-12,CMP;STR;TEC,https://www.benchleader.com/benchmarks/lmarena_text
+S0133,benchleader.com,independent_eval,LMArena Expert leaderboard (Dec 2026),BenchLeader,2026-12-16,CMP;STR,https://www.benchleader.com/benchmarks/lmarena_text_expert
+S0134,benchleader.com,independent_eval,LMArena Multi-turn leaderboard (Dec 2026),BenchLeader,2026-12-15,CMP,https://www.benchleader.com/benchmarks/lmarena_text_multiturn
+S0135,benchlm.ai,secondary,AA Coding Agents Leaderboard & Scores — December 2026,BenchLM,2026-12,CMP,https://benchlm.ai/benchmarks/aacodingagents
+S0136,benchlm.ai,secondary,ARC-AGI-3 Leaderboard & Scores — December 2026,BenchLM,2026-12,CMP,https://benchlm.ai/benchmarks/arcagi3
+S0137,benchlm.ai,secondary,Terminal-Bench Leaderboard: 4.1 & 4.0 Scores,BenchLM,2026-12,IND;TEC,https://benchlm.ai/benchmarks/terminal-bench
+S0138,benchlm.ai,secondary,Vals Index Leaderboard & Scores — December 2026,BenchLM,2026-12-15,CMP,https://benchlm.ai/benchmarks/valsindex
+S0139,benchlm.ai,secondary,,,,TEC,https://benchlm.ai/compare/gemini-3-1-pro-vs-gemini-4-neon
+S0140,benchlm.ai,secondary,,,,TEC,https://benchlm.ai/models/gemini-4-neon
+S0141,benchlm.ai,secondary,Best LLMs for Multimodal & Grounded — November 2026,BenchLM,2026-11,TEC,https://benchlm.ai/multimodal-grounded
+S0142,benzinga.com,secondary,Anthropic Stock in Focus as OpenAI Launches GPT-6.3 Astra and Nasdaq 100 Inclusion Nears,Benzinga,2026-12,FIN,https://www.benzinga.com/markets/equities/26/12/64103127/anthropic-stock-in-focus-as-openai-launches-gpt-6-3-astra-and-nasdaq-100-inclusion-nears
+S0143,benzinga.com,secondary,Nasdaq Dips Over 400 Points; Alphabet Shares Tumble After Downbeat Q3 Results,,2026-10-29,FIN;INF,https://www.benzinga.com/markets/market-summary/26/10/62697318/nasdaq-dips-over-400-points-alphabet-shares-tumble-after-downbeat-q3-results
+S0144,benzinga.com,secondary,,,,RB,https://www.benzinga.com/node/62705724
+S0145,benzinga.com,secondary,,,,RB,https://www.benzinga.com/node/62709967
+S0146,beri.net,secondary,Gemini 4 Neon Edges Opus 5.5 on Two Indexes at Lower Cost,BERI,2026-11,CMP,https://www.beri.net/article/gemini-4-neon-ga-3-15-pricing-1m-context-thinking-levels-vs-opus-5-5-gpt-6-2-sol-artificial-analysis-vals-cost-per-task
+S0147,bettertoken.ai,secondary,,,,REL,https://bettertoken.ai/en/blog/gemini-4-argon-deprecated-carbon-neon-migration/
+S0148,bettertoken.ai,secondary,,,,ADO,https://bettertoken.ai/en/blog/gemini-4-neon-api-pricing-cursor-copilot/
+S0149,binmage.com,secondary,"Google AI Pro vs Ultra: $19.99 vs $99.99, and Carbon Is Ultra-Only",Binmage,2026,ECO,https://www.binmage.com/google-ai-pro-vs-ultra/
+S0150,blog.github.com,secondary,Gemini 4 Neon in GitHub Copilot,GitHub,2026-11-18,ADO,https://blog.github.com/changelog/2026-11-18-gemini-4-neon-in-github-copilot/
+S0151,blog.google,primary,Q1 2026 earnings call: Remarks from our CEO,Google,2026-04-29,ADO;INF;RB;STR,https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q1-2026/
+S0152,blog.google,primary,Q2 2026 earnings call: Remarks from our CEO,Google,2026-07-22,ADO;INF;RC,https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/
+S0153,blog.google,primary,,,,RB;RC,https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/
+S0154,blog.google,primary,Bringing the Gemini agent to businesses everywhere,Google,2026-12-09,ECO;STR,https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/
+S0155,blog.google,primary,,,,RB,https://blog.google/company-news/inside-google/message-ceo/next-chapter-ai-momentum/
+S0156,blog.google,primary,,,,RA,https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/
+S0157,blog.google,primary,,,,INF;STR,https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference/
+S0158,blog.google,primary,Gemini 3.1 Pro: A smarter model for your most complex tasks,Google,2026-02-19,REL,https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/
+S0159,blog.google,primary,Gemini 4 Argon: our next era of frontier intelligence,Google,2026-09-30,CMP;REL,https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/
+S0160,blog.google,primary,Introducing Gemini 3.7 Flash,Google,2026-08-13,REL,https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/
+S0161,blog.google,primary,Gemini 4 Carbon: our next frontier model,Google,2026-10-28,CMP;REL,https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/
+S0162,blog.google,primary,Introducing Gemini 4 Hydrogen for Agentic Workflows,Google,2026-11-12,CMP;REL,https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/
+S0163,blog.google,primary,Introducing Gemini 4 Neon,Google,2026-11-18,CMP;ECO;IND;REL;STR;TEC,https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/
+S0164,blog.google,primary,,,,RC,https://blog.google/innovation-and-ai/products/gemini-app/one-billion-monthly-users/
+S0165,blog.google,primary,100 things we announced at Google I/O 2026,Google,2026-05,REL,https://blog.google/innovation-and-ai/technology/ai/google-io-2026-all-our-announcements/
+S0166,blog.google,primary,Proactive cyber defense for governments and enterprises (Fairwind Program),Google,2026-09-02,REL;TEC,https://blog.google/innovation-and-ai/technology/safety-security/fairwind-program/
+S0167,blog.google,primary,,,,RC,https://blog.google/inside-google/message-ceo/alphabet-earnings-q2-2025/
+S0168,blog.google,primary,Q3 2025 earnings call: Remarks from our CEO,,2025-10-29,ADO;INF;STR,https://blog.google/inside-google/message-ceo/alphabet-earnings-q3-2025/
+S0169,blog.google,primary,Q4 earnings call: Remarks from our CEO (Q4 2025),Google,2026-02-04,ADO;INF,https://blog.google/inside-google/message-ceo/alphabet-earnings-q4-2025/
+S0170,blog.google,primary,I/O 2026: Welcome to the agentic Gemini era,Google,2026-05-19,ADO;STR,https://blog.google/intl/en-in/company-news/technology/sundar-pichai-io-2026/
+S0171,blog.google,primary,,,,REL,https://blog.google/intl/en-in/products/introducing-gemini-4-neon/
+S0172,blog.google,primary,"A smarter, more proactive Android with Gemini Intelligence",Google,2026-05,ECO,https://blog.google/products-and-platforms/platforms/android/gemini-intelligence/
+S0173,blog.google,primary,,,,REL,https://blog.google/products-and-platforms/products/gemini/gemini-3-deep-think/
+S0174,blog.google,primary,A new era of intelligence with Gemini 3,Google,2025-11-18,REL;TEC,https://blog.google/products-and-platforms/products/gemini/gemini-3/
+S0175,blog.google,primary,"Everything new in our Google AI subscriptions, fresh from I/O 2026",Google,2026-05,RB;REL,https://blog.google/products-and-platforms/products/google-one/google-ai-subscriptions/
+S0176,blog.google,primary,,,,RA,https://blog.google/products/google-cloud/ironwood-google-tpu-things-to-know/
+S0177,blog.google,primary,Ironwood: The first Google TPU for the age of inference,Google,2025-04-09,INF;STR,https://blog.google/products/google-cloud/ironwood-tpu-age-of-inference/
+S0178,blogs.microsoft.com,tier1_press,The next chapter of the Microsoft-OpenAI partnership (background knowledge),Microsoft,2025-10-28,RC;STR,https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/
+S0179,blogs.microsoft.com,tier1_press,,,,RC,https://blogs.microsoft.com/blog/2026/02/27/microsoft-and-openai-joint-statement-on-continuing-partnership/
+S0180,bloomberg.com,tier1_press,,,,RA,https://www.bloomberg.com/news/articles/2026-02-04/alphabet-to-blow-past-investor-expectations-on-spending
+S0181,bloomberg.com,tier1_press,,,,RC,https://www.bloomberg.com/news/articles/2026-02-20/the-surprise-hit-that-made-anthropic-into-an-ai-juggernaut-mlve4nc2
+S0182,bloomberg.com,tier1_press,,,,RC,https://www.bloomberg.com/news/articles/2026-03-03/anthropic-nears-20-billion-revenue-run-rate-amid-pentagon-feud
+S0183,braindetox.kr,secondary,,,,CMP,https://braindetox.kr/en/posts/gemini_4_neon_release_pricing.html
+S0184,business-standard.com,secondary,,,,RE,https://www.business-standard.com/world-news/alphabet-posts-strong-sales-as-ai-bets-pay-off-shares-soar-7-6-pc-126043001129_1.html
+S0185,business-standard.com,secondary,,,,RB,https://www.business-standard.com/world-news/judge-denies-google-bid-to-pause-search-data-sharing-order-in-monopoly-case-126050800105_1.html
+S0186,businesschief.com,secondary,Why Has Sam Altman Declared Code Red Over Google's Gemini 3?,Business Chief,2025-12,IND,https://businesschief.com/news/why-has-sam-altman-declared-code-red-over-googles-gemini-3
+S0187,businesstoday.in,secondary,,,,STR,https://www.businesstoday.in/technology/news/story/googles-gemini-3-5-pro-delayed-performance-falls-short-of-expectations-543524-2026-07-17
+S0188,ca.finance.yahoo.com,secondary,,,,RE,https://ca.finance.yahoo.com/news/alphabet-beats-revenue-estimates-ai-215423175.html
+S0189,californiatoday.com,secondary,Alphabet cites AI Mode's lower monetization as Google's paid-click growth slows to 8%,California Today,2026-10,ECO;STR,https://californiatoday.com/news/silicon-valley/google-ai-mode-paid-clicks-alphabet-q3-2026/
+S0190,capitalandcompute.net,secondary,,,,RD,https://capitalandcompute.net/md/gemini-4-neon-pricing-benchmarks.md
+S0191,ccleaks.com,secondary,"Google ships Gemini 3.6 Flash, 3.5 Flash-Lite; 3.5 Cyber pilot July 21",ccleaks,2026-07,REL,https://ccleaks.com/news/gemini-3-6-flash-flash-lite-cyber-july-2026
+S0192,cellcog.ai,secondary,Coding Agent Index v2.0: Claude Opus 5.5 Leads at 61.7,CellCog,2026,CMP,https://cellcog.ai/blog/artificial-analysis-coding-agent-index/
+S0193,cellcog.ai,secondary,"Claude Sonnet 5.5: Released Sept 28, Price, Benchmarks",CellCog,2026-10,CMP,https://cellcog.ai/blog/claude-sonnet-5-5-release-date/
+S0194,cellcog.ai,secondary,"Gemini 4 Carbon Released: Price, Access and Benchmarks",CellCog,2026-11,CMP,https://cellcog.ai/blog/gemini-4-carbon/
+S0195,cellcog.ai,secondary,,,,REL,https://cellcog.ai/blog/gemini-4-neon/
+S0196,chartrival.com,secondary,,,,ADO,https://chartrival.com/tech/articles/chatgpt-vs-gemini-users
+S0197,chromegeek.com,secondary,Gemini 4 Neon Arrives in AI Mode,Chrome Geek,2026-12-07,ECO,https://www.chromegeek.com/gemini-4-neon-ai-mode/
+S0198,clickondetroit.com,secondary,,,,RC,https://www.clickondetroit.com/business/2026/05/28/anthropic-vaults-to-a-965-billion-valuation-with-new-funding-as-claude-demand-surges/
+S0199,cloud.google.com,primary,Introducing Cloud TPU v5p and AI Hypercomputer,Google Cloud,2023-12-06,INF,https://cloud.google.com/blog/products/ai-machine-learning/introducing-cloud-tpu-v5p-and-ai-hypercomputer
+S0200,cloud.google.com,primary,What's new with the Gemini agent,Google Cloud Blog,2026-12-09,ADO;ECO;REL,https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent
+S0201,cloud.google.com,primary,"Introducing Trillium, sixth-generation TPUs",Google Cloud,2024-05-14,INF,https://cloud.google.com/blog/products/compute/introducing-trillium-6th-gen-tpus
+S0202,cloud.google.com,primary,Ironwood TPUs and new Axion-based VMs (GA announcement),Google Cloud,2025-11-06,INF,https://cloud.google.com/blog/products/compute/ironwood-tpus-and-new-axion-based-vms-for-your-ai-workloads
+S0203,cloud.google.com,primary,,,,INF;RA,https://cloud.google.com/blog/products/compute/ironwood-tpus-and-new-axion-based-vms-for-your-ai-workloads/
+S0204,cloud.google.com,primary,,,,RA,https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive
+S0205,cloud.google.com,primary,,,,INF,https://cloud.google.com/blog/products/compute/trillium-tpu-is-ga/
+S0206,cloud.google.com,primary,Measuring the environmental impact of AI inference (Gemini per-prompt energy),Google Cloud,2025-08-21,INF,https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference
+S0207,cloud.google.com,primary,,,,RA,https://cloud.google.com/tpu
+S0208,cloud.google.com,primary,,,,CMP;IND;REL,https://cloud.google.com/vertex-ai/generative-ai/pricing
+S0209,cnbc.com,tier1_press,Alphabet shares fall on report its most powerful AI model Gemini 3.5 Pro is delayed,CNBC,2026-07-16,REL;STR,https://www.cnbc.com/2026/07/16/alphabet-stock-gemini-3-5-pro-ai.html
+S0210,cnbc.com,tier1_press,Alphabet Q3 2026 earnings,CNBC,2026-10-28,INF,https://www.cnbc.com/2026/10/28/alphabet-googl-earnings-q3-2026.html
+S0211,cnbc.com,tier1_press,OpenAI announces GPT-6.3 Astra after lukewarm reception to its previous model,CNBC,2026-12-11,CMP;STR,https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html
+S0212,coincentral.com,secondary,Alphabet (GOOGL) Stock Rises 6% as Jefferies Cites Rising Gemini Neon Demand,CoinCentral,2026-11-30,IND,https://coincentral.com/alphabet-googl-stock-rises-6-as-jefferies-cites-rising-gemini-neon-demand
+S0213,coinpaper.com,secondary,,,,RE,https://coinpaper.com/36599/alphabet-stock-gains-23-as-gemini-4-targets-openai-and-anthropic
+S0214,computerworld.com,secondary,Google unveils Gemini 'mini' agents for personal and team tasks,Computerworld,2026-12,ECO;STR,https://www.computerworld.com/article/4259866/google-unveils-gemini-mini-agents-for-personal-and-team-tasks.html
+S0215,computingforgeeks.com,secondary,,,,ADO;CMP;IND;REL;STR,https://computingforgeeks.com/gemini-4-neon-pricing-api/
+S0216,constellationr.com,secondary,,,,INF,https://www.constellationr.com/blog-news/insights/google-clouds-ironwood-ready-general-availability
+S0217,constellationr.com,secondary,,,,RC,https://www.constellationr.com/insights/news/anthropics-claude-code-revenue-doubled-jan-1
+S0218,constellationr.com,secondary,,,,ECO;REL,https://www.constellationr.com/insights/news/google-clouds-gemini-agent-minis-starts-rollout-businesses
+S0219,constellationr.com,secondary,,,,RA,https://www.constellationr.com/insights/news/google-clouds-ironwood-ready-general-availability
+S0220,convergedigest.com,secondary,Google Cloud Profit Tops $11B as Gemini Usage Soars,Converge Digest,2026-10,FIN,https://convergedigest.com/alphabet-q3-2026-google-cloud-ai-infrastructure-revenue/
+S0221,courthousenews.com,secondary,,,,RB,https://www.courthousenews.com/doj-urges-dc-circuit-to-beef-up-remedies-in-google-monopoly-ruling/
+S0222,crowdfundinsider.com,secondary,,,,RC,https://www.crowdfundinsider.com/?p=311511
+S0223,cryptobriefing.com,secondary,,,,RC,https://cryptobriefing.com/anthropic-on-track-110-billion-arr/
+S0224,cryptobriefing.com,secondary,,,,ADO,https://cryptobriefing.com/claude-leads-gemini-enterprise-coding-surveys/
+S0225,cryptobriefing.com,secondary,Google processes over 3.2 quadrillion tokens monthly,Crypto Briefing,2026-05,ADO,https://cryptobriefing.com/google-3-2-quadrillion-tokens-monthly/
+S0226,cryptobriefing.com,secondary,"OpenAI's GPT-6.3 Astra tops Arena 3D leaderboard with 2,070 points",Crypto Briefing,2026-12,CMP,https://cryptobriefing.com/openai-gpt-6-3-astra-tops-arena-3d/
+S0227,cryptobriefing.com,secondary,OpenAI's GPT-6.3 Astra takes first place on Arena's Code Arena: WebDev leaderboard,Crypto Briefing,2026-12,CMP,https://cryptobriefing.com/openai-gpt-6-3-astra-tops-code-arena-webdev/
+S0228,ctee.com.tw,secondary,,,,RB,https://www.ctee.com.tw/news/20261030700881-430702
+S0229,datacamp.com,secondary,"Gemini 4 Neon: Features, Benchmarks, Pricing, and Access",DataCamp,2026-11,CMP;REL,https://www.datacamp.com/blog/gemini-4-neon
+S0230,datacamp.com,secondary,GPT-6.3 Astra: New Features and How It Compares,DataCamp,2026-12,IND,https://www.datacamp.com/blog/gpt-6-3-astra
+S0231,datacenterdynamics.com,secondary,,,,RC,https://datacenterdynamics.com/en/news/anthropic-files-s-1-for-ipo-with-417bn-in-compute-commitments
+S0232,datacenterdynamics.com,secondary,,,,RA,https://datacenterdynamics.com/en/news/oracle-will-offer-googles-tpu-ai-chip-via-oci
+S0233,datacenterdynamics.com,secondary,,,,RA,https://www.datacenterdynamics.com/en/news/google-increases-2026-capex-195-205bn-as-it-accelerates-ai-data-center-buildout/
+S0234,datacenterdynamics.com,secondary,,,,RA,https://www.datacenterdynamics.com/en/news/google-signs-power-deal-with-nextenergy-to-restart-iowas-615mw-duane-arnold-nuclear-plant-for-ai-data-centers/
+S0235,dataconomy.com,secondary,,,,RC,https://dataconomy.com/2026/06/12/ai-overviews-25-billion-monthly-users/
+S0236,dataconomy.com,primary,,,,REL,https://dataconomy.com/2026/09/25/deepmind-says-gemini-4-is-coming-much-earlier-than-expected/
+S0237,datalearner.com,secondary,ARC-AGI-3 Leaderboard (Dec 2026),DataLearner,2026-12,CMP,https://www.datalearner.com/en/benchmarks/arc-agi-3
+S0238,datastudios.org,secondary,"Gemini 4 Neon API pricing: $3/$15 per 1M tokens, 25% below Carbon from Dec 1",DataStudios,2026-11,CMP,https://www.datastudios.org/post/google-gemini-4-neon-launch-api-pricing-3-input-15-output
+S0239,dealroom.co,secondary,,,,RE,https://dealroom.co/news/167895-alphabet-loses-500b-in-market-value-as-ai-spending-soars-and-search-slip/
+S0240,dealroom.co,secondary,,,,RD,https://dealroom.co/news/175662-gemini-4-neon-sets-a-day-1-usage-record-on-google-s-paid-apis-as-perplex/
+S0241,decrypt.co,secondary,"Anthropic launches Haiku 5.5, cheapest fastest Claude model",Decrypt,2026-10-07,CMP,https://decrypt.co/380351/anthropic-launches-haiku-5-5-cheapest-fastest-claude-model
+S0242,decrypt.co,secondary,,,,RC,https://decrypt.co/381818/anthropic-makes-ipo-filing-public-plans-nasdaq-listing-ant
+S0243,decrypt.co,secondary,,,,RA,https://decrypt.co/382090/openai-plans-buy-google-ai-chips-looks-beyond-nvidia-report
+S0244,deeplearning.ai,secondary,,,,RC,https://www.deeplearning.ai/the-batch/claude-fills-out-its-model-family/
+S0245,deeplearning.ai,secondary,"Google Gemini 4 Carbon Tops Intelligence Index, Cybersecurity Benchmarks",DeepLearning.AI The Batch,2026-11,CMP,https://www.deeplearning.ai/the-batch/gemini-leads-the-pack-again
+S0246,deeplearning.ai,secondary,,,,RD,https://www.deeplearning.ai/the-batch/google-releases-gemini-3-1-pro-in-preview-tops-intelligence-index-at-same-price
+S0247,deepmind.google,primary,,,,RB,https://deepmind.google/blog/alphaevolve-impact/
+S0248,deepmind.google,primary,,,,RB,https://deepmind.google/blog/google-deepmind-supports-us-department-of-energy-on-genesis
+S0249,deepmind.google,primary,Gemini Deep Think achieves IMO gold-medal standard,Google DeepMind,2025-07-21,STR,https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/
+S0250,deepmind.google,primary,AlphaEvolve,Google DeepMind,2025-05-14,STR,https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/
+S0251,deepmind.google,primary,Genie 3: A new frontier for world models,Google DeepMind,2025-08-05,STR,https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/
+S0252,deepmind.google,primary,Gemini — Google DeepMind (model page),Google DeepMind,2026-11,TEC,https://deepmind.google/models/gemini/
+S0253,deepmind.google,primary,Gemini 4 Argon - Model Card,Google DeepMind,2026-09-30,INF;RA;TEC,https://deepmind.google/models/model-cards/gemini-4-argon/
+S0254,deepmind.google,primary,Gemini 4 Carbon model card,Google DeepMind,2026-10/11,RA;REL,https://deepmind.google/models/model-cards/gemini-4-carbon/
+S0255,deepmind.google,primary,Gemini 4 Neon model card,Google DeepMind,2026-11-18,INF;REL;TEC,https://deepmind.google/models/model-cards/gemini-4-neon/
+S0256,dev.to,secondary,,,,ECO,https://dev.to/gde/six-months-after-cloud-next-26-a-builders-tour-of-the-gemini-enterprise-agent-platform-3hib
+S0257,dev.to,secondary,"Gemini 4 Neon Benchmarks: Coding, Agents and Cost per Task",DEV Community,2026-11/12,REL,https://dev.to/hassann/gemini-4-neon-benchmarks-coding-agents-and-cost-per-task-2ib3
+S0258,dev.to,secondary,Gemini 4 Neon: Google's Middle Child Is Now Its Best Agent — #1 on the Coding Agent Index,DEV Community,2026-11,TEC,https://dev.to/lm_phlinh_b142146bb585/gemini-4-neon-googles-middle-child-is-now-its-best-agent-1-on-the-coding-agent-index-32-1j4
+S0259,dev.to,secondary,,,,RD,https://dev.to/serenitiesai/gemini-31-pro-77-arc-agi-2-score-full-benchmarks-vs-claude-opus-46-gpt-52-2026-3ge1
+S0260,dig.watch,secondary,,,,RC,https://dig.watch/updates/google-says-ai-mode-surpasses-one-billion-monthly-users
+S0261,digg.com,secondary,,,,RB,https://digg.com/ai/wj94i3p0
+S0262,digg.com,secondary,Pichai says Gemini 4 Neon hit 100 trillion API tokens,,2026-12,ADO;ECO,https://digg.com/tech/yodvgnrs
+S0263,digit.in,secondary,Google IO 2026: Sundar Pichai gave numbers to explain rapid AI adoption,Digit,2026-05,ADO,https://www.digit.in/features/general/google-io-2026-sundar-pichai-gave-numbers-to-explain-rapid-ai-adoption
+S0264,digit.in,secondary,,,,RA,https://www.digit.in/features/general/google-io-2026-sundar-pichai-gave-numbers-to-explain-rapid-ai-adoption.html
+S0265,digital-markets-act.ec.europa.eu,secondary,,,,RB,https://digital-markets-act.ec.europa.eu/commission-fines-google-eur890-million-breaches-digital-markets-act-2026-07-23_en
+S0266,digitalapplied.com,secondary,Google AI Plans: Free vs Plus vs Pro vs Ultra 2026,Digital Applied,2026,ECO,https://www.digitalapplied.com/blog/google-ai-plans-free-plus-pro-ultra-2026
+S0267,digitaltoday.co.kr,secondary,,,,ADO,https://www.digitaltoday.co.kr/en/view/135802/gemini-4-neon-boosts-google-ai-usage-to-record-highs-paid-subscribers-more-than-double
+S0268,digitaltrends.com,secondary,,,,IND;REL,https://digitaltrends.com/computing/google-says-gemini-4-neon-can-hang-with-claude-opus-5-5-and-gpt-6-2-sol-for-less
+S0269,discuss.ai.google.dev,secondary,AI PRO - problem with antigravity neon4,Google AI Developers Forum,2026-11/12,ECO,https://discuss.ai.google.dev/t/ai-pro-problem-with-antigravity-neon4/202748
+S0270,discuss.ai.google.dev,secondary,Antigravity 2.34.0: Orchestrator modes exclude Gemini 4 Neon from Executor Model,Google AI Developers Forum,2026-12,TEC,https://discuss.ai.google.dev/t/antigravity-2-34-0-agy-1-5-13-orchestrator-modes-downgrade-verification-subagents-to-hydrogen-and-exclude-gemini-4-neon-from-executor-model/203336
+S0271,discuss.ai.google.dev,secondary,Antigravity and Gemini unusable - quota limits drain too fast,Google AI Developers Forum,2026-11/12,ADO,https://discuss.ai.google.dev/t/antigravity-and-gemini-unusable-quota-limits-drain-too-fast/208963
+S0272,discuss.ai.google.dev,secondary,,,,ADO,https://discuss.ai.google.dev/t/formal-complaint-severe-and-abrupt-quota-reduction-in-google-antigravity-for-gemini-pro-subscribers/210771
+S0273,discuss.ai.google.dev,secondary,Gemini 4 Neon and Orchestrator (Neon) are now available in Google Antigravity,Google AI Developers Forum,2026-11,ECO,https://discuss.ai.google.dev/t/gemini-4-neon-and-orchestrator-neon-are-now-available-in-google-antigravity/202301
+S0274,discuss.ai.google.dev,secondary,Google AI Pro (Jio bundle): All Gemini 4 models marked Unavailable in Antigravity,Google AI Developers Forum,2026-11/12,ECO,https://discuss.ai.google.dev/t/google-ai-pro-jio-bundle-all-gemini-4-models-including-hydrogen-neon-marked-unavailable-in-antigravity/202675
+S0275,docs.cloud.google.com,primary,Developer's guide to Gemini 4 Neon,Google Cloud Documentation,2026-11,CMP;ECO;REL,https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-neon
+S0276,docs.cloud.google.com,primary,,,,REL,https://docs.cloud.google.com/gemini/platform/models/start/get-started-with-gemini-4
+S0277,docs.cloud.google.com,primary,,,,INF,https://docs.cloud.google.com/tpu/docs/v5p-training
+S0278,docsbot.ai,secondary,Google's Gemini 4 Neon - AI Model Details,DocsBot,2026-11,REL,https://docsbot.ai/models/gemini-4-neon
+S0279,driven-metrics.com,independent_eval,AI Overview Click-Through Rate 2026: 8 Studies Compared,Driven Metrics,2026,ECO,https://driven-metrics.com/blog/ai-overview-click-through-rate/
+S0280,eachlabs.ai,secondary,GPT-6.3 Astra Benchmarks: Where OpenAI's Flagship Wins,EachLabs,2026-12,CMP,https://www.eachlabs.ai/blog/gpt-6-3-astra-benchmarks
+S0281,ec.europa.eu,secondary,European Commission ad-tech fine / DMA preliminary findings (background knowledge; URL not re-verified),European Commission,2025,STR,https://ec.europa.eu/commission/presscorner/home/en
+S0282,eesel.ai,secondary,Gemini 4 Hydrogen pricing: $1.50/$7.50,eesel.ai,2026-11,REL,https://www.eesel.ai/blog/gemini-4-hydrogen-pricing
+S0283,eesel.ai,secondary,"Gemini 4 Neon: model ID, pricing, thinking levels, and who it fits",eesel AI,2026-11,TEC,https://www.eesel.ai/blog/gemini-4-neon
+S0284,elma.sh,secondary,,,,ADO,https://elma.sh/blog/gemini-4-neon-review
+S0285,emergent.sh,secondary,"Gemini 4 Neon Benchmarks: Scores, Speed, Cost, and Comparisons",Emergent,2026-11,CMP;RD;TEC,https://emergent.sh/learn/gemini-4-neon-benchmarks
+S0286,emergent.sh,secondary,,,,IND,https://emergent.sh/news/google-launches-gemini-4-neon-next-gen-ai
+S0287,emergent.sh,independent_eval,Google Tops Anthropic in OpenRouter Daily Spend,Emergent,2026-12,IND,https://emergent.sh/news/google-tops-anthropic-openrouter-daily-spend
+S0288,en.coinotag.com,secondary,Alphabet (Google) (GOOGL) Launches Gemini 4 Neon With Top 58.6 Coding Agent Score,Coinotag,~2026-11-19,IND,https://en.coinotag.com/alphabet-google-googl-launches-gemini-4-neon
+S0289,en.oninvest.com,secondary,Jefferies has named Google the leader in the AI model race,Oninvest,2026-11/12,IND,https://en.oninvest.com/article/jefferies-has-named-google-the-leader-in-the-ai-model-race-what-is-known-about-its-new-gemini-neon
+S0290,en.paperjam.lu,secondary,,,,RA,https://en.paperjam.lu/article/googles-electricity-consumption-rose-by-37-in-2025
+S0291,en.wikipedia.org,secondary,,,,ADO,https://en.wikipedia.org/wiki/AI_Mode
+S0292,en.wikipedia.org,secondary,Claude Mythos,Wikipedia,2026-12,CMP,https://en.wikipedia.org/wiki/Claude_Mythos
+S0293,en.wikipedia.org,secondary,GPT-5.2,Wikipedia,accessed 2026-12,IND,https://en.wikipedia.org/wiki/GPT-5.2
+S0294,en.wikipedia.org,secondary,GPT-6,Wikipedia,2026-12,CMP,https://en.wikipedia.org/wiki/GPT-6
+S0295,en.wikipedia.org,secondary,Gemini Enterprise Agent Platform,Wikipedia,2026-12,ECO,https://en.wikipedia.org/wiki/Gemini_Enterprise_Agent_Platform
+S0296,en.wikipedia.org,secondary,Humanity's Last Exam,Wikipedia,2026-12,TEC,https://en.wikipedia.org/wiki/Humanity%27s_Last_Exam
+S0297,en.wikipedia.org,secondary,METR,Wikipedia,2026-12,TEC,https://en.wikipedia.org/wiki/METR
+S0298,engadget.com,secondary,,,,RB,https://engadget.com/2215572/apple-ios-27-preview
+S0299,engadget.com,secondary,,,,RB,https://engadget.com/2254005/ios-27-with-siri-ai-will-be-available-on-september-14
+S0300,engadget.com,secondary,,,,RC,https://www.engadget.com/ai/15-billion-people-see-googles-ai-overviews-each-month-174526822.html
+S0301,epoch.ai,independent_eval,FrontierMath Tiers 1-4 leaderboard,Epoch AI,2026-12,TEC,https://epoch.ai/frontiermath/tiers-1-4
+S0302,epoch.ai,independent_eval,GPT-6.3 Astra (model page),Epoch AI,2026-12-16,CMP;RD;STR,https://epoch.ai/models/gpt-6-3-astra
+S0303,epoch.ai,independent_eval,,,,RA,https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand
+S0304,epochai.substack.com,secondary,"The Epoch Brief - October 23, 2026",Epoch AI,2026-10-23,CMP,https://epochai.substack.com/p/the-epoch-brief-october-23-2026
+S0305,etvbharat.com,secondary,"OpenAI Launches GPT-6.3 Astra With Persistent Mode, Lower Costs To Challenge Claude And Gemini",ETV Bharat,2026-12-12,IND,https://www.etvbharat.com/en/technology/openai-gpt-6-dot-3-astra-persistent-mode-claude-gemini-enn26121202168
+S0306,eu.36kr.com,secondary,Google Gemini 4 Dominates Top 3 Spots,36Kr,2026-11,CMP;STR,https://eu.36kr.com/en/p/4084426587793792
+S0307,europa.eu,secondary,,,,RB,https://europa.eu/newsroom/ecpc-failover/pdf/ip-26-1670_en.pdf
+S0308,every.to,secondary,Google's Neon Is Great… On a Short Leash,Every,2026-11-24,ADO;STR,https://every.to/context-window/google-s-neon-is-great-on-a-short-leash
+S0309,every.to,secondary,Mini-Vibe Check: Four New Geminis. When Should You Pick Neon?,Every,2026-11,ADO,https://every.to/vibe-check/mini-vibe-check-four-new-geminis-when-should-you-pick-neon
+S0310,evolink.ai,secondary,"GPT-6 Release Dates: Astra (Sept 3), Sol & Luna (Sept 22)",Evolink,2026,CMP,https://evolink.ai/blog/gpt-6-release-date
+S0311,explainx.ai,secondary,Gemini 4 Neon Search: AI Mode Dropdown (Dec 2026),explainx.ai,2026-12,ECO,https://explainx.ai/blog/google-gemini-4-neon-search-ai-mode-global-december-2026
+S0312,fierce-network.com,secondary,,,,RE,https://www.fierce-network.com/cloud/google-cloud-surges-alphabets-ai-capex-problem-grows
+S0313,finance.biggo.com,secondary,AI Assistants Sweep Top Two Spots on US App Store for First Time,BigGo Finance,2026-12,ADO;STR,https://finance.biggo.com/news/0f5cb931-7584-4d37-8e4e-55c3e8acded2
+S0314,finance.biggo.com,secondary,,,,ADO,https://finance.biggo.com/news/e1515a49-e5cb-4768-8d35-7c3ab3685d28
+S0315,finance.biggo.com,secondary,,,,RE,https://finance.biggo.com/quote/GOOGL
+S0316,finance.yahoo.com,secondary,"Alphabet (GOOGL) Dropped, So What Is Behind The Latest Attention?",Yahoo Finance / Simply Wall St,2026-11,IND,https://finance.yahoo.com/markets/stocks/articles/alphabet-googl-dropped-behind-latest-170937914.html
+S0317,finance.yahoo.com,secondary,Alphabet Q1 2026 earnings: Google Cloud revenue up 63%,Yahoo Finance,2026-04,FIN,https://finance.yahoo.com/markets/stocks/articles/alphabet-q1-2026-earnings-google-202101883.html
+S0318,finance.yahoo.com,secondary,,,,RA;RE,https://finance.yahoo.com/markets/stocks/articles/alphabet-q1-earnings-call-highlights-232330137.html
+S0319,finance.yahoo.com,secondary,"Alphabet Q2 2026 earnings: revenue up 24%, Cloud surges 82%",Yahoo Finance,2026-07,FIN,https://finance.yahoo.com/markets/stocks/articles/alphabet-q2-2026-earnings-revenue-203058727.html
+S0320,finance.yahoo.com,secondary,,,,RE,https://finance.yahoo.com/markets/stocks/articles/google-search-generates-615-million-150854702.html
+S0321,finance.yahoo.com,secondary,,,,RE,https://finance.yahoo.com/news/alphabet-q4-2025-net-income-101711104.html
+S0322,finance.yahoo.com,secondary,"Alphabet's Q4 Earnings Beat Estimates, Revenues Increase Y/Y",Yahoo Finance / Zacks,2026-02,FIN,https://finance.yahoo.com/news/alphabets-q4-earnings-beat-estimates-182400833.html
+S0323,finance.yahoo.com,secondary,,,,RA,https://finance.yahoo.com/news/google-parent-alphabet-forecasts-sharp-210559455.html
+S0324,finance.yahoo.com,secondary,,,,INF,https://finance.yahoo.com/news/googles-latest-ai-chip-puts-114200695.html
+S0325,finance.yahoo.com,secondary,Alphabet Q4 FY2025 earnings call transcript,,2026-02,FIN;INF,https://finance.yahoo.com/quote/ABEC.DU/earnings/ABEC.DU-Q4-2025-earnings_call-396697.html
+S0326,finance.yahoo.com,secondary,,,,RC,https://finance.yahoo.com/sectors/technology/articles/anthropic-google-broadcom-tpu-deal-113234906.html
+S0327,finance.yahoo.com,secondary,"Google Is the '#1 Coding Model' for the First Time, per Dan Niles",Yahoo Finance / TIKR,2026-12,IND,https://finance.yahoo.com/technology/ai/articles/google-1-coding-model-first-150632845.html
+S0328,finance.yahoo.com,secondary,Google Overtook Anthropic in AI Model Spending on OpenRouter 'for the First Time in 2026',Yahoo Finance,2026-12,IND,https://finance.yahoo.com/technology/ai/articles/google-overtook-anthropic-ai-model-201617821.html
+S0329,finance.yahoo.com,secondary,Google overtakes Anthropic in AI model spending on popular AI model marketplace,Yahoo Finance,~2026-11-30,IND,https://finance.yahoo.com/technology/article/google-overtakes-anthropic-in-ai-model-spending-on-popular-ai-model-marketplace-200451906.html
+S0330,finance.yahoo.com,secondary,OpenAI launches GPT-6.3 Astra following criticisms of prior AI model,Yahoo Finance,2026-12-11,CMP,https://finance.yahoo.com/technology/article/openai-launches-gpt-63-astra-following-criticisms-of-prior-ai-model-212237182.html
+S0331,financefeeds.com,secondary,,,,RE,https://financefeeds.com/alphabet-goog-stock-265-sunday-lowest-close-since-november-20-bull-280-bear-259/
+S0332,financiarul.ro,secondary,,,,RE,https://financiarul.ro/bursa/alphabet-a-pierdut-circa-517-miliarde-de-dolari-din-valoarea-de-piata-intr-o-zi/
+S0333,finviz.com,secondary,,,,RE,https://finviz.com/news/397489/alphabet-shares-rise-after-google-launches-gemini-4-argon-ai-model
+S0334,flaviocopes.com,secondary,,,,ADO,https://flaviocopes.com/gemini-4-neon/
+S0335,fonearena.com,secondary,,,,REL,https://www.fonearena.com/blog/497261/google-gemini-4-neon-features.html
+S0336,fool.com,secondary,,,,RE,https://fool.com/investing/2026/12/16/can-alphabet-topple-apple-5-trillion-market-value-by-2030
+S0337,fool.com,secondary,,,,RE,https://www.fool.com/data-news/2024/04/29/alphabet-surpasses-q1-expectations
+S0338,fool.com,secondary,,,,RE,https://www.fool.com/earnings/call-transcripts/2025/07/23/alphabet-googl-q2-2025-earnings-call-transcript/
+S0339,fool.com,secondary,,,,RE,https://www.fool.com/earnings/call-transcripts/2025/10/30/alphabet-goog-q3-2025-earnings-call-transcript
+S0340,fool.com,secondary,Alphabet (GOOGL) Q3 2026 Earnings Call Transcript,The Motley Fool,2026-10-29,ECO;STR,https://www.fool.com/earnings/call-transcripts/2026/10/29/alphabet-googl-q3-2026-earnings-call-transcript/
+S0341,fool.com,secondary,,,,STR,https://www.fool.com/investing/2026/07/17/why-alphabet-stock-dropped-on-friday/
+S0342,fool.com,secondary,Alphabet Just Lost $500 Billion in Market Value,The Motley Fool,2026-10-29,FIN,https://www.fool.com/investing/2026/10/29/alphabet-just-lost-500-billion-in-market-value-a-o/
+S0343,forbes.com,secondary,Google Limits Gemini 4 Carbon To Vetted Cyber Defenders,Forbes,2026-10-30,REL,https://www.forbes.com/sites/janakirammsv/2026/10/30/google-limits-gemini-4-carbon-to-vetted-cyber-defenders/
+S0344,forbesmiddleeast.com,secondary,OpenAI Unveils GPT-6.3 Astra As AI Competition With Anthropic Intensifies,Forbes Middle East,2026-12,IND,https://www.forbesmiddleeast.com/innovation/artificial-intelligence-machine-learning/openai-launches-gpt-63-astra-with-autonomous-mode-that-can-run-for-more-than-a-day
+S0345,forklog.com,secondary,OpenAI launches GPT-6.2 Astra and Sol,ForkLog,2026-11-17,CMP;REL,https://forklog.com/en/openai-launches-gpt-6-2-astra-and-sol/
+S0346,fortune.com,tier1_press,,,,RE,https://fortune.com/2024/07/23/alphabet-earnings-profits-data-centers-advertising-ai/
+S0347,fortune.com,tier1_press,,,,RE,https://fortune.com/2025/02/05/alphabet-ceo-sundar-pichai-google-self-driving-cars-waymo-youtube-growth-ai-future
+S0348,fortune.com,tier1_press,,,,RB,https://fortune.com/2025/09/02/google-antitrust-remedy-ruling-exclusive-search-distribution-deals-chrome/
+S0349,fortune.com,tier1_press,,,,RC,https://fortune.com/2025/11/12/openai-cash-burn-rate-annual-losses-2028-profitable-2030-financial-documents/
+S0350,fortune.com,primary,"Demis Hassabis steps down, Google DeepMind AI shakeup",Fortune,2026-08-05,RB;REL;STR,https://fortune.com/2026/08/05/demis-hassabis-steps-down-google-deepmind-ai-shakeup/
+S0351,fortune.com,tier1_press,,,,RC,https://fortune.com/2026/09/12/sam-altman-openai-ipo-delay-ill-advised-moment-safety-concerns/
+S0352,fortune.com,tier1_press,OpenAI launches new flagship model GPT-6.3 Astra,Fortune,2026-12-11,CMP,https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/
+S0353,fortune.com,tier1_press,,,,RC,https://www.fortune.com/2026/08/15/anthropic-revenue-q2-11-5-billion-ipo-investors/
+S0354,fourweekmba.com,secondary,,,,RD,https://fourweekmba.com/?p=322668
+S0355,fourweekmba.com,secondary,,,,ADO,https://fourweekmba.com/ai-2-9m-views-dhh-sweeney-and-a16zs-casado-rave-about-neon/
+S0356,fourweekmba.com,secondary,,,,RD,https://fourweekmba.com/ai-anthropic-holds-39-of-coding-spend-3-open-labs-take-34/
+S0357,fourweekmba.com,secondary,,,,RC,https://fourweekmba.com/ai-anthropics-s-1-shows-16-3b-half-year-revenue-up-14x/
+S0358,fourweekmba.com,secondary,,,,RD,https://fourweekmba.com/ai-arenas-top-15-has-no-openai-model-anthropic-holds-8-spots/
+S0359,fourweekmba.com,secondary,,,,RC,https://fourweekmba.com/ai-chatgpt-12b-weekly-users-devday-2026-distribution/
+S0360,fourweekmba.com,secondary,,,,RC,https://fourweekmba.com/ai-chatgpt-tops-100m-paying-subscribers-double-februarys-50m/
+S0361,fourweekmba.com,secondary,,,,RC,https://fourweekmba.com/ai-claude-code-run-rate-agentic-layer/
+S0362,fourweekmba.com,independent_eval,"DeepSeek Takes 66% of OpenRouter Top-10 Tokens, Up From 56%",,unverified,CMP;IND,https://fourweekmba.com/ai-deepseek-takes-66-of-openrouter-top-10-tokens-up-from-56/
+S0363,fourweekmba.com,secondary,Gemini 4 Neon Passed 100T API Tokens in Two Weeks: Pichai,,2026-12,ADO;ECO;IND;RD;REL;STR,https://fourweekmba.com/ai-gemini-4-neon-passed-100t-api-tokens-in-two-weeks-pichai/
+S0364,fourweekmba.com,secondary,Gemini 4 Neon Ranks Second on Epoch's Capabilities Index,FourWeekMBA,2026-12,CMP;RD,https://fourweekmba.com/ai-gemini-4-neon-ranks-second-on-epochs-capabilities-index/
+S0365,fourweekmba.com,secondary,,,,REL,https://fourweekmba.com/ai-gemini-4-neon-spotted-in-gemini-web-code-google-lists-3/
+S0366,fourweekmba.com,secondary,,,,RD,https://fourweekmba.com/ai-gemini-4-neon-trails-claude-fable-5-2-by-0-75-for-62-5-less/
+S0367,fourweekmba.com,secondary,,,,ADO,https://fourweekmba.com/ai-gemini-topped-googles-2025-searches-no-ai-chatbot-in-2026/
+S0368,fourweekmba.com,secondary,,,,ADO;CMP;ECO;IND;REL;STR,https://fourweekmba.com/ai-google-adds-gemini-4-neon-to-ai-mode-opens-carbon-to-pro/
+S0369,fourweekmba.com,independent_eval,"Google Beat Anthropic in OpenRouter Spend for a Day, Checked",FourWeekMBA,2026-12,IND;RD,https://fourweekmba.com/ai-google-beat-anthropic-in-openrouter-spend-for-a-day-checked/
+S0370,fourweekmba.com,secondary,,,,FIN,https://fourweekmba.com/ai-google-cloud-revenue-doubles-to-30-7b-as-capex-hits-51-4b/
+S0371,fourweekmba.com,secondary,,,,CMP;ECO;IND;REL;STR,https://fourweekmba.com/ai-google-retires-gemini-4-argon-63-days-after-its-release/
+S0372,fourweekmba.com,secondary,,,,RB,https://fourweekmba.com/ai-google-subscriptions-devices-hit-14-3b-youtube-tops-150m/
+S0373,fourweekmba.com,secondary,,,,RC,https://fourweekmba.com/ai-googles-api-nears-46-trillion-tokens-a-day-up-over-4x/
+S0374,fourweekmba.com,secondary,GPT-6.3 Astra Leads Arena WebDev by 133,FourWeekMBA,2026-12-13,CMP,https://fourweekmba.com/ai-gpt-6-3-astra-leads-arena-webdev-by-133-bettors-flip-to-86/
+S0375,fourweekmba.com,secondary,,,,ADO,https://fourweekmba.com/ai-pichai-neon-set-a-day-1-api-record-antigravity-tokens-82/
+S0376,futuresearch.ai,independent_eval,,,,TEC,https://futuresearch.ai/app/p/a/frontier-metr-time-horizon-2029
+S0377,futurumgroup.com,secondary,,,,RE,https://futurumgroup.com/insights/alphabet-q4-2024-ad-strength-overshadowed-by-cloud-revenue-miss/
+S0378,fxleaders.com,secondary,,,,RB,https://www.fxleaders.com/news/2026/12/09/alphabet-stock-googl-tests-key-support-despite-google-gemini-expansion-and-bullish-analysts/
+S0379,gabs.app,secondary,"Gemini 4 Neon ties Fable 5.2 as a coding agent, in Google's harness",Gabs,2026-11,TEC,https://www.gabs.app/blog/gemini-4-neon-coding-agent-vs-fable-5-2
+S0380,gate.com,secondary,Grok 4.8 Remains Unreleased,Gate,2026-12,STR,https://www.gate.com/news/detail/grok-48-remains-unreleased-xais-rl-training-extends-past-59-day-gap-25741399
+S0381,geeky-gadgets.com,secondary,Google Gemini 3.5 Pro Cancellation Rumors Explained,,2026-08,CMP;REL,https://www.geeky-gadgets.com/google-gemini-3-5-pro-canceled-rumors/
+S0382,geotoolbox.ai,secondary,,,,REL,https://geotoolbox.ai/blog/gemini-4-neon
+S0383,getaibook.com,secondary,Gemini 4 Neon: Google's $3/$15 middle model leads Opus 5.5 and GPT-6.2 Sol on most of its own benchmarks,getaibook,2026-11,REL,https://getaibook.com/news/gemini-4-neon-3-15-pricing-agent-benchmarks-replaces-argon/
+S0384,getdeploying.com,secondary,,,,CMP,https://getdeploying.com/llms/gemini-4-neon
+S0385,gigazine.net,secondary,,,,CMP,https://gigazine.net/gsc_news/en/20261201-google-overtook-anthropic/
+S0386,github.com,secondary,[Bug]: Custom-provider gemini-4-neon is sent to the OpenAI Responses API,GitHub (CherryHQ/cherry-studio),2026-11/12,IND,https://github.com/CherryHQ/cherry-studio/issues/27668
+S0387,github.com,secondary,,,,ADO,https://github.com/duanyytop/agents-radar/issues/4369
+S0388,github.com,secondary,Support Gemini 4 Neon tool calls (preserve thought signatures),GitHub (last9/mithai),2026-11/12,IND,https://github.com/last9/mithai/issues/109
+S0389,googlecloudpresscorner.com,secondary,,,,RA,https://www.googlecloudpresscorner.com/2026-04-22-Thinking-Machines-Expands-Use-of-Google-Cloud-AI-Hypercomputer
+S0390,grokipedia.com,secondary,Grok 5,Grokipedia,2026-12,CMP,https://grokipedia.com/page/Grok_5
+S0391,gurufocus.com,secondary,"Alphabet Q3 2026 Earnings Call Highlights: Cloud Revenue Doubles, Gemini Hits 1 Billion Users, CapEx toward $205B",GuruFocus,2026-10,ECO;FIN;INF;STR,https://www.gurufocus.com/news/9149651/alphabet-inc-goog-q3-2026-earnings-call-highlights-cloud-revenue-doubles-gemini-hits-1-billion-users-and-capex-surges-toward-205-billion
+S0392,gurufocus.com,secondary,Alphabet (GOOGL) Jumps 5.6% as Jefferies Says Gemini Neon Puts Google at AI Front,GuruFocus,2026-11-30,IND,https://www.gurufocus.com/news/9230403/alphabet-googl-jumps-56-as-jefferies-says-gemini-neon-puts-google-at-ai-front
+S0393,heise.de,secondary,,,,RE,https://heise.de/-11165800
+S0394,heise.de,secondary,,,,RA,https://heise.de/-11270454
+S0395,help.apiyi.com,secondary,"How Fast Is Gemini 4 Neon: Four Thinking Levels, First Token and Per-Second Output",Apiyi.com Blog,2026-12-02,TEC,https://help.apiyi.com/en/gemini-4-neon-speed-thinking-levels-review-en.html
+S0396,heygotrade.com,secondary,,,,RE,https://www.heygotrade.com/en/news/google-googl-stock-news-december-10-2026/
+S0397,heygotrade.com,secondary,,,,RE,https://www.heygotrade.com/en/news/google-googl-stock-news-november-19-2026/
+S0398,heygotrade.com,secondary,,,,RE,https://www.heygotrade.com/en/news/google-googl-stock-news-november-25-2026/
+S0399,heygotrade.com,secondary,,,,RE,https://www.heygotrade.com/en/news/google-googl-stock-news-october-29-2026/
+S0400,heygotrade.com,secondary,Google Stock (GOOGL) Falls 12.6% After Q3 Earnings Report (Oct 29),Gotrade,2026-10-30,FIN,https://www.heygotrade.com/en/news/google-googl-stock-news-october-30-2026/
+S0401,hollywoodreporter.com,secondary,,,,RE,https://www.hollywoodreporter.com/business/business-news/youtube-ad-revenue-reported-giant-alphabet-google-profits-1236654342/
+S0402,hpcwire.com,primary,,,,RB,https://www.hpcwire.com/bigdatawire/2026/08/06/what-google-deepminds-departures-say-about-the-ai-talent-war/
+S0403,hpcwire.com,secondary,,,,INF,https://www.hpcwire.com/off-the-wire/google-cloud-introduces-ironwood-tpu-and-new-axion-instances-for-large-scale-ai/
+S0404,huggingnews.com,independent_eval,Google Tops OpenRouter Spend as Gemini 4 Neon Jumps 124% to 910B Daily Tokens,HuggingNews,2026-11/12,IND,https://huggingnews.com/ai/google-tops-openrouter-spend-as-gemini-4-neon-jumps-124percent-to-910b-d-b5d37141
+S0405,i10x.ai,independent_eval,Gemini 4 Neon vs Claude: What OpenRouter Data Says About the Developer Switch,i10x,2026-12,ADO;IND;STR,https://i10x.ai/news/gemini-4-neon-vs-claude-openrouter-coding-spend-share-developer-switch
+S0406,i10x.ai,independent_eval,Google Passed Anthropic in OpenRouter Spend for a Day: What the Data Shows,i10x,2026-12,IND,https://i10x.ai/news/google-tops-anthropic-openrouter-spend-gemini-4-neon-what-data-shows
+S0407,iacompa.com,secondary,,,,CMP,https://iacompa.com/news/google-gemini-4-neon
+S0408,ibtimes.com.au,secondary,,,,FIN,https://www.ibtimes.com.au/alphabet-shares-plunge-ai-spending-profit-cash-flow-1877589
+S0409,implicator.ai,secondary,Google Gemini Neon task cost,Implicator.ai,2026-11,REL,https://implicator.ai/google-gemini-neon-task-cost
+S0410,implicator.ai,secondary,,,,REL,https://www.implicator.ai/google-cant-rule-out-gemini-4-argon-hit-its-bio-and-cyber-danger-thresholds/
+S0411,implicator.ai,secondary,OpenAI Code Red: Altman Halts Ads as Gemini Surges,Implicator.ai,dated 2026-12-12 (doubtful),IND,https://www.implicator.ai/openai-calls-code-red-while-washington-calls-foul-on-its-ai-czar/
+S0412,in.marketscreener.com,secondary,,,,FIN,https://in.marketscreener.com/news/openai-unveils-gpt-6-3-astra-as-it-seeks-to-keep-pace-with-anthropic-ce7850d9d981f32c
+S0413,infoq.com,secondary,,,,INF,https://www.infoq.com/news/2024/12/google-trillium-tpu-is-ga
+S0414,innfactory.ai,secondary,"Google Gemini 4: Hydrogen, Neon, Carbon & EU Hosting",innFactory,2026-11/12,ECO,https://innfactory.ai/en/ai-models/google-gemini/
+S0415,investing.com,secondary,Alphabet Q3 2026 slides: $128B revenue overshadowed by profit miss,Investing.com,2026-10,ECO;STR,https://www.investing.com/news/company-news/alphabet-q3-2026-slides-128b-revenue-overshadowed-by-profit-miss-93CH-4981067
+S0416,investors.broadcom.com,secondary,Broadcom fiscal Q4 2025 earnings call,Broadcom,2025-12-11,INF,https://investors.broadcom.com/
+S0417,isomorphiclabs.com,secondary,Isomorphic Labs announces $600M external investment round (background knowledge; URL not re-verified),Isomorphic Labs,2025-03-31,STR,https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-600m-external-investment-round
+S0418,itechify.com,secondary,,,,ADO,https://itechify.com/2026/12/06/gemini-4-neon-usage-all-time-highs-pichai/
+S0419,itechify.com,secondary,,,,ADO,https://itechify.com/2026/12/08/gemini-4-neon-ai-mode-google-search/
+S0420,itpro.com,secondary,,,,RA,https://www.itpro.com/uk/infrastructure/anthropic-pens-multi-gigawatt-tpu-deal-with-google-and-broadcom-as-claude-demand-picks-up
+S0421,itpro.com,secondary,,,,RA,https://www.itpro.com/uk/infrastructure/google-cloud-eighth-generation-tpu-8t-8i-ai-inference-training
+S0422,journalarta.com,secondary,,,,RE,https://journalarta.com/en/2026/11/25/alphabet-shares-fall-to-279-05-as-ai-rally-fades/
+S0423,journalarta.com,secondary,,,,RE,https://journalarta.com/en/2026/11/27/alphabet-shares-fall-to-273-10-as-bear-market-slide-nears-november-low/
+S0424,journalarta.com,secondary,,,,RE,https://journalarta.com/en/2026/12/01/alphabet-stock-gains-to-297-68-but-remains-26-below-its-yearly-peak/
+S0425,journalarta.com,secondary,,,,RE,https://journalarta.com/en/2026/12/02/alphabet-shares-slip-below-300-as-five-day-rebound-meets-resistance/
+S0426,justice.gov,secondary,,,,RB,https://justice.gov/opa/pr/department-justice-again-wins-substantial-relief-against-google
+S0427,justice.gov,secondary,US v. Google (search) remedies opinion (background knowledge; URL not re-verified),US DOJ / D.D.C.,2025-09-02,STR,https://www.justice.gov/atr/case/us-and-plaintiff-states-v-google-llc
+S0428,justice.gov,secondary,US v. Google (ad tech) liability ruling (background knowledge; URL not re-verified),US DOJ,2025-04-17,STR,https://www.justice.gov/opa/pr/department-justice-prevails-landmark-antitrust-case-against-google
+S0429,kalkinemedia.com,secondary,Is Gemini Neon Behind Alphabet's (NASDAQ:GOOGL) Sharp Share Gain?,Kalkine Media,~2026-11-30,IND,https://kalkinemedia.com/us/stocks/communication/is-gemini-neon-behind-alphabets-nasdaqgoogl-sharp-share-gain
+S0430,kalshi.com,secondary,,,,RE,https://kalshi.com/perps/kxGOOGLperp
+S0431,kblip.com,secondary,"Gemini 4 Neon vision tasks plagued by hallucinations, Reddit users report",KBlip,2026-12,TEC,https://kblip.com/social/gemini-4-neon-vision-tasks-plagued-by-hallucinations-reddit-wEF3YH5
+S0432,kgi.georgetown.edu,secondary,,,,RB,https://kgi.georgetown.edu/wp-content/uploads/2026/04/Designing_the_Technical_Committee_Report_KGI-FINAL-April-2026.pdf
+S0433,klu.ai,secondary,Humanity's Last Exam (HLE),Klu,2026-12,TEC,https://klu.ai/benchmarks/humanitys-last-exam
+S0434,komonews.com,secondary,,,,RC,https://komonews.com/news/nation-world/google-gemini-passes-1-billion-monthly-users-as-chatgpt-reaches-1-billion-weekly-users
+S0435,kraken.com,secondary,,,,RE,https://www.kraken.com/stocks/googl
+S0436,kucoin.com,secondary,Jefferies upgrades Google to $400 target as Gemini 4 Neon launches,KuCoin News,2026-11,IND,https://www.kucoin.com/news/flash/jefferies-upgrades-google-to-400-target-as-gemini-4-neon-launches
+S0437,kuow.org,secondary,,,,RC,https://www.kuow.org/npr-news/2026-11-19/ai-giant-anthropic-raises-more-than-100-billion-in-record-setting-ipo
+S0438,law360.com,secondary,,,,RB,https://www.law360.com/articles/2540151
+S0439,layer3labs.io,secondary,,,,CMP;REL,https://www.layer3labs.io/guides/gemini-4-neon-pricing
+S0440,layer3labs.io,secondary,,,,ECO,https://www.layer3labs.io/guides/gemini-pricing
+S0441,lens.lunartech.ai,secondary,,,,CMP,https://lens.lunartech.ai/post/arena-gemini-4-carbon-cost-per-task-rivals
+S0442,letsdatascience.com,secondary,,,,FIN;RA,https://letsdatascience.com/blog/google-cloud-doubled-alphabet-burned-9-billion-cash
+S0443,letsdatascience.com,primary,,,,RD,https://letsdatascience.com/news/google-deepmind-launches-gemini-4-neon-with-lower-cost-per-t-00b19126
+S0444,letsdatascience.com,secondary,,,,ADO;CMP;IND;REL;STR;TEC,https://letsdatascience.com/news/google-releases-gemini-4-neon-ranking-third-on-artificial-an-a84bb368
+S0445,letsdatascience.com,independent_eval,,,,RD,https://letsdatascience.com/news/openrouter-says-google-overtook-anthropic-in-user-spend-fbe83421
+S0446,liaocaoxuezhe.com,secondary,An In-Depth Hands-On Test of Gemini 4 Neon,liaocaoxuezhe,2026-11,CMP,https://www.liaocaoxuezhe.com/article/gemini-4-neon-hands-on/en/
+S0447,lindy.ai,secondary,"Gemini 4 Neon vs Carbon: Benchmarks, Cost & Access",Lindy,2026-11,TEC,https://www.lindy.ai/blog/gemini-4-neon-vs-gemini-4-carbon
+S0448,lindy.ai,secondary,"GPT-6.2 Astra & Sol: Pricing, Benchmarks, and What Changed",Lindy,2026-11,CMP,https://www.lindy.ai/blog/gpt-6-2-astra
+S0449,llmbenchmark.ai,secondary,,,,TEC,https://llmbenchmark.ai/benchmarks
+S0450,llmleaderboard.com,secondary,"Gemini 4 Neon Benchmarks, Pricing & Specs",LLM Leaderboard,2026-11,TEC,https://llmleaderboard.com/models/gemini-4-neon
+S0451,llmlearner.com,secondary,Vals Index v2.2 Leaderboard (Nov 2026),LLMLearner,2026-11,CMP,https://llmlearner.com/rankings/vals-index-v2-2
+S0452,llmmodels.org,secondary,,,,REL,https://llmmodels.org/models/gemini-4-neon/
+S0453,longbridge.com,secondary,,,,RB,https://longbridge.com/en/news/303610803
+S0454,longbridge.com,secondary,US Stock Movement (Alphabet),Longbridge,2026-11,IND,https://longbridge.com/en/news/306130228
+S0455,m.washingtontimes.com,secondary,,,,RB,https://m.washingtontimes.com/news/2025/dec/9/google-faces-new-antitrust-probe-europe-content-uses-ai/
+S0456,macrumors.com,secondary,,,,RB,https://macrumors.com/2026/01/12/google-gemini-future-apple-intelligence-features/
+S0457,macrumors.com,secondary,,,,RB,https://www.macrumors.com/2026/05/05/ios-27-third-party-chatbots-apple-intelligence/
+S0458,macrumors.com,secondary,,,,RB,https://www.macrumors.com/2026/05/22/google-search-monopoly-appeal/
+S0459,macrumors.com,secondary,OpenAI Launches GPT-6.3 Astra as New ChatGPT Flagship,MacRumors,2026-12-11,CMP;IND,https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/
+S0460,macstories.net,secondary,,,,RB,https://www.macstories.net/stories/ios-and-ipados-27-review/4/
+S0461,magica.com,secondary,,,,ADO;ECO;REL,https://magica.com/news/gemini-4-neon-google-search-hydrogen-default
+S0462,magica.com,secondary,,,,CMP;IND;REL,https://magica.com/news/google-gemini-4-argon-api-carbon-migration
+S0463,marketscreener.com,secondary,OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic,MarketScreener (Reuters),2026-12-11,FIN;IND,https://www.marketscreener.com/news/openai-unveils-gpt-6-3-astra-as-it-seeks-to-keep-pace-with-anthropic-ce7850d9d981f32c
+S0464,massive.com,secondary,,,,RE,https://massive.com/quote/googl
+S0465,mediapost.com,secondary,,,,RE,https://www.mediapost.com/publications/article/405340/alphabet-revenue-up-12-to-90b-in-q1-driven-by-g.html
+S0466,mediapost.com,secondary,,,,RB,https://www.mediapost.com/publications/article/416888/google-search-remedies-too-weak-feds-tell-appeals.html
+S0467,metatrader.com,secondary,,,,FIN,https://www.metatrader.com/en/symbols/nasdaq/googl/documents/3154499-quarterly-report-q3-fy2026
+S0468,metr.org,independent_eval,AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure,METR,2026-11-20,CMP;STR,https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+S0469,mindpattern.ai,secondary,"Jeremy Howard says Gemini 4 Neon invented approvals, passing tests and user requests",MindPattern,2026-12-15,TEC,https://mindpattern.ai/s/2026-12-15-jeremy-howard-says-gemini-4-neon-invented-approvals-passing-tests-and-user-requests
+S0470,mlq.ai,secondary,Alphabet's Search Growth Slowed as AI Mode Queries Shifted Into Lower-Yield Formats,MLQ.ai,2026-10,ECO;STR,https://mlq.ai/news/alphabets-search-growth-slowed-as-ai-mode-queries-shifted-into-lower-yield-formats/
+S0471,modelavailability.com,secondary,Google Models on GCP Agent Platform (formerly Vertex AI) — Regions & Pricing,modelavailability.com,2026-12,REL,https://modelavailability.com/platforms/gcp/publishers/google
+S0472,moomoo.com,secondary,Alphabet Q4 2025 Earnings Call,moomoo Community,2026-02,FIN,https://www.moomoo.com/community/feed/alphabet-q4-2025-earnings-call-with-japanese-subtitles-116014491172870
+S0473,moomoo.com,secondary,Jefferies Officially Declares Google the Leader in the 'Model Race',Moomoo,~2026-11-30,IND,https://www.moomoo.com/news/post/1006189215/jefferies-officially-declares-google-the-leader-in-the-model-race
+S0474,moomoo.com,secondary,,,,FIN,https://www.moomoo.com/news/post/1007524643/gpt-6-3-astra-triggers-a-tsunami-of-ai-inference
+S0475,morningstar.co.uk,secondary,,,,RE,https://morningstar.co.uk/uk/news/251474/alphabet-q2-earnings-search-and-cloud-growth-remain-impressive.aspx
+S0476,morphllm.com,secondary,"Kimi K3.1 (K3.1 Pro): Benchmarks, API Pricing, Open Weights",Morph,2026-11,CMP,https://www.morphllm.com/kimi-k3-1
+S0477,morphllm.com,secondary,"Claude Opus 5.5: Pricing, Benchmarks, Context Window, API",Morph,2026,CMP,https://www.morphllm.com/opus-5-5
+S0478,nasdaq.com,secondary,,,,RE,https://www.nasdaq.com/articles/alphabet-crushes-earnings-again-reports-48-cloud-revenue-growth
+S0479,nasdaq.com,secondary,,,,RE,https://www.nasdaq.com/articles/alphabet-posts-14-revenue-gain-q2
+S0480,nasdaq.com,secondary,,,,RE,https://www.nasdaq.com/articles/alphabet-q2-earnings-call-highlights
+S0481,nasdaq.com,secondary,,,,RE,https://www.nasdaq.com/articles/alphabets-q3-earnings-beat-estimates-revenues-increase-y-y
+S0482,nature.com,secondary,AlphaFold 3 (Nature),Nature / Google DeepMind,2024-05-08,STR,https://www.nature.com/articles/s41586-024-07487-w
+S0483,nbcnews.com,secondary,,,,RA,https://www.nbcnews.com/business/business-news/openai-taps-broadcom-build-first-ai-processor-latest-chip-deal-rcna237300
+S0484,neomanex.com,secondary,,,,REL,https://neomanex.com/news/gemini-4-argon-deprecated-routes-to-carbon-dec-15-avoid
+S0485,neoteo.com,secondary,Gemini 4 Neon launch: Google's 32% task-cost result,NeoTeo,2026-11,TEC,https://www.neoteo.com/en/google-announces-gemini-4-neon-with-32-lower-task-cost-vs-carbon-at-default-high
+S0486,neoteo.com,secondary,Report: Gemini user-turn share in T3 Code rose to 15%,Neoteo,2026-12,ADO,https://www.neoteo.com/en/report-puts-gemini-models-at-15-of-t3-code-user-turns
+S0487,networkworld.com,secondary,,,,RA,https://www.networkworld.com/article/4200864/google-has-started-selling-tpus-but-still-keeps-most-for-itself.html
+S0488,networth.com,secondary,Alphabet Net Worth 2026,Networth.com,2026-11,FIN,https://networth.com/companies/alphabet/
+S0489,neuraltrust.ai,secondary,Gemini 4 Argon: Pricing and Benchmarks,NeuralTrust,2026,CMP,https://neuraltrust.ai/blog/gemini-4-argon
+S0490,news.bgov.com,secondary,,,,RC,https://news.bgov.com/legal-ops-and-tech/anthropic-revenue-run-rate-surpasses-65-billion-ahead-of-ipo
+S0491,news.bloomberglaw.com,tier1_press,,,,RB;STR,https://news.bloomberglaw.com/ip-law/google-gemini-launch-delayed-as-tech-falls-short-of-goals-2
+S0492,news.bloomberglaw.com,tier1_press,,,,RC,https://news.bloomberglaw.com/states-of-play/openais-annualized-revenue-nears-50-billion-ft-says
+S0493,news.futunn.com,secondary,Jefferies: Gemini 4 Neon Tops the Charts; Google Poised to Shine in 2027 Under Odd-Year Hypothesis,Futu News,2026-11,IND,https://news.futunn.com/en/post/1005924725/jefferies-gemini-4-neon-tops-the-charts-google-poised-to
+S0494,news.futunn.com,secondary,,,,IND,https://news.futunn.com/en/post/1006024491/jefferies-officially-declares-google-leading-in-the-model-race-gemini
+S0495,news.futunn.com,secondary,"GPT-6.3 Astra Boosts Market Confidence! OpenAI's Implied Valuation Rebounds to $1.4 Trillion, Eyeing an IPO in 2027",Futu News,2026-12,FIN,https://news.futunn.com/en/post/1007269795/gpt-6-3-astra-boosts-market-confidence-openai-s-implied
+S0496,news.ycombinator.com,secondary,Gemini 4 Neon (discussion),Hacker News,2026-11-18,ADO;STR;TEC,https://news.ycombinator.com/item?id=50552424
+S0497,news.ycombinator.com,secondary,,,,ADO,https://news.ycombinator.com/item?id=50568130
+S0498,newsable.asianetnews.com,secondary,OpenAI Unveils GPT-6.3 Astra to Outperform Rivals at Lower Costs,Asianet Newsable,2026-12,IND,https://newsable.asianetnews.com/business/openai-unveils-gpt-6-3-astra-to-outperform-rivals-at-lower-costs-articleshow-h8e0auz
+S0499,newsletter.semianalysis.com,secondary,TPUv7: Google Takes a Swing at the King,SemiAnalysis,2025-11,INF,https://newsletter.semianalysis.com/
+S0500,newsquawk.com,secondary,,,,RE,https://www.newsquawk.com/headlines/alphabet-goog-ceo-says-gemini-4-neon-begins-rolling-out-today
+S0501,nobelprize.org,secondary,Nobel Prize in Chemistry 2024,NobelPrize.org,2024-10-09,STR,https://www.nobelprize.org/prizes/chemistry/2024/summary/
+S0502,nokiapoweruser.com,secondary,,,,CMP;RB,https://nokiapoweruser.com/google-shelves-gemini-3-5-pro-pivot-gemini-4/
+S0503,notebookcheck.net,secondary,,,,ADO,https://notebookcheck.net/Epic-CEO-Tim-Sweeney-calls-Google-s-Gemini-4-Neon-wildly-intelligent-calling-himself-the-bottleneck.1469432.0.html
+S0504,notebookcheck.net,secondary,Gemini 4 Neon replaces Argon for Google AI Pro subscribers,Notebookcheck,2026-11,ADO;CMP;REL,https://www.notebookcheck.net/Gemini-4-Neon-replaces-Argon-for-Google-AI-Pro-subscribers.1454281.0.html
+S0505,nowrap.ai,secondary,Gemini 4 Neon: benchmarks vs Opus 5.5 and GPT-6.2 Sol,Nowrap,2026-11,CMP;TEC,https://nowrap.ai/news/google-gemini-4-neon
+S0506,ny1.com,secondary,,,,RB,https://ny1.com/nyc/all-boroughs/ap-top-news/2026/09/02/judge-orders-changes-to-googles-digital-ads-business-but-spares-it-from-a-breakup
+S0507,ny1.com,secondary,,,,FIN;RC;STR,https://ny1.com/nyc/all-boroughs/ap-top-news/2026/10/28/google-misses-revenue-expectations-alphabet-stock-sinks-in-early-after-hours-trading
+S0508,officechai.com,secondary,,,,CMP;STR;TEC,https://officechai.com/ai/gemini-4-argon-scores-97-5-on-arc-agi-3-with-harness-only-second-behind-gpt-6-astra/
+S0509,officechai.com,independent_eval,Gemini 4 Neon Becomes Top Coding Model On OpenRouter For The First Time,OfficeChai,2026-11/12,ADO;IND;RD;STR,https://officechai.com/ai/gemini-4-neon-becomes-top-coding-model-on-openrouter-for-the-first-time/
+S0510,officechai.com,secondary,,,,CMP;REL;TEC,https://officechai.com/ai/gemini-4-neon-places-ahead-of-gemini-4-carbon-on-artificial-analysis-intelligence-index-becomes-googles-top-model/
+S0511,officechai.com,secondary,"Gemini 4 Neon Receives Praise From Ruby On Rails Creator, Epic Games Founder, Vercel CEO & Others",OfficeChai,2026-11,ADO;STR,https://officechai.com/ai/gemini-4-neon-receives-praise-from-ruby-on-rails-creator-epic-games-founder-vercel-ceo-others/
+S0512,officechai.com,secondary,"Google AI Ultra Subs Have Doubled..., Antigravity's DAUs Are Up 60%: Sundar Pichai",OfficeChai,2026-12,ADO;STR,https://officechai.com/ai/google-ai-ultra-subs-have-doubled-since-geminis-launch-antigravitys-daus-are-up-60-sundar-pichai/
+S0513,officechai.com,secondary,,,,RB,https://officechai.com/ai/google-has-silently-canceled-gemini-3-5-pro-says-semi-analysis-report/
+S0514,officechai.com,independent_eval,,,,ADO,https://officechai.com/ai/google-passes-openai-on-dollar-spend-on-openrouter-after-gemini-4-neon-release/
+S0515,officechai.com,secondary,,,,RB,https://officechai.com/ai/googles-koray-kavukcuoglu-attributes-companys-recent-ai-progress-to-rsi/
+S0516,officechai.com,secondary,,,,RD,https://officechai.com/ai/gpt-6-2-astra-artificial-analysis-intelligence-index/
+S0517,officechai.com,secondary,"OpenAI Launches GPT 6.3 Astra, Beats Fable 5.2 And Gemini 4 Neon On Most Benchmarks",OfficeChai,2026-12-11,IND,https://officechai.com/ai/gpt-6-3-astra-benchmarks/
+S0518,officechai.com,secondary,,,,RD,https://officechai.com/ai/gpt-6-3-astra-places-second-behind-fable-5-2-on-artificial-analysis-intelligence-index/
+S0519,officechai.com,independent_eval,Users Spend More On Google Models Than Anthropic Models On OpenRouter For First Time In 2026,OfficeChai,~2026-11-30,IND,https://officechai.com/ai/users-spent-more-on-google-models-than-anthropic-models-on-openrouter-for-first-time-in-2026/
+S0520,ofox.ai,secondary,,,,REL,https://ofox.ai/blog/gemini-4-neon-api-guide/
+S0521,onairtoday.com,secondary,,,,ADO,https://onairtoday.com/article/how-enterprises-scaling-agentic-work-gemini-4-hydrogen-neon-google-cloud-dwltq0
+S0522,online-tech-tips.com,secondary,Google releases Gemini 4 Neon with faster frontier-level reasoning,Online Tech Tips,2026-11,REL,https://www.online-tech-tips.com/google-gemini-4-neon-release/
+S0523,openai.com,primary,,,,RC,https://openai.com/index/accelerating-the-next-phase-ai/
+S0524,openai.com,primary,Announcing The Stargate Project,OpenAI,2025-01-21,INF;STR,https://openai.com/index/announcing-the-stargate-project/
+S0525,openai.com,primary,,,,RA,https://openai.com/index/five-new-stargate-sites/
+S0526,openai.com,primary,Introducing GPT-6.3 Astra,OpenAI,2026-12-11,CMP,https://openai.com/index/introducing-gpt-6-3-astra/
+S0527,openai.com,primary,,,,RC,https://openai.com/index/next-phase-of-microsoft-partnership
+S0528,openai.com,primary,OpenAI and NVIDIA announce strategic partnership to deploy 10 gigawatts of NVIDIA systems,OpenAI,2025-09-22,INF;STR,https://openai.com/index/openai-nvidia-systems-partnership/
+S0529,openrouter.ai,independent_eval,LLM Rankings,OpenRouter,2026-12-15,ADO;CMP;STR,https://openrouter.ai/rankings
+S0530,openrouter.ai,independent_eval,LLM Rankings,OpenRouter,rolling,IND,https://openrouter.ai/rankings?view=month
+S0531,openrouter.ai,independent_eval,State of AI 2026,OpenRouter,2026,IND,https://openrouter.ai/state-of-ai/2026
+S0532,orcarouter.ai,secondary,,,,REL,https://www.orcarouter.ai/blog/gemini-4-helium-leak
+S0533,orcarouter.ai,secondary,Gemini 4 Neon: What 'Adapted From Carbon' Leaves Undefined,OrcaRouter,2026-11,REL,https://www.orcarouter.ai/blog/gemini-4-neon-adapted-from-carbon
+S0534,orcarouter.ai,secondary,Gemini 4 Neon Tops the Coding Agent Index at 58.64,OrcaRouter,2026-11,CMP,https://www.orcarouter.ai/blog/gemini-4-neon-coding-agent-index
+S0535,orcarouter.ai,secondary,Grok 4.8 vs Grok 4.7: What Waiting Actually Buys,OrcaRouter,2026-12,CMP,https://www.orcarouter.ai/blog/grok-4-8-vs-grok-4-7
+S0536,particle.news,secondary,Google's Gemini 4 Neon Tops 100 Trillion API Tokens as Demand Surges,Particle,2026-12,ECO,https://particle.news/story/googles-gemini-4-neon-tops-100-trillion-api-tokens-as-demand-surges
+S0537,pasqualepillitteri.it,secondary,"Which Gemini 4 should you use? Argon, Carbon, Hydrogen and Neon compared",Pasquale Pillitteri,2026,ECO,https://pasqualepillitteri.it/en/news/32764/which-gemini-4-argon-carbon-hydrogen-compared
+S0538,pasqualepillitteri.it,secondary,,,,REL,https://pasqualepillitteri.it/en/news/39607/gemini-4-neon-tops-100-trillion-tokens-antigravity
+S0539,pcgamer.com,secondary,,,,RC,https://www.pcgamer.com/software/ai/openais-internal-documents-predict-usd14-billion-loss-in-2026-according-to-report/
+S0540,platform.claude.com,secondary,Pricing - Claude Platform Docs,Anthropic,2026-12,CMP,https://platform.claude.com/docs/en/about-claude/pricing
+S0541,platform.claude.com,secondary,,,,RC,https://platform.claude.com/docs/models/mythos-5-2/overview
+S0542,plotly.com,secondary,Gemini 4 Neon Benchmark Results for Data Analysis,Plotly,2026-11,TEC,https://plotly.com/blog/gemini-4-neon-plotly-data-analytics-bench/
+S0543,pluang.com,secondary,OpenAI releases GPT-6.3 Astra,Pluang,2026-12-12,FIN;IND,https://pluang.com/en/news-feed/openai-luncurkan-gpt-6-3-astra-lipat-tiga-batas-penggunaan
+S0544,political.org,secondary,,,,FIN;IND;STR,https://political.org/2026/10/30/alphabet-shares-plunge-13-in-worst-day-on-record-after-earnings-miss-and-negative-free-cash-flow/
+S0545,polymarket.com,secondary,Alphabet's Market Cap end of November 2026?,Polymarket,2026-11-30,FIN,https://polymarket.com/event/alphabets-market-cap-end-of-november-2026
+S0546,ppc.land,secondary,,,,RC,https://ppc.land/anthropic-files-for-nasdaq-ipo-with-16-3bn-in-first-half-revenue/
+S0547,ppc.land,secondary,,,,RE,https://ppc.land/google-search-sales-gain-just-79m-on-q2-as-query-growth-hits-5-year-high/
+S0548,ppc.land,secondary,,,,ECO,https://ppc.land/googles-gemini-4-live-cuts-spoken-reply-delay-to-0-39-seconds/
+S0549,pricepertoken.com,secondary,,,,ADO;CMP;ECO;REL;STR,https://pricepertoken.com/pricing-page/model/google-gemini-4-neon
+S0550,primexbt.com,secondary,Alphabet shares fall 10% after Q3 miss as 2026 capex holds and 2027 spending set to rise,,2026-10-29,FIN;INF,https://primexbt.com/news/alphabet-shares-fall-10-after-q3-miss-as-2026-capex-holds-and-2027-spending-set/
+S0551,pro.thestreet.com,secondary,,,,RB,https://pro.thestreet.com/portfolio/were-trimming-our-alphabet-price-target-and-asking-this-big-question
+S0552,proactiveinvestors.com,secondary,,,,RB,https://proactiveinvestors.com/companies/news/1102684
+S0553,projedefteri.com,secondary,"Gemini 4 Neon vs Argon: Price, Is It Free?",Projedefteri,2026,ECO,https://projedefteri.com/en/blog/gemini-4-neon-vs-argon/
+S0554,propakistani.pk,secondary,,,,STR,https://propakistani.pk/2026/07/17/heres-why-googles-gemini-3-5-pro-is-still-unavailable/
+S0555,pub.towardsai.net,secondary,,,,RB,https://pub.towardsai.net/in-davos-demis-hassabis-says-agi-arrives-in-five-years-255458898ea1
+S0556,pulse2.com,secondary,,,,RE,https://pulse2.com/alphabet-reports-109-9-billion-in-q1-2026-revenue-as-google-cloud-growth-accelerates-to-63/
+S0557,pydantic.dev,secondary,FrontierMath results and leaderboard,Pydantic AI Model Registry,2026-12,TEC,https://pydantic.dev/models/benchmarks/frontiermath/
+S0558,pydantic.dev,secondary,"Gemini 4 Neon pricing, benchmarks and API",Pydantic AI Model Registry,2026-11-19,TEC,https://pydantic.dev/models/list/gemini-4-neon/
+S0559,qcode.cc,secondary,,,,CMP;ECO;REL,https://qcode.cc/en/gemini-4-argon-deprecation-december-15
+S0560,radardigital.ai,independent_eval,Google surpasses Anthropic on OpenRouter for the first time in 2026,Radar Digital,2026-12,ADO,https://www.radardigital.ai/en/articles/google-surpasses-anthropic-openrouter-2026/
+S0561,requesty.ai,secondary,GPT-6.3 Astra API pricing,Requesty,2026-12,REL,https://www.requesty.ai/blog/gpt-6-3-astra-pricing-api
+S0562,respan.ai,secondary,LLM Market Share by Company & Category (Q4 2026),Respan,2026-Q4,IND,https://www.respan.ai/articles/llm-market-share
+S0563,rickorford.com,secondary,,,,RE,https://rickorford.com/alphabets-561-billion-backlog-meets-negative-cash-flow-with-shares-35-below-their-high/
+S0564,rits.shanghai.nyu.edu,secondary,,,,REL,https://rits.shanghai.nyu.edu/ai/gemini-4-neon-beats-carbon-on-the-index-at-lower-cost-per-task/
+S0565,rits.shanghai.nyu.edu,secondary,"GPT-6.2 Astra Cuts Cost per Task, and Testers Push Back",NYU Shanghai RITS,2026-11,CMP,https://rits.shanghai.nyu.edu/ai/gpt-6-2-astra-cuts-cost-per-task-and-testers-push-back/
+S0566,roic.ai,secondary,"Alphabet Q3 Misses on Profit as Cloud Shines, Capex Cools",ROIC.ai,2026-10-28,FIN,https://www.roic.ai/news/alphabet-q3-misses-on-profit-as-cloud-shines-capex-cools-10-28-2026
+S0567,routerplus.com,secondary,Gemini 4 Argon Deprecated: API Routes to Carbon Dec 15,RouterPlus,2026-12,REL,https://routerplus.com/news/gemini-4-argon-deprecated-routes-to-carbon-december-15
+S0568,rte.ie,secondary,,,,RC,https://rte.ie/news/business/2026/0305/1561832-openai-tops-25-billion-in-annualised-revenue-report/
+S0569,rte.ie,secondary,,,,RA,https://www.rte.ie/news/business/2026/0205/1556852-alphabet-quarterly-results
+S0570,rte.ie,secondary,,,,RB,https://www.rte.ie/news/business/2026/0210/1557746-google-ai-publishers
+S0571,runelab.ai,secondary,"What Is Gemini 4 Neon? Price, Access and Carbon Compared",RuneLab,2026-11,TEC,https://runelab.ai/en/blog/post/what-is-gemini-4-neon
+S0572,s206.q4cdn.com,secondary,,,,RA,https://s206.q4cdn.com/479360582/files/doc_events/2026/Feb/04/2025_Q4_Earnings_Transcript.pdf
+S0573,s206.q4cdn.com,secondary,,,,RA;RB,https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf
+S0574,s206.q4cdn.com,secondary,Alphabet Q3 2026 Earnings Slides,Alphabet IR,2026-10-28,ECO;FIN;STR,https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/2026q3-alphabet-earnings-slides.pdf
+S0575,s206.q4cdn.com,secondary,Alphabet Announces Third Quarter 2026 Results,Alphabet,2026-10-28,ADO;INF,https://s206.q4cdn.com/479360582/files/doc_news/2026/Oct/28/attachments/2026q3-alphabet-earnings-release.pdf
+S0576,sacra.com,secondary,,,,RC,https://sacra.com/c/anthropic
+S0577,sacra.com,secondary,,,,RA,https://sacra.com/research/fluidstack
+S0578,sbbit.jp,secondary,,,,RB,https://www.sbbit.jp/article/cont1/186359
+S0579,schwab.wallst.com,secondary,,,,RE,https://www.schwab.wallst.com/Prospect/Research/Stocks/Chart.asp?symbol=goog
+S0580,searchenginejournal.com,secondary,,,,RE,https://www.searchenginejournal.com/alphabet-q2-earnings-show-5-85-billion-negative-free-cash-flow/583259/
+S0581,searchenginejournal.com,secondary,Paid search is moving up the funnel: Google admits AI Mode pays less,Search Engine Journal,2026-10/11,ECO;STR,https://www.searchenginejournal.com/paid-search-is-moving-up-the-funnel-google-admits-ai-mode-pays-less/595875/
+S0582,searchengineland.com,secondary,,,,RB,https://searchengineland.com/doj-states-appeal-google-search-antitrust-remedies-ruling-468230
+S0583,searchengineland.com,secondary,,,,RB,https://searchengineland.com/google-six-years-oversight-ad-tech-antitrust-case-489201
+S0584,sec.gov,primary,Alphabet Q1 2026 results (8-K Ex. 99.1),Alphabet / SEC,2026-04-29,FIN,https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000043/googexhibit991q12026.htm
+S0585,sec.gov,primary,Alphabet Q2 2026 results (8-K Ex. 99.1),Alphabet / SEC,2026-07-22,FIN,https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000066/googexhibit991q22026.htm
+S0586,sec.gov,primary,Alphabet Form 8-K Exhibit 99.1 Q3 2026,SEC / Alphabet,2026-10-28,ECO;FIN;INF;STR,https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm
+S0587,sec.gov,primary,"Alphabet Form 10-Q, quarter ended 2026-09-30",,2026-10,FIN;IND;INF;RE;STR,https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000084/goog-20260930.htm
+S0588,sec.gov,primary,Alphabet Q3 2024 results (8-K Ex. 99.1),Alphabet / SEC,2024-10-29,FIN,https://www.sec.gov/Archives/edgar/data/1652044/000165204424000115/googexhibit991q32024.htm
+S0589,sec.gov,primary,Alphabet Q4 2024 results (8-K Ex. 99.1),,2025-02-04,FIN;INF,https://www.sec.gov/Archives/edgar/data/1652044/000165204425000010/googexhibit991q42024.htm
+S0590,sec.gov,primary,Alphabet Q1 2025 results (8-K Ex. 99.1),Alphabet / SEC,2025-04-24,FIN,https://www.sec.gov/Archives/edgar/data/1652044/000165204425000040/googexhibit991q12025.htm
+S0591,sec.gov,primary,Alphabet Q2 2025 results (8-K Ex. 99.1),Alphabet / SEC,2025-07-23,FIN,https://www.sec.gov/Archives/edgar/data/1652044/000165204425000056/googexhibit991q22025.htm
+S0592,sec.gov,primary,Alphabet Q3 2025 results (8-K Ex. 99.1),Alphabet / SEC,2025-10-29,FIN,https://www.sec.gov/Archives/edgar/data/1652044/000165204425000087/googexhibit991q32025.htm
+S0593,securitybrief.news,secondary,Google Cloud says Gemini 4 gains traction in enterprise,SecurityBrief,2026-12,ADO,https://securitybrief.news/story/google-cloud-says-gemini-4-gains-traction-in-enterprise
+S0594,securityweek.com,secondary,Google Launches Gemini 4 Argon With Guardrail-Free Access for Vetted Defenders,SecurityWeek,2026-09/10,CMP;REL,https://www.securityweek.com/google-launches-gemini-4-argon-with-guardrail-free-access-for-vetted-defenders/
+S0595,seekingalpha.com,secondary,Alphabet Stock: Gemini 4 Neon Makes The Bull Case More Concrete,Seeking Alpha,2026-11/12,IND,https://seekingalpha.com/article/4974341-alphabet-gemini-4-neon-makes-the-bull-case-more-concrete
+S0596,seekingalpha.com,secondary,Alphabet: Neon Is A True Game-Changer (Rating Upgrade),Seeking Alpha,2026-12,IND,https://seekingalpha.com/article/4977671-alphabet-neon-true-game-changer-rating-upgrade
+S0597,seekingalpha.com,secondary,,,,RA,https://seekingalpha.com/news/4582436-alphabet-signals-2026-capex-180b-190b-while-expecting-2027-to-rise-significantly
+S0598,semafor.com,secondary,,,,RE,https://semafor.com/article/07/23/2026/alphabets-free-cash-flow-turns-negative
+S0599,sentra.app,secondary,"Google AI Pro: Price, Limits, Pro vs Ultra (Dec 2026)",Sentra,2026-12,ECO,https://www.sentra.app/articles/google-ai-pro
+S0600,seroundtable.com,secondary,,,,ADO;ECO;REL,https://seroundtable.com/google-ai-mode-gemini-4-neon-42681.html
+S0601,shacknews.com,secondary,,,,RA;RC,https://www.shacknews.com/article/149205/google-3-2-quadrillion-monthly-ai-tokens
+S0602,shiftdelete.net,secondary,,,,REL,https://shiftdelete.net/en/gemini-4-neon-ai-mode-google-search
+S0603,siliconangle.com,primary,,,,RB,https://siliconangle.com/2026/01/28/google-deepmind-open-sources-alphagenome-medical-research-model/
+S0604,siliconangle.com,secondary,,,,RA,https://siliconangle.com/2026/02/26/google-meta-reportedly-strike-new-multibillion-dollar-ai-chip-deal/
+S0605,siliconangle.com,secondary,,,,RC,https://siliconangle.com/2026/03/31/openai-just-closed-record-breaking-122b-funding-round-brings-value-852b/
+S0606,siliconangle.com,secondary,,,,RA,https://siliconangle.com/2026/04/22/google-unveils-new-tpus-power-next-wave-ai-training-inference/
+S0607,siliconangle.com,secondary,,,,RC,https://siliconangle.com/2026/09/21/spacex-launches-grok-4-7-with-long-horizon-processing-safety-upgrades/
+S0608,siliconangle.com,secondary,,,,RA,https://siliconangle.com/2026/10/06/google-goes-nuclear-to-power-its-ai-data-centers-committing-to-purchase-890-megawatts-of-energy-from-constellation/
+S0609,siliconangle.com,secondary,,,,RC,https://siliconangle.com/2026/10/14/ahead-of-ipo-anthropic-reveals-its-revenue-grow-45-sequentially-to-16-8b-in-q3/
+S0610,siliconangle.com,secondary,,,,RB,https://siliconangle.com/?p=853854
+S0611,siliconreport.com,primary,,,,RB,https://www.siliconreport.com/deepmind-chief-credits-self-improvement-for-model-gains-ft-reports
+S0612,siliconreport.com,secondary,,,,REL,https://www.siliconreport.com/google-introduces-gemini-4-neon-for-complex-software-workflows
+S0613,siliconreport.com,secondary,,,,ADO;ECO;REL;STR,https://www.siliconreport.com/pichai-says-gemini-usage-hit-all-time-highs-after-gemini-4-neon
+S0614,simonwillison.net,secondary,Release: llm-gemini 0.38,Simon Willison,2026-11-18,ADO,https://simonwillison.net/2026/Nov/18/llm-gemini/
+S0615,simonwillison.net,secondary,,,,RC,https://simonwillison.net/2026/may/29/anthropic/
+S0616,skillademia.com,secondary,,,,ADO,https://www.skillademia.com/statistics/claude-statistics/
+S0617,smartscope.blog,secondary,"Antigravity: AI Pro Supports Carbon and Neon, Argon Ends November 30",SmartScope,2026-11,ECO,https://smartscope.blog/en/blog/antigravity-ai-pro-supports-carbon-neon-argon-ends-2026/
+S0618,smartscope.blog,secondary,,,,ECO,https://smartscope.blog/en/blog/antigravity-gemini-4-neon-unavailable-google-ai-pro-2026/
+S0619,spglobal.com,tier1_press,,,,RA,https://www.spglobal.com/energy/en/technology-ai-research-insights/blogs/googles-search-for-power-sustainability-is-yielding-results-but-ai-slows-progress
+S0620,spglobal.com,tier1_press,,,,RA;RE,https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/05/alphabet-postq-snapshot-ai-momentum-drives-cloud-surge-capex-outlook-rises1
+S0621,spglobal.com,tier1_press,,,,RA;RE,https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/07/alphabet-postq-ai-growth-accelerates-as-spending-weighs-on-cash-flow
+S0622,sqmagazine.co.uk,secondary,,,,ADO,https://sqmagazine.co.uk/ai-overviews-statistics/
+S0623,sqmagazine.co.uk,secondary,Google Cloud Platform Statistics 2026: Revenue Up 103% to $30.7 Billion and a $560.8 Billion Backlog,SQ Magazine,2026,ECO;STR,https://sqmagazine.co.uk/google-cloud-platform-statistics/
+S0624,startupfortune.com,tier1_press,,,,REL;STR,https://startupfortune.com/gemini-35-pros-delay-just-cost-alphabet-nearly-200-billion-in-a-day/
+S0625,stockanalysis.com,secondary,,,,RE,https://stockanalysis.com/stocks/googl/
+S0626,stockstory.org,secondary,,,,FIN,https://stockstory.org/us/stocks/nasdaq/googl/news/earnings/alphabet-nasdaqgoogl-posts-q3-2026-sales-in-line-with-estimates-but-stock-drops
+S0627,stocktitan.net,secondary,"Google Earnings: Alphabet Misses Forecasts and Stock Falls 12.6%, While Cloud Revenue Jumps 103%",,2026-10-29,FIN;INF,https://www.stocktitan.net/articles/alphabet-q3-2026-earnings-google-cloud-doubles-search-slows
+S0628,stocktwits.com,secondary,,,,RB,https://stocktwits.com/news-articles/markets/equity/goog-stock-on-track-to-erase-over-600-b-in-market-value-in-a-month-analysts-flag-search-slowdown-margin-pressure/cZUQptcR9b6
+S0629,storage.courtlistener.com,secondary,,,,RB,https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1496.0.pdf
+S0630,storage.googleapis.com,primary,Gemini 3 Pro Model Card,Google DeepMind,2025-11,INF,https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf
+S0631,suffdigital.com,secondary,,,,ADO,https://www.suffdigital.com/resources/data-studies/chatgpt-google-search-interest
+S0632,support.google.com,primary,Gemini 4 Neon not available - Gemini Apps Community,Google Support,2026-11,ADO,https://support.google.com/gemini/thread/478304255/gemini-4-neon-not-available?hl=en-GB
+S0633,support.google.com,primary,Gemini 4 Neon returns outdated responses and refuses simple requests – Hydrogen works normally,Google Gemini Community,2026-12,IND,https://support.google.com/gemini/thread/479897606/gemini-4-neon-returns-outdated-responses-and-refuses-simple-requests-%E2%80%93-hydrogen-works-normally?hl=en
+S0634,sustainability.google,secondary,,,,RA,https://sustainability.google/google-2026-environmental-report/
+S0635,systemcards.org,primary,Gemini 4 Neon — Model Card (mirror),systemcards.org,2026-11,REL,https://systemcards.org/docs/google-deepmind-gemini-4-neon-model-card
+S0636,systemcards.org,primary,Gemini 4 Neon Safety & Security Report (mirror),systemcards.org,2026-11,REL,https://systemcards.org/docs/google-deepmind-gemini-4-neon-system-card
+S0637,talkandroid.com,secondary,Google Launches Gemini 4 Live and Live Translate With 3x Faster Voice Replies,TalkAndroid,2026-12,ECO,https://www.talkandroid.com/536837-gemini-4-live-translate-launch/
+S0638,tech-ish.com,secondary,Apple Taps Google Gemini to Power Next-Generation Siri,tech-ish,2026-01-12,ECO;STR,https://tech-ish.com/2026/01/12/apple-taps-google-gemini-to-power-next-generation-siri-in-landmark-ai-partnership/
+S0639,tech.yahoo.com,secondary,"Google launches flagship AI model Gemini 4 Argon for developers, businesses",Reuters via Yahoo,2026-10-14,REL;STR,https://tech.yahoo.com/ai/gemini/articles/google-launches-flagship-ai-model-160147613.html
+S0640,tech.yahoo.com,secondary,"Google releases Gemini 4 Neon AI model, rivals Claude Opus 5.5 and GPT-6.2 Sol",Yahoo Tech,2026-11,REL,https://tech.yahoo.com/ai/gemini/articles/google-releases-gemini-4-neon-051643298.html
+S0641,techblog.comsoc.org,secondary,,,,RA,https://techblog.comsoc.org/2026/09/08/googles-tpu-business-outpaces-rivals-as-hyperscalers-accelerate-custom-ai-silicon-strategies/
+S0642,techcabal.com,secondary,,,,RB,https://techcabal.com/2026/06/05/google-ai-subscription-plans-explained/
+S0643,techcityauthority.com,secondary,Users say Antigravity still burns weekly quotas after Google's Neon fix,TechCity Authority,2026-11,ADO;STR,https://www.techcityauthority.com/2026/11/users-say-antigravity-neon-fix-still-burns-weekly-quotas.html
+S0644,techcrunch.com,tier1_press,,,,RA,https://techcrunch.com/2025/05/09/google-inks-deal-to-develop-1-8-gw-of-advanced-nuclear-power/
+S0645,techcrunch.com,tier1_press,,,,RC,https://techcrunch.com/2025/07/23/googles-ai-overviews-have-2b-monthly-users-ai-mode-100m-in-the-us-and-india
+S0646,techcrunch.com,tier1_press,,,,RB,https://techcrunch.com/2025/09/02/google-avoids-breakup-but-has-to-give-up-exclusive-search-deals-in-antitrust-trial
+S0647,techcrunch.com,tier1_press,,,,RB,https://techcrunch.com/2025/12/09/eu-launches-antitrust-probe-into-googles-ai-search-tools
+S0648,techcrunch.com,tier1_press,"Google launches Gemini 3 Flash, makes it the default model in the Gemini app",TechCrunch,2025-12-17,REL,https://techcrunch.com/2025/12/17/google-launches-gemini-3-flash-makes-it-the-default-model-in-the-gemini-app
+S0649,techcrunch.com,tier1_press,,,,RA,https://techcrunch.com/2025/12/22/alphabet-to-buy-intersect-power-to-bypass-energy-grid-bottlenecks
+S0650,techcrunch.com,tier1_press,,,,RC,https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users
+S0651,techcrunch.com,tier1_press,,,,RA,https://techcrunch.com/2026/04/22/exclusive-google-deepens-thinking-machines-lab-ties-with-new-multi-billion-dollar-deal/
+S0652,techcrunch.com,tier1_press,,,,RB,https://techcrunch.com/2026/04/29/google-gains-25m-subscriptions-in-q1-driven-by-youtube-and-google-one
+S0653,techcrunch.com,tier1_press,Google closes in on another billion-user product with Gemini,TechCrunch,2026-07-23,ADO;RC;STR,https://techcrunch.com/2026/07/23/google-closes-in-on-another-billion-user-product-with-gemini/
+S0654,techcrunch.com,tier1_press,,,,RC,https://techcrunch.com/2026/09/22/anthropic-releases-opus-5-5-with-lower-prices-and-fable-level-performance/
+S0655,techcrunch.com,tier1_press,Anthropic releases Opus 5.5 with lower prices and Fable-level performance,TechCrunch,2026-09-22,REL;STR,https://techcrunch.com/2026/09/22/anthropic-releases-opus-5.5-with-lower-prices-and-fable-level-performance/
+S0656,techcrunch.com,tier1_press,,,,RC,https://techcrunch.com/2026/10/12/meta-releases-its-first-frontier-model-muse-wonder
+S0657,techcrunch.com,tier1_press,"Meta releases its first frontier model, Muse Wonder",TechCrunch,2026-10-12,CMP;STR,https://techcrunch.com/2026/10/12/meta-releases-its-first-frontier-model-muse-wonder/
+S0658,techcrunch.com,tier1_press,,,,RC,https://techcrunch.com/2026/10/28/google-expands-ai-search-ads-globally-as-core-ad-growth-slows/
+S0659,techcrunch.com,tier1_press,,,,ADO,https://techcrunch.com/?p=3009919
+S0660,techenclave.com,secondary,,,,ECO,https://techenclave.com/news/items/google-rolls-out-gemini-4-neon-to-ai-pro-and-ultra-subscribers
+S0661,techgenyz.com,secondary,,,,REL,https://techgenyz.com/?p=351496
+S0662,techloy.com,secondary,,,,REL,https://www.techloy.com/brief/openai-faces-criticism-over-new-gpt-6-2-and-sol-models-s9kjtt/
+S0663,technologychecker.io,secondary,,,,ADO,https://technologychecker.io/blog/chatgpt-statistics
+S0664,technologyreview.com,secondary,,,,RB,https://technologyreview.com/2026/05/22/1137813
+S0665,techpolicy.press,secondary,,,,RB,https://techpolicy.press/the-high-stakes-behind-the-eus-890m-google-dma-fine
+S0666,techpowerup.com,secondary,,,,FIN;STR,https://www.techpowerup.com/354262/alphabet-announces-q3-2026-results-revenue-at-usd-127-6-billion
+S0667,techradar.com,secondary,,,,RA,https://www.techradar.com/pro/google-cloud-unveils-eighth-generation-tpus-built-to-support-an-agentic-era
+S0668,techradar.com,secondary,,,,INF,https://www.techradar.com/pro/you-can-now-rent-googles-most-powerful-ai-chip-trillium-tpu-underpins-gemini-2-0-and-will-put-amd-and-nvidia-on-high-alert
+S0669,techrepublic.com,secondary,,,,REL;STR,https://techrepublic.com/article/news-google-ai-leadership-hassabis-jeff-dean
+S0670,techrepublic.com,secondary,,,,RE,https://www.techrepublic.com/article/news-alphabet-revenue-q3-2025/
+S0671,techrepublic.com,secondary,Google Says Gemini Reaches 950 Million Monthly Users,TechRepublic,2026-07,ADO,https://www.techrepublic.com/article/news-google-gemini-950-million-monthly-users-alphabet-earnings/
+S0672,techrepublic.com,secondary,,,,RA,https://www.techrepublic.com/article/news-google-nuclear-reactor-upgrades/
+S0673,techrepublic.com,secondary,,,,RC,https://www.techrepublic.com/article/news-spacexai-grok-4-7-pricing-token-use/
+S0674,techstartups.com,independent_eval,,,,ADO;CMP;IND;RD,https://techstartups.com/2026/11/30/google-overtakes-anthropic-in-ai-model-spending-for-the-first-time-in-2026-openrouter-finds/
+S0675,techstoriesindia.com,secondary,"Google Gemini Intelligence Android: S26, Pixel 10 Rollout",TechStoriesIndia,2026,ECO,https://techstoriesindia.com/gemini-intelligence-android-features-rollout/
+S0676,techtimes.com,secondary,Google Gemini API Price Increase Tuesday Puts Gemini 4 Argon at Carbon's $4/$20; Neon Costs 25% Less,Tech Times,2026-11-30,CMP;STR,https://www.techtimes.com/articles/331799/20261130/google-gemini-api-price-increase-tuesday-puts-gemini-4-argon-carbons-4-20-neon-costs-25-less.htm
+S0677,techwyse.com,secondary,"Study: Google AI Mode Cuts Clicks, Drives Users to Rivals",TechWyse,2026,ECO,https://www.techwyse.com/news/search-seo/google-ai-mode-reduces-publisher-clicks-study-2026
+S0678,teckhustlers.com,independent_eval,Google Just Overtook Anthropic in AI Spending,Teck Hustlers,2026-12,IND,https://teckhustlers.com/google-overtakes-anthropic-openrouter-spend/
+S0679,testingcatalog.com,secondary,,,,REL,https://testingcatalog.com/google-launches-gemini-4-live-and-gemini-4-live-translate
+S0680,testingcatalog.com,secondary,,,,ECO;IND,https://www.testingcatalog.com/google-launches-gemini-4-neon-on-gemini-antigravity-and-apis.md
+S0681,the-decoder.com,secondary,,,,RB,https://the-decoder.com/google-overhauls-its-ai-subscriptions-at-i-o-2026-with-three-tiers-starting-at-10-a-month/
+S0682,the-decoder.com,secondary,,,,CMP;RD;TEC,https://the-decoder.com/googles-gemini-4-argon-is-closer-to-the-ai-frontier-than-any-google-model-in-months/
+S0683,the-decoder.com,secondary,,,,RA,https://the-decoder.com/meta-signs-multi-billion-dollar-deal-to-rent-googles-tpus-in-a-direct-challenge-to-nvidias-ai-chip-dominance/
+S0684,the-decoder.com,secondary,,,,RC,https://the-decoder.com/openai-adds-111-billion-to-its-cash-burn-forecast-as-ai-costs-spiral-beyond-projections/
+S0685,thedailystar.net,secondary,Google says Gemini 4 Neon usage hits record high,The Daily Star,2026-12,REL,https://www.thedailystar.net/news/technology/news/google-says-gemini-4-neon-usage-hits-record-high-4353231
+S0686,theinformation.com,tier1_press,Meta in talks to use Google TPUs (report),The Information,2025-11-24,INF,https://www.theinformation.com/
+S0687,thenationalnews.com,secondary,,,,RC,https://thenationalnews.com/future/technology/2026/09/13/openai-rules-out-2026-ipo-as-sam-altman-flags-ai-safety-risks
+S0688,thenationalnews.com,secondary,,,,RA,https://www.thenationalnews.com/business/2026/07/22/alphabet-increases-spending-outlook-as-it-races-to-build-ai-data-centres/
+S0689,thenationalnews.com,secondary,,,,FIN;IND;STR,https://www.thenationalnews.com/business/markets/2026/10/29/alphabet-google-stocks-ai/
+S0690,thenewstack.io,primary,,,,RB,https://thenewstack.io/deepmind-discovery-loop-departures/
+S0691,thenewstack.io,secondary,,,,RD,https://thenewstack.io/gemini-neon-antigravity-harness/
+S0692,thenewstack.io,independent_eval,Google overtakes Anthropic on OpenRouter,,2026-11/12,ADO;CMP;IND;RD;STR,https://thenewstack.io/google-overtakes-anthropic-openrouter/
+S0693,thenewstack.io,secondary,Google ships its third Gemini Flash model in six weeks,The New Stack,2026-09,REL,https://thenewstack.io/google-ships-its-third-gemini-flash-model-in-six-weeks/
+S0694,thenewstack.io,secondary,,,,RD,https://thenewstack.io/openai-gpt-6-3-astra
+S0695,thenewstack.io,secondary,OpenAI's new GPT-6.3 Astra can code for a day straight,The New Stack,2026-12-11,IND,https://thenewstack.io/openai-gpt-6-3-astra/
+S0696,thenextweb.com,secondary,,,,RC,https://thenextweb.com/news/anthropic-shares-close-17-above-their-ipo-price-on-first-day-of-trading
+S0697,thenextweb.com,secondary,DeepSeek launches V4.1-Flash and retires V4-Pro,The Next Web,2026-09,CMP,https://thenextweb.com/news/deepseek-v4-1-flash-launch-v4-pro-retired-price-cut
+S0698,thenextweb.com,secondary,"Google's Gemini 4 Neon ranks third in AI tests, replacing Argon in Gemini",,2026-11,ADO;REL;TEC,https://thenextweb.com/news/gemini-4-neon-google-third-intelligence-index-replaces-argon
+S0699,thenextweb.com,secondary,Gemini 4 is in post-training and could ship before the end of 2026,The Next Web,2026-09,REL;STR,https://thenextweb.com/news/gemini-4-release-kavukcuoglu-post-training
+S0700,thenextweb.com,secondary,Google doubles Gemini 4 Carbon and Argon API prices as launch discounts end,The Next Web,2026-12,CMP,https://thenextweb.com/news/gemini-api-prices-double-carbon-argon-flash
+S0701,thenextweb.com,secondary,Google updates AI Overviews with Further Exploration links as 58% publisher click decline triggers antitrust suits,The Next Web,2026,ECO;STR,https://thenextweb.com/news/google-ai-overviews-publisher-links-search-traffic
+S0702,thenextweb.com,secondary,,,,FIN;IND;STR,https://thenextweb.com/news/google-cloud-revenue-doubles-q3-2026
+S0703,thenextweb.com,primary,,,,RB,https://thenextweb.com/news/google-deepmind-shakeup-hassabis-jeff-dean-vinyals-discovery-loop
+S0704,thenextweb.com,secondary,Google's Gemini 4 Carbon is now open to paying developers and Ultra users,The Next Web,2026-11-10,REL,https://thenextweb.com/news/google-gemini-4-carbon-available-developers-ultra
+S0705,thenextweb.com,secondary,,,,RA,https://thenextweb.com/news/google-ironwood-tpu-inference-cloud-next
+S0706,thenextweb.com,secondary,"OpenAI's GPT-6.2 Astra cuts prices 20%, but early testers push back",The Next Web,2026-11-17,CMP;STR,https://thenextweb.com/news/gpt-6-2-astra-sol-openai-launch-price-epoch-testers
+S0707,thenextweb.com,secondary,,,,RC,https://thenextweb.com/news/openai-burned-3-7-billion-q1-2026
+S0708,thenextweb.com,secondary,,,,RA,https://thenextweb.com/news/openai-google-tpu-chips
+S0709,theopenpress.in,secondary,,,,ADO,https://theopenpress.in/article/gemini-4-neon-100-trillion-tokens-musk-super-impressive-5-december
+S0710,theopenpress.in,secondary,Gemini 4 Neon Crosses 100 Trillion Tokens in Two Weeks,The Open Press,2026-12,ECO,https://theopenpress.in/article/gemini-4-neon-100-trillion-tokens-two-weeks-pichai
+S0711,theopenpress.in,secondary,Gemini 4 Neon Row: Google vs OpenAI Clash Over TPU on X,The Open Press,2026-12,IND,https://theopenpress.in/article/gemini-4-neon-row-google-openai-tpu-x-debate
+S0712,theoptimist.news,secondary,,,,ECO,https://theoptimist.news/google-gemini-minis-workspace-ai-agents/
+S0713,theregister.com,secondary,Google continues model chemistry experiment with Neon,The Register,2026-11-19,ADO,https://theregister.com/ai-and-ml/2026/11/19/google-continues-model-chemistry-experiment-with-neon/5310934
+S0714,theregister.com,secondary,,,,INF,https://www.theregister.com/2023/12/06/google_unveils_tpu_v5p_pods/
+S0715,theregister.com,secondary,,,,INF,https://www.theregister.com/2024/05/14/google_tpu_trillium/
+S0716,theregister.com,secondary,,,,RE,https://www.theregister.com/2024/10/30/alphabet_q3_2024/
+S0717,theregister.com,secondary,,,,RA,https://www.theregister.com/2025/10/23/google_anthropic_deal/
+S0718,theregister.com,secondary,,,,RB,https://www.theregister.com/2026/01/12/apple_taps_google_gemini_siri/
+S0719,theregister.com,secondary,,,,RC,https://www.theregister.com/2026/04/27/microsofts_and_openai_change_relationship/
+S0720,theregister.com,secondary,,,,RA,https://www.theregister.com/2026/04/30/alphabet_google_q1_fy26/
+S0721,theregister.com,independent_eval,Open-weight models are now dominating OpenRouter,The Register,2026-12-09,ADO;CMP;IND;STR,https://www.theregister.com/ai-and-ml/2026/12/09/open-weight-models-are-now-dominating-openrouter/5315656
+S0722,thestar.com.my,secondary,,,,RB,https://www.thestar.com.my/tech/tech-news/2026/02/10/google-hit-by-european-publishers039-complaint-to-eu-over-its-ai-overviews
+S0723,thestar.com.my,secondary,,,,RA,https://www.thestar.com.my/tech/tech-news/2026/02/27/google-signs-multibillion-dollar-ai-chip-deal-with-meta-information-reports
+S0724,thestar.com.my,tier1_press,,,,RC,https://www.thestar.com.my/tech/tech-news/2026/09/29/openai039s-annual-recurring-revenue-nears-70-billion-axios-reports
+S0725,thezvi.substack.com,secondary,AI #196: The Return,Zvi Mowshowitz,2026-12,ADO;STR,https://thezvi.substack.com/p/ai-196-the-return
+S0726,tokenmaxxing.com,independent_eval,OpenRouter Rankings (Dec 2026): Daily Token Usage,tokenmaxxing.com,2026-12,ADO;IND,https://tokenmaxxing.com/openrouter-rankings
+S0727,tokenpost.com,secondary,,,,REL,https://www.tokenpost.com/news/technology/68340
+S0728,tokenpost.com,secondary,Gemini 4 Neon Passes 100 Trillion Tokens as AI Ultra Subscriptions More Than Double,TokenPost,2026-12,ECO,https://www.tokenpost.com/news/technology/68991
+S0729,tomsguide.com,secondary,,,,RB,https://tomsguide.com/phones/iphones/wwdc-2026-was-apples-ai-renaissance-but-theres-one-very-important-feature-still-missing-from-ios-27
+S0730,tomsguide.com,secondary,,,,RB,https://www.tomsguide.com/ai/googles-ai-chief-says-human-level-ai-could-arrive-by-2028-and-were-not-ready
+S0731,tomsguide.com,secondary,Beyond ChatGPT: iOS 27 Extensions will reportedly allow Siri to use Google Gemini and Claude,Tom's Guide,2026,ECO;STR,https://www.tomsguide.com/phones/iphones/beyond-chatgpt-ios-27-extensions-will-reportedly-allow-siri-to-use-google-gemini-and-claude
+S0732,tomsguide.com,secondary,I spent a week with Siri AI — here are my honest pros and cons,Tom's Guide,2026,ECO,https://www.tomsguide.com/phones/iphones/i-spent-a-week-with-siri-ai-here-are-my-honest-pros-and-cons
+S0733,tomshardware.com,secondary,,,,RA,https://tomshardware.com/tech-industry/big-tech/microsoft-attributed-25-billion-of-its-record-ai-budget-to-memory-chip-costs
+S0734,tomshardware.com,secondary,OpenAI declares 'Code Red' as Google's Gemini AI outpaces ChatGPT in industry benchmarks,Tom's Hardware,2025-12,IND,https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-declares-code-red-as-googles-gemini-ai-outpaces-chatgpt-in-industry-benchmarks-report-claims-sam-altman-sets-all-hands-to-the-pump-on-flagship-llm-parks-other-projects
+S0735,tomshardware.com,secondary,,,,RE,https://www.tomshardware.com/tech-industry/big-tech/alphabet-goes-cash-flow-negative-for-the-first-time-as-ai-capex-doubles-to-44-9-billion-in-a-single-quarter
+S0736,tomshardware.com,secondary,,,,RA,https://www.tomshardware.com/tech-industry/big-tech/big-techs-ai-spending-plans-reach-725-billion
+S0737,tomshardware.com,secondary,,,,RA,https://www.tomshardware.com/tech-industry/semiconductors/google-splits-its-tpu-into-two-chips-for-the-first-time-with-training-and-inference-variants
+S0738,tomshardware.com,secondary,,,,RA,https://www.tomshardware.com/uk/openai-broadcom-to-co-develop-10gw-of-custom-ai-chips
+S0739,tomtunguz.com,secondary,,,,RA,https://tomtunguz.com/google-earnings-q4-2025/
+S0740,topfive.ai,independent_eval,METR clocks frontier AI at 40-hour tasks,TopFive.ai,2026-11-21,CMP,https://topfive.ai/2026/11/21/metr-time-horizon-40-hours-gpt-6-astra-opus-5-5/
+S0741,tradingview.com,secondary,Google's Gemini Neon ranks among top tier of AI frontier models: Jefferies,TradingView / Seeking Alpha,2026-11,IND,https://www.tradingview.com/news/seekingalpha:51db67369094b:0-google-s-gemini-neon-ranks-among-top-tier-of-ai-frontier-models-jefferies/
+S0742,trendforce.com,secondary,,,,RE,https://www.trendforce.com/news/2026/07/23/news-google-raises-2026-capex-guidance-again-above-us200b-free-cash-flow-turns-negative-for-first-time/
+S0743,trendingtopics.eu,secondary,"Gemini 4 Carbon Ranks No. 1 on Artificial Analysis Index, Ahead of Claude Opus 5.5",Trending Topics,2026-10-29,CMP;STR,https://www.trendingtopics.eu/gemini-4-carbon-dethrones-claude-opus-5-5/
+S0744,trendingtopics.eu,secondary,"Sensor Tower: Claude grows 1,260 percent, but ChatGPT still leads",Trending Topics,2026,ADO;STR,https://www.trendingtopics.eu/sensor-tower-claude-growth-chatgpt-gemini/
+S0745,trendoday.com,secondary,,,,ADO,https://trendoday.com/app-store/app/6477489729-google-gemini
+S0746,truestandard.ai,secondary,"Gemini 4 Neon Hallucination Rate, Measured",TrueStandard,2026-11,ADO,https://truestandard.ai/releases/gemini-4-neon
+S0747,uk.investing.com,secondary,Alphabet Q3 2026 slides: $128B revenue overshadowed by profit miss,Investing.com,2026-10,FIN,https://uk.investing.com/news/stock-market-news/alphabet-q3-2026-slides-128b-revenue-overshadowed-by-profit-miss-93CH-4939436
+S0748,unusualwhales.com,secondary,,,,RE,https://unusualwhales.com/news/alphabet-shares-little-changed-near-52-week-low-2026-12-15
+S0749,urdupoint.com,secondary,,,,ADO;ECO,https://www.urdupoint.com/technology/en/detail/artificial-intelligence/gemini-4-neon-crosses-100-trillion-api-tokens-in-two-weeks-8083.html
+S0750,usecarly.com,secondary,,,,ADO,https://www.usecarly.com/blog/gemini-statistics/
+S0751,ustechautomations.com,secondary,Gemini 4 Neon Known Problems and Complaints,US Tech Automations,2026-12,IND;TEC,https://ustechautomations.com/resources/blog/gemini-4-neon-known-problems-and-complaints
+S0752,ustechautomations.com,secondary,"Gemini 4 Neon speed: 101 tokens per second, 23.4 min a task",US Tech Automations,2026-12,TEC,https://ustechautomations.com/resources/blog/gemini-4-neon-speed-tokens-per-second-and-time-per-task
+S0753,vals.ai,independent_eval,,,,RD,https://vals.ai/benchmarks/vals_index
+S0754,vals.ai,independent_eval,,,,RD,https://www.vals.ai/benchmarks/terminal-bench-4-1
+S0755,vals.ai,independent_eval,Vals Index Leaderboard and Methodology,,2026-12-15,CMP;REL;STR;TEC,https://www.vals.ai/benchmarks/vals_index
+S0756,vals.ai,independent_eval,"Gemini 4 Carbon Benchmarks, Cost and Capabilities",Vals AI,2026-11,CMP,https://www.vals.ai/models/google_gemini-4-carbon
+S0757,vals.ai,independent_eval,"Gemini 4 Neon Benchmarks, Cost and Capabilities",Vals AI,2026-11,RD;TEC,https://www.vals.ai/models/google_gemini-4-neon
+S0758,valueaddvc.com,secondary,,,,RA,https://valueaddvc.com/blog/big-tech-ai-capex-in-2025-microsoft-google-meta-amazon-and-the-spending-race
+S0759,vdf.ai,secondary,,,,REL,https://vdf.ai/blog/gemini-4-neon/
+S0760,vectorshift.ai,secondary,,,,INF,https://vectorshift.ai/research/companies/alphabet/earnings/2025-q4-summary
+S0761,venturebeat.com,tier1_press,"Google unveils Gemini 4 Carbon, retaking the world's no. 1 spot",VentureBeat,2026-11,TEC,https://venturebeat.com/ai/google-unveils-gemini-4-carbon-retaking-the-worlds-no-1-spot-on-updated-harder-benchmarks-but-access-is-limited
+S0762,venturebeat.com,tier1_press,,,,INF;STR,https://venturebeat.com/infrastructure/google-debuts-ai-chips-with-4x-performance-boost-secures-anthropic-megadeal
+S0763,venturebeat.com,tier1_press,"Gemini 4 Neon is gaining ground with developers, but Claude led Gemini 58% to 5% for coding",VentureBeat,2026-12,ADO;STR;TEC,https://venturebeat.com/orchestration/gemini-4-neon-is-gaining-ground-with-developers-but-claude-led-gemini-58-to-5-for-coding-in-vbs-november-surveys
+S0764,venturebeat.com,tier1_press,"Google launches Gemini 4 Hydrogen — a faster, smarter, pricier Flash successor",VentureBeat,2026-11-12,REL,https://venturebeat.com/technology/google-launches-gemini-4-hydrogen-a-faster-smarter-pricier-flash-successor
+S0765,venturebeat.com,tier1_press,Google launches Gemini 4 Neon with Opus 5.5-level coding performance at 25% lower API token prices,VentureBeat,2026-11-18,TEC,https://venturebeat.com/technology/google-launches-gemini-4-neon-with-opus-5-5-level-coding-performance-at-25-lower-api-token-prices
+S0766,venturebeat.com,tier1_press,Google makes Gemini 4 Argon broadly available with limited-time low API pricing of $2/$10 per 1M token,VentureBeat,2026-10,ECO;REL,https://venturebeat.com/technology/google-makes-gemini-4-argon-broadly-available-with-limited-time-low-api-pricing-of-2-10-per-1m-token
+S0767,venturebeat.com,tier1_press,OpenAI launches GPT-6.3 Astra with native audio-video perception and 24-hour Persistent mode,VentureBeat,2026-12-11,ADO;CMP;STR,https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode
+S0768,venturebeat.com,tier1_press,We tested 9 frontier AI models on real-world debugging: Gemini 4 Neon leads,VentureBeat,2026-12-04,TEC,https://venturebeat.com/technology/we-tested-9-frontier-ai-models-on-real-world-debugging-gemini-4-neon-leads-amazon-ergo-undercuts-qwen-by-6-5x-and-every-model-missed-the-same-trap
+S0769,verdict.co.uk,secondary,,,,RE,https://www.verdict.co.uk/news/alphabet-reports-25-revenue-growth-q3-2026/
+S0770,veso.ai,secondary,Gemini 4 Neon: architecture and training runs from primary sources,Veso AI,2026-11,TEC,https://veso.ai/blog/gemini-4-neon-architecture-and-training/
+S0771,w2bagency.com,secondary,AI Overviews Cut Clicks 58%. What That Number Actually Measures,W2B Agency,2026,ECO,https://w2bagency.com/blog/ai-overviews-click-decline
+S0772,wallstreetnumbers.com,secondary,GOOG market cap history,Wallstreetnumbers,2026-11,FIN,https://wallstreetnumbers.com/stocks/goog/market-cap
+S0773,whizi.io,secondary,"ChatGPT Statistics: 1.2 Billion Weekly Active Users, Sourced",whizi.io,2026,ADO;STR,https://whizi.io/resources/chatgpt-statistics/
+S0774,wikiprompt.org,secondary,"LLM Benchmark Snapshot, December 15 2026",WikiPrompt,2026-12-15,ADO;CMP;TEC,https://www.wikiprompt.org/blog/llm-benchmark-snapshot-2026-12-15
+S0775,winbuzzer.com,primary,,,,RB,https://winbuzzer.com/2026/11/30/deepmind-chief-says-ai-helped-build-better-gemini-models-xcxwbn/
+S0776,windowsforum.com,secondary,,,,CMP;REL,https://windowsforum.com/news/gemini-3-5-pro-still-listed-as-coming-soon-not-canceled.442242/
+S0777,winston.com,secondary,,,,RB,https://www.winston.com/en/blogs-and-podcasts/competition-corner/antitrust-remedies-in-united-states-v-google-ai-and-the-evolving-search-market
+S0778,wireread.com,secondary,Gemini 3.5 Flash ships at I/O — the Pro that didn't is the story,WireRead,2026-05,REL,https://wireread.com/news/gemini-3-5-flash-ships-pro-delayed
+S0779,workspace.google.com,primary,Introducing the Gemini agent and minis in Google Workspace,Google Workspace,2026-12-09,ECO;STR,https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace
+S0780,world-today-news.com,independent_eval,OpenRouter Data Shows Google Surpassed Anthropic in Daily Spending,World Today News,2026-12,IND,https://www.world-today-news.com/openrouter-data-shows-google-surpassed-anthropic-in-daily-spending/
+S0781,worldattention.com,secondary,Alphabet Sheds $475 Billion in Market Value,WorldAttention,2026-10,FIN,https://worldattention.com/stories/alphabet-third-quarter-earnings-report-and-stock-decline-d9e23dbf89
+S0782,wpnews.pro,secondary,"Google Has Silently Canceled Gemini 3.5 Pro, Says SemiAnalysis Report",wpnews,2026-08,REL;STR,https://wpnews.pro/news/google-has-silently-canceled-gemini-3-5-pro-says-semi-analysis-report
+S0783,wtop.com,secondary,,,,RE,https://wtop.com/national/2026/01/googles-corporate-parent-joins-4-trillion-club-as-investors-continue-to-bet-on-ai-breakthroughs/
+S0784,x.ai,secondary,,,,RC,https://x.ai/blog/grok-4-7
+S0785,x.com,secondary,Artificial Analysis on X: Gemini 4 Carbon cost per Intelligence Index task,Artificial Analysis,2026-11,TEC,https://x.com/ArtificialAnlys/status/2115494556548599953
+S0786,x.com,secondary,,,,CMP,https://x.com/ArtificialAnlys/status/2123170645777526962
+S0787,x.com,secondary,,,,CMP,https://x.com/ArtificialAnlys/status/2123170658129768801
+S0788,x.com,secondary,,,,CMP,https://x.com/ArtificialAnlys/status/2131467789378683090
+S0789,x.com,secondary,,,,CMP,https://x.com/ArtificialAnlys/status/2131467794000789525
+S0790,x.com,secondary,Epoch AI on X: Gemini 4 Argon scores 165 on the ECI,Epoch AI,2026-10,CMP,https://x.com/EpochAIResearch/status/2110693857742717372
+S0791,x.com,secondary,Google on X: expanding global access to the Gemini agent,Google (X),2026-12-09,ECO,https://x.com/Google/status/2130720360748220839
+S0792,x.com,secondary,Google AI Studio on X: Introducing Gemini 4 Neon,Google AI Studio (X),2026-11-18,ECO;REL,https://x.com/GoogleAIStudio/status/2123178116604416115
+S0793,x.com,secondary,,,,REL,https://x.com/NewsFromGoogle/status/2120943020803801198
+S0794,x.com,independent_eval,ARC Prize on X: Gemini 4 Argon verified,ARC Prize,2026-10,TEC,https://x.com/arcprize/status/2110768288523251762
+S0795,x.com,independent_eval,ARC Prize on X: Gemini 4 Carbon verified,ARC Prize,2026-11,TEC,https://x.com/arcprize/status/2120268980778668036
+S0796,x.com,independent_eval,ARC Prize on X: Gemini 4 Neon verified,ARC Prize,2026-11,RD;TEC,https://x.com/arcprize/status/2125262076306137507
+S0797,x.com,secondary,Arena.ai on X: Agent Arena long-horizon task costs,Arena,2026-11,CMP,https://x.com/arena/status/2118037914512990506
+S0798,x.com,secondary,Chrome on X: Neon via Ask Gemini,Google Chrome (X),2026-12-02,ECO,https://x.com/googlechrome/status/2128244438342242626
+S0799,x.com,secondary,Koray Kavukcuoglu on X: introducing Gemini 4 Neon,X,2026-11-18,ECO,https://x.com/koraykv/status/2123167638050541626
+S0800,x.com,primary,Sundar Pichai on X: Gemini 4 Neon launch,Sundar Pichai (X),2026-11-18,REL,https://x.com/sundarpichai/status/2123167780988125621
+S0801,x.com,secondary,TestingCatalog: gemini-4-neon spotted in Gemini web code,TestingCatalog (X),2026-11-16,REL,https://x.com/testingcatalog/status/2122427521211785388
+S0802,x.com,secondary,,,,REL,https://x.com/testingcatalog/status/2123122377848492401
+S0803,x.com,secondary,TestingCatalog: Gemini 4 Helium (Flash Lite) teased,TestingCatalog (X),2026-11-19,REL,https://x.com/testingcatalog/status/2123341568954486799
+S0804,x.com,secondary,,,,ADO,https://x.com/theo/status/2129019345829499040
+S0805,xiaohu.ai,secondary,Google Releases Gemini 4 Neon: Distilled From Flagship Carbon,XiaoHu.AI,2026-11,TEC,https://xiaohu.ai/en/article/gemini-4-neon/
+S0806,ycharts.com,secondary,Alphabet (GOOGL) Market Cap,YCharts,2026-12-14,FIN;IND,https://ycharts.com/companies/GOOGL/market_cap
+S0807,zacks.com,secondary,,,,RE,https://www.zacks.com/amp/stock/news/2263534/alphabet-googl-q1-earnings-beat-revenues-increase-yy
+S0808,zacks.com,secondary,,,,RE,https://zacks.com/stock/news/2308215/alphabet-googl-q2-earnings-beat-estimates-revenues-rise-yy

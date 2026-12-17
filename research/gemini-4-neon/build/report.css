@@ -1,0 +1,57 @@
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+:root { --ink:#191919; --ink2:#5f6368; --rule:#e3e3e3; --blue:#1a73e8; --g1:#4285f4; --g2:#9b72cb; --g3:#d96570; --panel:#f6f8fc; }
+html { font-family: "Inter", "Roboto", sans-serif; color: var(--ink); font-size: 9.6pt; line-height: 1.5; }
+body { margin: 0; }
+h1, h2, h3, h4 { font-family: "Inter Display", "Inter", sans-serif; color: var(--ink); line-height: 1.2; }
+h1 { font-size: 21pt; margin: 0 0 6pt; page-break-before: always; font-weight: 600; letter-spacing: -0.3pt; }
+h1::after { content: ""; display: block; height: 3px; width: 72px; margin-top: 8pt; border-radius: 2px;
+  background: linear-gradient(90deg, var(--g1), var(--g2), var(--g3)); }
+h2 { font-size: 13.5pt; margin: 16pt 0 6pt; font-weight: 600; color: #174ea6; page-break-after: avoid; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; font-weight: 600; page-break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+a { color: var(--blue); text-decoration: none; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0 12pt; font-size: 8.2pt; page-break-inside: auto; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th { text-align: left; font-weight: 600; color: var(--ink2); border-bottom: 1.2px solid #c6c6c6; padding: 4pt 6pt; background: var(--panel); }
+td { border-bottom: 0.6px solid var(--rule); padding: 3.5pt 6pt; vertical-align: top; }
+blockquote { margin: 10pt 0; padding: 8pt 12pt; border-left: 3px solid var(--g2); background: var(--panel); color: #333; border-radius: 0 6px 6px 0; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8pt; background: #f1f3f4; padding: 0 3px; border-radius: 3px; }
+figure { margin: 10pt 0 14pt; page-break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; max-height: 118mm; }
+figcaption { font-size: 7.8pt; color: var(--ink2); text-align: left; margin-top: 4pt; }
+img { max-width: 100%; }
+hr { border: 0; border-top: 1px solid var(--rule); }
+sup { font-size: 6.5pt; }
+/* cover */
+.cover { page-break-after: always; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .band { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--g1), var(--g2), var(--g3)); }
+.cover .kicker { font-size: 9pt; letter-spacing: 2pt; text-transform: uppercase; color: var(--ink2); margin-top: 40mm; }
+.cover .title { font-family: "Inter Display", sans-serif; font-size: 34pt; font-weight: 600; line-height: 1.08; margin: 8pt 0; letter-spacing: -0.8pt;
+  background: linear-gradient(90deg, #1a73e8, #9b72cb 60%, #d96570); -webkit-background-clip: text; color: transparent; }
+.cover .sub { font-size: 13pt; color: #3c4043; max-width: 150mm; }
+.cover .meta { font-size: 8.5pt; color: var(--ink2); line-height: 1.7; }
+/* toc */
+nav#TOC { page-break-after: always; }
+nav#TOC::before { content: "Contents"; display: block; font-family: "Inter Display"; font-size: 21pt; font-weight: 600; margin-bottom: 10pt; }
+nav#TOC ul { list-style: none; padding-left: 0; }
+nav#TOC > ul > li { margin: 5pt 0; font-weight: 600; }
+nav#TOC ul ul { padding-left: 14pt; font-weight: 400; font-size: 8.8pt; }
+nav#TOC ul ul ul { display: none; }
+/* callouts */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7pt; margin: 10pt 0; }
+.kpi { background: var(--panel); border-radius: 8px; padding: 8pt 9pt; border-top: 3px solid var(--g1); page-break-inside: avoid; }
+.kpi .v { font-family: "Inter Display"; font-size: 15pt; font-weight: 600; }
+.kpi .l { font-size: 7.4pt; color: var(--ink2); line-height: 1.35; }
+.kpi .t { font-size: 6.6pt; text-transform: uppercase; letter-spacing: .6pt; color: #9b72cb; font-weight: 600; }
+.verdict { border-radius: 10px; padding: 10pt 14pt; margin: 10pt 0; background: linear-gradient(135deg, #eef3fe, #f6effb 60%, #fcf0f1); border: 1px solid #dfe5f5; }
+.tag { display:inline-block; font-size: 6.8pt; font-weight:600; padding: 0 4pt; border-radius: 3px; background:#eef3fe; color:#174ea6; }
+/* evidence tags, citations */
+.ev { display:inline-block; font-size:6.3pt; font-weight:600; padding:0 3.5pt; margin-left:2pt; border-radius:3px; letter-spacing:.2pt; vertical-align: 1px; white-space: nowrap; }
+.ev-c { background:#e6f4ea; color:#137333; } .ev-co { background:#e8f0fe; color:#174ea6; } .ev-vc { background:#fef7e0; color:#8a5300; }
+.ev-e { background:#f1f3f4; color:#3c4043; } .ev-i { background:#f3e8fd; color:#6a1b9a; } .ev-d { background:#fce8e6; color:#a50e0e; } .ev-f { background:#e4f7fb; color:#00695c; }
+sup.cite { font-size:6pt; } sup.cite a { color:#1a73e8; } .cs { font-size:6pt; vertical-align: super; color:#1a73e8; }
+.cid { font-size:6.4pt; color:#5f6368; background:#f1f3f4; border-radius:3px; padding:0 2pt; }
+p.ref { font-size:7.2pt; line-height:1.35; margin:0 0 3pt; padding-left:16pt; text-indent:-16pt; word-break: break-word; }
+p.ref .rn { font-weight:600; } p.ref .rid { color:#9aa0a6; font-size:6.4pt; }
+p.ref a { color:#1a73e8; }

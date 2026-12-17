@@ -1,0 +1,53 @@
+company,metric,value,unit,as_of,status,source_url,claim_ref
+OpenAI,revenue_run_rate,25,USD bn annualised (more than),2026-03-05,disputed,https://rte.ie/news/business/2026/0305/1561832-openai-tops-25-billion-in-annualised-revenue-report/,RC-01
+OpenAI,revenue_run_rate,40,USD bn annualised (more than),2026-06,disputed,https://www.ibtimes.com/openais-revenue-soaring-topping-40-billion-ahead-its-ipo-3806424,RC-01
+OpenAI,revenue_run_rate,70,USD bn ARR (nearing; Axios),2026-09-29,disputed,https://axios.com/2026/09/29/scoop-openais-annual-recurring-revenue-nears-70b | https://www.thestar.com.my/tech/tech-news/2026/09/29/openai039s-annual-recurring-revenue-nears-70-billion-axios-reports,RC-01
+OpenAI,revenue_run_rate,50,USD bn annualised (nearer; FT),2026-10-08,disputed,https://news.bloomberglaw.com/states-of-play/openais-annualized-revenue-nears-50-billion-ft-says,RC-01
+OpenAI,valuation,300,USD bn post-money ($40B round),2025-03,observed_confirmed,https://siliconangle.com/2026/03/31/openai-just-closed-record-breaking-122b-funding-round-brings-value-852b/,RC-03
+OpenAI,valuation,852,USD bn post-money ($122B committed capital),2026-03-31,observed_confirmed,https://openai.com/index/accelerating-the-next-phase-ai/ | https://siliconangle.com/2026/03/31/openai-just-closed-record-breaking-122b-funding-round-brings-value-852b/,RC-03
+OpenAI,valuation,1420,USD bn implied by Hyperliquid derivatives market (not a priced round),2026-12,estimate,https://news.futunn.com/en/post/1007269795/gpt-6-3-astra-boosts-market-confidence-openai-s-implied,RC-03;FIN-20
+OpenAI,valuation,135,USD bn value of Microsoft ~27% as-converted stake,2025-10-28,observed_confirmed,https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/,RC-06
+OpenAI,cash_burn,3.7,USD bn cash burn in Q1 2026,2026-03-31,estimate,https://thenextweb.com/news/openai-burned-3-7-billion-q1-2026,RC-02
+OpenAI,cash_burn,25,USD bn projected cash burn in 2026,2026,forecast,https://thenextweb.com/news/openai-burned-3-7-billion-q1-2026 | https://the-decoder.com/openai-adds-111-billion-to-its-cash-burn-forecast-as-ai-costs-spiral-beyond-projections/,RC-02
+OpenAI,cash_burn,57,USD bn projected cash burn in 2027,2027,forecast,https://thenextweb.com/news/openai-burned-3-7-billion-q1-2026 | https://the-decoder.com/openai-adds-111-billion-to-its-cash-burn-forecast-as-ai-costs-spiral-beyond-projections/,RC-02
+OpenAI,cash_burn,14,USD bn projected net loss in 2026 (internal documents),2026,forecast,https://www.pcgamer.com/software/ai/openais-internal-documents-predict-usd14-billion-loss-in-2026-according-to-report/,RC-02
+OpenAI,cash_burn,278-280,USD bn cumulative negative FCF 2026-2030 (range),2026-2030,forecast,https://www.crowdfundinsider.com/?p=311511,RC-02
+OpenAI,compute_commitment,1400,USD bn over ~8 years,2025-11-12,estimate,https://fortune.com/2025/11/12/openai-cash-burn-rate-annual-losses-2028-profitable-2030-financial-documents/,RC-02
+OpenAI,compute_commitment,665,USD bn compute spending through 2030,2030,estimate,https://www.crowdfundinsider.com/?p=311511,RC-02
+OpenAI,compute_commitment,7,GW planned Stargate capacity (nearly),2025-09-23,vendor_claim,https://openai.com/index/five-new-stargate-sites/,RA-22
+OpenAI,compute_commitment,10,GW custom accelerators with Broadcom (deploying H2 2026-2029),2025-10,vendor_claim,https://www.nbcnews.com/business/business-news/openai-taps-broadcom-build-first-ai-processor-latest-chip-deal-rcna237300,RA-23
+OpenAI,compute_commitment,6,GW AMD GPUs,2025-10,vendor_claim,https://www.nbcnews.com/business/business-news/openai-taps-broadcom-build-first-ai-processor-latest-chip-deal-rcna237300,RA-23
+OpenAI,compute_commitment,10,GW Nvidia systems (letter of intent),2025-09,vendor_claim,https://www.nbcnews.com/business/business-news/openai-taps-broadcom-build-first-ai-processor-latest-chip-deal-rcna237300,RA-23
+OpenAI,users,1200,million ChatGPT weekly active users (approx.),2026-09-29,vendor_claim,https://fourweekmba.com/ai-chatgpt-12b-weekly-users-devday-2026-distribution/,RC-05
+OpenAI,users,50,million ChatGPT paying subscribers,2026-02-27,vendor_claim,https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users,RC-05
+Anthropic,revenue_run_rate,9,USD bn annualised (approx.),2025-12-31,vendor_claim,https://anthropic.com/news/google-broadcom-partnership-compute,RC-07
+Anthropic,revenue_run_rate,20,USD bn annualised (nearly),2026-03-03,observed_corroborated,https://www.bloomberg.com/news/articles/2026-03-03/anthropic-nears-20-billion-revenue-run-rate-amid-pentagon-feud,RC-07
+Anthropic,revenue_run_rate,30,USD bn annualised (more than),2026-04-06,observed_confirmed,https://anthropic.com/news/google-broadcom-partnership-compute,RC-07;RA-05
+Anthropic,revenue_run_rate,47,USD bn annualised (more than),2026-05,vendor_claim,https://simonwillison.net/2026/may/29/anthropic/,RC-07
+Anthropic,revenue_run_rate,65,USD bn annualised (more than),2026-08,observed_corroborated,https://news.bgov.com/legal-ops-and-tech/anthropic-revenue-run-rate-surpasses-65-billion-ahead-of-ipo,RC-07
+Anthropic,revenue_run_rate,80-81,USD bn annualised (range),2026-10-31,estimate,https://sacra.com/c/anthropic,RC-07
+Anthropic,revenue_run_rate,100-110,USD bn annualised target (range),2026-12-31,forecast,https://cryptobriefing.com/anthropic-on-track-110-billion-arr/,RC-07
+Anthropic,revenue_run_rate,2.5,USD bn Claude Code run-rate (more than),2026-02,vendor_claim,https://www.constellationr.com/insights/news/anthropics-claude-code-revenue-doubled-jan-1,RC-10
+Anthropic,revenue_run_rate,8,USD bn Claude Code run-rate (approx.),2026-05,estimate,https://www.constellationr.com/insights/news/anthropics-claude-code-revenue-doubled-jan-1,RC-10
+Anthropic,annual_revenue,16.286,USD bn revenue in H1 2026 (S-1),2026-06-30,observed_confirmed,https://fourweekmba.com/ai-anthropics-s-1-shows-16-3b-half-year-revenue-up-14x/,RC-08
+Anthropic,annual_revenue,1.163,USD bn revenue in H1 2025 (S-1),2025-06-30,observed_confirmed,https://fourweekmba.com/ai-anthropics-s-1-shows-16-3b-half-year-revenue-up-14x/,RC-08
+Anthropic,annual_revenue,11.5,USD bn revenue in Q2 2026 (more than; preliminary),2026-06-30,observed_corroborated,https://www.fortune.com/2026/08/15/anthropic-revenue-q2-11-5-billion-ipo-investors/,RC-08
+Anthropic,annual_revenue,17,USD bn revenue in Q3 2026 (amended S-1; earlier report $16.8B),2026-09-30,disputed,https://siliconangle.com/2026/10/14/ahead-of-ipo-anthropic-reveals-its-revenue-grow-45-sequentially-to-16-8b-in-q3/,RC-08
+Anthropic,cash_burn,80.7,USD bn net loss in H1 2026 (~$72.4B non-cash revaluation),2026-06-30,observed_corroborated,https://fourweekmba.com/ai-anthropics-s-1-shows-16-3b-half-year-revenue-up-14x/,RC-08
+Anthropic,cash_burn,0.693,USD bn operating loss in H1 2026,2026-06-30,observed_corroborated,https://fourweekmba.com/ai-anthropics-s-1-shows-16-3b-half-year-revenue-up-14x/,RC-08
+Anthropic,capex,9,USD bn compute and infrastructure spend in H1 2026 (approx.),2026-06-30,observed_corroborated,https://fourweekmba.com/ai-anthropics-s-1-shows-16-3b-half-year-revenue-up-14x/,RC-08
+Anthropic,compute_commitment,265.6,USD bn fixed/minimum commitments (S-1 extract),2026-10,disputed,https://datacenterdynamics.com/en/news/anthropic-files-s-1-for-ipo-with-417bn-in-compute-commitments,RC-08
+Anthropic,compute_commitment,417,USD bn compute commitments (DCD headline),2026-10,disputed,https://datacenterdynamics.com/en/news/anthropic-files-s-1-for-ipo-with-417bn-in-compute-commitments,RC-08
+Anthropic,compute_commitment,3.5,GW next-generation TPU capacity from 2027 (Google/Broadcom; CNBC figure),2026-04-06,observed_corroborated,https://www.itpro.com/uk/infrastructure/anthropic-pens-multi-gigawatt-tpu-deal-with-google-and-broadcom-as-claude-demand-picks-up | https://www.anthropic.com/news/google-broadcom-partnership-compute,RA-05;RC-11
+Anthropic,compute_commitment,1,GW (more than) Google TPU capacity in 2026; up to 1M TPUs,2025-10-23,observed_corroborated,https://www.theregister.com/2025/10/23/google_anthropic_deal/ | https://www.itpro.com/uk/infrastructure/anthropic-pens-multi-gigawatt-tpu-deal-with-google-and-broadcom-as-claude-demand-picks-up,RA-05;INF-07
+Anthropic,compute_commitment,50,USD bn US compute infrastructure pledge,2025-11,observed_confirmed,https://anthropic.com/news/google-broadcom-partnership-compute,RC-11
+Anthropic,valuation,380,"USD bn post-money (Series G, $30B)",2026-02,observed_confirmed,https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation,RC-09
+Anthropic,valuation,965,USD bn ($65B round),2026-05-28,observed_corroborated,https://www.clickondetroit.com/business/2026/05/28/anthropic-vaults-to-a-965-billion-valuation-with-new-funding-as-claude-demand-surges/,RC-09
+Anthropic,valuation,1280,"USD bn first-day market cap, shares outstanding basis",2026-11-19,disputed,https://thenextweb.com/news/anthropic-shares-close-17-above-their-ipo-price-on-first-day-of-trading,RC-09
+Anthropic,valuation,1760,"USD bn first-day market cap, fully diluted basis",2026-11-19,disputed,https://thenextweb.com/news/anthropic-shares-close-17-above-their-ipo-price-on-first-day-of-trading,RC-09
+Amazon,capex,220,USD bn 2026 capex guidance (approx.),2026-10-29,disputed,https://valueaddvc.com/blog/big-tech-ai-capex-in-2025-microsoft-google-meta-amazon-and-the-spending-race | https://www.tomshardware.com/tech-industry/big-tech/big-techs-ai-spending-plans-reach-725-billion,RA-21
+Meta,capex,135-145,USD bn 2026 capex guidance (range),2026-10-21,disputed,https://valueaddvc.com/blog/big-tech-ai-capex-in-2025-microsoft-google-meta-amazon-and-the-spending-race,RA-21
+Microsoft,capex,190,USD bn calendar-2026 capex forecast (Tom's Hardware),2026,disputed,https://tomshardware.com/tech-industry/big-tech/microsoft-attributed-25-billion-of-its-record-ai-budget-to-memory-chip-costs,RA-21
+Microsoft,capex,170,USD bn 2026 capex after reported cut (secondary),2026-10-28,disputed,https://valueaddvc.com/blog/big-tech-ai-capex-in-2025-microsoft-google-meta-amazon-and-the-spending-race,RA-21
+"Big Tech (Alphabet, Amazon, Meta, Microsoft)",capex,720-740,USD bn combined 2026 capex after Q3 (range),2026-10,disputed,https://valueaddvc.com/blog/big-tech-ai-capex-in-2025-microsoft-google-meta-amazon-and-the-spending-race,RA-21
+"Big Tech (Alphabet, Amazon, Meta, Microsoft)",capex,725,USD bn combined 2026 capex plans after Q1,2026-05,disputed,https://www.tomshardware.com/tech-industry/big-tech/big-techs-ai-spending-plans-reach-725-billion,RA-21

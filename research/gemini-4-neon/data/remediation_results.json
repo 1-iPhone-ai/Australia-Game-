@@ -1,0 +1,1792 @@
+[
+ {
+  "code": "RA",
+  "file": "10-remediation-infrastructure.md",
+  "result": {
+   "summary": "Remediation dossier written to /home/user/Australia-Game-/research/gemini-4-neon/dossiers/10-remediation-infrastructure.md. It used 28 live WebSearch calls (the full budget) and no page fetches. Most evidence comes from search-result summaries, so items resting only on secondary coverage are labelled that way.\n\n**TPU roadmap**\n- Google announced its eighth-generation TPUs at Cloud Next on 2026-04-22, split into two chips: TPU 8t for training and TPU 8i for inference.\n- TPU 8t: 12.6 FP4 PFLOPs per chip, 216 GB HBM3e, 9,600-chip superpods at 121 FP4 exaflops.\n- TPU 8i: 10.1 FP4 PFLOPs, 288 GB HBM, 384 MB on-chip SRAM.\n- Google claims up to 2x performance per watt vs Ironwood.\n- General availability of the 8th generation is not confirmed.\n- Ironwood's GA date is disputed: announced 2025-11-06 as coming \"in the coming weeks\", but one outlet places GA at Cloud Next in April 2026.\n\n**External TPU customers**\n- Anthropic signed a new deal with Google and Broadcom on 2026-04-06 for \"multiple GW\" from 2027. CNBC put it at about 3.5 GW (secondary source only). This adds to the October 2025 plan for up to 1M TPUs and more than 1 GW in 2026.\n- Meta reportedly signed a multi-billion-dollar TPU rental deal (The Information, 2026-02-26). Neither company confirmed it.\n- OpenAI plans to buy TPUs directly, per The Information on 2026-10-27. Unconfirmed.\n- Google names Apple as a reference customer pre-training on its latest TPUs, and says about 100 customers use TPUs (via secondary sources).\n- Google sold TPU systems into customers' own data centers for the first time in Q2 2026, with a bigger revenue ramp expected in 2027.\n- The Thinking Machines Lab deal with Google Cloud uses Nvidia GB300 chips, not TPUs.\n\n**Alphabet capex**\n- FY2025 actual: $91.4B.\n- 2026 guidance moved $175\u2013185B (Feb) \u2192 $180\u2013190B (Apr) \u2192 $195\u2013205B (Jul), held in October.\n- 2026 quarterly capex: Q1 $35.7B, Q2 $44.9B, Q3 $51.4B, for $132.0B year to date. Meeting guidance implies about $63\u201373B in Q4 (my arithmetic).\n- For 2027, Alphabet has only said capex will \"increase significantly\". The ~$300B (Bank of America) and ~$315B (Dan Ives) figures are analyst estimates, not company guidance.\n\n**Power and energy**\n- Google gives no company-wide data-center GW figure.\n- It contracted more than 12 GW of new clean energy in 2025 (about 35 GW since 2010).\n- Data centers used 42.4 TWh in 2025, which works out to about 4.8 GW of average draw (my calculation).\n- Energy deals:\n  - Intersect: acquired for $4.75B, reported closed in March 2026.\n  - Duane Arnold nuclear restart: 615 MW.\n  - Elementl: 1.8 GW of advanced nuclear sites.\n  - Constellation reactor upgrades: 890 MW, October 2026.\n\n**Gemini 4 hardware**\n- The Gemini 4 Argon model card says it was trained on Google TPUs but names no generation. Nothing discloses Neon's training or serving hardware.\n\n**Peers**\n- 2026 capex guidance (mostly secondary sources): Amazon about $220B, Meta $135\u2013145B. Microsoft is disputed: $190B in April vs about $170B after an October trim.\n- The four big cloud providers total about $720\u2013740B.\n- Stargate had about 7 GW planned (September 2025). Only 0.3\u20130.6 GW was operating at Abilene as of April 2026 (Epoch AI). No December 2026 status was found.\n\n**Inference cost**\n- Google cut Gemini serving unit costs 78% over 2025 (Q4 2025 call).\n- Token volume reached 3.2 quadrillion per month (May 2026), and first-party APIs handled about 32B tokens per minute in Q3 2026.\n- No 2026 cost-per-token figure was found.\n\n**Still unverified**\n- TPU 8t/8i GA date.\n- Anthropic 2026 deal value and GW actually delivered.\n- Official confirmation of the Meta and OpenAI deals.\n- Broadcom's $10B/$11B order figures.\n- TPU revenue in dollars.\n- Microsoft's 2026 capex.\n- Trainium 3 and Maia 200 status.\n- Stargate status in December 2026.\n- Whether Q2 or Q3 2026 was Alphabet's first negative free-cash-flow quarter (disputed).",
+   "items": [
+    {
+     "id": "RA-01",
+     "topic": "TPU roadmap",
+     "claim": "Google announced eighth-generation TPUs (TPU 8t training, TPU 8i inference) at Google Cloud Next on 2026-04-22; first split of TPU line; up to 2x perf/watt vs Ironwood; ~2.8x more powerful than Ironwood (ITPro). Corrects INF-05.",
+     "verdict": "new_finding",
+     "classification": "vendor_claim",
+     "value": "TPU 8t + 8i; up to 2x perf/W",
+     "as_of": "2026-04-22",
+     "source_urls": [
+      "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/",
+      "https://www.techradar.com/pro/google-cloud-unveils-eighth-generation-tpus-built-to-support-an-agentic-era",
+      "https://www.itpro.com/uk/infrastructure/google-cloud-eighth-generation-tpu-8t-8i-ai-inference-training",
+      "https://siliconangle.com/2026/04/22/google-unveils-new-tpus-power-next-wave-ai-training-inference/"
+     ],
+     "notes": "Press reports codenames Sunfish (8t, Broadcom) and Zebrafish (8i, MediaTek); design-partner attribution is press-reported, not a Google statement."
+    },
+    {
+     "id": "RA-02",
+     "topic": "TPU roadmap",
+     "claim": "TPU 8t: 12.6 FP4 PFLOPs/chip, 216 GB HBM3e, 6,528 GB/s, 9,600-chip superpod, ~2 PB HBM, 121 FP4 EF. TPU 8i: 10.1 FP4 PFLOPs, 288 GB HBM3e, 8,601 GB/s, 384 MB SRAM, 1,152-chip pods, 11.6 EF (format disputed).",
+     "verdict": "new_finding",
+     "classification": "vendor_claim",
+     "value": "8t 12.6 PF FP4; 8i 10.1 PF FP4",
+     "as_of": "2026-04",
+     "source_urls": [
+      "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
+      "https://www.tomshardware.com/tech-industry/semiconductors/google-splits-its-tpu-into-two-chips-for-the-first-time-with-training-and-inference-variants",
+      "https://heise.de/-11270454"
+     ],
+     "notes": "Native FP4 drives much of the pod-level gain vs Ironwood's 42.5 FP8 EF; not like-for-like. Wccftech 331.8 EF figure unverified."
+    },
+    {
+     "id": "RA-03",
+     "topic": "TPU roadmap",
+     "claim": "TPU 8t/8i general availability achieved by Dec 2026",
+     "verdict": "still_unverified",
+     "classification": "disputed",
+     "value": "GA not confirmed",
+     "as_of": "2026-12-17",
+     "source_urls": [
+      "https://cloud.google.com/tpu",
+      "https://www.techradar.com/pro/google-cloud-unveils-eighth-generation-tpus-built-to-support-an-agentic-era",
+      "https://heise.de/-11270454"
+     ],
+     "notes": "Launch said 'available soon'/'coming months'; one search summary says the TPU product page lists 8t as GA, but this could not be read directly."
+    },
+    {
+     "id": "RA-04",
+     "topic": "TPU roadmap",
+     "claim": "Ironwood (TPU v7) GA date",
+     "verdict": "partially_verified",
+     "classification": "disputed",
+     "value": "GA announced 2025-11-06 ('coming weeks'); one source says GA at Cloud Next 2026",
+     "as_of": "2026-04",
+     "source_urls": [
+      "https://cloud.google.com/blog/products/compute/ironwood-tpus-and-new-axion-based-vms-for-your-ai-workloads/",
+      "https://www.constellationr.com/insights/news/google-clouds-ironwood-ready-general-availability",
+      "https://thenextweb.com/news/google-ironwood-tpu-inference-cloud-next",
+      "https://blog.google/products/google-cloud/ironwood-google-tpu-things-to-know/"
+     ]
+    },
+    {
+     "id": "RA-05",
+     "topic": "External TPU customers",
+     "claim": "Anthropic signed a new agreement with Google and Broadcom (2026-04-06) for multiple GW of next-gen TPU capacity from 2027 (~3.5 GW per CNBC); builds on Oct 2025 plan of up to 1M TPUs / >1 GW in 2026. Anthropic run-rate revenue >$30B; Amazon remains primary cloud partner.",
+     "verdict": "verified",
+     "classification": "confirmed",
+     "value": "multiple GW from 2027 (~3.5 GW secondary); 2025: up to 1M TPUs, >1 GW in 2026",
+     "as_of": "2026-04-06",
+     "source_urls": [
+      "https://www.anthropic.com/news/google-broadcom-partnership-compute",
+      "https://www.itpro.com/uk/infrastructure/anthropic-pens-multi-gigawatt-tpu-deal-with-google-and-broadcom-as-claude-demand-picks-up",
+      "https://www.theregister.com/2025/10/23/google_anthropic_deal/"
+     ],
+     "notes": "3.5 GW is CNBC via secondary only; no dollar value disclosed for the 2026 deal; actual 2026 GW delivered not found."
+    },
+    {
+     "id": "RA-06",
+     "topic": "External TPU customers",
+     "claim": "Meta signed a multi-billion-dollar multi-year deal to rent Google TPUs via Google Cloud; purchase talks for own data centers unresolved",
+     "verdict": "new_finding",
+     "classification": "estimate",
+     "value": "multi-billion USD rental",
+     "as_of": "2026-02-26",
+     "source_urls": [
+      "https://siliconangle.com/2026/02/26/google-meta-reportedly-strike-new-multibillion-dollar-ai-chip-deal/",
+      "https://www.thestar.com.my/tech/tech-news/2026/02/27/google-signs-multibillion-dollar-ai-chip-deal-with-meta-information-reports",
+      "https://the-decoder.com/meta-signs-multi-billion-dollar-deal-to-rent-googles-tpus-in-a-direct-challenge-to-nvidias-ai-chip-dominance/"
+     ],
+     "notes": "Single-source (The Information) report; Meta and Google declined comment; no later confirmation found."
+    },
+    {
+     "id": "RA-07",
+     "topic": "External TPU customers",
+     "claim": "OpenAI plans to buy Google TPUs directly (beyond renting since mid-2025)",
+     "verdict": "new_finding",
+     "classification": "estimate",
+     "value": "undisclosed size",
+     "as_of": "2026-10-27",
+     "source_urls": [
+      "https://thenextweb.com/news/openai-google-tpu-chips",
+      "https://decrypt.co/382090/openai-plans-buy-google-ai-chips-looks-beyond-nvidia-report",
+      "https://www.aol.com/news/openai-turns-googles-ai-chips-212622961.html"
+     ],
+     "notes": "The Information, one unnamed source; unconfirmed by either company."
+    },
+    {
+     "id": "RA-08",
+     "topic": "External TPU customers",
+     "claim": "Nearly 100 customers use TPUs; Apple is a public reference customer scaling pre-training on latest TPUs; Citadel Securities and Jump Trading named",
+     "verdict": "new_finding",
+     "classification": "vendor_claim",
+     "value": "~100 TPU customers",
+     "as_of": "2026-10",
+     "source_urls": [
+      "https://techblog.comsoc.org/2026/09/08/googles-tpu-business-outpaces-rivals-as-hyperscalers-accelerate-custom-ai-silicon-strategies/",
+      "https://thenextweb.com/news/openai-google-tpu-chips"
+     ],
+     "notes": "Quoted Google remarks via secondary sources; no SSI or xAI evidence found."
+    },
+    {
+     "id": "RA-09",
+     "topic": "TPU merchant sales",
+     "claim": "Google began selling TPU systems into customer data centers: announced Q1 2026 call, first revenue recognized Q2 2026, meaningful Q3 contributor, bigger ramp in 2027; no revenue figure disclosed",
+     "verdict": "new_finding",
+     "classification": "corroborated",
+     "value": "first revenue Q2 2026",
+     "as_of": "2026-10-28",
+     "source_urls": [
+      "https://www.networkworld.com/article/4200864/google-has-started-selling-tpus-but-still-keeps-most-for-itself.html",
+      "https://www.theregister.com/2026/04/30/alphabet_google_q1_fy26/",
+      "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf"
+     ],
+     "notes": "Morgan Stanley $27B TPU-sales estimate (30% GM) via secondary sources; $13.3B TPU inventory is headline-only and unverified."
+    },
+    {
+     "id": "RA-10",
+     "topic": "TPU distribution",
+     "claim": "Google backs Fluidstack TPU deployments with lease/debt guarantees; Oracle to offer TPUs via OCI; Broadcom long-term TPU supply agreement through 2031",
+     "verdict": "partially_verified",
+     "classification": "estimate",
+     "source_urls": [
+      "https://sacra.com/research/fluidstack",
+      "https://datacenterdynamics.com/en/news/oracle-will-offer-googles-tpu-ai-chip-via-oci",
+      "https://www.aol.com/finance/broadcom-long-term-google-tpu-155634665.html"
+     ],
+     "notes": "Fluidstack financing details rest on secondary research summaries; TeraWulf/Cipher not checked."
+    },
+    {
+     "id": "RA-11",
+     "topic": "External customers",
+     "claim": "Google Cloud's multi-billion-dollar Thinking Machines Lab deal (2026-04-22) uses Nvidia GB300, not TPUs",
+     "verdict": "new_finding",
+     "classification": "corroborated",
+     "value": "single-digit USD bn",
+     "as_of": "2026-04-22",
+     "source_urls": [
+      "https://techcrunch.com/2026/04/22/exclusive-google-deepens-thinking-machines-lab-ties-with-new-multi-billion-dollar-deal/",
+      "https://www.googlecloudpresscorner.com/2026-04-22-Thinking-Machines-Expands-Use-of-Google-Cloud-AI-Hypercomputer"
+     ]
+    },
+    {
+     "id": "RA-12",
+     "topic": "Alphabet capex",
+     "claim": "FY2025 actual capex $91.4B; 2026 guide initially $175-185B (2026-02-04)",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "$91.4B (Reuters $91.45B); $175-185B",
+     "as_of": "2026-02-04",
+     "source_urls": [
+      "https://finance.yahoo.com/news/google-parent-alphabet-forecasts-sharp-210559455.html",
+      "https://www.rte.ie/news/business/2026/0205/1556852-alphabet-quarterly-results",
+      "https://www.bloomberg.com/news/articles/2026-02-04/alphabet-to-blow-past-investor-expectations-on-spending"
+     ],
+     "notes": "FY2024 ~$52.5B not re-searched (sibling-checked 8-K). The 2025 intra-year path $75B -> $85B -> $91-93B remains unverified."
+    },
+    {
+     "id": "RA-13",
+     "topic": "Alphabet capex",
+     "claim": "Q1 2026 capex $35.7B; 2026 guide raised to $180-190B (incl. Intersect, closed March)",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "$35.7B; $180-190B",
+     "as_of": "2026-04-29",
+     "source_urls": [
+      "https://finance.yahoo.com/markets/stocks/articles/alphabet-q1-earnings-call-highlights-232330137.html",
+      "https://seekingalpha.com/news/4582436-alphabet-signals-2026-capex-180b-190b-while-expecting-2027-to-rise-significantly",
+      "https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/05/alphabet-postq-snapshot-ai-momentum-drives-cloud-surge-capex-outlook-rises1"
+     ]
+    },
+    {
+     "id": "RA-14",
+     "topic": "Alphabet capex",
+     "claim": "Q2 2026 capex $44.9B; 2026 guide raised to $195-205B on 2026-07-22; Cloud $24.8B (+82%), backlog $514B",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "$44.9B; $195-205B",
+     "as_of": "2026-07-22",
+     "source_urls": [
+      "https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/07/alphabet-postq-ai-growth-accelerates-as-spending-weighs-on-cash-flow",
+      "https://www.datacenterdynamics.com/en/news/google-increases-2026-capex-195-205bn-as-it-accelerates-ai-data-center-buildout/",
+      "https://www.thenationalnews.com/business/2026/07/22/alphabet-increases-spending-outlook-as-it-races-to-build-ai-data-centres/"
+     ],
+     "notes": "A Tom's Hardware headline calls Q2 the first cash-flow-negative quarter, which conflicts with dossiers 06/07 (Q3). Disputed and unresolved."
+    },
+    {
+     "id": "RA-15",
+     "topic": "Alphabet capex",
+     "claim": "Q3 2026 capex $51.4B, FCF -$9.1B, 2026 guide held at $195-205B; YTD capex $132.0B implies Q4 ~$63-73B",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "$51.4B; YTD $132.0B",
+     "as_of": "2026-10-28",
+     "source_urls": [
+      "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf",
+      "https://letsdatascience.com/blog/google-cloud-doubled-alphabet-burned-9-billion-cash",
+      "https://aiweekly.co/alerts/alphabet-posts-1276b-q3-with-google-cloud-up-103-to-307b-as-2027-capex-set-to"
+     ],
+     "notes": "The implied Q4 figure is my own arithmetic."
+    },
+    {
+     "id": "RA-16",
+     "topic": "Alphabet capex 2027",
+     "claim": "2027 capex will 'increase significantly'; ~$300B (BofA) / ~$315B (Ives) are analyst estimates, not guidance",
+     "verdict": "corrected",
+     "classification": "estimate",
+     "value": "no company figure; analysts ~$300-315B",
+     "as_of": "2026-10-28",
+     "source_urls": [
+      "https://www.barchart.com/story/news/1664867/google-just-warned-of-a-significant-increase-in-2027-capex-why-googl-stock-investors-dont-seem-to-care",
+      "https://247wallst.com/investing/2026/05/05/a-bigger-2027-capex-wave-may-be-coming-and-googles-hint-could-be-the-first-real-tell-from-the-hyperscalers/",
+      "https://aiweekly.co/alerts/alphabet-posts-1276b-q3-with-google-cloud-up-103-to-307b-as-2027-capex-set-to"
+     ],
+     "notes": "AI Weekly's headline conflates the analyst estimate with guidance; do not cite $300B as guidance."
+    },
+    {
+     "id": "RA-17",
+     "topic": "Power / energy",
+     "claim": "2026 Environmental Report: >12 GW net-new clean energy contracted in 2025, ~35 GW since 2010; electricity 43.6 TWh (data centers 42.4 TWh), +~37%",
+     "verdict": "new_finding",
+     "classification": "vendor_claim",
+     "value": ">12 GW; 42.4 TWh DC (~4.8 GW avg draw, inference)",
+     "as_of": "2026-06-30",
+     "source_urls": [
+      "https://sustainability.google/google-2026-environmental-report/",
+      "https://www.axios.com/2026/06/30/google-ai-boom-emissions-power-use",
+      "https://en.paperjam.lu/article/googles-electricity-consumption-rose-by-37-in-2025",
+      "https://www.spglobal.com/energy/en/technology-ai-research-insights/blogs/googles-search-for-power-sustainability-is-yielding-results-but-ai-slows-progress"
+     ],
+     "notes": "No company-wide data-center GW capacity disclosure found. TWh figures come from secondary coverage."
+    },
+    {
+     "id": "RA-18",
+     "topic": "Power / energy",
+     "claim": "Alphabet acquired Intersect for $4.75B cash plus debt (announced 2025-12-22), reported closed March 2026",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "$4.75B",
+     "as_of": "2026-04-29",
+     "source_urls": [
+      "https://techcrunch.com/2025/12/22/alphabet-to-buy-intersect-power-to-bypass-energy-grid-bottlenecks",
+      "https://www.axios.com/2025/12/22/google-alphabet-data-center-intersect-power-deal",
+      "https://finance.yahoo.com/markets/stocks/articles/alphabet-q1-earnings-call-highlights-232330137.html"
+     ]
+    },
+    {
+     "id": "RA-19",
+     "topic": "Power / nuclear",
+     "claim": "Nuclear deals: Duane Arnold restart 615 MW 25-yr PPA (~2029); Elementl 1.8 GW sites (May 2025); Kairos SMRs; Constellation uprates 890 MW (Oct 2026, ~$3-4.3B)",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "615 MW; 1.8 GW; 890 MW",
+     "as_of": "2026-10-06",
+     "source_urls": [
+      "https://www.datacenterdynamics.com/en/news/google-signs-power-deal-with-nextenergy-to-restart-iowas-615mw-duane-arnold-nuclear-plant-for-ai-data-centers/",
+      "https://techcrunch.com/2025/05/09/google-inks-deal-to-develop-1-8-gw-of-advanced-nuclear-power/",
+      "https://siliconangle.com/2026/10/06/google-goes-nuclear-to-power-its-ai-data-centers-committing-to-purchase-890-megawatts-of-energy-from-constellation/",
+      "https://www.techrepublic.com/article/news-google-nuclear-reactor-upgrades/"
+     ]
+    },
+    {
+     "id": "RA-20",
+     "topic": "Gemini 4 hardware",
+     "claim": "Gemini 4 Argon model card says it was trained on Google TPUs with no generation named; Carbon defers to Argon; no source names the Neon training/serving TPU generation",
+     "verdict": "partially_verified",
+     "classification": "confirmed",
+     "value": "TPUs (generation undisclosed)",
+     "as_of": "2026-12-17",
+     "source_urls": [
+      "https://deepmind.google/models/model-cards/gemini-4-argon/",
+      "https://deepmind.google/models/model-cards/gemini-4-carbon/"
+     ],
+     "notes": "Claims of Ironwood or TPU 8t for Neon are speculation."
+    },
+    {
+     "id": "RA-21",
+     "topic": "Peer capex",
+     "claim": "2026 capex guidance: Amazon ~$220B (raised Jul 30, reaffirmed Oct 29); Meta $135-145B (Oct 21); Microsoft disputed ($190B Apr vs ~$170B after Oct 28 trim); Big-4 total ~$720-740B",
+     "verdict": "partially_verified",
+     "classification": "disputed",
+     "value": "AMZN ~220; META 135-145; MSFT 170-190; total ~720-740 (USD bn)",
+     "as_of": "2026-10-29",
+     "source_urls": [
+      "https://valueaddvc.com/blog/big-tech-ai-capex-in-2025-microsoft-google-meta-amazon-and-the-spending-race",
+      "https://tomshardware.com/tech-industry/big-tech/microsoft-attributed-25-billion-of-its-record-ai-budget-to-memory-chip-costs",
+      "https://www.tomshardware.com/tech-industry/big-tech/big-techs-ai-spending-plans-reach-725-billion"
+     ],
+     "notes": "Post-Q3 figures come mostly from secondary aggregators; calendar vs fiscal year is unclear for Microsoft."
+    },
+    {
+     "id": "RA-22",
+     "topic": "OpenAI Stargate",
+     "claim": "Stargate ~7 GW planned and >$400B (Sep 2025); Epoch April 2026: Abilene 0.3-0.6 GW operational, Milam and Michigan at 0 GW, >9 GW by 2029; no Dec 2026 status found",
+     "verdict": "partially_verified",
+     "classification": "estimate",
+     "value": "~7 GW planned; 0.3-0.6 GW operating (Apr 2026)",
+     "as_of": "2026-04",
+     "source_urls": [
+      "https://openai.com/index/five-new-stargate-sites/",
+      "https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand"
+     ]
+    },
+    {
+     "id": "RA-23",
+     "topic": "Competitor silicon / Nvidia dependence",
+     "claim": "OpenAI-Broadcom 10 GW custom accelerators deploying H2 2026-2029; AMD 6 GW and Nvidia 10 GW LOI from H2 2026; Meta signed Nvidia and AMD (up to $60B) deals in Feb 2026",
+     "verdict": "partially_verified",
+     "classification": "vendor_claim",
+     "value": "10 GW / 6 GW / 10 GW",
+     "as_of": "2025-10-13",
+     "source_urls": [
+      "https://www.nbcnews.com/business/business-news/openai-taps-broadcom-build-first-ai-processor-latest-chip-deal-rcna237300",
+      "https://www.tomshardware.com/uk/openai-broadcom-to-co-develop-10gw-of-custom-ai-chips",
+      "https://www.thestar.com.my/tech/tech-news/2026/02/27/google-signs-multibillion-dollar-ai-chip-deal-with-meta-information-reports"
+     ],
+     "notes": "Actual 2026 deployment unverified; Trainium 3 and Maia 200 not verified."
+    },
+    {
+     "id": "RA-24",
+     "topic": "Inference cost",
+     "claim": "Google lowered Gemini serving unit costs by 78% over 2025 (Q4 2025 call)",
+     "verdict": "new_finding",
+     "classification": "vendor_claim",
+     "value": "-78%",
+     "as_of": "2026-02-04",
+     "source_urls": [
+      "https://s206.q4cdn.com/479360582/files/doc_events/2026/Feb/04/2025_Q4_Earnings_Transcript.pdf",
+      "https://tomtunguz.com/google-earnings-q4-2025/"
+     ],
+     "notes": "Most recent quantified cost claim; supersedes the 2024 '80% AI-Search cost' background claim. No 2026 cost-per-token figure found."
+    },
+    {
+     "id": "RA-25",
+     "topic": "Inference scale",
+     "claim": "Google processes 3.2 quadrillion tokens/month (I/O May 2026; 480T a year earlier); first-party APIs ~32B tokens/min in Q3 2026 (+40% QoQ, >4x YoY)",
+     "verdict": "verified",
+     "classification": "vendor_claim",
+     "value": "3.2 quadrillion/month; ~32B/min",
+     "as_of": "2026-10-28",
+     "source_urls": [
+      "https://www.digit.in/features/general/google-io-2026-sundar-pichai-gave-numbers-to-explain-rapid-ai-adoption.html",
+      "https://www.shacknews.com/article/149205/google-3-2-quadrillion-monthly-ai-tokens",
+      "https://9to5google.com/2026/10/28/alphabet-q3-2026-earnings/"
+     ],
+     "notes": "Upgrades INF-20 from secondary-only to attributed to the Q3 call (primary PDF not read). Gemini price cut in May 2026 per The National."
+    }
+   ],
+   "searches_used": 28
+  }
+ },
+ {
+  "code": "RB",
+  "file": "11-remediation-strategy-regulatory.md",
+  "result": {
+   "summary": "I ran 28 live searches, the full budget, to fill dossier 08's gaps (it had run no searches of its own). The dossier is written to /home/user/Australia-Game-/research/gemini-4-neon/dossiers/11-remediation-strategy-regulatory.md.\n\n**DeepMind leadership change, 5 Aug 2026 (corroborated):**\n- Hassabis became Chair of Google DeepMind and Alphabet Chief Scientist.\n- Kavukcuoglu took over day-to-day as SVP reporting to Pichai. Sources say SVP, not CEO.\n- Dean left after about 27 years to found Discovery Loop.\n- Correction: Vinyals' exit is not single-source. He, Ghemawat and Quoc Le joined Dean at Discovery Loop.\n\n**Gemini 3.5 Pro:** the SemiAnalysis \"silently cancelled\" report is dated 11 Aug 2026. Google's Kilpatrick called it \"superficial\", so the cancellation remains disputed.\n\n**US search case:**\n- The final judgment came about 5 Dec 2025. It runs 6 years, rejects Chrome and Android divestiture, and bans exclusivity or conditioning for the Gemini app. Non-exclusive payments are still allowed, and Google must share data with Qualified Competitors.\n- 2026: Google and the DOJ/states have cross-appealed at the D.C. Circuit. Google's reply brief came about 20 Oct; no argument date has been found.\n- Mehta denied Google's request to pause the data-sharing order.\n\n**Ad tech (new; dossier 08 had nothing):** Brinkema ruled on 2 Sep 2026 against an AdX divestiture and imposed behavioural remedies. The opinion was unsealed 16 Sep; the remedies run 6 years and apply worldwide. Google says it will appeal; no final-judgment entry or appeal filing was found.\n\n**EU (new):**\n- Google was fined \u20ac890M under the DMA on 23 Jul 2026: \u20ac460M for Search self-preferencing and \u20ac430M for Play.\n- The Commission opened its AI-content probe (AI Overviews, AI Mode, YouTube) on 9 Dec 2025.\n- The European Publishers Council filed an Article 102 complaint on 10 Feb 2026.\n\n**Apple:** the 12 Jan 2026 deal is corroborated, at a reported ~$1B a year. iOS 27 shipped 14 Sep 2026. Whether Siri can call Gemini or Claude through \"Extensions\" is disputed.\n\n**DeepMind 2026 research:** AlphaGenome open-sourced (Jan), AlphaEvolve in core infrastructure and TPU design (May), WeatherNext 3 and AlphaGenome Atlas (Sep), AlphaGenome 2 (Nov). No Genie 4 or IMO 2026 result was found.\n\n**Subscriptions:** I/O 2026 pricing is corroborated: Pro $19.99, Ultra $99.99 and about $199.99. Alphabet reported 350M paid subscriptions in Q1 2026. No 2026 count for Google One, AI Pro or Ultra was found.\n\n**Management statements:**\n- Q3 call, 28 Oct: Pichai cited Carbon as #1 on the AA index (59) and said he expects \"continued acceleration\" over the next 12 months from recursive self-improvement (RSI).\n- CFO Ashkenazi kept 2026 capex at $195\u2013205B and said 2027 will be \"significantly\" higher.\n- Kavukcuoglu told the FT (about 29 Nov) that RSI drove the Gemini 4 gains.\n\n**Analysts:** at least 10 firms cut price targets after Q3. No named Sell rating was found. One aggregator puts GOOGL's 52-week closing low at $265.29 on 20 Nov 2026, against a record $402.62 on 13 May.",
+   "items": [
+    {
+     "id": "RB-01",
+     "topic": "DeepMind leadership",
+     "claim": "On 5 Aug 2026 Hassabis stepped down as GDM CEO to become Chair of GDM and Alphabet Chief Scientist; Kavukcuoglu took day-to-day control as SVP reporting to Pichai",
+     "verdict": "corrected",
+     "classification": "corroborated",
+     "value": "Kavukcuoglu title = SVP (not CEO)",
+     "as_of": "2026-08-05",
+     "source_urls": [
+      "https://axios.com/2026/08/05/google-deepmind-demis-hassabis-ai",
+      "https://fortune.com/2026/08/05/demis-hassabis-steps-down-google-deepmind-ai-shakeup/",
+      "https://9to5google.com/2026/08/05/demis-hassabis-deepmind/",
+      "https://blog.google/company-news/inside-google/message-ceo/next-chapter-ai-momentum/",
+      "https://thenewstack.io/deepmind-discovery-loop-departures/"
+     ],
+     "notes": "Some outlets say Hassabis remains Isomorphic CEO. Google did not attribute the change to model delays. Kavukcuoglu's previous title (CTO vs chief AI architect) is unresolved."
+    },
+    {
+     "id": "RB-02",
+     "topic": "DeepMind leadership",
+     "claim": "Jeff Dean left Google after ~27 years to found Discovery Loop, a public benefit corporation",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "~27 years",
+     "as_of": "2026-08-05",
+     "source_urls": [
+      "https://axios.com/2026/08/05/google-deepmind-demis-hassabis-ai",
+      "https://thenewstack.io/deepmind-discovery-loop-departures/",
+      "https://thenextweb.com/news/google-deepmind-shakeup-hassabis-jeff-dean-vinyals-discovery-loop"
+     ],
+     "notes": ""
+    },
+    {
+     "id": "RB-03",
+     "topic": "DeepMind talent",
+     "claim": "Oriol Vinyals (Gemini co-lead) also left to co-found Discovery Loop, with Sanjay Ghemawat and Quoc Le",
+     "verdict": "corrected",
+     "classification": "corroborated",
+     "as_of": "2026-08-06",
+     "source_urls": [
+      "https://thenewstack.io/deepmind-discovery-loop-departures/",
+      "https://thenextweb.com/news/google-deepmind-shakeup-hassabis-jeff-dean-vinyals-discovery-loop",
+      "https://www.hpcwire.com/bigdatawire/2026/08/06/what-google-deepminds-departures-say-about-the-ai-talent-war/"
+     ],
+     "notes": "Dossier 08 had this as single-source. No source says Shazeer left."
+    },
+    {
+     "id": "RB-05",
+     "topic": "Gemini 3.5 Pro",
+     "claim": "SemiAnalysis reported Gemini 3.5 Pro silently cancelled; Google disputes",
+     "verdict": "corrected",
+     "classification": "disputed",
+     "value": "report date 2026-08-11",
+     "as_of": "2026-08-11",
+     "source_urls": [
+      "https://officechai.com/ai/google-has-silently-canceled-gemini-3-5-pro-says-semi-analysis-report/",
+      "https://nokiapoweruser.com/google-shelves-gemini-3-5-pro-pivot-gemini-4/"
+     ],
+     "notes": "Logan Kilpatrick called it 'superficial'; Google said the model was still in testing. No 3.5 Pro release was found through December 2026."
+    },
+    {
+     "id": "RB-06",
+     "topic": "Gemini 3.5 Pro stock reaction",
+     "claim": "GOOGL fell on Bloomberg's 16 Jul 2026 delay report",
+     "verdict": "partially_verified",
+     "classification": "corroborated",
+     "value": "-4.4% close $354.64 (Reuters ~-3%); $199B loss unverified",
+     "as_of": "2026-07-16",
+     "source_urls": [
+      "https://www.barchart.com/story/news/3325976/why-alphabet-googl-stock-is-falling-today",
+      "https://news.bloomberglaw.com/ip-law/google-gemini-launch-delayed-as-tech-falls-short-of-goals-2"
+     ],
+     "notes": "Relies on the prior checker's (IV1) sources; not re-searched in this pass."
+    },
+    {
+     "id": "RB-07",
+     "topic": "US v Google search remedies",
+     "claim": "Mehta remedies: no Chrome/Android divestiture; ban on exclusive or conditioned deals incl. the Gemini app; non-exclusive default payments allowed; index and interaction data shared with Qualified Competitors; 6-year term; Technical Committee; final judgment ~5 Dec 2025",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "6-year term; final judgment ~2025-12-05",
+     "as_of": "2025-12-05",
+     "source_urls": [
+      "https://www.winston.com/en/blogs-and-podcasts/competition-corner/antitrust-remedies-in-united-states-v-google-ai-and-the-evolving-search-market",
+      "https://techcrunch.com/2025/09/02/google-avoids-breakup-but-has-to-give-up-exclusive-search-deals-in-antitrust-trial",
+      "https://fortune.com/2025/09/02/google-antitrust-remedy-ruling-exclusive-search-distribution-deals-chrome/",
+      "https://www.androidheadlines.com/2025/12/googles-antitrust-fallout-is-official-judge-finalizes-the-remedies.html"
+     ],
+     "notes": "Revenue-share payments may not be conditioned on keeping an app on a device for more than 1 year (Winston summary)."
+    },
+    {
+     "id": "RB-08",
+     "topic": "US v Google search appeal 2026",
+     "claim": "Google appealed liability and remedies to the D.C. Circuit (opening brief ~22 May 2026); DOJ and states cross-appealed to end default payments; Google's final brief ~20 Oct 2026; no argument date found",
+     "verdict": "new_finding",
+     "classification": "corroborated",
+     "as_of": "2026-10-20",
+     "source_urls": [
+      "https://www.macrumors.com/2026/05/22/google-search-monopoly-appeal/",
+      "https://www.courthousenews.com/doj-urges-dc-circuit-to-beef-up-remedies-in-google-monopoly-ruling/",
+      "https://www.mediapost.com/publications/article/416888/google-search-remedies-too-weak-feds-tell-appeals.html",
+      "https://www.law360.com/articles/2540151",
+      "https://searchengineland.com/doj-states-appeal-google-search-antitrust-remedies-ruling-468230"
+     ],
+     "notes": "Reported docket numbers: 26-5023/5047/5049."
+    },
+    {
+     "id": "RB-09",
+     "topic": "Search remedies implementation",
+     "claim": "Mehta denied Google's bid to pause the data-sharing order; data sharing 'at least months away'; Technical Committee standing members signed by 30 Mar 2026",
+     "verdict": "new_finding",
+     "classification": "corroborated",
+     "as_of": "2026-05",
+     "source_urls": [
+      "https://www.business-standard.com/world-news/judge-denies-google-bid-to-pause-search-data-sharing-order-in-monopoly-case-126050800105_1.html",
+      "https://kgi.georgetown.edu/wp-content/uploads/2026/04/Designing_the_Technical_Committee_Report_KGI-FINAL-April-2026.pdf",
+      "https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1496.0.pdf"
+     ],
+     "notes": "The Business Standard page's date metadata is inconsistent. No actual data transfer was confirmed by December 2026."
+    },
+    {
+     "id": "RB-10",
+     "topic": "Ad tech remedies",
+     "claim": "Brinkema (2 Sep 2026) declined to order the AdX divestiture; behavioural remedies (AdX bids to rival ad servers on DFP terms, Prebid interoperability, data sharing, monitoring); 106-page opinion unsealed 16 Sep 2026; 6-year worldwide term",
+     "verdict": "new_finding",
+     "classification": "corroborated",
+     "value": "6 years; plaintiffs sought 15",
+     "as_of": "2026-09-16",
+     "source_urls": [
+      "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/09/02/judge-orders-changes-to-googles-digital-ads-business-but-spares-it-from-a-breakup",
+      "https://www.aljazeera.com/news/2026/9/2/us-judge-rejects-bid-to-break-up-googles-ad-business",
+      "https://www.adexchanger.com/platforms/the-court-just-unsealed-judge-brinkemas-remedies-decision-in-the-google-ad-tech-antitrust-case-heres-your-tldr/",
+      "https://searchengineland.com/google-six-years-oversight-ad-tech-antitrust-case-489201",
+      "https://justice.gov/opa/pr/department-justice-again-wins-substantial-relief-against-google"
+     ],
+     "notes": "Google: 'We won half of this case and we will appeal the other half'. Final-judgment entry and any Fourth Circuit appeal were not found."
+    },
+    {
+     "id": "RB-12",
+     "topic": "EU DMA",
+     "claim": "European Commission fined Google EUR 890M under the DMA (EUR 460M search self-preferencing, EUR 430M Play steering)",
+     "verdict": "new_finding",
+     "classification": "confirmed",
+     "value": "EUR 890M",
+     "as_of": "2026-07-23",
+     "source_urls": [
+      "https://digital-markets-act.ec.europa.eu/commission-fines-google-eur890-million-breaches-digital-markets-act-2026-07-23_en",
+      "https://europa.eu/newsroom/ecpc-failover/pdf/ip-26-1670_en.pdf",
+      "https://techpolicy.press/the-high-stakes-behind-the-eus-890m-google-dma-fine"
+     ],
+     "notes": "Official page seen via search index, not opened. Google's appeal not found."
+    },
+    {
+     "id": "RB-13",
+     "topic": "EU AI content probe",
+     "claim": "Commission opened a formal antitrust probe into Google's use of publisher content for AI Overviews and AI Mode, and of YouTube content for AI",
+     "verdict": "corrected",
+     "classification": "corroborated",
+     "value": "opened 2025-12-09",
+     "as_of": "2025-12-09",
+     "source_urls": [
+      "https://techcrunch.com/2025/12/09/eu-launches-antitrust-probe-into-googles-ai-search-tools",
+      "https://m.washingtontimes.com/news/2025/dec/9/google-faces-new-antitrust-probe-europe-content-uses-ai/"
+     ],
+     "notes": "Upgrades dossier 08's low-confidence background-knowledge claim. No decision found by December 2026."
+    },
+    {
+     "id": "RB-14",
+     "topic": "EU publishers complaint",
+     "claim": "European Publishers Council filed an Article 102 complaint over AI Overviews and AI Mode",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "2026-02-10",
+     "as_of": "2026-02-10",
+     "source_urls": [
+      "https://www.thestar.com.my/tech/tech-news/2026/02/10/google-hit-by-european-publishers039-complaint-to-eu-over-its-ai-overviews",
+      "https://www.rte.ie/news/business/2026/0210/1557746-google-ai-publishers"
+     ],
+     "notes": "Google called the claims 'inaccurate'."
+    },
+    {
+     "id": "RB-15",
+     "topic": "Apple-Google deal",
+     "claim": "12 Jan 2026 multi-year deal: Apple Foundation Models based on Gemini; ~$1B/yr (Bloomberg); structured as a cloud contract (FT); Apple Intelligence stays on device and PCC",
+     "verdict": "partially_verified",
+     "classification": "corroborated",
+     "value": "~$1B/yr (reported)",
+     "as_of": "2026-01-12",
+     "source_urls": [
+      "https://macrumors.com/2026/01/12/google-gemini-future-apple-intelligence-features/",
+      "https://www.theregister.com/2026/01/12/apple_taps_google_gemini_siri/",
+      "https://9to5mac.com/2026/01/12/apples-new-google-gemini-deal-sounds-bigger-better-than-expected/"
+     ],
+     "notes": "Value not confirmed by either company; duration and exclusivity undisclosed."
+    },
+    {
+     "id": "RB-16",
+     "topic": "iOS 27 / Siri",
+     "claim": "iOS 27 with the new Siri released 14 Sep 2026; reviewers say Apple's models trail the frontier; English-only and not in the EU",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "2026-09-14",
+     "as_of": "2026-09",
+     "source_urls": [
+      "https://engadget.com/2254005/ios-27-with-siri-ai-will-be-available-on-september-14",
+      "https://www.macstories.net/stories/ios-and-ipados-27-review/4/",
+      "https://engadget.com/2215572/apple-ios-27-preview"
+     ],
+     "notes": ""
+    },
+    {
+     "id": "RB-17",
+     "topic": "Siri Extensions",
+     "claim": "iOS 27 Extensions let Siri use Gemini or Claude",
+     "verdict": "corrected",
+     "classification": "disputed",
+     "as_of": "2026-06",
+     "source_urls": [
+      "https://www.macrumors.com/2026/05/05/ios-27-third-party-chatbots-apple-intelligence/",
+      "https://tomsguide.com/phones/iphones/wwdc-2026-was-apples-ai-renaissance-but-theres-one-very-important-feature-still-missing-from-ios-27"
+     ],
+     "notes": "Reported before launch by Gurman; Tom's Guide says it was missing at WWDC. Shipping status unconfirmed."
+    },
+    {
+     "id": "RB-18",
+     "topic": "DeepMind research 2026",
+     "claim": "AlphaGenome open-sourced with a Nature paper; AlphaEvolve made core infrastructure and used for TPU design (7 May 2026); WeatherNext 3 and AlphaGenome Atlas (Sep 2026); AlphaGenome 2 (11 Nov 2026); DOE Genesis Mission support",
+     "verdict": "new_finding",
+     "classification": "vendor_claim",
+     "as_of": "2026-11-11",
+     "source_urls": [
+      "https://siliconangle.com/2026/01/28/google-deepmind-open-sources-alphagenome-medical-research-model/",
+      "https://deepmind.google/blog/alphaevolve-impact/",
+      "https://siliconangle.com/?p=853854",
+      "https://digg.com/ai/wj94i3p0",
+      "https://deepmind.google/blog/google-deepmind-supports-us-department-of-energy-on-genesis"
+     ],
+     "notes": "No Genie 4 and no IMO 2026 Deep Think result found."
+    },
+    {
+     "id": "RB-21",
+     "topic": "AlphaFold team",
+     "claim": "DeepMind effectively disbanded the dedicated AlphaFold team (Aug 2026); Jumper now works on AI coding",
+     "verdict": "still_unverified",
+     "classification": "inference",
+     "as_of": "2026-08",
+     "source_urls": [
+      "https://www.sbbit.jp/article/cont1/186359",
+      "https://technologyreview.com/2026/05/22/1137813"
+     ],
+     "notes": "Single Japanese source; MIT Technology Review (Jumper on coding) is consistent with it."
+    },
+    {
+     "id": "RB-22",
+     "topic": "Subscription prices",
+     "claim": "I/O 2026: AI Pro $19.99; new $99.99 Ultra tier; top Ultra tier cut ~$249.99 to ~$199.99; AI Plus $7.99 or $4.99 (conflicting)",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "$19.99 / $99.99 / ~$199.99",
+     "as_of": "2026-06",
+     "source_urls": [
+      "https://the-decoder.com/google-overhauls-its-ai-subscriptions-at-i-o-2026-with-three-tiers-starting-at-10-a-month/",
+      "https://blog.google/products-and-platforms/products/google-one/google-ai-subscriptions/",
+      "https://techcabal.com/2026/06/05/google-ai-subscription-plans-explained/",
+      "https://9to5google.com/2026/06/08/google-ai-plus-price-drop/"
+     ],
+     "notes": "AI Plus price disputed between sources."
+    },
+    {
+     "id": "RB-23",
+     "topic": "Subscriber disclosures",
+     "claim": "Alphabet paid subscriptions 350M in Q1 2026 (325M in Q4 2025); no 2026 Google One, AI Pro or Ultra count disclosed",
+     "verdict": "verified",
+     "classification": "confirmed",
+     "value": "350M",
+     "as_of": "2026-04-29",
+     "source_urls": [
+      "https://techcrunch.com/2026/04/29/google-gains-25m-subscriptions-in-q1-driven-by-youtube-and-google-one",
+      "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q1-2026/"
+     ],
+     "notes": "The Google One 150M figure is 2025-era."
+    },
+    {
+     "id": "RB-24",
+     "topic": "Q3 2026 subscriptions",
+     "claim": "YouTube Music and Premium >150M subs incl. trials; subscriptions, platforms and devices revenue $14.29B (+11%)",
+     "verdict": "new_finding",
+     "classification": "corroborated",
+     "value": "$14.29B; >150M",
+     "as_of": "2026-10-28",
+     "source_urls": [
+      "https://9to5google.com/2026/10/28/alphabet-q3-2026-earnings/",
+      "https://fourweekmba.com/ai-google-subscriptions-devices-hit-14-3b-youtube-tops-150m/"
+     ],
+     "notes": "No Alphabet-wide total found for Q2 or Q3."
+    },
+    {
+     "id": "RB-25",
+     "topic": "Pichai Q3 2026 call",
+     "claim": "Pichai cited Argon and Carbon; Carbon #1 on AA at 59; Gemini app 1B users; expects 'continued acceleration' over 12 months from RSI",
+     "verdict": "verified",
+     "classification": "vendor_claim",
+     "value": "AA 59; 1B users",
+     "as_of": "2026-10-28",
+     "source_urls": [
+      "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
+      "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf"
+     ],
+     "notes": "One summary says Carbon went first to cyber defenders; dossier 08 says Argon. Needs a transcript check."
+    },
+    {
+     "id": "RB-26",
+     "topic": "Ashkenazi capex guidance",
+     "claim": "2026 capex guidance kept at $195-205B; 2027 to increase 'significantly'; Q3 capex $51.4B",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "$195-205B",
+     "as_of": "2026-10-28",
+     "source_urls": [
+      "https://www.benzinga.com/node/62709967",
+      "https://longbridge.com/en/news/303610803",
+      "https://stocktwits.com/news-articles/markets/equity/goog-stock-on-track-to-erase-over-600-b-in-market-value-in-a-month-analysts-flag-search-slowdown-margin-pressure/cZUQptcR9b6"
+     ],
+     "notes": ""
+    },
+    {
+     "id": "RB-27",
+     "topic": "Kavukcuoglu FT interview",
+     "claim": "Kavukcuoglu credited recursive self-improvement for the Gemini 4 gains and cadence; human oversight retained; far from full RSI",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "as_of": "2026-11-29",
+     "source_urls": [
+      "https://winbuzzer.com/2026/11/30/deepmind-chief-says-ai-helped-build-better-gemini-models-xcxwbn/",
+      "https://www.siliconreport.com/deepmind-chief-credits-self-improvement-for-model-gains-ft-reports",
+      "https://officechai.com/ai/googles-koray-kavukcuoglu-attributes-companys-recent-ai-progress-to-rsi/"
+     ],
+     "notes": "FT original paywalled. Google's own safety report credits human researchers."
+    },
+    {
+     "id": "RB-28",
+     "topic": "Hassabis statements",
+     "claim": "No Nov-Dec 2026 Hassabis statement on Gemini 4 found; mid-2026 AGI estimate ~2-3 years; Davos Jan 2026: 50% odds by 2030",
+     "verdict": "still_unverified",
+     "classification": "vendor_claim",
+     "as_of": "2026-06",
+     "source_urls": [
+      "https://www.tomsguide.com/ai/googles-ai-chief-says-human-level-ai-could-arrive-by-2028-and-were-not-ready",
+      "https://pub.towardsai.net/in-davos-demis-hassabis-says-agi-arrives-in-five-years-255458898ea1"
+     ],
+     "notes": ""
+    },
+    {
+     "id": "RB-29",
+     "topic": "Analyst views post-Q3",
+     "claim": "At least 10 firms cut targets after Q3 (Cantor 420->350, DA Davidson 350->300, Rosenblatt 410->380, Scotiabank 450->375, KeyBanc 410->385, BNP 450->410, Deutsche 430->390, JPM 425->375, GS 435->385, BofA 430->380); Needham held $450; no named Sell found",
+     "verdict": "new_finding",
+     "classification": "corroborated",
+     "value": ">=10 PT cuts",
+     "as_of": "2026-10-30",
+     "source_urls": [
+      "https://www.benzinga.com/node/62709967",
+      "https://www.benzinga.com/node/62705724",
+      "https://www.ctee.com.tw/news/20261030700881-430702",
+      "https://stocktwits.com/news-articles/markets/equity/goog-stock-on-track-to-erase-over-600-b-in-market-value-in-a-month-analysts-flag-search-slowdown-margin-pressure/cZUQptcR9b6",
+      "https://pro.thestreet.com/portfolio/were-trimming-our-alphabet-price-target-and-asking-this-big-question"
+     ],
+     "notes": "Individual targets come via aggregators. The bear case centres on capex, Search deceleration and FCF. 2027 capex estimates: Ives ~$315B, Rosenblatt $350B."
+    },
+    {
+     "id": "RB-30",
+     "topic": "GOOGL price path",
+     "claim": "Record close $402.62 on 13 May 2026; 52-week closing low $265.29 on 20 Nov 2026 (2 days after Neon); $285.39 on 4 Dec 2026",
+     "verdict": "new_finding",
+     "classification": "estimate",
+     "value": "$265.29 low",
+     "as_of": "2026-12-04",
+     "source_urls": [
+      "https://beinsure.com/news/alphabet-nasdaq-googl-stock-performance-following-brins-ai-expansion/"
+     ],
+     "notes": "Single aggregator; also reports UBS 332->320 Neutral and Baird 380->383."
+    },
+    {
+     "id": "RB-31",
+     "topic": "Analyst bull case post-Neon",
+     "claim": "Jefferies backs Gemini AI momentum for 2027 (30 Nov 2026 headline)",
+     "verdict": "still_unverified",
+     "classification": "inference",
+     "as_of": "2026-11-30",
+     "source_urls": [
+      "https://proactiveinvestors.com/companies/news/1102684",
+      "https://www.fxleaders.com/news/2026/12/09/alphabet-stock-googl-tests-key-support-despite-google-gemini-expansion-and-bullish-analysts/"
+     ],
+     "notes": "Headline only. A relayed Jefferies $210-target note does not fit 2026 prices and is likely older."
+    }
+   ],
+   "searches_used": 28
+  }
+ },
+ {
+  "code": "RC",
+  "file": "12-remediation-competitor-economics.md",
+  "result": {
+   "summary": "Targeted remediation of competitor economics and Google adoption gaps, using 28 WebSearch calls. Dossier written to /home/user/Australia-Game-/research/gemini-4-neon/dossiers/12-remediation-competitor-economics.md.\n\nKey findings:\n(1) Anthropic is now publicly listed, which resolves FIN-21 in dossier 07. The IPO priced at $83 on 2026-11-18, and ANT began trading on Nasdaq on 2026-11-19, the day after Neon launched. Shares opened at $111.50 and closed at $97.17. The size of the raise and the market cap are disputed. Before the IPO, Anthropic raised $30B at $380B (Series G, Feb 2026) and $65B at $965B (May 2026). Its S-1 shows H1 2026 revenue of $16.29B, a net loss of about $80.7B (mostly non-cash), Q3 revenue of about $17B, and disputed compute commitments. Run-rate revenue went from about $9B at end-2025 to more than $30B in April (official), more than $47B in May, about $65B in mid-year and an estimated $80B at end-October; $100\u2013110B by year-end is only a target.\n(2) OpenAI's latest priced valuation is $852B, from a $122B round closed on 2026-03-31 (confirmed). Reports of its run-rate conflict: about $70B (Axios, 29 Sep) versus about $50B (FT, Oct). Altman ruled out a 2026 IPO. Cash burn was $3.7B in Q1 2026, with about $25B forecast for 2026 and about $1.4T of compute commitments. ChatGPT had 900M weekly users and 50M paid subscribers in Feb 2026, about 1B weekly users in Aug and 1.2B at DevDay on 29 Sep. A claim of more than 100M paid subscribers rests on a single unverified source.\n(3) Microsoft and OpenAI amended their deal on 2026-04-27. Microsoft's license is now non-exclusive through 2032 and OpenAI may serve any cloud. Microsoft stopped paying OpenAI a revenue share; OpenAI's payments to Microsoft continue to 2030, subject to a cap.\n(4) Anthropic's model lineup is confirmed or corroborated. Fable 5.2 / Mythos 5.2 launched on 2026-11-09 at $8/$40, confirmed on Anthropic's docs. No Anthropic response to Neon was found.\n(5) Grok 4.7 (21 Sep, $2/$6, AA 46) is confirmed as xAI/SpaceXAI's latest model; Grok 5 has not been found shipped. Meta's latest models are Muse Spark (Apr) and Muse Wonder (12 Oct).\n(6) The Gemini app user series is confirmed from official sources, including 950M (Q2 2026 call, 22 Jul 2026) and 1B (11 Aug 2026, repeated at Q3). Token disclosures are confirmed: more than 980T per month in Jul 2025, 3.2 quadrillion per month at I/O 2026, and about 32B API tokens per minute in Q3 2026. AI Overviews passed 2.5B users and AI Mode passed 1B at I/O 2026. No figures after Neon launched were found.",
+   "items": [
+    {
+     "id": "RC-01",
+     "topic": "OpenAI revenue",
+     "claim": "OpenAI annualized revenue run-rate in autumn 2026",
+     "verdict": "partially_verified",
+     "classification": "disputed",
+     "value": "~$70B (Axios/Reuters) vs ~$50B (FT); >$25B Mar 2026; no Dec figure",
+     "as_of": "2026-09-29 / 2026-10-08",
+     "source_urls": [
+      "https://axios.com/2026/09/29/scoop-openais-annual-recurring-revenue-nears-70b",
+      "https://www.thestar.com.my/tech/tech-news/2026/09/29/openai039s-annual-recurring-revenue-nears-70-billion-axios-reports",
+      "https://news.bloomberglaw.com/states-of-play/openais-annualized-revenue-nears-50-billion-ft-says",
+      "https://rte.ie/news/business/2026/0305/1561832-openai-tops-25-billion-in-annualised-revenue-report/"
+     ],
+     "notes": "Unaudited, source-based reports with differing definitions. Use the $50-70B range."
+    },
+    {
+     "id": "RC-02",
+     "topic": "OpenAI cash burn",
+     "claim": "OpenAI cash burn, losses and compute commitments",
+     "verdict": "partially_verified",
+     "classification": "estimate",
+     "value": "Q1 2026 burn $3.7B; 2026 burn forecast ~$25B (2027 $57B); 2026 loss ~$14B (internal docs); ~$278-280B negative FCF 2026-30; ~$1.4T compute commitments over 8 yrs (Nov 2025)",
+     "as_of": "2026",
+     "source_urls": [
+      "https://thenextweb.com/news/openai-burned-3-7-billion-q1-2026",
+      "https://www.crowdfundinsider.com/?p=311511",
+      "https://fortune.com/2025/11/12/openai-cash-burn-rate-annual-losses-2028-profitable-2030-financial-documents/",
+      "https://www.pcgamer.com/software/ai/openais-internal-documents-predict-usd14-billion-loss-in-2026-according-to-report/",
+      "https://the-decoder.com/openai-adds-111-billion-to-its-cash-burn-forecast-as-ai-costs-spiral-beyond-projections/"
+     ],
+     "notes": "The figures mix commitments, burn and net loss, which are not interchangeable."
+    },
+    {
+     "id": "RC-03",
+     "topic": "OpenAI valuation",
+     "claim": "Latest priced OpenAI funding round and valuation",
+     "verdict": "verified",
+     "classification": "confirmed",
+     "value": "$122B committed at $852B post-money (Amazon $50B, Nvidia $30B, SoftBank $30B, Microsoft participating)",
+     "as_of": "2026-03-31",
+     "source_urls": [
+      "https://openai.com/index/accelerating-the-next-phase-ai/",
+      "https://siliconangle.com/2026/03/31/openai-just-closed-record-breaking-122b-funding-round-brings-value-852b/"
+     ],
+     "notes": "Corrects the framing of FIN-20: the $1.42T Hyperliquid figure is a derivatives estimate, not a priced round."
+    },
+    {
+     "id": "RC-04",
+     "topic": "OpenAI IPO",
+     "claim": "OpenAI will not IPO in 2026",
+     "verdict": "new_finding",
+     "classification": "corroborated",
+     "value": "Altman: 'not 2026'; confidential filing begun; 2027 is a forecast",
+     "as_of": "2026-09-12",
+     "source_urls": [
+      "https://fortune.com/2026/09/12/sam-altman-openai-ipo-delay-ill-advised-moment-safety-concerns/",
+      "https://thenationalnews.com/future/technology/2026/09/13/openai-rules-out-2026-ipo-as-sam-altman-flags-ai-safety-risks"
+     ]
+    },
+    {
+     "id": "RC-05",
+     "topic": "ChatGPT users",
+     "claim": "ChatGPT weekly active users and paid subscribers in 2026",
+     "verdict": "partially_verified",
+     "classification": "vendor_claim",
+     "value": "900M WAU + 50M paid (2026-02-27); ~1B WAU (~2026-08-06); ~1.2B WAU (2026-09-29 DevDay); >100M paid (2026-12-02, unverified)",
+     "as_of": "2026-02-27 to 2026-12-02",
+     "source_urls": [
+      "https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users",
+      "https://komonews.com/news/nation-world/google-gemini-passes-1-billion-monthly-users-as-chatgpt-reaches-1-billion-weekly-users",
+      "https://fourweekmba.com/ai-chatgpt-12b-weekly-users-devday-2026-distribution/",
+      "https://fourweekmba.com/ai-chatgpt-tops-100m-paying-subscribers-double-februarys-50m/"
+     ],
+     "notes": "The 100M paid figure comes from a single secondary source. The WAU definition may count logged-out cookies."
+    },
+    {
+     "id": "RC-06",
+     "topic": "Microsoft-OpenAI",
+     "claim": "Status of the Microsoft-OpenAI relationship in 2026",
+     "verdict": "new_finding",
+     "classification": "confirmed",
+     "value": "~27% stake (~$135B, Oct 2025). Apr 27 2026 amendment: non-exclusive IP license to 2032; OpenAI may serve any cloud with Azure primary/first; Microsoft stops paying OpenAI a revenue share; OpenAI's payments to Microsoft continue to 2030, subject to a cap",
+     "as_of": "2026-04-27",
+     "source_urls": [
+      "https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/",
+      "https://blogs.microsoft.com/blog/2026/02/27/microsoft-and-openai-joint-statement-on-continuing-partnership/",
+      "https://openai.com/index/next-phase-of-microsoft-partnership",
+      "https://www.theregister.com/2026/04/27/microsofts_and_openai_change_relationship/"
+     ],
+     "notes": "Updates dossier 08: the license is now non-exclusive. No updated stake percentage was found after April."
+    },
+    {
+     "id": "RC-07",
+     "topic": "Anthropic revenue",
+     "claim": "Anthropic run-rate revenue trajectory in 2026",
+     "verdict": "new_finding",
+     "classification": "corroborated",
+     "value": "~$9B end-2025; ~$20B Mar 3; >$30B Apr 6 (official); >$47B May; >$65B ~Jul/Aug; ~$80-81B end-Oct (Sacra est.); $100-110B year-end target (forecast)",
+     "as_of": "2026-04-06 (official) to 2026-10-31 (estimate)",
+     "source_urls": [
+      "https://anthropic.com/news/google-broadcom-partnership-compute",
+      "https://www.bloomberg.com/news/articles/2026-03-03/anthropic-nears-20-billion-revenue-run-rate-amid-pentagon-feud",
+      "https://simonwillison.net/2026/may/29/anthropic/",
+      "https://news.bgov.com/legal-ops-and-tech/anthropic-revenue-run-rate-surpasses-65-billion-ahead-of-ipo",
+      "https://sacra.com/c/anthropic",
+      "https://cryptobriefing.com/anthropic-on-track-110-billion-arr/"
+     ]
+    },
+    {
+     "id": "RC-08",
+     "topic": "Anthropic S-1 financials",
+     "claim": "Anthropic S-1 revenue, losses and compute commitments",
+     "verdict": "new_finding",
+     "classification": "disputed",
+     "value": "H1 2026 revenue $16.286B (vs $1.163B); net loss ~$80.7B (~$72.4B non-cash); operating loss ~$693M; H1 compute ~$9B; Q2 >$11.5B; Q3 ~$17B (vs $16.8B FT); compute commitments $265.6B vs $417B vs >$600B (disputed)",
+     "as_of": "2026-10",
+     "source_urls": [
+      "https://fourweekmba.com/ai-anthropics-s-1-shows-16-3b-half-year-revenue-up-14x/",
+      "https://ppc.land/anthropic-files-for-nasdaq-ipo-with-16-3bn-in-first-half-revenue/",
+      "https://datacenterdynamics.com/en/news/anthropic-files-s-1-for-ipo-with-417bn-in-compute-commitments",
+      "https://siliconangle.com/2026/10/14/ahead-of-ipo-anthropic-reveals-its-revenue-grow-45-sequentially-to-16-8b-in-q3/",
+      "https://www.fortune.com/2026/08/15/anthropic-revenue-q2-11-5-billion-ipo-investors/"
+     ],
+     "notes": "Revenue lines are consistent across outlets. Only the compute-commitment total is disputed."
+    },
+    {
+     "id": "RC-09",
+     "topic": "Anthropic valuation/IPO",
+     "claim": "Anthropic funding rounds and listing status (corrects FIN-21)",
+     "verdict": "corrected",
+     "classification": "corroborated",
+     "value": "Series G $30B at $380B (Feb 2026, confirmed); $65B at $965B (2026-05-28); IPO priced $83 (2026-11-18); Nasdaq ANT first trade 2026-11-19, open $111.50, close $97.17; raise ~$81.3B vs >$100B (disputed); day-1 market cap ~$1.28T-$1.76T",
+     "as_of": "2026-11-19",
+     "source_urls": [
+      "https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation",
+      "https://www.clickondetroit.com/business/2026/05/28/anthropic-vaults-to-a-965-billion-valuation-with-new-funding-as-claude-demand-surges/",
+      "https://decrypt.co/381818/anthropic-makes-ipo-filing-public-plans-nasdaq-listing-ant",
+      "https://thenextweb.com/news/anthropic-shares-close-17-above-their-ipo-price-on-first-day-of-trading",
+      "https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo",
+      "https://www.kuow.org/npr-news/2026-11-19/ai-giant-anthropic-raises-more-than-100-billion-in-record-setting-ipo"
+     ],
+     "notes": "Anthropic listed one day after Neon launched. Nasdaq-100 inclusion was not verified. No post-IPO earnings report was found."
+    },
+    {
+     "id": "RC-10",
+     "topic": "Claude Code revenue",
+     "claim": "Claude Code run-rate revenue",
+     "verdict": "partially_verified",
+     "classification": "vendor_claim",
+     "value": ">$2.5B (Feb 2026, Anthropic); ~$1B Nov 2025; ~$8B May 2026 (estimate); $25B claim unverified",
+     "as_of": "2026-02",
+     "source_urls": [
+      "https://www.constellationr.com/insights/news/anthropics-claude-code-revenue-doubled-jan-1",
+      "https://www.bloomberg.com/news/articles/2026-02-20/the-surprise-hit-that-made-anthropic-into-an-ai-juggernaut-mlve4nc2",
+      "https://fourweekmba.com/ai-claude-code-run-rate-agentic-layer/"
+     ]
+    },
+    {
+     "id": "RC-11",
+     "topic": "Anthropic compute",
+     "claim": "Anthropic compute deals (Google TPU, AWS, Microsoft/Nvidia)",
+     "verdict": "partially_verified",
+     "classification": "confirmed",
+     "value": "Apr 6 2026 Google+Broadcom multi-GW TPU (~3.5 GW), mostly from 2027; AWS primary cloud and training partner (Rainier/Trainium); $50B US infrastructure pledge (Nov 2025); Microsoft/Nvidia 'previously announced investments' only",
+     "as_of": "2026-04-06",
+     "source_urls": [
+      "https://anthropic.com/news/google-broadcom-partnership-compute",
+      "https://finance.yahoo.com/sectors/technology/articles/anthropic-google-broadcom-tpu-deal-113234906.html",
+      "https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation"
+     ],
+     "notes": "The Microsoft/Nvidia amounts and the Azure $30B commitment are background knowledge only and were not verified."
+    },
+    {
+     "id": "RC-12",
+     "topic": "Anthropic models",
+     "claim": "Anthropic lineup: Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2",
+     "verdict": "verified",
+     "classification": "confirmed",
+     "value": "Opus 5.5 2026-09-22 $4/$20; Sonnet 5.5 2026-09-28 $2/$10; Haiku 5.5 2026-10-07 ~$0.10/$0.50 (partial); Fable 5.2/Mythos 5.2 2026-11-09 $8/$40 (docs-confirmed)",
+     "as_of": "2026-11-09",
+     "source_urls": [
+      "https://platform.claude.com/docs/models/mythos-5-2/overview",
+      "https://techcrunch.com/2026/09/22/anthropic-releases-opus-5-5-with-lower-prices-and-fable-level-performance/",
+      "https://9to5mac.com/2026/09/22/anthropic-upgrades-claude-with-new-opus-5-5-model-details-here/",
+      "https://www.deeplearning.ai/the-batch/claude-fills-out-its-model-family/"
+     ],
+     "notes": "Fable 5.2 is confirmed via Anthropic docs; the others are corroborated. Haiku pricing comes from a garbled extract."
+    },
+    {
+     "id": "RC-13",
+     "topic": "Anthropic response to Neon",
+     "claim": "Anthropic released a model or response to Gemini 4 Neon; 'Opus 5.6' rumour",
+     "verdict": "still_unverified",
+     "classification": "inference",
+     "value": "None found. Lead: Amodei on 2026-11-30 reportedly delayed next frontier-model pretraining from Nov to Jan (single source, no URL captured)",
+     "as_of": "2026-12-17",
+     "source_urls": [],
+     "notes": "Absence found in targeted search. Opus 5.6 remains unverified."
+    },
+    {
+     "id": "RC-14",
+     "topic": "xAI",
+     "claim": "xAI/SpaceXAI Grok status late 2026",
+     "verdict": "verified",
+     "classification": "confirmed",
+     "value": "Grok 4.7 2026-09-21 $2/$6, AA 46; Grok 4.5 2026-07-08; xAI acquired by SpaceX Feb 2026 and renamed SpaceXAI; Grok 4.8 and Grok 5 unshipped (Grok 5 targeted 'before end-2026')",
+     "as_of": "2026-12-17",
+     "source_urls": [
+      "https://x.ai/blog/grok-4-7",
+      "https://siliconangle.com/2026/09/21/spacex-launches-grok-4-7-with-long-horizon-processing-safety-upgrades/",
+      "https://axios.com/2026/07/08/spacexai-grok-new-model",
+      "https://www.techrepublic.com/article/news-spacexai-grok-4-7-pricing-token-use/"
+     ]
+    },
+    {
+     "id": "RC-15",
+     "topic": "Meta",
+     "claim": "Meta frontier model status late 2026",
+     "verdict": "verified",
+     "classification": "vendor_claim",
+     "value": "Muse Spark 2026-04-08; Muse Spark 1.1 + Meta Model API preview; Muse Wonder/Wonder Full 2026-10-12 (Meta claims parity with Fable 5.1 and GPT-6 Astra); nothing after October found",
+     "as_of": "2026-10-12",
+     "source_urls": [
+      "https://techcrunch.com/2026/10/12/meta-releases-its-first-frontier-model-muse-wonder",
+      "https://about.fb.com/news/2026/04/introducing-muse-spark/",
+      "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/"
+     ]
+    },
+    {
+     "id": "RC-16",
+     "topic": "Gemini app MAU",
+     "claim": "Gemini app MAU disclosures",
+     "verdict": "verified",
+     "classification": "confirmed",
+     "value": "400M (May 2025); 650M+ (2025-10-29); 750M+ (Feb 2026); 900M+ (May 2026); 950M+ (2026-07-22); 1B (2026-08-11, repeated 2026-10-28); >100M on iOS. 350M (Mar 2025) and 450M (Jul 2025) not re-checked",
+     "as_of": "2026-10-28",
+     "source_urls": [
+      "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/",
+      "https://blog.google/innovation-and-ai/products/gemini-app/one-billion-monthly-users/",
+      "https://9to5google.com/2026/08/11/gemini-app-1-billion/",
+      "https://9to5google.com/2025/10/29/gemini-app-650-million-users/",
+      "https://techcrunch.com/2026/07/23/google-closes-in-on-another-billion-user-product-with-gemini/",
+      "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/"
+     ],
+     "notes": "Confirms dossier 04 ADO-01. Google does not publish its MAU definition."
+    },
+    {
+     "id": "RC-17",
+     "topic": "Google tokens",
+     "claim": "Google tokens processed per month and API tokens per minute",
+     "verdict": "verified",
+     "classification": "vendor_claim",
+     "value": "480T/mo (May 2025); >980T/mo (2025-07-23); >1.3 quadrillion/mo (Oct 2025); >3.2 quadrillion/mo (May 2026); API ~19B tokens/min (May 2026), ~32B tokens/min (Q3 2026, +40% QoQ, >4x YoY)",
+     "as_of": "2026-10-28",
+     "source_urls": [
+      "https://blog.google/inside-google/message-ceo/alphabet-earnings-q2-2025/",
+      "https://www.shacknews.com/article/149205/google-3-2-quadrillion-monthly-ai-tokens",
+      "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
+      "https://fourweekmba.com/ai-googles-api-nears-46-trillion-tokens-a-day-up-over-4x/"
+     ],
+     "notes": "No monthly-token figure after I/O 2026 or after Neon launched was found. API-only and all-surface figures are not comparable."
+    },
+    {
+     "id": "RC-18",
+     "topic": "AI Overviews / AI Mode",
+     "claim": "AI Overviews and AI Mode monthly user counts",
+     "verdict": "verified",
+     "classification": "vendor_claim",
+     "value": "AI Overviews 1.5B (May 2025), 2B (Jul 2025), >2.5B (May 2026); AI Mode >100M US+India (Jul 2025), >1B (May 2026)",
+     "as_of": "2026-05",
+     "source_urls": [
+      "https://techcrunch.com/2025/07/23/googles-ai-overviews-have-2b-monthly-users-ai-mode-100m-in-the-us-and-india",
+      "https://dig.watch/updates/google-says-ai-mode-surpasses-one-billion-monthly-users",
+      "https://dataconomy.com/2026/06/12/ai-overviews-25-billion-monthly-users/",
+      "https://www.engadget.com/ai/15-billion-people-see-googles-ai-overviews-each-month-174526822.html"
+     ],
+     "notes": "No absolute count after I/O was found. Q3 2026 qualitative data: AI Mode queries are 3x longer and 1 in 5 are multimodal."
+    },
+    {
+     "id": "RC-19",
+     "topic": "Alphabet Q3 2026 context",
+     "claim": "Alphabet Q3 2026 headline results",
+     "verdict": "partially_verified",
+     "classification": "corroborated",
+     "value": "Revenue $127.6B +25% (slight miss); Search +12%; shares -8% after hours; Cloud reported +103% (needs reconciliation)",
+     "as_of": "2026-10-28",
+     "source_urls": [
+      "https://9to5google.com/2026/10/28/alphabet-q3-2026-earnings/",
+      "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/10/28/google-misses-revenue-expectations-alphabet-stock-sinks-in-early-after-hours-trading",
+      "https://techcrunch.com/2026/10/28/google-expands-ai-search-ads-globally-as-core-ad-growth-slows/"
+     ],
+     "notes": "The Cloud +103% figure is from a search extract only; reconcile with dossier 07."
+    }
+   ],
+   "searches_used": 28
+  }
+ },
+ {
+  "code": "RD",
+  "file": "13-remediation-reverify-benchmarks.md",
+  "result": {
+   "summary": "I re-checked the benchmark and competitive claims with 28 fresh WebSearch calls; the dossier is at /home/user/Australia-Game-/research/gemini-4-neon/dossiers/13-remediation-reverify-benchmarks.md. No page fetches were attempted, so the checks rest on search snippets of the primary pages plus secondary relays.\n\nMost headline numbers hold:\n- Artificial Analysis (AA) Index for Neon: 61 at launch (v5.0.1), 62 now (v5.0.2).\n- Other AA scores: GPT-6.3 Astra 64 (#2), Claude Fable 5.2 65 (#1), GPT-6.2 Astra 62, GPT-6.2 Sol 57, Opus 5.5 59, Carbon 60 (all v5.0.1).\n- AA cost per index task: Neon $6.44, Carbon $7.76, Astra $6.13 (one AA table shows $5.88), Fable $26.54.\n- ARC-AGI-2: Neon 93.8% at $0.32 and ARC-AGI-1 98.5% at $0.17, both confirmed by ARC Prize's own X post. Neon ties Fable 5.2 for fifth; I suspected a mix-up with Fable's identical row, and the post rules that out. Carbon 94.2%, Hydrogen 92.5%, Argon 91.3%, Gemini 3 Pro 31.1%.\n- Vals Index: Neon 70.87% at launch (#2 of 42).\n- Arena text: GPT-6.3 Astra 1549 (#1), Neon 1511 (#5).\n- Epoch ECI: GPT-6.3 Astra 175 (#1), Neon 170, so the 171.58 figure is an older 6 Dec snapshot.\n- Pichai's 100T tokens and the Day-1 paid-API record: real statements, but vendor claims.\n- OpenRouter: Google passed Anthropic in daily spend on 29 Nov (one day only). Neon was #1 in programming spend share at about 17% in the week of 23 Nov.\n\nCorrections and conflicts:\n- AA scores change with index version: Carbon 59 then 60, Opus 5.5 58 then 59.\n- Neon's current AA rank is about #3\u20134, not #2.\n- The Gemini 4 Arena top-3 sweep is documented on the 22 Nov board (Carbon 1527, Argon 1520, Neon 1512), not 18 Nov.\n- The 51.5% OpenRouter share is only a chart reading (about 51/49), so it is an estimate.\n- Google's 32% cost cut is measured at HIGH against an unspecified Carbon baseline; AA measures about 17%.\n- Terminal-Bench 4.1 disagrees across sources: Google 65.2%, Vals 63.64%, AA-medium 55.1%.\n\nNot found:\n- OpenAI's launch-table Terminal-Bench figures (Neon 61.2%, Astra 67.3%).\n- The exact Vals 69.76% and 71.74% values; only the rounded 69.8% and 71.7% were found.\n- Hydrogen's and Gemini 3 Pro's AA scores.\n- Any SWE-bench Verified or Pro score for Neon.",
+   "searches_used": 28,
+   "items": [
+    {
+     "id": "RD-01",
+     "topic": "AA Intelligence Index",
+     "claim": "Gemini 4 Neon scored 61 at launch, 62 later",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "61 (v5.0.1, launch) -> 62 (v5.0.2)",
+     "as_of": "2026-11-18 / 2026-12",
+     "source_urls": [
+      "https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain",
+      "https://fourweekmba.com/ai-gemini-4-neon-trails-claude-fable-5-2-by-0-75-for-62-5-less/",
+      "https://artificialanalysis.ai/models/comparisons/gemini-4-neon-vs-claude-fable-5-2"
+     ],
+     "notes": "Version drift (v5.0.1 to v5.0.2), not a re-score. Always cite the index version."
+    },
+    {
+     "id": "RD-02",
+     "topic": "AA Intelligence Index",
+     "claim": "GPT-6.3 Astra 64, #2, 1 point behind Claude Fable 5.2 (65)",
+     "verdict": "verified",
+     "classification": "confirmed",
+     "value": "Astra max 64 (persistent 63, xhigh 62, high 61, medium 57, low 43); Fable 5.2 65",
+     "as_of": "2026-12-11",
+     "source_urls": [
+      "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+      "https://officechai.com/ai/gpt-6-3-astra-places-second-behind-fable-5-2-on-artificial-analysis-intelligence-index/",
+      "https://thenewstack.io/openai-gpt-6-3-astra"
+     ],
+     "notes": "TheNewStack says Fable's lead is 0.8 points unrounded. Fable uses about 230k more output tokens per task."
+    },
+    {
+     "id": "RD-03",
+     "topic": "AA Intelligence Index",
+     "claim": "GPT-6.2 Astra 62, GPT-6.2 Sol 57, Opus 5.5 59, Carbon 60",
+     "verdict": "verified",
+     "classification": "confirmed",
+     "value": "62 / 57 / 59 / 60 on v5.0.1",
+     "as_of": "2026-11-17",
+     "source_urls": [
+      "https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol",
+      "https://officechai.com/ai/gpt-6-2-astra-artificial-analysis-intelligence-index/"
+     ],
+     "notes": "On v5.0 (Oct) Opus 5.5 was 58 and Carbon 59. Values depend on version."
+    },
+    {
+     "id": "RD-04",
+     "topic": "AA Intelligence Index",
+     "claim": "Carbon, Argon, Hydrogen AA scores",
+     "verdict": "partially_verified",
+     "classification": "confirmed",
+     "value": "Carbon 59 (v5.0 launch) / 60 (v5.0.1); Argon 53 (pre-v5, $1.99/task launch discount); Hydrogen not found",
+     "as_of": "2026-09-30 / 2026-10-28",
+     "source_urls": [
+      "https://artificialanalysis.ai/articles/gemini-4-carbon-new-number-1",
+      "https://artificialanalysis.ai/articles/gemini-4-argon-google-top-three-labs"
+     ],
+     "notes": "Argon at about 50 on v5 is only implied (Carbon is 9 points above). No Hydrogen AA score was found in two searches."
+    },
+    {
+     "id": "RD-05",
+     "topic": "AA Intelligence Index",
+     "claim": "Neon's current AA rank",
+     "verdict": "corrected",
+     "classification": "inference",
+     "value": "About #3-4 by distinct model (behind Fable 65 and Astra 6.3 64; tied with GPT-6.2 Astra 62)",
+     "as_of": "2026-12-17",
+     "source_urls": [
+      "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+      "https://fourweekmba.com/ai-gemini-4-neon-trails-claude-fable-5-2-by-0-75-for-62-5-less/"
+     ],
+     "notes": "The 'ranks second globally' headlines refer to the Vals Index, not AA. GPT-6.2 Astra's v5.0.2 score was not found."
+    },
+    {
+     "id": "RD-06",
+     "topic": "AA cost per task",
+     "claim": "Neon $6.44, Carbon $7.76, Astra $6.13, Fable $26.54",
+     "verdict": "verified",
+     "classification": "confirmed",
+     "value": "$6.44 / $7.76 / $6.13 (alt $5.88 in one AA table) / $26.54; GPT-6.2 Astra about $4 (estimate)",
+     "as_of": "2026-11-18 to 2026-12-11",
+     "source_urls": [
+      "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+      "https://artificialanalysis.ai/articles/gemini-4-carbon-new-number-1",
+      "https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain",
+      "https://artificialanalysis.ai/models/gpt-6-3-astra"
+     ],
+     "notes": "On AA, Neon is about 17% cheaper than Carbon."
+    },
+    {
+     "id": "RD-07",
+     "topic": "Baseline",
+     "claim": "Gemini 3 Pro / 3.1 Pro AA score",
+     "verdict": "partially_verified",
+     "classification": "corroborated",
+     "value": "Gemini 3.1 Pro Preview 57 (v4-era index, Feb 2026); Gemini 3 Pro not found",
+     "as_of": "2026-02",
+     "source_urls": [
+      "https://www.deeplearning.ai/the-batch/google-releases-gemini-3-1-pro-in-preview-tops-intelligence-index-at-same-price"
+     ],
+     "notes": "Not comparable with v5 scores."
+    },
+    {
+     "id": "RD-08",
+     "topic": "ARC-AGI",
+     "claim": "Neon ARC-AGI-2 93.8% at $0.32/task",
+     "verdict": "verified",
+     "classification": "confirmed",
+     "value": "ARC-AGI-2 93.8% at $0.32; ARC-AGI-1 98.5% at $0.17; ties Fable 5.2 for 5th",
+     "as_of": "2026-11-18 (results page) / ~2026-11-24 (X post)",
+     "source_urls": [
+      "https://x.com/arcprize/status/2125262076306137507",
+      "https://arcprize.org/results"
+     ],
+     "notes": "Fable 5.2's row is identical (98.5/93.8). ARC Prize's post confirms this is a tie, not a mix-up. The 'medium' reasoning level comes from third parties."
+    },
+    {
+     "id": "RD-09",
+     "topic": "ARC-AGI",
+     "claim": "Carbon/Hydrogen/Argon/Gemini 3 Pro ARC-AGI-2",
+     "verdict": "verified",
+     "classification": "confirmed",
+     "value": "Carbon 94.2%; Hydrogen 92.5%; Argon 91.3% ($0.32); Gemini 3 Pro 31.1%; Gemini 3.1 Pro 77.1% ($0.96)",
+     "as_of": "Nov 2025 - Nov 2026",
+     "source_urls": [
+      "https://arcprize.org/results",
+      "https://the-decoder.com/googles-gemini-4-argon-is-closer-to-the-ai-frontier-than-any-google-model-in-months/",
+      "https://dev.to/serenitiesai/gemini-31-pro-77-arc-agi-2-score-full-benchmarks-vs-claude-opus-46-gpt-52-2026-3ge1"
+     ],
+     "notes": "Argon's ARC-AGI-3 standard-harness score is 49.8%, vs 97.5% with the provider harness."
+    },
+    {
+     "id": "RD-10",
+     "topic": "Vals Index",
+     "claim": "Neon 70.87% at launch, 69.76% by Dec 15",
+     "verdict": "partially_verified",
+     "classification": "confirmed",
+     "value": "70.87% (#2/42, model page) confirmed; 69.23% ($7.40, 25 Nov) confirmed; 69.8% on v2.3 page; 69.76% not found",
+     "as_of": "2026-11-18 to 2026-12",
+     "source_urls": [
+      "https://www.vals.ai/models/google_gemini-4-neon",
+      "https://vals.ai/benchmarks/vals_index",
+      "https://aireleasetracker.com/md/benchmark/vals-index-v2.3"
+     ],
+     "notes": "Multiple snapshots or index versions. 69.76 is consistent with the rounded 69.8 but unconfirmed."
+    },
+    {
+     "id": "RD-11",
+     "topic": "Vals Index",
+     "claim": "GPT-6.3 Astra 71.74%",
+     "verdict": "partially_verified",
+     "classification": "corroborated",
+     "value": "71.7% (#1)",
+     "as_of": "2026-12-05 to 2026-12-11",
+     "source_urls": [
+      "https://aireleasetracker.com/md/benchmark/vals-index-v2.3",
+      "https://beinsure.com/news/openai-launches-gpt-6.3-astra-with-native-audio-video-and-persistent-ai/"
+     ],
+     "notes": "The exact 71.74 was not found. Carbon's 70.45% (Vals, 16 Nov) supports dossier 02 over dossier 03's 69.27%."
+    },
+    {
+     "id": "RD-12",
+     "topic": "LMArena",
+     "claim": "Astra 1549 #1; Neon ~1511",
+     "verdict": "verified",
+     "classification": "confirmed",
+     "value": "GPT-6.3 Astra (Max) 1549 #1 of 430; Neon (xHigh) 1511 #5",
+     "as_of": "post-2026-12-11 (undated snapshot)",
+     "source_urls": [
+      "https://arena.ai/leaderboard/chat/text/models/gpt-6.3-astra-max-uaqj"
+     ],
+     "notes": "The 1523 Neon figure comes from an undated aggregator; do not use it."
+    },
+    {
+     "id": "RD-13",
+     "topic": "LMArena",
+     "claim": "Gemini 4 top-3 sweep on 18 Nov",
+     "verdict": "corrected",
+     "classification": "corroborated",
+     "value": "22 Nov board: Carbon 1527, Argon 1520, Neon 1512 (#1-3); Muse Wonder also 1512 (#4)",
+     "as_of": "2026-11-22",
+     "source_urls": [
+      "https://fourweekmba.com/ai-arenas-top-15-has-no-openai-model-anthropic-holds-8-spots/",
+      "https://af.net/realtime/google-gemini-4-carbon-leads-lmarena-text-leaderboard-with-1528-score/"
+     ],
+     "notes": "The sweep is supported, but the 18 Nov date is not. Use 'by 22 Nov'."
+    },
+    {
+     "id": "RD-14",
+     "topic": "Epoch ECI",
+     "claim": "Astra 175, Neon 170/171.58",
+     "verdict": "verified",
+     "classification": "confirmed",
+     "value": "GPT-6.3 Astra 175 (#1/255), Fable 172, GPT-6.2 Astra 171, Neon 170; earlier (6 Dec data) Neon 171.58 #2",
+     "as_of": "~2026-12-16",
+     "source_urls": [
+      "https://epoch.ai/models/gpt-6-3-astra",
+      "https://fourweekmba.com/ai-gemini-4-neon-ranks-second-on-epochs-capabilities-index/"
+     ],
+     "notes": "Both are real snapshots. Current: Neon 170, about #4. OpenAI's system card cites its own 'OpenAI ECI v1.2' at 171.8 for Astra; do not confuse it with Epoch's index."
+    },
+    {
+     "id": "RD-15",
+     "topic": "Terminal-Bench 4.1",
+     "claim": "Neon 65.2 (Google) vs 61.2 (OpenAI); Astra 67.3",
+     "verdict": "partially_verified",
+     "classification": "disputed",
+     "value": "Google 65.2% (vendor); Vals 63.64% (Fable 66.16, GPT-6.2 Astra 65.66, Carbon 64.14); TB4.1-AA medium Astra 60.6 / Neon 55.1 (OpenAI-attributed); 61.2 / 67.3 not found",
+     "as_of": "2026-11-18 to 2026-12-11",
+     "source_urls": [
+      "https://emergent.sh/learn/gemini-4-neon-benchmarks",
+      "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "https://aireleasetracker.com/benchmark/terminal-bench-4.1-aa-medium"
+     ],
+     "notes": "OpenAI's chart is image-only in search results. Harnesses and effort levels differ, so the figures are not comparable."
+    },
+    {
+     "id": "RD-16",
+     "topic": "SWE-bench / HLE",
+     "claim": "Neon SWE-bench Verified/Pro and HLE scores",
+     "verdict": "partially_verified",
+     "classification": "corroborated",
+     "value": "No SWE-bench Verified/Pro score exists; SWE-sweep 12.8% (mini-SWE) / 39.0% (Antigravity); HLE-Diamond 71.3% vs Opus 5.5 67.9%, GPT-6.2 Sol 64.0%",
+     "as_of": "2026-11",
+     "source_urls": [
+      "https://emergent.sh/learn/gemini-4-neon-benchmarks",
+      "https://thenewstack.io/gemini-neon-antigravity-harness/"
+     ],
+     "notes": "The full (non-Diamond) HLE score was not found."
+    },
+    {
+     "id": "RD-17",
+     "topic": "Google claims",
+     "claim": "Neon 32% cheaper per task than Carbon",
+     "verdict": "verified",
+     "classification": "vendor_claim",
+     "value": "-32% at default HIGH, unspecified Carbon baseline; AA independent about -17% (xhigh $6.44 vs $7.76)",
+     "as_of": "2026-11-18",
+     "source_urls": [
+      "https://capitalandcompute.net/md/gemini-4-neon-pricing-benchmarks.md",
+      "https://letsdatascience.com/news/google-deepmind-launches-gemini-4-neon-with-lower-cost-per-t-00b19126"
+     ],
+     "notes": "Verified only as Google's claim. Carbon's intro price doubled on 1 Dec, so the comparison depends on the date."
+    },
+    {
+     "id": "RD-18",
+     "topic": "Google claims",
+     "claim": "Pichai: 100T API tokens in ~2 weeks",
+     "verdict": "verified",
+     "classification": "vendor_claim",
+     "value": "100T cumulative, '50% faster than any prior model' (~5.9T/day average)",
+     "as_of": "2026-12-04/05",
+     "source_urls": [
+      "https://9to5google.com/2026/12/04/gemini-4-neon-pushes-usage-to-all-time-highs-sundar-pichai-says/",
+      "https://fourweekmba.com/ai-gemini-4-neon-passed-100t-api-tokens-in-two-weeks-pichai/"
+     ],
+     "notes": "No paid/free split and no counting definition."
+    },
+    {
+     "id": "RD-19",
+     "topic": "Google claims",
+     "claim": "Day-1 paid API usage record",
+     "verdict": "verified",
+     "classification": "vendor_claim",
+     "value": "'New Day-1 usage record on our paid APIs'; Antigravity tokens/day +82% since Argon launch",
+     "as_of": "~2026-11-24",
+     "source_urls": [
+      "https://dealroom.co/news/175662-gemini-4-neon-sets-a-day-1-usage-record-on-google-s-paid-apis-as-perplex/",
+      "https://fourweekmba.com/?p=322668"
+     ],
+     "notes": "No prior record value or holder was disclosed."
+    },
+    {
+     "id": "RD-20",
+     "topic": "OpenRouter",
+     "claim": "Google passed Anthropic in daily spend on 2026-11-29",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "First time in 2026; Google top model maker by spend that day, led by Neon",
+     "as_of": "2026-11-29",
+     "source_urls": [
+      "https://thenewstack.io/google-overtakes-anthropic-openrouter/",
+      "https://techstartups.com/2026/11/30/google-overtakes-anthropic-in-ai-model-spending-for-the-first-time-in-2026-openrouter-finds/",
+      "https://letsdatascience.com/news/openrouter-says-google-overtook-anthropic-in-user-spend-fbe83421"
+     ],
+     "notes": "One-day lead; no dollar totals published."
+    },
+    {
+     "id": "RD-21",
+     "topic": "OpenRouter",
+     "claim": "Google share 51.5% of Google+Anthropic spend",
+     "verdict": "corrected",
+     "classification": "estimate",
+     "value": "About 51% vs 49% (chart reading); 51.5% not sourced",
+     "as_of": "2026-11-29",
+     "source_urls": [
+      "https://fourweekmba.com/ai-google-beat-anthropic-in-openrouter-spend-for-a-day-checked/"
+     ],
+     "notes": "OpenRouter publishes no lab-level daily table. Downgrade from corroborated to estimate."
+    },
+    {
+     "id": "RD-22",
+     "topic": "OpenRouter",
+     "claim": "Neon coding share",
+     "verdict": "partially_verified",
+     "classification": "corroborated",
+     "value": "About 17%, #1 by programming spend share, week of 23 Nov (Opus 5.5 about 19-20% in prior weeks)",
+     "as_of": "2026-11-23",
+     "source_urls": [
+      "https://officechai.com/ai/gemini-4-neon-becomes-top-coding-model-on-openrouter-for-the-first-time/",
+      "https://fourweekmba.com/ai-anthropic-holds-39-of-coding-spend-3-open-labs-take-34/"
+     ],
+     "notes": "No December figure was found, so the ~11.9% (7-9 Dec) figure remains unverified."
+    }
+   ]
+  }
+ },
+ {
+  "code": "RE",
+  "file": "14-remediation-alphabet-financials.md",
+  "result": {
+   "summary": "I wrote the remediation dossier to /home/user/Australia-Game-/research/gemini-4-neon/dossiers/14-remediation-alphabet-financials.md, using all 28 searches. Direct fetches of three news hosts failed.\n\n**Quarterly series.** The Q1 2024 to Q3 2026 figures for total revenue, Cloud revenue, YouTube ads and capex all match at least one independent outlet, usually two. Cloud operating income was found for every quarter except Q2 and Q3 2024, which I derived from the margins the company stated.\n\n**Gaps filled.**\n- Q1 2026 capex was $35.7B and Q2 2026 capex $44.9B, putting 2026 capex through Q3 at about $132B.\n- Q4 2025 Search & other was $63.07B, YouTube ads $11.4B and operating income about $35.9B. FY2025 revenue was about $402.8B.\n- Q2 2026 Search & other was $63.27B, YouTube ads about $11.05B and operating income $40.77B (34%).\n\n**Corrections.**\n- 2026 capex guidance was raised to $195\u2013205B in July 2026 (the Q2 call), not first set in October.\n- Q2 2026 was Alphabet's first-ever negative free-cash-flow quarter (about -$5.9B), so Q3 (-$9.07B) was the second in a row.\n- The 52-week low of $265.29 was the 2026-11-20 close. It has since been undercut by about $262.57 on 12-15, with intraday lows of about $259\u2013262.\n- 2026-12-12 was a Saturday, so that price is really the 12-11 close. GOOG (Class C) closed at $264.80 that day; the GOOGL close was not found.\n\n**Prices around the Neon launch.**\n- 11-18 (launch day): GOOGL closed at $282.44 (+0.8%), from a single source.\n- 11-20: it fell to $265.29; GOOG closed at $264.00 (-2.59%).\n- 12-01: it rebounded to about $297.68.\n- 12-16: it closed at $266.00, the latest close found. Market cap was about $3.2\u20133.31T.\n\n**Q3 2026 reaction re-confirmed.** GOOGL fell from $324.89 to $283.82 (-12.64%), with market cap dropping from about $3.973T to $3.456T.\n\n**Still unverified.** The Q4 2026 earnings date has not been announced; one site expects about 2027-02-03. Also unverified:\n- closes on 11-19, 11-30 and the GOOGL 12-11 close;\n- Q1 and Q3 2024 Search & other;\n- consolidated operating margin for Q2 2024, Q4 2024 and Q3 2025;\n- Cloud backlog for 2024 and Q1 2025.\n\n**New finding.** Gemini 4 Argon launched around 2026-09-30, about seven weeks before Neon.",
+   "searches_used": 28,
+   "items": [
+    {
+     "id": "RE-01",
+     "topic": "Q1 2024 fundamentals",
+     "claim": "Q1 2024 revenue $80.5B; Search $46.2B; YouTube ads $8.1B; Cloud $9.6B; Cloud OI $0.9B; op margin 32%; capex $12.0B",
+     "verdict": "partially_verified",
+     "classification": "corroborated",
+     "value": "Rev $80.54B; YT $8.09B; Cloud $9.57B; Cloud OI ~$0.9B; OI $25.5B (31.7%); capex $12.01B; Search & other NOT re-found",
+     "as_of": "2024-04-25",
+     "source_urls": [
+      "https://9to5google.com/2024/04/25/alphabet-q1-2024-earnings/",
+      "https://www.zacks.com/amp/stock/news/2263534/alphabet-googl-q1-earnings-beat-revenues-increase-yy",
+      "https://ca.finance.yahoo.com/news/alphabet-beats-revenue-estimates-ai-215423175.html",
+      "https://www.fool.com/data-news/2024/04/29/alphabet-surpasses-q1-expectations"
+     ],
+     "notes": "Search & other $46.2B remains unverified"
+    },
+    {
+     "id": "RE-02",
+     "topic": "Q2 2024 fundamentals",
+     "claim": "Q2 2024 revenue $84.7B; Search $48.5B; YT $8.7B; Cloud $10.3B; Cloud OI $1.2B; capex $13.2B",
+     "verdict": "partially_verified",
+     "classification": "corroborated",
+     "value": "Rev $84.74B; Search $48.5B; YT $8.66B; Cloud $10.35B; Cloud op margin 11% (implies ~$1.1-1.2B OI, inference); capex $13.2B",
+     "as_of": "2024-07-23",
+     "source_urls": [
+      "https://androidcentral.com/apps-software/alphabet-q2-2024-earnings",
+      "https://morningstar.co.uk/uk/news/251474/alphabet-q2-earnings-search-and-cloud-growth-remain-impressive.aspx",
+      "https://9to5google.com/2024/07/23/alphabet-q2-2024-earnings/",
+      "https://zacks.com/stock/news/2308215/alphabet-googl-q2-earnings-beat-estimates-revenues-rise-yy",
+      "https://fortune.com/2024/07/23/alphabet-earnings-profits-data-centers-advertising-ai/"
+     ],
+     "notes": "Exact Cloud OI and consolidated op margin not re-found"
+    },
+    {
+     "id": "RE-03",
+     "topic": "Q3 2024 fundamentals",
+     "claim": "Q3 2024 revenue $88.3B; Search $49.4B; YT $8.9B; Cloud $11.4B; Cloud OI $1.9B; capex $13.1B",
+     "verdict": "partially_verified",
+     "classification": "corroborated",
+     "value": "Rev $88.27B; OI $28.52B (32.3%); YT $8.92B; Cloud $11.35B; Cloud margin 17% (~$1.9B OI, inference); capex ~$13.1B; Search not re-found",
+     "as_of": "2024-10-29",
+     "source_urls": [
+      "https://9to5google.com/2024/10/29/alphabet-q3-2024-earnings/",
+      "https://www.androidauthority.com/alphabet-q3-2024-revenue-3495216/",
+      "https://www.theregister.com/2024/10/30/alphabet_q3_2024/",
+      "https://abc.xyz/2024-q3-earnings-call/",
+      "https://futurumgroup.com/insights/alphabet-q4-2024-ad-strength-overshadowed-by-cloud-revenue-miss/"
+     ]
+    },
+    {
+     "id": "RE-04",
+     "topic": "Q4 2024 fundamentals",
+     "claim": "Q4 2024 revenue $96.5B; Search $54.0B; YT $10.5B; Cloud $12.0B; Cloud OI $2.1B; capex $14.3B",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "Rev $96.47B; Search $54.03B; YT $10.47B; Cloud $11.96B; Cloud OI $2.09B; capex $14.3B",
+     "as_of": "2025-02-04",
+     "source_urls": [
+      "https://9to5google.com/2025/02/04/alphabet-q4-2024-earnings/",
+      "https://www.barchart.com/story/news/30766885/alphabets-nasdaqgoogl-q4-earnings-results-revenue-in-line-with-expectations-but-stock-drops",
+      "https://www.aol.com/entertainment/youtube-q4-ad-sales-hit-211203805.html",
+      "https://futurumgroup.com/insights/alphabet-q4-2024-ad-strength-overshadowed-by-cloud-revenue-miss/"
+     ],
+     "notes": "Consolidated op margin not re-found"
+    },
+    {
+     "id": "RE-05",
+     "topic": "FY2024 totals",
+     "claim": "FY2024 revenue $350.0B; Cloud $43.2B; capex $52.5B",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "Revenue ~$350.0B (+14%); Cloud $43.23B and capex ~$52.6B are quarterly sums (inference)",
+     "as_of": "2025-02-05",
+     "source_urls": [
+      "https://fortune.com/2025/02/05/alphabet-ceo-sundar-pichai-google-self-driving-cars-waymo-youtube-growth-ai-future"
+     ]
+    },
+    {
+     "id": "RE-06",
+     "topic": "Q1 2025 fundamentals",
+     "claim": "Q1 2025 revenue $90.2B; Search $50.7B; YT $8.9B; Cloud $12.3B; Cloud OI $2.2B; op margin 34%; capex $17.2B",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "Rev $90.23B; Search $50.7B; YT $8.93B; Cloud $12.26B; Cloud OI $2.18B; OI ~$30.6B (33.9%); capex $17.2B",
+     "as_of": "2025-04-24",
+     "source_urls": [
+      "https://9to5google.com/2025/04/24/alphabet-q1-2025-earnings/",
+      "https://www.barchart.com/story/news/32043025/alphabets-nasdaqgoogl-q1-beats-on-revenue",
+      "https://www.mediapost.com/publications/article/405340/alphabet-revenue-up-12-to-90b-in-q1-driven-by-g.html",
+      "https://www.barchart.com/story/news/32043557/alphabet-googl-q1-2025-earnings-call"
+     ],
+     "notes": "Q1 2025 backlog not found (~$90B implied, inference)"
+    },
+    {
+     "id": "RE-07",
+     "topic": "Q2 2025 fundamentals",
+     "claim": "Q2 2025 revenue $96.4B; Search $54.2B; YT $9.8B; Cloud $13.6B; Cloud OI $2.8B; capex $22.4B; backlog ~$106B",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "Rev $96.42-96.43B; Search $54.19B; YT $9.79B; Cloud $13.62B; Cloud OI $2.83B; OI $31.27B (32.4%); capex $22.4B; backlog $106B",
+     "as_of": "2025-07-23",
+     "source_urls": [
+      "https://9to5google.com/2025/07/23/alphabet-q2-2025-earnings/",
+      "https://www.nasdaq.com/articles/alphabet-posts-14-revenue-gain-q2",
+      "https://www.fool.com/earnings/call-transcripts/2025/07/23/alphabet-googl-q2-2025-earnings-call-transcript/",
+      "https://abcnews.com/Business/wireStory/googles-q2-earnings-11211b-beat-wall-streets-expectations-134997984"
+     ]
+    },
+    {
+     "id": "RE-08",
+     "topic": "Q3 2025 fundamentals",
+     "claim": "Q3 2025 revenue $102.3B; Search $56.6B; YT $10.3B; Cloud $15.2B; Cloud OI $3.6B; capex $24.0B; backlog $155B",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "Rev $102.35B; Search $56.6B; YT $10.26B; Cloud $15.2B; Cloud OI $3.6B (23.7%); capex $24B; backlog $155B (+46% QoQ, +82% YoY)",
+     "as_of": "2025-10-29",
+     "source_urls": [
+      "https://www.nasdaq.com/articles/alphabets-q3-earnings-beat-estimates-revenues-increase-y-y",
+      "https://www.fool.com/earnings/call-transcripts/2025/10/30/alphabet-goog-q3-2025-earnings-call-transcript",
+      "https://www.techrepublic.com/article/news-alphabet-revenue-q3-2025/"
+     ],
+     "notes": "Consolidated op margin (~31% in dossier 07) not re-found"
+    },
+    {
+     "id": "RE-09",
+     "topic": "Q4 2025 fundamentals",
+     "claim": "Q4 2025 revenue $113.8B; Cloud $17.7B; Cloud OI $5.3B; capex $27.9B; backlog $240B; Search/YT n/f",
+     "verdict": "corrected",
+     "classification": "corroborated",
+     "value": "Rev $113.8B; Search $63.07B (+17%); YT $11.4B (+9%); Cloud $17.7B (+48%); Cloud OI $5.3B; OI ~$35.9B (~31.5%); capex $27.9B; backlog $240B",
+     "as_of": "2026-02-04",
+     "source_urls": [
+      "https://9to5google.com/2026/02/04/alphabet-q4-2025-earnings/",
+      "https://www.nasdaq.com/articles/alphabet-crushes-earnings-again-reports-48-cloud-revenue-growth",
+      "https://heise.de/-11165800",
+      "https://finance.yahoo.com/news/alphabet-q4-2025-net-income-101711104.html",
+      "https://finance.yahoo.com/markets/stocks/articles/google-search-generates-615-million-150854702.html"
+     ],
+     "notes": "Fills dossier 07 n/f cells for Search, YouTube, op margin"
+    },
+    {
+     "id": "RE-10",
+     "topic": "FY2025 totals",
+     "claim": "FY2025 revenue ~$403B (inference); capex $91.4B; Cloud ~$58.7B",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "Revenue ~$402.8B (+15%); capex $91.4B; Search ~$224.5B; Cloud $58.74B and Cloud OI $13.91B (sums, inference)",
+     "as_of": "2026-02-04",
+     "source_urls": [
+      "https://finance.yahoo.com/markets/stocks/articles/google-search-generates-615-million-150854702.html",
+      "https://finance.yahoo.com/news/alphabet-q4-2025-net-income-101711104.html"
+     ]
+    },
+    {
+     "id": "RE-11",
+     "topic": "Q1 2026 fundamentals",
+     "claim": "Q1 2026 revenue $109.9B; Search $60.4B; YT $9.9B; Cloud $20.0B; Cloud OI $6.6B; op margin 36.1%; capex n/f; backlog >$460B",
+     "verdict": "corrected",
+     "classification": "corroborated",
+     "value": "Rev $109.9B; OI $39.7B (36.1%); Search $60.4B; YT $9.9B; Cloud $20.03B; Cloud OI $6.6B (32.9%); capex $35.7B; FCF $10.1B; backlog >$460B; EPS $5.11 (disputed vs $2.81)",
+     "as_of": "2026-04-29",
+     "source_urls": [
+      "https://www.business-standard.com/world-news/alphabet-posts-strong-sales-as-ai-bets-pay-off-shares-soar-7-6-pc-126043001129_1.html",
+      "https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/05/alphabet-postq-snapshot-ai-momentum-drives-cloud-surge-capex-outlook-rises1",
+      "https://pulse2.com/alphabet-reports-109-9-billion-in-q1-2026-revenue-as-google-cloud-growth-accelerates-to-63/",
+      "https://finance.yahoo.com/markets/stocks/articles/alphabet-q1-earnings-call-highlights-232330137.html",
+      "https://www.fierce-network.com/cloud/google-cloud-surges-alphabets-ai-capex-problem-grows"
+     ],
+     "notes": "Capex gap filled; Pulse2 wrongly places $195-205B guidance at Q1"
+    },
+    {
+     "id": "RE-12",
+     "topic": "Q2 2026 fundamentals",
+     "claim": "Q2 2026 revenue $119.8B; Cloud $24.8B; Cloud OI $8.8B; ~34% margin; net income $112.1B; backlog $514B; capex n/f",
+     "verdict": "corrected",
+     "classification": "corroborated",
+     "value": "Rev $119.8B; Search $63.27B (+17%); YT $11.05-11.06B (+13%); Cloud $24.8B; Cloud OI $8.81B (35.6%); OI $40.77B (34.0%); capex $44.9B; FCF -$5.85B to -$5.9B (first negative ever); NI $112.11B, EPS $9.11; backlog $514B",
+     "as_of": "2026-07-22",
+     "source_urls": [
+      "https://abcnews.com/Business/wireStory/googles-q2-earnings-11211b-beat-wall-streets-expectations-134997984",
+      "https://www.nasdaq.com/articles/alphabet-q2-earnings-call-highlights",
+      "https://www.afaqs.com/news/media/alphabets-q2-revenue-jumps-24-to-1198-billion-as-ai-powers-search-cloud-and-youtube-12190610",
+      "https://www.searchenginejournal.com/alphabet-q2-earnings-show-5-85-billion-negative-free-cash-flow/583259/",
+      "https://www.tomshardware.com/tech-industry/big-tech/alphabet-goes-cash-flow-negative-for-the-first-time-as-ai-capex-doubles-to-44-9-billion-in-a-single-quarter",
+      "https://www.hollywoodreporter.com/business/business-news/youtube-ad-revenue-reported-giant-alphabet-google-profits-1236654342/"
+     ]
+    },
+    {
+     "id": "RE-13",
+     "topic": "Q3 2026 fundamentals",
+     "claim": "Q3 2026 revenue $127.6B; Search $63.35B; YT $11.2B; Cloud $30.7B; Cloud OI $11.1B; 31.8% margin; capex $51.4B; backlog $560.8B; EPS $2.12 vs ~$3.02",
+     "verdict": "verified",
+     "classification": "confirmed",
+     "value": "Rev $127.58B; OI $40.58B (31.8%); Search $63.35B (+12%); YT $11.21B; Cloud $30.7B; Cloud OI $11.1B; capex $51.4B; FCF -$9.07B; backlog $560.8B (RPO $567.7B); EPS $2.12 vs ~$3.01-3.02",
+     "as_of": "2026-10-28",
+     "source_urls": [
+      "https://www.verdict.co.uk/news/alphabet-reports-25-revenue-growth-q3-2026/",
+      "https://9to5google.com/2026/10/28/alphabet-q3-2026-earnings/",
+      "https://ppc.land/google-search-sales-gain-just-79m-on-q2-as-query-growth-hits-5-year-high/",
+      "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000084/goog-20260930.htm"
+     ],
+     "notes": "Cloud/RPO/capex/EPS previously verified in dossier 07 (V1-V8); segment ads re-corroborated here"
+    },
+    {
+     "id": "RE-14",
+     "topic": "Cloud backlog path",
+     "claim": "Backlog $155B (Q3 2025) -> $240B (Q4 2025) -> >$460B (Q1 2026) -> $514B (Q2 2026) -> $560.8B (Q3 2026)",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "$106B Q2'25; $155B Q3'25; $240B Q4'25; >$460B Q1'26; $514B Q2'26; $560.8B Q3'26",
+     "as_of": "2026-09-30",
+     "source_urls": [
+      "https://www.fool.com/earnings/call-transcripts/2025/07/23/alphabet-googl-q2-2025-earnings-call-transcript/",
+      "https://www.fool.com/earnings/call-transcripts/2025/10/30/alphabet-goog-q3-2025-earnings-call-transcript",
+      "https://heise.de/-11165800",
+      "https://finance.yahoo.com/markets/stocks/articles/alphabet-q1-earnings-call-highlights-232330137.html",
+      "https://www.nasdaq.com/articles/alphabet-q2-earnings-call-highlights"
+     ],
+     "notes": "2024 quarters and Q1 2025 not found"
+    },
+    {
+     "id": "RE-15",
+     "topic": "2026 capex guidance path and FCF",
+     "claim": "$175-185B (Feb) -> $180-190B (Apr) -> $195-205B (reaffirmed Oct 2026); Q3 2026 FCF negative",
+     "verdict": "corrected",
+     "classification": "corroborated",
+     "value": "Raise to $195-205B occurred at Q2 call 2026-07-22 and was held in Oct; Q2 2026 was first-ever negative FCF quarter (~-$5.9B), Q3 (-$9.07B) the second",
+     "as_of": "2026-10-28",
+     "source_urls": [
+      "https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/07/alphabet-postq-ai-growth-accelerates-as-spending-weighs-on-cash-flow",
+      "https://semafor.com/article/07/23/2026/alphabets-free-cash-flow-turns-negative",
+      "https://www.trendforce.com/news/2026/07/23/news-google-raises-2026-capex-guidance-again-above-us200b-free-cash-flow-turns-negative-for-first-time/",
+      "https://www.fierce-network.com/cloud/google-cloud-surges-alphabets-ai-capex-problem-grows"
+     ]
+    },
+    {
+     "id": "RE-16",
+     "topic": "Q3 2026 stock reaction",
+     "claim": "GOOGL closed $283.82 on 2026-10-29, -12.6% from $324.89",
+     "verdict": "verified",
+     "classification": "corroborated",
+     "value": "$324.89 -> $283.82 (-12.64%); GOOG $282.32 (-12.29%); mkt cap ~$3.973T -> ~$3.456T (~$517B lost; others ~$500B)",
+     "as_of": "2026-10-29",
+     "source_urls": [
+      "https://financiarul.ro/bursa/alphabet-a-pierdut-circa-517-miliarde-de-dolari-din-valoarea-de-piata-intr-o-zi/",
+      "https://www.heygotrade.com/en/news/google-googl-stock-news-october-29-2026/",
+      "https://dealroom.co/news/167895-alphabet-loses-500b-in-market-value-as-ai-spending-soars-and-search-slip/"
+     ]
+    },
+    {
+     "id": "RE-17",
+     "topic": "GOOGL around Neon launch (11-17 to 11-20)",
+     "claim": "GOOGL closing prices around 2026-11-17, 11-18, 11-19",
+     "verdict": "partially_verified",
+     "classification": "estimate",
+     "value": "11-18 close $282.44 (+0.8%) [single source]; 11-17 ~$280.2 implied; 11-19 not found; 11-20 GOOGL $265.29 (one-year closing low), GOOG $264.00 (-2.59%)",
+     "as_of": "2026-11-20",
+     "source_urls": [
+      "https://www.heygotrade.com/en/news/google-googl-stock-news-november-19-2026/",
+      "https://www.schwab.wallst.com/Prospect/Research/Stocks/Chart.asp?symbol=goog",
+      "https://journalarta.com/en/2026/11/27/alphabet-shares-fall-to-273-10-as-bear-market-slide-nears-november-low/",
+      "https://www.newsquawk.com/headlines/alphabet-goog-ceo-says-gemini-4-neon-begins-rolling-out-today"
+     ],
+     "notes": "11-20 consistent with 11-23 +6.3% to $282.10 and 11-24 $279.05; possible 11-20 driver (Barron's TPU shipment cut) only second-hand"
+    },
+    {
+     "id": "RE-18",
+     "topic": "GOOGL late Nov / 11-30",
+     "claim": "GOOGL close ~2026-11-30 and end-November market cap",
+     "verdict": "still_unverified",
+     "classification": "estimate",
+     "value": "11-24 $279.05; ~11-25 $273.10; ~11-27 GOOG $271.43; 11-30 not found; 12-01 ~$297.68 (26% below $402.62 high)",
+     "as_of": "2026-12-01",
+     "source_urls": [
+      "https://www.heygotrade.com/en/news/google-googl-stock-news-november-25-2026/",
+      "https://journalarta.com/en/2026/11/25/alphabet-shares-fall-to-279-05-as-ai-rally-fades/",
+      "https://journalarta.com/en/2026/12/01/alphabet-stock-gains-to-297-68-but-remains-26-below-its-yearly-peak/",
+      "https://journalarta.com/en/2026/12/02/alphabet-shares-slip-below-300-as-five-day-rebound-meets-resistance/"
+     ],
+     "notes": "JournalArta late-Nov sequence internally inconsistent; low confidence"
+    },
+    {
+     "id": "RE-19",
+     "topic": "GOOGL 12-11, 12-12 and latest",
+     "claim": "GOOGL ~$267.57 on 2026-12-12; latest ~12-16",
+     "verdict": "corrected",
+     "classification": "estimate",
+     "value": "12-12 was Saturday (no trading). 12-09 GOOGL $282.54; 12-11 GOOG $264.80 (-1.32%), GOOGL not found; 12-15 GOOGL ~$262.57; 12-16 GOOGL $266.00 (+1.31%), intraday low ~$259",
+     "as_of": "2026-12-16",
+     "source_urls": [
+      "https://financefeeds.com/alphabet-goog-stock-265-sunday-lowest-close-since-november-20-bull-280-bear-259/",
+      "https://www.heygotrade.com/en/news/google-googl-stock-news-december-10-2026/",
+      "https://www.kraken.com/stocks/googl",
+      "https://unusualwhales.com/news/alphabet-shares-little-changed-near-52-week-low-2026-12-15",
+      "https://fool.com/investing/2026/12/16/can-alphabet-topple-apple-5-trillion-market-value-by-2030"
+     ]
+    },
+    {
+     "id": "RE-20",
+     "topic": "52-week range",
+     "claim": "GOOGL 52-week low/high $265.29 / $402.62",
+     "verdict": "corrected",
+     "classification": "disputed",
+     "value": "High $402.62 (GOOGL close 2026-05-13) vs $408.61 (likely GOOG/intraday). $265.29 was the 11-20 closing low, since undercut: ~$262.57 close 12-15; intraday lows $262.07-$259.00",
+     "as_of": "2026-12-16",
+     "source_urls": [
+      "https://journalarta.com/en/2026/12/01/alphabet-stock-gains-to-297-68-but-remains-26-below-its-yearly-peak/",
+      "https://www.barchart.com/story/news/2589677/why-alphabet-googl-shares-are-getting-obliterated-today",
+      "https://fool.com/investing/2026/12/16/can-alphabet-topple-apple-5-trillion-market-value-by-2030",
+      "https://finance.biggo.com/quote/GOOGL",
+      "https://www.kraken.com/stocks/googl"
+     ]
+    },
+    {
+     "id": "RE-21",
+     "topic": "Market cap levels",
+     "claim": "Market cap ~$3.46T on 2026-11-16; ~$3.28T on 2026-12-14",
+     "verdict": "partially_verified",
+     "classification": "estimate",
+     "value": "~$4T first reached Jan 2026; ~$3.973T (10-28); ~$3.456T (10-29); ~$3.2-3.31T (12-16). 11-16 and 12-14 values not re-found",
+     "as_of": "2026-12-16",
+     "source_urls": [
+      "https://wtop.com/national/2026/01/googles-corporate-parent-joins-4-trillion-club-as-investors-continue-to-bet-on-ai-breakthroughs/",
+      "https://financiarul.ro/bursa/alphabet-a-pierdut-circa-517-miliarde-de-dolari-din-valoarea-de-piata-intr-o-zi/",
+      "https://massive.com/quote/googl",
+      "https://rickorford.com/alphabets-561-billion-backlog-meets-negative-cash-flow-with-shares-35-below-their-high/",
+      "https://fool.com/investing/2026/12/16/can-alphabet-topple-apple-5-trillion-market-value-by-2030"
+     ],
+     "notes": "Dossier 07's 11-16 $3.46T equals the 10-29 post-crash cap; possible carry-over error, re-check"
+    },
+    {
+     "id": "RE-22",
+     "topic": "Q4 2026 earnings date",
+     "claim": "Q4 2026 results expected late Jan / early Feb 2027",
+     "verdict": "still_unverified",
+     "classification": "forecast",
+     "value": "Not announced as of 2026-12-17; one site expects 2027-02-03; prior-year date announced 2026-01-08 for 2026-02-04",
+     "as_of": "2026-12-15",
+     "source_urls": [
+      "https://unusualwhales.com/news/alphabet-shares-little-changed-near-52-week-low-2026-12-15",
+      "https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-Date-of-Fourth-Quarter-and-Fiscal-Year-2025-Financial-Results-Conference-Call-2026-_PQVrgzUKX/default.aspx"
+     ]
+    },
+    {
+     "id": "RE-23",
+     "topic": "Analyst price targets",
+     "claim": "Consensus analyst target for GOOGL",
+     "verdict": "new_finding",
+     "classification": "estimate",
+     "value": "Mean ~$392-400 ($392.34 Motley Fool 12-16; $395.88 Kalshi 12-10, 55 analysts; $400.37 StockAnalysis, 58 analysts)",
+     "as_of": "2026-12-16",
+     "source_urls": [
+      "https://fool.com/investing/2026/12/16/can-alphabet-topple-apple-5-trillion-market-value-by-2030",
+      "https://kalshi.com/perps/kxGOOGLperp",
+      "https://stockanalysis.com/stocks/googl/"
+     ]
+    },
+    {
+     "id": "RE-24",
+     "topic": "Gemini 4 Argon launch preceding Neon",
+     "claim": "Gemini 4 Argon launched ~2026-09-30, about seven weeks before Neon",
+     "verdict": "new_finding",
+     "classification": "corroborated",
+     "value": "Argon launch ~2026-09-30; stock +2.3% / +1.5% after-hours then slipped next day (price effect disputed)",
+     "as_of": "2026-10-01",
+     "source_urls": [
+      "https://coinpaper.com/36599/alphabet-stock-gains-23-as-gemini-4-targets-openai-and-anthropic",
+      "https://247wallst.com/investing/2026/10/01/alphabet-slips-after-gemini-4-argon-launch-as-tech-sector-rises-microsoft-holds-steady-amazon-dips/",
+      "https://finviz.com/news/397489/alphabet-shares-rise-after-google-launches-gemini-4-argon-ai-model"
+     ],
+     "notes": "Other workstreams should check whether Neon is framed as first Gemini 4 release"
+    }
+   ]
+  }
+ }
+]

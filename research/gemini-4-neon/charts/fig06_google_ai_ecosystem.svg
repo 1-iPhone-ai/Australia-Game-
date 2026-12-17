@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="882.72pt" height="508.818547pt" viewBox="0 0 882.72 508.818547" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-17T09:34:14.549830</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 508.818547 
+L 882.72 508.818547 
+L 882.72 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 40.392595 450.48047 
+L 835.329719 450.48047 
+Q 843.726942 450.48047 843.726942 443.333462 
+L 843.726942 398.069078 
+Q 843.726942 390.92207 835.329719 390.92207 
+L 40.392595 390.92207 
+Q 31.995372 390.92207 31.995372 398.069078 
+L 31.995372 443.333462 
+Q 31.995372 450.48047 40.392595 450.48047 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #eef3fe; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 254.521785 440.951126 
+L 432.263008 440.951126 
+Q 437.861157 440.951126 437.861157 436.186454 
+L 437.861157 405.216086 
+Q 437.861157 400.451414 432.263008 400.451414 
+L 254.521785 400.451414 
+Q 248.923636 400.451414 248.923636 405.216086 
+L 248.923636 436.186454 
+Q 248.923636 440.951126 254.521785 440.951126 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 453.955835 440.951126 
+L 631.697058 440.951126 
+Q 637.295207 440.951126 637.295207 436.186454 
+L 637.295207 405.216086 
+Q 637.295207 400.451414 631.697058 400.451414 
+L 453.955835 400.451414 
+Q 448.357686 400.451414 448.357686 405.216086 
+L 448.357686 436.186454 
+Q 448.357686 440.951126 453.955835 440.951126 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 653.389884 440.951126 
+L 831.131107 440.951126 
+Q 836.729256 440.951126 836.729256 436.186454 
+L 836.729256 405.216086 
+Q 836.729256 400.451414 831.131107 400.451414 
+L 653.389884 400.451414 
+Q 647.791736 400.451414 647.791736 405.216086 
+L 647.791736 436.186454 
+Q 647.791736 440.951126 653.389884 440.951126 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 40.392595 380.201558 
+L 835.329719 380.201558 
+Q 843.726942 380.201558 843.726942 373.05455 
+L 843.726942 327.790166 
+Q 843.726942 320.643158 835.329719 320.643158 
+L 40.392595 320.643158 
+Q 31.995372 320.643158 31.995372 327.790166 
+L 31.995372 373.05455 
+Q 31.995372 380.201558 40.392595 380.201558 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #e3ecfd; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 254.521785 370.672214 
+L 432.263008 370.672214 
+Q 437.861157 370.672214 437.861157 365.907542 
+L 437.861157 334.937174 
+Q 437.861157 330.172502 432.263008 330.172502 
+L 254.521785 330.172502 
+Q 248.923636 330.172502 248.923636 334.937174 
+L 248.923636 365.907542 
+Q 248.923636 370.672214 254.521785 370.672214 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 453.955835 370.672214 
+L 631.697058 370.672214 
+Q 637.295207 370.672214 637.295207 365.907542 
+L 637.295207 334.937174 
+Q 637.295207 330.172502 631.697058 330.172502 
+L 453.955835 330.172502 
+Q 448.357686 330.172502 448.357686 334.937174 
+L 448.357686 365.907542 
+Q 448.357686 370.672214 453.955835 370.672214 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 653.389884 370.672214 
+L 831.131107 370.672214 
+Q 836.729256 370.672214 836.729256 365.907542 
+L 836.729256 334.937174 
+Q 836.729256 330.172502 831.131107 330.172502 
+L 653.389884 330.172502 
+Q 647.791736 330.172502 647.791736 334.937174 
+L 647.791736 365.907542 
+Q 647.791736 370.672214 653.389884 370.672214 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 40.392595 309.922646 
+L 835.329719 309.922646 
+Q 843.726942 309.922646 843.726942 302.775638 
+L 843.726942 257.511254 
+Q 843.726942 250.364246 835.329719 250.364246 
+L 40.392595 250.364246 
+Q 31.995372 250.364246 31.995372 257.511254 
+L 31.995372 302.775638 
+Q 31.995372 309.922646 40.392595 309.922646 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #d6e4fc; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 254.521785 300.393302 
+L 432.263008 300.393302 
+Q 437.861157 300.393302 437.861157 295.62863 
+L 437.861157 264.658262 
+Q 437.861157 259.89359 432.263008 259.89359 
+L 254.521785 259.89359 
+Q 248.923636 259.89359 248.923636 264.658262 
+L 248.923636 295.62863 
+Q 248.923636 300.393302 254.521785 300.393302 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 453.955835 300.393302 
+L 631.697058 300.393302 
+Q 637.295207 300.393302 637.295207 295.62863 
+L 637.295207 264.658262 
+Q 637.295207 259.89359 631.697058 259.89359 
+L 453.955835 259.89359 
+Q 448.357686 259.89359 448.357686 264.658262 
+L 448.357686 295.62863 
+Q 448.357686 300.393302 453.955835 300.393302 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 653.389884 300.393302 
+L 831.131107 300.393302 
+Q 836.729256 300.393302 836.729256 295.62863 
+L 836.729256 264.658262 
+Q 836.729256 259.89359 831.131107 259.89359 
+L 653.389884 259.89359 
+Q 647.791736 259.89359 647.791736 264.658262 
+L 647.791736 295.62863 
+Q 647.791736 300.393302 653.389884 300.393302 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 40.392595 239.643734 
+L 835.329719 239.643734 
+Q 843.726942 239.643734 843.726942 232.496726 
+L 843.726942 187.232342 
+Q 843.726942 180.085334 835.329719 180.085334 
+L 40.392595 180.085334 
+Q 31.995372 180.085334 31.995372 187.232342 
+L 31.995372 232.496726 
+Q 31.995372 239.643734 40.392595 239.643734 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #c6daf8; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 254.521785 230.11439 
+L 432.263008 230.11439 
+Q 437.861157 230.11439 437.861157 225.349718 
+L 437.861157 194.37935 
+Q 437.861157 189.614678 432.263008 189.614678 
+L 254.521785 189.614678 
+Q 248.923636 189.614678 248.923636 194.37935 
+L 248.923636 225.349718 
+Q 248.923636 230.11439 254.521785 230.11439 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #ffffff; stroke: #1a73e8; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 453.955835 230.11439 
+L 631.697058 230.11439 
+Q 637.295207 230.11439 637.295207 225.349718 
+L 637.295207 194.37935 
+Q 637.295207 189.614678 631.697058 189.614678 
+L 453.955835 189.614678 
+Q 448.357686 189.614678 448.357686 194.37935 
+L 448.357686 225.349718 
+Q 448.357686 230.11439 453.955835 230.11439 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 653.389884 230.11439 
+L 831.131107 230.11439 
+Q 836.729256 230.11439 836.729256 225.349718 
+L 836.729256 194.37935 
+Q 836.729256 189.614678 831.131107 189.614678 
+L 653.389884 189.614678 
+Q 647.791736 189.614678 647.791736 194.37935 
+L 647.791736 225.349718 
+Q 647.791736 230.11439 653.389884 230.11439 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 40.392595 169.364822 
+L 835.329719 169.364822 
+Q 843.726942 169.364822 843.726942 162.217814 
+L 843.726942 116.95343 
+Q 843.726942 109.806422 835.329719 109.806422 
+L 40.392595 109.806422 
+Q 31.995372 109.806422 31.995372 116.95343 
+L 31.995372 162.217814 
+Q 31.995372 169.364822 40.392595 169.364822 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #b6d0f5; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 254.521785 159.835478 
+L 432.263008 159.835478 
+Q 437.861157 159.835478 437.861157 155.070806 
+L 437.861157 124.100438 
+Q 437.861157 119.335766 432.263008 119.335766 
+L 254.521785 119.335766 
+Q 248.923636 119.335766 248.923636 124.100438 
+L 248.923636 155.070806 
+Q 248.923636 159.835478 254.521785 159.835478 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 453.955835 159.835478 
+L 631.697058 159.835478 
+Q 637.295207 159.835478 637.295207 155.070806 
+L 637.295207 124.100438 
+Q 637.295207 119.335766 631.697058 119.335766 
+L 453.955835 119.335766 
+Q 448.357686 119.335766 448.357686 124.100438 
+L 448.357686 155.070806 
+Q 448.357686 159.835478 453.955835 159.835478 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 653.389884 159.835478 
+L 831.131107 159.835478 
+Q 836.729256 159.835478 836.729256 155.070806 
+L 836.729256 124.100438 
+Q 836.729256 119.335766 831.131107 119.335766 
+L 653.389884 119.335766 
+Q 647.791736 119.335766 647.791736 124.100438 
+L 647.791736 155.070806 
+Q 647.791736 159.835478 653.389884 159.835478 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 40.392595 99.08591 
+L 835.329719 99.08591 
+Q 843.726942 99.08591 843.726942 91.938902 
+L 843.726942 46.674518 
+Q 843.726942 39.52751 835.329719 39.52751 
+L 40.392595 39.52751 
+Q 31.995372 39.52751 31.995372 46.674518 
+L 31.995372 91.938902 
+Q 31.995372 99.08591 40.392595 99.08591 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #a5c5f2; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 254.521785 89.556566 
+L 432.263008 89.556566 
+Q 437.861157 89.556566 437.861157 84.791894 
+L 437.861157 53.821526 
+Q 437.861157 49.056854 432.263008 49.056854 
+L 254.521785 49.056854 
+Q 248.923636 49.056854 248.923636 53.821526 
+L 248.923636 84.791894 
+Q 248.923636 89.556566 254.521785 89.556566 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 453.955835 89.556566 
+L 631.697058 89.556566 
+Q 637.295207 89.556566 637.295207 84.791894 
+L 637.295207 53.821526 
+Q 637.295207 49.056854 631.697058 49.056854 
+L 453.955835 49.056854 
+Q 448.357686 49.056854 448.357686 53.821526 
+L 448.357686 84.791894 
+Q 448.357686 89.556566 453.955835 89.556566 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 653.389884 89.556566 
+L 831.131107 89.556566 
+Q 836.729256 89.556566 836.729256 84.791894 
+L 836.729256 53.821526 
+Q 836.729256 49.056854 831.131107 49.056854 
+L 653.389884 49.056854 
+Q 647.791736 49.056854 647.791736 53.821526 
+L 647.791736 84.791894 
+Q 647.791736 89.556566 653.389884 89.556566 
+z
+" clip-path="url(#pf4406d485d)" style="fill: #ffffff"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Inter'; text-anchor: start; fill: #174ea6" x="49.489587" y="409.980758" transform="rotate(-0 49.489587 409.980758)">SILICON</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 6.6px; font-family: 'Inter'; fill: #666666" transform="translate(49.489587 431.35965)">Owned; co-designed w/</text>
+    <text style="font-size: 6.6px; font-family: 'Inter'; fill: #666666" transform="translate(49.489587 440.990816)">Broadcom (MediaTek for 8i)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7.6px; font-family: 'Inter'; text-anchor: middle; fill: #191919" x="343.392397" y="422.820364" transform="rotate(-0 343.392397 422.820364)">TPU v5p / Trillium v6e</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7.6px; font-family: 'Inter'; text-anchor: middle; fill: #191919" x="542.826446" y="423.14277" transform="rotate(-0 542.826446 423.14277)">Ironwood v7 (4,614 TFLOPs FP8)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7.6px; font-family: 'Inter'; fill: #191919" transform="translate(723.112058 417.662754)">TPU 8t / 8i</text>
+    <text style="font-size: 7.6px; font-family: 'Inter'; fill: #191919" transform="translate(691.12259 428.550942)">(Apr 2026; GA unconfirmed)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Inter'; text-anchor: start; fill: #174ea6" x="49.489587" y="339.701846" transform="rotate(-0 49.489587 339.701846)">INFRASTRUCTURE</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 6.6px; font-family: 'Inter'; text-anchor: start; fill: #666666" x="49.489587" y="370.857311" transform="rotate(-0 49.489587 370.857311)">Owned</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7.6px; font-family: 'Inter'; fill: #191919" transform="translate(300.629334 347.298936)">Capex $91.4B (2025) →</text>
+    <text style="font-size: 7.6px; font-family: 'Inter'; fill: #191919" transform="translate(298.992365 358.289249)">$195–205B guide (2026)</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 7.6px; font-family: 'Inter'; fill: #191919" transform="translate(502.782165 346.886874)">≈4.8 GW avg DC draw</text>
+    <text style="font-size: 7.6px; font-family: 'Inter'; fill: #191919" transform="translate(514.575228 358.38128)">(2025, inferred)</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7.6px; font-family: 'Inter'; text-anchor: middle; fill: #191919" x="742.260496" y="352.393014" transform="rotate(-0 742.260496 352.393014)">Nuclear &amp; clean-energy PPAs</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Inter'; text-anchor: start; fill: #174ea6" x="49.489587" y="269.422934" transform="rotate(-0 49.489587 269.422934)">CLOUD PLATFORM</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 6.6px; font-family: 'Inter'; text-anchor: start; fill: #666666" x="49.489587" y="299.97718" transform="rotate(-0 49.489587 299.97718)">Owned — also sells capacity to rivals</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7.6px; font-family: 'Inter'; fill: #191919" transform="translate(318.91624 276.607962)">Google Cloud</text>
+    <text style="font-size: 7.6px; font-family: 'Inter'; fill: #191919" transform="translate(302.117272 288.425962)">$30.7B Q3'26 (+103%)</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7.6px; font-family: 'Inter'; text-anchor: middle; fill: #191919" x="542.826446" y="282.257196" transform="rotate(-0 542.826446 282.257196)">Agent Platform (ex-Vertex)</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7.6px; font-family: 'Inter'; fill: #191919" transform="translate(699.603121 276.975493)">Backlog $560.8B; TPUs</text>
+    <text style="font-size: 7.6px; font-family: 'Inter'; fill: #191919" transform="translate(696.154621 287.740774)">leased to Anthropic, Meta</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Inter'; text-anchor: start; fill: #174ea6" x="49.489587" y="199.144022" transform="rotate(-0 49.489587 199.144022)">MODELS</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 6.6px; font-family: 'Inter'; text-anchor: start; fill: #666666" x="49.489587" y="229.891627" transform="rotate(-0 49.489587 229.891627)">Owned (Google DeepMind)</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Inter'; text-anchor: middle; fill: #191919" x="343.392397" y="211.961659" transform="rotate(-0 343.392397 211.961659)">Gemini 4 Hydrogen · NEON · Carbon</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7.6px; font-family: 'Inter'; text-anchor: middle; fill: #191919" x="542.826446" y="211.978284" transform="rotate(-0 542.826446 211.978284)">Argon (deprecated Dec)</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7.6px; font-family: 'Inter'; text-anchor: middle; fill: #191919" x="742.260496" y="211.929597" transform="rotate(-0 742.260496 211.929597)">Live, cyber-permissive variants</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Inter'; text-anchor: start; fill: #174ea6" x="49.489587" y="128.86511" transform="rotate(-0 49.489587 128.86511)">SURFACES</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 6.6px; font-family: 'Inter'; text-anchor: start; fill: #666666" x="49.489587" y="160.066981" transform="rotate(-0 49.489587 160.066981)">Owned distribution</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7.6px; font-family: 'Inter'; fill: #191919" transform="translate(294.274428 136.87545)">Search AI Overviews 2.5B+</text>
+    <text style="font-size: 7.6px; font-family: 'Inter'; fill: #191919" transform="translate(320.812678 147.823013)">AI Mode 1B+</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 7.6px; font-family: 'Inter'; fill: #191919" transform="translate(505.013478 136.148106)">Gemini app 1B+ MAU</text>
+    <text style="font-size: 7.6px; font-family: 'Inter'; fill: #191919" transform="translate(511.294165 147.913856)">Chrome · Android</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 7.6px; font-family: 'Inter'; fill: #191919" transform="translate(710.728215 136.012731)">Workspace agent</text>
+    <text style="font-size: 7.6px; font-family: 'Inter'; fill: #191919" transform="translate(704.067527 147.138419)">Antigravity · YouTube</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Inter'; text-anchor: start; fill: #174ea6" x="49.489587" y="58.586198" transform="rotate(-0 49.489587 58.586198)">MONETISATION</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 6.6px; font-family: 'Inter'; text-anchor: start; fill: #666666" x="49.489587" y="89.153335" transform="rotate(-0 49.489587 89.153335)">Ads + subscriptions + cloud</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 7.6px; font-family: 'Inter'; text-anchor: middle; fill: #191919" x="343.392397" y="72.071804" transform="rotate(-0 343.392397 72.071804)">Search ads $63.35B Q3'26 (+12%)</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 7.6px; font-family: 'Inter'; text-anchor: middle; fill: #191919" x="542.826446" y="71.70071" transform="rotate(-0 542.826446 71.70071)">AI Pro $19.99 / Ultra subscriptions</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 7.6px; font-family: 'Inter'; text-anchor: middle; fill: #191919" x="742.260496" y="71.70071" transform="rotate(-0 742.260496 71.70071)">API $3/$15 per 1M (Neon) · Cloud</text>
+   </g>
+   <g id="patch_26">
+    <path d="M 854.223471 445.50535 
+Q 854.223471 242.027457 854.223471 40.226615 
+" style="fill: none; stroke: #9b72cb; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 852.123471 44.426615 
+L 854.223471 40.226615 
+L 856.323471 44.426615 
+z
+" style="fill: #9b72cb; stroke: #9b72cb; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="31.995372" y="30.59375" transform="rotate(-0 31.995372 30.59375)">Google's vertically integrated AI stack — where Gemini 4 Neon sits</text>
+   </g>
+  </g>
+  <g id="text_32">
+   <text style="font-size: 7px; font-family: 'Inter'; text-anchor: start; fill: #666666" x="18" y="489.13007" transform="rotate(-0 18 489.13007)">Analyst schematic. Figures from canonical adoption.csv, alphabet_quarterly.csv, infrastructure.csv, pricing.csv (vendor figures unaudited).</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf4406d485d">
+   <rect x="18" y="18.68207" width="846.72" height="446.688"/>
+  </clipPath>
+ </defs>
+</svg>

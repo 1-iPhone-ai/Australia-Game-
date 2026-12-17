@@ -1,0 +1,20 @@
+{
+ "figures": {
+  "fig01_executive_dashboard": "1",
+  "fig02_release_timeline": "2",
+  "fig04_pre_post_performance": "4",
+  "fig03_benchmark_comparison": "3",
+  "fig05_adoption_trends": "5",
+  "fig13_openrouter_share": "13",
+  "fig05b_developer_share": "5b",
+  "fig06_google_ai_ecosystem": "6",
+  "fig07_infrastructure_compute_economics": "7",
+  "fig08_alphabet_financials": "8",
+  "fig08b_googl_events": "8b",
+  "fig09_ai_value_chain": "9",
+  "fig10_strategic_positioning": "10",
+  "fig11_scenarios_2030": "11",
+  "fig12_sensitivity_fcf2030": "12"
+ },
+ "references": 468
+}

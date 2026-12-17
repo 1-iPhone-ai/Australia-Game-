@@ -1,0 +1,24 @@
+model,organization,input_usd_per_mtok,output_usd_per_mtok,price_type,effective_date,aa_cost_per_index_run_usd,context_window_tokens,status,source_url,claim_ref
+Gemini 4 Neon,Google,3.0,15.0,list,2026-11-18,6.44,1048576,observed_corroborated,https://apidog.com/blog/gemini-4-neon-pricing/ | https://getaibook.com/news/gemini-4-neon-3-15-pricing-agent-benchmarks-replaces-argon/ | https://www.datastudios.org/post/google-gemini-4-neon-launch-api-pricing-3-input-15-output,REL-06;REL-08;RD-07
+Gemini 4 Neon (cached input),Google,0.15,,list,2026-11-18,,1048576,observed_corroborated,https://apidog.com/blog/gemini-4-neon-pricing/ | https://www.datacamp.com/blog/gemini-4-neon,REL-06
+Gemini 4 Argon,Google,2.0,10.0,promo,2026-10-13,1.99,,observed_corroborated,https://apidog.com/blog/gemini-4-argon-pricing/ | https://venturebeat.com/technology/google-makes-gemini-4-argon-broadly-available-with-limited-time-low-api-pricing-of-2-10-per-1m-token,REL-18;RD-06
+Gemini 4 Argon,Google,4.0,20.0,list,2026-12-01,,,observed_corroborated,https://apidog.com/blog/gemini-4-argon-pricing/ | https://thenextweb.com/news/gemini-api-prices-double-carbon-argon-flash,REL-18;REL-19
+Gemini 4 Carbon,Google,2.0,10.0,promo,2026-11-10,,,observed_corroborated,https://thenextweb.com/news/google-gemini-4-carbon-available-developers-ultra,REL-20
+Gemini 4 Carbon,Google,4.0,20.0,list,2026-12-01,7.76,,observed_corroborated,https://thenextweb.com/news/gemini-api-prices-double-carbon-argon-flash | https://www.techtimes.com/articles/331799/20261130/google-gemini-api-price-increase-tuesday-puts-gemini-4-argon-carbons-4-20-neon-costs-25-less.htm,REL-20;RD-07
+Gemini 4 Hydrogen,Google,1.5,7.5,list,2026-11-12,,,observed_corroborated,https://www.eesel.ai/blog/gemini-4-hydrogen-pricing | https://venturebeat.com/technology/google-launches-gemini-4-hydrogen-a-faster-smarter-pricier-flash-successor,REL-21
+Gemini 4 Live (text in / text out),Google,0.75,4.5,list,2026-12-02,,,observed_confirmed,https://9to5google.com/2026/12/02/gemini-4-live/,REL-22
+Gemini 4 Live (audio output),Google,,12.0,list,2026-12-02,,,observed_confirmed,https://9to5google.com/2026/12/02/gemini-4-live/,REL-22
+Gemini 3.7 Flash,Google,0.75,3.75,promo,2026-08-13,,,observed_corroborated,https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/,REL-28
+Gemini 3 Flash,Google,0.5,3.0,list,2025-12-17,,,observed_corroborated,https://techcrunch.com/2025/12/17/google-launches-gemini-3-flash-makes-it-the-default-model-in-the-gemini-app,REL-29
+GPT-6.3 Astra (input up to 272K tokens),OpenAI,8.0,40.0,list,2026-12-11,6.13,1050000,observed_confirmed,https://openai.com/index/introducing-gpt-6-3-astra/ | https://www.requesty.ai/blog/gpt-6-3-astra-pricing-api,CMP-09;RD-07
+GPT-6.3 Astra (input above 272K tokens),OpenAI,16.0,60.0,list,2026-12-11,,1050000,observed_confirmed,https://openai.com/index/introducing-gpt-6-3-astra/ | https://www.requesty.ai/blog/gpt-6-3-astra-pricing-api,CMP-09
+GPT-6.3 Astra (cached input),OpenAI,0.4,,list,2026-12-11,,1050000,observed_confirmed,https://openai.com/index/introducing-gpt-6-3-astra/,CMP-09
+GPT-6.2 Astra,OpenAI,8.0,40.0,list,2026-11-17,,,observed_corroborated,https://thenextweb.com/news/gpt-6-2-astra-sol-openai-launch-price-epoch-testers | https://www.lindy.ai/blog/gpt-6-2-astra,CMP-21
+GPT-6.2 Sol,OpenAI,2.0,10.0,list,2026-11-17,,,observed_corroborated,https://thenextweb.com/news/gpt-6-2-astra-sol-openai-launch-price-epoch-testers | https://www.lindy.ai/blog/gpt-6-2-astra,CMP-21
+Claude Fable 5.2 / Mythos 5.2,Anthropic,8.0,40.0,list,2026-11-09,26.54,1000000,observed_confirmed,https://platform.claude.com/docs/models/mythos-5-2/overview,RC-12;RD-07
+Claude Opus 5.5,Anthropic,4.0,20.0,list,2026-09-22,,1000000,observed_corroborated,https://techcrunch.com/2026/09/22/anthropic-releases-opus-5-5-with-lower-prices-and-fable-level-performance/ | https://www.anthropic.com/claude/opus,RC-12
+Claude Sonnet 5.5,Anthropic,2.0,10.0,list,2026-09-28,,,observed_corroborated,https://www.deeplearning.ai/the-batch/claude-fills-out-its-model-family/ | https://cellcog.ai/blog/claude-sonnet-5-5-release-date/,RC-12
+Claude Haiku 5.5,Anthropic,0.1,0.5,list,2026-10-07,,,estimate,https://www.deeplearning.ai/the-batch/claude-fills-out-its-model-family/ | https://anthropic.com/claude-haiku-5-5,RC-12
+Grok 4.7,xAI,2.0,6.0,list,2026-09-21,,,observed_confirmed,https://x.ai/blog/grok-4-7,RC-14
+Muse Wonder,Meta,4.0,20.0,list,2026-10-12,,,observed_corroborated,https://about.fb.com/news/2026/10/introducing-muse-wonder-models/,D03-TL
+Kimi K3.1 Pro,Other,2.0,10.0,list,2026-10-23,,,observed_corroborated,https://www.morphllm.com/kimi-k3-1,D03-TL

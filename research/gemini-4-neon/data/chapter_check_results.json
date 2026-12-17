@@ -1,0 +1,1246 @@
+[
+ {
+  "chapter": 2,
+  "file": "02-release-intelligence.md",
+  "draft": {
+   "summary": "I wrote Chapter 2, \"Release Intelligence: What Gemini 4 Neon Is\", to /home/user/Australia-Game-/research/gemini-4-neon/report/sections/02-release-intelligence.md. It runs about 2,500 words including three tables and Markdown, which is over the 1,600\u20132,200 target. Without the three tables the prose is roughly 2,150 words.\n\nEvery [S####] ID resolves in source_registry.csv. The three ledger IDs I cited where no registry URL exists (REL-06/08/12/25, REL-X06) also resolve. Every material claim carries one evidence tag, and Figure 2 (fig02_release_timeline) is inserted and referenced in the text.\n\nSections:\n- **2.1 Family table.** One dated table covers Argon, Carbon, Hydrogen, Neon, the cyber-permissive variant and Live, with announce date, broad-availability date, API ID, price and status. It also covers Argon's retirement: 63 days from GA, 76 from announcement, and on the API only.\n- **2.2 Lineage.** Neon is \"adapted from Carbon\", and Carbon is based on Argon. The leak claiming Neon was built on Hydrogen is discounted, and what \"adapted\" means is undisclosed.\n- **2.3 Rollout table by surface.** API/AI Studio, Gemini for business, Agent Platform (global and US/EU multi-region), Antigravity, the Gemini app for Pro and Ultra and GitHub Copilot all launched 18 Nov. Chrome Ask Gemini followed around 2 Dec (vendor claim), Search AI Mode on 4 Dec (reported dates range 3\u20135 Dec) and the Workspace agent on 9 Dec. The section also covers the paywall and the disputed report that Carbon was opened to Pro in AI Mode.\n- **2.4 Specs.** 1,048,576-token context, 65,536-token synchronous output, long decode, thinking levels LOW/MEDIUM/HIGH/XHIGH with AA's score at each level, a March 2026 knowledge cutoff and the modalities.\n- **2.5 Pricing.** The correction is explicit: $3/$15 is the list price, not a promotion, and the $2/$10 \u2192 $4/$20 step applies to Argon and Carbon. Neon launched about 50% above Carbon's introductory price and became 25% cheaper only when Carbon's price rose. Other points: no free tier, a comparator price table, and Google's 32% cost-per-task claim against AA's ~17% and the Vals-implied ~30%.\n- **2.6 Safety.** Neon fell below the Material Capability Change threshold relative to Argon, so Argon's determinations were carried forward. Cyber and bio uplift \"cannot be ruled out\". Publication of the Neon safety report on a Google page is unverified.\n- **2.7 Pre-release context.** The 3.5 Pro slip and the 16 Jul share drop (-4.4% close; Reuters says about 3%; the $199B figure is single-source). The 5 Aug DeepMind change, with Kavukcuoglu as SVP and the Discovery Loop departures. The 11 Aug SemiAnalysis cancellation report and Google's rebuttal. The Flash release cadence, Kavukcuoglu's \"as soon as possible\" remark, the leaks, and the 29 Oct share drop with attribution caveats.\n- **2.8 Preliminary classification (medium confidence).** Neon is incremental in capability (AA 61 vs Carbon 60; ARC-AGI-2 93.8% vs 94.2%) but significant in commercial packaging and distribution. Any structural turning point belongs to the Gemini 4 family and Alphabet, not Neon alone, and remains unproven.\n\nThe chapter closes with the required Key takeaways (6 bullets) and Evidence limitations (5 bullets).",
+   "gaps": [
+    "Primary Google pages (blog.google, AI Studio docs, DeepMind model cards, Vertex pricing) seen only via snippets or mirrors. 20 of 32 REL findings are marked unverified in the ledger (search budget exhausted).",
+    "The Neon $3/$15 price is not confirmed on an official Google pricing page (placeholder row only). Cached $0.15, 50% batch, implicit-only caching and the 10% regional premium are secondary or single-source.",
+    "Neon paid-tier rate limits and regional consumer availability: no data.",
+    "Publication of the Neon Safety & Security Report on a Google-hosted page is unverified. Delivery of the cyber-permissive variant to Fairwind members is unverified. FSF v3.1 (17 Apr 2026) has no registry URL, so it was not cited.",
+    "What 'adapted from Carbon' means technically is undisclosed. The knowledge cutoff and modality list rest on the model card and aggregators, with no primary modality table.",
+    "The Chrome Ask Gemini rollout (~2 Dec) rests on a single vendor X post. Search AI Mode date varies 3\u20135 Dec. Carbon's opening to AI Pro in AI Mode is disputed.",
+    "Gemini 3.5 Pro cancellation is unconfirmed by Google. The $199B market-value loss is single-source. The 'Cobalt' codename is single-source.",
+    "The Gemini Enterprise Agent Platform rebrand date (22 Apr 2026) has no standalone source and was omitted. The Google for Developers X post is not in the registry."
+   ],
+   "word_count": 2506
+  },
+  "check": {
+   "checked_claims": 118,
+   "corrections": [
+    {
+     "original": "Figure 2 caption: '...while OpenAI and Anthropic each released at least two frontier models; Neon landed...'",
+     "corrected": "'...each released at least two frontier models between September and mid-December; Neon landed...'",
+     "reason": "Between 30 Sep and 18 Nov, Anthropic released only one frontier model (Fable 5.2). Haiku 5.5 is not frontier, and Opus 5.5 came out on 22 Sep. The claim holds only across the Sep-Dec span the figure covers."
+    },
+    {
+     "original": "AA scores Neon 62 at xhigh, 60 at high, 55 at medium and 44 at low [S0109] [[confirmed]]",
+     "corrected": "AA's December model page (index v5.0.2) scores Neon 62 at xhigh, 60/55/44 ...; the xhigh score was 61 at launch on v5.0.1, a version drift rather than a re-test [S0109][S0102] [[corroborated]]",
+     "reason": "In aa_index_snapshots.csv, 62 is the v5.0.2 value (observed_corroborated). The chapter stated it without its version and later gave the launch score as 61 (RD-01, DATA_GAPS #1)."
+    },
+    {
+     "original": "Google says ... 32% below Carbon's ... It also claims 50-80% below top competing models [S0163][S0443] [[vendor claim]]",
+     "corrected": "Secondary reports also attribute to Google a 50-80% claim, but later checks could not find it in Google's own materials [REL-14][CMP-08] [[vendor claim]]",
+     "reason": "Checks in CMP-08, TEC-21 and dossier 08 found no Google source for the 50-80% claim. The only Google cost claim found was the 32% figure."
+    },
+    {
+     "original": "Artificial Analysis measures $6.44 per index run for Neon (xhigh) against $7.76 for Carbon, about 17% lower",
+     "corrected": "$6.44 per Intelligence Index task for Neon (xhigh) against $7.76 for Carbon (high, standard pricing) ... That comparison mixes effort settings: at matched high settings AA's figures put Neon at about $3.74, less than half Carbon's cost, though the $3.74 is secondary-sourced [TEC-21][CMP-06] [[estimate]]",
+     "reason": "The canonical benchmarks.csv metric is cost per Intelligence Index task, and Carbon's $7.76 is at the high setting. Dossiers 02, 03, 06 and 13 say the 17% figure compares xhigh with high, while the like-for-like comparison is less than half."
+    },
+    {
+     "original": "So three independent-ish figures (17%, about 30%, 32%) disagree on the size of the gap [[disputed]]",
+     "corrected": "So Google's 32%, AA's 17% (xhigh vs high), the Vals-implied ~30% and a ~60% figure reported by Silicon Report disagree on the size of the gap [REL-16] [[disputed]]",
+     "reason": "Google's 32% is a vendor claim, not an independent figure. The Silicon Report ~60% figure (REL-16, verified) was left out."
+    },
+    {
+     "original": "A leaked SKU catalog showed the same price before launch [S0802] [[corroborated]]",
+     "corrected": "A leaked SKU catalog showed the same price on launch day, before the announcement [S0802] [[estimate]]",
+     "reason": "The leak comes from one TestingCatalog post dated 18 Nov (REL-23), so it is single-source and appeared on launch day, not earlier."
+    },
+    {
+     "original": "It became 25% cheaper only when Carbon rose to $4/$20 on 1 December ... Google created Neon's advantage by raising Carbon's price, not by cutting Neon's.",
+     "corrected": "...only when Carbon's introductory pricing ended and it moved to $4/$20 on 1 December ... Neon's per-token advantage came from the scheduled end of Carbon's introductory price",
+     "reason": "The $2/$10-then-$4/$20 schedule was announced at Argon's and Carbon's launches, before Neon (REL-18, REL-20, RD-19). Calling it a deliberate price rise to create Neon's advantage misstates the evidence. Key takeaway 2 was fixed the same way."
+    },
+    {
+     "original": "Google states it \"cannot be ruled out\" that the model reaches ... A loss-of-control tracked capability level is also reportedly not ruled out [REL-12] [[corroborated]]",
+     "corrected": "The carried-forward determinations, originally made for Argon, state that it \"cannot be ruled out\" ... A loss-of-control TCL (stealth and situational awareness) is also reportedly not ruled out, per a model-card mirror [REL-12] [[estimate]]",
+     "reason": "Attribution: these are Argon's determinations carried forward, and S0410 is about Argon, so they are not Neon-specific findings. The TCL detail rests on one mirror and is unverified in the ledger."
+    },
+    {
+     "original": "It also means Neon's risk profile has never been assessed on its own; Key takeaway: 'it carries no independent safety evaluation of its own'",
+     "corrected": "Neon has not had a full critical-capability evaluation of its own: it was only screened for a material capability change against Argon; takeaway: 'had no full critical-capability safety evaluation of its own: Argon's determinations were carried forward'",
+     "reason": "Overstated. Per REL-12, Neon was assessed for a Material Capability Change against Argon. Only the full CCL evaluation was skipped."
+    },
+    {
+     "original": "A loss of about $199B in market value is reported by a single source [S0624] [[estimate]]",
+     "corrected": "...reported by a single source; it remains unverified and is excluded from the canonical dataset [S0624] [[estimate]]",
+     "reason": "DATA_GAPS #35 and RB-06 list the $199B figure as unverified and omitted from the canonical data."
+    },
+    {
+     "original": "OpenAI's GPT-6.3 Astra (11 December, AA 64) already outscores Neon on the AA index",
+     "corrected": "GPT-6.3 Astra (11 December, AA 64 at its max setting) already outscores Neon's 62 (xhigh), although at xhigh the two tie at 62",
+     "reason": "In aa_index_snapshots.csv, GPT-6.3 Astra scores 64 at max and 62 at xhigh. Without the setting, the comparison overstates the gap."
+    },
+    {
+     "original": "One report says Argon stays GA on Gemini Enterprise Agent Platform until at least 13 October 2027 [S0371] [[estimate]]",
+     "corrected": "...stays GA on Gemini Enterprise Agent Platform, with retirement no earlier than 13 October 2027 [S0371][REL-X04] [[estimate]]",
+     "reason": "Reworded to match the REL-X04 ledger wording and added the claim id, because the specific source within the [V6] group is unclear."
+    },
+    {
+     "original": "Key takeaway: 'Google's claim of 32% ... Artificial Analysis measures about 17%.'",
+     "corrected": "Adds that the 17% compares Neon xhigh with Carbon high, that matched high settings imply less than half Carbon's cost (secondary-sourced), and that the gap is disputed",
+     "reason": "Keeps the takeaway consistent with the corrected cost-per-task paragraph and with dossiers 02 and 13."
+    },
+    {
+     "original": "Twenty of the 32 release findings were not independently re-checked once the verification budget ran out.",
+     "corrected": "...were not independently re-checked in the first verification pass once the budget ran out; the remediation dossiers later re-checked only some of them (leadership, the 3.5 Pro reports, benchmarks).",
+     "reason": "Dossiers 11 and 13 later re-verified REL-24/25/26 material and the benchmark claims."
+    }
+   ],
+   "invalid_citations_fixed": 0,
+   "unresolved": [
+    "Antigravity row in Table 2.2 lists 'Business' plans and is tagged [[confirmed]]. REL-07's Business gating was not re-checked, though S0085 (the Antigravity blog) plausibly supports it. Left unchanged.",
+    "Neon at high ($3.74) is matched against Carbon high's score of 60 from v5.0.1 and Neon high's 60 from the v5.0.2 model page. Exact like-for-like versioning is uncertain, and the chapter flags the figure as an estimate.",
+    "Many specs (context, output cap, thinking levels, knowledge cutoff, FSF determinations) are 'unverified' in the ledger (REL-08 to REL-12) but carry the research classification (confirmed/corroborated). Tags were kept per the dossier classification. Readers should rely on the Evidence limitations caveat.",
+    "The 'Reuters: nearly 3%' figure for 16 Jul is not backed by a Reuters URL in the registry. It is supported by the canonical stock_events.csv text and dossier 11 (RB-06), so it is kept with the existing citations [S0491][S0125][S0209].",
+    "'workhorse frontier' in Table 2.1 is in quote marks but is the dossier's descriptor, not a verified Google quote. Left as is."
+   ],
+   "verdict": "The chapter needed 14 corrections. All 80 [Sxxxx] citations exist in source_registry.csv and plausibly support their claims, all claim ids exist in the ledger, the one figure stem (fig02_release_timeline) is in the manifest, and every evidence tag is valid. Dates, day counts (49, 63, 76, 23) and price arithmetic (+50%, -25%, -62.5%, 2x, 95% cache discount, 17%) all check out against the canonical CSVs. The substantive fixes were: (1) the AA cost-per-task comparison was not like-for-like (Neon xhigh vs Carbon high), so the high-vs-high 'less than half' context was added; (2) the 50-80% claim was attributed to Google, but no checker found it in Google's materials; (3) Google's 32% was counted among 'independent' figures; (4) Neon's AA score of 62 was missing its v5.0.2 versioning; (5) GPT-6.3 Astra's 64 is its max-setting score (the two tie at 62 at xhigh); (6) Argon's safety determinations were worded as Neon-specific findings, and 'never assessed' was overstated; (7) Carbon's 1 Dec price rise was framed as a deliberate move to advantage Neon, when it was the scheduled end of introductory pricing; (8) the $199B loss is unverified and excluded from the canonical data; (9) the Figure 2 caption's 'Anthropic two frontier models' claim was wrong for the window it stated; (10) a single-source SKU leak was tagged corroborated. The remaining edits make the Argon Agent Platform citation, the cost takeaway and the evidence-limitations note consistent with these fixes. File edited: /home/user/Australia-Game-/research/gemini-4-neon/report/sections/02-release-intelligence.md"
+  }
+ },
+ {
+  "chapter": 3,
+  "file": "03-technical-advancement.md",
+  "draft": {
+   "summary": "I wrote Chapter 3 to /home/user/Australia-Game-/research/gemini-4-neon/report/sections/03-technical-advancement.md. It runs about 2,350 words of prose plus four tables, and figure fig04_pre_post_performance is placed as Figure 4. All 50-odd [S####] IDs were checked against source_registry.csv and every one exists. Each material claim carries one evidence tag.\n\nThe chapter opens with a bottom-line verdict: Neon packages Carbon-class capability more efficiently; it is not a capability leap. Sections:\n- **3.1 Lineage and specs.** The model card says \"adapted from Carbon\"; architecture and the TPU used are undisclosed; 1M context, four thinking levels, $3/$15 list price.\n- **3.2 Capability scorecard (Table 3.1).** Covers reasoning, coding, agentic work, computer use, long context, multimodal, factuality and speed, and marks which results are independent and which are vendor-reported.\n- **3.3 Generation over generation (Table 3.2).** ARC-AGI-2 went 31.1 \u2192 77.1 \u2192 91.3 \u2192 94.2 (Carbon) / 92.5 (Hydrogen) \u2192 93.8 (Neon). HLE and HLE-Diamond, and AA v4 and v5, are flagged as not comparable. On METR, Gemini 3 Pro measured 3.95h and 3.1 Pro 5.83h, against GPT-6 Astra at 40h and Opus 5.5 at 39h with wide confidence intervals. No Gemini 4 model has been measured.\n- **3.4 Vendor vs independent harness problem (Table 3.3).**\n  - SWE-sweep: 39.0% in Google's own Antigravity harness vs 12.8% in a neutral one.\n  - Terminal-Bench 4.1: Google reports 65.2%; Vals measured 63.64%; an OpenAI-attributed run gave 55.1%. The 61.2% figure is excluded as unverified.\n  - Argon's ARC-AGI-3: 97.5% in a non-standard harness vs 49.8% in the standard one.\n- **3.5 Efficiency.**\n  - Google claims \u221232% cost per task vs Carbon. Artificial Analysis (AA) measured about \u221217% at xhigh ($6.44 vs $7.76) and about \u221252% at high ($3.74).\n  - The Carbon comparison changes with dates: Carbon's $2/$10 promotional price ended and became $4/$20 on 1 Dec.\n  - Neon uses about 15% more output tokens than Carbon. The Plotly and VentureBeat tests are cost counter-examples.\n  - Against GPT-6.3 Astra ($6.13 per task for a score of 64), Neon's cost edge is gone.\n- **3.6 Weaknesses.** AA-Omniscience hallucination 13.9\u201314.4%, about 21 minutes per AA task, time to first answer token about 56.5s, CUA-Bench 27.5%, and no ARC-AGI-3, METR or SWE-bench Verified result.\n- **3.7 Pre-launch / launch / post-Astra (Table 3.4).** Tracks AA, Vals, Arena, Epoch ECI and cost per task. Neon went from #3 on AA to about #3\u20134, from #2 on Vals to #3, and from #3 on Arena to #5.\n- **3.8 Assessment, Key takeaways and Evidence limitations.** Each takeaway states a confidence level.",
+   "gaps": [
+    "The AA-Omniscience hallucination rates (13.9%/14.4% for Neon; Carbon 11.4%, Hydrogen 8.5%, Argon 4.3%) are not in the canonical CSVs. They come only from dossier 02 via a single secondary source, S0040, and Argon is also reported at 15.1% on a different denominator. I tagged them [[estimate]].",
+    "The time to first answer token (56.5s at xhigh) and Carbon's ~57 tok/s throughput are not in the canonical CSVs. They come from dossier secondary sources (S0395, S0752) and are tagged as estimate/corroborated.",
+    "CUA-Bench 27.5% is classed 'estimate' (single secondary relay, S0146/S0064) per the dossier 03 verifier, not 'confirmed'. Opus 5.5's $36.46 average cost comes only from dossier 03.",
+    "There is no METR time horizon for any Gemini 4 model, and the Gemini 3/3.1 Pro METR values (via a Wikipedia relay, S0297) may use a different METR methodology version than the Q4 2026 GPT-6 Astra/Opus 5.5 readings.",
+    "There is no Gemini 3 Pro AA Index score, and AA v4 vs v5 scores are not comparable, so I did not compute an AA generational delta.",
+    "The basis of Google's 32% cost claim is undisclosed. The 'less than half at high vs high' reading rests on Lindy/Capital & Compute relays of AA (the $3.74 figure is corroborated, not confirmed).",
+    "There are no verified multimodal benchmark scores (MMMU, Video-MMMU) and no independent long-context measurement for Neon. The only multimodal and long-context rows are vendor-reported (Chartography, GraphWalks).",
+    "Neon's exact post-Astra Vals score is disputed: 69.76% was not re-found, and 69.8% (v2.3) and 69.23% (25 Nov) conflict. I stated rank #3 rather than a precise value.",
+    "GPT-6.2 Astra's AA v5.0.2 score is unknown, which leaves Neon's current AA rank at #3\u20134 (inference).",
+    "The table cross-references Chapter 5 (adoption) and Chapter 7 (infrastructure/cost structure) by assumed chapter numbers. These should be checked against the final report outline."
+   ],
+   "word_count": 2351
+  },
+  "check": {
+   "checked_claims": 118,
+   "corrections": [
+    {
+     "original": "Since 11 Dec, Neon has no longer held the best cost per unit of intelligence at the frontier. (3.5 so-what) / 'At launch Google was ... the cost-efficiency leader near the frontier' (3.7) / takeaway: GPT-6.3 Astra 'also erased Neon's cost-per-task edge over OpenAI's top model'",
+     "corrected": "Added that GPT-6.2 Astra scored 62 at an estimated ~$4 per AA task at Neon's launch, about 40% below Neon xhigh's $6.44 [S0516] [[estimate]]. Neon's cost-per-intelligence lead over OpenAI was therefore doubtful even at launch. GPT-6.3 Astra now beats Neon on both score and cost. The takeaway's confidence is split: high for the rankings, medium for the launch-period cost comparison.",
+     "reason": "The canonical benchmarks.csv, RD-06 and CMP-06 give GPT-6.2 Astra (max) about $4.0 per task, an estimate read off a chart. That contradicts the claim that Neon had a cost edge over OpenAI's top model until 11 Dec."
+    },
+    {
+     "original": "Table 3.4 pre-Neon AA cost/task: 'Carbon $7.76'",
+     "corrected": "'Carbon $7.76; GPT-6.2 Astra ~$4 (est.)'. Added [S0516] to the table sources.",
+     "reason": "GPT-6.2 Astra launched 17 Nov, inside the pre-Neon window. Its estimated cost per task is in the canonical dataset."
+    },
+    {
+     "original": "At high, Neon matches Carbon's 60 for about $3.74, roughly 52% less (no pricing-basis caveat); so-what: 'Neon delivers Carbon-level intelligence for roughly half Carbon's cost per task'",
+     "corrected": "Added that AA's Carbon $7.76 is at standard (non-discounted) pricing, which applied only from 1 Dec. At the $2/$10 introductory price, Carbon's cost would have been about $3.88 per task [[inference]]. The so-what and takeaway are now qualified with 'at Carbon's post-1 Dec standard pricing'.",
+     "reason": "Dossier 02 TEC-21 and RD-19 say the Carbon comparison uses its standard pricing, effective 2026-12-01. Without the caveat, the 'half the cost' framing overstates Neon's launch-window efficiency."
+    },
+    {
+     "original": "Table 3.3 column header 'Google-reported' covering Argon ARC-AGI-3 97.5% and AA Coding Agent Index 59",
+     "corrected": "Header changed to 'Headline figure (harness)', with each row annotated: Google-reported, cited in Google's launch, or non-standard Provider Adapter Harness. The AA Coding Agent Index alternative now notes the unconfirmed 58.64 vs Fable 5.2 58.47 near-tie.",
+     "reason": "benchmarks.csv lists Argon's 97.5% as measured by ARC Prize, not Google, and the Coding Agent Index 59 as AA-measured. Labelling both 'Google-reported' misattributed the source."
+    },
+    {
+     "original": "On ARC-AGI-2, ARC Prize verified 93.8% at $0.32 per task.",
+     "corrected": "Added that third parties report this as a medium-effort run, and that ARC Prize lists 90.8% at high effort [S0097] [[confirmed]].",
+     "reason": "The canonical dataset (D02-Q26) and TEC-07 show Neon's best ARC score came at medium effort and its high-effort score was lower. This is material context, given that xhigh could not be tested."
+    },
+    {
+     "original": "Argon's 91.3% [S0682] and Carbon's 94.2% [S0096] [[confirmed]]",
+     "corrected": "Argon's 91.3% [S0794][S0682] and Carbon's 94.2% [S0096][S0795] [[confirmed]]",
+     "reason": "A [[confirmed]] tag needs the primary ARC Prize verification posts. The-decoder (S0682) is a secondary relay."
+    },
+    {
+     "original": "($15 against $40 per 1M output tokens) [S0092][S0526] [[inference]]",
+     "corrected": "($15 against $40 per 1M output tokens; Carbon and Opus 5.5 are at $4/$20) [S0092][S0700][S0080][S0541][S0526] [[inference]]",
+     "reason": "The old citations supported only the Neon and GPT-6.3 Astra prices. The Carbon (S0700), Opus 5.5 (S0080) and Fable 5.2 (S0541) prices were uncited."
+    },
+    {
+     "original": "A widely relayed 61.2% figure ... is excluded [[disputed]].",
+     "corrected": "... is excluded [RD-15] [[disputed]].",
+     "reason": "The claim had no citation. Ledger RD-15 records that the 61.2% figure was not found."
+    },
+    {
+     "original": "No SWE-bench Verified or SWE-bench Pro score for Neon exists in any source found [S0691] [[inference]].",
+     "corrected": "... [S0691][RD-16] [[inference]].",
+     "reason": "Added the ledger claim that records the confirmed absence."
+    },
+    {
+     "original": "Table 3.4 sources omitted the Argon ECI 166 and Carbon Vals 70.45% sources",
+     "corrected": "Added [S0790] (Epoch on X, Argon ECI) and [S0756] (Vals Carbon page)",
+     "reason": "Every table value should trace to a registry source."
+    },
+    {
+     "original": "So what: Neon's competitive advantage lasted about three weeks.",
+     "corrected": "So what: Neon's launch-window standing (AA #3, Vals #2, part of Google's Arena top-three sweep) lasted about three weeks.",
+     "reason": "Neon never led AA, Vals or Arena (Carbon was Arena #1), and its cost lead over OpenAI is doubtful. The new wording states what actually lasted three weeks."
+    }
+   ],
+   "invalid_citations_fixed": 0,
+   "unresolved": [
+    "GPT-6.2 Astra's ~$4 AA cost per task is an estimate read off a chart by a secondary source (OfficeChai). The launch-period cost-leadership conclusion depends on it.",
+    "The 15% more output tokens than Carbon claim (TEC-22) remains tagged [[confirmed]] to the AA launch article. The dossier 02 verifier could not re-surface it, though it was not refuted.",
+    "AA model pages disagree on Neon xhigh (61 vs 62). The 62/60/55/44 sentence keeps [[confirmed]], although canonical status for the 62 is observed_corroborated.",
+    "GPT-6.2 Astra's AA v5.0.2 score is unknown, so Neon's current AA rank (#3 or #4) is still an inference.",
+    "Hallucination rates (AA-Omniscience) and CUA-Bench figures rest on single secondary relays. Argon's rate conflicts across denominators (4.3% vs 15.1%).",
+    "The ARC-AGI-2 'medium effort' label for Neon's 93.8% comes from third parties and was not seen on ARC Prize's own page."
+   ],
+   "verdict": "I checked chapter 3 (/home/user/Australia-Game-/research/gemini-4-neon/report/sections/03-technical-advancement.md) and fixed it in place. Every number checked matches the canonical CSVs, the ledger and dossiers 02 and 13. That covers scores, prices and dates, the percentage deltas (16%, 17%, 52%, 76%, 5%, 46.0/14.2/2.9/\u22120.4 pp, 1.6\u201310.1 pp, ~3x, about one-seventh, 23 days), and the ARC Prize and model-card quotes. All 50+ [Sxxxx] citations exist in the registry. The only figure stem used is fig04_pre_post_performance, which is in the manifest. There is exactly one H1, and Google's self-reported numbers are correctly tagged [[vendor claim]]. No capability is wrongly credited to Neon: the chapter correctly gives the generational gains to Argon and Carbon. The main substantive error was an overstated cost-leadership claim. The dataset gives GPT-6.2 Astra (62) at an estimated ~$4 per AA task at Neon's launch. That undercuts the claims that Neon was the cost-efficiency leader at launch and lost its edge over OpenAI only on 11 Dec, so the 3.5 so-what, 3.7 launch paragraph, Table 3.4 and the takeaways were corrected. I also added the caveat that AA's Carbon $7.76 baseline uses Carbon's post-1 Dec standard pricing. Table 3.3 wrongly labelled ARC Prize- and AA-measured figures as 'Google-reported'; that is fixed. I strengthened the primary citations for the ARC-AGI-2 values, added the missing citations for competitor list prices and two table sources, and added claim ids [RD-15] and [RD-16] for uncited absence and conflict claims. The chapter is now consistent with the evidence base. Overall confidence is medium-high, given its reliance on snippet-level sources."
+  }
+ },
+ {
+  "chapter": 4,
+  "file": "04-competitive-intelligence.md",
+  "draft": {
+   "summary": "I wrote Chapter 4 to /home/user/Australia-Game-/research/gemini-4-neon/report/sections/04-competitive-intelligence.md. The prose runs about 2,380 words, or about 3,200 counting tables, so the total is over the 1,800\u20132,400 target; trimming the tables or \u00a74.6 would bring it in. It follows the brief's conventions: one H1, ## 4.1\u20134.7, registry-checked [S####] citations, ledger claim IDs where no URL exists, one evidence tag per material claim, a single {{fig:fig03_benchmark_comparison|Figure 3...}} placement, and the Key takeaways and Evidence limitations sections at the end.\n\nContents:\n- **Table 4.1 (pricing and context):** 10 models. Neon $3/$15 against Astra and Fable 5.2 at $8/$40 (62.5% cheaper per token), Opus 5.5 and Muse Wonder at $4/$20 (25% cheaper), and the cheaper Sol, Sonnet, Grok 4.7 and Kimi tier. It includes the correction that Neon launched about 50% above Carbon's introductory price and only became cheaper on 1 Dec.\n- **Table 4.2 (independent composites):** AA index and version, AA cost per task, Epoch ECI, Vals and Arena text. Running text explains the AA 61\u219262 version drift, Neon at roughly #3\u20134, and OpenAI's own \"ECI v1.2\" 171.8 versus Epoch's 175.\n- **Table 4.3 (three snapshots):** pre-Neon, launch and post-Astra positions on AA, Arena, Vals and ECI. Google's #1 positions came from Carbon and the Gemini 4 family's Arena top-three sweep, not from Neon.\n- **\u00a74.4 (GPT-6.3 Astra head-to-head):** AA cost per task is $6.13 versus $6.44. By my own arithmetic (not a reported figure), Neon would need about 2.8x the billed tokens per task to reach that parity at its lower per-token price. OpenAI's 7-of-9 claim and its 2.6x cost table ($46.77 vs $18.09, unnamed benchmark) are both tagged as vendor claims. A Terminal-Bench table separates the figures by harness.\n- **Table 4.5 (leads and trails):** I had to correct the brief's framing here. ARC-AGI-2 93.8% is a tie for 5th, not a lead. FrontierMath Tier 4 97.6% trails Fable 5.2 and GPT-6.2 Astra, which Epoch shows at 100%. Hallucination is only comparable within the Gemini 4 family. Clear trails are computer use, WebDev and neutral-harness Terminal-Bench. Distribution is a Google-level advantage, not a Neon one.\n- **\u00a74.6\u20134.7:** the rest of the field, and how long leads lasted (days to weeks).\n\nMain judgement: Neon is frontier-class but never #1 on any independent composite. GPT-6.3 Astra moved ahead of it on every one within 23 days at about the same cost per task. Its lasting advantages are list price and Google's distribution.",
+   "gaps": [
+    "The brief listed FrontierMath T4 97.6% as a Neon lead, but dossier 02 (TEC-11) shows Fable 5.2 and GPT-6.2 Astra at 100%, so the chapter calls it near-ceiling rather than a lead. The ARC-AGI-2 93.8% is likewise a tie for 5th per ARC Prize, not a lead.",
+    "OpenAI's head-to-head (7 of 9 wins; 89.6% vs 75.8% at $46.77 vs $18.09 per task, about 2.6x) is single-source (OfficeChai, S0517) and unverified in the ledger (IND-20 and IND-21). The benchmark behind the 2.6x figure is unnamed.",
+    "OpenAI's launch-table Terminal-Bench figures (Neon 61.2%, Astra 67.3%) could not be re-found (RD-16). Vals' neutral Terminal-Bench run does not list GPT-6.3 Astra.",
+    "GPT-6.2 Astra's AA v5.0.2 score is missing, so Neon's current AA rank is #3 or #4. Cost per task for GPT-6.2 Astra (~$4), Opus 5.5 (~$10.04) and GPT-6.2 Sol (~$1.01) are secondary estimates.",
+    "There is no cross-lab-comparable hallucination metric: the Astra (64%) and Fable (59%) AA-Omniscience figures use a different definition from the Gemini figures. Vals CUA-Bench rests on a single relay. No METR, ARC-AGI-3 or SWE-bench Verified/Pro result exists for Neon.",
+    "Neon's post-launch Vals score (69.23\u201369.8%) and Arena WebDev rank (#5 at 1765 vs #7 at 1759) are disputed between snapshots. No context-window data exists in the dataset for Sonnet 5.5, GPT-6.2, Grok, Muse or Kimi. DeepSeek V4.1 Flash has no price in pricing.csv.",
+    "Claim RD-24 (Neon's OpenRouter coding share) appears in dossier 13 but not in the ledger, so the chapter uses source S0509 instead. The Gizmodo AA v5 page, the Kimi AA model page, CryptoBriefing's ECI-174 page and Pydantic's ECI page are not in the source registry, so those points are cited by ledger claim ID or omitted.",
+    "Length: prose is about 2,380 words, but with tables the chapter is about 3,200 words, over the 1,800\u20132,400 target."
+   ],
+   "word_count": 2380
+  },
+  "check": {
+   "checked_claims": 142,
+   "corrections": [
+    {
+     "original": "...should not be confused with Epoch's 175 [RD-15] [[vendor claim]]",
+     "corrected": "[RD-14]",
+     "reason": "In the claim ledger, RD-15 is the Terminal-Bench claim. RD-14 is the Epoch ECI claim and holds the OpenAI ECI v1.2 note. The chapter had copied the off-by-one claim_ref numbering from the dataset CSVs."
+    },
+    {
+     "original": "An undated aggregator figure of about 1523 ... [RD-13]",
+     "corrected": "[RD-12]",
+     "reason": "Ledger RD-12 is 'Astra 1549 #1; Neon ~1511' and its note says not to use 1523. RD-13 is the Arena sweep claim."
+    },
+    {
+     "original": "...no source dates the sweep to launch day [RD-14] [[disputed]]",
+     "corrected": "[RD-13]",
+     "reason": "Ledger RD-13 is 'Gemini 4 top-3 sweep on 18 Nov', corrected to 'by 22 Nov'. RD-14 is Epoch ECI."
+    },
+    {
+     "original": "OpenAI launch-table figures ... could not be re-found [RD-16]",
+     "corrected": "[RD-15]",
+     "reason": "Ledger RD-15 is the Terminal-Bench 65.2 vs 61.2 / 67.3 'not found' claim. RD-16 is about SWE-bench and HLE."
+    },
+    {
+     "original": "The Gemini app had 1B monthly users, as reported by Google ... [S0153] [[confirmed]]",
+     "corrected": "[S0153] [[vendor claim]]",
+     "reason": "This is a figure Google reported about itself and nobody audited it, so the brief requires the vendor claim tag."
+    },
+    {
+     "original": "No Anthropic pricing move or model release in response to Neon was found [RC-13] [[confirmed]]",
+     "corrected": "[RC-13] [[inference]]",
+     "reason": "RC-13's remediation verdict is still_unverified. A targeted search that found nothing is not a confirmed fact."
+    },
+    {
+     "original": "GPT-6.3 Astra moved Neon down about one place on every composite, all at once ... Fable 5.2 kept AA #1 throughout the period",
+     "corrected": "moved Neon down one to two places on every composite at about the same time; on ECI and Arena part of the drop also reflects refits and other models' score drift. Fable 5.2 kept AA #1 from 9 Nov onward",
+     "reason": "On ECI Neon went from #2 (171.58, 6 Dec) to about #4 (170), which is two places and partly a refit. On Arena text it went from #3 (22 Nov) to #5, which is two places. Fable was not AA #1 before 9 Nov; Carbon was."
+    },
+    {
+     "original": "Key takeaway: GPT-6.3 Astra displaced Neon by about one place across AA, ECI, Vals and Arena",
+     "corrected": "by one to two places",
+     "reason": "Same as above, per the ECI and Arena snapshots in benchmarks.csv and dossier 03 CMP-11/CMP-14."
+    },
+    {
+     "original": "Pending catalysts include ... first METR and ARC-AGI-3 measurements of Gemini 4",
+     "corrected": "a first METR measurement of any Gemini 4 model and a first ARC-AGI-3 score for Neon",
+     "reason": "Gemini 4 Argon already has ARC-AGI-3 scores (49.8% on the standard harness, 97.5% on a non-standard harness), and Carbon has a disputed 65.1%. Only Neon has no ARC-AGI-3 score. METR has measured no Gemini 4 model."
+    },
+    {
+     "original": "On those later values Neon is #3, behind Astra and Fable 5.2, and still far cheaper per test.",
+     "corrected": "By mid-December Neon is #3, behind Astra and Fable 5.2 (70.4% on 11 Dec), and remains much cheaper per test than Fable 5.2 ($7.40 vs $17.94 at launch) [S0127][S0138] [[corroborated]].",
+     "reason": "The 69.8% v2.3 snapshot is dated 18 Nov, before Astra existed, so 'behind Astra' does not apply to it. 'Far cheaper' named no comparator and had no source. The dataset has no Vals cost for Astra."
+    },
+    {
+     "original": "Press coverage framed it mainly against Anthropic ... [S0767] [[inference]]",
+     "corrected": "Press coverage framed it mainly against Anthropic [S0463], but it is the model that most directly displaced Neon [[inference]]",
+     "reason": "The Anthropic framing comes from Reuters/MarketScreener ('keep pace with Anthropic', registry S0463). VentureBeat (S0767) does not support it."
+    },
+    {
+     "original": "60 points at $3.74 per task [S0102]",
+     "corrected": "[S0102][S0109]",
+     "reason": "The 60-point score at the high setting comes from AA's model page (S0109), per aa_index_snapshots.csv."
+    },
+    {
+     "original": "Reuters reported (via a relay) ... 29.3% ... 17.4% [S0517] [[estimate]]",
+     "corrected": "[S0517] [IND-24] [[estimate]]",
+     "reason": "Added the ledger claim IND-24, which reclassifies this to estimate (single relay)."
+    },
+    {
+     "original": "...placeholder when it was indexed [S0092][S0238] [[corroborated]]",
+     "corrected": "[S0092][S0238] [REL-06] [[corroborated]]",
+     "reason": "The two aggregator sources support the price but not the placeholder fact. Added REL-06, the ledger claim that records the placeholder."
+    },
+    {
+     "original": "Table 4.2 caption sources: AA [S0102]...; Epoch [S0302]",
+     "corrected": "Added [S0101] (Carbon $7.76), [S0146] (Opus 5.5 / GPT-6.2 Sol cost estimates) and [S0790] (Opus 5.5 ECI 167)",
+     "reason": "Three values in the table had no source in the caption."
+    },
+    {
+     "original": "Figure 3 caption: 'Panels mix snapshot dates (Vals: ...; Arena: Carbon from 22 Nov); CUA-Bench values are single-relay estimates.'",
+     "corrected": "'...dates and index versions (AA: Carbon, Opus 5.5 and GPT-6.2 Sol on v5.0.1; ...; Arena: Carbon, Argon and Opus 5.5 from 22 Nov); CUA-Bench values are secondary-relay estimates.'",
+     "reason": "build/charts.py labels the AA panel v5.0.2 but plots v5.0.1 values for Carbon, Opus and Sol. Argon and Opus in the Arena panel are also 22 Nov values. CUA is cited to two relays (S0146, S0064)."
+    },
+    {
+     "original": "- Google held Arena text #1 until about 11 Dec.",
+     "corrected": "- Google held Arena text #1 (via Carbon) until about 11 Dec [[inference]].",
+     "reason": "The #1 was Carbon's, not Neon's. The end date is inferred from the 6 Dec board and an undated snapshot taken after 11 Dec."
+    },
+    {
+     "original": "CUA-Bench and AA-Omniscience figures each rest on a single secondary relay.",
+     "corrected": "CUA-Bench and AA-Omniscience figures rest only on secondary relays; no evaluator page was read for either.",
+     "reason": "Matches the chapter's own citations (two relays for each) and TEC-19 / CMP-17."
+    }
+   ],
+   "invalid_citations_fixed": 8,
+   "unresolved": [
+    "The dataset CSVs (benchmarks.csv, aa_index_snapshots.csv, pricing.csv) carry RD-xx claim_refs that are offset from the claim ledger's RD numbering. For example, the dataset uses RD-13 for Arena 1549 where the ledger has RD-12, RD-15 for ECI where the ledger has RD-14, and RD-09 for ARC where the ledger has RD-08. Other chapters that copied claim_refs from the CSVs probably cite the wrong RD ids. This chapter now uses ledger ids.",
+    "build/charts.py fig03: the AA panel subtitle says 'AA v5.0.2, 11\u201317 Dec 2026' but plots Carbon 60, Opus 59 and Sol 57, which are v5.0.1 (17 Nov) values. The chart subtitle should be corrected. I only caveated it in the caption.",
+    "Table 4.3 lists the pre-Neon Arena values (Carbon 1526, Argon 1522, Muse Wonder 1511, 9 Nov). These come only from dossier 03 (CMP-11, aggregator S0062, unverified) and are not in benchmarks.csv. They were kept because they are dossier-sourced and dated.",
+    "OpenAI's Terminal-Bench 61.2% / 67.3% row is kept in the chapter's table as 'not re-found'. DATA_GAPS omits these values as unverified. The editor may prefer to drop the row.",
+    "The Kimi K3.1 Pro AA score of about 46 is sourced in the dataset to an AA model page that is not in the registry. The chapter cites S0476 (morphllm), which may only indirectly support the AA value."
+   ],
+   "verdict": "The chapter is largely accurate. Prices, AA, Epoch, Vals, Arena and Terminal-Bench values, cost-per-task arithmetic (62.5%, 2.67x, 2.8x, 2.6x, 76%, about 4x), the dates (23 days, about 11 days) and the quotes (\"notably slow per task and very verbose\", \"ties Fable 5.2 for fifth\") all match the canonical data and the dossiers. All 57 [Sxxxx] ids exist in source_registry.csv. The figure stem fig03_benchmark_comparison is in the manifest. Nothing was found to be fabricated, and Neon is kept distinct from Carbon and the Gemini 4 family throughout. I fixed 17 issues directly in /home/user/Australia-Game-/research/gemini-4-neon/report/sections/04-competitive-intelligence.md: four wrong ledger claim ids (RD-13/14/15/16, off by one), two wrong evidence tags (Google's own 1B MAU tagged confirmed, and an absence-of-evidence claim tagged confirmed), one wrong citation (Anthropic framing), a factual error (ARC-AGI-3 'first measurements of Gemini 4', when Argon and Carbon have scores), an overstated 'one place on every composite' displacement claim (it was two places on ECI and Arena), a Vals ranking statement attached to a snapshot taken before Astra's release, and several missing sources or caveats."
+  }
+ },
+ {
+  "chapter": 5,
+  "file": "05-adoption-reception.md",
+  "draft": {
+   "summary": "I wrote Chapter 5, \"Adoption and Reception: Consumers, Developers, Enterprises\", to /home/user/Australia-Game-/research/gemini-4-neon/report/sections/05-adoption-reception.md. It is about 2,540 words with citation IDs and evidence tags removed, slightly over the 1,800\u20132,400 target. The table and the closing sections account for much of that.\n\nStructure:\n- **5.1 Consumers.**\n  - Gemini app MAU path from 90M to 1B+, with every point predating Neon. Growth was slowing in mid-2026, and no MAU figure has been published since Neon.\n  - Sensor Tower panel estimates (662M in May, 591M in Q3) are marked disputed against Google's 1B+.\n  - ChatGPT has 1.2B weekly users (a different metric). On the like-for-like Sensor Tower panel, ChatGPT has about 1.7\u20132.4x Gemini's users.\n  - AI Overviews 2.5B+ and AI Mode 1B+ are vendor claims. Neon is only an opt-in for Pro and Ultra; Hydrogen is the default, and Carbon was also opened to Pro.\n  - Neon is gated on every consumer surface. App-store signals are weak. Search interest is included with the gap stated.\n- **5.2 Developers.**\n  - Vendor claims: the Day-1 record, 100T tokens in about two weeks, Antigravity DAU up 60% and tokens up 82%, and Ultra subscriptions more than doubled (a family-level figure). I added my own estimate that Neon's roughly 6T tokens a day was about 13% of Google's Q3 first-party API rate of about 46T a day.\n  - OpenRouter: Google's daily spend share went from about 32% to 35% to 41%. Google passed OpenAI and was #1 in coding spend (about 17%). It led Anthropic for one day, a Sunday (about 51%, read from a chart). Caveats included: Opus 5.5 ran about 2.7x Neon's daily tokens, Neon ranked about #10 by tokens, open-weight models carried 78% of tokens, and the reported December decline is unverified.\n  - T3 Code share rose from 1% to 15% (all Gemini models grouped). Theo's claim that T3 Code was at least a quarter of Neon's usage is flagged as single-source.\n  - Neon was generally available in GitHub Copilot from day one.\n  - Sentiment: named praise (DHH, Sweeney, Rauch, Theo) and qualified reviews (Zvi, Willison, Every, Hacker News). Main complaints were naming confusion and Antigravity quota burn, including the cache fix Google acknowledged.\n- **5.3 Enterprises.**\n  - The VentureBeat survey (58/20/5 for Claude/GPT/Gemini in coding, n=459) is treated as mostly a pre-Neon baseline.\n  - Gemini Enterprise had 8M+ seats and 2,800+ companies in Q4 2025. The Q3 Fortune 100 and token-volume claims are included.\n  - Hydrogen and Neon together had more than double Gemini 3 Pro's launch volume. Salesforce is the only named Neon customer.\n  - The Workspace Gemini agent runs on Neon, but admins can add Anthropic and OpenAI models.\n- **5.4 Launch enthusiasm vs sustained usage.** A pre/post attribution table (Table 5.1) plus a medium-confidence conclusion: Neon gave Google a real step-up in developer share from a low base, not yet a lasting lead.\n- The chapter ends with Key takeaways and Evidence limitations.\n\nFigures inserted: fig05_adoption_trends (Figure 5), fig13_openrouter_share (Figure 13) and fig05b_developer_share (Figure 5b).\n\nAll S-IDs were checked against source_registry.csv. Claim IDs are used where the source URL is not in the registry: [ADO-10], [ADO-12], [ADO-X03] and [RD-22]. RD-24 is not in the ledger, so [RD-22] is cited instead; its ledger row holds the 17% / unverified 11.9% verdict.",
+   "gaps": [
+    "No Gemini app MAU or DAU, no monthly-token figure and no tokens-per-minute figure has been published since Neon launched. Pichai's 'all-time high' gives no number. The next data point is likely Q4 earnings in February 2027.",
+    "No Google Trends series or app-download data (Sensor Tower, Similarweb, Appfigures) for November\u2013December 2026. The chapter says public-attention effects are unmeasured, not shown to be absent.",
+    "The December OpenRouter coding-spend shares (Neon about 11.9%, Opus about 20.1% on 7 December) are unverified, so the 'normalisation' is supported only by the one-day lead, the roughly #10 token rank and the 2.7x token gap. There is no Neon usage data after GPT-6.3 Astra.",
+    "The canonical openrouter.csv uses claim_ref RD-24, but the ledger has no RD-24 row. Its content sits under RD-22, which is what the chapter cites. The ledger labels may be misaligned.",
+    "Several dossier source URLs are missing from source_registry.csv, so claim IDs were cited instead: secondtalent (8M Gemini Enterprise seats), itbrief (500 customers processing more than 1T tokens), archynewsy (T3 Code), i-scoop (Salesforce), goremy (512k Antigravity context cap, not used), pymnts, businesstoday, and Zvi's AI #195 (AI #196, S0725, used instead).",
+    "There is a source conflict over whether the Workspace Gemini agent runs on Neon specifically (dossier 01 REL-05, Google Cloud blog) or on the Gemini 4 family plus third-party models (dossier 05 ECO-11/12). The chapter presents both.",
+    "The Neon share of the Q3 API run-rate (about 13%) is my own inference, and the 100T figure's scope was not disclosed. There are no absolute counts for AI Ultra or AI Pro subscribers or Antigravity DAU, no post-launch enterprise survey, and no named Neon customers beyond Salesforce.",
+    "20 of the 28 adoption findings in dossier 04 were not re-checked in verification (search budget exhausted)."
+   ],
+   "word_count": 2540
+  },
+  "check": {
+   "checked_claims": 96,
+   "corrections": [
+    {
+     "original": "...more than 900M at I/O in May 2026 [S0164][S0009][S0169][S0264] [[corroborated]]",
+     "corrected": "...[S0164][S0009][S0169][S0264] [[vendor claim]]",
+     "reason": "These Gemini app MAU milestones are Google's own figures. Google has not published its MAU definition (RC-16), so they must be tagged as vendor claims."
+    },
+    {
+     "original": "including more than 100M on iOS [S0164] [[confirmed]]. The Q3 call ... \"one billion users\" [S0153] [[confirmed]].",
+     "corrected": "[S0164] [[vendor claim]] ... [S0153] [[vendor claim]]",
+     "reason": "The 1B MAU and the iOS figures are Google's self-reported, unaudited numbers. The brief says these are [[vendor claim]], not [[confirmed]]."
+    },
+    {
+     "original": "Pichai's early-December post says Gemini app usage reached an \"all-time high\" ... [S0019][S0613] [[confirmed]]",
+     "corrected": "[S0019][S0613] [[vendor claim]]",
+     "reason": "'All-time high' is Pichai's own claim about usage, with no metric or number behind it (ADO-02 and ADO-X01)."
+    },
+    {
+     "original": "AI Mode more than 1B [S0645][S0622][S0152] [[vendor claim]]",
+     "corrected": "AI Mode more than 1B [S0622][S0152] [[vendor claim]]",
+     "reason": "S0645 is a TechCrunch article from July 2025 (AI Overviews 2B, AI Mode 100M). It cannot support figures 'by I/O 2026'. S0622 and S0152 support those figures (RC-18)."
+    },
+    {
+     "original": "First-party API throughput rose from 7B ... to nearly 32B in Q3 2026 [S0009][S0153][S0046] [[corroborated]]",
+     "corrected": "[S0009][S0153][S0046] [[vendor claim]]",
+     "reason": "Token throughput is self-reported by Google. adoption.csv marks the earlier points as vendor_claim. The 5.2 subsection is itself titled 'Google's own signals (vendor claims)'."
+    },
+    {
+     "original": "Monthly tokens ... more than 3.2 quadrillion in May 2026 [S0167][S0601][S0225] [[corroborated]]",
+     "corrected": "[S0167][S0601][S0225] [[vendor claim]]",
+     "reason": "Google self-reported this unaudited metric, so it is a vendor claim."
+    },
+    {
+     "original": "Antigravity tokens per day were reportedly up 82% since Argon's launch about six weeks earlier",
+     "corrected": "...up 82% since Argon's launch (announced 30 September, broadly available 13 October)",
+     "reason": "release_timeline.csv dates Argon to 30 Sep (announced) and 13 Oct (GA). The claim was made around 24 Nov, about 8 weeks after the announcement and 6 weeks after GA, so 'about six weeks earlier' was ambiguous or wrong. The text now gives the actual dates."
+    },
+    {
+     "original": "| OpenRouter | ... | ~41% peak; #1 coding spend (~17%); one-day lead over Anthropic |",
+     "corrected": "| ... | ~41% of daily spend by 21 Nov; #1 coding spend (~17%); one-day lead over Anthropic |",
+     "reason": "41% is the 21 Nov data point, not a verified peak. On 29 Nov Google out-spent Anthropic, and its share of all daily spend that day is unknown and may have been higher. Calling 41% the 'peak' is unsupported."
+    },
+    {
+     "original": "Signs of normalisation then appear before GPT-6.3 Astra arrived on 11 December. ... Neon sat around #10 by daily tokens by 9 December...",
+     "corrected": "Evidence of what happened next, before GPT-6.3 Astra arrived on 11 December, is thin. ... Neon ranked only about #10 by OpenRouter tokens both in late November and on 9 December...",
+     "reason": "openrouter.csv / IND-06 already show Neon at rank #10 by tokens in late November, so the 9 Dec #10 rank is not evidence of decline. The only December decline figure (11.9%) is unverified (RD-22)."
+    },
+    {
+     "original": "Twenty of the 28 adoption findings were not re-checked in verification.",
+     "corrected": "Twenty of the 28 adoption findings were not re-checked in the first verification pass; remediation later re-checked the MAU, token, Search-user and OpenRouter items, but not the T3 Code, VentureBeat or enterprise-customer items.",
+     "reason": "The old wording left out the remediation ledger entries RC-16, RC-17, RC-18 and RD-18 to RD-22, which later verified many of the 20 items. Those entries take precedence."
+    }
+   ],
+   "invalid_citations_fixed": 1,
+   "unresolved": [
+    "The 90M (Oct 2024) and 350M (Mar 2025) MAU figures come from court documents. The tag stays [[corroborated]] because these are litigation disclosures, not Google promotion; RC-16 notes that 350M was not re-checked.",
+    "ADO-03 in dossier 04 says Google defines MAU as anyone who opens and interacts with the app. RC-16 in remediation says Google does not publish its MAU definition. The chapter follows RC-16, which takes precedence.",
+    "The Workspace Gemini agent 'running on Neon' rests on the Google Cloud blog (S0200) via dossier 01. Dossier 05 ECO-11 treats the agent as family-level and could not confirm the Neon tie-in word for word. The chapter's [[corroborated]] tag was kept.",
+    "The 77% coding share of Neon's OpenRouter traffic (S0047) comes from one low-confidence AICrier report (IND-09, unverified). It is tagged [[estimate]] but is weak.",
+    "The claim_ref values in the CSVs (for example RD-23 and RD-24 in openrouter.csv) do not line up with the ledger's RD numbering (where RD-21 is the 51% item and RD-22 the coding share). The chapter's [RD-22] matches the ledger entry, which is correct, but the dataset's cross-references are inconsistent.",
+    "Everything else was checked and is supported by the canonical CSVs, the ledger or the dossiers: all S-ids exist in the registry, all three figure stems are in the manifest, and the arithmetic is correct (6.7x, 46T/day, about 13%, 2.7x, 1.7-2.4x, 29 Nov 2026 a Sunday, 29-day window)."
+   ],
+   "verdict": "The chapter is largely accurate, and its attribution discipline is sound. It keeps Neon-specific, Gemini 4 family and pre-Neon baseline effects apart: the Ultra doubling is assigned to the family, the Hydrogen+Neon launch volume is shown as combined, and T3 Code is shown as grouping all Gemini models. Every number matches adoption.csv, openrouter.csv, the ledger or dossiers 04, 05 and 09, and every cited S-id exists. I fixed 10 issues directly in /home/user/Australia-Game-/research/gemini-4-neon/report/sections/05-adoption-reception.md: 6 evidence tags where Google self-reported MAU, token and usage figures were [[confirmed]] or [[corroborated]] instead of [[vendor claim]]; 1 citation that could not support its claim (S0645, a 2025 source cited for 2026 figures); 1 ambiguous date ('about six weeks' since Argon); 1 unsupported 'peak' label in Table 5.1; 1 misleading normalisation argument (the #10 token rank was the same in late November); and 1 outdated evidence-limitations statement that left out the remediation re-checks. No fabricated content was found."
+  }
+ },
+ {
+  "chapter": 6,
+  "file": "06-google-ecosystem.md",
+  "draft": {
+   "summary": "I wrote Chapter 6 to /home/user/Australia-Game-/research/gemini-4-neon/report/sections/06-google-ecosystem.md. It runs to about 2,600 words including four tables, against a target of 1,700\u20132,300. The prose alone is roughly 2,100 words. It follows the writers' brief: a single H1, registry citations (all checked against source_registry.csv), one evidence tag per material claim, the fig06_google_ai_ecosystem figure on its own line, and closing Key takeaways and Evidence limitations sections.\n\nMain argument: Gemini strengthens the ecosystem and threatens Search economics at the same time, but through different models. Neon is a paywalled product for subscribers and developers. The free surfaces that suppress clicks (AI Overviews and free AI Mode) run on Gemini 4 Hydrogen. The only hard evidence of cannibalisation, from Q3 2026, predates Neon.\n\nSections:\n- **6.1 Integration map (Table 6.1).** Covers the API, AI Studio, Android Studio, the Gemini app, Antigravity with Orchestrator (Neon), GitHub Copilot, Agent Platform, Chrome, the Search AI Mode opt-in, the Workspace agent and minis, Gemini 4 Live, Android/Pixel and YouTube/Jules (no evidence found). Each item is classed as Neon-specific, Gemini 4 family or unrelated. It also covers the Perplexity partner claim, Carbon opening to AI Pro in AI Mode (disputed), rival models in the Workspace agent, and entitlement problems on Jio and student plans.\n- **6.2 Subscription tiers (Table 6.2).** Plus price disputed ($4.99 vs $7.99); Pro $19.99/mo or $199.99/yr; Ultra $99.99 and $199.99. Notes the Q1 figure of 350M paid subscriptions and the Q3 subscriptions, platforms and devices revenue of $14.29B (+11%). Includes a scale calculation (inference): every 10M AI Pro subscribers brings about $2.0\u20132.4B a year, under 1% of Search's ~$253B annualised revenue. Offsetting one point of Search growth (~$2.5B a year) would take about 10\u201313M net new Pro-equivalent subscribers.\n- **6.3 Apple\u2013Siri.** Joint statement of 12 January 2026; ~$1B a year (press estimate); iOS 27 shipped 14 September; runs on Apple's Private Cloud Compute with no Google branding; Siri Extensions disputed; no link to Neon. Also covers the US v. Google remedies, under which the Gemini app is covered by the exclusivity ban, and the DOJ cross-appeal against default payments.\n- **6.4 The Search dilemma (Table 6.3).** Search & other YoY growth computed from the canonical CSV: +16.7%, +19.1%, +16.8%, then +11.9% (reported 12%). Paid clicks fell from +13% to +8%; CPC +4%. Q3 rose only $79M quarter on quarter. Includes management's \"low-monetization AI Mode\" quote, with the speaker disputed. Arithmetic (inference): 1.08 \u00d7 1.04 \u2248 +12.3%, so the slowdown came from click volume, not pricing. Holding 17% growth would have given about $2.9B more in Q3, of which only part is attributable to AI Mode.\n- **6.4 click studies (Table 6.4).** Ahrefs 58%, with the secular-decline caveat (non-AIO CTR fell from 0.076 to 0.039); Pew 8% vs 15%; Driven Metrics median 43.3%; Seer 1.3% to 2.4%; academic AI Mode study \u221218.8 pp. Also Chartbeat and DCN publisher data, the EC probe (9 Dec 2025), the EPC complaint (10 Feb 2026) and the \u20ac890M DMA fine.\n- **6.5 Net assessment (medium confidence).** The ecosystem is strengthening faster than Search economics can yet be repaired. The first test is Q4 2026 results, expected around 3 February 2027.",
+   "gaps": [
+    "Google has disclosed no AI Pro, Ultra or Google One subscriber counts; the latest figure is 350M paid subscriptions across all products in Q1 2026. The subscription-offset arithmetic is therefore illustrative only.",
+    "Alphabet does not disclose AI Mode revenue per query, ad load or CPC, so AI Mode's share of the Q3 Search slowdown cannot be measured. Management ranked FX and vertical dynamics ahead of AI Mode as causes.",
+    "There is no data on Neon's share of API or Cloud revenue, or on Neon usage in AI Mode or Chrome. The claim of 100T tokens is an unaudited vendor claim with no method or scope given.",
+    "No reported financial quarter includes Neon. Every Search and subscription figure predates the launch.",
+    "22 of the 33 findings in dossier 05 were never independently re-verified because the search budget ran out. Ledger verdicts for ECO-22, ECO-24, ECO-25, ECO-26 and ECO-31 are 'unverified'. I relied on corroboration from sibling dossiers 08, 11 and 14 and on the canonical CSVs.",
+    "Three integration links rest on secondary or disputed sources: Carbon's tier in AI Mode (Pro vs Ultra-only), the Workspace Gemini agent's tie to Neon, and the Agent Platform GA status.",
+    "No evidence was found of Neon in YouTube, Jules, the standalone Gemini CLI or Android/Pixel; the targeted searches were never run. The Perplexity figure of 1.11T tokens is a partner claim that is not in the canonical CSV.",
+    "The Apple deal's value (~$1B a year), duration and infrastructure are unconfirmed, and whether Siri Extensions shipped is unconfirmed. The MACCUS and guptadeepak sources cited in the dossier are not in the source registry, so they were not cited.",
+    "The chapter runs to about 2,600 words with tables, slightly over the 2,300-word target. The prose alone is about 2,100 words."
+   ],
+   "word_count": 2597
+  },
+  "check": {
+   "checked_claims": 96,
+   "corrections": [
+    {
+     "original": "The free, billion-user AI surfaces that put pressure on Search ad yield run on Gemini 4 Hydrogen.",
+     "corrected": "...are not served by Neon: free AI Mode and the Gemini app's Auto mode default to Gemini 4 Hydrogen, and no source links Neon to AI Overviews.",
+     "reason": "No evidence in the dossiers or canonical data that AI Overviews run on Hydrogen. Only AI Mode and the app's Auto mode are documented as defaulting to Hydrogen (ECO-04, ECO-02). The same fix was applied to the 6.5 'Search threat' paragraph, Key takeaway 2 and the Figure 6 caption."
+    },
+    {
+     "original": "Workspace row: 'Family-level; Neon link secondary' and paragraph '**Not Neon.** ... A Google Cloud blog post reportedly describes the agent as running on or optimised for Neon, but this was not re-verified [S0200] [[vendor claim]]'",
+     "corrected": "Row: 'Partly: reportedly runs on Neon, but sold as a multi-model platform' [+S0218]. Paragraph retitled 'Neon inside a multi-model platform': the Cloud blog and Constellation Research report that the agent runs on Neon [S0200][S0218] [[corroborated]], plus the existing multi-model argument.",
+     "reason": "The canonical release_timeline.csv entry for 2026-12-09 ('Gemini agent (running on Neon)', observed_corroborated), REL-05 (corroborated) and ECO-X07 put the Neon link in a first-party Google Cloud source. 'Or optimised for' is not in any evidence. The takeaway and the evidence-limitations bullet were updated to match."
+    },
+    {
+     "original": "cover the family from Argon onward",
+     "corrected": "cover the Gemini 4 family, not Neon alone ... 'Since Gemini 4 launched' is ambiguous: it could mean Argon on 30 September or the November family launch",
+     "reason": "ECO-16 says the start date is ambiguous. The chapter had asserted one reading."
+    },
+    {
+     "original": "In management's words, '...lower monetization we were seeing in AI Mode' [S0581][S0189][S0470] [[confirmed]]",
+     "corrected": "[[corroborated]]",
+     "reason": "All three cited sources are secondary, and they disagree on who said it (CBO or CFO). The ledger shows ECO-22 as unverified. [[confirmed]] needs a primary source."
+    },
+    {
+     "original": "DOJ and the states have cross-appealed to end those payments. A D.C. Circuit ruling is unlikely before 2027 [S0221][S0582] [[forecast]].",
+     "corrected": "DOJ and the states have cross-appealed to end those payments [S0221][S0582] [[corroborated]]. A D.C. Circuit ruling is unlikely before 2027 [RB-08] [[forecast]].",
+     "reason": "A reported fact had been tagged as a forecast. Split it so that each claim carries the right tag (RB-08 corroborated; the timing is a forecast)."
+    },
+    {
+     "original": "bans exclusive ... default payments [S0777][S0348] [[corroborated]]",
+     "corrected": "[S0777][S0348][S0076] [[corroborated]]",
+     "reason": "S0348 (Fortune, 2 Sep 2025) covers the remedies opinion, not the final judgment of about 5 Dec 2025. Added S0076 (Android Headlines, Dec 2025, 'judge finalizes the remedies'), per RB-07."
+    },
+    {
+     "original": "Advocacy groups want the ban extended to AI Overviews and AI Mode.",
+     "corrected": "An advocacy group (the Initiative for Neutral Search) argues the ban must extend to AI Overviews and AI Mode. That is an advocacy position, not a Commission finding",
+     "reason": "RB-12 names a single group. The plural overstated it."
+    },
+    {
+     "original": "350M paid subscriptions in Q1 2026, mostly YouTube and Google One",
+     "corrected": "350M paid subscriptions in Q1 2026, with growth driven by YouTube and Google One",
+     "reason": "RB-23 says the growth was 'driven by YouTube and Google One'. It does not give a composition share."
+    },
+    {
+     "original": "Perplexity's CEO separately claimed 1.11T Neon tokens",
+     "corrected": "Perplexity's CEO separately and reportedly claimed 1.11T Neon tokens",
+     "reason": "Single aggregator source (theopenpress.in). DATA_GAPS omits the figure from the CSVs for lack of a primary URL."
+    },
+    {
+     "original": "6.5: Neon reached the app, Chrome, AI Mode, Antigravity, Agent Platform, Copilot and Perplexity ... $3/$15 below Carbon's $4/$20 from 1 December are the levers",
+     "corrected": "Added the Workspace agent to the list, and added: 'That price gap was created by raising Carbon's price from its $2/$10 introductory rate, not by cutting Neon's; from 18 to 30 November Neon cost more per token than Carbon [S0700] [[inference]].'",
+     "reason": "Without this, the claim misattributes the price advantage (ECO-X01, CMP-X01, DATA_GAPS #54)."
+    },
+    {
+     "original": "Key takeaway: 'Independent studies consistently show AI answers cut outbound clicks...'",
+     "corrected": "'Third-party studies, mostly by SEO vendors, consistently show...'",
+     "reason": "Most of the studies are by SEO vendors (the chapter's own Evidence limitations say so). 'Independent' overstated them."
+    }
+   ],
+   "invalid_citations_fixed": 1,
+   "unresolved": [
+    "AI Overviews 2.5B+ / AI Mode 1B+ (May 2026) is cited to [S0645] (TechCrunch, July 2025, which reports the older 2B/100M figures) and [S0152] (Q2 2026 CEO remarks). This matches canonical adoption.csv, but S0645 by itself does not support the May 2026 values.",
+    "The Gemini API row tags 'no free tier' as [[confirmed]] via [S0163][S0017]. REL-07 classifies 'no free tier' as corroborated or partially verified only. The tag was left unchanged because the row's main claim (the launch surfaces) is confirmed.",
+    "The Workspace agent's Neon link (REL-05, ECO-X07) was not re-verified by the independent checker. The chapter now describes it as 'reportedly' and corroborated, in line with release_timeline.csv.",
+    "The advocacy-position sentence keeps [[estimate]] with a single source [S0665]. No evidence tag fits a reported advocacy argument well.",
+    "All Q1\u2013Q3 2026 Search, subscription and click-study figures checked out against the canonical CSVs and dossiers 11 and 14. Recomputed values: growth rates (16.7/19.1/16.8/11.9%), the $79M QoQ change, the $66.2B counterfactual, 1.08\u00d71.04\u224812.3%, the $253B run-rate, $2.0\u20132.4B per 10M Pro subscribers, $1.2B per 1M Ultra 5x subscribers, 10\u201313M offset subscribers, and Apple at about 0.4% of the Search run-rate. All are correct."
+   ],
+   "verdict": "The chapter is mostly accurate. All 78 distinct [Sxxxx] IDs exist in source_registry.csv, the claim ids exist in the ledger, the one figure stem (fig06_google_ai_ecosystem) is in the manifest, and every Search/financial figure and computed number matches the canonical alphabet_quarterly.csv and dossiers 11 and 14. There were 11 substantive errors, all fixed in /home/user/Australia-Game-/research/gemini-4-neon/report/sections/06-google-ecosystem.md. The most material were: (1) the chapter said AI Overviews run on Hydrogen, which no evidence supports; (2) the Workspace Gemini agent was classified as 'Not Neon' and 'Neon link secondary', contrary to canonical release_timeline.csv and REL-05, which record it as running on Neon (corroborated); (3) a management quote from secondary sources was tagged [[confirmed]]; (4) a reported fact was tagged [[forecast]]; (5) the 'family from Argon onward' reading of Pichai's ambiguous Ultra-doubling claim; (6) the Neon/Carbon price advantage was presented without noting that it came from raising Carbon's price. Nothing in the chapter was fabricated, and nothing else is attributed to Neon that belongs to the Gemini 4 family."
+  }
+ },
+ {
+  "chapter": 7,
+  "file": "07-infrastructure.md",
+  "draft": {
+   "summary": "I wrote Chapter 7 to /home/user/Australia-Game-/research/gemini-4-neon/report/sections/07-infrastructure.md. It has 6 sections (7.1\u20137.6), 2 tables and the assigned figure. The prose is about 2,240 words, inside the 1,700\u20132,300 target. Counting the two tables brings it to about 2,490, slightly over. It follows the writers' brief: one H1, 81 distinct [S####] IDs (all checked against the source registry), only the allowed evidence tags, one {{fig:fig07_infrastructure_compute_economics|...}} insertion, and the required closing sections (Key takeaways, Evidence limitations).\n\nWhat each section covers:\n- **7.1 TPU roadmap.** A table of TPU v5p, Trillium, Ironwood and TPU 8t/8i, all vendor specs. It flags three limits: the FP4-vs-FP8 comparison is not like-for-like; general availability is disputed for Ironwood and unconfirmed for TPU 8t/8i; and the TPU generation used for Neon is undisclosed (the Argon model card says only \"TPUs\").\n- **7.2 TPUs sold to outside customers.** Anthropic (more than 1 GW in 2026; about 3.5 GW from 2027, a secondary CNBC figure), the reported Meta rental, the reported OpenAI purchase plan, about 100 customers, first system sales into customer data centers in Q2 2026, and the Morgan Stanley $27B estimate (timeframe unknown). It also notes Google Cloud's Thinking Machines Lab deal runs on Nvidia GB300, not TPUs.\n- **7.3 Capex.**\n  - Capex path: $52.5B in 2024, $91.4B in 2025, and 2026 guidance raised from $175\u2013185B to $195\u2013205B.\n  - 2026 quarters: $35.7B, $44.9B and $51.4B, so $132.0B year to date and an implied Q4 of about $63\u201373B.\n  - 2027: management says only \"increase significantly\"; the ~$300\u2013315B figures are analyst estimates, not guidance.\n  - Other context: Cloud Q3 results, negative free cash flow in Q2 and Q3 (which quarter came first is disputed), the base-case scenario's 2027 free cash flow forecast, and peer capex (disputed figures).\n- **7.4 Energy.** Over 12 GW of clean energy contracted in 2025, 42.4 TWh of data-center use (an implied average of about 4.8 GW), the nuclear deals and the Intersect acquisition. My own comparison: Anthropic's TPU commitments are of the same order as Google's entire average data-center draw in 2025.\n- **7.5 Compute economics.** The 78% serving-cost cut and the 33x energy-per-prompt figure are vendor claims; the 33x figure was not re-verified. A price-performance table compares Neon, Carbon, Astra and Fable. The key inference: Neon's per-token price is 37.5% of Astra's, yet Astra is about 5% cheaper per task. That implies Neon uses roughly 2.8x as many tokens per task, assuming similar input/output mixes. Verdict: vertical integration is a durable cost advantage at the company level, not yet at the product level. Rival custom silicon is still early.\n- **7.6 The paradox of arming Anthropic.** It weighs the hedge view (Alphabet earns whoever wins) against the moat view (Gemini's edge narrows), and concludes they apply to Alphabet's economics and Gemini's competitive position respectively.\n\nI avoided naming other chapters by number because the assembled report has no chapter list beyond Chapter 1.",
+   "gaps": [
+    "Nothing in the evidence base names the TPU generation used to train or serve Neon. The Neon and Carbon model cards defer to the Argon card, which says only 'TPUs'.",
+    "Google has disclosed no TPU revenue, TPU unit volumes or total data-center GW. The Morgan Stanley $27B TPU-sales estimate (at 30% gross margin) comes through a secondary source and has no stated timeframe.",
+    "General availability of TPU 8t/8i is unconfirmed as of 2026-12-17, and the Ironwood GA date is disputed.",
+    "The 33x energy-per-prompt figure (claim INF-18) is marked unverified in the claim ledger. I cited it as a vendor claim with a 'not re-verified' caveat.",
+    "The 2025 intra-year capex guidance path and the BofA/Ives 2027 estimates are not in the canonical capex CSV. 2027 is described only as 'increase significantly' plus analyst estimates.",
+    "No independent TPU-vs-GPU cost-of-ownership estimate could be verified (the SemiAnalysis figures are unverified background knowledge), so the chapter makes no quantitative claim about the size of the hardware cost advantage.",
+    "The Meta rental deal and the OpenAI direct-purchase plan each rest on a single press report. The ~3.5 GW size of Anthropic's 2027 deal is a secondary CNBC figure. The actual GW delivered to Anthropic in 2026 is unknown.",
+    "Peer capex figures (Amazon ~$220B; Meta $135\u2013145B; Microsoft $190B vs ~$170B) come from secondary aggregators and are marked disputed.",
+    "Whether Q2 or Q3 2026 was Alphabet's first negative free-cash-flow quarter is disputed. Free cash flow is not a column in the canonical quarterly CSV, so I relied on dossiers 10 and 14.",
+    "The Neon-vs-Astra token ratio (~2.8x) is my own inference. It assumes similar input/output mixes and no caching or long-context pricing tiers. Benchmark index versions v5.0.1 and v5.0.2 are mixed in the comparison.",
+    "The evidence base has no data on any Alphabet equity stake in Anthropic, so the 'arming Anthropic' section does not cover it."
+   ],
+   "word_count": 2240
+  },
+  "check": {
+   "checked_claims": 112,
+   "corrections": [
+    {
+     "original": "And Google leases multiple gigawatts of TPUs to Anthropic, whose Claude Fable 5.2 outranks Neon.",
+     "corrected": "And Google has committed more than 1 GW of TPU capacity in 2026, and multiple gigawatts from 2027, to Anthropic, whose Claude Fable 5.2 outranks Neon.",
+     "reason": "The multi-GW deal (2026-04-06) covers capacity from 2027. Capacity in 2026 is >1 GW, and actual delivered GW is undisclosed (RA-05, DATA_GAPS). The present-tense 'leases multiple gigawatts' overstated it."
+    },
+    {
+     "original": "Google has shipped a new TPU generation roughly once a year.",
+     "corrected": "Google has announced a new TPU generation roughly once a year.",
+     "reason": "GA of TPU 8t/8i is not confirmed and Ironwood's GA date is disputed (RA-03, RA-04), so 'shipped' is not supported."
+    },
+    {
+     "original": "The Gemini 4 Argon model card says the family was trained on Google TPUs ... The Carbon and Neon cards defer to Argon [S0253][S0254][S0255]",
+     "corrected": "The Gemini 4 Argon model card says the model was trained on Google TPUs ... The Neon card defers hardware details to the Carbon card, which in turn defers to Argon",
+     "reason": "Dossiers 01 (REL-11) and 06 say the Neon card defers to Carbon, not directly to Argon. RA-20 says the Argon card refers to 'the model'."
+    },
+    {
+     "original": "OpenAI has rented TPUs since mid-2025 [S0089].",
+     "corrected": "OpenAI has rented TPUs since mid-2025 [S0089] [[estimate]].",
+     "reason": "The claim had no evidence tag. It rests on a single-source Reuters report (RA-07)."
+    },
+    {
+     "original": "Alphabet's capital spending has nearly quadrupled in three years (Figure 7, left panel).",
+     "corrected": "On guidance, Alphabet's annual capital spending will nearly quadruple between 2024 and 2026 (Figure 7, left panel).",
+     "reason": "The 2026 figure is guidance ($195-205B), not an actual. Spending has not yet quadrupled; 52.5 to 195-205 is 3.7-3.9x."
+    },
+    {
+     "original": "Figure 7 caption: '...Neon sits on the efficient frontier but GPT-6.3 Astra sits beside it.'",
+     "corrected": "'...Neon at high effort sits on the efficient frontier, but GPT-6.3 Astra (max) scores higher than Neon (xhigh) at a slightly lower cost per task.'",
+     "reason": "In the fig07 data, Neon xhigh ($6.44, 61) is dominated by Astra ($6.13, 64). Only Neon high ($3.74, 60) is on the frontier."
+    },
+    {
+     "original": "Amazon about $220B and Meta $135\u2013145B [S0758] [[disputed]]",
+     "corrected": "Amazon about $220B and Meta $135\u2013145B, both from a secondary aggregator [S0758] [[vendor claim]]",
+     "reason": "No conflicting values exist for Amazon or Meta. Only Microsoft is disputed (DATA_GAPS #46). Dossier 10 classifies these as vendor_claim (secondary)."
+    },
+    {
+     "original": "But capex is now growing faster than the Cloud profit it supports.",
+     "corrected": "But capex dollars are rising much faster than the Cloud profit they support: Q3 2026 capex was $27.4B higher than a year earlier, against a $7.5B rise in Cloud operating income [S0586] [[inference]].",
+     "reason": "As written this is false in percentage terms. Q3 Cloud operating income grew about 208% YoY (3.6 to 11.1) against about 114% for capex (24.0 to 51.4). The claim holds only in absolute dollars, so it was restated in dollars from alphabet_quarterly.csv."
+    },
+    {
+     "original": "First-party APIs processed nearly 32B tokens per minute in Q3 2026 [S0153] [[confirmed]].",
+     "corrected": "... [S0153] [[vendor claim]].",
+     "reason": "This is a Google self-reported figure, classified vendor_claim in RC-17, RA-25 and IND-12."
+    },
+    {
+     "original": "Table 7.2 caption: 'AA figures are [[confirmed]] except Neon high ($3.74, [[corroborated]]).'",
+     "corrected": "'AA figures are [[confirmed]] except Neon's index scores and Neon high's $3.74 cost, which are [[corroborated]]... Neon and Carbon costs were measured in November; Neon (xhigh) cost was measured on index v5.0.1, when it scored 61.'",
+     "reason": "In aa_index_snapshots.csv, Neon xhigh 61 and 62 are observed_corroborated, not confirmed. The caption also needed to disclose the version and date mismatch behind the $6.44 vs 62 pairing."
+    },
+    {
+     "original": "where OpenAI, relying mainly on Nvidia and partner capacity, has matched Google.",
+     "corrected": "where OpenAI, relying mainly on Nvidia and partner capacity, has matched or slightly bettered Google at the top effort settings (Table 7.2) [[inference]].",
+     "reason": "Astra scores higher (64 vs 62) and is cheaper per task ($6.13 vs $6.44), so 'matched' understated it. The claim was also untagged."
+    },
+    {
+     "original": "Anthropic's run-rate revenue passed $30B by April 2026 [S0083] [[confirmed]].",
+     "corrected": "Anthropic said its run-rate revenue passed $30B by April 2026 [S0083] [[vendor claim]].",
+     "reason": "This is self-reported by Anthropic (dossier 10 table row 13: vendor_claim). Per the brief, self-reports by Google, OpenAI or Anthropic must be tagged vendor claim."
+    },
+    {
+     "original": "Key takeaway: 'Neon's price-performance is on the efficient frontier ... GPT-6.3 Astra is about 5% cheaper per AA task despite a per-token price 2.7x higher.'",
+     "corrected": "'Neon's price-performance at high effort is on the efficient frontier ... GPT-6.3 Astra (max) is about 5% cheaper per AA task than Neon (xhigh), and scores higher, despite a per-token price 2.7x higher.'",
+     "reason": "Same frontier issue as the figure caption. The effort settings being compared also needed naming."
+    },
+    {
+     "original": "Peer capex figures for Amazon, Meta and Microsoft are from secondary aggregators and are disputed.",
+     "corrected": "Peer capex figures for Amazon, Meta and Microsoft are from secondary aggregators, and Microsoft's figure ($190B vs about $170B) is disputed.",
+     "reason": "Brought into line with the Amazon/Meta tag fix; only Microsoft is disputed in DATA_GAPS."
+    }
+   ],
+   "invalid_citations_fixed": 0,
+   "unresolved": [
+    "The ~3.5 GW figure for Anthropic's 2027 capacity is kept as [[corroborated]] because infrastructure.csv says observed_corroborated. It is in fact CNBC relayed by secondary outlets (ITPro, Quartz/Yahoo), so [[estimate]] could be argued.",
+    "The 'nearly 100 TPU customers' quote is cited to S0641, dated 2026-09-08, yet dossier 10 calls it Q3 2026 remarks (late October). The chapter gives no date, so it is left as is, but the timing is inconsistent.",
+    "Q2 2026 negative FCF (about -$5.9B) is the Q2 reading from dossier 14 / DATA_GAPS #31 and is marked disputed in the text. The key takeaway still says 'negative free cash flow in Q2 and Q3' at high confidence; the Q2 part rests on a disputed reading.",
+    "Fig07 (build/charts.py) plots Neon xhigh at 61 (v5.0.1), while Table 7.2 and the 7.6 text use 62 (v5.0.2). This is disclosed in the caption but not reconciled in the chart. The chart panel title 'Neon is on the efficient frontier \u2014 but so is Astra' is in the image and was not edited.",
+    "The 33x energy-per-prompt figure (INF-18) is background knowledge only and unverified. The chapter already flags it as not re-verified."
+   ],
+   "verdict": "Chapter 7 is broadly accurate after 14 targeted fixes. Every [Sxxxx] citation exists in source_registry.csv and plausibly supports its claim; no citation needed replacing. All arithmetic checks against the canonical CSVs and the scenario model:\n- Capex: $132.0B YTD, implied Q4 $63-73B, intensity about 40% in Q3 vs about 32% in Q1.\n- Pricing and cost: 62.5% / 37.5% / 2.7x per-token gap, about 5% per-task gap, about 2.8x token ratio, 4.1x Fable cost, 4.8 GW average draw.\n- Scenario model: 2027 base-case capex $280B and FCF -$63.4B.\n\nThe corrections were:\n- Two Anthropic/Google self-reports wrongly tagged [[confirmed]], now [[vendor claim]]: 32B tokens/min and Anthropic's $30B run-rate.\n- A false 'capex growing faster than Cloud profit' statement. Cloud operating income grew faster in percentage terms, so it is now restated in dollars.\n- Overstated 'Neon on the efficient frontier'. Neon xhigh is dominated by GPT-6.3 Astra; only Neon high is on the frontier.\n- Capex 'nearly quadrupled' presented as an actual when the 2026 figure is guidance.\n- 'Leases multiple gigawatts' to Anthropic, when the multi-GW deal is from 2027.\n- 'Shipped' TPU generations, when 8th-gen GA is unconfirmed.\n- Model-card lineage: the Neon card defers to Carbon, not Argon.\n- A wrong [[disputed]] tag on Amazon/Meta capex.\n- Missing tags.\n\nNothing in the chapter credits Neon with Alphabet-level or Gemini 4 family achievements, and the only figure stem used is fig07, which is in the manifest. File: /home/user/Australia-Game-/research/gemini-4-neon/report/sections/07-infrastructure.md"
+  }
+ },
+ {
+  "chapter": 8,
+  "file": "08-financial-intelligence.md",
+  "draft": {
+   "summary": "I wrote Chapter 8, \"Financial Intelligence: Alphabet Revenue, Capex and Market Reaction\", to /home/user/Australia-Game-/research/gemini-4-neon/report/sections/08-financial-intelligence.md. It runs about 2,530 words including tables, about 2,280 of them prose. That is a little over the 2,400-word target if the tables are counted. It follows the brief: one H1, numbered sections 8.1 to 8.6, `[S####]` citations, one evidence tag after each claim, and both assigned figures (fig08_alphabet_financials, fig08b_googl_events). I checked the citations by script: all 83 source IDs exist in source_registry.csv, and the two claim IDs used, [IND-10] and [REL-19], exist in the ledger.\n\nWhat the chapter covers:\n- **8.1 Quarterly trajectory.** Table 8.1 covers Q2 2025 to Q3 2026 from the canonical CSV. Cloud margins are my own calculations from reported values: 20.8%, rising to 36.2%. The backlog grows from $106B to $560.8B, and just over 55% of it is expected to be recognised within about 24 months. Crux AI accounts for $16.8B of the backlog as a related party. Search added only $79M over Q2, and management admitted AI Mode monetises less well. Operating margin falls from 36.1% to 34.0% to 31.8%.\n- **8.2 Capex and the Q3 miss.** Capex was $52.5B in 2024 and $91.4B in 2025, and 2026 guidance moved from $175\u2013185B to $195\u2013205B. The raise to $195\u2013205B happened in July, per the dossier 14 correction. Year-to-date capex is about $132B, implying $63\u201373B in Q4. Capex was 1.27x operating income in Q3. Quarterly FCF was +10.1, \u22125.85 and \u22129.07. Q3 EPS was $2.12 against about $3.01\u20133.02. The equity-investment loss is the corrected $8.7B, not the $8.2B \"SpaceX\" figure in dossier 07. Whether revenue missed is disputed.\n- **8.3 Market reaction.** On 29 October the stock fell 12.64% and lost about $517B of market value. Table 8.2 lists the event closes; the latest, 15\u201316 December, is about $262.57\u2013266, a new 52-week low. The section names five confounders: the Anthropic IPO priced on Neon's launch day, the Q3 overhang, a second-hand report of cut TPU shipments, Piper Sandler's ad-survey downgrade, and GPT-6.2 and 6.3 Astra. It states explicitly that no reported period includes Neon and there is no durable re-rating.\n- **8.4 Revenue channels.** API pricing ($3/$15, while Argon and Carbon doubled to $4/$20), subscriptions (350M paid; AI Pro $19.99; AI Ultra $99.99/$199.99; Ultra subscriptions more than doubled per Google, for the whole Gemini 4 family), Cloud, and ads in AI Mode (Neon is available there only to paying subscribers; Hydrogen remains the default).\n- **8.5 Unit economics.** Neon is 62.5% cheaper than Astra per token, but per AA index task it costs $6.44 against Astra's $6.13. That implies Neon uses about 2.8x as many tokens per task (my inference). Neon is about 17% cheaper per task than Carbon, against Google's claimed 32%, and about 4x cheaper than Fable 5.2.\n- **8.6 Competitors.** Table 8.3 compares Alphabet, OpenAI and Anthropic. OpenAI: run-rate disputed at $50\u201370B, valuation $852B, burn forecasts. Anthropic: run-rate about $80\u201381B, H1 revenue $16.29B, IPO valuation of $1.28\u20131.76T. It also notes Alphabet holds Class N shares in Anthropic.",
+   "gaps": [
+    "The GOOGL closes for 19 and 30 November and for 11 December are not in the dataset. Several post-launch closes come from a single low-tier source (heygotrade, JournalArta), and share classes are mixed (GOOG is used for 20 November and 11 December).",
+    "I did not use the pre-Neon market cap of about $3.46T on 16 November. Dossier 14 says it may have been carried over from the 29 October figure, so there is no reliable pre-launch market-cap anchor.",
+    "The canonical CSV lacks consolidated operating margin for Q2 2024, Q4 2024 and Q3 2025, so operating income growth for Q3 2026 against Q3 2025 was not stated.",
+    "Google discloses no API revenue, no AI Pro or Ultra subscriber counts, no revenue per AI Mode query and no serving cost per token. The margin on Neon cannot be assessed, and the 2.8x token-intensity figure is my own inference, assuming similar input/output mixes.",
+    "The size of Alphabet's stake in Anthropic was not found, so the possible Q4 2026 mark-to-market gain from Anthropic's listing is flagged only as an inference.",
+    "OpenAI and Anthropic run-rates are unaudited and defined differently. Anthropic's Q3 revenue ($17B vs $16.8B) and its compute commitments are disputed.",
+    "Whether Jefferies upgraded or reiterated its $400 target is unresolved (claim IND-10).",
+    "No independent source confirms what caused the 20 November drop."
+   ],
+   "word_count": 2529
+  },
+  "check": {
+   "checked_claims": 118,
+   "corrections": [
+    {
+     "original": "about 1.6x [S0003][S0586] [[confirmed]]",
+     "corrected": "about 1.6x [S0003][S0586] [[corroborated]]",
+     "reason": "The Q1 2024 row in alphabet_quarterly.csv is observed_corroborated and comes from a secondary source, so the comparison cannot be tagged confirmed."
+    },
+    {
+     "original": "Management expects just over 55% of it to be recognised ... That implies roughly $308B ... The backlog includes $16.8B from Crux AI",
+     "corrected": "Management expects just over 55% to be recognised ... roughly $310B ... Total RPO includes $16.8B from Crux AI",
+     "reason": "The 10-Q (dossier 07 V6) applies the 55% and the Crux AI $16.8B to total RPO ($567.7B), not to the $560.8B Cloud backlog. The implied amount is about $308-312B, so it is rounded to ~$310B."
+    },
+    {
+     "original": "Diluted EPS was $2.12 ... [S0507][S0626] [[confirmed]]",
+     "corrected": "... [S0586][S0507][S0626] [[confirmed]]",
+     "reason": "The 'confirmed' tag had only secondary sources behind it. Added the primary 8-K (S0586)."
+    },
+    {
+     "original": "Whether Jefferies upgraded or reiterated is unresolved [IND-10].",
+     "corrected": "... [IND-10] [[disputed]].",
+     "reason": "This claim had no evidence tag. Dossier 09 IV notes the sources conflict on upgrade versus reiteration."
+    },
+    {
+     "original": "By 15\u201316 December the stock was at a new 52-week closing low of about $262.57\u2013266. That is about 6% below the launch-day close, about 18% below the pre-results close and about 34% below the May high",
+     "corrected": "By 15 December the stock had set a new 52-week closing low of about $262.57, and it closed at $266.00 on 16 December. That range is about 6\u20137% below ..., about 18\u201319% below ... and about 34\u201335% below the May high",
+     "reason": "$266.00 (16 Dec) is not the 52-week low; only $262.57 (15 Dec) is. Recomputed from stock_events.csv: 262.57/282.44 = -7.0%, 266/282.44 = -5.8%, -19.2%/-18.1% vs $324.89, -34.8%/-33.9% vs $402.62."
+    },
+    {
+     "original": "From 15 December it routes Argon API calls to Carbon, billed at Carbon's rate [REL-19].",
+     "corrected": "From 15 December it routes Gemini API calls to Argon to Carbon, billed at Carbon's rate [S0567][REL-19] [[corroborated]].",
+     "reason": "The claim had no tag and no registry source. REL-19 says the routing applies to Gemini API calls specifically; Agent Platform reportedly still lists Argon. Added the RouterPlus registry source S0567."
+    },
+    {
+     "original": "First-party API throughput reached nearly 32B tokens per minute in Q3 [S0153] [[vendor claim]].",
+     "corrected": "... about 32B tokens per minute in Q3 [S0153] [[vendor claim]]; this is a family-wide figure that predates Neon [[inference]].",
+     "reason": "RC-17 gives ~32B, not 'nearly'. IND-12 says the figure predates Neon and covers the whole Gemini family, so it must not read as Neon-attributable."
+    },
+    {
+     "original": "Alphabet reported 350M paid subscriptions in Q1 2026 ... [[confirmed]]",
+     "corrected": "... [[vendor claim]]",
+     "reason": "This is an unaudited count Google reported itself in CEO remarks, not a figure from the financial statements."
+    },
+    {
+     "original": "Argon launched on 30 September, the last day of Q3, so Q3 Cloud mainly reflects earlier models ... [S0587] [[inference]]",
+     "corrected": "Argon was announced on 30 September, the last day of Q3, initially for a vetted group, and became broadly available only on 13 October [S0159][S0766] [[corroborated]]. Q3 Cloud therefore mainly reflects earlier models ... [S0587] [[inference]]",
+     "reason": "release_timeline.csv and REL-18 show Argon was announced on 30 Sep to vetted cyber defenders only, with general availability on 13 Oct (in Q4). The original wording overstated a Q3 launch."
+    },
+    {
+     "original": "Hydrogen remains the default [S0020] [[corroborated]].",
+     "corrected": "Hydrogen remains the default, and Carbon was reportedly opened to AI Pro in AI Mode at about the same time, so the paid-tier Search upgrade is not Neon-specific [S0020][CMP-24] [[corroborated]].",
+     "reason": "CMP-24 and ADO-15 verification say the AI Mode upgrade is not Neon-specific. Added to avoid crediting Neon with a family-level change."
+    },
+    {
+     "original": "Per token, Neon is 62.5% cheaper than GPT-6.3 Astra and Claude Fable 5.2 ... [S0526][S0541] [[confirmed]]",
+     "corrected": "Per token, Neon ($3/$15) is 62.5% cheaper ... [S0092][S0526][S0541] [[corroborated]]",
+     "reason": "Neon's $3/$15 list price is observed_corroborated, not confirmed (DATA_GAPS #53: the official page showed only a placeholder). Added a Neon pricing source."
+    },
+    {
+     "original": "Neon is therefore about 17% cheaper per task than Carbon. Google claims 32% [[disputed]]. If input/output mixes are similar, the numbers imply Neon uses about 2.8x as many tokens per task as Astra [[inference]].",
+     "corrected": "Added the effort settings (Neon xhigh vs Carbon high; Google's 32% is at high vs an unspecified baseline; AA puts Neon high at ~$3.74) [TEC-21], and flagged that the 2.8x token inference compares Neon xhigh with Astra max and is not like-for-like [STR-08].",
+     "reason": "The DATA_GAPS #5, TEC-21 and STR-08 corrections require naming the effort-setting mismatch. Without it the per-task comparisons mislead."
+    },
+    {
+     "original": "**So what.** Alphabet is the only one of the three that funds frontier AI from operating profit.",
+     "corrected": "**So what.** Alphabet is the only one of the three that funds frontier AI largely from an existing profitable business, even though its FCF turned negative in Q2 and Q3 2026.",
+     "reason": "The original statement sat inside a chapter reporting negative FCF in Q2 and Q3 2026 and YTD FCF of about -$4.8B. Softened so it stays consistent with the chapter's own data."
+    },
+    {
+     "original": "Neon's per-token discount of 62.5% versus Astra largely disappears per task ($6.44 vs $6.13), because Neon uses more tokens per task.",
+     "corrected": "... ($6.44 at xhigh vs $6.13 at max), apparently because Neon uses more tokens per task.",
+     "reason": "Key takeaway updated to match the effort-setting caveat (STR-08). The token explanation is an inference."
+    }
+   ],
+   "invalid_citations_fixed": 0,
+   "unresolved": [
+    "S0463 (MarketScreener/Reuters article on GPT-6.3 Astra) is cited for Piper Sandler's $342 target and 'clear loser' quote. That matches dossier 07 ref [14], but the headline is about Astra, so support is plausible rather than certain. Dossier 07 IV says the Piper Sandler item was not re-checked.",
+    "S0079 (Anthropic Google/Broadcom partnership page, 2026-04-06) is cited for the ~$9B end-2025 Anthropic run-rate. RC-07 lists it as the source, but competitor_economics.csv classifies the $9B as vendor_claim, while the sentence carries a single [[disputed]] tag covering several values.",
+    "Q3 2025 Cloud backlog base of $106B (Q2 2025) is corroborated, not confirmed. The sentence tag [[confirmed]] was kept because the end value ($560.8B) comes from the 10-Q.",
+    "Q1 2026 and Q2 2026 Cloud margins in Table 8.1 (33.0%, 35.5%) are computed from canonical values and differ by 0.1pp from dossier 14's 32.9% and 35.6%. That is a rounding difference only, so they were left unchanged.",
+    "The Q4 2026 results timing ('around early February 2027') rests on RE-22, which is still unverified (forecast). It is not tagged in the bottom-line paragraph or the takeaways.",
+    "The 'Alphabet uniquely self-funds frontier AI' key takeaway (confidence medium-high) is still a judgment call given the negative FCF in Q2 and Q3 2026."
+   ],
+   "verdict": "The chapter is largely accurate against the canonical dataset. I re-derived every Table 8.1 value, ratio, Cloud margin, capex share, YTD FCF and stock percentage from alphabet_quarterly.csv, alphabet_capex_annual.csv and stock_events.csv, and checked them against dossiers 07 and 14 and DATA_GAPS. All 66 [Sxxxx] IDs exist in source_registry.csv. Both figure stems (fig08_alphabet_financials, fig08b_googl_events) are on the manifest, and there is exactly one H1. I found no fabricated numbers or quotes: the AI Mode quote is confirmed in dossiers 05 and 08, and the Jefferies, Piper Sandler, Barron's, Nasdaq -2.2% and Class N items all trace to dossiers.\n\nI made 14 edits to /home/user/Australia-Game-/research/gemini-4-neon/report/sections/08-financial-intelligence.md:\n- **Misattribution and wrong tags:** retagged the 350M subscriptions as [[vendor claim]], the Neon-vs-$8/$40 comparison and the revenue-growth line as [[corroborated]], and added primary or registry sources (S0586, S0092, S0567).\n- **Missing tags:** tagged the untagged Jefferies upgrade-or-reiterate point [[disputed]] and the Argon routing line [[corroborated]].\n- **Range fix:** the 52-week low is $262.57 on 15 Dec, not $262.57\u2013266. Percentages are now 6\u20137%, 18\u201319% and 34\u201335%.\n- **RPO wording:** the 55%-in-24-months figure and the Crux AI $16.8B apply to total RPO, not the Cloud backlog.\n- **Argon timing:** Argon was announced on 30 Sep to a vetted group and became broadly available on 13 Oct, not launched on 30 Sep.\n- **Neon vs Gemini 4 family:** marked 32B tokens/min as family-wide and pre-Neon, and noted Carbon also reached AI Mode at the same time.\n- **Per-task costs:** added the effort-setting caveats (xhigh vs high vs max, TEC-21 and STR-08).\n- **Self-funding claim:** softened it to fit the negative FCF.\n\nThe main remaining weakness is post-launch share-price data, which rests on sparse, single-source sites, and the chapter already discloses this."
+  }
+ },
+ {
+  "chapter": 9,
+  "file": "09-strategic-positioning.md",
+  "draft": {
+   "summary": "I wrote Chapter 9 to /home/user/Australia-Game-/research/gemini-4-neon/report/sections/09-strategic-positioning.md. It is about 2,400 words, the top of the 1,800\u20132,400 target, and follows the brief's conventions: one H1, `[S####]` and claim-ID citations, one evidence tag per claim, and the two assigned figures in `{{fig:...}}` syntax. A script check confirmed all 83 source IDs exist in source_registry.csv and every claim ID (STR-X08, STR-25, CMP-08, STR-13, IND-10) exists in the ledger.\n\n**Verdict.** Google has a structural advantage that goes beyond model intelligence: owned compute, distribution it does not have to pay for, and Cloud and TPU revenue that it earns whichever lab wins. That advantage predates Neon and is not yet economically decisive. Three things limit it:\n- By mid-December Google is a co-equal third on independent rankings, with frontier leads lasting only weeks.\n- Only 5% of organisations rely most on Gemini for coding, against 58% for Claude.\n- Free cash flow was negative in Q2 and Q3 2026, and Google leases its hardware advantage to Anthropic, Meta and possibly OpenAI.\n\nThe chapter rates confidence medium-high on the structural position and medium on whether it converts into economic advantage.\n\n**Structure:**\n- 9.1 Structural advantages: TPUs and capex, measured cost per task, distribution, Cloud, DeepMind research, agents and developer tools, multimodality.\n- 9.2 Weaknesses: short-lived frontier leads, enterprise coding share, Search cannibalisation by AI Mode, the 3.5 Pro delay and August leadership change, regulation (Mehta remedies and cross-appeals, the 2 Sep 2026 ad-tech ruling with no AdX sale, the \u20ac890M DMA fine, the EU probe into AI Overviews and AI Mode), and supplying Anthropic with TPUs.\n- 9.3 Figure 9 plus short profiles of OpenAI, Anthropic, Microsoft, Amazon, Meta and Apple, and Table 9.1 giving evidence for all 42 value-chain scores.\n- 9.4 Figure 10 and Table 9.2 giving evidence for all 21 positioning scores.\n- 9.5 Bull and bear views: the Jefferies 30 Nov Buy with a $400 target against post-Q3 target cuts by at least ten firms, the \u221212.6% day on 29 Oct, and the stock about 34% below its record.\n- 9.6 The final verdict, followed by Key takeaways and Evidence limitations.\n\nThe chapter states in the figure captions, table headers and limitations that all scores are analytical judgements.\n\n**Scores the chapter disputes (none changes the ranking):**\n- **Anthropic custom silicon, 0 should be 1.** Renting more than 1 GW of TPUs counts as \"partnered/rented\" under the legend.\n- **Anthropic cloud platform, 0 should be 1.** It sells through AWS, Google and Azure, the same partnered structure that earns OpenAI a 1.\n- **Anthropic consumer distribution, could be 2.** Sensor Tower estimates about 245M monthly users for Claude.\n- **Google cost per unit of intelligence (5 vs OpenAI 4) is only partly supported.** On Artificial Analysis cost per task, GPT-6.3 Astra ($6.13) matches Neon ($6.44) while scoring higher, so 4\u20135 for both is more defensible.\n\n**Lesser caveats:**\n- OpenAI's data-centre score of 2 is generous, since most Stargate capacity is partner-built and not yet live.\n- Meta's enterprise score could be 1, because a Meta Model API is in preview.\n- Google's enterprise score could be 3 if Cloud backlog were weighted.\n- Google's self-funding score of 4 is right only while free cash flow is negative.\n- Microsoft's scores carry low confidence.",
+   "gaps": [
+    "No Azure, Copilot, AWS Bedrock/Trainium 3, Microsoft Maia or Meta AI usage data was verified. The Microsoft, Amazon and Meta value-chain scores (consumer and enterprise distribution, silicon) rest partly on unverified background knowledge, cited as [STR-25] or flagged low confidence.",
+    "The full content of the Jefferies 30 Nov note was not retrieved. It is unclear whether the $400 target was new or reiterated, and the attribution of the 82% Antigravity figure is in conflict. No post-Neon notes from Morgan Stanley, Goldman or BofA, and no dated December consensus, were found.",
+    "Meta's AI usage and Microsoft's in-house MAI models are not in the evidence base. Microsoft adding Anthropic models rests on background knowledge (STR-25).",
+    "Apple deal value (~$1B/yr) is an unconfirmed press report. Whether Siri Extensions offering Gemini or Claude shipped is disputed.",
+    "No Google statement on cost per token after 2025 exists. The 78% serving-cost cut is a 2025 vendor claim, so Google's 'cost per unit of intelligence' 5 rests on structure rather than measured 2026 cost.",
+    "Competitor financials are disputed or unaudited: OpenAI's run-rate is $50B vs $70B, Anthropic's first-day market cap is $1.28\u20131.76T, and its compute commitments range from $265.6B to more than $600B.",
+    "The VentureBeat coding survey (58/20/5) is a single survey whose window largely predates Neon. No enterprise-share data after Neon exists.",
+    "Appeals in both US cases are pending. Entry of the ad-tech final judgment, any appeal of the DMA fine and any decision in the EU AI-content probe were not found. The \u20ac2.95B EU ad-tech fine (2025) is background knowledge only and was left out of the chapter.",
+    "DeepMind 2026 evidence is mixed: a single-source report says the AlphaFold team was disbanded. No Genie 4 or 2026 IMO result was found, and METR has not evaluated any Gemini model."
+   ],
+   "word_count": 2397
+  },
+  "check": {
+   "checked_claims": 88,
+   "corrections": [
+    {
+     "original": "Google is the only AI company that owns every layer of the stack at scale",
+     "corrected": "owns nearly every layer of the stack at scale",
+     "reason": "Google's own score for enterprise distribution is 2 (owned/emerging), so it is not at scale on every layer. This also matches the Figure 9 caption, which says six of seven layers."
+    },
+    {
+     "original": "GPT-6.3 Astra does the same run for $6.13 with a score of 64 [S0103] [[confirmed]].",
+     "corrected": "GPT-6.3 Astra (max) ... The settings differ (Astra max vs Neon xhigh), so the comparison is indicative, not like-for-like [STR-08] [[inference]].",
+     "reason": "The STR-08 verifier correction says the Astra cost comparison is not like-for-like because the effort settings differ."
+    },
+    {
+     "original": "AI Overviews (2.5B+) and AI Mode (1B+) bring Gemini models into Search [S0235][S0260] [[vendor claim]].",
+     "corrected": "Added 'both as of May 2026' and 'All three figures predate Neon.'",
+     "reason": "adoption.csv dates both figures to May 2026 (I/O). The added note keeps these Gemini-family and Alphabet metrics from being read as Neon effects."
+    },
+    {
+     "original": "The backlog includes a $16.8B related-party agreement [STR-X08].",
+     "corrected": "The 10-Q shows that remaining performance obligations include a $16.8B agreement with Crux AI, a related-party equity-method joint venture ... [S0587][STR-X08] [[confirmed]].",
+     "reason": "The claim had no evidence tag and no registry source. The figure comes from the 10-Q (S0587), and dossier 07 places it in total RPO ($567.7B)."
+    },
+    {
+     "original": "Google DeepMind won the 2024 Nobel Prize in Chemistry for AlphaFold [S0501] ... [[corroborated]]",
+     "corrected": "DeepMind's Demis Hassabis and John Jumper shared the 2024 Nobel Prize in Chemistry for AlphaFold [S0501] [[confirmed]], and DeepMind open-sourced AlphaGenome ... [[corroborated]]",
+     "reason": "The Nobel was awarded to individuals, not to the company. The two claims needed separate tags: nobelprize.org is a primary source."
+    },
+    {
+     "original": "Neon is the default Orchestrator model in Antigravity [S0085]. On 9 Dec Google rolled out the Gemini agent and \"minis\" across Workspace",
+     "corrected": "Antigravity added an \"Orchestrator (Neon)\" mode, in which Neon plans and Hydrogen executes [S0085] [[confirmed]]. On 9 Dec Google began a phased rollout of the Gemini agent (running on Neon) and \"minis\" across Workspace and Gemini Enterprise",
+     "reason": "No dossier says Neon is the 'default'. ECO-07 and ECO-X02 describe an Orchestrator (Neon) mode with Neon as planner and Hydrogen as executor. The original sentence had no tag. The rollout was phased, and minis were in preview."
+    },
+    {
+     "original": "Pichai reports Antigravity daily users up 60%+ and AI Ultra subscriptions more than doubled since Gemini 4 launched, with no baselines given",
+     "corrected": "...; these are family-level, not Neon-specific, metrics",
+     "reason": "STR-09 and STR-32 say these are Gemini 4 family metrics. Rule (c): they must not be attributed to Neon."
+    },
+    {
+     "original": "Management partly blamed \"low-monetization AI Mode\" [S0581][S0189] [[confirmed]]. Neon is a paid opt-in in AI Mode, so it neither causes nor fixes this",
+     "corrected": "[[corroborated]]. The quarter predates Neon, and Neon is a paid opt-in in AI Mode (the default is Hydrogen), so ...",
+     "reason": "Both sources are secondary (SEJ, California Today), so the tag should be corroborated, not confirmed. The added note makes clear that Q3 predates Neon."
+    },
+    {
+     "original": "SemiAnalysis said 3.5 Pro was cancelled. Google called that analysis \"superficial\"",
+     "corrected": "On 11 Aug SemiAnalysis said 3.5 Pro had been \"silently cancelled\". Google's Logan Kilpatrick called that analysis \"superficial\", and Google said the model remained in testing",
+     "reason": "RB-05 dates the report to 11 Aug, attributes the quote to Kilpatrick, and gives Google's 'still in testing' position."
+    },
+    {
+     "original": "Judge Brinkema refused to order an AdX divestiture and imposed six-year behavioural remedies worldwide",
+     "corrected": "...ordered behavioural remedies, to run six years and apply worldwide; entry of the final judgment was not found by mid-December",
+     "reason": "RB-10 and RB-11 say the six-year worldwide term is set out in the opinion for a final judgment, and entry of that judgment was not found."
+    },
+    {
+     "original": "GPT-6.3 Astra is #1 on ECI and Arena text, and ChatGPT has about 1.2B weekly users [S0302][S0359] [[vendor claim]]",
+     "corrected": "GPT-6.3 Astra is #1 on ECI and Arena text [S0302][S0099] [[confirmed]], and ChatGPT has about 1.2B weekly users [S0359] [[vendor claim]]",
+     "reason": "The independent benchmark ranks were wrongly tagged as a vendor claim. The Arena #1 rank had no source; S0099 added."
+    },
+    {
+     "original": "Stargate plans about 7 GW [S0525], but",
+     "corrected": "Stargate plans about 7 GW [S0525] [[vendor claim]], but",
+     "reason": "competitor_economics.csv marks the 7 GW figure as vendor_claim, and it had no tag of its own."
+    },
+    {
+     "original": "It listed on 19 Nov 2026, one day after Neon, at $83 per share.",
+     "corrected": "It priced at $83 per share on 18 Nov 2026, the day Neon launched, and began trading on 19 Nov, closing its first day at $97.17 ... No source ties the two events.",
+     "reason": "stock_events.csv and RC-09 show the IPO priced on 11-18, the day Neon launched, with first trading on 11-19. RC-09 also notes that no source links the two events."
+    },
+    {
+     "original": "has added Anthropic models to its products [STR-25] [[inference]]",
+     "corrected": "has also invested in Anthropic [S0084] [[confirmed]]. Reports that it offers Anthropic models in Copilot rest on background knowledge and were not verified [STR-25].",
+     "reason": "STR-25 is unverified background knowledge, so it was mis-tagged as inference. The Microsoft investment in Anthropic is supported by S0084 and RC-11."
+    },
+    {
+     "original": "Muse Wonder scores 44 on AA (52 in launch coverage) [S0656][S0030] [[disputed]]",
+     "corrected": "scores 44 on AA's current page (52 on the earlier v4.3.2 index at launch) [S0111][S0656] [[disputed]]",
+     "reason": "S0030 is Meta's own announcement and does not support AA scores. S0111, the AA model page, is the right source. aa_index_snapshots.csv shows that 52 was measured on v4.3.2."
+    },
+    {
+     "original": "It runs them on its own Private Cloud Compute, and reviewers rate them \"well behind the current frontier\" [S0460] [[corroborated]]",
+     "corrected": "It runs them on its own Private Cloud Compute [S0456] [[corroborated]], and MacStories' review rates the new models \"well behind the current frontier\" [S0460] [[estimate]]",
+     "reason": "The quote comes from one reviewer (MacStories, per RB-16), not from several reviewers."
+    },
+    {
+     "original": "Stargate 0.3\u20130.6 GW operating;",
+     "corrected": "Stargate 0.3\u20130.6 GW operating (Apr 2026) [S0303];",
+     "reason": "The figure is Epoch's April 2026 estimate, and no December status exists (dossier 10). Date and source added."
+    },
+    {
+     "original": "ECI: 175 / 172 / 170 [S0103][S0302]",
+     "corrected": "ECI: Astra 175, Fable 172, Neon 170 [S0103][S0302]",
+     "reason": "Unlabelled, the numbers would be read in the column's G/O/A order, which would wrongly give Google 175."
+    },
+    {
+     "original": "AIO 2.5B [S0164][S0359][S0260]",
+     "corrected": "AIO 2.5B [S0164][S0359][S0235]",
+     "reason": "S0260 is the AI Mode 1B source. The AI Overviews 2.5B figure comes from S0235."
+    },
+    {
+     "original": "Anthropic H1 operating loss only $0.69B [S0357]",
+     "corrected": "Anthropic H1 operating loss only $0.69B (net loss ~$80.7B, mostly non-cash) [S0357]",
+     "reason": "Added the net loss from the S-1 (RC-08) for balance. Without it the 'only' framing is misleading."
+    },
+    {
+     "original": "Proactive Investors summarised the note as backing Alphabet's \"Gemini AI momentum\" into 2027 [S0552]",
+     "corrected": "A Proactive Investors headline said Alphabet \"could shine in 2027 as Jefferies backs Gemini AI momentum\"; only the headline was retrieved [S0552]",
+     "reason": "RB-31 says only the headline was retrieved. The original paraphrase implied that the note's content was known."
+    },
+    {
+     "original": "(VentureBeat, whose window largely predates Neon)",
+     "corrected": "(VentureBeat, whose 5\u201330 Nov window is roughly half pre-Neon)",
+     "reason": "Dossier 04 gives the survey window as 5\u201330 Nov. Neon launched on 18 Nov, so only about half the window predates it."
+    },
+    {
+     "original": "**So what:** every weakness sits in the model and monetisation layers, not in the infrastructure layers.",
+     "corrected": "almost every weakness sits in the model, distribution-rules and monetisation layers ... The exception, leasing TPUs to Anthropic, is a side effect of infrastructure strength ... [[inference]]",
+     "reason": "The section's own 'Arming Anthropic' item is an infrastructure-layer weakness, and regulation affects distribution, so 'every weakness' contradicted the text. The original also had no tag."
+    }
+   ],
+   "invalid_citations_fixed": 5,
+   "unresolved": [
+    "Line 8: the [[confirmed]] tag on Neon's AA $6.44 was kept, but pricing.csv marks that cell observed_corroborated. AA is the primary measurer of its own index.",
+    "Table 9.1, Meta row: MTIA, Nvidia and AMD sourcing, and the Microsoft Maia and Copilot points, rest on background knowledge. The 'Our view' column already says so for Microsoft and Amazon, but not explicitly for Meta's MTIA.",
+    "Key takeaway 1 says the stack was 'built over 2016\u20132025' (TPU v1 in 2016). This is background knowledge with no registry source; left as stated.",
+    "Jefferies: whether the $400 target was new or reiterated is still unresolved (IND-10). The chapter already flags this.",
+    "Discovery Loop: Dean founded it and Vinyals co-founded it. Ghemawat and Le 'joined', per RB-03. 'Left to found' was kept as a close-enough summary."
+   ],
+   "verdict": "Chapter 9 of /home/user/Australia-Game-/research/gemini-4-neon/report/sections/09-strategic-positioning.md is broadly accurate after fixes. Every [Sxxxx] ID and claim ID exists in the registry and ledger, the figure stems (fig09, fig10) are in the manifest, there is one H1, and all evidence tags are valid. Every number checked against the canonical CSVs matches: AA 61\u201362/64/65, $6.44/$6.13/$26.54, ECI 170/175, Arena 1511/1549, Cloud $30.7B/$11.1B/$560.8B, Search $63.35B, capex $195\u2013205B, FCF \u2212$9.07B, GOOGL \u221212.6%, the $402.62 record and the ~34% drawdown, VentureBeat 58/20/5, the Anthropic figures, OpenAI burn, and the broker target cuts. I made 23 edits for: a fabricated 'default Orchestrator' claim; a Nobel misattribution; a wrong IPO date framing; mis-tagged vendor, confirmed and inference claims; Gemini-family metrics that read as Neon-specific; five wrong or missing citations (S0260\u2192S0235, S0030\u2192S0111, plus S0099, S0303, S0084 and S0587 added); an ambiguous ECI ordering in Table 9.2; and an overstated 'so what' line."
+  }
+ },
+ {
+  "chapter": 10,
+  "file": "10-economics-of-intelligence.md",
+  "draft": {
+   "summary": "I wrote Chapter 10, \"Economics of Intelligence\", at /home/user/Australia-Game-/research/gemini-4-neon/report/sections/10-economics-of-intelligence.md. It runs to about 3,060 words with citations and tables, or about 2,400 words of prose outside the tables. That is over the 2,000\u20132,600 target because it has four tables.\n\nIt follows the brief: one H1, `[S####]` IDs that all exist in the registry plus one ledger ID (`[RC-06]`), the seven allowed evidence tags, and a `{{fig:fig09_ai_value_chain|...}}` line. It ends with \"Key takeaways\" and \"Evidence limitations\".\n\nStructure:\n- **Opening bottom line** with a stated confidence level.\n- **10.1 Definitions.** A table defining each of the six dimensions and the proxies used for it, with \"Time Sovereignty\" defined as control over one's own shipping and investment timeline. It also states the three hypotheses: the Capture Gap, the Supernova Paradox, and whether vertical integration helps Google capture more value.\n- **10.2 Value chain.** Built around Figure 9. Margin sits at the two ends of the chain:\n  - Cloud and compute: $11.1B operating income in Q3, a 36.2% margin, and TPU capacity sold to Anthropic.\n  - The ad engine: Google Services earned $39.16B of segment operating income, so Cloud is about 22% of segment profit.\n  - The model layer is the squeezed middle. Anthropic's H1 operating loss was only about $0.69B, while OpenAI is forecast to burn about $25B in 2026 and $57B in 2027.\n  - I flag one disagreement with the Figure 9 scores: Google's top \"monetisation engine\" score overstates how well it monetises AI-native surfaces.\n- **10.3 Capture Gap: supported, but split.**\n  - The gap is wide in consumer Search. Management admitted AI Mode earns less, Search grew 12% with only $79M added over Q2, paid clicks grew 8%, and click-through studies show steep declines.\n  - It is narrower in the paid API, where Google is raising prices rather than cutting them. Argon and Carbon went to $4/$20 on 1 December, Hydrogen's input price is three times Gemini 3 Flash's, and Neon has no free tier.\n  - The price compression comes from the market around Google: open-weight models handle about 78% of OpenRouter tokens.\n- **10.4 Supernova Paradox: supported in the near term, not a structural trap.** Of the three channels, cannibalisation is real but not attributable to Neon, token commoditisation is mixed, and capex absorbing cash is strongly supported.\n  - The scenario table shows the paradox inside the model. The accelerated (most successful) case has the most negative cumulative 2026\u20132030 FCF (\u2212$93B), and its 2030 FCF is barely above base ($52B vs $51B).\n  - Incremental revenue per capex dollar is 0.29, 0.38 and 0.43 across the three scenarios. I added illustrative simple-payback figures of about 10.7, 7.0 and 5.7 years, which are my own calculation (labelled inference).\n  - FCF turns positive by 2029 in all scenarios, so the paradox behaves like a J-curve. In the sensitivity analysis, capex and Cloud growth move 2030 FCF far more than Search growth.\n- **10.5 Scorecard.** A table scoring Google High, Medium or Low on each dimension, with evidence and whether the effect is Neon-specific. A second table compares Google, OpenAI and Anthropic on all six. It notes that Anthropic's ~$80.7B H1 net loss is mostly non-cash revaluation.\n- **10.6 Vertical integration: partially supported.** It improves retention, through self-funding, earning from rivals' compute and holding Anthropic equity. It does not improve capture per unit of intelligence: the one-day OpenRouter lead, Claude at 58% vs Gemini at 5% in enterprise coding, and Workspace now hosting rival models all point the same way. The cost is that Alphabet carries the capex itself.\n- **10.7 Conclusion.** Google is achieving technological advancement and financial returns one after the other, not at the same time. The base case reaches both by 2029\u20132030 if three things hold: Cloud converts its backlog, AI Mode monetisation improves, and capex plateaus near $300B. The section lists leading indicators to watch.",
+   "gaps": [
+    "Google discloses no AI-specific revenue, API revenue, serving cost per token, AI Mode revenue per query, or AI Pro/Ultra subscriber counts, so capture and retention are inferred from segment data and list prices.",
+    "No source quantifies the consumer surplus at the heart of the Capture Gap. Click-through-reduction figures (40-58%, Pew 8% vs 15%) are third-party estimates with differing methods, and the ledger marks ECO-24 unverified.",
+    "No reported quarter includes Neon, so every Neon-specific economic effect is inference until Q4 2026 results (expected ~early Feb 2027).",
+    "The scenario-model outputs (0.29/0.38/0.43, cumulative FCF, sensitivity) are the report's own forecasts with no source ID. They are cited by file path and tagged forecast/inference. The simple-payback figures are my own derived illustration, not a model output.",
+    "No Nvidia or merchant-silicon margin data and no TPU revenue figure exist in the evidence base, so the silicon layer of the value chain cannot be quantified.",
+    "OpenAI's run-rate ($50-70B) and Anthropic's compute commitments ($265.6B vs $417B) are disputed. Anthropic's ~$80-81B run-rate is a Sacra estimate. OpenAI's burn and FCF figures are press-reported internal forecasts.",
+    "Some supporting claims rest on ledger items marked unverified in the original verification pass, though they are corroborated by multiple outlets or first-party posts: the Hydrogen free tier (REL-21) and Workspace hosting Anthropic/OpenAI models (STR-13/ECO-11).",
+    "Chapter length is about 3,060 words including tables and citations (about 2,400 words of prose outside tables), above the 2,000-2,600 target."
+   ],
+   "word_count": 3064
+  },
+  "check": {
+   "checked_claims": 88,
+   "corrections": [
+    {
+     "original": "The cost of running AA's index is $6.44 for Neon and $26.54 for Fable [S0109][S0103] [[confirmed]].",
+     "corrected": "AA's cost per Intelligence Index task is $6.44 for Neon (xhigh) and $26.54 for Fable (max) [S0102][S0103] [[confirmed]].",
+     "reason": "benchmarks.csv and pricing.csv record these as USD per Intelligence Index task, not the cost of a full index run. The $6.44 figure comes from the AA Neon launch article (S0102), not from the model page (S0109) or the Astra article (S0103)."
+    },
+    {
+     "original": "Neon scores 61\u201362 against 64 for Astra and 65 for Fable [S0109][S0103] [[confirmed]]",
+     "corrected": "Neon scores 61\u201362 (61 at launch on v5.0.1, 62 on v5.0.2) against 64 for Astra and 65 for Fable [S0102][S0109][S0103] [[confirmed]]",
+     "reason": "Added the source for the score of 61 (S0102). Also stated the index-version drift that DATA_GAPS #1 records."
+    },
+    {
+     "original": "Per task, Neon's revenue is close to Astra's ($6.44 vs $6.13) because Neon uses more tokens [S0103] [[disputed]]",
+     "corrected": "Per AA task, Neon's revenue is close to Astra's ($6.44 vs $6.13) despite the lower token price, because Neon uses more tokens [S0102][S0103] [[disputed]]",
+     "reason": "The Neon $/task figure needed its source (S0102)."
+    },
+    {
+     "original": "It also spent about $9B on compute and infrastructure, mostly paid to cloud suppliers [S0357] [[corroborated]].",
+     "corrected": "It also spent about $9B on compute and infrastructure [S0357] [[corroborated]], much of it bought from cloud suppliers such as AWS and Google [S0083] [[inference]].",
+     "reason": "The source gives only the ~$9B. 'Mostly paid to cloud suppliers' is not in S0357, so that part is now tagged as an inference."
+    },
+    {
+     "original": "Google reports 1B+ Gemini app MAU [S0153] (also '1B+ app MAU' in Table 10.3)",
+     "corrected": "about 1B Gemini app MAU / ~1B app MAU",
+     "reason": "adoption.csv records 1,000M for 2026-10-28 with no 'more than' qualifier."
+    },
+    {
+     "original": "~32B API tokens/min in Q3",
+     "corrected": "nearly 32B API tokens/min in Q3",
+     "reason": "The dataset unit is 'nearly' 32B."
+    },
+    {
+     "original": "Ultra subs \"more than doubled\", no baseline [S0019][S0512] [[vendor claim]] | Marginal: AI Pro upsell",
+     "corrected": "Ultra subs \"more than doubled\" since the Gemini 4 launch, no baseline ... | Marginal: AI Pro upsell; the Ultra claim is Gemini 4 family-level",
+     "reason": "Dossiers 05 and 09 attribute the Ultra doubling to the Gemini 4 launch broadly, not to Neon."
+    },
+    {
+     "original": "Carbon's AA #1 lasted ~11 days [S0101] [[corroborated]]; the 3.5 Pro delay shows imperfect control of its own cadence",
+     "corrected": "Carbon's AA #1 lasted ~11 days [S0101][STR-07] [[corroborated]]; the reported 3.5 Pro delay [S0209][S0125] [[corroborated]] shows ...",
+     "reason": "The duration is not stated in S0101 alone, so STR-07 was added. The 3.5 Pro delay claim had no citation; added CNBC and Barchart from the registry."
+    },
+    {
+     "original": "revenue-share payments to Microsoft through 2030 [RC-06]",
+     "corrected": "revenue-share payments to Microsoft through 2030, subject to a cap [S0527][S0719] [[confirmed]]",
+     "reason": "Registry sources exist: OpenAI's next-phase post and The Register, 2026-04-27. Also added the cap and the missing evidence tag, per dossier 12."
+    },
+    {
+     "original": "Broadcom filing ties extra capacity to commercial performance [S0079] [[confirmed]]",
+     "corrected": "Broadcom's filing, as reported, ties extra capacity to commercial performance [S0326][RC-11] [[corroborated]]",
+     "reason": "S0079 is Anthropic's own announcement, not the Broadcom filing. Dossier 12 sources the filing detail to secondary reports (Quartz/Yahoo S0326, Bloomberg), so 'confirmed' was too strong."
+    },
+    {
+     "original": "~$1.4T commitments [S0349] [[estimate]]",
+     "corrected": "~$1.4T commitments over ~8 years (Nov 2025 report) [S0349] [[estimate]]",
+     "reason": "Added the horizon and date stated in competitor_economics.csv and release_timeline.csv, so the figure is not read as a current number."
+    },
+    {
+     "original": "compute paid to AWS and Google [S0357] [[corroborated]]",
+     "corrected": "compute bought mainly from AWS and Google [S0357][S0083] [[corroborated]]",
+     "reason": "The supplier attribution (AWS as primary cloud, Google TPUs) comes from Anthropic's 6 Apr post (RC-11), not from the S-1 relay."
+    },
+    {
+     "original": "Developers' marginal spend shifted to Google for a single day on OpenRouter (29 November)",
+     "corrected": "Google's daily OpenRouter spend passed Anthropic's for a single day (29 November)",
+     "reason": "The data (openrouter.csv, 2026-11-29 flag) only shows Google ahead of Anthropic in daily spend. 'Marginal spend shifted' overstated it."
+    },
+    {
+     "original": "Workspace agent platform now lets admins add Anthropic and OpenAI models [S0154][S0779] [[vendor claim]]",
+     "corrected": "[S0214][S0779] [[corroborated]]",
+     "reason": "Dossier 05 (ECO-12) sources the model-choice detail to Computerworld (S0214). It is a reported product fact, not a self-reported metric."
+    },
+    {
+     "original": "near-frontier capability at the lowest price per token. ... operating margin dropped from 36.1% to 31.8%",
+     "corrected": "near-frontier capability at a per-token price 62.5% below the two frontier leaders. ... operating margin dropped from 36.1% in Q1 2026 to 31.8% in Q3",
+     "reason": "'Lowest price per token' is not supported: GPT-6.2 Sol ($2/$10, AA 57) and others are cheaper. Also added the quarter labels for the margin comparison."
+    },
+    {
+     "original": "Table 10.4 missing evidence tags (Astra AA 64, Fable AA 65, TPU capacity from 2027, IPO capital)",
+     "corrected": "Added [[confirmed]] / [[corroborated]] tags",
+     "reason": "Convention 3 requires a tag on every material claim."
+    }
+   ],
+   "invalid_citations_fixed": 5,
+   "unresolved": [
+    "The 40-58% AI Overviews click-through reduction range blends Ahrefs (58%, position 1) and a meta-analysis (about 40%, median 43.3%). Its causal attribution is disputed (ECO-24, unverified in the ledger). It is kept as [[estimate]].",
+    "The claim that query growth was the 'highest in five years' is cited to S0586 (8-K) per dossier 07 ref [1]. I could not confirm whether the press release or only the call contains it. S0547 (PPC Land) would be an alternative source.",
+    "Carbon's ~11-day AA #1 run rests on STR-07, which the ledger marks unverified. It is consistent with the AA snapshots: Carbon #1 on 2026-10-28, Fable 5.2 #1 on 2026-11-09.",
+    "The Figure 9 scores are analyst assessments from the brief. The chapter already flags its disagreement on the monetisation-engine score."
+   ],
+   "verdict": "The chapter is largely accurate. All Alphabet quarterly figures checked against alphabet_quarterly.csv and dossiers 07/14: Cloud $30.7B / $11.1B, margin 23.7% to 36.2%, Services OI $39.16B, Search $63.35B, OI $40.58B / 31.8%, capex $51.4B, backlog $560.8B, FCF -$5.85B / -$9.07B. So did the pricing (pricing.csv), the scenario Table 10.2 and the sensitivity figures (recomputed from models/scenario_outputs.json; the payback values reproduce at 10.7, 7.0 and 5.7 years), and the competitor economics (competitor_economics.csv). I fixed 16 issues in /home/user/Australia-Game-/research/gemini-4-neon/report/sections/10-economics-of-intelligence.md. The largest was mislabelling AA cost per task as the cost of running the index. The others were wrong or unsupported citations (S0079 for the Broadcom filing, [RC-06] where registry sources exist, the missing S0102), overstated wording (1B+ MAU, 'lowest price per token', 'marginal spend shifted'), a family-level Ultra-subscriber claim not flagged as Gemini 4-wide, an uncited 3.5 Pro delay, an inference ('mostly paid to cloud suppliers') tagged as corroborated, and missing evidence tags. All [Sxxxx] IDs and claim IDs now resolve in the registry or the ledger, and the only figure stem (fig09_ai_value_chain) is in the manifest."
+  }
+ },
+ {
+  "chapter": 11,
+  "file": "11-industry-impact.md",
+  "draft": {
+   "summary": "I wrote Chapter 11 to /home/user/Australia-Game-/research/gemini-4-neon/report/sections/11-industry-impact.md. It is about 1,785 words before the closing sections and about 2,060 in total, so it runs slightly over the 1,800 target. The counts include the citation tags and two tables. It follows the brief's format: one H1, `[S####]` source IDs or ledger claim IDs, one evidence tag per material claim, and Key takeaways and Evidence limitations at the end. It has no figures of its own; it refers to Figure 2 (chapter 2) and Figure 13 (chapter 5) by name. A script check confirmed that every S-ID exists in the source registry and every claim ID exists in the ledger.\n\nWhat each section covers:\n- **11.1 OpenAI.** GPT-6.3 Astra arrived 23 days after Neon and 24 days after GPT-6.2, which launched the day before Neon. Its price stayed at $8/$40. The press framed it as a comeback, and Reuters framed it as keeping pace with Anthropic. OpenAI's launch table names Neon. No evidence shows Astra was pulled forward because of Neon. The section treats the \"code red\" story as a conflation risk: the documented one is December 2025, and the 2025 and 2026 dates match exactly (18 Nov, 11 Dec).\n- **11.2 Anthropic.** No visible response to Neon was found; an unverified lead says Amodei delayed pretraining of the next Claude model. Anthropic had little reason to react, given its coding lead and stable OpenRouter share. Its IPO priced on Neon's launch day ($83, opened $111.50, closed $97.17), which confounds any reading of market attention in Neon's first week.\n- **11.3 Prices (Table 11.1).** No competitor cut prices after Neon. Google raised Argon and Carbon from $2/$10 to $4/$20 on 1 December. That increase is what made Neon 25% cheaper than Carbon; at launch it was 50% more expensive. Argon API calls route to Carbon from 15 December. Cost per unit of intelligence still fell through new models, not price cuts: Fable 5.2 scores 65 at $26.54 per task, against Astra at 64 for $6.13.\n- **11.4 Market expectations.** Covers the Jefferies note (Buy, $400 target; whether it was an upgrade or a reiteration is unresolved), its unclear 82% figure, and its 2027 Cloud forecast. Post-Q3 target cuts set the backdrop, and the rebound had fully reversed by mid-December. OpenAI's reported $1.42T derivatives-implied valuation is set against its last priced round of $852B.\n- **11.5 Developer migration (Table 11.2).** For each signal (OpenRouter, T3 Code, Copilot, VentureBeat), the table states what it shows and what it cannot show. It also notes friction from Gemini-specific API behaviour.\n- **11.6 Shape of competition.** Each lab updates its frontier every 3\u20138 weeks. Capability is a three-lab race: Fable 65, Astra 64, Neon 62, with the next models at roughly 44\u201352. Usage is a separate market, where open-weight models carried an estimated 78% of OpenRouter tokens versus 31% a year earlier. Speculation is listed separately and labelled as forecast.\n\nTo keep this chapter from repeating others, it points to chapter 4 for benchmark detail, chapter 5 for adoption detail, and chapter 8 for the stock path.",
+   "gaps": [
+    "No primary or credible reporting on OpenAI's internal timing decisions; the 'Astra not accelerated' and 'no 2026 code red' conclusions rest on absence of evidence from budget-limited searches.",
+    "Anthropic response: only a single-source, URL-less lead (Amodei pretraining delay Nov->Jan, RC-13); the 'Opus 5.6' rumour is unverified.",
+    "The Jefferies note was seen only via secondary summaries: whether it upgraded or reiterated is unresolved, the 82% Antigravity figure conflicts with Pichai's post, and the 2027 Cloud-doubling call is unverified.",
+    "OpenAI's launch-table figures (7 of 9 wins, the 2.6x cost comparison, the 29.3%/17.4% safety stat) are single-relay estimates or vendor claims that were not re-found.",
+    "OpenRouter December coding-spend share (11.9%) is unverified and was omitted from the canonical data; the 78% open-weight share is a single-outlet estimate; the window for DeepSeek's 84.6T tokens is disputed and the 66% top-10 figure is undated.",
+    "No post-Neon enterprise survey, no Copilot or Cursor usage disclosure (Cursor support is secondary-only), and no competitor price list after 11 Dec.",
+    "Nvidia, Microsoft and Broadcom share moves around Neon's launch and any TPU-versus-GPU rotation were never researched.",
+    "AA cost-per-task comparisons mix index versions and effort settings, so the price-per-intelligence trend is approximate."
+   ],
+   "word_count": 2063
+  },
+  "check": {
+   "checked_claims": 78,
+   "corrections": [
+    {
+     "original": "The one material price move after launch was Google *raising* its own Argon and Carbon prices.",
+     "corrected": "The one material price move we found after launch was Google *raising* its own Argon and Carbon prices.",
+     "reason": "Dossier 09 says no search was run on competitor price cuts. The claim rests on absence of evidence, so it is now worded that way."
+    },
+    {
+     "original": "Reuters framed it as OpenAI seeking \"to keep pace with Anthropic\" ... [S0463] [[corroborated]]",
+     "corrected": "... [S0463] [[confirmed]]",
+     "reason": "This is one Reuters headline relayed by MarketScreener, so 'corroborated' (2+ independent sources) does not fit. The quote itself is a direct reading of the headline."
+    },
+    {
+     "original": "At least one article dated 12 December 2026 appears to describe the 2025 events [S0411] [[disputed]].",
+     "corrected": "... appears to describe the 2025 events, so its dating is doubtful [S0411] [[inference]].",
+     "reason": "Dossier 09's Independent Verification reclassified IND-23 away from 'disputed'. The doubtful dating is an analyst judgement, not a conflict between two stated values."
+    },
+    {
+     "original": "...from November to January, for security and alignment reasons rather than competitive ones [RC-13] [[estimate]]",
+     "corrected": "...from November to January, reportedly for security and alignment reasons (a single 30 November report; no URL captured) [RC-13] [[estimate]]",
+     "reason": "Dossier 12 supports only 'security and alignment reasons' from a single lead with no URL. 'Rather than competitive ones' was the writer's own addition."
+    },
+    {
+     "original": "Anthropic's weekly OpenRouter spend share stayed in a 42\u201354% band from October onward [S0692]",
+     "corrected": "Anthropic's weekly OpenRouter spend share among the main providers stayed in a 42\u201354% band through October and November [S0692]",
+     "reason": "In openrouter.csv this range is labelled 'Oct-Nov' and 'among top providers'. 'From October onward' implied it held up to the cutoff."
+    },
+    {
+     "original": "No source links the two events [RC-09].",
+     "corrected": "We found no source that links the two events [RC-09] [[inference]].",
+     "reason": "RC-09 does not say this. It is a negative finding from search, so it needs an inference tag (the tag was missing)."
+    },
+    {
+     "original": "No competitor cut list prices between Neon's launch and the cutoff. ... [S0706] [[corroborated]]",
+     "corrected": "We found no competitor list-price cut between Neon's launch and the cutoff, though this rests on absence of evidence: no Anthropic response was found [RC-13], and no xAI or Meta release after October was found [RC-14] [[inference]]. Astra held at $8/$40 ... [S0706] [[corroborated]].",
+     "reason": "This is a claim from absence of evidence (dossier 09 never searched for competitor price cuts), so it cannot be tagged corroborated. Added supporting claim ids."
+    },
+    {
+     "original": "Opus 5.5 still processed ~2.7x Neon's tokens on 1 Dec [S0530]",
+     "corrected": "...~2.7x Neon's tokens in the 24h to 1 Dec [S0530]",
+     "reason": "The data window is the 24h to 1 Dec (1,540B vs 562B in openrouter.csv). Precision fix."
+    },
+    {
+     "original": "Post-Neon change. The survey window mostly predates launch",
+     "corrected": "Post-Neon change. The five surveys ran 5\u201330 November, straddling launch, and results are not split before/after",
+     "reason": "Dossier 04 gives the window as 5\u201330 Nov. Launch on 18 Nov falls roughly mid-window, so 'mostly predates' is false."
+    },
+    {
+     "original": "Each lab updated its frontier every 3\u20138 weeks",
+     "corrected": "Each lab updated its frontier roughly every 3\u201311 weeks (OpenAI's GPT-6 to GPT-6.2 gap was about 10.5 weeks)",
+     "reason": "The verified timeline has GPT-6 Astra on 4 Sep and GPT-6.2 on 17 Nov, a 74-day gap. The single-sourced GPT-6.1 Terra is omitted per DATA_GAPS. CMP-29 (3\u20138 weeks) is unverified and does not fit the canonical dates."
+    },
+    {
+     "original": "On AA in mid-December, the top three are Fable 5.2 (65), GPT-6.3 Astra (64) and Neon (62) [S0103][S0109] [[confirmed]].",
+     "corrected": "On AA in mid-December, the top three labs' best models are Fable 5.2 (65), GPT-6.3 Astra (64) and Neon (62); Neon ties GPT-6.2 Astra at 62, so its rank is #3\u20134 by distinct model [S0103][S0109] [[corroborated]].",
+     "reason": "DATA_GAPS #2 and aa_index_snapshots give Neon's current rank as '3-4 (by distinct model)' because of the tie with GPT-6.2 Astra. Neon's 62 has status observed_corroborated, not confirmed."
+    },
+    {
+     "original": "Muse Wonder at 44\u201352 depending on index version [S0784][S0476][S0656]",
+     "corrected": "... [S0784][S0112][S0111]",
+     "reason": "S0476 (Morph) and S0656 (TechCrunch launch article) are not the sources of the AA scores. The canonical sources are the AA Muse Wonder page (S0111) and, for Kimi's AA 46, Atomic Agent (S0112, dossier 03 ref 65)."
+    },
+    {
+     "original": "confirm Google as a permanent member of that top tier",
+     "corrected": "confirm Google as an established member of that top tier",
+     "reason": "'Permanent' overclaims. It conflicts with the chapter's own point that leads last weeks, and with the brief's rule against overstating durability."
+    },
+    {
+     "original": "Other trackers show DeepSeek V4.1 Flash leading OpenRouter token volume, at about 84.6T tokens a week [S0529] [[disputed]], and DeepSeek with 66% of top-10 tokens (undated) [S0362] [[estimate]].",
+     "corrected": "OpenRouter's own rankings show DeepSeek V4.1 Flash leading token volume at about 84.6T tokens a week, with the window reported as either the week of 7 December or through 15 December [S0529] [[disputed]]. FourWeekMBA separately reports DeepSeek with 66% of OpenRouter top-10 tokens (undated) [S0362] [[estimate]].",
+     "reason": "S0529 is openrouter.ai/rankings, not an 'other tracker'. The [[disputed]] tag requires stating both sides, and per DATA_GAPS #28 the dispute is about the time window, not the value. The 66% figure is attributed to its actual outlet."
+    },
+    {
+     "original": "- No competitor cut prices after Neon. Google raised Argon and Carbon...",
+     "corrected": "- No competitor price cut after Neon was found. Google raised Argon and Carbon...",
+     "reason": "Keeps the key takeaway consistent with the corrected body text, which now presents this as a finding from absence of evidence."
+    }
+   ],
+   "invalid_citations_fixed": 3,
+   "unresolved": [
+    "Table 11.1 marks the GPT-6.2/6.3 Astra row 'confirmed', but GPT-6.2 Astra pricing is observed_corroborated in pricing.csv. Left as is because the row mainly describes GPT-6.3, which is confirmed.",
+    "The bottom line's 'Rivals now benchmark against it on cost' rests on IND-22, which is only partially verified. Dossier 09's Independent Verification says Neon's per-task cost advantage depends on the effort setting (Astra $6.13 vs Neon $6.44 per AA task at top effort). Section 11.3 already reflects this; the bottom-line wording was kept.",
+    "'Neon scores 61 (now 62) at $6.44 ... [[confirmed]]' is kept as confirmed per the IND-17 reclassification, although aa_index_snapshots.csv stores both Neon rows as observed_corroborated.",
+    "The GPT-6.3 Astra cost per AA task of $6.13 has a competing value of $5.88 on one AA model-page table (DATA_GAPS #14). Not mentioned in the chapter; the 77% comparison would change slightly.",
+    "The OpenAI launch-table claims (7 of 9 wins, the 2.6x cheaper per task) and the press framing quotes (IND-19, IND-20, IND-21) were not re-checked in remediation. They are correctly tagged as vendor claim / corroborated framing, but rest on search summaries only.",
+    "The chapter has no {{fig:}} lines. It refers to Figure 2 and Figure 13, which are inserted in chapters 2 and 5. Stem usage is valid; no change made."
+   ],
+   "verdict": "Chapter 11 is broadly accurate on dates, prices, AA scores, IPO figures, stock levels and OpenRouter/T3/VentureBeat numbers, all checked against the canonical CSVs, DATA_GAPS, the ledger and dossiers 09 and 12. All 52 [Sxxxx] IDs exist in the registry and all 12 claim ids exist in the ledger. Fixed 15 issues in /home/user/Australia-Game-/research/gemini-4-neon/report/sections/11-industry-impact.md: one factual error (VentureBeat survey window, 5\u201330 Nov, straddles launch rather than mostly predating it); a release-cadence range that the canonical OpenAI dates contradict (3\u20138 weeks changed to 3\u201311); an overstated AA rank and status (Neon ties GPT-6.2 Astra at 62, so #3\u20134; corroborated, not confirmed); 3 citation fixes (S0476 and S0656 replaced with S0112 and S0111; S0529 re-attributed to OpenRouter's own rankings); tag corrections (Reuters headline to confirmed, Implicator dating to inference, the disputed DeepSeek window now states both sides, an untagged absence claim given [[inference]]); absence-of-evidence claims about competitor price cuts reworded so they are no longer presented as corroborated; an unsupported motive clause removed from the Amodei lead; and two overclaims softened ('permanent', 'from October onward'). Nothing is misattributed to Neon over the Gemini 4 family, and no fabricated content was found. The chapter's original text was saved to /tmp/claude-0/s/960317565850/scratchpad/ch11.orig.md for diffing."
+  }
+ },
+ {
+  "chapter": 12,
+  "file": "12-adversarial-analysis.md",
+  "draft": {
+   "summary": "I wrote Chapter 12 at /home/user/Australia-Game-/research/gemini-4-neon/report/sections/12-adversarial-analysis.md. It is about 2,490 words with citation tags stripped. That is roughly 90 words over the 2,400 target, mostly because of the verdict table.\n\nStructure: one H1, a bottom line, then seven challenge sections (12.1\u201312.7), a steelman bull case (12.8), a verdict summary table (Table 12.1), Key takeaways and Evidence limitations. There are no figures, as assigned. Each challenge section gives counter-evidence, evidence for the thesis, a verdict, a confidence level and \"what would change it\".\n\nVerdicts:\n1. **Benchmarks \u2192 real-world superiority: fails** as a leadership claim, holds as near-frontier value (medium-high). Evidence: AA 61\u219262 vs Fable 65 and Astra 64; Arena #5 at 1511; Epoch ECI 170 vs 175. Harness gaps: SWE-sweep 12.8% vs 39.0%, Terminal-Bench 4.1 65.2 / 63.64 / 55.1, Argon ARC-AGI-3 97.5 vs 49.8. Also the AA-Omniscience 14.4% hallucination rate, CUA-Bench 27.5% vs 43.59%, and 5% enterprise coding reliance.\n2. **Distribution \u2192 preference: partially holds** (medium). Neon is paywalled and Hydrogen is the default; Google's 1B MAU vs Sensor Tower's 591\u2013662M; ChatGPT ~1.2B WAU; the Mehta judgment and DOJ cross-appeal limit exclusivity.\n3. **Integration \u2192 cost advantage: partially holds** (medium). Astra $6.13 vs Neon $6.44 per task within 23 days; Neon +15% tokens vs Carbon; Google raised Argon/Carbon prices; TPU capacity sold to Anthropic, Meta (reported) and OpenAI (reported plan); OpenAI\u2013Broadcom 10 GW. On the other side: a 36.2% Cloud margin and serving cost down 78%.\n4. **Incremental vs cannibalisation: partially holds** (low-medium). Search growth 19/17/12% in Q1\u2013Q3 2026; \"lower monetization\" in AI Mode; paid clicks +8%; CTR studies; no AI subscriber counts. All of it predates Neon.\n5. **Organisational execution: partially holds** (medium). 3.5 Pro delay and disputed cancellation; the 5 Aug leadership change; four models in seven weeks; Argon deprecation; naming; Antigravity quotas.\n6. **Competitors erase advantages: fails** (high). Carbon held AA #1 for about 11 days; Neon's Vals and ECI #2 positions were gone within weeks; open-weight models take 78% of OpenRouter tokens.\n7. **Infrastructure returns: fails near term, unresolved to 2030** (medium). Capex $195\u2013205B; FCF \u2212$5.85B and \u2212$9.07B; EPS $2.12 vs about $3.01; GOOGL \u221212.64%. In the scenario model, cumulative 2026\u201330 FCF is \u2212$38B / \u2212$61B / \u2212$93B, and incremental revenue per capex dollar is 0.29 / 0.38 / 0.43.\n\nThe bull case is steelmanned as staying power: self-funding, tolls on rivals' compute, about 95% of Fable's AA score at about a quarter of the cost, and a $560.8B backlog.\n\nAll 83 source IDs were checked against source_registry.csv. Claim IDs RD-17 and ADO-02 exist in the ledger. Numbers match the canonical CSVs and model outputs, and stay consistent with chapters 4, 5, 10 and 11.",
+   "gaps": [
+    "FY2024 and FY2025 free cash flow are not in the canonical dataset. The '~$73B implied FY2024 FCF' comparison is my own inference from the model's ~36% 2024 OCF-margin assumption (A7), ~$350B revenue and $52.5B capex. It is flagged as [[inference]] and listed under Evidence limitations.",
+    "Vals CUA-Bench (Neon 27.5% vs Opus 5.5 43.59%) is a single secondary relay (beri.net, S0146). The ledger (CMP-17) marks it unverified, so it is tagged [[estimate]].",
+    "The AA-Omniscience hallucination rates (TEC-19) and Neon's +15% output tokens vs Carbon (TEC-22) were not re-found by the independent verifier. Both are tagged [[estimate]].",
+    "The GitHub Copilot GA changelog and the Antigravity student-plan quota thread are not in the source registry, so neither was cited.",
+    "Q3 2026 Subscriptions, platforms and devices revenue ($14.3B) is unverified per dossier 05's verification section, so it is omitted.",
+    "Google has disclosed no post-Neon Gemini MAU, no AI Pro/Ultra subscriber counts and no AI Mode revenue per query. Challenges 2 and 4 therefore rest on proxies.",
+    "Trainium 3 and Maia 200 deployment status is unverified, so the competitor-silicon evidence is limited to the OpenAI\u2013Broadcom vendor claim.",
+    "There is no December Neon OpenRouter coding-share figure, so the durability of the 23 Nov ~17% share cannot be tested."
+   ],
+   "word_count": 2489
+  },
+  "check": {
+   "checked_claims": 112,
+   "corrections": [
+    {
+     "original": "In the same week, AA ranked Neon third and Vals ranked it second at 70.87% [S0757] [[confirmed]].",
+     "corrected": "... [S0102][S0757] [[confirmed]].",
+     "reason": "The AA #3 ranking had no AA source; S0757 is the Vals page only. Added S0102, the AA launch article."
+    },
+    {
+     "original": "an OpenAI-attributed TB 4.1-AA run gives 55.1% [S0285][S0754] [[disputed]]",
+     "corrected": "... [S0285][S0754][S0052] [[disputed]]",
+     "reason": "Neither cited source carries the 55.1% TB 4.1-AA figure. It comes from aireleasetracker (S0052), per benchmarks.csv RD-16."
+    },
+    {
+     "original": "Argon's is 4.3% [S0040] [[estimate]].",
+     "corrected": "Argon's is given as 4.3%, though another source reports 15.1% on a different denominator [S0040] [[estimate]].",
+     "reason": "Dossier 02 (conflict #7) and ledger TEC-19 record a 4.3% vs 15.1% conflict for Argon that the chapter left out."
+    },
+    {
+     "original": "... 43.59% for Claude Opus 5.5 [S0146] [[estimate]]. This rests on a single secondary relay.",
+     "corrected": "... [S0146][S0064] [[estimate]]. It was seen only through secondary relays and was not re-checked.",
+     "reason": "Ledger CMP-17 sources this to AlphaSignal (S0064), and the dataset uses beri.net (S0146). That is two secondary relays, not one, and it was not re-checked."
+    },
+    {
+     "original": "58% ... Claude ..., 20% on GPT and 5% on Gemini [S0763][S0224] [[estimate]].",
+     "corrected": "Same, plus: The survey window (5\u201330 November) falls mostly before Neon.",
+     "reason": "Ledger ADO-11 says the survey window mostly predates Neon. Without that note the figure is wrongly used as a post-Neon signal."
+    },
+    {
+     "original": "Gemini's share of T3 Code user turns rose from 1% to 15%",
+     "corrected": "Gemini's share of T3 Code user turns (all Gemini models, not Neon alone) rose from 1% to 15%",
+     "reason": "Per ADO-10 the chart groups all Gemini models. Without the qualifier the reader would credit the family-level number to Neon."
+    },
+    {
+     "original": "the one preference signal that defaults cannot produce (OpenRouter) lasted a day",
+     "corrected": "the clearest preference signal that defaults cannot produce (Google out-spending Anthropic on OpenRouter) lasted a day",
+     "reason": "Neon's #1 programming-spend share lasted about a week, so not every OpenRouter signal lasted a day. Only the 29 Nov overtaking of Anthropic was one day."
+    },
+    {
+     "original": "against Neon's $6.44 [S0103] [[disputed]]. ... OpenAI did this without Google's silicon.",
+     "corrected": "[S0103][S0102] [[disputed]]. ... OpenAI did this without Google's silicon [[inference]].",
+     "reason": "Neon's $6.44 is from the AA Neon article (S0102). The silicon claim is analysis with no source behind it."
+    },
+    {
+     "original": "Google raised its own prices. Argon and Carbon went from $2/$10 to $4/$20 on 1 December",
+     "corrected": "Google let its launch discounts lapse. Argon's and Carbon's introductory $2/$10 pricing ended on 1 December, doubling list prices to $4/$20",
+     "reason": "pricing.csv and release_timeline.csv mark $2/$10 as promo pricing that ended. Calling it a price rise misrepresented what happened."
+    },
+    {
+     "original": "Query growth was the highest in five years [S0586] [[vendor claim]]",
+     "corrected": "[S0586][S0547] [[vendor claim]]",
+     "reason": "Added the PPC Land source (S0547), whose headline carries the 5-year-high query-growth statement (dossier 14 ref 50)."
+    },
+    {
+     "original": "350M company-wide paid subscriptions (Q1 2026) are mostly YouTube and Google One",
+     "corrected": "grew mainly on YouTube and Google One",
+     "reason": "Per dossier 11 RB-23 and S0652, the growth was driven by YouTube and Google One. No source gives the composition of the 350M base."
+    },
+    {
+     "original": "Carbon held AA #1 for about 11 days ... [S0101] [[corroborated]]",
+     "corrected": "[S0101][S0743] [[corroborated]]",
+     "reason": "A [[corroborated]] tag needs two sources. Added the Trending Topics AA coverage (S0743)."
+    },
+    {
+     "original": "Its ECI #2 in 6 December data was gone by 16 December [S0757][S0302]",
+     "corrected": "[S0757][S0364][S0302]",
+     "reason": "The 6 Dec ECI #2 (171.58) comes from FourWeekMBA (S0364), not from the Vals or Epoch 16-Dec pages."
+    },
+    {
+     "original": "(AA, Vals, Epoch ECI, Arena text) [S0103][S0302][S0099] [[inference]]",
+     "corrected": "[S0103][S0757][S0302][S0099] [[inference]]",
+     "reason": "The claim names Vals but had no Vals source."
+    },
+    {
+     "original": "GOOGL fell 12.64% on 29 October, erasing about $517B [S0332][S0239]",
+     "corrected": "... about $517B (other outlets say about $500B) [S0332][S0239]",
+     "reason": "DATA_GAPS #33: S0239 (Dealroom) gives about $500B. The conflicting value is now stated."
+    },
+    {
+     "original": "Gemini 3 Pro to Neon was a large capability step. ARC-AGI-2 went from 31.1% to 93.8% [S0096] [[confirmed]].",
+     "corrected": "The Gemini 4 family was a large capability step over Gemini 3. ARC-AGI-2 went from 31.1% for Gemini 3 Pro to 91.3% for Argon and 93.8% for Neon [S0096] [[confirmed]]. Most of that step predates Neon, and Carbon scores higher (94.2%) [[inference]].",
+     "reason": "The original credited a family-level gain to Neon. Argon (Oct) already had 91.3% and Carbon has 94.2% (benchmarks.csv)."
+    },
+    {
+     "original": "Several red-team data points rest on single secondary sources: CUA-Bench 27.5%, the AA-Omniscience rates and Neon's +15% token usage. The independent verifier could not re-find the last two.",
+     "corrected": "Several red-team data points were not independently re-verified: CUA-Bench 27.5% (secondary relays only), the AA-Omniscience rates (one secondary source; Argon's rate varies by denominator) and Neon's +15% token usage (the verifier could not re-find it).",
+     "reason": "Ledger TEC-19 (Omniscience) was not searched because the budget ran out, so 'could not re-find' was wrong for it. Only TEC-22 (+15% tokens) was not found. CUA was not re-checked."
+    }
+   ],
+   "invalid_citations_fixed": 7,
+   "unresolved": [
+    "Cumulative ARC-AGI-2 figure for Gemini 3 Pro (31.1%) rests on a dev.to relay (benchmarks.csv RD-10) but is cited to S0096 (arcprize.org/results). Left as is because the dataset marks it observed_confirmed.",
+    "Claim 'Neon's Vals #2 lasted at most 23 days' is an upper bound. Disputed Vals snapshots (69.23% on 11-25, #3 at 69.76% on 12-15) suggest it may have ended sooner. Wording 'at most' is technically correct and was kept.",
+    "Capex guidance ($195-205B) is tagged [[vendor claim]]. It is official company guidance, so [[confirmed]] would also be defensible. Left unchanged.",
+    "The chapter assigns no figures and contains none. Manifest assigns no stems to chapter 12, so this is consistent.",
+    "Cloud backlog of $560.8B includes a $16.8B related-party Crux AI agreement (dossier 07/INF-X04). The steelman's 'customer-backed' framing does not mention this. Not changed because it is an omission, not an error."
+   ],
+   "verdict": "The chapter is largely accurate, and all of its 75 cited source IDs exist in the registry. I checked every number against the canonical CSVs, the model outputs, DATA_GAPS and the ledger/dossiers, including:\n- AA 61/62 vs 65/64\n- Arena 1511/1549\n- ECI 170/175\n- Search growth 19/17/12%, Q3 $63.35B, Cloud $30.7B (+103%), Cloud margin 36.2%, operating income $40.58B, backlog $560.8B (55% within 24 months)\n- FCF -$5.85B/-$9.07B, EPS $2.12 vs $3.01, -12.64% stock drop\n- Scenario cumulative FCF -38/-61/-93, ratios 0.29/0.38/0.43, 2030 FCF $26-52B, \u00b1$45B capex sensitivity, FY2024 ~$73B\n- Leadership, 3.5 Pro and antitrust facts\n\nSeven source citations were wrong or incomplete and were fixed by adding the correct registry sources. One material Neon-vs-family misattribution was fixed (ARC-AGI-2 step). Four context errors were fixed:\n- The 1 Dec 'price raise' was really launch promo pricing ending.\n- The VentureBeat survey window was mostly pre-Neon.\n- T3 Code counts all Gemini models.\n- OpenRouter: only the overtaking of Anthropic lasted one day.\n\nTwo disputed values that had been left out are now stated (Argon hallucination 4.3% vs 15.1%; $517B vs $500B). The evidence-limitations bullet that misdescribed the verification status was also corrected. I found no fabricated numbers or quotes. Verdicts and the overall 3-fail/4-partial structure hold. File edited in place: /home/user/Australia-Game-/research/gemini-4-neon/report/sections/12-adversarial-analysis.md (original backed up at /tmp/claude-0/s/960317565850/scratchpad/ch12.orig.md)."
+  }
+ },
+ {
+  "chapter": 13,
+  "file": "13-scenarios-2030.md",
+  "draft": {
+   "summary": "I wrote Chapter 13 to /home/user/Australia-Game-/research/gemini-4-neon/report/sections/13-scenarios-2030.md. It runs about 2,500 words including tables, which is above the 1,600\u20132,200 target. The prose alone is about 2,100 words, so the tables account for the excess.\n\nWhat the chapter contains:\n- **Opening line and starting point (17 Dec 2026).** Neon scores 62 on Artificial Analysis and ranks #3\u20134; on Epoch's ECI it scores 170 and ranks about #4. Gemini app users were 1B in both August and October. The Cloud backlog is $560.8B. Free cash flow was \u2212$5.85B in Q2 and \u2212$9.07B in Q3 2026. The stock fell 12.6% on 29 October.\n- **Assumptions table (A1\u2013A7).** Each assumption is listed with its basis. The model's 2026 estimates are $499.9B revenue, $177.9B operating cash flow and \u2212$22.1B free cash flow. That implies Q4 2026 free cash flow of about \u2212$17B, which I derived and flagged as the first number to test.\n- **Driver table.** Growth paths for Search, YouTube, Cloud and Other, plus margin and capex paths, for each scenario, taken from `scenario_model.py`.\n- **Output table.** All the requested figures are reproduced exactly:\n  - 2030 revenue: 705.5 / 924.2 / 1,125.7\n  - 2030 Cloud revenue: 273.7 / 395.3 / 530.7\n  - 2030 free cash flow: 25.8 / 51.2 / 51.6\n  - Cumulative 2026\u201330 capex: 1,040 / 1,380 / 1,680\n  - Cumulative 2026\u201330 free cash flow: \u221238.0 / \u221261.4 / \u221292.7\n  - Revenue gained per capex dollar: 0.29 / 0.38 / 0.43\n  - I added Search 2030 values, revenue growth rates (11.9%, 18.1%, 22.8%) and capex as a share of revenue (28.3%, 32.5%, 36.4%, against about 23% in 2025).\n- **Scenario narratives.** Each scenario covers its AI rank, Gemini users, AI Mode share and competitive position. The chapter states explicitly that rank, users and AI Mode share are overlays that do not feed the financial calculations.\n- **Key insight section.** The accelerated case adds about $201B of revenue and $110B of operating cash flow, but also $110B of capex. Its 2030 free cash flow therefore equals the base case, and its cumulative figure is $31B worse.\n- **Sensitivity table and figure.** I noted that capex +15% together with Cloud growth 10 points lower gives about \u2212$84B, which turns 2030 free cash flow negative. I also flagged that the model holds capex fixed when Cloud growth changes, so the Cloud upside is overstated.\n- **Signposts table.** Covers the Q4 2026 results (about early February 2027), the first 2027 capex guide, AI Mode monetisation, external chip (TPU) revenue, AI rankings, OpenRouter share and Gemini user counts.\n- **Probabilities, labelled as judgement.** Conservative 30%, base 50%, accelerated 20%, with reasons. The probability-weighted 2030 free cash flow is about $44B.\n- **Endings.** The chapter closes with Key takeaways and Evidence limitations, and both figures (fig11_scenarios_2030 and fig12_sensitivity_fcf2030) are placed.\n\nI checked every source ID cited against data/source_registry.csv.",
+   "gaps": [
+    "The canonical dataset does not hold free cash flow or operating cash flow. The 2026 operating cash flow margin of 35.6% is derived from free cash flow plus capex using dossier figures, and the 2024 margin of about 36% (assumption A7) has no primary source in the dataset.",
+    "No AI Mode share of queries, AI Mode revenue, or revenue per query has been disclosed. The 15\u201325%, 30\u201345% and 50\u201370% AI Mode paths, the 1.3/1.8/2.5B Gemini user figures and the AI rank overlays are pure judgement and are not linked to the financial model.",
+    "No company figure exists for 2027 capex. The ~$300B (BofA) and ~$315B (Ives) figures are analyst estimates from secondary sources (S0120, S0001).",
+    "The Q4 2026 results date of about early February 2027 is inferred from the Q4 2025 precedent (4 Feb 2026). No announced date was found.",
+    "External chip (TPU) revenue is not disclosed. The Meta rental deal is a single-source report that remains unconfirmed (S0723, S0683).",
+    "Gemini user counts conflict: Google reports 1B, while Sensor Tower panels estimate 591\u2013662M. The user-count paths may therefore start from a generous base.",
+    "Even the conservative scenario assumes Cloud grows about 4.7 times from 2025 to 2030, so all three cases depend on the backlog being converted. The model also has no depreciation, tax or buyback lines.",
+    "The chapter runs about 2,500 words including tables, slightly above the 2,200 target."
+   ],
+   "word_count": 2520
+  },
+  "check": {
+   "checked_claims": 96,
+   "corrections": [
+    {
+     "original": "Google reported 1B Gemini app MAU in August and again in October 2026, so the figure did not grow over that period [S0164][S0153] [[confirmed]]. AI Mode had more than 1B monthly users [S0152] [[vendor claim]].",
+     "corrected": "...so the reported figure did not grow over that period [S0164][S0153] [[vendor claim]]. AI Mode had more than 1B monthly users as of May 2026 [S0152] [[vendor claim]].",
+     "reason": "Gemini MAU is Google's own unaudited figure, so per the brief it is a vendor claim. The AI Mode >1B figure dates from May 2026 (RC-18), so the date was added."
+    },
+    {
+     "original": "against a rise from more than 650M (October 2025) to 1B (August 2026) [S0009][S0164] [[confirmed]]",
+     "corrected": "against a reported rise from more than 650M (October 2025) to 1B (August 2026) [S0009][S0164] [[vendor claim]]",
+     "reason": "These are Google self-reported MAU figures, so the tag must be [[vendor claim]]."
+    },
+    {
+     "original": "Google has never led the frontier for long, and management has said AI Mode monetises at a *lower* rate [S0581][S0189] [[confirmed]].",
+     "corrected": "Google's recent spells at #1 on AA have been brief: Gemini 3.1 Pro in February 2026, and Gemini 4 Carbon from its 28 October launch until Claude Fable 5.2 arrived on 9 November [S0246][S0101][S0103] [[corroborated]]. Management has also said AI Mode monetises at a *lower* rate [S0581][S0189] [[corroborated]].",
+     "reason": "'Never led' had no source and the dataset contradicts it: aa_index_snapshots shows Gemini 3.1 Pro (Feb 2026) and Gemini 4 Carbon (10-28) at #1. The AI Mode statement rests on secondary sources (SEJ, California Today). The ledger (ECO-22/STR-15) says the quote was not re-checked, so the tag is [[corroborated]], not [[confirmed]]."
+    },
+    {
+     "original": "Search growth slowed to 12% in Q3 2026, and management attributed part of the slowdown to low-monetization AI Mode [S0586][S0581] [[confirmed]]. Gemini MAU stayed at 1B from August to October.",
+     "corrected": "Search & other growth slowed to 12% in Q3 2026, from 17% in Q2 [S0586][RE-12] [[confirmed]], and management attributed part of the slowdown to low-monetization AI Mode [S0581][S0189] [[corroborated]]. Google's reported Gemini MAU stayed at 1B from August to October [S0164][S0153] [[vendor claim]].",
+     "reason": "The claim was split so the 8-K number carries its own tag and the management attribution from secondary sources carries its own. The 17% Q2 figure was checked against alphabet_quarterly (63.27/54.19) and RE-12. An uncited MAU claim was given its source and the vendor tag."
+    },
+    {
+     "original": "| A4 | ... The BofA (~$300B) and Ives (~$315B) estimates sit near our base and accelerated paths | [S0120][S0001] [[estimate]] |",
+     "corrected": "| A4 | ... The BofA (~$300B) and Ives/Wedbush (~$315B) analyst estimates, which are not guidance, sit near our base and accelerated paths | [S0120][S0001][RA-16] [[estimate]] |",
+     "reason": "RA-16 and DATA_GAPS say explicitly that these are not guidance, so the text now says so and cites the ledger claim."
+    },
+    {
+     "original": "About early February 2027 (Q4 2025 was reported on 4 Feb 2026 [S0321]) [[inference]]",
+     "corrected": "About early February 2027 (not yet announced; Q4 2025 was reported on 4 Feb 2026 [S0321][RE-22]) [[inference]]",
+     "reason": "Per RE-22 and DATA_GAPS, the Q4 2026 earnings date had not been announced by the cutoff."
+    },
+    {
+     "original": "The $300B and $315B figures are analyst estimates, and the Cloud backlog includes $16.8B from a related party [S0587].",
+     "corrected": "The $300B and $315B figures are analyst estimates [RA-16]. Total RPO of $567.7B, which contains the $560.8B Cloud backlog, includes $16.8B from a related-party joint venture (Crux AI), so part of the backlog is not arm's-length demand [S0587] [[confirmed]].",
+     "reason": "The 10-Q (FIN-03, STR-X08, dossier 07 IV) puts the $16.8B Crux AI item in total RPO of $567.7B, not only in the Cloud backlog. The wording was made precise and the missing evidence tag was added."
+    }
+   ],
+   "invalid_citations_fixed": 0,
+   "unresolved": [
+    "A7's '~36% OCF margin in 2024' appears only in the model's own assumption text (scenario_model.py). The canonical dataset has no 2024 OCF or FCF. It is left tagged [[inference]].",
+    "The Sensor Tower range 591\u2013662M mixes an app+web figure (May 2026, 662M) with an app-only figure (Sep 2026, 591M). The range is correct against adoption.csv, but the two figures are not measured the same way.",
+    "S0321 (Yahoo, Q4 2025 article) is cited for FY2025 revenue. The $402.8B is our own sum of the four quarters in alphabet_quarterly.csv; S0321 directly supports the capex figure of $91.4B and the Q4 date.",
+    "The Q2 2026 FCF figure is given as -$5.85B. The dataset and DATA_GAPS give a range of -$5.85B to -$5.9B. Left as is, since it matches the lower bound of the cited SEJ source S0580.",
+    "I could not tell which of S0120 (Barchart) and S0001 (247wallst, May 2026) carries the Ives $315B figure as opposed to BofA's $300B. Both are listed in RA-16, so both were kept."
+   ],
+   "verdict": "Chapter 13 is largely accurate. Every model number matches models/scenario_outputs.csv/json and sensitivity_fcf2030.csv, and the derived figures all recompute correctly: CAGRs of 11.9/18.1/22.8%, Search CAGR 3.8%, Cloud at 47% of revenue, Cloud up 4.7x, capex intensity 28.3/32.5/36.4% (about 23% in 2025), incremental revenue per capex dollar of 0.29/0.38/0.43, cumulative figures, base-vs-accelerated gaps of $201B/$110B/$31B, probability-weighted FCF of about $44B, YTD FCF of -$4.8B, implied Q4 of about -$17B, and the -$84B combined downside. All 2025 and Q3 2026 actuals match alphabet_quarterly.csv and alphabet_capex_annual.csv, and the stock move (-12.64%) matches stock_events.csv. AA, ECI, OpenRouter, VentureBeat and Sensor Tower values match the canonical CSVs. All 24 [Sxxxx] IDs exist in source_registry.csv. Both figure stems (fig11_scenarios_2030, fig12_sensitivity_fcf2030) are in the manifest. Nothing is wrongly attributed to Neon. I made seven fixes in /home/user/Australia-Game-/research/gemini-4-neon/report/sections/13-scenarios-2030.md. Three Google self-reported MAU claims were tagged [[confirmed]] and are now [[vendor claim]]. 'Google has never led the frontier for long' was unsourced and contradicted by the AA #1 rows for Gemini 3.1 Pro and Gemini 4 Carbon, so it was rewritten. Two management attributions resting on secondary sources were downgraded from [[confirmed]] to [[corroborated]]. The $16.8B Crux AI item now correctly sits in total RPO. Ledger IDs (RA-16, RE-22, RE-12) were added where the registry did not fully support a claim."
+  }
+ }
+]
