@@ -1,0 +1,254 @@
+[
+ {
+  "id": "M01",
+  "severity": "high",
+  "topic": "Popularity vs strength (Q1)",
+  "claim_at_risk": "High pick rate indicates a stronger legend / 'most picked = meta-defining'.",
+  "problem": "The few places where pick and win are both observed show no positive relationship; if anything the sign is negative. Every n is 3-4 legends from a single snapshot, so no inference is possible either way, but the data cannot support 'popular = strong'.",
+  "evidence": "legend_performance.csv + legend_pick_rates.csv. S31 Predator top-100 (2026-11-03): Pathfinder pick 16.4 / win 52.9 (pr-010, pf-005); Octane 8.2 / 50.5 (pr-011, pf-006); Valkyrie 0.9 / 56.3 (pr-012, pf-007) -> the least-picked legend has the highest win rate. Spearman rho = -0.5, n=3, p=0.67. S30 general_br (2026-08-24): Axle 25.2/49.0, Loba 22.8/50.3, Seer 11.0/49.5, Pathfinder 9.3/50.0 -> the two most-picked legends have the lowest and second-highest win rate; rho = -0.4, n=4, p=0.60. S24: Vantage pick 0.4 / win 62.7 (pf-005, small-sample caveat in row). Pooling all 8 points (invalid, different sets) gives rho = -0.55, p=0.16.",
+  "recommended_wording": "State: 'In the only snapshots where both are available (n=3-4 legends each), pick rate and win rate are not positively associated; Valkyrie had the highest Predator win rate (56.3%) at the lowest pick rate (0.9%). Pick rate measures popularity/ease/skin appeal/habit, not power.' Do not rank legends by pick rate as a strength ranking, and do not compute any pooled pick-vs-win correlation."
+ },
+ {
+  "id": "M02",
+  "severity": "high",
+  "topic": "Low pick vs weak (Q2)",
+  "claim_at_risk": "Legends with very low pick rates (Seer 0.3, Caustic 0.4, Catalyst 0.5, Vantage 0.4, Horizon 1.4, Conduit 1.3) are weak / failed designs.",
+  "problem": "Low pick rate is confounded by complexity/skill ceiling, kit niche, character appeal and tracker population (casual-heavy tracker). Same legend swings implausibly between snapshots, which signals definition/filter differences rather than strength. Specialist selection can inflate the win rate of low-pick legends (small, self-selected n).",
+  "evidence": "Seer pick: 7.4 (S20, pr-007) -> 0.3 (S25, pr-033) -> 11.0 (S30, pr-059, tracker 'Not stated'); Caustic 0.4 (S25, pr-034) -> 10.3 / 7.9 (S26, pr-039/042, DISPUTED); Vantage 0.4 (S24) yet win rate 62.7 (pf-005); Valkyrie 0.9 pick but 56.3 win on S31 Predator view; Bloodhound 9.9 overall but 1.3 Plat / 0.8 Diamond / 0.5 Master+Pred (S30, pr-061..064). The S25 'May 2025' list (pr-030..035) is described as a WebSearch summary with 'full table not retrieved' - tail values may belong to a different filter.",
+  "recommended_wording": "Say 'low pick rate indicates low popularity in the tracked population; strength is not inferable'. Flag the Seer/Caustic S25 tail values (0.3/0.4) as unexplained outliers (probably filter/denominator artefacts) and exclude them from narrative. Never write 'weak', 'failed' or 'unviable' from pick rate alone."
+ },
+ {
+  "id": "M03",
+  "severity": "high",
+  "topic": "Buff/nerf -> popularity causality (Q3)",
+  "claim_at_risk": "Any claim that a specific buff/nerf/rework raised or lowered a legend's popularity (e.g. Revenant class change -> 16.4%, Ash rework -> top pick, Bloodhound rework -> 9.9%, Loba nerf -> 22.8% -> 6.3%).",
+  "problem": "No causal claim is defensible. analysis.py reports eligible_pairs = 0 under its strict rule (same tracker string, scope, tier, metric; dated observation_start/end on both sides of a dated source-backed change). I re-ran the count: only 6 of 115 numeric pick-rate rows have both observation dates, so the 0 is mostly a missing-date artefact. Relaxing to season-level matching yields just 6 candidate legend-change episodes (Ash S24, Bangalore S26, Octane S27, Seer S29, Bloodhound S30, Loba S31) and none is a clean before/after: pre and post come from different or unstated trackers, 1 to 15 seasons apart, with other changes in between and simultaneous patch content.",
+  "evidence": "Counts (my own recomputation from legend_changes.csv x legend_pick_rates.csv, general_br, pick_rate): 0 strict pairs; 6 loose candidates. Ash S24 (2025-02-11): pre S11 15.4 (2022) -> post 19.6/22.7 (S24/S25), 3-year gap, same-day armor/helmet/TTK/healing overhaul. Bangalore S26 (2025-08-05): pre S22 6.3 -> post 11.7 (Sportskeeda) vs 6.5 (Setup.gg), both DISPUTED, pr-038/043. Octane S27 (2026-01-05): pre S22 6.0 -> post S31 7.8, with an S28 nerf in between. Seer S29 (2026-06-22): pre S25 0.3 (ALS) -> post S30 11.0 (tracker not stated). Bloodhound S30 rework (2026-08-04): pre S11 8.8 (4 years earlier) -> 9.9. Loba S31 nerf (2026-11-03): pre 22.8 (esports.gg, 2026-08-24, tracker not stated) -> post 6.3 (ALS via timesaver, 2026-12-10, only 4 of 28 legends visible).",
+  "recommended_wording": "Write: 'The database contains no matched before/after pick-rate pairs from a single tracker and window; therefore no effect of any balance change on popularity can be estimated. Observations are described as co-occurring in time, not caused.' Drop the 'analysis found 0 eligible pairs' phrasing in favour of 'strict pairing impossible because most pick-rate rows carry no observation window'."
+ },
+ {
+  "id": "M04",
+  "severity": "high",
+  "topic": "Confounding by simultaneous changes (Q4)",
+  "claim_at_risk": "Attribution of any pick/win/CCU movement to one legend change, weapon change or event.",
+  "problem": "Almost all dated changes ship in bundles on season-launch days with new content, map/mode, meta weapons and ranked changes, so a single-factor attribution is unidentifiable.",
+  "evidence": "Same-date clusters in the data: legend_changes 2024-11-05 (5 legends), 2026-11-03 (5), 2026-06-22 (5), 2021-11-02 (5), 2026-05-05 (4), 2021-05-04 (4); weapon_changes 2026-11-03 (11 weapons) and 2022-05-10 (5). S31 launch (2026-11-03) also adds Strongholds, legend-ban vote in Diamond+, Level-20 ranked gate, Akimbo Wingman, lighting rework, a new legend (gameplay_changes/equipment report rows). S24 (2025-02-11): Ash rework + armor cap 125->100 + helmet removal + broad weapon damage buff + faster healing on the same day. S9 (2021-05-04): Valkyrie, Arenas, hitbox nerfs to Wraith/Lifeline/Octane. Post-change Loba snapshot (2026-12-10) is 1 day after the 2026-12-09 balance patch and 5 weeks after launch (gap-pickrates-current-pr-001 note: 'may blend pre/post patch').",
+  "recommended_wording": "Use 'coincided with' language only; list co-shipped changes next to any movement; mark every legend-level attribution 'confounded'. Do not credit Ash/Octane/Loba swings to a single tuning line."
+ },
+ {
+  "id": "M05",
+  "severity": "high",
+  "topic": "Metric-definition mixing (Q5)",
+  "claim_at_risk": "Single 'pick rate' series/ranking/figures that combine different definitions.",
+  "problem": "'pick_rate' is used for at least four different quantities: (a) share of tracked players choosing the legend (sums to 100%); (b) Metabot squad presence (share of squads containing the legend; sums to ~300%); (c) ALGS 'pick rate' = presence in team-games (sums to 300%, e.g. 85 of 180 team-games = 47.22%); (d) Predator 'share of games' from an unknown denominator. Win rate is also undefined across sources.",
+  "evidence": "legend_pick_rates: 172 rows metric 'pick_rate', only 5 'squad_presence_rate'. ALGS rows are stored with metric pick_rate (27 rows, mode_scope algs): Gibraltar 99.5 (DISPUTED), Bangalore 95.38 scrim, 88.52, 79.06, 47.22; V07-pickrates.json notes '47.22% (85 occurrences)' for Y5 S2 finals. Metabot Octane 32.7-33% vs ALS Octane 7.8% in the same month (S31, 2026-12) - a 4x difference purely from definition. 'win_rate': Metabot Octane 8.3 / Pathfinder 8.0 (~squad-win share, pf-001/002) vs ALS Predator Pathfinder 52.9 with a stated 49.7% average across legends (pf-005) - cannot be the same event. 'Win rate' on Apex Legends Status is not defined in retrieved material (my 1 web search found no formula; the only documented ALS formula is Fight Win Rate = knockdowns / (knockdowns + times knocked) on pro-league tables).",
+  "recommended_wording": "Keep four separate series: player pick share, squad presence, ALGS team-game presence, Predator games share; never put them in one table or chart. Relabel ALGS rows 'team presence (team-games)'. State that 'win rate' is tracker-defined and not comparable across sources; do not interpret 50% as parity."
+ },
+ {
+  "id": "M06",
+  "severity": "high",
+  "topic": "Tracker selection bias (Q5)",
+  "claim_at_risk": "Pick rates/win rates as representative of 'the player base'.",
+  "problem": "All values are third-party tracker numbers, mostly relayed by SEO guide sites that cite 'Apex Legends Status' without scope. Tracked population = players who look up/are tracked on the site, skewed to PC, engaged, higher-rank, stat-conscious players; scope has changed over time (my search: top-100 Predators per platform in some articles vs ~19M database in others; platform and mode filters differ by article).",
+  "evidence": "tracker_name counts in legend_pick_rates.csv: 46 blank, 45 'ALS (as reported by outlet)', 20 'ALS (as credited by third-party article)', 16 'Not stated', 7 'Not stated (likely ALS)', 3 'Unknown (pley.gg)', etc.; only 15 rows cite apexlegendsstatus.com directly and these are ALGS. 123 of 127 sourced rows are source_tier 9; only 3 are tier 6, none official beyond 1 row. Population notes say 'filter not retrieved' (pr-033), 'rank filter and tracker not retrieved' (pr-057), 'N not stated'. sample_size is populated for 2 of 115 numeric rows. Platform = 'all' on all 177 rows although no source states platform.",
+  "recommended_wording": "Report as 'among players tracked by third-party stat sites, as relayed by secondary outlets'. Add 'platform/mode/rank filter unknown' to every figure. Do not claim platform = all. Avoid statements like 'X% of Apex players pick Ash'."
+ },
+ {
+  "id": "M07",
+  "severity": "high",
+  "topic": "Analysis over-claim: concentration statistics (audit)",
+  "claim_at_risk": "analysis_results.json pick_rates.concentration_by_set: 11 legends, HHI 1871, effective N 6.19, top1 share 28.2%, top3 ash/sparrow/wraith; figure F12 'Legend pick rates: ALS, general_br' captioned 'One tracker/scope/window only'.",
+  "problem": "The single 'set' is an artefact of the grouping key. analysis.py (and figures.py) group by (tracker_name, scope, tier, observation_start, observation_end, metric); because observation dates are null for ~90% of rows, all undated rows with the same tracker text collapse into one 'set' across different seasons and articles. Then `vals = {legend: value}` silently keeps the last value per legend. Concentration indices of a cross-season composite are meaningless, and the figure caption is false.",
+  "evidence": "Reproduced: the group ('Apex Legends Status (as reported by outlet)','general_br','all_tiers',None,None,'pick_rate') contains 16 rows: Pathfinder 10.0 (S21), Wraith 11.6 (S16), Octane 11.2 (S16), Pathfinder 10.8 (S16), Wraith 11.7 (undated, Dexerto, S11-era), Crypto 1.9, Rampart 1.4 (undated), Ash 22.7 / Sparrow 12.6 / Pathfinder 9.6 / Seer 0.3 / Caustic 0.4 / Catalyst 0.5 (S25), Ash 19.6 (S24), Catalyst 0.4 (S26), Vantage 0.4 (S24). F12 plots Ash 19.6 (S24) beside Sparrow 12.6 (S25) and Wraith 11.7 (older). Sum 69.5 across 11 legends is a sum of unrelated snapshots. The 'sets_with_8plus_legends: 1' and 'distinct_observation_sets: 22' headlines are likewise artefacts. 'source_backed_observations: 89' includes 8 verbatim duplicates created by two agents scraping the same articles (S11, S20, S22 values appear twice under different tracker strings).",
+  "recommended_wording": "Remove the concentration statistic and F12 from the report, or recompute per article (one URL = one set; no cross-season merge) and state n of legends listed. Replace 'distinct sets' with 'distinct source articles'. De-duplicate on (legend, value, season, scope, source_url) before counting. Fix the F12 caption."
+ },
+ {
+  "id": "M08",
+  "severity": "high",
+  "topic": "Analysis over-claim: population percentages (audit)",
+  "claim_at_risk": "analysis_results.json player_population: steam_peak_ccu first_to_last_pct_change = +106.7%; reported_players +300%; steam_avg_ccu +41.1%; mau +10%.",
+  "problem": "Each 'change' compares non-comparable points. analysis.py sorts by str(observation_start or date); undated rows (None) sort to the end, so 'last' for steam_peak_ccu is the undated 500,000 'over half a million' lower bound (ESTIMATE) and 'first' is the DISPUTED launch-day 241,882 reading: +106.7% is a spurious artefact. reported_players 25M->100M compares cumulative unique accounts at different horizons (one week vs two years). mau +10% compares two competing third-party estimates for the same 2026 window, not a time change. steam_avg_ccu +41% compares an 'approximate trough; unverified' ESTIMATE (Oct 2025) with a back-calculated Oct 2026 CALCULATED figure and a Nov 2026 Steam Charts value.",
+  "evidence": "player_population.csv: steam-ea-021 (73,654, ESTIMATE, 'Approximate trough; unverified'), -024 (97,169, CALCULATED 'Back-calculated'), -022 (103,951, THIRD_PARTY); -032/-033 (mau 20M and 22M, both ESTIMATE, same window 2026-01-01..2026-12-14); player-population-004 (500,000, ESTIMATE lower bound, undated); reported_players rows -027 (25M, week 1), -029 (50M by 2019-03-04), -031 (100M cumulative to 2021-04-30).",
+  "recommended_wording": "Delete all first_to_last_pct_change fields. Show only individual dated, scope-labelled observations with their status. Never state a 'trend' from the monthly-average trio or the +106.7%."
+ },
+ {
+  "id": "M09",
+  "severity": "high",
+  "topic": "Analysis over-claim: weapon TTK carries stale inputs forward (audit, Q7)",
+  "claim_at_risk": "weapon_ttk.csv season series and any 'TTK trend' (e.g. equipment report row 'Net TTK trend: lengthened through S23, sharply shortened at S24, partially pulled back S25-S31'); analysis ttk_trend S31 mean 1.227 s (n=13, sd 0.431).",
+  "problem": "consolidate.compute_ttk forward-fills the latest valid weapon_stats row to every later season (state_at). The resulting season series is carried-forward values, not observations. Before S31 only 1-4 weapons have any value, so no cross-season trend, comparison of 'TTK at S24 vs S23', or developer-intent check is possible. The S31 mean mixes weapon classes (sniper, shotguns, SMGs, LMG) and mostly unverified inputs.",
+  "evidence": "weapon_ttk ttk_body_s (purple/gold 200): S00-S02 = 2 weapons (Charge Rifle 4.651, Mastiff 1.818); S03-S16 = 1 weapon (Mastiff 1.818 identical for 14 seasons despite S13 Mastiff damage-per-pellet 11->14 and ammo 6->4 in weapon_changes); S17-S24 = 2 weapons (Kraber 2.4 constant, oldest_input_age_seasons rising 0..7); S25-S30 = 4 weapons (Kraber 2.4 with input age up to 13, Mastiff, Mozambique 1.818, Peacekeeper 2.174 each constant); S31 = 13 weapons, of which 10 rows are input_provenance 'includes_unverified_or_disputed_inputs' (754 of 785 weapon_ttk rows are flagged this way; only 31 all_inputs_source_backed). Mastiff body_damage rows 95/88/90 are all DISPUTED and pellets UNAVAILABLE; Mozambique body_damage 45 with pellets UNAVAILABLE, rate of fire 2.2/2.3 both DISPUTED. weapon_lethality headline rests on only 3 weapons (Havoc, L-STAR, R-99) out of 46.",
+  "recommended_wording": "Present weapon_ttk only for S31, labelled 'theoretical, input-quality flagged'; drop all pre-S31 weapon_ttk rows and ttk_trend from the report. Replace the 'TTK lengthened/shortened' claim with the official developer statements (S24 notes, S28 Designer's Notes) attributed as intent, with no measured series. Present the 3-weapon source-backed table only as a worked example."
+ },
+ {
+  "id": "M10",
+  "severity": "high",
+  "topic": "Theoretical DPS/TTK vs practical effectiveness (Q7)",
+  "claim_at_risk": "Rankings of 'most lethal weapon' from theoretical_dps_body / ttk_body_s / damage_per_magazine (F09; Havoc 224 dps, 0.804 s TTK).",
+  "problem": "The formula, (shots_to_kill - 1)/rate_of_fire_rps with shots = ceil(HP / (body_damage x pellets)), models an unlimited, perfectly accurate, no-latency body-shot-only fight against a stationary target with static armor. It does not measure kill probability, time-to-kill under real conditions, or meta usage.",
+  "evidence": "Ignored by consolidate.compute_ttk (lines ~236-280) and the S31 caveat text: recoil and spread; ADS time, weapon swap/draw time; accuracy and hit rate; headshot/leg multipliers (headshot DPS is a separate column but TTK ignores it); range damage falloff; shotgun pellet spread and range (all pellets assumed to hit); burst delays, charge/spin-up/warm-up (Havoc, Charge Rifle, Hemlok) and projectile speed/drop; reload and magazine size (only 'sustained_dps' with 12 rows); attachments and hop-ups (Hammerpoint, Skullpiercer, barrels, stocks, mag tiers, Anvil etc.); ammo availability/loot rarity/care-package-only status; damage reduction sources (Gibraltar dome, fortified, Bangalore/Wattson passives, shield cells/syringes between shots, Bloodhound/Newcastle/Rampart cover); health/armor distributions in real fights (only 4 fixed configs; label 'purple_gold_200' merges purple and gold, whose shield values differ); latency, tickrate, hit reg and controller aim assist; movement/strafing; engagement-range distribution; team-fight context; legend synergies. The consolidated first shot is treated as instant (n-1 shots).",
+  "recommended_wording": "Label every lethality number 'theoretical body-shot only, single-target, no recoil/accuracy/range/reload/attachments/healing/damage-reduction'. Never use it to say a weapon is 'best/strongest' or to explain ALGS kill counts. Split shotguns/snipers/charge weapons out of any mean. Fix the 'purple_gold_200' label (200 HP is purple only)."
+ },
+ {
+  "id": "M11",
+  "severity": "medium",
+  "topic": "Weapon usage evidence (Q7/Q8)",
+  "claim_at_risk": "Any statement about which weapons are 'meta', most used or most effective in pubs/ranked.",
+  "problem": "weapon_usage.csv contains no data at all: all 9 rows are UNAVAILABLE. The only weapon-use numbers are ALGS kill counts in competitive_meta, from 1-2 events, not normalised for weapon availability, loot, rounds, or ammo class.",
+  "evidence": "weapon_usage.csv: 9/9 UNAVAILABLE (WebSearch budget exhausted note). competitive_meta: Y5 Championship (2026-01-18) R-99 1007 kills, G7 494, Triple Take 266, RE-45 231, Volt 190, frag grenade 142, Bocek 132, Mozambique 85, C.A.R. 74; Day 1 R-99 378; Y4 Mastiff 637 kills (2025-02-01) with no matching denominator.",
+  "recommended_wording": "Say 'no usage/pick/kill-share data was retrievable for pubs or ranked'. If ALGS kills are quoted, call them 'kill counts at one event, not usage rates' and avoid weapon rankings."
+ },
+ {
+  "id": "M12",
+  "severity": "high",
+  "topic": "Ranked statistics comparability (Q6)",
+  "claim_at_risk": "Cross-split/cross-season rank distribution comparisons (e.g. Diamond+ 42.7% -> 26.63%; Gold 36.39% -> 20.84%; Master 2.914% -> 1.43%; Predator 0.502% -> 0.42%) and Predator RP threshold changes (17,163 -> 24,342).",
+  "problem": "Ranked systems are not comparable: tier ladders, RP economy, entry costs, demotion/reset rules, matchmaking and party rules change by season/split; trackers differ in population and timing; within a split, distributions inflate until reset. Several numeric rows are stored with status RECALL_UNVERIFIED, which the contract forbids for rank distributions.",
+  "evidence": "ranked_distribution.csv: rd-010 'Diamond+ 42.70% vs 26.63% now; which split unstated'; rd-011 vs rd-006: Diamond 14.7% on 2026-11-27 (RECALL_UNVERIFIED) vs 24.78% on 2026-12-09 (DISPUTED) - 10 points in 12 days with different denominators (719,500 vs 760,000 'active ranked players'); rd-013 (37.1%, tier unidentified), rd-014/015/016 (Gold 36.39, Master 2.914, Predator 0.502 from 'unspecified table'/Esports Tales via a third site) are all RECALL_UNVERIFIED with values - six numeric rows violate data contract section 1. rd-019/020: Diamond III 0.9% (pley.gg) vs 13.7% (GameRiv), same season. rd-018/017 RP thresholds from different trackers, different seasons; Predator is a fixed top-N (not an RP level) in some eras. ranked_rules: S02 six-tier Bronze..Apex Predator; S17 flat entry cost; S31 Rookie..Predator with Level-20 gate, tier-relative entry cost and Diamond+ legend bans; S32 announced Iron..Grandmaster ladder (ranked_rules 's32-announced'); ranked-s05-s11 rows UNAVAILABLE.",
+  "recommended_wording": "Use only the S31 Split 1 Dec 9 snapshot as a single-tracker descriptive table (flagging the Diamond conflict). Re-status rd-011..016 as 'TRACKER_REPORTED_UNVERIFIED' or drop the values; do not compare across seasons, trackers or tier systems. Phrase RP thresholds as 'reported cutoffs, not comparable'."
+ },
+ {
+  "id": "M13",
+  "severity": "high",
+  "topic": "Pro (ALGS) vs ranked translation (Q8)",
+  "claim_at_risk": "Using ALGS legend presence to infer ranked/pubs strength or the reverse ('Bangalore/Crypto/Valkyrie are meta').",
+  "problem": "ALGS population is 40-60 elite teams, fixed squads, POI draft, pre-agreed comps, bans (introduced Y4-Y5, extended to Challenger Circuit in Y6), different map pool, scoring (kill points + placement) and format (a few days of games, not seasons). Presence is team-level and sums to 300%, so it is not comparable with a per-player pick share that sums to 100%.",
+  "evidence": "Cross-scope data: Bangalore ALGS 47-95% (y5fin 47.22, y4s2po 79.06, y4s1po 88.52, scrim 95.38) vs public 6.3-11.7% (S22/S26) and 1.3% Plat / 0.5% Master+ (S30, Bloodhound-like pattern aside); Crypto ALGS 37-79% vs public 1.9% (pr-027); Valkyrie ALGS 40.56% (Y5 finals), 70.69% (Y4 NA, UNVERIFIABLE per V07) vs Predator pick 0.9% (S31) - yet 56.3% Predator win rate; Pathfinder public 13.5% / Predator 16.4% absent from the ALGS top lists; Gibraltar 99.5% at Y4 Champ (DISPUTED, implausible) vs a separate ~98% Valkyrie claim at an unidentified championship. competitive_meta has only 1 team_presence row (plus 7 'not_retrieved' placeholders); legend presence at any ALGS event UNAVAILABLE in the 2020-2022 file.",
+  "recommended_wording": "State that ALGS legend presence reflects pro-team composition under bans/POI/format constraints and does not generalise to ranked or pubs; list ALGS and ranked pick figures in separate sections; note the data show the two are largely uncorrelated (opposite signs for Bangalore, Crypto, Valkyrie, Pathfinder). Drop 'Gibraltar 99.5%' unless corroborated."
+ },
+ {
+  "id": "M14",
+  "severity": "medium",
+  "topic": "Steam CCU vs cross-platform population (Q9)",
+  "claim_at_risk": "Steam CCU history as a proxy for overall Apex population/health; 'player count fell X% since 2023 peak'.",
+  "problem": "Steam is a PC subset: excludes PlayStation, Xbox, Switch, mobile and PC players on the EA app/Origin; Steam release was Nov 2020, so there is no pre-2020 Steam series; CCU is a single-minute daily/monthly maximum that spikes at launches, giveaways and free-weekends, and Steam Charts monthly peak, SteamDB all-time peak and article snapshots are different aggregations. Cross-platform counts available are EA's cumulative registered players and 'concurrent' at launch only.",
+  "evidence": "player_population.csv: 31 pc rows, 1 console row (UNAVAILABLE 'structurally unlikely to be publicly available'), cross-platform only reported_players 25M/50M/100M (cumulative accounts), concurrent_all_platforms 2,000,000 floor on 2019-02-09/10, mau 20M/22M (both ESTIMATE third-party), EA MAU UNAVAILABLE (-034). Steam peaks: 624,473 (2023-02-18, CORROBORATED, S16 launch with TDM and free hero giveaway) vs monthly peaks 326,928 (2024-06), 287,202 (2026-03, DISPUTED), 324,964/325,502 (2026-05), 263,888 (2026-11). Five competing S9 launch values (241,882-330,879, all DISPUTED, differing timestamps). 465,266 'ambiguous', 301,520 'DISPUTED', 198,235 'date unknown' rows.",
+  "recommended_wording": "Say 'Steam-only peak concurrent users' every time; call 624,473 'the highest Steam peak recorded', not 'Apex's peak population'. Do not convert to total players, do not divide by or extrapolate to console. Describe 2023 -> 2026 as 'Steam monthly peaks lower than the 2023 record' with the aggregation type stated, not as a quantified player-base decline. No MAU claim beyond 'EA does not disclose; third-party estimates 20-22M (low confidence)'."
+ },
+ {
+  "id": "M15",
+  "severity": "medium",
+  "topic": "Population figure F14 and time-series construction (audit)",
+  "claim_at_risk": "Figure F14 line charts (steam_peak_ccu, steam_avg_ccu, reported_players) and any visual trend.",
+  "problem": "The plot connects unlike measurements with a line: launch-window intraday highs, all-time record, monthly peaks and 'threshold' estimates in one series; steam_avg_ccu connects an ESTIMATE trough to a back-calculated value 12 months later with straight interpolation; reported_players draws a vertical line of three cumulative totals at one date. Uneven sampling (16 of 17 peak points are record-seeking or milestone-driven) means a record-biased series.",
+  "evidence": "figures/F14_player_population.png; scripts/figures.py lines ~205-212 plot sorted observation_start (or end) with lines and markers; rows with 300,000 'threshold/lower bound' (steam-ea-011, -015) included as points; no distinction by aggregation type.",
+  "recommended_wording": "Use a table or point-only scatter with marker type = aggregation (daily record, monthly peak, threshold) and exclude ESTIMATE/threshold rows; add caption 'record-biased sampling; not a time series'."
+ },
+ {
+  "id": "M16",
+  "severity": "medium",
+  "topic": "Events vs engagement (Q10)",
+  "claim_at_risk": "Statements that events (collection events, LTMs, crossovers, anniversary) drove or hurt engagement.",
+  "problem": "The database holds essentially no event-level engagement measurement. Only 2 of 59 event rows carry any reception text and none carries a player/CCU/revenue figure; the only engagement points (Steam CCU peaks) coincide with season launches, which bundle many other changes. Event timing also coincides with season starts/midseason patches.",
+  "evidence": "events.csv: 59 rows; reception_note/historical_significance mention reception for 2 (Legendary Hunt 'otherwise unpopular Season 1', single summary; Celestial Sunrise 'Players Are Furious' headline about price). player_population: peaks tied to S9 (2021-05-04), S14 (2022-08-09, 511,676), S16 (2023-02-15/18, 610-624k; coincides with free hero giveaway and TDM). EA net bookings rows (steam-ea-035/-036) are 'up double digits YoY' with no dollar figure and no event decomposition. 9 of 59 events UNAVAILABLE and 7 RECALL_UNVERIFIED.",
+  "recommended_wording": "Write: 'Event schedule, rewards and prices are documented; event engagement impact is not measurable from available sources.' Avoid 'successful/unsuccessful event'. Describe the S16 peak as 'season launch coinciding with a free legend giveaway and a new mode'."
+ },
+ {
+  "id": "M17",
+  "severity": "medium",
+  "topic": "Event duration statistics (audit)",
+  "claim_at_risk": "analysis events.duration_days_all: mean 21.1 d, CI 17.9-25.5 (n=41).",
+  "problem": "Only 41/50 events have both dates and the 'event' category mixes collection events, anniversary events, 'Store sale', and ones with end date at season end (max 91 d). Sampling is restricted to events the research retrieved, biased to well-documented recent seasons (S22-S31 contain 28 of 50 events); bootstrap CI treats rows as iid draws from a universe that isn't defined.",
+  "evidence": "analysis_results.json events: per_season_count S22=4, S24=4, S25=3, S26=5, S27=2, S28=3, S29=2, S30=1, S31=2 versus S06-S08 = 0 and S11/S12/S14 = 0, S17 = 0, S21 = 0; by_official_classification includes 'unknown', 'unconfirmed (leak only)', and 'Store sale'.",
+  "recommended_wording": "Report the median/range descriptively with n, state it is a lower-bound catalogue, and drop the CI. Do not state 'events became more frequent' from counts per season."
+ },
+ {
+  "id": "M18",
+  "severity": "medium",
+  "topic": "Season ranking / balance counts (audit)",
+  "claim_at_risk": "analysis season_rankings.top10 (S31 = 56 'documented changes', then S27, S09, S23, S30) and balance_by_season; legend buff:nerf = 71:26, weapon nerf:buff = 42:22 'source-backed'.",
+  "problem": "The 'ranking' counts retrieval effort, not change volume: S31 and S27 were researched with gap-fill agents; S17 has 1 documented change and S20/S11 have 1-2 yet are flagged transformative. The buff/nerf ratios are lower bounds from a coverage-biased sample and count each metric line (not each patch) as a unit; a single rework appears as many rows; 'mixed' and 'other' excluded from ratio. legend_changes: 229 rows, 47 UNAVAILABLE, only 136 dated.",
+  "evidence": "analysis_results.json season_rankings.method itself says 'documentation-density measure, biased'; but top10 is exposed as a ranking. legend_balance.by_classification_source_backed: buff 71, nerf 26, rework 22, new 20, other 9; weapon: nerf 42, buff 22, revert 5. weapon_changes by_season: S31 nerf 14 vs S00-S03 5-1; 'unassigned' season holds 17 weapon rows.",
+  "recommended_wording": "Say 'documented rows' not 'changes'. Replace the ranking table by a coverage-adjusted statement or remove it. Present buff/nerf counts as 'in the retrieved record' and refuse trend claims ('Respawn nerfs more than it buffs') or per-legend 'most nerfed' rankings."
+ },
+ {
+  "id": "M19",
+  "severity": "medium",
+  "topic": "Developer intent vs outcome (Q12)",
+  "claim_at_risk": "Statements that a balance decision 'worked' or 'failed' (Vantage S29 buffs, Bloodhound S28 buffs 'failed', Revenant class change, S24 TTK reduction, S28 TTK 'drifting up', Cipher stronghold loot-clutter goal).",
+  "problem": "Intent is documented in a handful of rows (developer_rationale populated in a minority of legend/weapon changes) while the outcome metric (post-change pick/win in same tracker and scope) is missing in nearly all. Many 'intent' quotes are third-party summaries of designer's notes. Outcome assessment is possible only qualitatively from developer admissions.",
+  "evidence": "Vantage S29: intent 'underperforming and seeing less play' (report/legends/vantage.md line 41, EA Overclocked notes) - no post-S29 Vantage pick rate exists (only S24 0.4 and S26 1.4-1.6). Bloodhound: 'S28 buffs failed to lift mid/high-tier use' is EA qualitative text; S30 rework gave 9.9% overall but 1.3/0.8/0.5% Plat/Diamond/Master+; no post-S30-nerf figure (gap-pickrates-historical.md). Revenant 16.4% after the class change has a DISPUTED date (July 2025 vs earlier). TTK: developer admissions (S28 notes) but weapon_ttk cannot measure (M09). Cipher Strongholds intent is a single BR Systems Lead quote via mixed-news. S31 balance patch (2026-12-09) has no post-patch data.",
+  "recommended_wording": "Use the format 'Developer stated intent X; the database contains no measured outcome' for all but 2-3 cases, and say for Bloodhound that the developers' own subsequent action (nerf within a month) is the only evidence of mis-tuning. Do not write 'the buff worked/failed'."
+ },
+ {
+  "id": "M20",
+  "severity": "medium",
+  "topic": "Historical vs current comparability (Q11)",
+  "claim_at_risk": "Comparisons across seasons: legend power, pick concentration, TTK, event counts, population, ranked distribution, patch cadence.",
+  "problem": "Game rules, loot, armor (evo -> legend armor S20, helmets removed S24), TTK (S24 damage buff), map pool, modes, ranked ladders, legends count (28), crossplay/progression, and tracker coverage all change; the data are thin and non-overlapping across seasons (6 of 115 numeric rows carry an observation window; 1-4 weapons per pre-S25 season). Current-season (S31) data are dominated by 1-day-old snapshots.",
+  "evidence": "Evidence: pick-rate rows exist for S09, S11, S16, S20-S26, S30, S31 only (no row for S01-S08, S10, S12-S15, S17-S19, S27-S29), with different trackers each; the 2022 and 2025 'top pick' values (Ash 15.4% -> 22.7%) differ by number of legends (Ash did not exist at S09; 28 legends by S31). S31 pick snapshot is limited to the top 4 of ~28 legends (pr-001..004 note 'remaining 24 not retrieved'). Patch gaps use 91 distinct dated patches incl. 25 'announced' ones and one dated 2027-01-05, after the as-of date 2026-12-18.",
+  "recommended_wording": "Restrict claims to within-snapshot comparisons and say 'across eras the rules, populations and trackers differ'. Do not compare 'most picked' across seasons. Exclude announced/future-dated patches from cadence statistics or label them."
+ },
+ {
+  "id": "M21",
+  "severity": "medium",
+  "topic": "Patch cadence statistics (audit)",
+  "claim_at_risk": "analysis patch_cadence: mean gap 32.1 d (CI 24.8-39.8), median 14.5 d; 'last' 2027-01-05.",
+  "problem": "Gaps are computed between distinct dates in a registry that the analysis itself describes as incomplete, including 25 patches typed 'announced' and one future-dated entry (2027-01-05 Cipher midseason, announced). Gap length therefore reflects retrieval completeness, not release cadence; bootstrap CI assumes iid sampling of dates.",
+  "evidence": "patches.csv gap-s31-cipher-state-patches-005 date 2027-01-05 announced_or_live=announced; Counter(announced_or_live): live_confirmed 89, announced 25, blank 15. patches per season: S17 0, S11 2, S13/S14/S15/S16 1.",
+  "recommended_wording": "Drop cadence mean/CI or relabel 'spacing between retrieved patch dates'; exclude announced entries after the as-of date."
+ },
+ {
+  "id": "M22",
+  "severity": "medium",
+  "topic": "Season duration statistics (audit)",
+  "claim_at_risk": "analysis season_duration_days mean 92.0, first-half 94.2 vs second-half 89.8 'seasons got shorter'.",
+  "problem": "The two halves differ by 4.4 days with overlapping CIs ([89.6,100.1] vs [87.0,92.9]); 11 of 31 seasons carry DISPUTED dates; the difference is driven by S03/S04-era 126-day seasons.",
+  "evidence": "analysis_results.json season_duration_days.disputed_season_dates: S11, S14, S15, S22, S24-S30; max 126 (S03), min 78.",
+  "recommended_wording": "If cited, say 'typical season length about 3 months (median 91 d), no statistically distinguishable change; some boundary dates disputed'."
+ },
+ {
+  "id": "M23",
+  "severity": "medium",
+  "topic": "Duplicate / mislabeled observations inflating n (audit)",
+  "claim_at_risk": "'89 source-backed pick-rate observations', 'sets' and any count-based reliability claim.",
+  "problem": "8 verbatim duplicate (legend, value, season, scope) rows from two agents; the same underlying article is stored with different tracker strings, so groups split and double-count; conflicting rows for the same article (Revenant 21.5 = Alter 21.5; Lifeline 10.2 vs 6.8 on one page) are retained and counted.",
+  "evidence": "Duplicates: Pathfinder 14.3 (S22), Wraith 5.1 (S22), Octane 8.5/Pathfinder 7.3/Wraith 7.2 (S20), Ash 15.4/Octane 10.9/Wraith 10.1 (S11) each appear in both gap-pickrates-historical and stats-legend-pick-rates-historical; Revenant 21.5 and Alter 21.5 (pr-068/069, undated 'The Spike', Alter released later); Lifeline 10.2 vs 6.8 (pr-016/017).",
+  "recommended_wording": "Report the number of distinct source articles and distinct (legend, season, source) observations; quote 'n' after de-duplication (115 numeric rows -> 107)."
+ },
+ {
+  "id": "M24",
+  "severity": "medium",
+  "topic": "Predator 'win rate' definition and mixed scopes (audit)",
+  "claim_at_risk": "Predator win rates (52.9, 56.3, 50.5, 54.8, 50.4) as evidence of legend strength at the top.",
+  "problem": "Top-100 Predator views are tiny, highly selected, change daily, and the win rate is undefined (the source reports an across-legend average of 49.7%, impossible for a 20-squad BR 'win'). Platform split, update time and game count are not stated for most rows; Axle's 156,099 games is the only n.",
+  "evidence": "pf-005..007 population_note: 'Top 100 Predators per platform, read 2026-11-03; average win rate across legends given as 49.7%'; pf-008 Axle 50.4 over 156,099 games (S30, stale); Bangalore 54.8 (S26) with sample 'not stated'; Epic Carry/LFCarry are commercial boosting sites (tier 9).",
+  "recommended_wording": "Call these 'tracker-reported win-rate-like metric for top-100 Predator players, definition unverified'; do not present differences of 1-6 points as strength, and add binomial uncertainty where n is available (Axle: n=156,099, 95% CI about +/-0.25 points, but top-100 selection dominates)."
+ },
+ {
+  "id": "M25",
+  "severity": "medium",
+  "topic": "Weekly-change and blended-snapshot figures (audit)",
+  "claim_at_risk": "Bloodhound -34.6%, Wraith -21.9%, Lifeline -13.7% weekly pick-rate change (S31).",
+  "problem": "Relative vs percentage-point change is an assumption; weekly windows straddle the 2026-12-09 balance patch and Split 2 reset (Dec 15); sample and base value are not given; source is a search summary of a guide page; status ESTIMATE.",
+  "evidence": "legend_performance pf-009..011 population_note: 'assumed relative %, not percentage points; page wording down X%'; pr-001 note 'Data post-dates the 9 Dec 2026 patch only by ~1 day so may blend pre/post patch'.",
+  "recommended_wording": "Do not cite these as patch effects; either omit or label 'unverified direction of change in tracker data around a patch'."
+ },
+ {
+  "id": "M26",
+  "severity": "low",
+  "topic": "Metabot and secondary-site pick rates (Q5)",
+  "claim_at_risk": "Metabot S31 Octane 32.7%/Pathfinder 26.9% as 'pick rates'.",
+  "problem": "Metabot labels squad presence as 'pick rate'; recorded matches come from desktop-app users only (self-selected); and the ranked leader/top-3 reading is internally conflicting (Octane/Pathfinder/Alter vs Pathfinder/Octane/Revenant).",
+  "evidence": "legend_pick_rates pr-005..009 (squad_presence_rate, ESTIMATE/DISPUTED); legend_performance pf-001..004 (Octane/Pathfinder win ~8%, top-5 rate 34.9/40.0, DISPUTED).",
+  "recommended_wording": "Keep under 'squad presence (Metabot desktop-app sample)' and do not blend with ALS shares."
+ },
+ {
+  "id": "M27",
+  "severity": "low",
+  "topic": "Coverage-derived 'evidence quality' shares (audit)",
+  "claim_at_risk": "evidence_quality source_backed_share (e.g., legend_pick_rates 0.644; legend_performance 0.242; weapon_stats 0.442).",
+  "problem": "analysis.py counts DISPUTED as source-backed in source_backed_share (BACKED | {'DISPUTED'}), and UNAVAILABLE placeholder rows are denominators, so the share mixes coverage with reliability; 'source-backed' does not mean verified (tier 9 SEO sites).",
+  "evidence": "analysis.py line ~257: sum(c[k] for k in BACKED | {'DISPUTED'}) / len(rows); legend_pick_rates: THIRD_PARTY 91 + DISPUTED 22 + ESTIMATE 7 + OFFICIAL 1 of 177; 123 of 127 sourced rows are tier 9.",
+  "recommended_wording": "Report 'rows with a retrieved citation' separately from 'rows corroborated by 2+ independent sources'; the latter is very small (legend_pick_rates: 0 CORROBORATED rows)."
+ },
+ {
+  "id": "M28",
+  "severity": "low",
+  "topic": "Class-level and legend-count conclusions (Q1/Q2 extension)",
+  "claim_at_risk": "Class popularity or class-level balance conclusions (Assault vs Support etc.) and 'legend release cadence' trends.",
+  "problem": "Class membership changes (Revenant Skirmisher -> Assault; reworked legends) and the pick data cover too few legends per snapshot for class aggregation; shares in single snapshots do not sum to 100% so class totals would be underestimates.",
+  "evidence": "analysis legend_classes counts class_current only; S31 pick snapshot lists 4 of 28 legends; the one 11-legend 'set' is a cross-season composite (M07).",
+  "recommended_wording": "Do not produce class pick-rate aggregates; describe class counts only as catalog counts."
+ }
+]

@@ -1,0 +1,272 @@
+[
+ {
+  "row_id": "gap-algs-meta-apacn-crypto",
+  "dataset": "legend_pick_rates",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esports.gg/news/apex-legends/which-legend-has-the-highest-algs-pick-rate",
+  "independent_of_original_source": false,
+  "note": "esports.gg article states Crypto 37.05% in APAC North ALGS; same article as recorded. apexlegendsstatus attribution and split/date not verified."
+ },
+ {
+  "row_id": "gap-algs-meta-y4champ-gibraltar",
+  "dataset": "legend_pick_rates",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esportsinsider.com/2025/02/year-4-algs-apex-legends-esport",
+  "independent_of_original_source": true,
+  "note": "Sportskeeda states 99.5%; Esports Insider confirms Gibraltar/Newcastle most used but no value. A Dot Esports piece gives Gibraltar 72% (event unclear). Value unconfirmed independently."
+ },
+ {
+  "row_id": "gap-algs-meta-y4na-valkyrie",
+  "dataset": "legend_pick_rates",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": "https://esports.gg/news/apex-legends/which-legend-has-the-highest-algs-pick-rate",
+  "independent_of_original_source": false,
+  "note": "Retrieved esports.gg snippets gave Crypto 37.05% and Seer 96.62% (APAC S) but no Valkyrie 70.69% for NA. Not confirmed."
+ },
+ {
+  "row_id": "gap-algs-meta-y5fin-bangalore",
+  "dataset": "legend_pick_rates",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://apexlegendsstatus.com/algs/Y5-Split2/ALGS-Championships/Global/Finals/Finals",
+  "independent_of_original_source": false,
+  "note": "Tracker page shows Bangalore top at 47.22% (85 occurrences; Valkyrie 40.56, Crypto 38.89) for Y5 S2 Global Finals. Same page as recorded; 2026-01-18 date not checked."
+ },
+ {
+  "row_id": "gap-pickrates-current-pr-003",
+  "dataset": "legend_pick_rates",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Searched Season 31 Mad Maggie pick rate; no figure surfaced for timesaver.gg or elsewhere."
+ },
+ {
+  "row_id": "gap-pickrates-current-pr-010",
+  "dataset": "legend_pick_rates",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://epiccarry.com/blogs/apex-legends-tier-list/",
+  "independent_of_original_source": false,
+  "note": "EpicCarry (read Nov 3 2026) says Pathfinder picked in 16.4% of games, 52.9% win. Same source; Predator/top-100 scope not explicit in retrieved snippet."
+ },
+ {
+  "row_id": "gap-pickrates-current-pr-017",
+  "dataset": "legend_pick_rates",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Revenant 8.9% (pley.gg) not found. Other sources show Revenant at 5.9% (S22) to 16.4% (S18); different seasons, no match."
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-004",
+  "dataset": "legend_pick_rates",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dotesports.com/apex-legends/news/all-apex-legends-character-pick-rates",
+  "independent_of_original_source": false,
+  "note": "Dot Esports summary: Season 22, accurate as of Oct 14 2024, Octane 6.0% (Pathfinder 14.3, Lifeline 8.0). Same outlet as recorded."
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-009",
+  "dataset": "legend_pick_rates",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dotesports.com/apex-legends/news/all-apex-legends-character-pick-rates",
+  "independent_of_original_source": false,
+  "note": "Dot Esports summary: Season 20, as of Feb 20 2024, Wraith 4th at 7.2% (Octane 8.5, Bangalore 7.1). Same outlet as recorded."
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-016",
+  "dataset": "legend_pick_rates",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.thespike.gg/apex-legends/legends/apex-legends-pick-rates",
+  "independent_of_original_source": false,
+  "note": "TheSpike text says Lifeline 10.2% but its own S21 table shows 6.8%; Dot Esports gives 8.0% for S22. Internal/inter-source conflict; value not independently confirmed."
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-021",
+  "dataset": "legend_pick_rates",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Wraith 10.1% on esports.gg pick-rate guide not retrieved. S16 snapshots give Wraith 9.5 to 11.6%; no matching figure."
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-027",
+  "dataset": "legend_pick_rates",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Dexerto Crypto 1.9% article not retrieved. Other outlets show Crypto 1.5% (Feb 2024), 1.2% elsewhere; no 1.9% found."
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-032",
+  "dataset": "legend_pick_rates",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.sportskeeda.com/esports/apex-legends-pick-rates-all-legends-tierlist-may-2025",
+  "independent_of_original_source": false,
+  "note": "Sportskeeda May 2025 article: Pathfinder steady at 9.6% (Ash 22.7%, Sparrow 12.6%). Same article as recorded."
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-037",
+  "dataset": "legend_pick_rates",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://gameriv.com/apex-legends-character-pick-rate/",
+  "independent_of_original_source": true,
+  "note": "Sportskeeda lists Ash 18.4% (S26). GameRiv gives 18%, Setup.gg 19.6%, esports.gg about 20%. Near but not identical; snapshot dates differ."
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-043",
+  "dataset": "legend_pick_rates",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.setup.gg/news/apex-legends-season-26-meta-picks-and-top-picks/",
+  "independent_of_original_source": false,
+  "note": "Setup.gg gives Bangalore 6.5% (4th) but Sportskeeda 11.7% and GameRiv 14.5% for S26. Sources conflict; value matches recorded source only."
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-048",
+  "dataset": "legend_pick_rates",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Vantage 1.6% on the Sportskeeda S26 chart not seen in retrieved text."
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-053",
+  "dataset": "legend_pick_rates",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "No Horizon Master/Predator 6.5% found. One undated top-100 page lists Horizon 19.4%; different scope. Esportstales page not read."
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-058",
+  "dataset": "legend_pick_rates",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://lfcarry.com/guides/apex-legends-tier-list",
+  "independent_of_original_source": true,
+  "note": "esports.gg S30 snapshot (Aug 24) shows Loba 22.8% pick, 50.3% win; lfcarry (ALS data, mid-Aug) also gives Loba 22.8%."
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-064",
+  "dataset": "legend_pick_rates",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Bloodhound 0.5% Master/Predator not found; allthings.how not retrieved. Other snapshots show Bloodhound 5.9 to 9.5% in other seasons/ranks."
+ },
+ {
+  "row_id": "stats-legend-pick-rates-historical-pr-002",
+  "dataset": "legend_pick_rates",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Ash 15.4% on Dot Esports page not seen; retrieved Dot Esports data covered S20/S22/S16 and had no Ash figure."
+ },
+ {
+  "row_id": "stats-legend-pick-rates-historical-pr-007",
+  "dataset": "legend_pick_rates",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://twinfinite.net/2023/03/all-legend-pick-rates-in-apex-legends/",
+  "independent_of_original_source": true,
+  "note": "A May 2 2023 (S16, ALS) snapshot has Octane 10.1%, but the AOTF S16 article is reported to list Octane 10.8%. Source/date attribution of 10.1 uncertain."
+ },
+ {
+  "row_id": "stats-legend-pick-rates-historical-pr-012",
+  "dataset": "legend_pick_rates",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "esports.net Wraith 7.2% not retrieved. 7.2% matches Dot Esports Feb 2024 (S20), but not shown for esports.net."
+ },
+ {
+  "row_id": "gap-pickrates-current-pf-001",
+  "dataset": "legend_performance",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://metabot.gg/en/apex-legends/tier-list",
+  "independent_of_original_source": false,
+  "note": "Metabot S31 (updated Dec 3 2026): Octane win rate 8.3% (pick 32.7%, top5 34.9%). Win rate is per-match placement-1 rate, not K/D-style; same page as recorded."
+ },
+ {
+  "row_id": "gap-pickrates-current-pf-003",
+  "dataset": "legend_performance",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://metabot.gg/en/apex-legends/tier-list",
+  "independent_of_original_source": false,
+  "note": "Metabot S31 tier list shows Octane top-5 rate 34.9%. Same page as recorded; metric is Metabot-sample specific, not comparable to ALS."
+ },
+ {
+  "row_id": "gap-pickrates-current-pf-006",
+  "dataset": "legend_performance",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "EpicCarry Octane Predator win rate 50.5% not retrieved (only Pathfinder 16.4%/52.9% seen). S30 Predator data elsewhere has Octane 47.5%."
+ },
+ {
+  "row_id": "gap-pickrates-current-pf-008",
+  "dataset": "legend_performance",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Axle Predator win rate 50.4% (lfcarry) not found; esports.gg S30 shows Axle 49% all-ranks win rate."
+ },
+ {
+  "row_id": "gap-pickrates-current-pf-011",
+  "dataset": "legend_performance",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "No Lifeline weekly pick-rate change (-13.7) found for S31; timesaver.gg snippet not retrieved."
+ },
+ {
+  "row_id": "gap-pickrates-historical-pf-001",
+  "dataset": "legend_performance",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esports.gg/guides/apex-legends/apex-legends-tier-list/",
+  "independent_of_original_source": false,
+  "note": "esports.gg S30 snapshot (Aug 24): Axle 25.2% pick, 49% win. Same page as recorded; tracker not stated there."
+ },
+ {
+  "row_id": "gap-pickrates-historical-pf-004",
+  "dataset": "legend_performance",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esports.gg/guides/apex-legends/apex-legends-tier-list/",
+  "independent_of_original_source": false,
+  "note": "esports.gg S30 snapshot (Aug 24): Pathfinder 9.3% pick, 50% win. Another Aug 2026 guide (Predator data) gives 50.7% win."
+ },
+ {
+  "row_id": "gap-pickrates-historical-pf-006",
+  "dataset": "legend_performance",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Bangalore Predator win rate 54.8% (gameriv) not found in retrieved results."
+ }
+]

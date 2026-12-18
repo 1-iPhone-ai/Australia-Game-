@@ -1,0 +1,330 @@
+[
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:001",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "r-301-carbine",
+   "metric": "body_damage",
+   "value": 15,
+   "unit": "dmg",
+   "valid_from_season_id": "S31"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://metabot.gg/en/apex-legends/weapons/r-301"
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:007",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "r-301-carbine",
+   "metric": "mag_base",
+   "value": 18,
+   "unit": "rounds"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://liquipedia.net/apexlegends/Weapons"
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:014",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "flatline",
+   "metric": "rate_of_fire_rps",
+   "value": 10,
+   "unit": "rps"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://liquipedia.net/apexlegends/Weapons"
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:022",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "havoc",
+   "metric": "mag_base",
+   "value": 18,
+   "unit": "rounds",
+   "valid_from_season_id": "S31"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.wiki.gg/wiki/HAVOC_Rifle"
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:043",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "nemesis-burst-ar",
+   "metric": "body_damage",
+   "value": 17,
+   "unit": "dmg",
+   "valid_from_season_id": "S31"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://metabot.gg/en/apex-legends/weapons/nemesis"
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:062",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "prowler-burst-pdw",
+   "metric": "body_damage",
+   "value": 14,
+   "unit": "dmg"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://www.dexerto.com/wikis/apex-legends/weapons/smg/prowler-burst-pdw/"
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:069",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "alternator-smg",
+   "metric": "rate_of_fire_rps",
+   "value": 10,
+   "unit": "rps"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://liquipedia.net/apexlegends/Weapons"
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:080",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "volt-smg",
+   "metric": "body_damage",
+   "value": 15,
+   "unit": "dmg"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.dexerto.com/wikis/apex-legends/weapons/smg/volt-smg/"
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:088",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "car-smg",
+   "metric": "headshot_damage",
+   "value": 18,
+   "unit": "dmg",
+   "valid_from_season_id": "S31"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://metabot.gg/en/apex-legends/weapons/car-smg"
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:105",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "m600-spitfire",
+   "metric": "mag_base",
+   "value": 35,
+   "unit": "rounds",
+   "valid_from_season_id": "S25"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/apex-legends-weapon-damage-stats-list"
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:115",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "rampage-lmg",
+   "metric": "body_damage",
+   "value": 30,
+   "unit": "dmg",
+   "valid_from_season_id": "S25"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/apex-legends-weapon-damage-stats-list"
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:123",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "devotion",
+   "metric": "headshot_damage",
+   "value": 20,
+   "unit": "dmg"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://apexlegends.wiki.gg/wiki/Devotion"
+ },
+ {
+  "row_id": "gap-weapons-other-ws-006",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "longbow-dmr",
+   "metric": "headshot_damage",
+   "value": 108,
+   "unit": "dmg",
+   "valid_from_season_id": "S31"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://metabot.gg/en/apex-legends/weapons/longbow"
+ },
+ {
+  "row_id": "gap-weapons-other-ws-019",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "wingman",
+   "metric": "body_damage",
+   "value": 48,
+   "unit": "dmg",
+   "valid_from_season_id": "S25"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/apex-legends-weapon-damage-stats-list"
+ },
+ {
+  "row_id": "gap-weapons-other-ws-028",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "mastiff",
+   "metric": "body_damage",
+   "value": 95,
+   "unit": "dmg",
+   "valid_from_season_id": "S31"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://metabot.gg/en/apex-legends/weapons/mastiff"
+ },
+ {
+  "row_id": "gap-weapons-other-ws-033",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "mastiff",
+   "metric": "mag_base",
+   "value": 5,
+   "unit": "rounds"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://liquipedia.net/apexlegends/Weapons"
+ },
+ {
+  "row_id": "gap-weapons-other-ws-043",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "eva-8-auto",
+   "metric": "body_damage",
+   "value": 48,
+   "unit": "dmg"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/apex-legends-weapon-damage-stats-list"
+ },
+ {
+  "row_id": "gap-weapons-other-ws-048",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "mozambique",
+   "metric": "headshot_damage",
+   "value": 54,
+   "unit": "dmg",
+   "attachments_note": "Hammerpoint rounds"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/apex-legends-weapon-damage-stats-list"
+ },
+ {
+  "row_id": "gap-weapons-other-ws-053",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "mozambique",
+   "metric": "rate_of_fire_rps",
+   "value": 2.2,
+   "unit": "rps"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.gfinityesports.com/article/mozambique-stats-dps-how-to-use-skins"
+ },
+ {
+  "row_id": "gap-weapons-other-ws-062",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "triple-take",
+   "metric": "mag_base",
+   "value": 6,
+   "unit": "rounds"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/apex-legends-weapon-damage-stats-list"
+ },
+ {
+  "row_id": "gap-weapons-other-ws-075",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "30-30-repeater",
+   "metric": "body_damage",
+   "value": 43,
+   "unit": "dmg",
+   "attachments_note": "Uncharged"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/apex-legends-weapon-damage-stats-list"
+ },
+ {
+  "row_id": "gap-weapons-other-ws-089",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "sentinel",
+   "metric": "body_damage",
+   "value": 70,
+   "unit": "dmg",
+   "attachments_note": "Uncharged"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/apex-legends-weapon-damage-stats-list"
+ },
+ {
+  "row_id": "gap-weapons-other-ws-106",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "charge-rifle",
+   "metric": "rate_of_fire_rps",
+   "value": 0.43,
+   "unit": "rps"
+  },
+  "recorded_status": "CALCULATED",
+  "recorded_source_url": "https://liquipedia.net/apexlegends/Weapons"
+ },
+ {
+  "row_id": "weapons-01-throwing-knife:stat:016",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "r-301-carbine",
+   "metric": "body_damage",
+   "value": 14,
+   "unit": "dmg",
+   "valid_from_season_id": "S00",
+   "attachments_note": "Light ammo; optics, barrel stabilizer, mag, stock; hop-ups vary by season"
+  },
+  "recorded_status": "RECALL_UNVERIFIED",
+  "recorded_source_url": null
+ },
+ {
+  "row_id": "weapons-02-re-45-stat-019",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "re-45-auto",
+   "metric": "mag_base",
+   "value": 20,
+   "unit": "rounds"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://metabot.gg/en/apex-legends/weapons/re-45"
+ },
+ {
+  "row_id": "weapons-03-kraber-50-cal-sniper-ws-075",
+  "dataset": "weapon_stats",
+  "claim": {
+   "weapon_id": "kraber-50-cal-sniper",
+   "metric": "rate_of_fire_rps",
+   "value": 0.4167,
+   "unit": "rps",
+   "valid_from_season_id": "S17",
+   "attachments_note": "25 RPM / 60 s."
+  },
+  "recorded_status": "CALCULATED",
+  "recorded_source_url": "https://liquipedia.net/apexlegends/Weapons"
+ }
+]

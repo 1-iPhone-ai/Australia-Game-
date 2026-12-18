@@ -1,0 +1,326 @@
+[
+ {
+  "row_id": "gapfill2-algs-recent-014",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.talkesport.com/wiki/apex-legends/algs-championship/2023/",
+  "independent_of_original_source": null,
+  "note": "BLVKHVND 3rd with 68 points matches talkesport standings and the search summary; OpTic/TSM point totals in same table are inconsistent, so table needs care."
+ },
+ {
+  "row_id": "gapfill2-algs-early-028",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dotesports.com/apex-legends/news/who-won-the-2024-algs-split-2-playoffs-final-scores-and-standings",
+  "independent_of_original_source": null,
+  "note": "Spacestation Gaming (Phony, Koyful, Xynew) won Mannheim Split 2 Playoffs Aug 29-Sep 1 2024 via match point in game ten; date window fits S22."
+ },
+ {
+  "row_id": "gapfill2-algs-early-024",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dotesports.com/?p=791538",
+  "independent_of_original_source": true,
+  "note": "Dotesports 'Who won the ALGS Split One Playoffs 2023' and results headline: TSM won Y3 Split 1 Playoffs (London, Feb 2-5 2023)."
+ },
+ {
+  "row_id": "gapfill2-algs-recent-022",
+  "dataset": "competitive_meta",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.talkesport.com/wiki/apex-legends/algs-championship/2023/",
+  "independent_of_original_source": false,
+  "note": "DreamFire 55 points matches talkesport only; summary flagged FaZe/DreamFire figures as single-source. No independent confirmation."
+ },
+ {
+  "row_id": "gapfill2-algs-early-030",
+  "dataset": "competitive_meta",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Searched; no result listed Mannheim Day 2 maps. Also claim text lumps Storm Point Day 2 with finals match 7, and is identical to the World's Edge row."
+ },
+ {
+  "row_id": "gapfill2-algs-early-023",
+  "dataset": "competitive_meta",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within search budget; composition presence 42 percent unchecked."
+ },
+ {
+  "row_id": "gapfill2-algs-recent-015",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.talkesport.com/wiki/apex-legends/algs-championship/2023/",
+  "independent_of_original_source": null,
+  "note": "The Dojo 4th (65 points) per talkesport standings and summary; BLVKHVND 3rd, LG Chivas 5th."
+ },
+ {
+  "row_id": "gapfill2-algs-recent-021",
+  "dataset": "competitive_meta",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.talkesport.com/wiki/apex-legends/algs-championship/2023/",
+  "independent_of_original_source": false,
+  "note": "Dreamfire 7th matches talkesport only; flagged single-source. No independent confirmation."
+ },
+ {
+  "row_id": "gapfill2-algs-early-012",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dotesports.com/?p=630827",
+  "independent_of_original_source": true,
+  "note": "Dotesports final standings: DarkZero 1st, Furia 2nd, 100 Thieves 3rd, Fnatic 4th at Raleigh 2022. Sample size 40 not verified. Exact page ID of standings uncertain (mirror domain)."
+ },
+ {
+  "row_id": "gapfill2-algs-recent-037",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dotesports.com/apex-legends/news/algs-split-1-playoffs-ewc-win-unlimit-champions",
+  "independent_of_original_source": true,
+  "note": "Multiple outlets (Dotesports, EWC, Insider Gaming) report UNLIMIT won ALGS Y6 Split 1 Playoffs at EWC 2026 Paris, press release 2026-07-11; fits S29 window."
+ },
+ {
+  "row_id": "gapfill2-algs-early-002",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.esportsearnings.com/events/8801-algs-championship-2021",
+  "independent_of_original_source": true,
+  "note": "Search source lists Y1 Championship regional winners: Kungarna NA, SCARZ Europe, FENNEL Korea, Wolfpack Arctic, Paradox. SCARZ regional champion confirmed."
+ },
+ {
+  "row_id": "gapfill2-algs-early-022",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.talkesport.com/wiki/apex-legends/algs-championship/2023/",
+  "independent_of_original_source": true,
+  "note": "BLVKHVND 3rd at Y3 Championship per talkesport standings; consistent with esports.gg top-three reports."
+ },
+ {
+  "row_id": "gapfill2-algs-early-017",
+  "dataset": "competitive_meta",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "No result confirmed 12/9 placement points; only a low-quality site listing 20/15/12. Kill point of 1 each confirmed. Check official ALGS rulebook for the era."
+ },
+ {
+  "row_id": "gapfill2-algs-recent-031",
+  "dataset": "competitive_meta",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within search budget; Day 1 Ash pick count unchecked."
+ },
+ {
+  "row_id": "gapfill2-algs-recent-008",
+  "dataset": "competitive_meta",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Searched Mastiff usage, 637 kills and S23 nerf; no result mentioned any of it. Note recorded text says Sapporo Y4 Champs in Feb 2025, the event itself is confirmed."
+ },
+ {
+  "row_id": "gapfill2-algs-early-008",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.gamespot.com/articles/algs-prize-pool-reaches-2-58-million-after-crowdfunding-campaign/1100-6492323",
+  "independent_of_original_source": true,
+  "note": "EA announced final Championship pool US$2,580,590 after crowdfunding; talkesport rounds to 2,580,000. Sample size 60 not verified."
+ },
+ {
+  "row_id": "gapfill2-algs-early-007",
+  "dataset": "competitive_meta",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Initial planned pool US$1,000,000; final pool US$2,580,590 after crowdfunding",
+  "evidence_url": "https://www.gamespot.com/articles/algs-prize-pool-reaches-2-58-million-after-crowdfunding-campaign/1100-6492323",
+  "independent_of_original_source": true,
+  "note": "US$1M was the original base pool; the final Y1 Championship prize pool reached US$2.58M, so 1,000,000 as the prize pool is misleading."
+ },
+ {
+  "row_id": "gapfill2-algs-early-020",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.wtoc.com/2023/09/11/tsm-wins-algs-championship-with-an-astounding-comeback/",
+  "independent_of_original_source": true,
+  "note": "WTOC (Sept 11 2023): TSM won ALGS Championship in Birmingham via match point comeback on Sept 10 2023."
+ },
+ {
+  "row_id": "gapfill2-algs-recent-023",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/compete/news/year3-championship",
+  "independent_of_original_source": true,
+  "note": "Search results state Y3 Championship held in Birmingham, Sept 2023, TSM won. Exact quote not on the cited page snippet."
+ },
+ {
+  "row_id": "gapfill2-algs-early-014",
+  "dataset": "competitive_meta",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dotesports.com/?p=630827",
+  "independent_of_original_source": true,
+  "note": "Raleigh 2022 and placings confirmed; US$2M pool and 40 teams were not found in results. Unified LAN claim unchecked."
+ },
+ {
+  "row_id": "gapfill2-algs-early-016",
+  "dataset": "competitive_meta",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Searched; results did not name the Y2 Split 2 Playoffs winner. Reignite unconfirmed."
+ },
+ {
+  "row_id": "gapfill2-algs-early-029",
+  "dataset": "competitive_meta",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Searched; no result listed Mannheim Day 2 maps. Row duplicates Storm Point text verbatim."
+ },
+ {
+  "row_id": "gapfill2-algs-early-026",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.hotspawn.com/apex-legends/news/reject-winnity-takes-algs-2024-split-1-playoffs-first-apex-lan-trophy-for-apac-north",
+  "independent_of_original_source": true,
+  "note": "REJECT WINNITY won Y4 Split 1 Playoffs, Los Angeles, May 2-5 2024, 86 points, $300k. Multiple outlets agree; DISPUTED label looks unwarranted."
+ },
+ {
+  "row_id": "gapfill2-algs-recent-019",
+  "dataset": "competitive_meta",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.talkesport.com/wiki/apex-legends/algs-championship/2023/",
+  "independent_of_original_source": false,
+  "note": "FaZe Clan 6th matches talkesport only; summary flagged as single-source. No independent confirmation."
+ },
+ {
+  "row_id": "gapfill2-algs-early-021",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.wtoc.com/2023/09/11/tsm-wins-algs-championship-with-an-astounding-comeback/",
+  "independent_of_original_source": true,
+  "note": "OpTic Gaming finished 2nd at Y3 Championship (WTOC and others). Reported points 83 vs 89 differ between sources."
+ },
+ {
+  "row_id": "gapfill2-algs-recent-002",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.sportskeeda.com/esports/algs-year-4-championship-results",
+  "independent_of_original_source": true,
+  "note": "Sportskeeda/Dexerto Finals table: GoNext 68 points, champion by match point, Alliance 95, Falcons 75. DISPUTED label looks unwarranted; points are Finals totals."
+ },
+ {
+  "row_id": "gapfill2-algs-early-009",
+  "dataset": "competitive_meta",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Start reported as Jan 15 but later delayed to Jan 29 2021; playoffs Mar 27-28; US$750,000 pool confirmed",
+  "evidence_url": "https://www.dexerto.com/apex-legends/algs-commissioner-interview-what-is-the-future-of-apex-legends-esports-1495877/",
+  "independent_of_original_source": true,
+  "note": "US$750k and qualification routes confirmed; start date conflicts (Jan 15 vs delayed Jan 29); end date Mar 28 consistent; five regions not verified. OFFICIAL_CONFIRMED label overconfident."
+ },
+ {
+  "row_id": "gapfill2-algs-recent-032",
+  "dataset": "competitive_meta",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within search budget; Pathfinder Day 1 pick count unchecked."
+ },
+ {
+  "row_id": "gapfill2-algs-recent-013",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.talkesport.com/wiki/apex-legends/algs-championship/2023/",
+  "independent_of_original_source": null,
+  "note": "BLVKHVND 3rd at Y3 Championship, 68 points per talkesport and summary."
+ },
+ {
+  "row_id": "gapfill2-algs-early-004",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.esportsearnings.com/events/8801-algs-championship-2021",
+  "independent_of_original_source": true,
+  "note": "Search source lists FENNEL as Korea regional winner at the Y1 Championship (wording 'FENNEL Korea')."
+ },
+ {
+  "row_id": "gapfill2-algs-recent-007",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esportsinsider.com/2025/01/alliance-algs-year-4-championship-group-stage-win",
+  "independent_of_original_source": false,
+  "note": "Alliance finished first in Y4 Championship group stage with 162 points; only the recorded source itself found."
+ },
+ {
+  "row_id": "gapfill2-algs-early-013",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dotesports.com/?p=630827",
+  "independent_of_original_source": true,
+  "note": "Dotesports final overall standings list FNATIC 4th at Raleigh 2022 ($160,000). Sample size 40 not verified."
+ },
+ {
+  "row_id": "gapfill2-algs-early-025",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.gosugamers.net/entertainment/news/68795-darkzero-esports-wins-its-second-international-lan-with-the-algs-split-2-playoffs",
+  "independent_of_original_source": false,
+  "note": "Search summary says a Split 2 2023 result has DarkZero winning Y3 Split 2 Playoffs with TSM second; the URL cited is the recorded source, not the independent one."
+ },
+ {
+  "row_id": "gapfill2-algs-recent-011",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.wtoc.com/2023/09/11/tsm-wins-algs-championship-with-an-astounding-comeback/",
+  "independent_of_original_source": true,
+  "note": "OpTic Gaming second at Y3 Championship per WTOC and standings."
+ },
+ {
+  "row_id": "gapfill2-algs-recent-006",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.sportskeeda.com/esports/algs-year-4-championship-results",
+  "independent_of_original_source": true,
+  "note": "Sportskeeda Finals: Team Falcons 3rd with 75 points. DISPUTED label looks unwarranted."
+ },
+ {
+  "row_id": "gapfill2-algs-recent-028",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dotesports.com/apex-legends/news/algs-2025-champs-year-5-results-winners-oblivion",
+  "independent_of_original_source": true,
+  "note": "Oblivion (Blinkzr Miguel Quiles, Monsoon Bowen Fuller, FunFPS Brandon Groombridge) won Y5 Championship Sapporo, Jan 15-18 2026."
+ }
+]

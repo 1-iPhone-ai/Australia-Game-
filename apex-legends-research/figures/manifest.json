@@ -1,0 +1,98 @@
+[
+ {
+  "file": "F01_timeline",
+  "title": "Complete timeline",
+  "caption": "Every season bar (S00 launch period to S31), Legend release dates and event start dates from the canonical datasets.",
+  "status": "generated"
+ },
+ {
+  "file": "F02_patches_and_balance_per_season",
+  "title": "Patch frequency and balance adjustments per season",
+  "caption": "Counts reflect what the research run could retrieve; they measure documentation density and are not the complete official change volume.",
+  "status": "generated"
+ },
+ {
+  "file": "F03_legend_balance_by_legend",
+  "title": "Legend buff/nerf/rework history",
+  "caption": "Counts of retrieved, source-backed change rows by classification; Legends with sparse retrieval are under-counted.",
+  "status": "generated"
+ },
+ {
+  "file": "F04_events",
+  "title": "Event frequency and classification",
+  "caption": "Classifications are kept as published at the time; nothing is retro-labelled.",
+  "status": "generated"
+ },
+ {
+  "file": "F05_event_durations",
+  "title": "Event duration comparison",
+  "caption": "Only events with documented start and end dates.",
+  "status": "generated"
+ },
+ {
+  "file": "F06_game_mode_timeline",
+  "title": "Game-mode introduction and removal timeline",
+  "caption": "Modes with documented introduction and removal/continuing status.",
+  "status": "generated"
+ },
+ {
+  "file": "F07_legend_release_and_classes",
+  "title": "Legend releases and class representation",
+  "caption": "From legends.csv (class_current falls back to class_original).",
+  "status": "generated"
+ },
+ {
+  "file": "F08_weapon_release_timeline",
+  "title": "Weapon release timeline",
+  "caption": "From weapons.csv; includes variants and removed weapons.",
+  "status": "generated"
+ },
+ {
+  "file": "F09_weapon_current_lethality",
+  "title": "Current weapon lethality (theoretical)",
+  "caption": "Only weapons with complete damage + rate-of-fire inputs appear (19 of 37 weapons).",
+  "status": "generated"
+ },
+ {
+  "file": "F10_coverage_matrix",
+  "title": "Statistical coverage matrix",
+  "caption": "Shows where reliable evidence exists. Grey cells mean no source-backed row.",
+  "status": "generated"
+ },
+ {
+  "file": "F11_evidence_quality",
+  "title": "Evidence composition by dataset",
+  "caption": "Share of rows per verification status.",
+  "status": "generated"
+ },
+ {
+  "file": "F12_pick_rates_best_set",
+  "title": "Legend pick rates (best-covered single source set)",
+  "caption": "One article, one scope and window only. The tracker population is a self-selected subset of players, not the whole player base; values are not comparable with other trackers or periods. Source: https://www.sportskeeda.com/esports/apex-legends-pick-rates-all-legends-tierlist-may-2025",
+  "status": "generated"
+ },
+ {
+  "file": "F13_pick_rate_by_tier_heatmap",
+  "title": "Pick-rate heatmap by Ranked tier",
+  "status": "not_generated",
+  "reason": "fewer than 5 legends with \u22651 tier observation / <20 tier observations in total"
+ },
+ {
+  "file": "F14_player_population",
+  "title": "Player population observations",
+  "caption": "Isolated dated observations by metric and scope; no lines are drawn because intervals between observations are irregular and measurement definitions differ. Steam CCU and EA-reported counts are never combined.",
+  "status": "generated"
+ },
+ {
+  "file": "F15_map_poi_changes",
+  "title": "Point-of-interest changes by map",
+  "caption": "Rows in map_pois.csv.",
+  "status": "generated"
+ },
+ {
+  "file": "F16_season_duration",
+  "title": "Season durations",
+  "caption": "Days from season start to the day before the next season starts (S00 and the running season excluded). Red = start/end dates disputed between sources.",
+  "status": "generated"
+ }
+]

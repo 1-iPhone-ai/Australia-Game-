@@ -1,0 +1,290 @@
+[
+ {
+  "row_id": "gapfill2-seasons-S24-S26:patch:showdown-bugfixes",
+  "dataset": "patches",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget; lower priority."
+ },
+ {
+  "row_id": "gap-s31-cipher-state-patches-003",
+  "dataset": "patches",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "EMP 50 shield damage Dec 10 confirmed; bug names reported as Ranked summary error / Winter Express respawn bug",
+  "evidence_url": "https://pley.gg/apex-legends/respawn-cut-c-a-r-damage-and-nemesis-magazines-in-apex-legends/",
+  "independent_of_original_source": true,
+  "note": "Search summaries say Dec 10 hotfix: Crypto EMP now 50 shield damage on direct hit. Bug-fix names differ across sources (Ranked summary error and Winter Express respawn bug vs Diamond Goliath). Summary-level only."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-p-007",
+  "dataset": "patches",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Two searches on Season 20 found no coverage of a Feb 15 2024 Wingman nerf hotfix; claim rests on a single headline."
+ },
+ {
+  "row_id": "gap-s31-cipher-state-patches-004",
+  "dataset": "patches",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Update dated 2026-12-15 per timesaver.gg; Jan 4 notes / Jan 5 update confirmed",
+  "evidence_url": "https://timesaver.gg/blog/apex-legends-patch-notes",
+  "independent_of_original_source": true,
+  "note": "Third-party blog confirms Split 2 plus new Battle Pass, ranked matchmaking fix, midseason notes Jan 4 and update Jan 5, but dates the update 12/15/2026. EA post may be titled 12/16."
+ },
+ {
+  "row_id": "gap-s31-cipher-state-patches-002",
+  "dataset": "patches",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://pley.gg/apex-legends/respawn-cut-c-a-r-damage-and-nemesis-magazines-in-apex-legends/",
+  "independent_of_original_source": true,
+  "note": "Independent search: C.A.R. 14 to 13 damage with handling nerfs; Nemesis magazines cut 4 rounds; most sources say Dec 9 2026. Live date therefore supported; recorded 'unconfirmed' is conservative."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-p-006",
+  "dataset": "patches",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.gamespot.com/articles/apex-legends-season-20-patch-notes-include-major-changes-to-ranked-crafting-and-legends/1100-6521003/",
+  "independent_of_original_source": true,
+  "note": "Season 20 Breakout launched Feb 13 2024; Legend Upgrades with 100+ perks and ranked/crafting changes confirmed. Specific ranked numbers (level 20, 20 RP) and Wingman hotfix not verified."
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-p-S23-launch",
+  "dataset": "patches",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dotesports.com/apex-legends/news/apex-legends-season-23-patch-notes-gibraltar-newcastle-buffs-and-more",
+  "independent_of_original_source": true,
+  "note": "Season 23 started Nov 5 2024; Gibraltar Dome cooldown 30s to 17s per Dotesports. Other items (Crypto EMP dome interaction, relics) not checked."
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-patches-007",
+  "dataset": "patches",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://gamingbolt.com/apex-legends-season-14-hunted-patch-notes-now-live-valkyrie-nerfed",
+  "independent_of_original_source": true,
+  "note": "Hunted launched Aug 9 2022; Valkyrie VTOL 8% less acceleration, 33% more fuel use; Vantage, Kings Canyon reforge, level cap rise, Newcastle/Maggie buffs confirmed. Spitfire change not found."
+ },
+ {
+  "row_id": "gap-weapons-balance-history-p-007",
+  "dataset": "patches",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://cache.esports.gg/news/apex-legends/apex-legends-season-24-patch-notes",
+  "independent_of_original_source": true,
+  "note": "esports.gg: R-301 13 to 14, Flatline 18 to 19, Havoc 18 to 21 with beam 70, Red Helmet new. Alternator gold rotation and Ash pick-rate figures not checked."
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-p-S23-mid",
+  "dataset": "patches",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Patch notes/event post dated 2025-01-06; live date 2025-01-07 unconfirmed",
+  "evidence_url": "https://www.ea.com/ea-play/news/astral-anomaly-event",
+  "independent_of_original_source": true,
+  "note": "EA listing for Astral Anomaly dated Jan 6 2025; Sportskeeda URL also says January 6; PCGamesN confirms Alter/Loba buffs. Jan 7 live date not independently confirmed."
+ },
+ {
+  "row_id": "gap-s31-cipher-state-patches-001",
+  "dataset": "patches",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://mp1st.com/title-updates-and-patches/apex-legends-cipher-update-now-live-via-patch-3-23-1-000-138",
+  "independent_of_original_source": true,
+  "note": "Season 31 live Nov 3 2026, patch 3.23 | 1.000.138; Crypto rework, Lifeline/Revenant buffs, Loba/Axle nerfs, Akimbo Wingman, Diamond+ legend bans, 99 QoL fixes. Strongholds, Hemlok, install size unchecked."
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-p-S28-launch",
+  "dataset": "patches",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://mp1st.com/title-updates-and-patches/apex-legends-breach-update-patch-3-03-1-000-117",
+  "independent_of_original_source": true,
+  "note": "Season 28 launched Feb 10 2026; patch 3.03/1.000.117; Hardlight Mesh, Fuse rework, Bloodhound/Catalyst buffs confirmed. Drop Zone ranked removal reported conflictingly by another outlet."
+ },
+ {
+  "row_id": "gapfill2-seasons-S30-S31:patch:cipher-nov25-update",
+  "dataset": "patches",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget; lower priority."
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-p-S17-mid",
+  "dataset": "patches",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.esports.net/news/apex-legends/apex-legends-patch-notes",
+  "independent_of_original_source": true,
+  "note": "June 20 2023 patch: Seer Heartbeat Sensor 75m to 50m with shorter delay confirmed; Nemesis nerfed; Eva-8 rate of fire buffed (claim says adjustments)."
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-p-S28-midseason",
+  "dataset": "patches",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Search found no Aftershock midseason coverage or date; Mar 23 2026 and version 28.1 unverified."
+ },
+ {
+  "row_id": "gapfill2-seasons-S30-S31:patch:marked-midseason",
+  "dataset": "patches",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/marked-midseason-patch-notes",
+  "independent_of_original_source": false,
+  "note": "EA notes: Split 2 starts Sept 15; new controller-hardware detection on PC/PlayStation/Xbox/Switch 2; Conduit ultimate polish; loot adjustments. Version 3.20 and other legends not verified."
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:patch:showdown-midseason",
+  "dataset": "patches",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esports.gg/news/apex-legends/apex-legends-ash-nerf-season-26-patch-26-1/",
+  "independent_of_original_source": false,
+  "note": "Season 26 midseason went live Sept 16 2025; Ash dash cooldown 8s to 12s; Ash pick rate about 20%; Wild Iron event with Flatline explosive bullets. Other changes unchecked."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-p-008",
+  "dataset": "patches",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Core confirmed; numeric values not independently verified",
+  "evidence_url": "https://esports.gg/news/apex-legends/apex-season-20-patch-delivers-game-changing-bangalore-nerf",
+  "independent_of_original_source": false,
+  "note": "Bangalore nerf (biggest since Seer) and care-package gold weapon change confirmed; specific numbers (4.5 min, 18 to 11 s, 3.5 HP/s) not seen in results; no date in claim."
+ },
+ {
+  "row_id": "seasons-S18-S20-p-s19-mid",
+  "dataset": "patches",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Content confirmed; Jan 9 2024 date unverified",
+  "evidence_url": "https://www.sportskeeda.com/esports/apex-legends-mid-season-update-patch-notes-season-19-legend-changes-weapon-changes-map-updates",
+  "independent_of_original_source": true,
+  "note": "Content confirmed: Mastiff reload cut, R-99 12 to 11, C.A.R. 13 to 12, Catalyst change, FFVII Rebirth event. Jan 9 2024 date not shown in results; S19 began Oct 31 2023 so Sept 12 was wrong."
+ },
+ {
+  "row_id": "gapfill2-seasons-S30-S31:patch:marked-hotfix-aug25",
+  "dataset": "patches",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget; lower priority."
+ },
+ {
+  "row_id": "gap-weapons-balance-history-p-004",
+  "dataset": "patches",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget; lower priority."
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:patch:future-icons-event",
+  "dataset": "patches",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget; lower priority."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-018",
+  "dataset": "gameplay_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://sportskeeda.com/esports/news-apex-legends-season-18-patch-notes-all-weapon-changes-legends",
+  "independent_of_original_source": true,
+  "note": "Season 18 notes: Frag Grenade outer radius 320 to 350, inner 96 to 125; Thermite fire VFX adjusted to match damage area. Season 18 launched Aug 8 2023."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-005",
+  "dataset": "gameplay_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget; lower priority."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-016",
+  "dataset": "gameplay_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Marked midseason/launch results confirm Aug 3 2026 notes date but nothing on Gold Backpack removal. Season 30 started Aug 4, so Aug 3 is notes date."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-008",
+  "dataset": "gameplay_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget; lower priority."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-019",
+  "dataset": "gameplay_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget; lower priority."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-011",
+  "dataset": "gameplay_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget; lower priority."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-012",
+  "dataset": "gameplay_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://cache.esports.gg/news/apex-legends/apex-legends-season-24-patch-notes",
+  "independent_of_original_source": true,
+  "note": "esports.gg: Red Helmet is the only way to reach Red Armor; same article also says players capped at Purple. Regen/TTK rationale not checked."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-003",
+  "dataset": "gameplay_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget; lower priority."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-009",
+  "dataset": "gameplay_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget; lower priority."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-017",
+  "dataset": "gameplay_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Results confirm Akimbo Wingman arrival only; Stronghold loot, care package timing, Heavy Arsenals and absence of armor changes not verified."
+ }
+]

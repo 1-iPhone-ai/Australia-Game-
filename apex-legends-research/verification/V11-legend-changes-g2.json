@@ -1,0 +1,326 @@
+[
+ {
+  "row_id": "gapfill2-seasons-S21-S23-lc-16",
+  "dataset": "legend_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "-10s is the Tactical Cooldown+ upgrade on D.O.C. Heal Drone, not a base-tactical cooldown change",
+  "evidence_url": "https://www.ea.com/en-gb/games/apex-legends/news/from-the-rift-season-updates",
+  "independent_of_original_source": false,
+  "note": "EA page: Lifeline is a frontline fighter; tactical-cooldown -10s appears as an upgrade. Metric label cooldown_change_s of a reworked tactical misleading. Same EA page family as recorded source."
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:lc:004",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://vip-develop.dotesports.com/?p=1507265",
+  "independent_of_original_source": false,
+  "note": "Search of the same Dot Esports article states Sentinel limb damage 90% to 70% (headshot 126). Numbers and -22.2% match; no independent second source found."
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-legend_changes-009",
+  "dataset": "legend_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Newcastle buffed in S14 (major buffs); ultimate-specific change not verified",
+  "evidence_url": "https://gamingbolt.com/apex-legends-season-14-hunted-patch-notes-now-live-valkyrie-nerfed",
+  "independent_of_original_source": true,
+  "note": "Source says Newcastle and Maggie received major buffs in S14; snippet did not specify the ultimate (Castle Wall) change."
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-lc-01",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.psu.com/news/apex-legends-season-15-patch-notes-revealed-no-balancing-changes-made-to-legends/",
+  "independent_of_original_source": true,
+  "note": "PSU, Gfinity and GameSpot all report no balance changes to existing Legends in S15 (2022-11-01); gun/attachment balance only."
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-legend_changes-011",
+  "dataset": "legend_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Searched S14 Hunted notes; no result mentioned any Crypto EMP / Pylon change. DISPUTED label appropriate; nothing usable found."
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:lc:013",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esports.gg/news/apex-legends/apex-legends-ash-nerf-season-26-patch-26-1/",
+  "independent_of_original_source": false,
+  "note": "Same esports.gg article lists new level-2 upgrades: Longer Reach +25m and Ultimate Cooldown -30s. Date 2025-09-16 not independently verified; Ash classification 'other' is fine."
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:lc:014",
+  "dataset": "legend_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Change confirmed (Riot Drill firing animation 10% faster; Wrecking Ball throw -25%); EA post dated 2025-09-10, live date 2025-09-16 not verified",
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/wild-iron-event",
+  "independent_of_original_source": false,
+  "note": "EA Wild Iron event page confirms 10% and the reliability/team utility rationale. Only the recorded EA page found; post date differs from recorded 09-16 (announce vs live)."
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-lc-11",
+  "dataset": "legend_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Searched S16/S17 legend changes; no result mentioned an Ash change in S17. Not confirmed or refuted."
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-lc-15",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esports.gg/news/apex-legends/apex-season-23-patch-notes-all-changes",
+  "independent_of_original_source": false,
+  "note": "Same esports.gg list: Fresh Start removed from Conduit level-2 upgrades, replaced by Revive Expert. No independent second source."
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-lc-rampart-modder",
+  "dataset": "legend_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within the 14-search budget."
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-lc-ballistic-overheat-one-weapon",
+  "dataset": "legend_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Live date 2026-06-23 (EA notes dated 2026-06-22)",
+  "evidence_url": "https://mp1st.com/title-updates-and-patches/apex-legends-update-on-june-23-overclocked-mid-season-patch-3-14-1-000-128",
+  "independent_of_original_source": true,
+  "note": "EA notes confirm overheat applies to one weapon only (S29 Overclocked mid-season). Notes published June 22; patch went live June 23, so the recorded date is the announcement date."
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:lc:012",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esports.gg/news/apex-legends/apex-legends-ash-nerf-season-26-patch-26-1/",
+  "independent_of_original_source": false,
+  "note": "esports.gg: dash cooldown 12s (was 8s) in 26.1 with ~20% pick rate. The Spike independently shows S25 Ash dash at 8s, consistent with the prior value."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-l-003",
+  "dataset": "legend_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within the 14-search budget."
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-lc-03",
+  "dataset": "legend_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "S16 Seer changes exist, but the found entry is a slight audio increase for enemies on Ziprails; weapon-raise activation tie not verified",
+  "evidence_url": "https://videogames.si.com/news/apex-legends-patch-notes-season-16",
+  "independent_of_original_source": false,
+  "note": "Season 16 Seer nerf direction supported; specific 'activation tied to weapon raise animation' not seen in results."
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-lc-07",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://beebom.com/apex-legends-season-22-shockwave-patch-notes",
+  "independent_of_original_source": true,
+  "note": "EA notes (and Beebom) say controller on PC aim assist strength reduced 25% in S22. Console crossplay into PC lobbies got 18% and 22% reductions."
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:lc:010",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esports.gg/news/apex-legends/wattson-gets-huge-buff-in-apex-season-25-mid-season-patch-notes",
+  "independent_of_original_source": false,
+  "note": "esports.gg: Power Pylon ultimate HP, heal rate and capacity doubled; patch scheduled June 24, 2025 per other results. Only one source for the doubling."
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:lc:017",
+  "dataset": "legend_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within the 14-search budget."
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:lc:007",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.sportskeeda.com/esports/apex-legends-season-24-split-2-patch-notes-skirmisher-class-overhaul-new-universal-heirloom",
+  "independent_of_original_source": false,
+  "note": "Sportskeeda S24 Split 2 notes: Trailblazer speed boost for squadmates sprinting toward you from 20m+; split 2 live March 25, 2025. Same source as recorded."
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-lc-12",
+  "dataset": "legend_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Searched S16/S17 changes; Mirage not mentioned in any result."
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:lc:006",
+  "dataset": "legend_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Two searches on S24 notes found no Ash tactical cooldown change (20 to 15s); Ash changes found concern Arc Snare, Phase Breach, Dome interaction. Dispute not resolved."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-l-024",
+  "dataset": "legend_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "S20 notes search returned nothing on Bangalore Big Bang removal. Row also lacks a date field."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-l-008",
+  "dataset": "legend_changes",
+  "verdict": "CONTRADICTED",
+  "correct_value": "EA Ignite mid-season notes: Piercing Spikes need line of sight to an enemy before they activate (requirement, not removal)",
+  "evidence_url": "https://www.ea.com/ea-play/news/ignite-mid-season-patch-notes",
+  "independent_of_original_source": true,
+  "note": "Claim says LOS requirement removed (yes to no, buff). EA mid-season notes (event Jan 9-30, 2024) describe spikes needing LOS to activate; direction appears reversed. Moderate confidence."
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-lc-05",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/shockwave-patch-notes",
+  "independent_of_original_source": false,
+  "note": "EA S22 notes: Recon threat vision highlights enemies in line of sight when ADS. Specific legend list (Seer, Bloodhound, Crypto, Vantage) not verified."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-l-019",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.gamespot.com/articles/apex-legends-season-20-patch-notes-include-major-changes-to-ranked-crafting-and-legends/1100-6521003/",
+  "independent_of_original_source": true,
+  "note": "GameSpot-hosted S20 notes: heavy-rig Legends incl. Newcastle get medium-rig first-person movement animations; no speed change."
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-legend_changes-013",
+  "dataset": "legend_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "S14 searches returned no Vantage Sniper's Mark damage numbers."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-l-015",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/breakout-patch-notes",
+  "independent_of_original_source": true,
+  "note": "S20 Breakout notes: Horizon Gravity Lift cooldown 25s (was 20s); +25% matches."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-l-005",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.gamespot.com/articles/apex-legends-season-19-patch-notes-include-welcome-respawning-changes-catalyst-nerf/1100-6518761/",
+  "independent_of_original_source": false,
+  "note": "GameSpot: Piercing Spikes projectile range roughly halved in S19 (also max sets 3 to 2). Same article as recorded; ESTIMATE label fits."
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-lc-01",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/upheaval-patch-notes",
+  "independent_of_original_source": false,
+  "note": "EA S21 notes: Piercing Spikes cooldown 20s (was 25s) with dev note about Catalyst after ult nerfs. Page dated May 6, patch live May 7, 2024. Same source as recorded."
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:lc:009",
+  "dataset": "legend_changes",
+  "verdict": "CONTRADICTED",
+  "correct_value": "Passive shield regen rate doubled (1/s to 2/s, i.e. faster), not a timer lengthened from 1s to 2s",
+  "evidence_url": "https://www.thespike.gg/apex-legends/legends/wattson-mid-season-buff",
+  "independent_of_original_source": true,
+  "note": "The Spike: shield recharge every 1s instead of every 2s (twice as fast); DBLTap says 2/s from 1/s. Claim's 1 to 2 s timer reads as a mislabelled rate. Reports somewhat conflicting; moderate confidence."
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-lc-15",
+  "dataset": "legend_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Searched S17 notes; results did not mention Assault smart loot tier-skipping adjustment."
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-lc-06",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/shockwave-patch-notes",
+  "independent_of_original_source": false,
+  "note": "EA S22 notes: aim flinch removed from all weapons and most abilities (ring damage still flinches). Same EA page as recorded."
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-lc-07",
+  "dataset": "legend_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Searched S16 changes; Mirage not mentioned in any result."
+ },
+ {
+  "row_id": "gapfill2-seasons-S30-S31:lc:loba-s30-buff",
+  "dataset": "legend_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within the 14-search budget."
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-legend_changes-012",
+  "dataset": "legend_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "S14 searches returned no Vantage unmarked sniper damage (50) numbers."
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-lc-18",
+  "dataset": "legend_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached; S17 mid-season Seer change not searched."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-l-010",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/breakout-patch-notes",
+  "independent_of_original_source": true,
+  "note": "S20 Breakout notes: Conduit Radiant Flash cooldown 26s (was 21s); +23.8% matches."
+ }
+]

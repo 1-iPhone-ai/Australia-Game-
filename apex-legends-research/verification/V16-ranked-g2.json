@@ -1,0 +1,245 @@
+[
+ {
+  "row_id": "gapfill2-ranked-history-rr-014",
+  "dataset": "ranked_rules",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Easing for Platinum and below confirmed only by the recorded Dexerto article; its date stamp and exact new requirement not seen",
+  "evidence_url": "https://dexerto.com/apex-legends/apex-legends-devs-finally-fix-annoying-ranked-trials-issue-2443769",
+  "independent_of_original_source": false,
+  "note": "Search returned only the recorded Dexerto piece stating the secondary trial condition was eased for Platinum and below. No independent source or patch note found; exact change unstated."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rr-003",
+  "dataset": "ranked_rules",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://gameriv.com/apex-legends-season-12-defiance-ranked-rewards-skydive-trails-split-dates-more/",
+  "independent_of_original_source": true,
+  "note": "Search summaries state S12 Split 1 on Olympus, Split 2 Kings Canyon (April). Per-site attribution of the map statement not seen; gameriv is the S12 ranked page returned."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rr-019",
+  "dataset": "ranked_rules",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://pley.gg/apex-legends/ranked-distribution-season-26-split-1/",
+  "independent_of_original_source": true,
+  "note": "EA post says S26 tuning raised effort for higher tiers, lowering Diamond/Master populations (Masters about one third of S25). Pley.gg S26 data shows Master 0.4%, Diamond III+ under 2%."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rr-021",
+  "dataset": "ranked_rules",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Diamond+ lobby legend bans confirmed; ban count of 2 per match seen only in pley.gg",
+  "evidence_url": "https://dotesports.com/apex-legends/news/apex-legends-ranked-changes-legend-bans-emerald-iron-grandmaster-proam",
+  "independent_of_original_source": true,
+  "note": "Bans in Diamond+ matches (affecting lower tiers in mixed lobbies) and S31 start 2026-11-03 consistent. Count of 2 appears only in the recorded pley.gg piece; no second source for it."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rr-015",
+  "dataset": "ranked_rules",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Split reset magnitude: sources differ (6 tiers vs 6 divisions); post-match RP screen and kill-feed badges not verified",
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/breakout-season-game-updates",
+  "independent_of_original_source": true,
+  "note": "Confirmed: RP replaces LP, provisionals and trials removed, splits return with reset to 1 RP, ranked unlock level 20, S20 date 2024-02-13. Split drop unit disputed across sources; UI features unchecked."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rr-001",
+  "dataset": "ranked_rules",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Cap 175 to 125 confirmed; mid-game per-kill bonus cut was about 1 RP (12 to 11), not roughly halved",
+  "evidence_url": "https://progameguides.com/apex-legends/all-changes-to-ranked-points-rp-for-apex-legends-season-12-defiance/",
+  "independent_of_original_source": true,
+  "note": "Dexerto/Pro Game Guides list max kill KP 175 to 125 in S12. Another result says mid-game kill RP went 12 to 11, which conflicts with the 'roughly halved' wording. One result placed 125 in S11 notes."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rr-016",
+  "dataset": "ranked_rules",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "GameLeap table lists RP per KP by placement (1st 26, 2nd 22, 20th-11th 10); it is a placement-scaled KP value",
+  "evidence_url": "https://www.sportskeeda.com/esports/what-ranked-reloaded-apex-legends-season-20",
+  "independent_of_original_source": true,
+  "note": "Ranked unlock at level 20 confirmed independently. The 10-to-26 figures appear only in the recorded GameLeap table, labelled RP per KP by placement, not a flat per-kill range."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rr-002",
+  "dataset": "ranked_rules",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "1st 125 (was 100) and 2nd 95 (was 60) confirmed; 3rd 70 and per-K/A bonuses not verified; mid-game kill bonus was reduced (12 to 11)",
+  "evidence_url": "https://dexerto.com/apex-legends/apex-legends-season-12-rank-changes-placement-points-max-kill-kp-1758052",
+  "independent_of_original_source": false,
+  "note": "Top-5 placement raised, 1st 125 and 2nd 95 match. Third-place value unseen. 'Kill adjustment tiers unchanged' is contradicted by results showing mid-game kill bonus reduced 12 to 11."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rr-022",
+  "dataset": "ranked_rules",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "S31: legend bans in Diamond+ matches, entry-cost adjustments for uneven lobbies, easier access; S32 early 2027: Iron, Emerald, Grandmaster plus Pro-Am/Open League",
+  "evidence_url": "https://dotesports.com/apex-legends/news/apex-legends-ranked-changes-legend-bans-emerald-iron-grandmaster-proam",
+  "independent_of_original_source": true,
+  "note": "Core confirmed: S31 legend bans, S32 new tiers Iron/Emerald/Grandmaster in early 2027. Coverage describes entry-cost adjustments rather than 'scoring adjustments'; UI clarity not seen. EA roadmap page itself not opened."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rr-012",
+  "dataset": "ranked_rules",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "LP replaces RP, no splits, reset each season confirmed; reset to Rookie, provisional matches and ~90-day length not verified",
+  "evidence_url": "https://www.charlieintel.com/all-apex-legends-ranked-changes-in-season-17-rp-removed-anti-cheat-updates-more-247094/",
+  "independent_of_original_source": true,
+  "note": "Results confirm LP replaced RP, splits removed, ranks reset each season, hidden MMR matchmaking. No mention of Rookie reset, provisionals or 90-day length in results."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rr-018",
+  "dataset": "ranked_rules",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Challenger bonus scales: +15% for 1 tier higher up to +50% for 4+ tiers (LootBar leak); official notes confirm only the concept",
+  "evidence_url": "https://www.lootbar.com/blog/en/all-apex-legends-season-26-leaks-and-details.html",
+  "independent_of_original_source": true,
+  "note": "Not a clean conflict: 15% is the one-tier figure, 50% the top of a scale per a leak article; DTGRE gives +50% with no tier gap. Official percentages not retrieved."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rr-013",
+  "dataset": "ranked_rules",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "5-game trial window confirmed; 12,999 LP cap, LP-loss rule and no mid-season reset not verified",
+  "evidence_url": "https://videogames.si.com/guides/apex-legends-ignite-ranked-changes",
+  "independent_of_original_source": true,
+  "note": "S19 launch 2023-10-31 fits the season window. Promotional Trials with five matches confirmed; trial conditions vary by rank. Specific LP cap and loss details not found in results."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rr-004",
+  "dataset": "ranked_rules",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Kill RP cap removal with decaying kill value (about 100% first 3, 80% next 3, 20% after) confirmed; 'more punishing/backlash' quote was attributed to S12 in my results",
+  "evidence_url": "https://gamepur.com/guides/all-apex-legends-ranked-mode-changes-in-season-13-saviors",
+  "independent_of_original_source": true,
+  "note": "Cap removal, decaying kill value and reduced kill RP outside top 10 confirmed. The placement-undervalue/backlash remark appeared in S12 context, so attribution to S13 is unverified."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rr-017",
+  "dataset": "ranked_rules",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "S26 start date per season window is 2025-08-05, not 2025-08-06 (not verified by search)",
+  "evidence_url": "https://esportsinsider.com/apex-legends-season-26-ranked-changes-esports",
+  "independent_of_original_source": true,
+  "note": "Drop zones with randomly assigned drop spots and Ranked auras confirmed. 'RP tweaked for placement' not explicitly seen. Date 08-06 differs from the stated S26 start of 08-05; likely off by one."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rd-001",
+  "dataset": "ranked_distribution",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.esportstales.com/apex-legends/rank-distribution-and-percentage-of-players-by-tier",
+  "independent_of_original_source": false,
+  "note": "Esports Tales page (Dec 2025, S27) lists rookie 1.43%; table sums 99.98%. Same source as recorded, so not independent; tracker methodology unverified."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rd-002",
+  "dataset": "ranked_distribution",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.esportstales.com/apex-legends/rank-distribution-and-percentage-of-players-by-tier",
+  "independent_of_original_source": false,
+  "note": "Esports Tales page (Dec 2025, S27) lists bronze 8.02%; table sums 99.98%. Same source as recorded, so not independent; tracker methodology unverified."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rd-003",
+  "dataset": "ranked_distribution",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.esportstales.com/apex-legends/rank-distribution-and-percentage-of-players-by-tier",
+  "independent_of_original_source": false,
+  "note": "Esports Tales page (Dec 2025, S27) lists silver 15.75%; table sums 99.98%. Same source as recorded, so not independent; tracker methodology unverified."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rd-004",
+  "dataset": "ranked_distribution",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.esportstales.com/apex-legends/rank-distribution-and-percentage-of-players-by-tier",
+  "independent_of_original_source": false,
+  "note": "Esports Tales page (Dec 2025, S27) lists gold 24.12%; table sums 99.98%. Same source as recorded, so not independent; tracker methodology unverified."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rd-005",
+  "dataset": "ranked_distribution",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Published value matches tracker but plausibility doubtful",
+  "evidence_url": "https://www.esportstales.com/apex-legends/rank-distribution-and-percentage-of-players-by-tier",
+  "independent_of_original_source": false,
+  "note": "Esports Tales page (Dec 2025, S27) lists platinum 40.29%; table sums 99.98%. Same source as recorded, so not independent; tracker methodology unverified. Tracker population unknown; Platinum share looks high."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rd-006",
+  "dataset": "ranked_distribution",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Published value matches tracker but plausibility doubtful",
+  "evidence_url": "https://www.esportstales.com/apex-legends/rank-distribution-and-percentage-of-players-by-tier",
+  "independent_of_original_source": false,
+  "note": "Esports Tales page (Dec 2025, S27) lists diamond 10.12%; table sums 99.98%. Same source as recorded, so not independent; tracker methodology unverified. Official S26 data shows Diamond III+ under 2%, so 10% looks high."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rd-007",
+  "dataset": "ranked_distribution",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.esportstales.com/apex-legends/rank-distribution-and-percentage-of-players-by-tier",
+  "independent_of_original_source": false,
+  "note": "Esports Tales page (Dec 2025, S27) lists predator 0.24%; table sums 99.98%. Same source as recorded, so not independent; tracker methodology unverified."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-rd-008",
+  "dataset": "ranked_distribution",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Published value matches tracker but plausibility doubtful",
+  "evidence_url": "https://www.esportstales.com/apex-legends/rank-distribution-and-percentage-of-players-by-tier",
+  "independent_of_original_source": false,
+  "note": "Esports Tales page (Dec 2025, S27) lists master 0.01%; table sums 99.98%. Same source as recorded, so not independent; tracker methodology unverified. Likely an error: Pley.gg S26 shows Master 0.4%, and Master below Predator is implausible."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-mm-005",
+  "dataset": "matchmaking_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/matchmaking-test-results",
+  "independent_of_original_source": true,
+  "note": "EA Sept 30 results post covers two temporary ranked tests in S29: Diamond+ solo-queue-only and 1-tier premade restriction; June 8 update announced both."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-mm-006",
+  "dataset": "matchmaking_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://destructoid.com/apex-legends-solo-queue-launches-june-30/",
+  "independent_of_original_source": true,
+  "note": "Destructoid reports S29 solo queuers in ranked or pubs face opponents of a slightly lower skill tier. Single outlet; no official EA wording found; previous rule and magnitude unverified."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-mm-007",
+  "dataset": "matchmaking_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Results post confirmed (EA, 09/30/2026), tests ran in S29; Diamond+ solo-only not adopted permanently; link to S31/S32 changes not found",
+  "evidence_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends-matchmaking-test-results---09302026/13761856",
+  "independent_of_original_source": false,
+  "note": "EA post exists and rejects solo-only as permanent; return rates fell among social players. No result tied the findings to legend bans or new tiers. Tests were S29; post published in S30."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-mm-001",
+  "dataset": "matchmaking_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "RP replaced LP and provisionals removed confirmed; matchmaking grouped by visible RP not confirmed",
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/breakout-season-game-updates",
+  "independent_of_original_source": true,
+  "note": "S20 RP return and provisional removal confirmed; S17 introduced hidden MMR-based matchmaking. Whether S20 matchmaking is RP-based not shown in results."
+ },
+ {
+  "row_id": "gapfill2-ranked-history-mm-004",
+  "dataset": "matchmaking_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://destructoid.com/apex-legends-solo-queue-launches-june-30/",
+  "independent_of_original_source": true,
+  "note": "Test live 2026-06-30 to about 2026-07-13, announced June 8, Diamond/Master/Predator solo only; EA later found fewer returning social players. One result cites June 9-23 (the earlier planned window)."
+ }
+]

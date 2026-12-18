@@ -1,0 +1,385 @@
+[
+ {
+  "row_id": "catalog-seasons-events-modes-season-S01",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S01",
+   "season_name": "Wild Frontier",
+   "start_date": "2019-03-19",
+   "end_date": "2019-06-18"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S02",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S02",
+   "season_name": "Battle Charge",
+   "start_date": "2019-07-02",
+   "end_date": "2019-10-01"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S03",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S03",
+   "season_name": "Meltdown",
+   "start_date": "2019-10-01",
+   "end_date": "2020-02-04"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S04",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S04",
+   "season_name": "Assimilation",
+   "start_date": "2020-02-04",
+   "end_date": "2020-05-12"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S05",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S05",
+   "season_name": "Fortune's Favor",
+   "start_date": "2020-05-12",
+   "end_date": "2020-08-18"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S06",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S06",
+   "season_name": "Boosted",
+   "start_date": "2020-08-18",
+   "end_date": "2020-11-04"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S07",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S07",
+   "season_name": "Ascension",
+   "start_date": "2020-11-04",
+   "end_date": "2021-02-02"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S08",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S08",
+   "season_name": "Mayhem",
+   "start_date": "2021-02-02",
+   "end_date": "2021-05-04"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S09",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S09",
+   "season_name": "Legacy",
+   "start_date": "2021-05-04",
+   "end_date": "2021-08-03"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S10",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S10",
+   "season_name": "Emergence",
+   "start_date": "2021-08-03",
+   "end_date": "2021-11-02"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S11",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S11",
+   "season_name": "Escape",
+   "start_date": "2021-11-02",
+   "end_date": "2022-02-08"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S12",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S12",
+   "season_name": "Defiance",
+   "start_date": "2022-02-08",
+   "end_date": "2022-05-10"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S15",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S15",
+   "season_name": "Eclipse",
+   "start_date": "2022-11-01",
+   "end_date": "2023-02-13"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S16",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S16",
+   "season_name": "Revelry",
+   "start_date": "2023-02-14",
+   "end_date": "2023-05-09"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S17",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S17",
+   "season_name": "Arsenal",
+   "start_date": "2023-05-09",
+   "end_date": "2023-08-08"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.wiki.gg/wiki/Season"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S20",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S20",
+   "season_name": "Breakout",
+   "start_date": "2024-02-13",
+   "end_date": "2024-05-06"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S22",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S22",
+   "season_name": "Shockwave",
+   "start_date": "2024-08-06",
+   "end_date": "2024-11-04"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S23",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S23",
+   "season_name": "From the Rift",
+   "start_date": "2024-11-05",
+   "end_date": "2025-02-10"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S24",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S24",
+   "season_name": "Takeover",
+   "start_date": "2025-02-11",
+   "end_date": "2025-05-06"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S25",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S25",
+   "season_name": "Prodigy",
+   "start_date": "2025-05-06",
+   "end_date": "2025-08-04"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S26",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S26",
+   "season_name": "Showdown",
+   "start_date": "2025-08-05",
+   "end_date": "2025-11-03"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S27",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S27",
+   "season_name": "Amped",
+   "start_date": "2025-11-04",
+   "end_date": "2026-02-09"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S28",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S28",
+   "season_name": "Breach",
+   "start_date": "2026-02-10",
+   "end_date": "2026-05-04"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S29",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S29",
+   "season_name": "Overclocked",
+   "start_date": "2026-05-05",
+   "end_date": "2026-08-03"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S30",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S30",
+   "season_name": "Marked",
+   "start_date": "2026-08-04",
+   "end_date": "2026-11-02"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S31",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S31",
+   "season_name": "Cipher",
+   "start_date": "2026-11-03"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "seasons-S00-S02:season:S00",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S00",
+   "season_name": "Launch period (pre-season; EA URL slugs call these 'preseason' updates)",
+   "start_date": "2019-02-04",
+   "end_date": "2019-03-18"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://gameinformer.com/2019/02/04/respawn-reveals-and-releases-apex-legends-a-battle-royale-game-set-in-titanfalls"
+ },
+ {
+  "row_id": "seasons-S12-S14-season-2",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S13",
+   "season_name": "Saviors",
+   "start_date": "2022-05-10",
+   "end_date": "2022-08-09"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.fandom.com/wiki/Season_13"
+ },
+ {
+  "row_id": "seasons-S12-S14-season-4",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S14",
+   "season_name": "Hunted",
+   "start_date": "2022-08-09",
+   "end_date": "2022-11-01"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://apexlegends.wiki.gg/wiki/Season_14"
+ },
+ {
+  "row_id": "seasons-S18-S20-season-S18",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S18",
+   "season_name": "Resurrection",
+   "start_date": "2023-08-08",
+   "end_date": "2023-10-30"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/ea-play/news/resurrection-patch-notes"
+ },
+ {
+  "row_id": "seasons-S18-S20-season-S19",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S19",
+   "season_name": "Ignite",
+   "start_date": "2023-10-31",
+   "end_date": "2024-02-12"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/en-gb/news/ignite-patch-notes"
+ },
+ {
+  "row_id": "seasons-S21-S23-season-S21",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S21",
+   "season_name": "Upheaval",
+   "start_date": "2024-05-07",
+   "end_date": "2024-08-06"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/upheaval-patch-notes"
+ }
+]

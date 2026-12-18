@@ -1,0 +1,279 @@
+{
+ "agent": "seasons-S15-S17",
+ "datasets": {
+  "seasons": [
+   {
+    "row_id": "seasons-S15-S17-S15",
+    "season_id": "S15",
+    "patch_id": null,
+    "date": "2022-11-01",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://www.ea.com/ea-originals/news/eclipse-patch-notes",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Name, new legend, new map and listed changes from WebSearch summary of official patch notes (ea.com and forums.ea.com URLs returned). Start date 2022-11-01 from wiki page title 'November 01, 2022 Patch' (THIRD_PARTY). End date = next season start (2023-02-14, RECALL_UNVERIFIED; draft catalog said 2023-02-13 = last day inclusive). duration_days CALCULATED = 2023-02-14 minus 2022-11-01. 'First new map since Storm Point' claim is RECALL_UNVERIFIED. Meta summary not retrieved (UNAVAILABLE); transformative_flag is an INFERENCE (false: one new legend and one map).",
+    "season_number": 15,
+    "season_name": "Eclipse",
+    "start_date": "2022-11-01",
+    "end_date": "2023-02-14",
+    "duration_days": 105,
+    "new_legend_ids": [
+     "catalyst"
+    ],
+    "new_weapon_ids": null,
+    "new_map_ids": [
+     "broken-moon"
+    ],
+    "headline_changes": [
+     "New Legend Catalyst (door reinforcement passive, Ferrofluid tactical, Ferrofluid wall ultimate)",
+     "New BR map Broken Moon",
+     "Ranked entry level requirement raised from level 10 to 20",
+     "RE-45 damage 12 to 14",
+     "Hammerpoint Rounds removed from floor loot and crafting",
+     "Firing Range: all Legends unlocked for testing",
+     "New cosmetic type: healing-item stickers"
+    ],
+    "meta_summary": null,
+    "historical_significance": "Added the first new BR map since Storm Point (Season 11) and a defensive-control legend; Broken Moon introduced a smaller medium-sized map to the rotation. Further assessment not sourced.",
+    "transformative_flag": false,
+    "patchnotes_url": "https://www.ea.com/ea-originals/news/eclipse-patch-notes"
+   },
+   {
+    "row_id": "seasons-S15-S17-S16",
+    "season_id": "S16",
+    "patch_id": null,
+    "date": "2023-02-14",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": null,
+    "source_tier": null,
+    "verification_status": "RECALL_UNVERIFIED",
+    "evidence_note": "WebSearch budget exhausted before any S16 query returned results (tool refused). Season number/name/start/end are from the draft catalog plus model memory; legend Ballistic and weapon Nemesis are RECALL_UNVERIFIED (structural). Headline changes, meta, significance, and official patch URL UNAVAILABLE this session; transformative_flag null. duration_days CALCULATED from dates. Draft note: end 'from wiki only'.",
+    "season_number": 16,
+    "season_name": "Revelry",
+    "start_date": "2023-02-14",
+    "end_date": "2023-05-09",
+    "duration_days": 84,
+    "new_legend_ids": [
+     "ballistic"
+    ],
+    "new_weapon_ids": [
+     "nemesis"
+    ],
+    "new_map_ids": null,
+    "headline_changes": null,
+    "meta_summary": null,
+    "historical_significance": null,
+    "transformative_flag": null,
+    "patchnotes_url": null
+   },
+   {
+    "row_id": "seasons-S15-S17-S17",
+    "season_id": "S17",
+    "patch_id": null,
+    "date": "2023-05-09",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": null,
+    "source_tier": null,
+    "verification_status": "RECALL_UNVERIFIED",
+    "evidence_note": "WebSearch budget exhausted before any S17 query returned results. Name/dates from draft catalog (end 'from wiki only') plus memory; legend Conduit RECALL_UNVERIFIED. All gameplay content UNAVAILABLE this session. duration_days CALCULATED from dates.",
+    "season_number": 17,
+    "season_name": "Arsenal",
+    "start_date": "2023-05-09",
+    "end_date": "2023-08-08",
+    "duration_days": 91,
+    "new_legend_ids": [
+     "conduit"
+    ],
+    "new_weapon_ids": null,
+    "new_map_ids": null,
+    "headline_changes": null,
+    "meta_summary": null,
+    "historical_significance": null,
+    "transformative_flag": null,
+    "patchnotes_url": null
+   }
+  ],
+  "patches": [
+   {
+    "row_id": "seasons-S15-S17-p1",
+    "season_id": "S15",
+    "patch_id": "P-20221101-eclipse-launch",
+    "date": "2022-11-01",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://www.ea.com/ea-originals/news/eclipse-patch-notes",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Official URL: ea.com/ea-originals/news/eclipse-patch-notes; forum copy https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends%E2%84%A2-eclipse-patch-notes/9465431. Details taken from a search-engine summary of those notes, not the full page; Disruptor detail is ambiguous. Live-confirmation not checked. Date from wiki page title (THIRD_PARTY) https://apexlegends.fandom.com/wiki/November_01,_2022_Patch",
+    "patch_name": "Eclipse launch patch notes",
+    "version": null,
+    "patch_type": "launch",
+    "event_id": null,
+    "affected_legends": [
+     "catalyst"
+    ],
+    "affected_weapons": [
+     "re-45",
+     "disruptor-rounds"
+    ],
+    "affected_maps": [
+     "broken-moon"
+    ],
+    "affected_systems": [
+     "ranked",
+     "firing-range",
+     "cosmetics",
+     "loot",
+     "crafting"
+    ],
+    "summary": "Season 15 launch: introduces Catalyst and Broken Moon; removes Hammerpoint Rounds from floor loot and crafting bundles; raises RE-45 damage; Disruptor Rounds text indicates a shield-damage bonus (30% in summary, exact scope not verified); ranked entry requires level 20 instead of 10; all Legends playable in Firing Range; healing-item stickers added.",
+    "developer_rationale": null,
+    "announced_or_live": "announced",
+    "immediate_impact_note": null
+   },
+   {
+    "row_id": "seasons-S15-S17-p2",
+    "season_id": "S16",
+    "patch_id": "P-20230214-revelry-launch",
+    "date": "2023-02-14",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": null,
+    "source_tier": null,
+    "verification_status": "UNAVAILABLE",
+    "evidence_note": "Search budget exhausted; official patch notes URL and contents not retrieved. Season start date from draft catalog/memory. Patch id slug assumed.",
+    "patch_name": "Revelry launch patch notes",
+    "version": null,
+    "patch_type": "launch",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [],
+    "summary": null,
+    "developer_rationale": null,
+    "announced_or_live": "announced",
+    "immediate_impact_note": null
+   },
+   {
+    "row_id": "seasons-S15-S17-p3",
+    "season_id": "S17",
+    "patch_id": "P-20230509-arsenal-launch",
+    "date": "2023-05-09",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": null,
+    "source_tier": null,
+    "verification_status": "UNAVAILABLE",
+    "evidence_note": "Search budget exhausted; official patch notes URL and contents not retrieved. Season start date from draft catalog/memory. Patch id slug assumed.",
+    "patch_name": "Arsenal launch patch notes",
+    "version": null,
+    "patch_type": "launch",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [],
+    "summary": null,
+    "developer_rationale": null,
+    "announced_or_live": "announced",
+    "immediate_impact_note": null
+   },
+   {
+    "row_id": "seasons-S15-S17-p4",
+    "season_id": "S15",
+    "patch_id": "P-20221101-eclipse-launch",
+    "date": "2022-11-01",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://www.ea.com/ea-originals/news/eclipse-patch-notes",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "From search summary of official notes; pct_change CALCULATED (14-12)/12. Unit dmg per shot assumed.",
+    "patch_name": "Eclipse: RE-45 damage 12 to 14",
+    "version": null,
+    "patch_type": "launch",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [
+     "re-45"
+    ],
+    "affected_maps": [],
+    "affected_systems": [
+     "weapon-balance"
+    ],
+    "summary": "RE-45 per-shot body damage raised from 12 to 14 (+16.7%) at launch.",
+    "developer_rationale": null,
+    "announced_or_live": "announced",
+    "immediate_impact_note": null
+   },
+   {
+    "row_id": "seasons-S15-S17-p5",
+    "season_id": "S15",
+    "patch_id": "P-20221101-eclipse-launch",
+    "date": "2022-11-01",
+    "game_mode": "ranked_br",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://www.ea.com/ea-originals/news/eclipse-patch-notes",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "From search summary of official notes.",
+    "patch_name": "Eclipse: ranked entry level 10 to 20",
+    "version": null,
+    "patch_type": "ranked",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "ranked"
+    ],
+    "summary": "Account level required to play ranked raised from 10 to 20.",
+    "developer_rationale": null,
+    "announced_or_live": "announced",
+    "immediate_impact_note": null
+   },
+   {
+    "row_id": "seasons-S15-S17-p6",
+    "season_id": "S15",
+    "patch_id": "P-20221101-eclipse-launch",
+    "date": "2022-11-01",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://www.ea.com/ea-originals/news/eclipse-patch-notes",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "From search summary of official notes; whether it stayed in care packages not stated.",
+    "patch_name": "Eclipse: Hammerpoint Rounds removed from floor and crafting",
+    "version": null,
+    "patch_type": "launch",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [
+     "hammerpoint-rounds"
+    ],
+    "affected_maps": [],
+    "affected_systems": [
+     "loot",
+     "crafting"
+    ],
+    "summary": "Hammerpoint Rounds pulled from floor loot and crafting bundles.",
+    "developer_rationale": null,
+    "announced_or_live": "announced",
+    "immediate_impact_note": null
+   }
+  ]
+ }
+}

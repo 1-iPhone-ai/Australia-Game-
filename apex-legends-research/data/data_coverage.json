@@ -1,0 +1,5420 @@
+[
+ {
+  "dataset": "seasons",
+  "season_id": "S00",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S01",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S02",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S03",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S04",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S05",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S06",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S07",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S08",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S09",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S10",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S11",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S12",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S13",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S14",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S15",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S16",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S17",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S18",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S19",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S20",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S21",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S22",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S23",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S24",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S25",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S26",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S27",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S28",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S29",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S30",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "seasons",
+  "season_id": "S31",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S00",
+  "rows": 9,
+  "source_backed": 9,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S01",
+  "rows": 8,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S02",
+  "rows": 6,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S03",
+  "rows": 11,
+  "source_backed": 10,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.909
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S04",
+  "rows": 8,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 2,
+  "source_backed_share": 0.625
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S05",
+  "rows": 9,
+  "source_backed": 6,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S06",
+  "rows": 5,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.6
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S07",
+  "rows": 7,
+  "source_backed": 7,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S08",
+  "rows": 7,
+  "source_backed": 6,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.857
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S09",
+  "rows": 8,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S10",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S11",
+  "rows": 3,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S12",
+  "rows": 6,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 3,
+  "source_backed_share": 0.333
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S13",
+  "rows": 5,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 3,
+  "source_backed_share": 0.4
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S14",
+  "rows": 4,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 3,
+  "source_backed_share": 0.25
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S15",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S16",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S17",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S18",
+  "rows": 5,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.6
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S19",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S20",
+  "rows": 4,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S21",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S22",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S23",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S24",
+  "rows": 6,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.833
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S25",
+  "rows": 4,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.25
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S26",
+  "rows": 4,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S27",
+  "rows": 4,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S28",
+  "rows": 4,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S29",
+  "rows": 5,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S30",
+  "rows": 6,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.833
+ },
+ {
+  "dataset": "patches",
+  "season_id": "S31",
+  "rows": 11,
+  "source_backed": 11,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S00",
+  "rows": 8,
+  "source_backed": 8,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S01",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S02",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S03",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S04",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S05",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S06",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S07",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S08",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S09",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S10",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S11",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S12",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S13",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S14",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S15",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S17",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S19",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S21",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S25",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legends",
+  "season_id": "S29",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "unassigned",
+  "rows": 64,
+  "source_backed": 21,
+  "recall_unverified": 0,
+  "unavailable_markers": 40,
+  "source_backed_share": 0.328
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S00",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S01",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S05",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S06",
+  "rows": 5,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S08",
+  "rows": 7,
+  "source_backed": 5,
+  "recall_unverified": 1,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.714
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S09",
+  "rows": 9,
+  "source_backed": 6,
+  "recall_unverified": 0,
+  "unavailable_markers": 3,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S10",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S12",
+  "rows": 5,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S13",
+  "rows": 4,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S14",
+  "rows": 13,
+  "source_backed": 11,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.846
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S15",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 1,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S16",
+  "rows": 36,
+  "source_backed": 26,
+  "recall_unverified": 5,
+  "unavailable_markers": 2,
+  "source_backed_share": 0.722
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S17",
+  "rows": 13,
+  "source_backed": 12,
+  "recall_unverified": 1,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.923
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S18",
+  "rows": 15,
+  "source_backed": 15,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S19",
+  "rows": 13,
+  "source_backed": 11,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.846
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S20",
+  "rows": 17,
+  "source_backed": 17,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S21",
+  "rows": 6,
+  "source_backed": 6,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S22",
+  "rows": 7,
+  "source_backed": 6,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.857
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S23",
+  "rows": 24,
+  "source_backed": 22,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.917
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S24",
+  "rows": 13,
+  "source_backed": 12,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.923
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S25",
+  "rows": 5,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.8
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S26",
+  "rows": 14,
+  "source_backed": 14,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S27",
+  "rows": 18,
+  "source_backed": 18,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S28",
+  "rows": 6,
+  "source_backed": 6,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S29",
+  "rows": 25,
+  "source_backed": 20,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.8
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S30",
+  "rows": 21,
+  "source_backed": 19,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.905
+ },
+ {
+  "dataset": "legend_changes",
+  "season_id": "S31",
+  "rows": 30,
+  "source_backed": 24,
+  "recall_unverified": 0,
+  "unavailable_markers": 2,
+  "source_backed_share": 0.8
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "unassigned",
+  "rows": 27,
+  "source_backed": 9,
+  "recall_unverified": 18,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.333
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "S00",
+  "rows": 24,
+  "source_backed": 0,
+  "recall_unverified": 24,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "S01",
+  "rows": 3,
+  "source_backed": 0,
+  "recall_unverified": 3,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "S02",
+  "rows": 3,
+  "source_backed": 0,
+  "recall_unverified": 3,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "S08",
+  "rows": 3,
+  "source_backed": 0,
+  "recall_unverified": 2,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "S09",
+  "rows": 3,
+  "source_backed": 0,
+  "recall_unverified": 3,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "S10",
+  "rows": 3,
+  "source_backed": 0,
+  "recall_unverified": 3,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "S11",
+  "rows": 3,
+  "source_backed": 0,
+  "recall_unverified": 3,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "S12",
+  "rows": 3,
+  "source_backed": 0,
+  "recall_unverified": 3,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "S13",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "S14",
+  "rows": 3,
+  "source_backed": 2,
+  "recall_unverified": 1,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "S15",
+  "rows": 4,
+  "source_backed": 1,
+  "recall_unverified": 3,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.25
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "S17",
+  "rows": 3,
+  "source_backed": 0,
+  "recall_unverified": 3,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "S19",
+  "rows": 3,
+  "source_backed": 1,
+  "recall_unverified": 2,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.333
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "S21",
+  "rows": 9,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 6,
+  "source_backed_share": 0.222
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "S25",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "S28",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "S29",
+  "rows": 4,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.75
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "S30",
+  "rows": 4,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_abilities",
+  "season_id": "S31",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "unassigned",
+  "rows": 68,
+  "source_backed": 13,
+  "recall_unverified": 0,
+  "unavailable_markers": 55,
+  "source_backed_share": 0.191
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "S00",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "S01",
+  "rows": 4,
+  "source_backed": 2,
+  "recall_unverified": 2,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "S06",
+  "rows": 4,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "S08",
+  "rows": 5,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 4,
+  "source_backed_share": 0.2
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "S09",
+  "rows": 5,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 4,
+  "source_backed_share": 0.2
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "S10",
+  "rows": 4,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 4,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "S11",
+  "rows": 4,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 4,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "S12",
+  "rows": 4,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 4,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "S13",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "S14",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "S19",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "S20",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "S21",
+  "rows": 11,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 8,
+  "source_backed_share": 0.182
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "S23",
+  "rows": 6,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "S25",
+  "rows": 2,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "S27",
+  "rows": 6,
+  "source_backed": 6,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "S29",
+  "rows": 5,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "S30",
+  "rows": 6,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.833
+ },
+ {
+  "dataset": "legend_stats",
+  "season_id": "S31",
+  "rows": 40,
+  "source_backed": 8,
+  "recall_unverified": 0,
+  "unavailable_markers": 31,
+  "source_backed_share": 0.2
+ },
+ {
+  "dataset": "legend_upgrades",
+  "season_id": "unassigned",
+  "rows": 23,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 20,
+  "source_backed_share": 0.13
+ },
+ {
+  "dataset": "legend_upgrades",
+  "season_id": "S14",
+  "rows": 5,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 5,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_upgrades",
+  "season_id": "S16",
+  "rows": 5,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.4
+ },
+ {
+  "dataset": "legend_upgrades",
+  "season_id": "S20",
+  "rows": 4,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.75
+ },
+ {
+  "dataset": "legend_upgrades",
+  "season_id": "S21",
+  "rows": 4,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_upgrades",
+  "season_id": "S23",
+  "rows": 4,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_upgrades",
+  "season_id": "S24",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_upgrades",
+  "season_id": "S25",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_upgrades",
+  "season_id": "S26",
+  "rows": 2,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_upgrades",
+  "season_id": "S28",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_upgrades",
+  "season_id": "S29",
+  "rows": 4,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_upgrades",
+  "season_id": "S31",
+  "rows": 6,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "unassigned",
+  "rows": 65,
+  "source_backed": 44,
+  "recall_unverified": 0,
+  "unavailable_markers": 13,
+  "source_backed_share": 0.677
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S00",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S01",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S02",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S03",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S04",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S05",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S06",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S07",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S08",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S09",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S10",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S11",
+  "rows": 7,
+  "source_backed": 7,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S12",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S13",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S14",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S15",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S16",
+  "rows": 7,
+  "source_backed": 7,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S17",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S18",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S19",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S20",
+  "rows": 8,
+  "source_backed": 8,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S21",
+  "rows": 10,
+  "source_backed": 7,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.7
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S22",
+  "rows": 7,
+  "source_backed": 7,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S23",
+  "rows": 5,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.8
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S24",
+  "rows": 3,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S25",
+  "rows": 7,
+  "source_backed": 6,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.857
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S26",
+  "rows": 18,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.167
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S27",
+  "rows": 5,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.4
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S28",
+  "rows": 3,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.333
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S29",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S30",
+  "rows": 13,
+  "source_backed": 9,
+  "recall_unverified": 0,
+  "unavailable_markers": 2,
+  "source_backed_share": 0.692
+ },
+ {
+  "dataset": "legend_pick_rates",
+  "season_id": "S31",
+  "rows": 35,
+  "source_backed": 9,
+  "recall_unverified": 0,
+  "unavailable_markers": 23,
+  "source_backed_share": 0.257
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "unassigned",
+  "rows": 2,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S00",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S01",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S02",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S03",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S04",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S05",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S06",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S07",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S08",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S09",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S10",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S11",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S12",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S13",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S14",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S15",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S16",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S17",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S18",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S19",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S20",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S21",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S22",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S23",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S24",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S25",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S26",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S27",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S28",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S29",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S30",
+  "rows": 6,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.833
+ },
+ {
+  "dataset": "legend_performance",
+  "season_id": "S31",
+  "rows": 22,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 11,
+  "source_backed_share": 0.182
+ },
+ {
+  "dataset": "legend_compositions",
+  "season_id": "unassigned",
+  "rows": 17,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 9,
+  "source_backed_share": 0.294
+ },
+ {
+  "dataset": "weapons",
+  "season_id": "S00",
+  "rows": 13,
+  "source_backed": 4,
+  "recall_unverified": 9,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.308
+ },
+ {
+  "dataset": "weapons",
+  "season_id": "S02",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapons",
+  "season_id": "S03",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapons",
+  "season_id": "S04",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapons",
+  "season_id": "S06",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapons",
+  "season_id": "S08",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "weapons",
+  "season_id": "S09",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapons",
+  "season_id": "S10",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapons",
+  "season_id": "S11",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapons",
+  "season_id": "S14",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapons",
+  "season_id": "S16",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapons",
+  "season_id": "S22",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapons",
+  "season_id": "S23",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapons",
+  "season_id": "S26",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapons",
+  "season_id": "S28",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapons",
+  "season_id": "S31",
+  "rows": 8,
+  "source_backed": 8,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapon_stats",
+  "season_id": "unassigned",
+  "rows": 73,
+  "source_backed": 32,
+  "recall_unverified": 4,
+  "unavailable_markers": 2,
+  "source_backed_share": 0.438
+ },
+ {
+  "dataset": "weapon_stats",
+  "season_id": "S00",
+  "rows": 7,
+  "source_backed": 0,
+  "recall_unverified": 3,
+  "unavailable_markers": 2,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "weapon_stats",
+  "season_id": "S09",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "weapon_stats",
+  "season_id": "S11",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapon_stats",
+  "season_id": "S12",
+  "rows": 2,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "weapon_stats",
+  "season_id": "S13",
+  "rows": 4,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "weapon_stats",
+  "season_id": "S14",
+  "rows": 5,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 4,
+  "source_backed_share": 0.2
+ },
+ {
+  "dataset": "weapon_stats",
+  "season_id": "S16",
+  "rows": 17,
+  "source_backed": 10,
+  "recall_unverified": 0,
+  "unavailable_markers": 7,
+  "source_backed_share": 0.588
+ },
+ {
+  "dataset": "weapon_stats",
+  "season_id": "S17",
+  "rows": 3,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.333
+ },
+ {
+  "dataset": "weapon_stats",
+  "season_id": "S18",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "weapon_stats",
+  "season_id": "S22",
+  "rows": 25,
+  "source_backed": 9,
+  "recall_unverified": 0,
+  "unavailable_markers": 16,
+  "source_backed_share": 0.36
+ },
+ {
+  "dataset": "weapon_stats",
+  "season_id": "S23",
+  "rows": 12,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 10,
+  "source_backed_share": 0.083
+ },
+ {
+  "dataset": "weapon_stats",
+  "season_id": "S24",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "weapon_stats",
+  "season_id": "S25",
+  "rows": 69,
+  "source_backed": 50,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.725
+ },
+ {
+  "dataset": "weapon_stats",
+  "season_id": "S26",
+  "rows": 14,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 13,
+  "source_backed_share": 0.071
+ },
+ {
+  "dataset": "weapon_stats",
+  "season_id": "S28",
+  "rows": 8,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 8,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "weapon_stats",
+  "season_id": "S29",
+  "rows": 4,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.75
+ },
+ {
+  "dataset": "weapon_stats",
+  "season_id": "S30",
+  "rows": 5,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapon_stats",
+  "season_id": "S31",
+  "rows": 521,
+  "source_backed": 194,
+  "recall_unverified": 1,
+  "unavailable_markers": 223,
+  "source_backed_share": 0.372
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "unassigned",
+  "rows": 23,
+  "source_backed": 13,
+  "recall_unverified": 1,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.565
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S00",
+  "rows": 7,
+  "source_backed": 7,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S01",
+  "rows": 2,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 2,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S02",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S03",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S04",
+  "rows": 3,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S06",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S08",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S09",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S10",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S12",
+  "rows": 9,
+  "source_backed": 8,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.889
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S13",
+  "rows": 21,
+  "source_backed": 21,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S14",
+  "rows": 7,
+  "source_backed": 7,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S15",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S16",
+  "rows": 11,
+  "source_backed": 11,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S17",
+  "rows": 9,
+  "source_backed": 9,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S18",
+  "rows": 12,
+  "source_backed": 12,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S19",
+  "rows": 16,
+  "source_backed": 15,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.938
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S20",
+  "rows": 15,
+  "source_backed": 15,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S21",
+  "rows": 7,
+  "source_backed": 6,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.857
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S22",
+  "rows": 16,
+  "source_backed": 11,
+  "recall_unverified": 0,
+  "unavailable_markers": 3,
+  "source_backed_share": 0.688
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S23",
+  "rows": 4,
+  "source_backed": 2,
+  "recall_unverified": 1,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S24",
+  "rows": 8,
+  "source_backed": 8,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S25",
+  "rows": 11,
+  "source_backed": 8,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.727
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S26",
+  "rows": 3,
+  "source_backed": 2,
+  "recall_unverified": 1,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S27",
+  "rows": 10,
+  "source_backed": 9,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.9
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S28",
+  "rows": 3,
+  "source_backed": 2,
+  "recall_unverified": 1,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S29",
+  "rows": 12,
+  "source_backed": 11,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.917
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S30",
+  "rows": 15,
+  "source_backed": 15,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "weapon_changes",
+  "season_id": "S31",
+  "rows": 61,
+  "source_backed": 53,
+  "recall_unverified": 1,
+  "unavailable_markers": 3,
+  "source_backed_share": 0.869
+ },
+ {
+  "dataset": "weapon_usage",
+  "season_id": "unassigned",
+  "rows": 9,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 9,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "equipment",
+  "season_id": "unassigned",
+  "rows": 33,
+  "source_backed": 0,
+  "recall_unverified": 33,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "equipment",
+  "season_id": "S00",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "equipment",
+  "season_id": "S04",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "equipment",
+  "season_id": "S05",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "equipment",
+  "season_id": "S06",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "equipment",
+  "season_id": "S07",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "equipment",
+  "season_id": "S09",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "equipment",
+  "season_id": "S12",
+  "rows": 3,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "equipment",
+  "season_id": "S15",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "equipment",
+  "season_id": "S18",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "equipment",
+  "season_id": "S20",
+  "rows": 4,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "equipment",
+  "season_id": "S21",
+  "rows": 5,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.6
+ },
+ {
+  "dataset": "equipment",
+  "season_id": "S24",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "equipment",
+  "season_id": "S28",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "equipment",
+  "season_id": "S30",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "equipment",
+  "season_id": "S31",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "unassigned",
+  "rows": 57,
+  "source_backed": 18,
+  "recall_unverified": 1,
+  "unavailable_markers": 36,
+  "source_backed_share": 0.316
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S00",
+  "rows": 13,
+  "source_backed": 1,
+  "recall_unverified": 12,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.077
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S01",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S03",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S04",
+  "rows": 6,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.833
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S05",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S06",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S07",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S08",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S09",
+  "rows": 5,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S10",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S12",
+  "rows": 7,
+  "source_backed": 6,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.857
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S14",
+  "rows": 4,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.75
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S15",
+  "rows": 6,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S18",
+  "rows": 5,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.8
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S19",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S20",
+  "rows": 5,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.8
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S21",
+  "rows": 5,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.8
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S24",
+  "rows": 3,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S25",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S30",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "equipment_changes",
+  "season_id": "S31",
+  "rows": 3,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "unassigned",
+  "rows": 39,
+  "source_backed": 2,
+  "recall_unverified": 24,
+  "unavailable_markers": 12,
+  "source_backed_share": 0.051
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S00",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 1,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S02",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S03",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S04",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S05",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S06",
+  "rows": 4,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 2,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S07",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S08",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S09",
+  "rows": 4,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.75
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S10",
+  "rows": 3,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S11",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S12",
+  "rows": 4,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.75
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S14",
+  "rows": 5,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S15",
+  "rows": 4,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.75
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S16",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S18",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S20",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S21",
+  "rows": 3,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.333
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S22",
+  "rows": 2,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S23",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S24",
+  "rows": 5,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S26",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S28",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S30",
+  "rows": 5,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "loot_pools",
+  "season_id": "S31",
+  "rows": 5,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.8
+ },
+ {
+  "dataset": "maps",
+  "season_id": "unassigned",
+  "rows": 6,
+  "source_backed": 4,
+  "recall_unverified": 2,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "maps",
+  "season_id": "S00",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 1,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "maps",
+  "season_id": "S03",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "maps",
+  "season_id": "S07",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "maps",
+  "season_id": "S09",
+  "rows": 5,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "maps",
+  "season_id": "S10",
+  "rows": 4,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.75
+ },
+ {
+  "dataset": "maps",
+  "season_id": "S11",
+  "rows": 3,
+  "source_backed": 1,
+  "recall_unverified": 2,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.333
+ },
+ {
+  "dataset": "maps",
+  "season_id": "S12",
+  "rows": 3,
+  "source_backed": 2,
+  "recall_unverified": 1,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "maps",
+  "season_id": "S15",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "maps",
+  "season_id": "S19",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "maps",
+  "season_id": "S22",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "maps",
+  "season_id": "S27",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "maps",
+  "season_id": "S30",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "maps",
+  "season_id": "S31",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "maps",
+  "season_id": "S32",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_changes",
+  "season_id": "unassigned",
+  "rows": 3,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "map_changes",
+  "season_id": "S02",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_changes",
+  "season_id": "S03",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_changes",
+  "season_id": "S04",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_changes",
+  "season_id": "S05",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_changes",
+  "season_id": "S06",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "map_changes",
+  "season_id": "S07",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_changes",
+  "season_id": "S08",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_changes",
+  "season_id": "S10",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_changes",
+  "season_id": "S11",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_changes",
+  "season_id": "S12",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 1,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "map_changes",
+  "season_id": "S13",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_changes",
+  "season_id": "S19",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_changes",
+  "season_id": "S27",
+  "rows": 6,
+  "source_backed": 6,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_changes",
+  "season_id": "S30",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "map_changes",
+  "season_id": "S31",
+  "rows": 8,
+  "source_backed": 7,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.875
+ },
+ {
+  "dataset": "map_changes",
+  "season_id": "S32",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_pois",
+  "season_id": "unassigned",
+  "rows": 2,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 2,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "map_pois",
+  "season_id": "S00",
+  "rows": 16,
+  "source_backed": 0,
+  "recall_unverified": 16,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "map_pois",
+  "season_id": "S02",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_pois",
+  "season_id": "S03",
+  "rows": 11,
+  "source_backed": 0,
+  "recall_unverified": 11,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "map_pois",
+  "season_id": "S04",
+  "rows": 4,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_pois",
+  "season_id": "S05",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_pois",
+  "season_id": "S08",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_pois",
+  "season_id": "S19",
+  "rows": 10,
+  "source_backed": 10,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_pois",
+  "season_id": "S27",
+  "rows": 8,
+  "source_backed": 8,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_pois",
+  "season_id": "S30",
+  "rows": 4,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "map_rotations",
+  "season_id": "unassigned",
+  "rows": 17,
+  "source_backed": 6,
+  "recall_unverified": 0,
+  "unavailable_markers": 10,
+  "source_backed_share": 0.353
+ },
+ {
+  "dataset": "map_rotations",
+  "season_id": "S00",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_rotations",
+  "season_id": "S03",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_rotations",
+  "season_id": "S04",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_rotations",
+  "season_id": "S05",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_rotations",
+  "season_id": "S06",
+  "rows": 3,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "map_rotations",
+  "season_id": "S07",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_rotations",
+  "season_id": "S08",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_rotations",
+  "season_id": "S11",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_rotations",
+  "season_id": "S12",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "map_rotations",
+  "season_id": "S18",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_rotations",
+  "season_id": "S19",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_rotations",
+  "season_id": "S21",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "map_rotations",
+  "season_id": "S31",
+  "rows": 23,
+  "source_backed": 16,
+  "recall_unverified": 0,
+  "unavailable_markers": 2,
+  "source_backed_share": 0.696
+ },
+ {
+  "dataset": "events",
+  "season_id": "S01",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S02",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S03",
+  "rows": 3,
+  "source_backed": 2,
+  "recall_unverified": 1,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "events",
+  "season_id": "S04",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S05",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S06",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S07",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S08",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S09",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S10",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S11",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S12",
+  "rows": 2,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 2,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S13",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S14",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S15",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S16",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S18",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S19",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S20",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S22",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S23",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 1,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "events",
+  "season_id": "S24",
+  "rows": 3,
+  "source_backed": 2,
+  "recall_unverified": 1,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "events",
+  "season_id": "S25",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S26",
+  "rows": 6,
+  "source_backed": 4,
+  "recall_unverified": 1,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "events",
+  "season_id": "S27",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S28",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S30",
+  "rows": 2,
+  "source_backed": 0,
+  "recall_unverified": 1,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "events",
+  "season_id": "S31",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "event_rewards",
+  "season_id": "unassigned",
+  "rows": 32,
+  "source_backed": 21,
+  "recall_unverified": 0,
+  "unavailable_markers": 10,
+  "source_backed_share": 0.656
+ },
+ {
+  "dataset": "event_rewards",
+  "season_id": "S01",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "event_rewards",
+  "season_id": "S02",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "event_rewards",
+  "season_id": "S09",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "event_rewards",
+  "season_id": "S10",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "event_rewards",
+  "season_id": "S12",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "event_rewards",
+  "season_id": "S13",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "event_rewards",
+  "season_id": "S14",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "event_rewards",
+  "season_id": "S15",
+  "rows": 3,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "event_rewards",
+  "season_id": "S16",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "event_rewards",
+  "season_id": "S19",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "event_rewards",
+  "season_id": "S20",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "event_rewards",
+  "season_id": "S22",
+  "rows": 10,
+  "source_backed": 10,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "event_gameplay_changes",
+  "season_id": "unassigned",
+  "rows": 21,
+  "source_backed": 10,
+  "recall_unverified": 0,
+  "unavailable_markers": 11,
+  "source_backed_share": 0.476
+ },
+ {
+  "dataset": "event_gameplay_changes",
+  "season_id": "S01",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "event_gameplay_changes",
+  "season_id": "S02",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "event_gameplay_changes",
+  "season_id": "S10",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "event_gameplay_changes",
+  "season_id": "S13",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "event_gameplay_changes",
+  "season_id": "S14",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "event_gameplay_changes",
+  "season_id": "S15",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "event_gameplay_changes",
+  "season_id": "S16",
+  "rows": 2,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 2,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "event_gameplay_changes",
+  "season_id": "S19",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "event_gameplay_changes",
+  "season_id": "S20",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "event_gameplay_changes",
+  "season_id": "S22",
+  "rows": 6,
+  "source_backed": 6,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "game_modes",
+  "season_id": "unassigned",
+  "rows": 18,
+  "source_backed": 13,
+  "recall_unverified": 1,
+  "unavailable_markers": 4,
+  "source_backed_share": 0.722
+ },
+ {
+  "dataset": "game_modes",
+  "season_id": "S00",
+  "rows": 2,
+  "source_backed": 0,
+  "recall_unverified": 2,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "game_modes",
+  "season_id": "S02",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "game_modes",
+  "season_id": "S03",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "game_modes",
+  "season_id": "S09",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "game_modes",
+  "season_id": "S10",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "game_modes",
+  "season_id": "S12",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "game_modes",
+  "season_id": "S16",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "game_modes",
+  "season_id": "S20",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "game_modes",
+  "season_id": "S22",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "game_modes",
+  "season_id": "S23",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "game_modes",
+  "season_id": "S25",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "game_modes",
+  "season_id": "S26",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "game_modes",
+  "season_id": "S31",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "game_mode_changes",
+  "season_id": "unassigned",
+  "rows": 6,
+  "source_backed": 0,
+  "recall_unverified": 1,
+  "unavailable_markers": 3,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "game_mode_changes",
+  "season_id": "S09",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 1,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "ranked_rules",
+  "season_id": "unassigned",
+  "rows": 5,
+  "source_backed": 1,
+  "recall_unverified": 1,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.2
+ },
+ {
+  "dataset": "ranked_rules",
+  "season_id": "S02",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "ranked_rules",
+  "season_id": "S03",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "ranked_rules",
+  "season_id": "S04",
+  "rows": 2,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 2,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "ranked_rules",
+  "season_id": "S05",
+  "rows": 2,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 2,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "ranked_rules",
+  "season_id": "S06",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "ranked_rules",
+  "season_id": "S07",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "ranked_rules",
+  "season_id": "S08",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "ranked_rules",
+  "season_id": "S09",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "ranked_rules",
+  "season_id": "S11",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "ranked_rules",
+  "season_id": "S12",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "ranked_rules",
+  "season_id": "S13",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "ranked_rules",
+  "season_id": "S17",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "ranked_rules",
+  "season_id": "S19",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "ranked_rules",
+  "season_id": "S20",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "ranked_rules",
+  "season_id": "S26",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "ranked_rules",
+  "season_id": "S29",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 1,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "ranked_rules",
+  "season_id": "S31",
+  "rows": 19,
+  "source_backed": 12,
+  "recall_unverified": 1,
+  "unavailable_markers": 4,
+  "source_backed_share": 0.632
+ },
+ {
+  "dataset": "ranked_rules",
+  "season_id": "S32",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "ranked_distribution",
+  "season_id": "unassigned",
+  "rows": 2,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 2,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "ranked_distribution",
+  "season_id": "S23",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "ranked_distribution",
+  "season_id": "S25",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "ranked_distribution",
+  "season_id": "S26",
+  "rows": 4,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.25
+ },
+ {
+  "dataset": "ranked_distribution",
+  "season_id": "S27",
+  "rows": 8,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.625
+ },
+ {
+  "dataset": "ranked_distribution",
+  "season_id": "S28",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "ranked_distribution",
+  "season_id": "S29",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "ranked_distribution",
+  "season_id": "S30",
+  "rows": 5,
+  "source_backed": 1,
+  "recall_unverified": 4,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.2
+ },
+ {
+  "dataset": "ranked_distribution",
+  "season_id": "S31",
+  "rows": 13,
+  "source_backed": 9,
+  "recall_unverified": 2,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.692
+ },
+ {
+  "dataset": "matchmaking_changes",
+  "season_id": "unassigned",
+  "rows": 7,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 2,
+  "source_backed_share": 0.714
+ },
+ {
+  "dataset": "matchmaking_changes",
+  "season_id": "S02",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "matchmaking_changes",
+  "season_id": "S03",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "matchmaking_changes",
+  "season_id": "S05",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "matchmaking_changes",
+  "season_id": "S20",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "matchmaking_changes",
+  "season_id": "S26",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "matchmaking_changes",
+  "season_id": "S27",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "matchmaking_changes",
+  "season_id": "S29",
+  "rows": 4,
+  "source_backed": 3,
+  "recall_unverified": 1,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.75
+ },
+ {
+  "dataset": "matchmaking_changes",
+  "season_id": "S30",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "matchmaking_changes",
+  "season_id": "S31",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "competitive_meta",
+  "season_id": "unassigned",
+  "rows": 67,
+  "source_backed": 44,
+  "recall_unverified": 0,
+  "unavailable_markers": 14,
+  "source_backed_share": 0.657
+ },
+ {
+  "dataset": "competitive_meta",
+  "season_id": "S07",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "competitive_meta",
+  "season_id": "S09",
+  "rows": 8,
+  "source_backed": 7,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.875
+ },
+ {
+  "dataset": "competitive_meta",
+  "season_id": "S13",
+  "rows": 5,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "competitive_meta",
+  "season_id": "S18",
+  "rows": 19,
+  "source_backed": 10,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.526
+ },
+ {
+  "dataset": "competitive_meta",
+  "season_id": "S22",
+  "rows": 3,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.333
+ },
+ {
+  "dataset": "competitive_meta",
+  "season_id": "S23",
+  "rows": 9,
+  "source_backed": 6,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "competitive_meta",
+  "season_id": "S24",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "competitive_meta",
+  "season_id": "S25",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "competitive_meta",
+  "season_id": "S26",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "competitive_meta",
+  "season_id": "S27",
+  "rows": 8,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.625
+ },
+ {
+  "dataset": "competitive_meta",
+  "season_id": "S28",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "competitive_meta",
+  "season_id": "S29",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "competitive_meta",
+  "season_id": "S30",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "unassigned",
+  "rows": 11,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 6,
+  "source_backed_share": 0.182
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S00",
+  "rows": 7,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 3,
+  "source_backed_share": 0.571
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S01",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S07",
+  "rows": 3,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.333
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S08",
+  "rows": 4,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S09",
+  "rows": 5,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S11",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S13",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S14",
+  "rows": 3,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S15",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S16",
+  "rows": 8,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S19",
+  "rows": 2,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S20",
+  "rows": 5,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.8
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S21",
+  "rows": 3,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S22",
+  "rows": 4,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.25
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S23",
+  "rows": 4,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.25
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S24",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S25",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S26",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S27",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S28",
+  "rows": 6,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.333
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S29",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S30",
+  "rows": 4,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.75
+ },
+ {
+  "dataset": "player_population",
+  "season_id": "S31",
+  "rows": 5,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 3,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "unassigned",
+  "rows": 43,
+  "source_backed": 8,
+  "recall_unverified": 3,
+  "unavailable_markers": 31,
+  "source_backed_share": 0.186
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S00",
+  "rows": 4,
+  "source_backed": 2,
+  "recall_unverified": 2,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S01",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S04",
+  "rows": 3,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S05",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 1,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S06",
+  "rows": 7,
+  "source_backed": 6,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.857
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S12",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S14",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S16",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S18",
+  "rows": 4,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S20",
+  "rows": 5,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.8
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S22",
+  "rows": 7,
+  "source_backed": 7,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S23",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S24",
+  "rows": 12,
+  "source_backed": 11,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.917
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S25",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S26",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S27",
+  "rows": 6,
+  "source_backed": 5,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.833
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S28",
+  "rows": 8,
+  "source_backed": 6,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.75
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S29",
+  "rows": 6,
+  "source_backed": 4,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.667
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S30",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "gameplay_changes",
+  "season_id": "S31",
+  "rows": 28,
+  "source_backed": 24,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.857
+ },
+ {
+  "dataset": "technical_changes",
+  "season_id": "unassigned",
+  "rows": 31,
+  "source_backed": 11,
+  "recall_unverified": 5,
+  "unavailable_markers": 13,
+  "source_backed_share": 0.355
+ },
+ {
+  "dataset": "technical_changes",
+  "season_id": "S02",
+  "rows": 2,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 2,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "technical_changes",
+  "season_id": "S06",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "technical_changes",
+  "season_id": "S08",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "technical_changes",
+  "season_id": "S09",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "technical_changes",
+  "season_id": "S12",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "technical_changes",
+  "season_id": "S13",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "technical_changes",
+  "season_id": "S14",
+  "rows": 2,
+  "source_backed": 0,
+  "recall_unverified": 1,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.0
+ },
+ {
+  "dataset": "technical_changes",
+  "season_id": "S15",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "technical_changes",
+  "season_id": "S16",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "technical_changes",
+  "season_id": "S18",
+  "rows": 2,
+  "source_backed": 2,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "technical_changes",
+  "season_id": "S20",
+  "rows": 4,
+  "source_backed": 3,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.75
+ },
+ {
+  "dataset": "technical_changes",
+  "season_id": "S22",
+  "rows": 2,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 0.5
+ },
+ {
+  "dataset": "technical_changes",
+  "season_id": "S26",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "technical_changes",
+  "season_id": "S27",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "technical_changes",
+  "season_id": "S28",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "technical_changes",
+  "season_id": "S29",
+  "rows": 1,
+  "source_backed": 1,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "technical_changes",
+  "season_id": "S30",
+  "rows": 7,
+  "source_backed": 7,
+  "recall_unverified": 0,
+  "unavailable_markers": 0,
+  "source_backed_share": 1.0
+ },
+ {
+  "dataset": "technical_changes",
+  "season_id": "S31",
+  "rows": 1,
+  "source_backed": 0,
+  "recall_unverified": 0,
+  "unavailable_markers": 1,
+  "source_backed_share": 0.0
+ }
+]

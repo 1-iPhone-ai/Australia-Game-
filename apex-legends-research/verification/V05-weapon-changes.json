@@ -1,0 +1,218 @@
+[
+ {
+  "row_id": "gap-s31-cipher-state-weapon_changes-001",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://pley.gg/apex-legends/respawn-cut-c-a-r-damage-and-nemesis-magazines-in-apex-legends/",
+  "independent_of_original_source": true,
+  "note": "Dec 9 2026 update cut C.A.R. damage 14->13 per search summary; numbers via secondary sites (Games.gg/Pley); no official EA Dec notes retrieved."
+ },
+ {
+  "row_id": "gap-s31-cipher-state-weapon_changes-005",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://pley.gg/apex-legends/respawn-cut-c-a-r-damage-and-nemesis-magazines-in-apex-legends/",
+  "independent_of_original_source": true,
+  "note": "Dec 9 update changed Nemesis recoil (weaker at long range) and cut mags by 4 rounds; 'more horizontal recoil/vertical randomness' wording not verified."
+ },
+ {
+  "row_id": "gap-s31-cipher-state-weapon_changes-010",
+  "dataset": "weapon_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends%e2%84%a2-cipher-patch-notes/13845884",
+  "independent_of_original_source": true,
+  "note": "No evidence Elite Hemlok Breach vaulted in S31; results say Hemlok returns to floor loot. Not able to retrieve patch text directly; likely wrong or variant-specific."
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:wc:042",
+  "dataset": "weapon_changes",
+  "verdict": "CONTRADICTED",
+  "correct_value": "Base mag 18 unchanged in S22; white mag cut 24->21 (blue 27->24); later S31-era cuts to 20/22 reported",
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/overclocked-midseason-patch-notes",
+  "independent_of_original_source": true,
+  "note": "Hemlok base mag stayed 18; 21 was white-mag value. Claim's 18->21 base buff not supported; later patches reduced mags. No season given."
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-001",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.gamespot.com/articles/apex-legends-season-16-patch-notes-buff-peacekeeper-and-mastiff-add-shiny-gold-shotgun-bolt/1100-6511419/",
+  "independent_of_original_source": true,
+  "note": "Multiple outlets report S16 (Feb 14 2023) R-301 body damage 14->13."
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-005",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.sportskeeda.com/esports/apex-legends-mid-season-update-patch-notes-season-19-legend-changes-weapon-changes-map-updates",
+  "independent_of_original_source": true,
+  "note": "S19 midseason: R-301 and Volt leave crafter, back on floor (Sportskeeda). Recorded 'DISPUTED' status not borne out by this source."
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-010",
+  "dataset": "weapon_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not searched (budget)."
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-015",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/prodigy-patch-notes",
+  "independent_of_original_source": true,
+  "note": "EA S25 Prodigy notes: Havoc returns to floor (Triple Take enters Care Package). Prior CP status inferred from 'return'."
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-019",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/apex-legends/news/27-1-designers-notes",
+  "independent_of_original_source": true,
+  "note": "EA S27.1 designer notes: Prowler Selectfire full-auto damage 16->17. Exact date 2026-01-06 not checked."
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-024",
+  "dataset": "weapon_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/apex-legends/news/28-0-designers-notes",
+  "independent_of_original_source": true,
+  "note": "Searched; EA notes mention Peacekeeper meta frustration (S26) but no 'buffed one split / triple nerfed' wording found."
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-028",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://upcomer.com/respawn-just-hit-apex-legends-wingman-with-a-big-nerf/",
+  "independent_of_original_source": false,
+  "note": "Wingman headshot multiplier 2.15->2.1 appears in retrieved patch excerpt, but only Upcomer-type source; no independent/official source retrieved."
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-034",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://pley.gg/apex-legends/season-27-designer-notes/",
+  "independent_of_original_source": true,
+  "note": "Pley midseason notes: Infinite Ammo Amps now work with Care Package weapons incl. Kraber; EA page not directly read; date unchecked."
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-040",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Promised buff was 28->30 per patch notes; live Volt mag stayed 28",
+  "evidence_url": "https://clutchpoints.com/apex-legends-season-12-patch-notes-smgs-nerfs",
+  "independent_of_original_source": true,
+  "note": "Sources conflict: ProGameGuides says notes said 30 (from 28); Dexerto/Sportskeeda/ClutchPoints say live stayed 28. Claim's value 28 is the actual, not the promise."
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-044",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://charlieintel.com/apex-legends-devs-reverse-secret-smg-nerfs-after-season-12-update/161845",
+  "independent_of_original_source": true,
+  "note": "S12 unintentional hipfire-spread nerf to Prowler/R-99/Alternator/Volt, later reverted by Respawn."
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-049",
+  "dataset": "weapon_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": "https://gamespot.com/articles/apex-legends-season-13-patch-notes-finally-nerf-fortified-legends/1100-6503262/",
+  "independent_of_original_source": true,
+  "note": "S13 coverage shows Spitfire leaving Care Package; no source mentioned a Spitfire barrel slot removal."
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-054",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://gamespot.com/articles/apex-legends-season-13-patch-notes-finally-nerf-fortified-legends/1100-6503262/",
+  "independent_of_original_source": true,
+  "note": "GameSpot: Mastiff joins loot-crate pool (Twinfinite: Care Package) replacing Spitfire in S13; official notes not read; date not checked."
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-059",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.sportskeeda.com/esports/apex-legends-mid-season-update-patch-notes-season-19-legend-changes-weapon-changes-map-updates",
+  "independent_of_original_source": true,
+  "note": "S19 midseason C.A.R. nerf of 1 dmg confirmed in direction, but Sportskeeda says 13->12 while SI says to 11 (from 12); sources conflict."
+ },
+ {
+  "row_id": "gap-weapons-other-wc-001",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.twoaveragegamers.com/apex-legends-weapon-tier-list-season-30/",
+  "independent_of_original_source": true,
+  "note": "S30 split 2 (Sep 15 2026) Triple Take blue mag +1; a tier list says 8->9. Official notes not retrieved."
+ },
+ {
+  "row_id": "gap-weapons-other-wc-009",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends%e2%84%a2-cipher-patch-notes/13845884",
+  "independent_of_original_source": true,
+  "note": "EA forums Cipher notes: second Wingman auto-enters Akimbo mode (new in S31)."
+ },
+ {
+  "row_id": "weapons-01-throwing-knife:chg:065",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.charlieintel.com/apex-legends/apex-legends-dev-responds-to-calls-to-make-throwing-knife-permanent-199677/",
+  "independent_of_original_source": true,
+  "note": "Throwing Knife is the final Gun Run weapon, debuted S14 Beast of Prey event; exact date 2022-09-20 not verified."
+ },
+ {
+  "row_id": "weapons-02-re-45-chg-093",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends%e2%84%a2-cipher-patch-notes/13845884",
+  "independent_of_original_source": true,
+  "note": "Akimbo Wingman is new in S31 per EA forum Cipher notes."
+ },
+ {
+  "row_id": "weapons-04-nemesis-burst-ar:wc:004",
+  "dataset": "weapon_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not searched (budget)."
+ },
+ {
+  "row_id": "weapons-04-nemesis-burst-ar:wc:008",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/shockwave-patch-notes",
+  "independent_of_original_source": true,
+  "note": "EA S22 Shockwave notes: Akimbo added (dual P2020s or Mozambiques)."
+ },
+ {
+  "row_id": "weapons-04-nemesis-burst-ar:wc:013",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://playstation.com/en-no/games/apex-legends/latest-news-and-updates",
+  "independent_of_original_source": true,
+  "note": "PlayStation season page lists EPG-1 launcher in S23; wording not explicit that it was newly added."
+ }
+]

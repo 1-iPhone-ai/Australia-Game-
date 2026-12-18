@@ -1,0 +1,3682 @@
+{
+ "as_of": "2026-12-18",
+ "notes": [
+  "Balance counts reflect only changes retrieved by the research run, NOT the complete official history; they are lower bounds. See coverage matrix."
+ ],
+ "legend_balance": {
+  "rows_total_incl_placeholders": 380,
+  "rows_counted": 310,
+  "by_classification_all_counted": {
+   "rework": 50,
+   "removal": 6,
+   "new": 29,
+   "buff": 114,
+   "nerf": 68,
+   "other": 27,
+   "bugfix": 9,
+   "mixed": 6,
+   "revert": 1
+  },
+  "by_classification_source_backed": {
+   "rework": 45,
+   "removal": 5,
+   "new": 25,
+   "buff": 109,
+   "nerf": 62,
+   "other": 20,
+   "bugfix": 9,
+   "mixed": 6,
+   "revert": 1
+  },
+  "by_entity_buff_nerf_source_backed": {
+   "alter": {
+    "buff": 1,
+    "new": 2
+   },
+   "ash": {
+    "rework": 3,
+    "buff": 5,
+    "other": 2,
+    "nerf": 3,
+    "new": 1
+   },
+   "axle": {
+    "new": 1,
+    "nerf": 6
+   },
+   "ballistic": {
+    "rework": 1,
+    "buff": 4,
+    "new": 2
+   },
+   "bangalore": {
+    "buff": 2,
+    "bugfix": 2,
+    "nerf": 3,
+    "removal": 1,
+    "other": 1,
+    "rework": 1
+   },
+   "bloodhound": {
+    "buff": 6,
+    "nerf": 2,
+    "other": 1,
+    "rework": 4
+   },
+   "catalyst": {
+    "other": 1,
+    "nerf": 2,
+    "buff": 3
+   },
+   "caustic": {
+    "new": 1,
+    "buff": 3,
+    "nerf": 3,
+    "other": 1,
+    "rework": 1
+   },
+   "conduit": {
+    "buff": 2,
+    "removal": 1,
+    "new": 3,
+    "nerf": 7,
+    "other": 2,
+    "mixed": 1
+   },
+   "crypto": {
+    "rework": 9,
+    "nerf": 4,
+    "buff": 7,
+    "other": 1,
+    "bugfix": 1
+   },
+   "fortified-legends": {
+    "nerf": 1
+   },
+   "fuse": {
+    "other": 1,
+    "nerf": 2,
+    "buff": 3,
+    "rework": 3
+   },
+   "gibraltar": {
+    "buff": 3,
+    "nerf": 1,
+    "other": 1,
+    "rework": 2
+   },
+   "horizon": {
+    "removal": 1,
+    "buff": 2,
+    "nerf": 2,
+    "rework": 1,
+    "mixed": 1
+   },
+   "lifeline": {
+    "buff": 2,
+    "nerf": 2,
+    "rework": 1
+   },
+   "loba": {
+    "buff": 3,
+    "bugfix": 1,
+    "nerf": 1
+   },
+   "mad-maggie": {
+    "buff": 7,
+    "bugfix": 1,
+    "new": 1,
+    "nerf": 1,
+    "rework": 1
+   },
+   "mirage": {
+    "other": 1,
+    "buff": 3,
+    "rework": 3
+   },
+   "newcastle": {
+    "buff": 14,
+    "other": 3,
+    "rework": 2,
+    "new": 1,
+    "nerf": 2,
+    "revert": 1,
+    "mixed": 2
+   },
+   "octane": {
+    "mixed": 2,
+    "nerf": 2,
+    "buff": 3,
+    "new": 4,
+    "rework": 1
+   },
+   "pathfinder": {
+    "nerf": 1,
+    "rework": 4,
+    "other": 2,
+    "buff": 2
+   },
+   "rampart": {
+    "buff": 3,
+    "rework": 1
+   },
+   "revenant": {
+    "rework": 5,
+    "removal": 2,
+    "new": 5,
+    "buff": 10,
+    "nerf": 4,
+    "other": 1
+   },
+   "seer": {
+    "other": 1,
+    "buff": 4,
+    "nerf": 5
+   },
+   "valkyrie": {
+    "nerf": 5,
+    "buff": 3
+   },
+   "vantage": {
+    "buff": 10,
+    "new": 4,
+    "bugfix": 2,
+    "other": 1
+   },
+   "wattson": {
+    "bugfix": 1,
+    "nerf": 1,
+    "buff": 3,
+    "rework": 1
+   },
+   "wraith": {
+    "nerf": 2,
+    "bugfix": 1,
+    "buff": 1,
+    "rework": 1
+   }
+  },
+  "by_season": {
+   "S00": {
+    "buff": 1
+   },
+   "S01": {
+    "buff": 2
+   },
+   "S05": {
+    "nerf": 1,
+    "bugfix": 1
+   },
+   "S06": {
+    "rework": 2,
+    "other": 1,
+    "buff": 2
+   },
+   "S08": {
+    "buff": 1,
+    "nerf": 4,
+    "new": 1
+   },
+   "S09": {
+    "nerf": 4,
+    "mixed": 2
+   },
+   "S10": {
+    "buff": 2,
+    "nerf": 1
+   },
+   "S12": {
+    "rework": 1,
+    "nerf": 2,
+    "new": 1,
+    "buff": 1
+   },
+   "S13": {
+    "nerf": 2,
+    "buff": 1,
+    "new": 1
+   },
+   "S14": {
+    "nerf": 3,
+    "buff": 6,
+    "new": 4
+   },
+   "S15": {
+    "new": 1
+   },
+   "S16": {
+    "nerf": 3,
+    "buff": 3,
+    "mixed": 1,
+    "rework": 19,
+    "other": 3
+   },
+   "S17": {
+    "rework": 2,
+    "buff": 4,
+    "other": 1,
+    "new": 3,
+    "nerf": 1
+   },
+   "S18": {
+    "rework": 4,
+    "removal": 2,
+    "new": 5,
+    "nerf": 2,
+    "bugfix": 2
+   },
+   "S19": {
+    "buff": 4,
+    "bugfix": 1,
+    "nerf": 4,
+    "other": 2,
+    "new": 2
+   },
+   "S20": {
+    "nerf": 10,
+    "other": 6,
+    "removal": 1
+   },
+   "S21": {
+    "buff": 4,
+    "new": 2
+   },
+   "S22": {
+    "nerf": 2
+   },
+   "S23": {
+    "nerf": 2,
+    "buff": 10,
+    "removal": 2,
+    "new": 1,
+    "rework": 2,
+    "other": 2,
+    "revert": 1,
+    "mixed": 2
+   },
+   "S24": {
+    "rework": 3,
+    "buff": 3,
+    "other": 2,
+    "new": 1,
+    "nerf": 1
+   },
+   "S25": {
+    "buff": 4,
+    "bugfix": 1
+   },
+   "S26": {
+    "nerf": 2,
+    "other": 2,
+    "new": 1,
+    "buff": 8,
+    "bugfix": 1
+   },
+   "S27": {
+    "buff": 12,
+    "new": 4,
+    "rework": 1,
+    "bugfix": 1
+   },
+   "S28": {
+    "nerf": 1,
+    "buff": 3,
+    "rework": 2
+   },
+   "S29": {
+    "buff": 14,
+    "nerf": 6,
+    "new": 1
+   },
+   "S30": {
+    "other": 3,
+    "buff": 5,
+    "rework": 4,
+    "nerf": 7,
+    "mixed": 1,
+    "new": 1
+   },
+   "S31": {
+    "buff": 11,
+    "other": 2,
+    "rework": 8,
+    "nerf": 6,
+    "removal": 1
+   },
+   "unassigned": {
+    "buff": 13,
+    "other": 3,
+    "bugfix": 2,
+    "rework": 2,
+    "nerf": 4
+   }
+  }
+ },
+ "weapon_balance": {
+  "rows_total_incl_placeholders": 298,
+  "rows_counted": 288,
+  "by_classification_all_counted": {
+   "nerf": 116,
+   "new": 34,
+   "revert": 6,
+   "removal": 9,
+   "other": 52,
+   "buff": 61,
+   "mixed": 2,
+   "rework": 7,
+   "bugfix": 1
+  },
+  "by_classification_source_backed": {
+   "nerf": 103,
+   "new": 30,
+   "revert": 6,
+   "removal": 8,
+   "other": 45,
+   "buff": 57,
+   "mixed": 2,
+   "rework": 7,
+   "bugfix": 1
+  },
+  "by_entity_buff_nerf_source_backed": {
+   "30-30-repeater": {
+    "other": 2,
+    "nerf": 8,
+    "new": 1
+   },
+   "akimbo-mozambique": {
+    "other": 1,
+    "new": 4,
+    "buff": 2,
+    "nerf": 5
+   },
+   "akimbo-p2020": {
+    "new": 2,
+    "buff": 1,
+    "nerf": 1
+   },
+   "akimbo-wingman": {
+    "new": 3,
+    "nerf": 1,
+    "rework": 1,
+    "buff": 1,
+    "bugfix": 1
+   },
+   "all-assault-rifles": {
+    "nerf": 1
+   },
+   "alternator-smg": {
+    "revert": 1,
+    "other": 2,
+    "nerf": 1,
+    "buff": 3
+   },
+   "bocek-compound-bow": {
+    "buff": 2,
+    "removal": 1,
+    "new": 1
+   },
+   "car-smg": {
+    "nerf": 13,
+    "other": 1
+   },
+   "charge-rifle": {
+    "buff": 4,
+    "nerf": 1,
+    "rework": 3,
+    "new": 1
+   },
+   "corrupted-rapid-sniper-stock": {
+    "new": 1
+   },
+   "devotion": {
+    "nerf": 1,
+    "other": 3
+   },
+   "digital-threat": {
+    "removal": 1
+   },
+   "dual-shell": {
+    "removal": 1
+   },
+   "energy-weapons": {
+    "rework": 1
+   },
+   "eva-8": {
+    "other": 2
+   },
+   "eva-8-auto": {
+    "buff": 1,
+    "other": 1
+   },
+   "executioner-hop-up": {
+    "new": 1
+   },
+   "flatline": {
+    "buff": 3,
+    "other": 1,
+    "new": 1
+   },
+   "g7-scout": {
+    "buff": 1,
+    "nerf": 7
+   },
+   "havoc": {
+    "buff": 5,
+    "nerf": 2,
+    "other": 1,
+    "new": 1
+   },
+   "hemlok-breach-elite": {
+    "removal": 2,
+    "new": 2,
+    "nerf": 1,
+    "rework": 1
+   },
+   "hemlok-burst-ar": {
+    "revert": 1,
+    "other": 4,
+    "nerf": 4,
+    "buff": 1
+   },
+   "kraber-50-cal-sniper": {
+    "nerf": 3,
+    "other": 2,
+    "buff": 2
+   },
+   "l-star": {
+    "buff": 2,
+    "other": 2
+   },
+   "l-star-emg": {
+    "nerf": 3,
+    "buff": 2,
+    "removal": 1,
+    "new": 1
+   },
+   "light-ammo": {
+    "nerf": 1
+   },
+   "lmg-class": {
+    "mixed": 1
+   },
+   "longbow": {
+    "nerf": 1
+   },
+   "longbow-dmr": {
+    "other": 1,
+    "nerf": 2
+   },
+   "m600-spitfire": {
+    "nerf": 4,
+    "other": 2
+   },
+   "mastiff": {
+    "buff": 6,
+    "nerf": 2,
+    "other": 3
+   },
+   "mozambique": {
+    "buff": 2,
+    "nerf": 1
+   },
+   "nemesis-burst-ar": {
+    "nerf": 9,
+    "new": 1,
+    "other": 1
+   },
+   "peacekeeper": {
+    "nerf": 5,
+    "buff": 4
+   },
+   "prowler-burst-pdw": {
+    "nerf": 3,
+    "buff": 4,
+    "revert": 2,
+    "mixed": 1,
+    "removal": 1
+   },
+   "r-301-carbine": {
+    "other": 4,
+    "nerf": 2,
+    "buff": 2
+   },
+   "r-99": {
+    "new": 1,
+    "buff": 2,
+    "nerf": 7,
+    "revert": 1,
+    "other": 1
+   },
+   "rampage": {
+    "nerf": 1,
+    "other": 1
+   },
+   "rampage-lmg": {
+    "other": 1,
+    "new": 1
+   },
+   "re-45": {
+    "other": 3,
+    "buff": 1
+   },
+   "sentinel": {
+    "nerf": 1,
+    "new": 1
+   },
+   "sheila": {
+    "new": 1
+   },
+   "shotgun-bolt": {
+    "new": 1
+   },
+   "smg-class": {
+    "nerf": 2
+   },
+   "throwing-knife": {
+    "new": 1,
+    "removal": 1
+   },
+   "triple-take": {
+    "nerf": 2,
+    "buff": 3
+   },
+   "volt-smg": {
+    "other": 2,
+    "revert": 1,
+    "buff": 2,
+    "new": 1
+   },
+   "wingman": {
+    "nerf": 8,
+    "buff": 1,
+    "other": 4,
+    "new": 3,
+    "rework": 1
+   }
+  },
+  "by_season": {
+   "S00": {
+    "nerf": 5,
+    "new": 2
+   },
+   "S02": {
+    "new": 1
+   },
+   "S03": {
+    "nerf": 1,
+    "new": 1
+   },
+   "S04": {
+    "nerf": 1,
+    "buff": 1,
+    "new": 1
+   },
+   "S06": {
+    "new": 2,
+    "other": 1
+   },
+   "S08": {
+    "new": 1
+   },
+   "S09": {
+    "new": 1
+   },
+   "S10": {
+    "nerf": 1,
+    "buff": 1,
+    "new": 1
+   },
+   "S12": {
+    "other": 2,
+    "revert": 4,
+    "buff": 2,
+    "nerf": 1
+   },
+   "S13": {
+    "nerf": 10,
+    "other": 6,
+    "buff": 3,
+    "mixed": 1,
+    "removal": 1
+   },
+   "S14": {
+    "other": 3,
+    "nerf": 2,
+    "new": 1,
+    "removal": 1
+   },
+   "S15": {
+    "other": 2
+   },
+   "S16": {
+    "nerf": 4,
+    "buff": 4,
+    "new": 2,
+    "other": 1
+   },
+   "S17": {
+    "buff": 2,
+    "nerf": 4,
+    "other": 3
+   },
+   "S18": {
+    "nerf": 4,
+    "buff": 3,
+    "other": 2,
+    "rework": 3
+   },
+   "S19": {
+    "buff": 3,
+    "nerf": 6,
+    "other": 6,
+    "new": 1
+   },
+   "S20": {
+    "nerf": 9,
+    "other": 6
+   },
+   "S21": {
+    "nerf": 3,
+    "other": 2,
+    "removal": 1,
+    "buff": 1
+   },
+   "S22": {
+    "nerf": 4,
+    "buff": 2,
+    "other": 2,
+    "new": 5
+   },
+   "S23": {
+    "buff": 2,
+    "new": 1
+   },
+   "S24": {
+    "buff": 4,
+    "other": 1,
+    "nerf": 3
+   },
+   "S25": {
+    "nerf": 5,
+    "other": 2,
+    "buff": 3,
+    "removal": 1
+   },
+   "S26": {
+    "nerf": 1,
+    "new": 2
+   },
+   "S27": {
+    "other": 4,
+    "buff": 4,
+    "mixed": 1,
+    "revert": 1
+   },
+   "S28": {
+    "new": 3
+   },
+   "S29": {
+    "nerf": 6,
+    "buff": 4,
+    "new": 1,
+    "rework": 1
+   },
+   "S30": {
+    "buff": 6,
+    "other": 1,
+    "new": 1,
+    "rework": 1,
+    "nerf": 6
+   },
+   "S31": {
+    "nerf": 30,
+    "new": 7,
+    "revert": 1,
+    "removal": 4,
+    "other": 4,
+    "buff": 9,
+    "rework": 2,
+    "bugfix": 1
+   },
+   "unassigned": {
+    "buff": 7,
+    "other": 4,
+    "nerf": 10,
+    "removal": 1
+   }
+  }
+ },
+ "patch_cadence": {
+  "patches_in_registry": 142,
+  "distinct_dated_patches": 112,
+  "gap_days": {
+   "n": 111,
+   "mean": 25.874,
+   "median": 17.0,
+   "min": 1,
+   "max": 105,
+   "sd": 23.835,
+   "mean_ci95_bootstrap": [
+    21.649,
+    30.514
+   ]
+  },
+  "first": "2019-02-04",
+  "last": "2026-12-16",
+  "by_type": {
+   "launch": 32,
+   "hotfix": 27,
+   "ranked": 9,
+   "server_side": 12,
+   "other": 23,
+   "midseason": 16,
+   "event": 19,
+   "mode": 2,
+   "revert": 2
+  },
+  "excluded_announcements_or_future": 26,
+  "caveat": "Registry is the set of patches the research could retrieve, not every hotfix; cadence is an upper bound on gaps. Pre-season announcements, future-dated rows and UNAVAILABLE placeholders are excluded."
+ },
+ "season_duration_days": {
+  "convention": "duration = days from season start to the day before the next season start (inclusive count); S00 (launch period) and the running season are excluded",
+  "overall": {
+   "n": 30,
+   "mean": 92.867,
+   "median": 91.0,
+   "min": 78,
+   "max": 126,
+   "sd": 9.13,
+   "mean_ci95_bootstrap": [
+    89.833,
+    96.3
+   ]
+  },
+  "first_half_S01_S15": {
+   "n": 15,
+   "mean": 95.2,
+   "median": 91.0,
+   "min": 78,
+   "max": 126,
+   "sd": 11.079,
+   "mean_ci95_bootstrap": [
+    90.2,
+    101.2
+   ]
+  },
+  "second_half_S16_S30": {
+   "n": 15,
+   "mean": 90.533,
+   "median": 91.0,
+   "min": 84,
+   "max": 105,
+   "sd": 6.186,
+   "mean_ci95_bootstrap": [
+    87.733,
+    93.8
+   ]
+  },
+  "first_vs_second_half_mann_whitney": {
+   "U": 141.5,
+   "p": 0.2142,
+   "interpretation": "two-sided test; descriptive, no causal reading"
+  },
+  "by_season": {
+   "S01": 105,
+   "S02": 91,
+   "S03": 126,
+   "S04": 98,
+   "S05": 98,
+   "S06": 78,
+   "S07": 90,
+   "S08": 91,
+   "S09": 91,
+   "S10": 91,
+   "S11": 98,
+   "S12": 91,
+   "S13": 91,
+   "S14": 84,
+   "S15": 105,
+   "S16": 84,
+   "S17": 91,
+   "S18": 84,
+   "S19": 105,
+   "S20": 84,
+   "S21": 91,
+   "S22": 91,
+   "S23": 98,
+   "S24": 84,
+   "S25": 91,
+   "S26": 91,
+   "S27": 98,
+   "S28": 84,
+   "S29": 91,
+   "S30": 91
+  },
+  "disputed_season_dates": []
+ },
+ "events": {
+  "events_registered": 42,
+  "with_both_dates": 36,
+  "by_official_classification_verbatim": {
+   "Collection Event": 10,
+   "Themed Event": 2,
+   "Store sale": 2,
+   "Milestone Collection Event": 2,
+   "unknown (wiki major event)": 2,
+   "Event": 2,
+   "unspecified": 2,
+   "Limited-time event (EA page slug: 'legendary-hunt-event-june-2019'; coverage calls it Apex's first limited-time event; the label 'LTE' appears in PC Gamer headline)": 1,
+   "Collection Event (official EA URL slug: 'iron-crown-collection-event-august-2019')": 1,
+   "unknown (listed as Season 2 event on wiki)": 1,
+   "Themed event (per Fandom category)": 1,
+   "Themed event (draft label; coverage calls it 'Halloween event'); official EA page slug 'monsters-within-event'": 1,
+   "Themed Event (crossover)": 1,
+   "Event (EA title: 'Face the Frost in the Winter's Haunt Event'; announcement dated 2024-12-12)": 1,
+   "Anniversary event (EA announcement title: 'Celebrate 6 Years of Apex'; announced 2025-02-11)": 1,
+   "Collection event (Sportskeeda URL wording 'fight-force-collection-event'; EA title 'Fight Force Event')": 1,
+   "Season event / progression event (UNVERIFIED wording)": 1,
+   "Mid-season update event (Prodigy Season 25 midseason)": 1,
+   "Event (EA title: 'Bring the heat in the Haute Shot Event'; announced 2025-07-10)": 1,
+   "Crossover event": 1,
+   "Halloween collection event (EA title: 'Rev your shells in the Raise Hell Event')": 1,
+   "Major event (wiki)": 1,
+   "Anniversary event": 1,
+   "Event (+ midseason patch)": 1,
+   "Event / LTM return": 1,
+   "Collection Event (per GameSpot headline; classification at time unverified)": 1,
+   "Crossover event (unverified label)": 1
+  },
+  "duration_days_all": {
+   "n": 36,
+   "mean": 19.611,
+   "median": 21.0,
+   "min": 14,
+   "max": 49,
+   "sd": 6.859,
+   "mean_ci95_bootstrap": [
+    17.5,
+    21.972
+   ]
+  },
+  "per_season_count": {
+   "S01": 1,
+   "S02": 2,
+   "S03": 3,
+   "S04": 1,
+   "S05": 1,
+   "S09": 1,
+   "S10": 2,
+   "S13": 1,
+   "S15": 1,
+   "S16": 2,
+   "S19": 3,
+   "S20": 1,
+   "S22": 3,
+   "S23": 2,
+   "S24": 3,
+   "S25": 3,
+   "S26": 6,
+   "S27": 2,
+   "S28": 2,
+   "S30": 1,
+   "S31": 1
+  },
+  "note": "Classification kept verbatim as published at the time; not retro-labelled."
+ },
+ "game_modes": {
+  "registered": 31,
+  "by_status": {
+   "permanent": 8,
+   "ltm": 16,
+   "discontinued": 2,
+   "returning": 5
+  },
+  "longevity_days": {
+   "n": 11,
+   "mean": 1303.545,
+   "median": 1382.0,
+   "min": 2,
+   "max": 2874,
+   "sd": 1157.389,
+   "mean_ci95_bootstrap": [
+    674.534,
+    1963.682
+   ]
+  },
+  "note": "Longevity uses removed_date, or today for permanent/returning modes; LTM modes with unknown end excluded."
+ },
+ "pick_rates": {
+  "source_backed_observations": 115,
+  "distinct_observation_sets": 49,
+  "sets_with_8plus_legends": 0,
+  "concentration_by_set": [],
+  "sets_excluded_from_concentration": [
+   {
+    "source": "https://apexlegendsstatus.com/algs/Y5-Split2/ALGS-Championships/Global/Finals/Finals",
+    "metric": "pick_rate",
+    "legends_n": 5,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://sportskeeda.com/esports/5-most-picked-legends-algs-year-4-championship-2025",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://www.sportskeeda.com/esports/who-picked-legend-year-4-algs-split-1-playoffs",
+    "metric": "pick_rate",
+    "legends_n": 2,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://www.ginx.tv/en/new-meta-saw-pick-rate-skyrocket-for-one-legend-algs-year-4-split-2-playoffs",
+    "metric": "pick_rate",
+    "legends_n": 2,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://esports.gg/news/apex-legends/which-legend-has-the-highest-algs-pick-rate",
+    "metric": "pick_rate",
+    "legends_n": 5,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://www.gosugamers.net/entertainment/news/68802-the-algs-split-2-playoffs-saw-plenty-of-highs-but-even-more-lows",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://www.sportskeeda.com/esports/most-popular-character-picks-algs-playoffs-scrims",
+    "metric": "pick_rate",
+    "legends_n": 3,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://timesaver.gg/blog/apex-legends-tier-list",
+    "metric": "pick_rate",
+    "legends_n": 4,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://metabot.gg/en/apex-legends/tier-list",
+    "metric": "squad_presence_rate",
+    "legends_n": 2,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://epiccarry.com/blogs/apex-legends-tier-list/",
+    "metric": "pick_rate",
+    "legends_n": 3,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://lfcarry.com/guides/apex-legends-tier-list",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://dotesports.com/apex-legends/news/all-apex-legends-character-pick-rates",
+    "metric": "pick_rate",
+    "legends_n": 5,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://dotesports.com/apex-legends/news/all-apex-legends-character-pick-rates",
+    "metric": "pick_rate",
+    "legends_n": 5,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://destructoid.com/apex-legends-pick-rates-ranks-continue-to-dominate-by-pathfinder-lifeline-octane",
+    "metric": "pick_rate",
+    "legends_n": 4,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://www.thespike.gg/apex-legends/legends/apex-legends-pick-rates",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://esports.gg/guides/apex-legends/apex-legends-pick-rates/",
+    "metric": "pick_rate",
+    "legends_n": 3,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://afkgaming.com/esports/guide/apex-legends-season-16-pick-rates-wraith-overtakes-octane-for-number-one-spot",
+    "metric": "pick_rate",
+    "legends_n": 3,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://www.dexerto.com/gaming/wraith-most-popular-apex-legends-pick-again-1719557/",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://dexerto.com/apex-legends/cryptos-rock-bottom-apex-legends-pick-rate-could-force-respawn-into-another-buff-1787324",
+    "metric": "pick_rate",
+    "legends_n": 2,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://www.sportskeeda.com/esports/apex-legends-pick-rates-all-legends-tierlist-may-2025",
+    "metric": "pick_rate",
+    "legends_n": 6,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://www.sportskeeda.com/esports/apex-legends-season-24-split-2-5-legends-highest-pick-rate",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://gameriv.com/top-10-meta-characters-in-apex-legends/",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://www.sportskeeda.com/esports/ash-tops-pick-rate-chart-apex-legends-season-26-despite-caustic-bangalore-buff",
+    "metric": "pick_rate",
+    "legends_n": 2,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://esportstales.com/apex-legends/most-played-characters-and-tier-list",
+    "metric": "pick_rate",
+    "legends_n": 4,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://esports.gg/guides/apex-legends/apex-legends-tier-list/",
+    "metric": "pick_rate",
+    "legends_n": 4,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://allthings.how/?p=101655",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://allthings.how/?p=101655",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://allthings.how/?p=101655",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://allthings.how/?p=101655",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://www.sportskeeda.com/esports/apex-legends-season-24-5-legends-highest-win-rate",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://www.gamenguide.com/articles/103267/20220708/apex-legends-pros-picking-valkyrie-algs-98-percent-time.htm",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://afkgaming.com/esports/news/one-team-comp-was-the-key-to-success-at-algs-2022-with-over-46-pick-rate",
+    "metric": "pick_rate",
+    "legends_n": 2,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://afkgaming.com/amp/story/esports/news/algs-championship-day-1-recap-mad-maggie-and-seer-break-into-the-meta",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://esports.gg/news/apex-legends/analysis-gibraltar-pick-rate-apex-legends",
+    "metric": "pick_rate",
+    "legends_n": 2,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://esports.gg/news/apex-legends/algs-champs-meta-pick-rates-leave-out-seer-in-favor-of-bangalore-and-catalyst",
+    "metric": "pick_rate",
+    "legends_n": 3,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://esports.gg/news/apex-legends/analysis-gibraltar-pick-rate-apex-legends",
+    "metric": "pick_rate",
+    "legends_n": 2,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://dexerto.com/apex-legends/apex-legends-devs-want-gibraltar-rework-shake-up-must-pick-status-1746766",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://www.esports.net/news/apex-legends/apex-legends-pick-rates/",
+    "metric": "team_presence",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://esports.gg/news/apex-legends/which-legend-has-the-highest-algs-pick-rate",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://upcomer.com/?p=142736",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://upcomer.com/?p=142736",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://upcomer.com/?p=142736",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://apexlegendsstatus.com/algs/Y5-Split1/Pro-League/NA/Day4",
+    "metric": "pick_rate",
+    "legends_n": 2,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://www.gamerevolution.com/?p=687454",
+    "metric": "pick_rate",
+    "legends_n": 1,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://dotesports.com/apex-legends/news/all-apex-legends-character-pick-rates",
+    "metric": "pick_rate",
+    "legends_n": 4,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://attackofthefanboy.com/guides/apex-legends-pick-rates-who-is-the-most-popular-legend-in-season-16/",
+    "metric": "pick_rate",
+    "legends_n": 4,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://www.esports.net/news/apex-legends/apex-legends-pick-rates/",
+    "metric": "pick_rate",
+    "legends_n": 3,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://www.gfinityesports.com/guides/apex-legends-pick-rates",
+    "metric": "pick_rate",
+    "legends_n": 2,
+    "why": "fewer than 8 unique legends"
+   },
+   {
+    "source": "https://opera.sportskeeda.com/esports/apex-legends-pick-rates-all-legends-tierlist-may-2025",
+    "metric": "pick_rate",
+    "legends_n": 3,
+    "why": "fewer than 8 unique legends"
+   }
+  ],
+  "method_note": "A set = one source article x scope x tier x window x metric. Concentration requires >=8 unique legends and a pick-rate sum of 85-115 (a share-of-players distribution). Values are comparable ONLY within a set; different trackers have different, unknown, selection-biased populations."
+ },
+ "pick_rate_cross_set_correlations": {
+  "status": "insufficient_data",
+  "reason": "no article gives two scopes/tiers of the same metric and window with >=8 common legends"
+ },
+ "pre_post_balance_effect": {
+  "status": "insufficient_data",
+  "reason": "no legend has pick-rate observations from the same source/scope/tier on both sides of a dated source-backed balance change (pre/post effects cannot be estimated; no causal claim about balance changes and popularity is made)",
+  "eligible_pairs": 0
+ },
+ "weapon_lethality": {
+  "season": "S31",
+  "theoretical_dps_body_source_backed_inputs": {
+   "havoc": 224.0,
+   "l-star-emg": 190.0,
+   "longbow-dmr": 78.0
+  },
+  "ttk_body_s_vs_purple_200hp_source_backed_inputs": {
+   "havoc": 0.804,
+   "l-star-emg": 1.0,
+   "longbow-dmr": 2.308
+  },
+  "damage_per_magazine_source_backed_inputs": {
+   "longbow-dmr": 720.0,
+   "havoc": 580.0
+  },
+  "weapons_with_complete_current_inputs": 3,
+  "weapons_registered": 37,
+  "inputs_carried_forward": {
+   "alternator-smg": 0,
+   "car-smg": 0,
+   "eva-8-auto": 0,
+   "flatline": null,
+   "havoc": 0,
+   "hemlok-burst-ar": 0,
+   "kraber-50-cal-sniper": 14,
+   "l-star-emg": 6,
+   "longbow-dmr": 0,
+   "mastiff": 0,
+   "mozambique": 0,
+   "nemesis-burst-ar": 0,
+   "p2020": 0,
+   "prowler-burst-pdw": 6,
+   "r-301-carbine": 0,
+   "r-99": 0,
+   "re-45": 0,
+   "volt-smg": 0,
+   "wingman": 0
+  },
+  "inputs_carried_forward_note": "value = number of seasons between the oldest input stat valid-from and S31; >0 means at least one input was carried forward from an earlier season and not re-verified for S31",
+  "caveat": "Theoretical body-shot values: ignore recoil, accuracy, burst delays, charge/spin-up, reloads (except sustained metric) and headshots. Practical effectiveness differs."
+ },
+ "ttk_trend": {
+  "status": "insufficient_data",
+  "reason": "weapon set and stat coverage differ per season, so a cross-season mean TTK is not like-for-like; per-weapon calculated series are in weapon_ttk.csv"
+ },
+ "weapon_largest_numeric_changes": [
+  {
+   "weapon_id": "bocek-compound-bow",
+   "pct_change": 50.0,
+   "metric": "arrow_stockpile",
+   "classification": "buff"
+  },
+  {
+   "weapon_id": "l-star-emg",
+   "pct_change": -47.6,
+   "metric": "stockpile_ammo",
+   "classification": "nerf"
+  },
+  {
+   "weapon_id": "bocek-compound-bow",
+   "pct_change": 42.9,
+   "metric": "explosive_arrows_per_energize",
+   "classification": "buff"
+  },
+  {
+   "weapon_id": "charge-rifle",
+   "pct_change": -37.5,
+   "metric": "selectfire_damage_penalty_pct",
+   "classification": "buff"
+  },
+  {
+   "weapon_id": "kraber-50-cal-sniper",
+   "pct_change": -33.3,
+   "metric": "headshot_multiplier",
+   "classification": "nerf"
+  },
+  {
+   "weapon_id": "mastiff",
+   "pct_change": -33.3,
+   "metric": "ammo_capacity",
+   "classification": "nerf"
+  },
+  {
+   "weapon_id": "hemlok-burst-ar",
+   "pct_change": 33.3,
+   "metric": "spread_delay",
+   "classification": "nerf"
+  },
+  {
+   "weapon_id": "havoc",
+   "pct_change": 32.1,
+   "metric": "beam_shot_damage",
+   "classification": "buff"
+  },
+  {
+   "weapon_id": "mastiff",
+   "pct_change": 27.3,
+   "metric": "damage_per_pellet",
+   "classification": "buff"
+  },
+  {
+   "weapon_id": "mastiff",
+   "pct_change": 25.0,
+   "metric": "limb_damage_multiplier",
+   "classification": "buff"
+  },
+  {
+   "weapon_id": "kraber-50-cal-sniper",
+   "pct_change": -25.0,
+   "metric": "headshot_damage",
+   "classification": "nerf"
+  },
+  {
+   "weapon_id": "g7-scout",
+   "pct_change": -22.2,
+   "metric": "mag_lvl2",
+   "classification": "nerf"
+  },
+  {
+   "weapon_id": "l-star-emg",
+   "pct_change": -21.4,
+   "metric": "shots_before_overheat",
+   "classification": "nerf"
+  },
+  {
+   "weapon_id": "nemesis-burst-ar",
+   "pct_change": -20.0,
+   "metric": "mag_base",
+   "classification": "nerf"
+  },
+  {
+   "weapon_id": "30-30-repeater",
+   "pct_change": -20.0,
+   "metric": "mag_lvl2_blue",
+   "classification": "nerf"
+  }
+ ],
+ "legend_largest_numeric_changes": [
+  {
+   "legend_id": "revenant",
+   "pct_change": 4900.0,
+   "metric": "revive_health",
+   "classification": "buff",
+   "season_id": null
+  },
+  {
+   "legend_id": "bloodhound",
+   "pct_change": 200.0,
+   "metric": "scan_range",
+   "classification": "buff",
+   "season_id": null
+  },
+  {
+   "legend_id": "pathfinder",
+   "pct_change": 133.3,
+   "metric": "cooldown",
+   "classification": "nerf",
+   "season_id": "S05"
+  },
+  {
+   "legend_id": "ash",
+   "pct_change": 100.0,
+   "metric": "charges",
+   "classification": "buff",
+   "season_id": "S24"
+  },
+  {
+   "legend_id": "octane",
+   "pct_change": 100.0,
+   "metric": "base_regen",
+   "classification": "buff",
+   "season_id": "S27"
+  },
+  {
+   "legend_id": "gibraltar",
+   "pct_change": -100.0,
+   "metric": "heal_item_use_speed_bonus",
+   "classification": "nerf",
+   "season_id": "S08"
+  },
+  {
+   "legend_id": "wattson",
+   "pct_change": 100.0,
+   "metric": "passive_shield_regen_rate",
+   "classification": "buff",
+   "season_id": "S25"
+  },
+  {
+   "legend_id": "wattson",
+   "pct_change": 100.0,
+   "metric": "pylon_ultimate_hp_heal_rate_capacity_multiplier",
+   "classification": "buff",
+   "season_id": "S25"
+  },
+  {
+   "legend_id": "fuse",
+   "pct_change": -100.0,
+   "metric": "slowed_by_explosive_damage",
+   "classification": "buff",
+   "season_id": "S28"
+  },
+  {
+   "legend_id": "bloodhound",
+   "pct_change": 100.0,
+   "metric": "activation_time",
+   "classification": "nerf",
+   "season_id": null
+  },
+  {
+   "legend_id": "revenant",
+   "pct_change": 100.0,
+   "metric": "charges",
+   "classification": "buff",
+   "season_id": null
+  },
+  {
+   "legend_id": "revenant",
+   "pct_change": 100.0,
+   "metric": "status_effect_duration",
+   "classification": "buff",
+   "season_id": null
+  },
+  {
+   "legend_id": "newcastle",
+   "pct_change": 100.0,
+   "metric": "energized_duration",
+   "classification": "buff",
+   "season_id": "S21"
+  },
+  {
+   "legend_id": "loba",
+   "pct_change": 98.0,
+   "metric": "starting_charge_event",
+   "classification": "buff",
+   "season_id": null
+  },
+  {
+   "legend_id": "bloodhound",
+   "pct_change": -76.0,
+   "metric": "cooldown_during_beast_of_the_hunt",
+   "classification": "buff",
+   "season_id": "S06"
+  }
+ ],
+ "player_population": {
+  "metrics": {
+   "steam_peak_ccu": {
+    "n": 30,
+    "series": [
+     {
+      "start": "2020-11-04",
+      "end": "2020-11-07",
+      "value": 100000.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; rounded threshold",
+      "status": "ESTIMATE",
+      "src": "https://www.thefpsreview.com/2020/11/07/apex-legends-gains-100000-concurrent-players-on-steam-in-one-day/"
+     },
+     {
+      "start": "2020-11-04",
+      "end": "2020-11-30",
+      "value": 117193.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; launch-month peak, source unidentified",
+      "status": "CORROBORATED",
+      "src": "https://www.thefpsreview.com/2020/11/07/apex-legends-gains-100000-concurrent-players-on-steam-in-one-day/"
+     },
+     {
+      "start": "2021-02-27",
+      "end": "2021-02-27",
+      "value": 196799.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform",
+      "status": "DISPUTED",
+      "src": "https://www.pcgamer.com/apex-legends-hits-record-steam-player-count-with-198235-concurrents"
+     },
+     {
+      "start": "2021-05-04",
+      "end": "2021-05-04",
+      "value": 241882.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform",
+      "status": "DISPUTED",
+      "src": "https://gamespot.com/articles/apex-legends-sets-new-player-record-at-season-9-launch/1100-6491025"
+     },
+     {
+      "start": "2021-05-04",
+      "end": "2021-05-06",
+      "value": 291000.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform",
+      "status": "DISPUTED",
+      "src": "https://www.pcgamesinsider.biz/news/72160/apex-legends-hits-291k-concurrent-users-on-steam-following-season-nine-launch"
+     },
+     {
+      "start": "2021-05-04",
+      "end": "2021-05-06",
+      "value": 277417.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform",
+      "status": "DISPUTED",
+      "src": "https://www.pcgamesn.com/apex-legends/legacy-players-record"
+     },
+     {
+      "start": "2021-05-04",
+      "end": "2021-05-06",
+      "value": 313839.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform",
+      "status": "DISPUTED",
+      "src": "https://pcgamer.com/apex-legends-is-crushing-its-concurrent-playercount-record-on-steam"
+     },
+     {
+      "start": "2021-05-06",
+      "end": "2021-05-06",
+      "value": 330879.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform",
+      "status": "DISPUTED",
+      "src": "https://dexerto.com/apex-legends/apex-legends-just-hit-a-new-player-count-record-on-steam-with-season-9-launch-1568012"
+     },
+     {
+      "start": "2022-02-01",
+      "end": "2022-02-28",
+      "value": 393116.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; record before Season 13",
+      "status": "THIRD_PARTY",
+      "src": "https://gamerant.com/apex-legends-season-13-launch-new-steam-player-record/"
+     },
+     {
+      "start": "2022-05-10",
+      "end": "2022-05-11",
+      "value": 412000.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; lower bound ('over 412,000')",
+      "status": "ESTIMATE",
+      "src": "https://www.gamepressure.com/newsroom/apex-legends-sets-new-activity-record-on-steam/z343e7"
+     },
+     {
+      "start": "2022-08-09",
+      "end": "2022-08-11",
+      "value": 511676.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform",
+      "status": "THIRD_PARTY",
+      "src": "https://www.pcgamesn.com/apex-legends/season-14-player-count-steam"
+     },
+     {
+      "start": "2022-08-09",
+      "end": "2022-08-11",
+      "value": 511676.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; all-time record at the time",
+      "status": "CORROBORATED",
+      "src": "https://gameworldobserver.com/2022/08/11/apex-legends-breaks-its-steam-record-511k-peak-concurrent-players"
+     },
+     {
+      "start": "2023-02-15",
+      "end": "2023-02-15",
+      "value": 610433.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform",
+      "status": "THIRD_PARTY",
+      "src": "https://www.pcgamer.com/apex-legends-hits-all-time-player-count-peak-on-pc-following-team-deathmatch-update-free-hero-giveaway"
+     },
+     {
+      "start": "2023-02-15",
+      "end": "2023-02-15",
+      "value": 610433.0,
+      "unit": "players",
+      "scope": "Steam only (PC)",
+      "status": "THIRD_PARTY",
+      "src": "https://www.pcgamer.com/au/apex-legends-is-crushing-its-concurrent-playercount-record-on-steam"
+     },
+     {
+      "start": "2023-02-18",
+      "end": "2023-02-18",
+      "value": 624473.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform",
+      "status": "CORROBORATED",
+      "src": "https://steamdb.info/app/1172470/charts"
+     },
+     {
+      "start": "2023-02-18",
+      "end": "2023-02-18",
+      "value": 624473.0,
+      "unit": "players",
+      "scope": "Steam only (PC); excludes console, Switch, mobile, EA app/Origin-launched PC players not counted via Steam",
+      "status": "CORROBORATED",
+      "src": "https://steamdb.info/app/1172470/charts"
+     },
+     {
+      "start": "2024-02-01",
+      "end": "2024-02-29",
+      "value": 469000.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; monthly peak, rounded",
+      "status": "ESTIMATE",
+      "src": "https://dexerto.com/gaming/apex-legends-player-count-1525295"
+     },
+     {
+      "start": null,
+      "end": null,
+      "value": 465266.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; ambiguous",
+      "status": "THIRD_PARTY",
+      "src": "https://tracker.gg/population/steam/1172470"
+     },
+     {
+      "start": "2024-06-01",
+      "end": "2024-06-30",
+      "value": 326928.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; monthly peak",
+      "status": "CORROBORATED",
+      "src": "https://gameriv.com/apex-legends-hits-325502-concurrent-players-on-steam-highest-peak-since-june-2024/"
+     },
+     {
+      "start": "2024-08-07",
+      "end": "2024-08-31",
+      "value": 300000.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; lower bound",
+      "status": "ESTIMATE",
+      "src": "https://www.pcgamesn.com/apex-legends/steam-player-count-high-april-2026"
+     },
+     {
+      "start": "2024-09-01",
+      "end": "2024-09-30",
+      "value": 260564.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; window unclear",
+      "status": "THIRD_PARTY",
+      "src": "https://www.ggrecon.com/articles/apex-legends-player-count-continues-to-nosedive-and-players-reveal-why/"
+     },
+     {
+      "start": "2024-12-01",
+      "end": "2024-12-31",
+      "value": 174000.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; monthly peak, rounded",
+      "status": "ESTIMATE",
+      "src": "https://dexerto.com/gaming/apex-legends-player-count-1525295"
+     },
+     {
+      "start": "2026-03-01",
+      "end": "2026-03-31",
+      "value": 287202.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; monthly peak",
+      "status": "DISPUTED",
+      "src": "https://gameriv.com/apex-legends-hits-325502-concurrent-players-on-steam-highest-peak-since-june-2024/"
+     },
+     {
+      "start": "2026-04-11",
+      "end": "2026-04-11",
+      "value": 300000.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; threshold",
+      "status": "ESTIMATE",
+      "src": "https://www.pcgamesn.com/apex-legends/steam-player-count-high-april-2026"
+     },
+     {
+      "start": "2026-05-01",
+      "end": "2026-05-31",
+      "value": 324964.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; monthly peak",
+      "status": "DISPUTED",
+      "src": "https://timesaver.gg/blog/apex-legends-player-count"
+     },
+     {
+      "start": "2026-05-09",
+      "end": "2026-05-09",
+      "value": 325502.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform",
+      "status": "CORROBORATED",
+      "src": "https://gameriv.com/apex-legends-hits-325502-concurrent-players-on-steam-highest-peak-since-june-2024/"
+     },
+     {
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "value": 263888.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; monthly peak",
+      "status": "THIRD_PARTY",
+      "src": "https://timesaver.gg/blog/apex-legends-player-count"
+     },
+     {
+      "start": null,
+      "end": null,
+      "value": 301520.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; 24h peak",
+      "status": "DISPUTED",
+      "src": "https://gameriv.com/apex-legends-sets-a-new-player-record-for-the-season-with-a-huge-24-hour-peak/"
+     },
+     {
+      "start": null,
+      "end": null,
+      "value": 198235.0,
+      "unit": "players",
+      "scope": "Steam only (PC)",
+      "status": "THIRD_PARTY",
+      "src": "https://www.pcgamer.com/apex-legends-hits-record-steam-player-count-with-198235-concurrents"
+     },
+     {
+      "start": null,
+      "end": null,
+      "value": 500000.0,
+      "unit": "players",
+      "scope": "Steam only (PC)",
+      "status": "ESTIMATE",
+      "src": "https://www.gamesradar.com/au/apex-legends-is-now-one-of-just-8-games-to-have-had-over-half-a-million-concurrent-players-on-steam/"
+     }
+    ]
+   },
+   "steam_avg_ccu": {
+    "n": 10,
+    "series": [
+     {
+      "start": "2020-11-04",
+      "end": "2020-11-30",
+      "value": 75000.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; launch-month average, rounded",
+      "status": "ESTIMATE",
+      "src": null
+     },
+     {
+      "start": "2024-02-01",
+      "end": "2024-02-29",
+      "value": 185000.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; monthly average, rounded",
+      "status": "ESTIMATE",
+      "src": "https://dexerto.com/gaming/apex-legends-player-count-1525295"
+     },
+     {
+      "start": "2024-05-01",
+      "end": "2024-06-30",
+      "value": 138926.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; 30-day average",
+      "status": "THIRD_PARTY",
+      "src": "https://www.ggrecon.com/articles/apex-legends-player-count-drops-to-lowest-in-three-years/"
+     },
+     {
+      "start": "2024-09-01",
+      "end": "2024-09-30",
+      "value": 120000.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; approximate ('a little above 120k')",
+      "status": "ESTIMATE",
+      "src": "https://jamtest.dexerto.com/apex-legends/apex-legends-is-losing-players-as-steam-player-count-hits-lowest-in-over-3-years-2894034"
+     },
+     {
+      "start": "2024-10-01",
+      "end": "2024-12-31",
+      "value": 110000.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; 30-day average 'just over 110,000'; date uncertain",
+      "status": "ESTIMATE",
+      "src": "https://esports.gg/news/apex-legends/apex-legends-steam-player-numbers-drops-to-lowest-level-in-years"
+     },
+     {
+      "start": "2024-12-01",
+      "end": "2024-12-31",
+      "value": 74000.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; monthly average, rounded",
+      "status": "ESTIMATE",
+      "src": "https://dexerto.com/gaming/apex-legends-player-count-1525295"
+     },
+     {
+      "start": "2025-10-01",
+      "end": "2025-10-31",
+      "value": 73654.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; monthly average (approx)",
+      "status": "ESTIMATE",
+      "src": null
+     },
+     {
+      "start": "2026-05-01",
+      "end": "2026-05-31",
+      "value": 128964.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; monthly average (Steam Charts per Icon-Era)",
+      "status": "THIRD_PARTY",
+      "src": "https://icon-era.com/statistics/apex-player-count/"
+     },
+     {
+      "start": "2026-10-01",
+      "end": "2026-10-31",
+      "value": 97169.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; monthly average (derived)",
+      "status": "CALCULATED",
+      "src": "https://timesaver.gg/blog/apex-legends-player-count"
+     },
+     {
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "value": 103951.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; monthly average",
+      "status": "THIRD_PARTY",
+      "src": "https://timesaver.gg/blog/apex-legends-player-count"
+     }
+    ]
+   },
+   "reported_players": {
+    "n": 5,
+    "series": [
+     {
+      "start": "2019-02-04",
+      "end": "2019-02-11",
+      "value": 25000000.0,
+      "unit": "players",
+      "scope": "All platforms (cross-platform); not Steam",
+      "status": "CORROBORATED",
+      "src": "https://www.engadget.com/2019-02-11-apex-legends-25-million-players.html"
+     },
+     {
+      "start": "2019-02-04",
+      "end": "2019-03-04",
+      "value": 50000000.0,
+      "unit": "players",
+      "scope": "All platforms (cross-platform); not Steam",
+      "status": "CORROBORATED",
+      "src": "https://www.techspot.com/news/79023-apex-legends-surpasses-50-million-players-first-month.html"
+     },
+     {
+      "start": "2019-02-04",
+      "end": "2021-04-30",
+      "value": 100000000.0,
+      "unit": "players",
+      "scope": "All platforms (cross-platform); not Steam; unique players ever",
+      "status": "CORROBORATED",
+      "src": "https://www.engadget.com/apex-legends-100-million-players-193445914.html"
+     },
+     {
+      "start": "2019-02-04",
+      "end": "2021-03-31",
+      "value": 100000000.0,
+      "unit": "players",
+      "scope": "All platforms; life-to-date on console/PC per summary",
+      "status": "OFFICIAL_CONFIRMED",
+      "src": "https://www.ea.com/news/electronic-arts-reports-q4-fy21-financial-results"
+     },
+     {
+      "start": "2019-02-04",
+      "end": null,
+      "value": 70000000.0,
+      "unit": "players",
+      "scope": "All platforms; life-to-date",
+      "status": "THIRD_PARTY",
+      "src": "https://www.pcgamer.com/apex-legends-hits-70-million-players-electronic-arts-is-doubling-down-on-live-games"
+     }
+    ]
+   },
+   "concurrent_all_platforms": {
+    "n": 1,
+    "series": [
+     {
+      "start": "2019-02-09",
+      "end": "2019-02-10",
+      "value": 2000000.0,
+      "unit": "players",
+      "scope": "All platforms (cross-platform); not Steam; lower bound",
+      "status": "CORROBORATED",
+      "src": "https://comicbook.com/2019/02/12/apex-legends-hits-over-25-million-players-in-first-week"
+     }
+    ]
+   },
+   "mau": {
+    "n": 2,
+    "series": [
+     {
+      "start": "2026-01-01",
+      "end": "2026-12-14",
+      "value": 20000000.0,
+      "unit": "players",
+      "scope": "All platforms (cross-platform); not Steam; third-party estimate",
+      "status": "ESTIMATE",
+      "src": null
+     },
+     {
+      "start": "2026-01-01",
+      "end": "2026-12-14",
+      "value": 22000000.0,
+      "unit": "players",
+      "scope": "All platforms (cross-platform); not Steam; third-party estimate (upper)",
+      "status": "ESTIMATE",
+      "src": null
+     }
+    ]
+   },
+   "steam_peak_ccu_change_vs_feb_2024_pct": {
+    "n": 1,
+    "series": [
+     {
+      "start": "2024-02-01",
+      "end": "2024-12-31",
+      "value": -62.9,
+      "unit": "%",
+      "scope": "Steam only (app 1172470); NOT cross-platform; derived",
+      "status": "CALCULATED",
+      "src": "https://dexerto.com/gaming/apex-legends-player-count-1525295"
+     }
+    ]
+   },
+   "steam_player_decline_pct": {
+    "n": 2,
+    "series": [
+     {
+      "start": "2024-01-01",
+      "end": "2025-01-24",
+      "value": 70.0,
+      "unit": "%",
+      "scope": "Steam only (app 1172470); NOT cross-platform; media-reported decline, windows unspecified",
+      "status": "ESTIMATE",
+      "src": "https://automaton-media.com/articles/newsjp/apex-legends-20250124-326385/"
+     },
+     {
+      "start": null,
+      "end": null,
+      "value": 75.0,
+      "unit": "%",
+      "scope": "Steam only (app 1172470); NOT cross-platform; media-reported decline; baseline unknown",
+      "status": "ESTIMATE",
+      "src": "https://embed.gamereactor.eu/apex-legends-has-lost-75-of-its-players-on-steam-1486713/"
+     }
+    ]
+   },
+   "steam_daily_trough_ccu": {
+    "n": 1,
+    "series": [
+     {
+      "start": null,
+      "end": null,
+      "value": 40000.0,
+      "unit": "players",
+      "scope": "Steam only (app 1172470); NOT cross-platform; upper bound ('below 40k' troughs)",
+      "status": "ESTIMATE",
+      "src": "https://dexerto.com/apex-legends/apex-legends-hits-lowest-player-count-since-launch-as-fans-beg-for-new-content-3015796"
+     }
+    ]
+   },
+   "weekly_average_players": {
+    "n": 1,
+    "series": [
+     {
+      "start": "2021-02-09",
+      "end": "2021-03-31",
+      "value": 12000000.0,
+      "unit": "players",
+      "scope": "All platforms; Season 8 weekly average",
+      "status": "ESTIMATE",
+      "src": "https://www.ea.com/news/electronic-arts-reports-q4-fy21-financial-results"
+     }
+    ]
+   },
+   "mobile_lifetime_revenue_usd": {
+    "n": 2,
+    "series": [
+     {
+      "start": "2022-05-17",
+      "end": "2023-05-01",
+      "value": 36200000.0,
+      "unit": "USD",
+      "scope": "Apex Legends Mobile (separate game/ecosystem, Respawn + Tencent Lightspeed & Quantum; EA published); NOT part of PC/console population; third-party estimate",
+      "status": "DISPUTED",
+      "src": "https://mobilegamer.biz/apex-legends-mobile-goes-offline-today-after-earning-ea-around-36m/"
+     },
+     {
+      "start": "2022-05-17",
+      "end": "2023-05-01",
+      "value": 40000000.0,
+      "unit": "USD",
+      "scope": "Apex Legends Mobile (separate game/ecosystem, Respawn + Tencent Lightspeed & Quantum; EA published); NOT part of PC/console population; AppMagic-based",
+      "status": "DISPUTED",
+      "src": "https://www.scmp.com/tech/big-tech/article/3209092/us-game-publisher-electronic-arts-shut-down-apex-legends-mobile-popular-title-co-developed-chinas"
+     }
+    ]
+   },
+   "mobile_revenue_usd_2022": {
+    "n": 1,
+    "series": [
+     {
+      "start": "2022-05-17",
+      "end": "2022-12-31",
+      "value": 29000000.0,
+      "unit": "USD",
+      "scope": "Apex Legends Mobile (separate game/ecosystem, Respawn + Tencent Lightspeed & Quantum; EA published); NOT part of PC/console population; net revenue, calendar 2022",
+      "status": "THIRD_PARTY",
+      "src": "https://appfigures.com/resources/insights/20230203?f=3"
+     }
+    ]
+   },
+   "mobile_lifetime_installs": {
+    "n": 1,
+    "series": [
+     {
+      "start": "2022-05-17",
+      "end": "2023-05-01",
+      "value": 36200000.0,
+      "unit": "installs",
+      "scope": "Apex Legends Mobile (separate game/ecosystem, Respawn + Tencent Lightspeed & Quantum; EA published); NOT part of PC/console population; third-party estimate",
+      "status": "DISPUTED",
+      "src": "https://mobilegamer.biz/apex-legends-mobile-goes-offline-today-after-earning-ea-around-36m/"
+     }
+    ]
+   },
+   "mobile_launch_month_installs": {
+    "n": 1,
+    "series": [
+     {
+      "start": "2022-05-17",
+      "end": "2022-06-16",
+      "value": 15400000.0,
+      "unit": "installs",
+      "scope": "Apex Legends Mobile (separate game/ecosystem, Respawn + Tencent Lightspeed & Quantum; EA published); NOT part of PC/console population; launch month",
+      "status": "THIRD_PARTY",
+      "src": "https://mobilegamer.biz/apex-legends-mobile-goes-offline-today-after-earning-ea-around-36m/"
+     }
+    ]
+   },
+   "cheaters_banned": {
+    "n": 2,
+    "series": [
+     {
+      "start": null,
+      "end": null,
+      "value": 770000.0,
+      "unit": "players",
+      "scope": "Cumulative bans per PC Gamer headline",
+      "status": "THIRD_PARTY",
+      "src": "https://www.engadget.com/2019/05/03/apex-legends-blocked-cheater-accounts/"
+     },
+     {
+      "start": null,
+      "end": "2024-03-19",
+      "value": 500000.0,
+      "unit": "players",
+      "scope": "Cumulative bans reported by Respawn; approximate ('almost half a million')",
+      "status": "ESTIMATE",
+      "src": "https://www.malwarebytes.com/blog/news/2024/03/apex-legends-global-series-plagued-by-hackers"
+     }
+    ]
+   }
+  },
+  "coverage_note": "Steam CCU and EA-reported counts are different metrics and are never combined; no cross-platform extrapolation attempted."
+ },
+ "season_rankings": {
+  "label": "DOCUMENTATION DENSITY (rows retrieved per season), not volume of real change",
+  "all": [
+   {
+    "season_id": "S00",
+    "name": "Launch period (pre-season; EA URL slugs call these 'preseason' updates)",
+    "patches_documented": 9,
+    "legend_changes": 1,
+    "weapon_changes": 7,
+    "events": 0,
+    "total_documented_changes": 17,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S01",
+    "name": "Wild Frontier",
+    "patches_documented": 8,
+    "legend_changes": 2,
+    "weapon_changes": 0,
+    "events": 1,
+    "total_documented_changes": 10,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S02",
+    "name": "Battle Charge",
+    "patches_documented": 6,
+    "legend_changes": 0,
+    "weapon_changes": 1,
+    "events": 2,
+    "total_documented_changes": 7,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S03",
+    "name": "Meltdown",
+    "patches_documented": 11,
+    "legend_changes": 0,
+    "weapon_changes": 2,
+    "events": 3,
+    "total_documented_changes": 13,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S04",
+    "name": "Assimilation",
+    "patches_documented": 6,
+    "legend_changes": 0,
+    "weapon_changes": 3,
+    "events": 1,
+    "total_documented_changes": 9,
+    "transformative_flag_by_research": false
+   },
+   {
+    "season_id": "S05",
+    "name": "Fortune's Favor",
+    "patches_documented": 9,
+    "legend_changes": 2,
+    "weapon_changes": 0,
+    "events": 1,
+    "total_documented_changes": 11,
+    "transformative_flag_by_research": false
+   },
+   {
+    "season_id": "S06",
+    "name": "Boosted",
+    "patches_documented": 5,
+    "legend_changes": 5,
+    "weapon_changes": 3,
+    "events": 0,
+    "total_documented_changes": 13,
+    "transformative_flag_by_research": false
+   },
+   {
+    "season_id": "S07",
+    "name": "Ascension",
+    "patches_documented": 7,
+    "legend_changes": 0,
+    "weapon_changes": 0,
+    "events": 0,
+    "total_documented_changes": 7,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S08",
+    "name": "Mayhem",
+    "patches_documented": 6,
+    "legend_changes": 6,
+    "weapon_changes": 1,
+    "events": 0,
+    "total_documented_changes": 13,
+    "transformative_flag_by_research": false
+   },
+   {
+    "season_id": "S09",
+    "name": "Legacy",
+    "patches_documented": 7,
+    "legend_changes": 6,
+    "weapon_changes": 1,
+    "events": 1,
+    "total_documented_changes": 14,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S10",
+    "name": "Emergence",
+    "patches_documented": 1,
+    "legend_changes": 3,
+    "weapon_changes": 3,
+    "events": 2,
+    "total_documented_changes": 7,
+    "transformative_flag_by_research": false
+   },
+   {
+    "season_id": "S11",
+    "name": "Escape",
+    "patches_documented": 2,
+    "legend_changes": 0,
+    "weapon_changes": 0,
+    "events": 0,
+    "total_documented_changes": 2,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S12",
+    "name": "Defiance",
+    "patches_documented": 3,
+    "legend_changes": 5,
+    "weapon_changes": 9,
+    "events": 0,
+    "total_documented_changes": 17,
+    "transformative_flag_by_research": false
+   },
+   {
+    "season_id": "S13",
+    "name": "Saviors",
+    "patches_documented": 2,
+    "legend_changes": 4,
+    "weapon_changes": 21,
+    "events": 1,
+    "total_documented_changes": 27,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S14",
+    "name": "Hunted",
+    "patches_documented": 1,
+    "legend_changes": 13,
+    "weapon_changes": 7,
+    "events": 0,
+    "total_documented_changes": 21,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S15",
+    "name": "Eclipse",
+    "patches_documented": 1,
+    "legend_changes": 1,
+    "weapon_changes": 2,
+    "events": 1,
+    "total_documented_changes": 4,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S16",
+    "name": "Revelry",
+    "patches_documented": 1,
+    "legend_changes": 29,
+    "weapon_changes": 11,
+    "events": 2,
+    "total_documented_changes": 41,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S17",
+    "name": "Arsenal",
+    "patches_documented": 3,
+    "legend_changes": 11,
+    "weapon_changes": 9,
+    "events": 0,
+    "total_documented_changes": 23,
+    "transformative_flag_by_research": false
+   },
+   {
+    "season_id": "S18",
+    "name": "Resurrection",
+    "patches_documented": 4,
+    "legend_changes": 15,
+    "weapon_changes": 12,
+    "events": 0,
+    "total_documented_changes": 31,
+    "transformative_flag_by_research": false
+   },
+   {
+    "season_id": "S19",
+    "name": "Ignite",
+    "patches_documented": 2,
+    "legend_changes": 13,
+    "weapon_changes": 16,
+    "events": 3,
+    "total_documented_changes": 31,
+    "transformative_flag_by_research": false
+   },
+   {
+    "season_id": "S20",
+    "name": "Breakout",
+    "patches_documented": 3,
+    "legend_changes": 17,
+    "weapon_changes": 15,
+    "events": 1,
+    "total_documented_changes": 35,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S21",
+    "name": "Upheaval",
+    "patches_documented": 2,
+    "legend_changes": 6,
+    "weapon_changes": 7,
+    "events": 0,
+    "total_documented_changes": 15,
+    "transformative_flag_by_research": false
+   },
+   {
+    "season_id": "S22",
+    "name": "Shockwave",
+    "patches_documented": 3,
+    "legend_changes": 2,
+    "weapon_changes": 13,
+    "events": 3,
+    "total_documented_changes": 18,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S23",
+    "name": "From the Rift",
+    "patches_documented": 2,
+    "legend_changes": 22,
+    "weapon_changes": 3,
+    "events": 2,
+    "total_documented_changes": 27,
+    "transformative_flag_by_research": false
+   },
+   {
+    "season_id": "S24",
+    "name": "Takeover",
+    "patches_documented": 4,
+    "legend_changes": 10,
+    "weapon_changes": 8,
+    "events": 3,
+    "total_documented_changes": 22,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S25",
+    "name": "Prodigy",
+    "patches_documented": 3,
+    "legend_changes": 5,
+    "weapon_changes": 11,
+    "events": 3,
+    "total_documented_changes": 19,
+    "transformative_flag_by_research": false
+   },
+   {
+    "season_id": "S26",
+    "name": "Showdown",
+    "patches_documented": 3,
+    "legend_changes": 14,
+    "weapon_changes": 3,
+    "events": 6,
+    "total_documented_changes": 20,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S27",
+    "name": "Amped",
+    "patches_documented": 4,
+    "legend_changes": 18,
+    "weapon_changes": 10,
+    "events": 2,
+    "total_documented_changes": 32,
+    "transformative_flag_by_research": false
+   },
+   {
+    "season_id": "S28",
+    "name": "Breach",
+    "patches_documented": 4,
+    "legend_changes": 6,
+    "weapon_changes": 3,
+    "events": 2,
+    "total_documented_changes": 13,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S29",
+    "name": "Overclocked",
+    "patches_documented": 5,
+    "legend_changes": 21,
+    "weapon_changes": 12,
+    "events": 0,
+    "total_documented_changes": 38,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S30",
+    "name": "Marked",
+    "patches_documented": 5,
+    "legend_changes": 21,
+    "weapon_changes": 15,
+    "events": 1,
+    "total_documented_changes": 41,
+    "transformative_flag_by_research": false
+   },
+   {
+    "season_id": "S31",
+    "name": "Cipher",
+    "patches_documented": 10,
+    "legend_changes": 28,
+    "weapon_changes": 58,
+    "events": 1,
+    "total_documented_changes": 96,
+    "transformative_flag_by_research": false
+   }
+  ],
+  "method": "rank by (patch registry rows + documented legend-change rows + documented weapon-change rows); documentation-density measure, biased toward better-covered seasons \u2014 not a measure of true change volume.",
+  "top10": [
+   {
+    "season_id": "S31",
+    "name": "Cipher",
+    "patches_documented": 10,
+    "legend_changes": 28,
+    "weapon_changes": 58,
+    "events": 1,
+    "total_documented_changes": 96,
+    "transformative_flag_by_research": false
+   },
+   {
+    "season_id": "S16",
+    "name": "Revelry",
+    "patches_documented": 1,
+    "legend_changes": 29,
+    "weapon_changes": 11,
+    "events": 2,
+    "total_documented_changes": 41,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S30",
+    "name": "Marked",
+    "patches_documented": 5,
+    "legend_changes": 21,
+    "weapon_changes": 15,
+    "events": 1,
+    "total_documented_changes": 41,
+    "transformative_flag_by_research": false
+   },
+   {
+    "season_id": "S29",
+    "name": "Overclocked",
+    "patches_documented": 5,
+    "legend_changes": 21,
+    "weapon_changes": 12,
+    "events": 0,
+    "total_documented_changes": 38,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S20",
+    "name": "Breakout",
+    "patches_documented": 3,
+    "legend_changes": 17,
+    "weapon_changes": 15,
+    "events": 1,
+    "total_documented_changes": 35,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S27",
+    "name": "Amped",
+    "patches_documented": 4,
+    "legend_changes": 18,
+    "weapon_changes": 10,
+    "events": 2,
+    "total_documented_changes": 32,
+    "transformative_flag_by_research": false
+   },
+   {
+    "season_id": "S18",
+    "name": "Resurrection",
+    "patches_documented": 4,
+    "legend_changes": 15,
+    "weapon_changes": 12,
+    "events": 0,
+    "total_documented_changes": 31,
+    "transformative_flag_by_research": false
+   },
+   {
+    "season_id": "S19",
+    "name": "Ignite",
+    "patches_documented": 2,
+    "legend_changes": 13,
+    "weapon_changes": 16,
+    "events": 3,
+    "total_documented_changes": 31,
+    "transformative_flag_by_research": false
+   },
+   {
+    "season_id": "S13",
+    "name": "Saviors",
+    "patches_documented": 2,
+    "legend_changes": 4,
+    "weapon_changes": 21,
+    "events": 1,
+    "total_documented_changes": 27,
+    "transformative_flag_by_research": true
+   },
+   {
+    "season_id": "S23",
+    "name": "From the Rift",
+    "patches_documented": 2,
+    "legend_changes": 22,
+    "weapon_changes": 3,
+    "events": 2,
+    "total_documented_changes": 27,
+    "transformative_flag_by_research": false
+   }
+  ]
+ },
+ "legend_classes": {
+  "Recon": 5,
+  "Support": 6,
+  "Skirmisher": 8,
+  "Assault": 5,
+  "Controller": 4
+ },
+ "legend_release_cadence": {
+  "legends": 28,
+  "by_release_season": {
+   "S00": 8,
+   "S01": 1,
+   "S02": 1,
+   "S03": 1,
+   "S04": 1,
+   "S05": 1,
+   "S06": 1,
+   "S07": 1,
+   "S08": 1,
+   "S09": 1,
+   "S10": 1,
+   "S11": 1,
+   "S12": 1,
+   "S13": 1,
+   "S14": 1,
+   "S15": 1,
+   "S17": 1,
+   "S19": 1,
+   "S21": 1,
+   "S25": 1,
+   "S29": 1
+  }
+ },
+ "evidence_quality": {
+  "seasons": {
+   "rows": 32,
+   "unavailable_placeholder_rows": 0,
+   "assessable_rows": 32,
+   "CORROBORATED": 5,
+   "OFFICIAL_CONFIRMED": 26,
+   "THIRD_PARTY": 1,
+   "official_share_of_assessable": 0.812,
+   "corroborated_by_2plus_sources_share": 0.156,
+   "any_citation_share": 1.0,
+   "disputed_share": 0.0,
+   "no_citation_or_estimate_share": 0.0
+  },
+  "patches": {
+   "rows": 168,
+   "unavailable_placeholder_rows": 23,
+   "assessable_rows": 145,
+   "OFFICIAL_CONFIRMED": 66,
+   "CORROBORATED": 25,
+   "THIRD_PARTY": 31,
+   "DISPUTED": 19,
+   "UNAVAILABLE": 23,
+   "ESTIMATE": 3,
+   "INFERENCE": 1,
+   "official_share_of_assessable": 0.455,
+   "corroborated_by_2plus_sources_share": 0.172,
+   "any_citation_share": 0.972,
+   "disputed_share": 0.131,
+   "no_citation_or_estimate_share": 0.028
+  },
+  "legends": {
+   "rows": 28,
+   "unavailable_placeholder_rows": 0,
+   "assessable_rows": 28,
+   "OFFICIAL_CONFIRMED": 15,
+   "CORROBORATED": 11,
+   "DISPUTED": 2,
+   "official_share_of_assessable": 0.536,
+   "corroborated_by_2plus_sources_share": 0.393,
+   "any_citation_share": 1.0,
+   "disputed_share": 0.071,
+   "no_citation_or_estimate_share": 0.0
+  },
+  "legend_changes": {
+   "rows": 380,
+   "unavailable_placeholder_rows": 50,
+   "assessable_rows": 330,
+   "CORROBORATED": 49,
+   "THIRD_PARTY": 210,
+   "DISPUTED": 20,
+   "UNAVAILABLE": 50,
+   "OFFICIAL_CONFIRMED": 39,
+   "ESTIMATE": 4,
+   "RECALL_UNVERIFIED": 8,
+   "official_share_of_assessable": 0.118,
+   "corroborated_by_2plus_sources_share": 0.148,
+   "any_citation_share": 0.964,
+   "disputed_share": 0.061,
+   "no_citation_or_estimate_share": 0.036
+  },
+  "legend_stats": {
+   "rows": 184,
+   "unavailable_placeholder_rows": 114,
+   "assessable_rows": 70,
+   "OFFICIAL_CONFIRMED": 12,
+   "DISPUTED": 3,
+   "THIRD_PARTY": 44,
+   "UNAVAILABLE": 114,
+   "CORROBORATED": 4,
+   "ESTIMATE": 5,
+   "RECALL_UNVERIFIED": 2,
+   "official_share_of_assessable": 0.171,
+   "corroborated_by_2plus_sources_share": 0.057,
+   "any_citation_share": 0.9,
+   "disputed_share": 0.043,
+   "no_citation_or_estimate_share": 0.1
+  },
+  "legend_pick_rates": {
+   "rows": 213,
+   "unavailable_placeholder_rows": 63,
+   "assessable_rows": 150,
+   "UNAVAILABLE": 63,
+   "THIRD_PARTY": 114,
+   "DISPUTED": 23,
+   "ESTIMATE": 8,
+   "CORROBORATED": 3,
+   "OFFICIAL_CONFIRMED": 1,
+   "INFERENCE": 1,
+   "official_share_of_assessable": 0.007,
+   "corroborated_by_2plus_sources_share": 0.02,
+   "any_citation_share": 0.94,
+   "disputed_share": 0.153,
+   "no_citation_or_estimate_share": 0.06
+  },
+  "legend_performance": {
+   "rows": 62,
+   "unavailable_placeholder_rows": 42,
+   "assessable_rows": 20,
+   "ESTIMATE": 5,
+   "DISPUTED": 4,
+   "THIRD_PARTY": 11,
+   "UNAVAILABLE": 42,
+   "official_share_of_assessable": 0.0,
+   "corroborated_by_2plus_sources_share": 0.0,
+   "any_citation_share": 0.75,
+   "disputed_share": 0.2,
+   "no_citation_or_estimate_share": 0.25
+  },
+  "weapons": {
+   "rows": 37,
+   "unavailable_placeholder_rows": 0,
+   "assessable_rows": 37,
+   "THIRD_PARTY": 11,
+   "RECALL_UNVERIFIED": 9,
+   "CORROBORATED": 10,
+   "OFFICIAL_CONFIRMED": 6,
+   "DISPUTED": 1,
+   "official_share_of_assessable": 0.162,
+   "corroborated_by_2plus_sources_share": 0.27,
+   "any_citation_share": 0.757,
+   "disputed_share": 0.027,
+   "no_citation_or_estimate_share": 0.243
+  },
+  "weapon_stats": {
+   "rows": 775,
+   "unavailable_placeholder_rows": 285,
+   "assessable_rows": 490,
+   "DISPUTED": 138,
+   "THIRD_PARTY": 212,
+   "ESTIMATE": 25,
+   "CORROBORATED": 69,
+   "UNAVAILABLE": 285,
+   "RECALL_UNVERIFIED": 8,
+   "INFERENCE": 7,
+   "OFFICIAL_CONFIRMED": 11,
+   "CALCULATED": 20,
+   "official_share_of_assessable": 0.022,
+   "corroborated_by_2plus_sources_share": 0.141,
+   "any_citation_share": 0.878,
+   "disputed_share": 0.282,
+   "no_citation_or_estimate_share": 0.082
+  },
+  "weapon_changes": {
+   "rows": 298,
+   "unavailable_placeholder_rows": 10,
+   "assessable_rows": 288,
+   "CORROBORATED": 50,
+   "THIRD_PARTY": 159,
+   "DISPUTED": 15,
+   "OFFICIAL_CONFIRMED": 50,
+   "ESTIMATE": 5,
+   "UNAVAILABLE": 10,
+   "INFERENCE": 3,
+   "CALCULATED": 1,
+   "RECALL_UNVERIFIED": 5,
+   "official_share_of_assessable": 0.174,
+   "corroborated_by_2plus_sources_share": 0.174,
+   "any_citation_share": 0.951,
+   "disputed_share": 0.052,
+   "no_citation_or_estimate_share": 0.045
+  },
+  "events": {
+   "rows": 51,
+   "unavailable_placeholder_rows": 9,
+   "assessable_rows": 42,
+   "CORROBORATED": 9,
+   "THIRD_PARTY": 18,
+   "RECALL_UNVERIFIED": 5,
+   "UNAVAILABLE": 9,
+   "OFFICIAL_CONFIRMED": 9,
+   "DISPUTED": 1,
+   "official_share_of_assessable": 0.214,
+   "corroborated_by_2plus_sources_share": 0.214,
+   "any_citation_share": 0.881,
+   "disputed_share": 0.024,
+   "no_citation_or_estimate_share": 0.119
+  },
+  "game_modes": {
+   "rows": 36,
+   "unavailable_placeholder_rows": 5,
+   "assessable_rows": 31,
+   "RECALL_UNVERIFIED": 3,
+   "THIRD_PARTY": 20,
+   "OFFICIAL_CONFIRMED": 3,
+   "CORROBORATED": 4,
+   "DISPUTED": 1,
+   "UNAVAILABLE": 5,
+   "official_share_of_assessable": 0.097,
+   "corroborated_by_2plus_sources_share": 0.129,
+   "any_citation_share": 0.903,
+   "disputed_share": 0.032,
+   "no_citation_or_estimate_share": 0.097
+  },
+  "ranked_rules": {
+   "rows": 52,
+   "unavailable_placeholder_rows": 13,
+   "assessable_rows": 39,
+   "OFFICIAL_CONFIRMED": 14,
+   "THIRD_PARTY": 12,
+   "UNAVAILABLE": 13,
+   "DISPUTED": 4,
+   "RECALL_UNVERIFIED": 3,
+   "CORROBORATED": 6,
+   "official_share_of_assessable": 0.359,
+   "corroborated_by_2plus_sources_share": 0.154,
+   "any_citation_share": 0.923,
+   "disputed_share": 0.103,
+   "no_citation_or_estimate_share": 0.077
+  },
+  "ranked_distribution": {
+   "rows": 36,
+   "unavailable_placeholder_rows": 8,
+   "assessable_rows": 28,
+   "THIRD_PARTY": 15,
+   "DISPUTED": 6,
+   "CALCULATED": 1,
+   "RECALL_UNVERIFIED": 6,
+   "UNAVAILABLE": 8,
+   "official_share_of_assessable": 0.0,
+   "corroborated_by_2plus_sources_share": 0.0,
+   "any_citation_share": 0.75,
+   "disputed_share": 0.214,
+   "no_citation_or_estimate_share": 0.214
+  },
+  "competitive_meta": {
+   "rows": 129,
+   "unavailable_placeholder_rows": 14,
+   "assessable_rows": 115,
+   "THIRD_PARTY": 55,
+   "DISPUTED": 15,
+   "OFFICIAL_CONFIRMED": 2,
+   "UNAVAILABLE": 14,
+   "CORROBORATED": 29,
+   "INFERENCE": 3,
+   "ESTIMATE": 10,
+   "CALCULATED": 1,
+   "official_share_of_assessable": 0.017,
+   "corroborated_by_2plus_sources_share": 0.252,
+   "any_citation_share": 0.878,
+   "disputed_share": 0.13,
+   "no_citation_or_estimate_share": 0.113
+  },
+  "player_population": {
+   "rows": 88,
+   "unavailable_placeholder_rows": 16,
+   "assessable_rows": 72,
+   "CORROBORATED": 14,
+   "THIRD_PARTY": 18,
+   "UNAVAILABLE": 16,
+   "DISPUTED": 13,
+   "ESTIMATE": 20,
+   "CALCULATED": 2,
+   "OFFICIAL_CONFIRMED": 5,
+   "official_share_of_assessable": 0.069,
+   "corroborated_by_2plus_sources_share": 0.194,
+   "any_citation_share": 0.694,
+   "disputed_share": 0.181,
+   "no_citation_or_estimate_share": 0.278
+  },
+  "gameplay_changes": {
+   "rows": 145,
+   "unavailable_placeholder_rows": 34,
+   "assessable_rows": 111,
+   "OFFICIAL_CONFIRMED": 41,
+   "DISPUTED": 10,
+   "RECALL_UNVERIFIED": 6,
+   "UNAVAILABLE": 34,
+   "CORROBORATED": 14,
+   "CALCULATED": 1,
+   "THIRD_PARTY": 37,
+   "INFERENCE": 2,
+   "official_share_of_assessable": 0.369,
+   "corroborated_by_2plus_sources_share": 0.126,
+   "any_citation_share": 0.919,
+   "disputed_share": 0.09,
+   "no_citation_or_estimate_share": 0.072
+  },
+  "technical_changes": {
+   "rows": 63,
+   "unavailable_placeholder_rows": 16,
+   "assessable_rows": 47,
+   "OFFICIAL_CONFIRMED": 11,
+   "DISPUTED": 4,
+   "THIRD_PARTY": 14,
+   "CORROBORATED": 10,
+   "CALCULATED": 1,
+   "UNAVAILABLE": 16,
+   "ESTIMATE": 1,
+   "RECALL_UNVERIFIED": 6,
+   "official_share_of_assessable": 0.234,
+   "corroborated_by_2plus_sources_share": 0.213,
+   "any_citation_share": 0.83,
+   "disputed_share": 0.085,
+   "no_citation_or_estimate_share": 0.149
+  },
+  "equipment": {
+   "rows": 65,
+   "unavailable_placeholder_rows": 0,
+   "assessable_rows": 65,
+   "RECALL_UNVERIFIED": 33,
+   "DISPUTED": 7,
+   "OFFICIAL_CONFIRMED": 8,
+   "THIRD_PARTY": 10,
+   "CORROBORATED": 7,
+   "official_share_of_assessable": 0.123,
+   "corroborated_by_2plus_sources_share": 0.108,
+   "any_citation_share": 0.492,
+   "disputed_share": 0.108,
+   "no_citation_or_estimate_share": 0.508
+  },
+  "maps": {
+   "rows": 32,
+   "unavailable_placeholder_rows": 0,
+   "assessable_rows": 32,
+   "THIRD_PARTY": 10,
+   "RECALL_UNVERIFIED": 6,
+   "OFFICIAL_CONFIRMED": 1,
+   "DISPUTED": 1,
+   "CORROBORATED": 13,
+   "ESTIMATE": 1,
+   "official_share_of_assessable": 0.031,
+   "corroborated_by_2plus_sources_share": 0.406,
+   "any_citation_share": 0.781,
+   "disputed_share": 0.031,
+   "no_citation_or_estimate_share": 0.219
+  }
+ },
+ "evidence_quality_note": "any_citation_share counts rows that cite a source (single-source rows included); only OFFICIAL_CONFIRMED and CORROBORATED rows meet a verification standard. Shares are over assessable rows (UNAVAILABLE placeholders excluded).",
+ "rankings": {
+  "method_note": "Every ranking states its metric, population and evidence filter. Rankings of documentation counts measure what was RETRIEVED, not true change volume. No subjective strength ranking is made.",
+  "legend_most_documented_buffs": [
+   {
+    "id": "newcastle",
+    "count": 14
+   },
+   {
+    "id": "revenant",
+    "count": 10
+   },
+   {
+    "id": "vantage",
+    "count": 10
+   },
+   {
+    "id": "mad-maggie",
+    "count": 7
+   },
+   {
+    "id": "crypto",
+    "count": 7
+   },
+   {
+    "id": "bloodhound",
+    "count": 6
+   },
+   {
+    "id": "ash",
+    "count": 5
+   },
+   {
+    "id": "ballistic",
+    "count": 4
+   },
+   {
+    "id": "seer",
+    "count": 4
+   },
+   {
+    "id": "octane",
+    "count": 3
+   }
+  ],
+  "legend_most_documented_nerfs": [
+   {
+    "id": "conduit",
+    "count": 7
+   },
+   {
+    "id": "axle",
+    "count": 6
+   },
+   {
+    "id": "valkyrie",
+    "count": 5
+   },
+   {
+    "id": "seer",
+    "count": 5
+   },
+   {
+    "id": "crypto",
+    "count": 4
+   },
+   {
+    "id": "revenant",
+    "count": 4
+   },
+   {
+    "id": "ash",
+    "count": 3
+   },
+   {
+    "id": "caustic",
+    "count": 3
+   },
+   {
+    "id": "bangalore",
+    "count": 3
+   },
+   {
+    "id": "wraith",
+    "count": 2
+   }
+  ],
+  "legend_most_reworks": [
+   {
+    "id": "crypto",
+    "count": 9
+   },
+   {
+    "id": "revenant",
+    "count": 5
+   },
+   {
+    "id": "mirage",
+    "count": 4
+   },
+   {
+    "id": "pathfinder",
+    "count": 4
+   },
+   {
+    "id": "bloodhound",
+    "count": 4
+   },
+   {
+    "id": "ash",
+    "count": 3
+   },
+   {
+    "id": "fuse",
+    "count": 3
+   },
+   {
+    "id": "ballistic",
+    "count": 2
+   },
+   {
+    "id": "gibraltar",
+    "count": 2
+   },
+   {
+    "id": "newcastle",
+    "count": 2
+   }
+  ],
+  "legend_most_documented_changes_any": [
+   {
+    "id": "crypto",
+    "count": 20
+   },
+   {
+    "id": "newcastle",
+    "count": 20
+   },
+   {
+    "id": "revenant",
+    "count": 19
+   },
+   {
+    "id": "bloodhound",
+    "count": 12
+   },
+   {
+    "id": "ash",
+    "count": 11
+   },
+   {
+    "id": "conduit",
+    "count": 10
+   },
+   {
+    "id": "vantage",
+    "count": 10
+   },
+   {
+    "id": "seer",
+    "count": 9
+   },
+   {
+    "id": "mad-maggie",
+    "count": 9
+   },
+   {
+    "id": "valkyrie",
+    "count": 8
+   }
+  ],
+  "legend_ranking_basis": "source-backed legend_changes rows (OFFICIAL/CORROBORATED/THIRD_PARTY), non-group; counts are documented rows retrieved, a lower bound.",
+  "legend_pick_rate_rankings_per_source_set": [
+   {
+    "source": "https://www.sportskeeda.com/esports/apex-legends-pick-rates-all-legends-tierlist-may-2025",
+    "scope": "general_br",
+    "tier": "all_tiers",
+    "start": null,
+    "end": null,
+    "legends_listed": 6,
+    "highest": [
+     [
+      "ash",
+      22.7
+     ],
+     [
+      "sparrow",
+      12.6
+     ],
+     [
+      "pathfinder",
+      9.6
+     ],
+     [
+      "catalyst",
+      0.5
+     ],
+     [
+      "caustic",
+      0.4
+     ]
+    ],
+    "lowest": [
+     [
+      "catalyst",
+      0.5
+     ],
+     [
+      "caustic",
+      0.4
+     ],
+     [
+      "seer",
+      0.3
+     ]
+    ]
+   }
+  ],
+  "legend_popularity_changes_same_domain_scope_tier": {
+   "status": "insufficient_data",
+   "reason": "no legend has two windows from the same source domain, scope, tier and metric"
+  },
+  "current_pick_rate_observations_S30_S31": {
+   "rows": 16,
+   "by_scope_tier": {
+    "('general_br', 'all_tiers')": 11,
+    "('ranked_tier', 'predator')": 4,
+    "('ranked_overall', 'all_tiers')": 1
+   }
+  },
+  "pick_rates_by_ranked_tier": {
+   "observations": 15,
+   "tiers_with_data": [
+    "bronze",
+    "diamond",
+    "gold",
+    "master_predator_combined",
+    "platinum",
+    "predator"
+   ],
+   "status": "tier-level coverage is sparse; see pick_rates.sets_excluded_from_concentration"
+  },
+  "weapon_lethality_S31_all_computable": {
+   "rows": [
+    {
+     "weapon_id": "alternator-smg",
+     "category": "SMG",
+     "dps_body": 180.0,
+     "input_provenance": "includes_unverified_or_disputed_inputs",
+     "oldest_input_age_seasons": 0,
+     "dmg_per_mag": 342.0,
+     "ttk_purple_s": 1.1,
+     "shots_purple": 12
+    },
+    {
+     "weapon_id": "car-smg",
+     "category": "SMG",
+     "dps_body": 201.5,
+     "input_provenance": "includes_unverified_or_disputed_inputs",
+     "oldest_input_age_seasons": 0,
+     "dmg_per_mag": 390.0,
+     "ttk_purple_s": 0.968,
+     "shots_purple": 16
+    },
+    {
+     "weapon_id": "eva-8-auto",
+     "category": "Shotgun",
+     "dps_body": 156.8,
+     "input_provenance": "includes_unverified_or_disputed_inputs",
+     "oldest_input_age_seasons": 0,
+     "ttk_purple_s": 1.071,
+     "shots_purple": 4
+    },
+    {
+     "weapon_id": "flatline",
+     "category": "AR",
+     "dps_body": 160.0,
+     "input_provenance": "includes_unverified_or_disputed_inputs",
+     "oldest_input_age_seasons": null,
+     "dmg_per_mag": 320.0,
+     "ttk_purple_s": 1.2,
+     "shots_purple": 13
+    },
+    {
+     "weapon_id": "havoc",
+     "category": "AR",
+     "dps_body": 224.0,
+     "input_provenance": "all_inputs_source_backed",
+     "oldest_input_age_seasons": 0,
+     "dmg_per_mag": 580.0,
+     "ttk_purple_s": 0.804,
+     "shots_purple": 10
+    },
+    {
+     "weapon_id": "hemlok-burst-ar",
+     "category": "AR",
+     "dps_body": 154.35,
+     "input_provenance": "includes_unverified_or_disputed_inputs",
+     "oldest_input_age_seasons": 0,
+     "dmg_per_mag": 630.0,
+     "ttk_purple_s": 1.224,
+     "shots_purple": 10
+    },
+    {
+     "weapon_id": "kraber-50-cal-sniper",
+     "category": "Sniper",
+     "dps_body": 62.505,
+     "input_provenance": "includes_unverified_or_disputed_inputs",
+     "oldest_input_age_seasons": 14,
+     "dmg_per_mag": 600.0,
+     "ttk_purple_s": 2.4,
+     "shots_purple": 2
+    },
+    {
+     "weapon_id": "l-star-emg",
+     "category": "LMG",
+     "dps_body": 190.0,
+     "input_provenance": "all_inputs_source_backed",
+     "oldest_input_age_seasons": 6,
+     "ttk_purple_s": 1.0,
+     "shots_purple": 11
+    },
+    {
+     "weapon_id": "longbow-dmr",
+     "category": "Marksman",
+     "dps_body": 78.0,
+     "input_provenance": "all_inputs_source_backed",
+     "oldest_input_age_seasons": 0,
+     "dmg_per_mag": 720.0,
+     "ttk_purple_s": 2.308,
+     "shots_purple": 4
+    },
+    {
+     "weapon_id": "mastiff",
+     "category": "Shotgun",
+     "dps_body": 104.5,
+     "input_provenance": "includes_unverified_or_disputed_inputs",
+     "oldest_input_age_seasons": 0,
+     "ttk_purple_s": 1.818,
+     "shots_purple": 3
+    },
+    {
+     "weapon_id": "mozambique",
+     "category": "Shotgun",
+     "dps_body": 142.8,
+     "input_provenance": "includes_unverified_or_disputed_inputs",
+     "oldest_input_age_seasons": 0,
+     "dmg_per_mag": 255.0,
+     "ttk_purple_s": 1.071,
+     "shots_purple": 4
+    },
+    {
+     "weapon_id": "nemesis-burst-ar",
+     "category": "AR",
+     "dps_body": 157.25,
+     "input_provenance": "includes_unverified_or_disputed_inputs",
+     "oldest_input_age_seasons": 0,
+     "dmg_per_mag": 476.0,
+     "ttk_purple_s": 1.189,
+     "shots_purple": 12
+    },
+    {
+     "weapon_id": "p2020",
+     "category": "Pistol",
+     "dps_body": 168.0,
+     "input_provenance": "includes_unverified_or_disputed_inputs",
+     "oldest_input_age_seasons": 0,
+     "dmg_per_mag": 288.0,
+     "ttk_purple_s": 1.143,
+     "shots_purple": 9
+    },
+    {
+     "weapon_id": "prowler-burst-pdw",
+     "category": "SMG",
+     "dps_body": 162.68,
+     "input_provenance": "includes_unverified_or_disputed_inputs",
+     "oldest_input_age_seasons": 6,
+     "dmg_per_mag": 490.0,
+     "ttk_purple_s": 1.205,
+     "shots_purple": 15
+    },
+    {
+     "weapon_id": "r-301-carbine",
+     "category": "AR",
+     "dps_body": 202.5,
+     "input_provenance": "includes_unverified_or_disputed_inputs",
+     "oldest_input_age_seasons": 0,
+     "dmg_per_mag": 465.0,
+     "ttk_purple_s": 0.963,
+     "shots_purple": 14
+    },
+    {
+     "weapon_id": "r-99",
+     "category": "SMG",
+     "dps_body": 198.0,
+     "input_provenance": "includes_unverified_or_disputed_inputs",
+     "oldest_input_age_seasons": 0,
+     "dmg_per_mag": 308.0,
+     "ttk_purple_s": 1.0,
+     "shots_purple": 19
+    },
+    {
+     "weapon_id": "re-45",
+     "category": "Pistol",
+     "dps_body": 182.0,
+     "input_provenance": "includes_unverified_or_disputed_inputs",
+     "oldest_input_age_seasons": 0,
+     "dmg_per_mag": 350.0,
+     "ttk_purple_s": 1.077,
+     "shots_purple": 15
+    },
+    {
+     "weapon_id": "volt-smg",
+     "category": "SMG",
+     "dps_body": 180.0,
+     "input_provenance": "includes_unverified_or_disputed_inputs",
+     "oldest_input_age_seasons": 0,
+     "dmg_per_mag": 405.0,
+     "ttk_purple_s": 1.083,
+     "shots_purple": 14
+    },
+    {
+     "weapon_id": "wingman",
+     "category": "Pistol",
+     "dps_body": 126.0,
+     "input_provenance": "includes_unverified_or_disputed_inputs",
+     "oldest_input_age_seasons": 0,
+     "dmg_per_mag": 360.0,
+     "ttk_purple_s": 1.429,
+     "shots_purple": 5
+    }
+   ],
+   "n_computable": 19,
+   "n_all_inputs_source_backed": 3,
+   "note": "Rank by dps_body (desc), dmg_per_mag (desc), ttk_purple_s (asc). Rows with input_provenance != all_inputs_source_backed include DISPUTED/unverified inputs. Theoretical body-shot values only."
+  },
+  "weapon_most_frequently_adjusted": [
+   {
+    "id": "car-smg",
+    "count": 13
+   },
+   {
+    "id": "wingman",
+    "count": 10
+   },
+   {
+    "id": "nemesis-burst-ar",
+    "count": 9
+   },
+   {
+    "id": "peacekeeper",
+    "count": 9
+   },
+   {
+    "id": "r-99",
+    "count": 9
+   },
+   {
+    "id": "prowler-burst-pdw",
+    "count": 8
+   },
+   {
+    "id": "mastiff",
+    "count": 8
+   },
+   {
+    "id": "charge-rifle",
+    "count": 8
+   },
+   {
+    "id": "g7-scout",
+    "count": 8
+   },
+   {
+    "id": "30-30-repeater",
+    "count": 8
+   }
+  ],
+  "weapon_most_documented_nerfs": [
+   {
+    "id": "car-smg",
+    "count": 13
+   },
+   {
+    "id": "nemesis-burst-ar",
+    "count": 9
+   },
+   {
+    "id": "wingman",
+    "count": 8
+   },
+   {
+    "id": "30-30-repeater",
+    "count": 8
+   },
+   {
+    "id": "r-99",
+    "count": 7
+   },
+   {
+    "id": "g7-scout",
+    "count": 7
+   },
+   {
+    "id": "peacekeeper",
+    "count": 5
+   },
+   {
+    "id": "akimbo-mozambique",
+    "count": 5
+   },
+   {
+    "id": "m600-spitfire",
+    "count": 4
+   },
+   {
+    "id": "hemlok-burst-ar",
+    "count": 4
+   }
+  ],
+  "weapon_most_documented_buffs": [
+   {
+    "id": "mastiff",
+    "count": 6
+   },
+   {
+    "id": "havoc",
+    "count": 5
+   },
+   {
+    "id": "prowler-burst-pdw",
+    "count": 4
+   },
+   {
+    "id": "charge-rifle",
+    "count": 4
+   },
+   {
+    "id": "peacekeeper",
+    "count": 4
+   },
+   {
+    "id": "flatline",
+    "count": 3
+   },
+   {
+    "id": "triple-take",
+    "count": 3
+   },
+   {
+    "id": "alternator-smg",
+    "count": 3
+   },
+   {
+    "id": "r-301-carbine",
+    "count": 2
+   },
+   {
+    "id": "r-99",
+    "count": 2
+   }
+  ],
+  "season_rankings_by_documented_adjustments": {
+   "legend": [
+    {
+     "season_id": "S16",
+     "legend_adjustments": 26,
+     "weapon_adjustments": 8,
+     "patches_documented": 1,
+     "transformative_flag_inference": true
+    },
+    {
+     "season_id": "S31",
+     "legend_adjustments": 25,
+     "weapon_adjustments": 41,
+     "patches_documented": 10,
+     "transformative_flag_inference": null
+    },
+    {
+     "season_id": "S29",
+     "legend_adjustments": 20,
+     "weapon_adjustments": 11,
+     "patches_documented": 5,
+     "transformative_flag_inference": true
+    },
+    {
+     "season_id": "S30",
+     "legend_adjustments": 17,
+     "weapon_adjustments": 13,
+     "patches_documented": 5,
+     "transformative_flag_inference": false
+    },
+    {
+     "season_id": "S23",
+     "legend_adjustments": 16,
+     "weapon_adjustments": 2,
+     "patches_documented": 2,
+     "transformative_flag_inference": false
+    },
+    {
+     "season_id": "S27",
+     "legend_adjustments": 13,
+     "weapon_adjustments": 5,
+     "patches_documented": 4,
+     "transformative_flag_inference": false
+    },
+    {
+     "season_id": "S20",
+     "legend_adjustments": 10,
+     "weapon_adjustments": 9,
+     "patches_documented": 3,
+     "transformative_flag_inference": true
+    },
+    {
+     "season_id": "S26",
+     "legend_adjustments": 10,
+     "weapon_adjustments": 1,
+     "patches_documented": 3,
+     "transformative_flag_inference": true
+    }
+   ],
+   "weapon": [
+    {
+     "season_id": "S31",
+     "legend_adjustments": 25,
+     "weapon_adjustments": 41,
+     "patches_documented": 10,
+     "transformative_flag_inference": null
+    },
+    {
+     "season_id": "S13",
+     "legend_adjustments": 3,
+     "weapon_adjustments": 14,
+     "patches_documented": 2,
+     "transformative_flag_inference": true
+    },
+    {
+     "season_id": "S30",
+     "legend_adjustments": 17,
+     "weapon_adjustments": 13,
+     "patches_documented": 5,
+     "transformative_flag_inference": false
+    },
+    {
+     "season_id": "S29",
+     "legend_adjustments": 20,
+     "weapon_adjustments": 11,
+     "patches_documented": 5,
+     "transformative_flag_inference": true
+    },
+    {
+     "season_id": "S18",
+     "legend_adjustments": 6,
+     "weapon_adjustments": 10,
+     "patches_documented": 4,
+     "transformative_flag_inference": false
+    },
+    {
+     "season_id": "S19",
+     "legend_adjustments": 8,
+     "weapon_adjustments": 9,
+     "patches_documented": 2,
+     "transformative_flag_inference": false
+    },
+    {
+     "season_id": "S20",
+     "legend_adjustments": 10,
+     "weapon_adjustments": 9,
+     "patches_documented": 3,
+     "transformative_flag_inference": true
+    },
+    {
+     "season_id": "S16",
+     "legend_adjustments": 26,
+     "weapon_adjustments": 8,
+     "patches_documented": 1,
+     "transformative_flag_inference": true
+    }
+   ],
+   "transformative_flagged_seasons_INFERENCE": [
+    "S00",
+    "S01",
+    "S02",
+    "S03",
+    "S07",
+    "S09",
+    "S11",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S20",
+    "S22",
+    "S24",
+    "S26",
+    "S28",
+    "S29"
+   ],
+   "caveat": "counts reflect retrieval depth (documentation density); S12-S31 profiles were retrieved with fewer sources per season than S00-S11."
+  },
+  "population_largest_observed_steam_peak_changes_between_consecutive_observations": {
+   "n_observations": 9,
+   "largest_increases": [
+    {
+     "from_date": "2022-02-01",
+     "to_date": "2022-08-09",
+     "from": 393116.0,
+     "to": 511676.0,
+     "change": 118560.0,
+     "src_to": "https://www.pcgamesn.com/apex-legends/season-14-player-count-steam"
+    },
+    {
+     "from_date": "2022-08-09",
+     "to_date": "2023-02-15",
+     "from": 511676.0,
+     "to": 610433.0,
+     "change": 98757.0,
+     "src_to": "https://www.pcgamer.com/apex-legends-hits-all-time-player-count-peak-on-pc-following-team-deathmatch-update-free-hero-giveaway"
+    },
+    {
+     "from_date": "2023-02-15",
+     "to_date": "2023-02-18",
+     "from": 610433.0,
+     "to": 624473.0,
+     "change": 14040.0,
+     "src_to": "https://steamdb.info/app/1172470/charts"
+    },
+    {
+     "from_date": "2022-08-09",
+     "to_date": "2022-08-09",
+     "from": 511676.0,
+     "to": 511676.0,
+     "change": 0.0,
+     "src_to": "https://gameworldobserver.com/2022/08/11/apex-legends-breaks-its-steam-record-511k-peak-concurrent-players"
+    }
+   ],
+   "largest_decreases": [
+    {
+     "from_date": "2023-02-18",
+     "to_date": "2026-05-09",
+     "from": 624473.0,
+     "to": 325502.0,
+     "change": -298971.0,
+     "src_to": "https://gameriv.com/apex-legends-hits-325502-concurrent-players-on-steam-highest-peak-since-june-2024/"
+    },
+    {
+     "from_date": "2026-05-09",
+     "to_date": "None",
+     "from": 325502.0,
+     "to": 198235.0,
+     "change": -127267.0,
+     "src_to": "https://www.pcgamer.com/apex-legends-hits-record-steam-player-count-with-198235-concurrents"
+    },
+    {
+     "from_date": "2022-08-09",
+     "to_date": "2022-08-09",
+     "from": 511676.0,
+     "to": 511676.0,
+     "change": 0.0,
+     "src_to": "https://gameworldobserver.com/2022/08/11/apex-legends-breaks-its-steam-record-511k-peak-concurrent-players"
+    },
+    {
+     "from_date": "2023-02-15",
+     "to_date": "2023-02-15",
+     "from": 610433.0,
+     "to": 610433.0,
+     "change": 0.0,
+     "src_to": "https://www.pcgamer.com/au/apex-legends-is-crushing-its-concurrent-playercount-record-on-steam"
+    }
+   ],
+   "caveat": "Steam peak CCU only (not cross-platform); consecutive observations are irregularly spaced; the numbers describe observation-to-observation differences, not season totals."
+  }
+ }
+}

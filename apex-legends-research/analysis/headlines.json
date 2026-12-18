@@ -1,0 +1,11 @@
+[
+ "Apex Legends launched 2019-02-04 and Season 31 \"Cipher\" began 2026-11-03; the 30 completed seasons average 92.9 days (calculated from the seasons table).",
+ "The roster grew from 8 to 28 Legends and six battle-royale maps exist, the newest being E-District (2024-08-06); 37 weapon entities are registered.",
+ "Systems were rebuilt repeatedly: Ranked Leagues (S2), the five-class system (S16), Legend Upgrades (S20), armor cap and helmet removal (S24), Deathbox Respawns (S29), Legend Banning for Diamond+ ranked (S31). \"Most transformative\" is a research inference, not a measurement.",
+ "Balance history is a lower bound: 380 Legend-change and 298 weapon-change rows were retrieved. They measure retrieval depth, not how much Respawn actually changed.",
+ "Pick-rate data are thin and tracker-specific: no official numeric table was retrieved, no Season 31 per-ranked-tier table was found, and zero eligible before/after pairs exist, so no claim is made that any balance change moved popularity.",
+ "The only direct casual-vs-competitive contrast found is Gibraltar (about 100% ALGS playoff presence vs 3.6% in casual play); other pairings are inference.",
+ "Steam peaks are mixed-window observations from different sources (e.g. 624,473 on 2023-02-18, corroborated), not a continuous series; Steam is a PC subset and no all-platform series exists.",
+ "Theoretical Season 31 DPS/TTK is computable for 19 of 37 weapons, and only 3 have fully source-backed inputs. Theoretical values ignore recoil, accuracy and delays.",
+ "Verification: of 469 independently checked claims, 215 were confirmed, 154 partly confirmed, 85 unverifiable and 15 contradicted; research used web-search summaries only (direct access to official pages and trackers was blocked)."
+]

@@ -1,0 +1,1180 @@
+{
+ "agents": [
+  "catalog-legends",
+  "catalog-seasons-events-modes",
+  "catalog-weapons-maps",
+  "competitive-algs-2020-2022",
+  "competitive-algs-2023-2026",
+  "equipment-armor-healing-grenades",
+  "equipment-attachments-hopups",
+  "events-S00-S10",
+  "events-S11-S21",
+  "events-S22-S31",
+  "game-modes",
+  "gameplay-systems-1",
+  "gameplay-systems-2",
+  "gap-algs-meta",
+  "gap-events-modern",
+  "gap-gameplay-armor-ttk",
+  "gap-legend-balance-reworks",
+  "gap-legend-balance-top-picked",
+  "gap-maps-modes-current",
+  "gap-pickrates-current",
+  "gap-pickrates-historical",
+  "gap-population-steam-ea",
+  "gap-ranked-s31-and-distribution",
+  "gap-s31-cipher-state",
+  "gap-weapons-ar-smg-lmg",
+  "gap-weapons-balance-history",
+  "gap-weapons-other",
+  "gapfill2-algs-early",
+  "gapfill2-algs-recent",
+  "gapfill2-equipment-attachments",
+  "gapfill2-equipment-survival",
+  "gapfill2-legend-perks-current",
+  "gapfill2-population",
+  "gapfill2-ranked-history",
+  "gapfill2-seasons-S12-S14",
+  "gapfill2-seasons-S15-S17",
+  "gapfill2-seasons-S18-S20",
+  "gapfill2-seasons-S21-S23",
+  "gapfill2-seasons-S24-S26",
+  "gapfill2-seasons-S27-S29",
+  "gapfill2-seasons-S30-S31",
+  "gapfill2-technical",
+  "gapfill3-weapons-1",
+  "gapfill3-weapons-2",
+  "gapfill3-weapons-3",
+  "gapfill3-weapons-4",
+  "gapfill3-weapons-5",
+  "gapfill3-weapons-6",
+  "gapfill3-weapons-7",
+  "gapfill3-weapons-8",
+  "gapfill3-weapons-9",
+  "gapfill4-casual-vs-competitive",
+  "gapfill4-dev-philosophy",
+  "gapfill4-legend-classes",
+  "gapfill4-weapon-release",
+  "legends-01-bloodhound",
+  "legends-02-bangalore",
+  "legends-03-crypto",
+  "legends-04-fuse",
+  "legends-05-newcastle",
+  "legends-06-alter",
+  "maps-kings-canyon-worlds-edge",
+  "maps-olympus-stormpoint-moon-edistrict",
+  "player-population",
+  "ranked-S00-S11",
+  "ranked-S12-S31",
+  "seasons-S00-S02",
+  "seasons-S03-S05",
+  "seasons-S06-S08",
+  "seasons-S09-S11",
+  "seasons-S12-S14",
+  "seasons-S15-S17",
+  "seasons-S18-S20",
+  "seasons-S21-S23",
+  "seasons-S24-S26",
+  "seasons-S27-S29",
+  "seasons-S30-S31",
+  "stats-legend-pick-rates-current",
+  "stats-legend-pick-rates-historical",
+  "stats-weapon-usage",
+  "technical-evolution",
+  "weapons-01-throwing-knife",
+  "weapons-02-re-45",
+  "weapons-03-kraber-50-cal-sniper",
+  "weapons-04-nemesis-burst-ar"
+ ],
+ "problems": [],
+ "datasets": {
+  "seasons": {
+   "rows": 32,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 55,
+   "status_counts": {
+    "CORROBORATED": 3,
+    "OFFICIAL_CONFIRMED": 20,
+    "THIRD_PARTY": 3,
+    "DISPUTED": 6
+   }
+  },
+  "patches": {
+   "rows": 168,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 36,
+   "status_counts": {
+    "OFFICIAL_CONFIRMED": 66,
+    "CORROBORATED": 24,
+    "THIRD_PARTY": 32,
+    "DISPUTED": 19,
+    "UNAVAILABLE": 23,
+    "ESTIMATE": 3,
+    "INFERENCE": 1
+   }
+  },
+  "legends": {
+   "rows": 28,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 59,
+   "status_counts": {
+    "OFFICIAL_CONFIRMED": 15,
+    "CORROBORATED": 11,
+    "DISPUTED": 2
+   }
+  },
+  "legend_changes": {
+   "rows": 380,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "CORROBORATED": 36,
+    "THIRD_PARTY": 223,
+    "DISPUTED": 20,
+    "UNAVAILABLE": 50,
+    "OFFICIAL_CONFIRMED": 39,
+    "ESTIMATE": 4,
+    "RECALL_UNVERIFIED": 8
+   }
+  },
+  "legend_abilities": {
+   "rows": 112,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "THIRD_PARTY": 22,
+    "CORROBORATED": 4,
+    "OFFICIAL_CONFIRMED": 6,
+    "DISPUTED": 2,
+    "RECALL_UNVERIFIED": 71,
+    "INFERENCE": 1,
+    "UNAVAILABLE": 6
+   }
+  },
+  "legend_stats": {
+   "rows": 184,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "OFFICIAL_CONFIRMED": 12,
+    "DISPUTED": 3,
+    "THIRD_PARTY": 46,
+    "UNAVAILABLE": 114,
+    "CORROBORATED": 2,
+    "ESTIMATE": 5,
+    "RECALL_UNVERIFIED": 2
+   }
+  },
+  "legend_upgrades": {
+   "rows": 62,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "OFFICIAL_CONFIRMED": 5,
+    "THIRD_PARTY": 23,
+    "DISPUTED": 4,
+    "UNAVAILABLE": 28,
+    "INFERENCE": 1,
+    "CORROBORATED": 1
+   }
+  },
+  "legend_pick_rates": {
+   "rows": 213,
+   "duplicates_removed": 2,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "UNAVAILABLE": 63,
+    "THIRD_PARTY": 115,
+    "DISPUTED": 23,
+    "ESTIMATE": 8,
+    "OFFICIAL_CONFIRMED": 1,
+    "CORROBORATED": 2,
+    "INFERENCE": 1
+   }
+  },
+  "legend_performance": {
+   "rows": 62,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "ESTIMATE": 5,
+    "DISPUTED": 4,
+    "THIRD_PARTY": 11,
+    "UNAVAILABLE": 42
+   }
+  },
+  "legend_compositions": {
+   "rows": 17,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "UNAVAILABLE": 9,
+    "THIRD_PARTY": 5,
+    "ESTIMATE": 1,
+    "DISPUTED": 2
+   }
+  },
+  "weapons": {
+   "rows": 37,
+   "duplicates_removed": 8,
+   "entity_rows_merged": 108,
+   "status_counts": {
+    "THIRD_PARTY": 11,
+    "RECALL_UNVERIFIED": 9,
+    "CORROBORATED": 10,
+    "OFFICIAL_CONFIRMED": 6,
+    "DISPUTED": 1
+   }
+  },
+  "weapon_stats": {
+   "rows": 775,
+   "duplicates_removed": 10,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "DISPUTED": 138,
+    "THIRD_PARTY": 215,
+    "ESTIMATE": 25,
+    "CORROBORATED": 66,
+    "UNAVAILABLE": 285,
+    "RECALL_UNVERIFIED": 8,
+    "INFERENCE": 7,
+    "OFFICIAL_CONFIRMED": 11,
+    "CALCULATED": 20
+   }
+  },
+  "weapon_changes": {
+   "rows": 298,
+   "duplicates_removed": 1,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "CORROBORATED": 37,
+    "THIRD_PARTY": 172,
+    "DISPUTED": 15,
+    "OFFICIAL_CONFIRMED": 50,
+    "ESTIMATE": 5,
+    "UNAVAILABLE": 10,
+    "INFERENCE": 3,
+    "CALCULATED": 1,
+    "RECALL_UNVERIFIED": 5
+   }
+  },
+  "weapon_usage": {
+   "rows": 9,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "UNAVAILABLE": 9
+   }
+  },
+  "equipment": {
+   "rows": 65,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 22,
+   "status_counts": {
+    "RECALL_UNVERIFIED": 33,
+    "DISPUTED": 7,
+    "OFFICIAL_CONFIRMED": 8,
+    "THIRD_PARTY": 12,
+    "CORROBORATED": 5
+   }
+  },
+  "equipment_changes": {
+   "rows": 135,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "RECALL_UNVERIFIED": 13,
+    "UNAVAILABLE": 38,
+    "THIRD_PARTY": 38,
+    "DISPUTED": 11,
+    "OFFICIAL_CONFIRMED": 19,
+    "CORROBORATED": 14,
+    "ESTIMATE": 2
+   }
+  },
+  "loot_pools": {
+   "rows": 103,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "RECALL_UNVERIFIED": 25,
+    "THIRD_PARTY": 24,
+    "DISPUTED": 5,
+    "OFFICIAL_CONFIRMED": 11,
+    "CORROBORATED": 10,
+    "UNAVAILABLE": 25,
+    "INFERENCE": 3
+   }
+  },
+  "maps": {
+   "rows": 32,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 40,
+   "status_counts": {
+    "THIRD_PARTY": 10,
+    "RECALL_UNVERIFIED": 6,
+    "OFFICIAL_CONFIRMED": 1,
+    "DISPUTED": 1,
+    "CORROBORATED": 13,
+    "ESTIMATE": 1
+   }
+  },
+  "map_changes": {
+   "rows": 40,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "OFFICIAL_CONFIRMED": 11,
+    "THIRD_PARTY": 19,
+    "UNAVAILABLE": 1,
+    "CORROBORATED": 5,
+    "DISPUTED": 3,
+    "RECALL_UNVERIFIED": 1
+   }
+  },
+  "map_pois": {
+   "rows": 61,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "RECALL_UNVERIFIED": 27,
+    "THIRD_PARTY": 10,
+    "OFFICIAL_CONFIRMED": 8,
+    "DISPUTED": 4,
+    "CORROBORATED": 10,
+    "UNAVAILABLE": 2
+   }
+  },
+  "map_rotations": {
+   "rows": 61,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "THIRD_PARTY": 26,
+    "DISPUTED": 7,
+    "UNAVAILABLE": 12,
+    "OFFICIAL_CONFIRMED": 9,
+    "ESTIMATE": 1,
+    "CORROBORATED": 6
+   }
+  },
+  "events": {
+   "rows": 51,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 61,
+   "status_counts": {
+    "CORROBORATED": 6,
+    "THIRD_PARTY": 21,
+    "RECALL_UNVERIFIED": 5,
+    "UNAVAILABLE": 9,
+    "OFFICIAL_CONFIRMED": 9,
+    "DISPUTED": 1
+   }
+  },
+  "event_rewards": {
+   "rows": 62,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "OFFICIAL_CONFIRMED": 14,
+    "THIRD_PARTY": 29,
+    "UNAVAILABLE": 15,
+    "DISPUTED": 2,
+    "CORROBORATED": 2
+   }
+  },
+  "event_gameplay_changes": {
+   "rows": 37,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "THIRD_PARTY": 14,
+    "UNAVAILABLE": 17,
+    "CORROBORATED": 1,
+    "OFFICIAL_CONFIRMED": 5
+   }
+  },
+  "game_modes": {
+   "rows": 36,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 35,
+   "status_counts": {
+    "RECALL_UNVERIFIED": 3,
+    "THIRD_PARTY": 22,
+    "OFFICIAL_CONFIRMED": 3,
+    "CORROBORATED": 3,
+    "UNAVAILABLE": 5
+   }
+  },
+  "game_mode_changes": {
+   "rows": 7,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "RECALL_UNVERIFIED": 2,
+    "INFERENCE": 2,
+    "UNAVAILABLE": 3
+   }
+  },
+  "ranked_rules": {
+   "rows": 52,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "OFFICIAL_CONFIRMED": 14,
+    "THIRD_PARTY": 13,
+    "UNAVAILABLE": 13,
+    "DISPUTED": 4,
+    "RECALL_UNVERIFIED": 3,
+    "CORROBORATED": 5
+   }
+  },
+  "ranked_distribution": {
+   "rows": 36,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "THIRD_PARTY": 15,
+    "DISPUTED": 6,
+    "CALCULATED": 1,
+    "RECALL_UNVERIFIED": 6,
+    "UNAVAILABLE": 8
+   }
+  },
+  "matchmaking_changes": {
+   "rows": 20,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "OFFICIAL_CONFIRMED": 8,
+    "THIRD_PARTY": 4,
+    "RECALL_UNVERIFIED": 1,
+    "UNAVAILABLE": 5,
+    "CORROBORATED": 1,
+    "DISPUTED": 1
+   }
+  },
+  "competitive_meta": {
+   "rows": 129,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "THIRD_PARTY": 63,
+    "DISPUTED": 15,
+    "OFFICIAL_CONFIRMED": 2,
+    "UNAVAILABLE": 14,
+    "CORROBORATED": 21,
+    "INFERENCE": 3,
+    "ESTIMATE": 10,
+    "CALCULATED": 1
+   }
+  },
+  "player_population": {
+   "rows": 88,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "CORROBORATED": 12,
+    "THIRD_PARTY": 20,
+    "UNAVAILABLE": 16,
+    "DISPUTED": 13,
+    "ESTIMATE": 20,
+    "CALCULATED": 2,
+    "OFFICIAL_CONFIRMED": 5
+   }
+  },
+  "gameplay_changes": {
+   "rows": 145,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "OFFICIAL_CONFIRMED": 41,
+    "DISPUTED": 10,
+    "RECALL_UNVERIFIED": 6,
+    "UNAVAILABLE": 34,
+    "CORROBORATED": 14,
+    "CALCULATED": 1,
+    "THIRD_PARTY": 37,
+    "INFERENCE": 2
+   }
+  },
+  "technical_changes": {
+   "rows": 63,
+   "duplicates_removed": 0,
+   "entity_rows_merged": 0,
+   "status_counts": {
+    "OFFICIAL_CONFIRMED": 11,
+    "DISPUTED": 4,
+    "THIRD_PARTY": 16,
+    "CORROBORATED": 8,
+    "CALCULATED": 1,
+    "UNAVAILABLE": 16,
+    "ESTIMATE": 1,
+    "RECALL_UNVERIFIED": 6
+   }
+  },
+  "claim_verification": {
+   "rows": 555
+  },
+  "weapon_ttk": {
+   "rows": 1442
+  },
+  "sources": {
+   "rows": 803
+  }
+ },
+ "id_normalisation": {
+  "weapon_alias": 121,
+  "maps_categorised": 72,
+  "group_rows": 40
+ },
+ "corrections_applied": [
+  {
+   "id": "C001",
+   "dataset": "patches",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "AF-03"
+  },
+  {
+   "id": "C002",
+   "dataset": "patches",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "AF-04"
+  },
+  {
+   "id": "C003",
+   "dataset": "patches",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "AF-05"
+  },
+  {
+   "id": "C004",
+   "dataset": "patches",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "AF-05"
+  },
+  {
+   "id": "C011",
+   "dataset": "legend_changes",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "AF-19"
+  },
+  {
+   "id": "C012",
+   "dataset": "legend_changes",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "AF-19"
+  },
+  {
+   "id": "C013",
+   "dataset": "legend_changes",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "AF-19"
+  },
+  {
+   "id": "C014",
+   "dataset": "legend_changes",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "AF-19"
+  },
+  {
+   "id": "C015",
+   "dataset": "legend_changes",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "AF-19"
+  },
+  {
+   "id": "C020",
+   "dataset": "game_modes",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "AF-20"
+  },
+  {
+   "id": "C021",
+   "dataset": "game_modes",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "AF-21"
+  },
+  {
+   "id": "C022",
+   "dataset": "game_modes",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "AF-21"
+  },
+  {
+   "id": "C023",
+   "dataset": "game_modes",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "AF-21"
+  },
+  {
+   "id": "C030",
+   "dataset": "events",
+   "op": "delete",
+   "rows_changed": 3,
+   "origin": "AF-24"
+  },
+  {
+   "id": "C031",
+   "dataset": "events",
+   "op": "delete",
+   "rows_changed": 1,
+   "origin": "AF-24"
+  },
+  {
+   "id": "C032",
+   "dataset": "events",
+   "op": "set",
+   "rows_changed": 3,
+   "origin": "AF-25"
+  },
+  {
+   "id": "C033",
+   "dataset": "events",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "AF-26"
+  },
+  {
+   "id": "C040",
+   "dataset": "legends",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "AF-28"
+  },
+  {
+   "id": "C041",
+   "dataset": "legends",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "AF-29"
+  },
+  {
+   "id": "C042",
+   "dataset": "legend_changes",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "AF-32"
+  },
+  {
+   "id": "C050",
+   "dataset": "weapons",
+   "op": "set",
+   "rows_changed": 4,
+   "origin": "AF-15"
+  },
+  {
+   "id": "C060",
+   "dataset": "legend_changes",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "V11"
+  },
+  {
+   "id": "C061",
+   "dataset": "legend_changes",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "V11"
+  },
+  {
+   "id": "C062",
+   "dataset": "player_population",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "V15"
+  },
+  {
+   "id": "C063",
+   "dataset": "player_population",
+   "op": "delete",
+   "rows_changed": 1,
+   "origin": "V15"
+  },
+  {
+   "id": "C064",
+   "dataset": "player_population",
+   "op": "delete",
+   "rows_changed": 1,
+   "origin": "V15"
+  },
+  {
+   "id": "C065",
+   "dataset": "player_population",
+   "op": "delete",
+   "rows_changed": 1,
+   "origin": "V15"
+  },
+  {
+   "id": "C066",
+   "dataset": "player_population",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "V15"
+  },
+  {
+   "id": "C067",
+   "dataset": "competitive_meta",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "V14"
+  },
+  {
+   "id": "C068",
+   "dataset": "competitive_meta",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "V14"
+  },
+  {
+   "id": "C069",
+   "dataset": "competitive_meta",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "V14"
+  },
+  {
+   "id": "C079",
+   "dataset": "competitive_meta",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "V14"
+  },
+  {
+   "id": "C070",
+   "dataset": "competitive_meta",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "V14"
+  },
+  {
+   "id": "C073",
+   "dataset": "ranked_distribution",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "V16"
+  },
+  {
+   "id": "C074",
+   "dataset": "ranked_distribution",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "V16"
+  },
+  {
+   "id": "C075",
+   "dataset": "ranked_rules",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "V16"
+  },
+  {
+   "id": "C076",
+   "dataset": "ranked_rules",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "V16"
+  },
+  {
+   "id": "C077",
+   "dataset": "legend_abilities",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "V18"
+  },
+  {
+   "id": "C078",
+   "dataset": "legend_stats",
+   "op": "set",
+   "rows_changed": 1,
+   "origin": "V18"
+  },
+  {
+   "id": "C080",
+   "dataset": "seasons",
+   "op": "set",
+   "rows_changed": 3,
+   "origin": "V10"
+  },
+  {
+   "id": "C081",
+   "dataset": "seasons",
+   "op": "set",
+   "rows_changed": 3,
+   "origin": "V10"
+  },
+  {
+   "id": "C082",
+   "dataset": "seasons",
+   "op": "set",
+   "rows_changed": 3,
+   "origin": "V10"
+  },
+  {
+   "id": "C090",
+   "dataset": "events",
+   "op": "delete",
+   "rows_changed": 1,
+   "origin": "AF-27"
+  },
+  {
+   "id": "C091",
+   "dataset": "legends",
+   "op": "set",
+   "rows_changed": 3,
+   "origin": "AF-31"
+  },
+  {
+   "id": "C100",
+   "dataset": "weapons",
+   "op": "set",
+   "rows_changed": 5,
+   "origin": "AF-16/gapfill4"
+  },
+  {
+   "id": "C101",
+   "dataset": "legends",
+   "op": "set",
+   "rows_changed": 4,
+   "origin": "AF-30"
+  },
+  {
+   "id": "C102",
+   "dataset": "legends",
+   "op": "set",
+   "rows_changed": 3,
+   "origin": "gapfill4"
+  }
+ ],
+ "verification": {
+  "claims_in_ledger": 555,
+  "verdicts": {
+   "PARTIALLY_CONFIRMED": 154,
+   "CONFIRMED": 215,
+   "NOT_CHECKED": 86,
+   "UNVERIFIABLE": 85,
+   "CONTRADICTED": 15
+  },
+  "by_dataset": {
+   "competitive_meta": {
+    "NOT_CHECKED": 5,
+    "CONFIRMED": 29,
+    "PARTIALLY_CONFIRMED": 7,
+    "UNVERIFIABLE": 5
+   },
+   "equipment": {
+    "NOT_CHECKED": 2,
+    "PARTIALLY_CONFIRMED": 5,
+    "CONFIRMED": 3
+   },
+   "equipment_changes": {
+    "PARTIALLY_CONFIRMED": 4,
+    "CONFIRMED": 7,
+    "UNVERIFIABLE": 5
+   },
+   "events": {
+    "UNVERIFIABLE": 3,
+    "CONFIRMED": 11,
+    "NOT_CHECKED": 1,
+    "PARTIALLY_CONFIRMED": 1
+   },
+   "game_modes": {
+    "PARTIALLY_CONFIRMED": 2,
+    "NOT_CHECKED": 3,
+    "CONFIRMED": 2,
+    "CONTRADICTED": 1
+   },
+   "gameplay_changes": {
+    "CONFIRMED": 6,
+    "CONTRADICTED": 1,
+    "PARTIALLY_CONFIRMED": 2,
+    "NOT_CHECKED": 9,
+    "UNVERIFIABLE": 2
+   },
+   "legend_abilities": {
+    "NOT_CHECKED": 1,
+    "PARTIALLY_CONFIRMED": 3,
+    "CONFIRMED": 3,
+    "CONTRADICTED": 1
+   },
+   "legend_changes": {
+    "PARTIALLY_CONFIRMED": 12,
+    "CONFIRMED": 27,
+    "NOT_CHECKED": 12,
+    "UNVERIFIABLE": 18,
+    "CONTRADICTED": 3
+   },
+   "legend_performance": {
+    "CONFIRMED": 4,
+    "UNVERIFIABLE": 4
+   },
+   "legend_pick_rates": {
+    "CONFIRMED": 6,
+    "PARTIALLY_CONFIRMED": 6,
+    "UNVERIFIABLE": 10
+   },
+   "legend_stats": {
+    "CONTRADICTED": 1,
+    "UNVERIFIABLE": 5,
+    "CONFIRMED": 2
+   },
+   "legends": {
+    "NOT_CHECKED": 8,
+    "CONFIRMED": 13,
+    "PARTIALLY_CONFIRMED": 5,
+    "UNVERIFIABLE": 2
+   },
+   "loot_pools": {
+    "PARTIALLY_CONFIRMED": 3,
+    "UNVERIFIABLE": 3,
+    "CONFIRMED": 4
+   },
+   "maps": {
+    "PARTIALLY_CONFIRMED": 1,
+    "CONFIRMED": 2,
+    "NOT_CHECKED": 3
+   },
+   "matchmaking_changes": {
+    "CONFIRMED": 3,
+    "PARTIALLY_CONFIRMED": 2
+   },
+   "patches": {
+    "PARTIALLY_CONFIRMED": 6,
+    "CONTRADICTED": 1,
+    "CONFIRMED": 13,
+    "NOT_CHECKED": 10,
+    "UNVERIFIABLE": 2
+   },
+   "player_population": {
+    "CONFIRMED": 14,
+    "PARTIALLY_CONFIRMED": 14,
+    "NOT_CHECKED": 9,
+    "UNVERIFIABLE": 5,
+    "CONTRADICTED": 2
+   },
+   "ranked_distribution": {
+    "CONFIRMED": 5,
+    "PARTIALLY_CONFIRMED": 3
+   },
+   "ranked_rules": {
+    "PARTIALLY_CONFIRMED": 17,
+    "NOT_CHECKED": 3,
+    "CONFIRMED": 2
+   },
+   "seasons": {
+    "PARTIALLY_CONFIRMED": 25,
+    "CONFIRMED": 17,
+    "NOT_CHECKED": 8,
+    "UNVERIFIABLE": 2
+   },
+   "technical_changes": {
+    "CONFIRMED": 13,
+    "PARTIALLY_CONFIRMED": 4,
+    "NOT_CHECKED": 6,
+    "CONTRADICTED": 2,
+    "UNVERIFIABLE": 3
+   },
+   "weapon_changes": {
+    "PARTIALLY_CONFIRMED": 20,
+    "UNVERIFIABLE": 11,
+    "CONTRADICTED": 1,
+    "CONFIRMED": 22,
+    "NOT_CHECKED": 6
+   },
+   "weapon_stats": {
+    "PARTIALLY_CONFIRMED": 12,
+    "UNVERIFIABLE": 5,
+    "CONFIRMED": 7,
+    "CONTRADICTED": 2
+   }
+  }
+ },
+ "postprocess": {
+  "season_end_dates_normalised": 18,
+  "season_disputes_resolved_to_official": 6,
+  "season_reassigned_by_date": {
+   "count": 23,
+   "rows": [
+    {
+     "dataset": "matchmaking_changes",
+     "row_id": "gap-ranked-s31-and-distribution-mm-002",
+     "from": "S26",
+     "to": "S27",
+     "date": "2025-11-26"
+    },
+    {
+     "dataset": "matchmaking_changes",
+     "row_id": "gapfill2-ranked-history-mm-007",
+     "from": "S29",
+     "to": "S30",
+     "date": "2026-09-30"
+    },
+    {
+     "dataset": "competitive_meta",
+     "row_id": "gapfill2-algs-early-009",
+     "from": "S08",
+     "to": "S07",
+     "date": "2021-01-15"
+    },
+    {
+     "dataset": "player_population",
+     "row_id": "gap-population-steam-ea-012",
+     "from": "S19",
+     "to": "S20",
+     "date": "2024-03-02"
+    },
+    {
+     "dataset": "player_population",
+     "row_id": "gap-population-steam-ea-017",
+     "from": "S29",
+     "to": "S28",
+     "date": "2026-05-01"
+    },
+    {
+     "dataset": "player_population",
+     "row_id": "gap-population-steam-ea-022",
+     "from": "S31",
+     "to": "S30",
+     "date": "2026-11-01"
+    },
+    {
+     "dataset": "player_population",
+     "row_id": "gap-population-steam-ea-023",
+     "from": "S31",
+     "to": "S30",
+     "date": "2026-11-01"
+    },
+    {
+     "dataset": "player_population",
+     "row_id": "gap-population-steam-ea-031",
+     "from": "S09",
+     "to": "S08",
+     "date": "2021-04-01"
+    },
+    {
+     "dataset": "player_population",
+     "row_id": "gap-population-steam-ea-032",
+     "from": "S28",
+     "to": "S31",
+     "date": "2026-12-14"
+    },
+    {
+     "dataset": "player_population",
+     "row_id": "gap-population-steam-ea-033",
+     "from": "S28",
+     "to": "S31",
+     "date": "2026-12-14"
+    },
+    {
+     "dataset": "player_population",
+     "row_id": "gap-population-steam-ea-035",
+     "from": "S26",
+     "to": "S27",
+     "date": "2025-12-31"
+    },
+    {
+     "dataset": "player_population",
+     "row_id": "gapfill2-population-005",
+     "from": "S12",
+     "to": "S11",
+     "date": "2022-02-01"
+    },
+    {
+     "dataset": "player_population",
+     "row_id": "gapfill2-population-010",
+     "from": "S20",
+     "to": "S19",
+     "date": "2024-02-01"
+    },
+    {
+     "dataset": "player_population",
+     "row_id": "gapfill2-population-011",
+     "from": "S20",
+     "to": "S19",
+     "date": "2024-02-01"
+    },
+    {
+     "dataset": "player_population",
+     "row_id": "gapfill2-population-022",
+     "from": "S29",
+     "to": "S28",
+     "date": "2026-05-01"
+    },
+    {
+     "dataset": "player_population",
+     "row_id": "gapfill2-population-023",
+     "from": "S28",
+     "to": "S27",
+     "date": "2026-02-01"
+    },
+    {
+     "dataset": "player_population",
+     "row_id": "gapfill2-population-034",
+     "from": "S15",
+     "to": "S16",
+     "date": "2023-05-01"
+    },
+    {
+     "dataset": "player_population",
+     "row_id": "gapfill2-population-035",
+     "from": "S15",
+     "to": "S16",
+     "date": "2023-05-01"
+    },
+    {
+     "dataset": "player_population",
+     "row_id": "gapfill2-population-038",
+     "from": "S15",
+     "to": "S16",
+     "date": "2023-05-01"
+    },
+    {
+     "dataset": "player_population",
+     "row_id": "gapfill2-population-039",
+     "from": "S15",
+     "to": "S13",
+     "date": "2022-06-17"
+    },
+    {
+     "dataset": "technical_changes",
+     "row_id": "gapfill2-technical-014",
+     "from": "S15",
+     "to": "S16",
+     "date": "2023-05-01"
+    },
+    {
+     "dataset": "technical_changes",
+     "row_id": "gapfill2-technical-015",
+     "from": "S19",
+     "to": "S18",
+     "date": "2023-10-26"
+    },
+    {
+     "dataset": "technical_changes",
+     "row_id": "gapfill2-technical-016",
+     "from": "S19",
+     "to": "S18",
+     "date": "2023-10-26"
+    }
+   ]
+  }
+ },
+ "quarantined_rows": 4,
+ "snapshot_levels": {
+  "partial": 17,
+  "full": 15
+ }
+}

@@ -1,0 +1,544 @@
+{
+ "agent": "seasons-S09-S11",
+ "datasets": {
+  "seasons": [
+   {
+    "row_id": "seasons-S09-S11-season-S09",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "patch_id": null,
+    "date": null,
+    "season_id": "S09",
+    "season_number": 9,
+    "season_name": "Legacy",
+    "start_date": "2021-05-04",
+    "end_date": "2021-08-03",
+    "duration_days": 91,
+    "new_legend_ids": [
+     "valkyrie"
+    ],
+    "new_weapon_ids": [
+     "bocek-compound-bow"
+    ],
+    "new_map_ids": [
+     "olympus-infested-update"
+    ],
+    "headline_changes": "Valkyrie (jetpack legend); Bocek Compound Bow (first bow, arrows ammo, Shatter Caps and Deadeye's Tempo hop-ups); permanent 3v3 Arenas mode (first-to-three-rounds, two-point lead) added; Olympus updated (reported as 'Infested Olympus'; only map in rotation for the first week); eight legends rebalanced incl. Lifeline (biggest rework), Loba, Octane, Crypto, Bloodhound, Fuse, Bangalore and Horizon nerf; Low Profile removed from Wraith, Lifeline, Wattson; floor/care-package weapon pool rotation.",
+    "meta_summary": "Third-party coverage describes a close-range-leaning loot pool with many shotguns on the floor. Public/ranked/ALGS dominant legends and weapons are NOT established from retrieved sources. One secondary-site ALGS NA legend-pick snapshot (Gibraltar, Octane, Bloodhound top) was retrieved but its tournament, date and sample are not identified (see dossier).",
+    "historical_significance": "Arenas became the first permanent non-BR mode; Valkyrie added vertical-mobility legend; broad legend rebalance with a Lifeline rework. Judged significant mainly for Arenas and the legend rebalance (INFERENCE).",
+    "transformative_flag": true,
+    "patchnotes_url": "https://www.ea.com/games/apex-legends/news/legacy-update-patch-notes?cid=68491&ts=1620169830356",
+    "source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/",
+    "source_tier": 1,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Dates 2021-05-04 to 2021-08-03 and name/number from EA help seasons page (as surfaced in search) and wiki.gg season table (91 days); content details from third-party summaries of official patch notes (gamespot, sportskeeda, gfinity, dexerto). 'olympus-infested-update' is a placeholder id (map_id convention); Olympus itself is the map. transformative_flag is an INFERENCE."
+   },
+   {
+    "row_id": "seasons-S09-S11-season-S10",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "patch_id": null,
+    "date": null,
+    "season_id": "S10",
+    "season_number": 10,
+    "season_name": "Emergence",
+    "start_date": "2021-08-03",
+    "end_date": "2021-11-02",
+    "duration_days": 91,
+    "new_legend_ids": [
+     "seer"
+    ],
+    "new_weapon_ids": [
+     "rampage-lmg"
+    ],
+    "new_map_ids": [
+     "worlds-edge-talos-reborn"
+    ],
+    "headline_changes": "Seer (18th legend, recon/tracker); Rampage LMG (heavy ammo, high damage, slowest fire rate per one source); World's Edge update 'Talos Reborn'; Ranked Arenas introduced (launch patch 1.76 coverage); legend tuning limited to Horizon (buffs, partial roll-back of earlier nerfs), Caustic (gas damage buff), Revenant (nerfs) and Fuse; EVA-8 nerf reported; supply-drop loot rotated.",
+    "meta_summary": "Tier-list and weapon-guide articles exist (PlayStation compete, GameRant) but no retrieved rate data. Horizon described by one tier list as dominant earlier and being brought back by buffs; dominant public/ranked/ALGS picks NOT established.",
+    "historical_significance": "Incremental content season (legend, weapon, map refresh, Ranked Arenas) with few balance changes; not judged transformative (INFERENCE).",
+    "transformative_flag": false,
+    "patchnotes_url": "https://www.ea.com/games/apex-legends/news/emergence-patch-notes?isLocalized=true",
+    "source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/",
+    "source_tier": 1,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Dates and number from EA help page / wiki.gg (91 days). Content from psu.com, upcomer, esports.gg, EA patch-note page slug. transformative_flag is an INFERENCE."
+   },
+   {
+    "row_id": "seasons-S09-S11-season-S11",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "patch_id": null,
+    "date": null,
+    "season_id": "S11",
+    "season_number": 11,
+    "season_name": "Escape",
+    "start_date": "2021-11-02",
+    "end_date": "2022-02-08",
+    "duration_days": 98,
+    "new_legend_ids": [
+     "ash"
+    ],
+    "new_weapon_ids": [
+     "car-smg"
+    ],
+    "new_map_ids": [
+     "storm-point"
+    ],
+    "headline_changes": "Ash (assault legend); Storm Point new BR map, map rotation reduced to two maps (Storm Point and World's Edge) per one source; C.A.R. SMG (fifth SMG, dual ammo); Ranked BR overhaul (kill RP now accounts for rank difference between killer and victim, kill points uncapped, no new demotion); Ranked Arenas two splits; Wattson buffed/reworked; L-STAR nerfed; floor-loot changes involving Triple Take and G7 Scout reported but direction unverified.",
+    "meta_summary": "Dominant legends/weapons NOT established from retrieved sources (no rate data retrieved).",
+    "historical_significance": "New BR map, ranked scoring rework and a new legend in one patch; judged transformative (INFERENCE).",
+    "transformative_flag": true,
+    "patchnotes_url": "https://www.ea.com/able/news/escape-patch-notes",
+    "source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/",
+    "source_tier": 1,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Dates 2021-11-02 to 2022-02-08 from EA help page (surfaced in search) and wiki.gg (98 days). Content from gamesradar, upcomer, dexerto, gamepur summaries. A forum thread surfaced giving 'October 21, 2021' as a release date; see disputed row; EA's official slug/page and wiki agree on Nov 2. Alternate patch-notes URL https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends-escape-patch-notes/9464224 . transformative_flag is an INFERENCE."
+   },
+   {
+    "row_id": "seasons-S09-S11-season-S11-alt",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "patch_id": null,
+    "date": null,
+    "season_id": "S11",
+    "season_number": 11,
+    "season_name": "Escape",
+    "start_date": "2021-10-21",
+    "end_date": null,
+    "duration_days": null,
+    "new_legend_ids": [],
+    "new_weapon_ids": [],
+    "new_map_ids": [],
+    "headline_changes": null,
+    "meta_summary": null,
+    "historical_significance": null,
+    "transformative_flag": null,
+    "patchnotes_url": null,
+    "source_url": "https://forums.ea.com/discussions/apex-legends-general-discussion-en/season-11-escape---trailer-videos-and-information/5621568",
+    "source_tier": 8,
+    "verification_status": "DISPUTED",
+    "evidence_note": "Search summary stated a forum thread gives 'October 21, 2021' as the release date, conflicting with 2021-11-02 from EA help page and wiki. Likely a trailer/announcement date rather than live date (INFERENCE, unverified). Kept as a disputed row per contract; authoritative start remains 2021-11-02."
+   }
+  ],
+  "patches": [
+   {
+    "row_id": "seasons-S09-S11-patch-01",
+    "season_id": "S09",
+    "patch_id": "P-20210504-legacy-launch",
+    "date": "2021-05-04",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "version": "Update 1.67 (per psu.com/mp1st)",
+    "event_id": null,
+    "affected_legends": [
+     "valkyrie",
+     "lifeline",
+     "loba",
+     "octane",
+     "crypto",
+     "bloodhound",
+     "fuse",
+     "bangalore",
+     "horizon",
+     "wraith",
+     "wattson"
+    ],
+    "affected_weapons": [
+     "bocek-compound-bow",
+     "spitfire",
+     "wingman",
+     "r-99",
+     "hemlok",
+     "sentinel"
+    ],
+    "affected_maps": [
+     "olympus"
+    ],
+    "affected_systems": [
+     "arenas",
+     "hop-ups",
+     "loot pool",
+     "legend hitboxes (low profile)"
+    ],
+    "developer_rationale": "Lifeline: reportedly described by lead designer as 'boring' and too strong at keeping her squad alive (Charlie INTEL/TheGamer reporting, not seen on EA page).",
+    "immediate_impact_note": "Olympus was the only map in rotation for the first week.",
+    "patch_name": "Legacy Update (Season 9 launch)",
+    "patch_type": "launch",
+    "summary": "Launch of Season 9. Added Valkyrie, the Bocek bow, permanent 3v3 Arenas, an Olympus makeover and a wide legend rebalance: eight legends changed, Lifeline reworked most, Horizon nerfed, Loba and others tuned, Low Profile hitbox trait removed from Wraith, Lifeline and Wattson, Bloodhound's ultimate no longer gives assists. A source lists the weapon rotation as adding Wingman, Bocek, R-99, Hemlok, Sentinel and removing R-301, 30-30, Mozambique, Longbow, Spitfire; this list is unverified against official notes. Spitfire and Horizon were described as meta outliers being addressed.",
+    "announced_or_live": "live_confirmed",
+    "source_url": "https://www.ea.com/games/apex-legends/news/legacy-update-patch-notes?cid=68491&ts=1620169830356",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Official EA patch page URL returned by search; content summarized from gamespot, sportskeeda, dexerto, gfinity, psu, charlieintel. Weapon add/remove list is from a single third-party summary (gamespot snippet) - treat as THIRD_PARTY. Octane/Loba/Fuse/Bangalore/Wraith specifics not retrieved."
+   },
+   {
+    "row_id": "seasons-S09-S11-patch-02",
+    "season_id": "S09",
+    "patch_id": "P-20210505-legacy-hotfix-may-5",
+    "date": "2021-05-05",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "version": null,
+    "event_id": null,
+    "affected_legends": [
+     "valkyrie",
+     "bloodhound"
+    ],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "tracking markers"
+    ],
+    "developer_rationale": null,
+    "immediate_impact_note": null,
+    "patch_name": "Legacy hotfix: Valkyrie / Bloodhound interaction",
+    "patch_type": "hotfix",
+    "summary": "Bloodhound can no longer see Valkyrie's tracking markers while she is using her jetpack (described as a temporary stability measure); Valkyrie's passive stopped highlighting dead or spectating players.",
+    "announced_or_live": "live_confirmed",
+    "source_url": "https://www.ea.com/games/apex-legends/news/legacy-update-patch-notes?cid=68491&ts=1620169830356",
+    "source_tier": 9,
+    "verification_status": "DISPUTED",
+    "evidence_note": "One search summary dated this change May 5, 2021; another cited wiki page May 11, 2021 Patch (version 9.0.1) for the 'no longer highlighting dead players' fix (https://apexlegends.fandom.com/wiki/May_11,_2021_Patch). Dates conflict; both rows kept. Source URL is the EA launch page returned in that search, specific section not confirmed."
+   },
+   {
+    "row_id": "seasons-S09-S11-patch-03",
+    "season_id": "S09",
+    "patch_id": "P-20210511-legacy-hotfix-9-0-1",
+    "date": "2021-05-11",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "version": "9.0.1",
+    "event_id": null,
+    "affected_legends": [
+     "valkyrie"
+    ],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "arenas stats page",
+     "weapon balance"
+    ],
+    "developer_rationale": null,
+    "immediate_impact_note": null,
+    "patch_name": "Patch 9.0.1 (May 11, 2021)",
+    "patch_type": "hotfix",
+    "summary": "Minor hotfix with weapon balance and bug fixes; Valkyrie's VTOL Jets no longer highlight dead players; fixed Stats page issue when switching between Arenas and Battle Royale stats.",
+    "announced_or_live": "live_confirmed",
+    "source_url": "https://apexlegends.fandom.com/wiki/May_11,_2021_Patch",
+    "source_tier": 8,
+    "verification_status": "DISPUTED",
+    "evidence_note": "Wiki page title surfaced in search; details from search summary only. Overlaps with the May 5 row (date conflict). Specific weapon balance changes not retrieved."
+   },
+   {
+    "row_id": "seasons-S09-S11-patch-04",
+    "season_id": "S09",
+    "patch_id": "P-20210524-update-1-69",
+    "date": "2021-05-24",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "version": "Update 1.69",
+    "event_id": null,
+    "affected_legends": [
+     "valkyrie",
+     "wattson"
+    ],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "arenas leaver penalty",
+     "backpack issue",
+     "firing range"
+    ],
+    "developer_rationale": null,
+    "immediate_impact_note": null,
+    "patch_name": "Update 1.69 (May 24, 2021)",
+    "patch_type": "hotfix",
+    "summary": "Added a short input delay after Valkyrie's ultimate to prevent accidental activation/cancel; fixed an exploit that recorded stats in the firing range while using Valkyrie; Wattson fence fix; Arenas leaver penalties; a backpack issue addressed.",
+    "announced_or_live": "live_confirmed",
+    "source_url": "https://www.dexerto.com/apex-legends/apex-legends-update-1-69-patch-notes-wattson-fence-fix-arenas-leaving-penalty-backpack-issue-1580891/",
+    "source_tier": 9,
+    "verification_status": "CORROBORATED",
+    "evidence_note": "Dexerto update 1.69 headline plus a separate search summary dating Valkyrie ult delay and firing-range exploit to May 24. Mapping of version 1.69 to May 24 is inferred from the two sources."
+   },
+   {
+    "row_id": "seasons-S09-S11-patch-05",
+    "season_id": "S09",
+    "patch_id": "P-20210527-valkyrie-hover-fuel",
+    "date": "2021-05-27",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "version": null,
+    "event_id": null,
+    "affected_legends": [
+     "valkyrie"
+    ],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "jetpack fuel"
+    ],
+    "developer_rationale": "Stated goal: reduce players staying out of fights for long periods in late-game circles.",
+    "immediate_impact_note": null,
+    "patch_name": "Valkyrie hover fuel change (May 27, 2021)",
+    "patch_type": "hotfix",
+    "summary": "Hovering with her tactical now consumes the same fuel as hovering without it.",
+    "announced_or_live": "live_confirmed",
+    "source_url": "https://www.ea.com/games/apex-legends/news/legacy-update-patch-notes?cid=68491&ts=1620169830356",
+    "source_tier": 9,
+    "verification_status": "THIRD_PARTY",
+    "evidence_note": "From one search summary; no distinct source URL returned for this patch, so the EA Legacy page returned in the same search is listed; specific source not confirmed."
+   },
+   {
+    "row_id": "seasons-S09-S11-patch-06",
+    "season_id": "S09",
+    "patch_id": "P-20210629-genesis-event-9-1",
+    "date": "2021-06-29",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "version": "9.1",
+    "event_id": "genesis-collection-event",
+    "affected_legends": [
+     "octane",
+     "horizon",
+     "bloodhound"
+    ],
+    "affected_weapons": [
+     "spitfire"
+    ],
+    "affected_maps": [],
+    "affected_systems": [],
+    "developer_rationale": null,
+    "immediate_impact_note": null,
+    "patch_name": "Patch 9.1 / Genesis Collection Event",
+    "patch_type": "event",
+    "summary": "Patch 9.1 shipped with the Genesis Collection Event. Reported legend changes conflict (one source says an Octane damage change 55 to 60; another says Octane and Bloodhound were nerfed). A later Emergence note says Horizon's gravity lift speed was set between its 9.1 and Legacy-launch values, implying Horizon changed in 9.1.",
+    "announced_or_live": "announced",
+    "source_url": "https://www.gfinityesports.com/article/apex-legends-91-patch-notes-update-release-date-weapon-changes-what-else-to-expect",
+    "source_tier": 9,
+    "verification_status": "DISPUTED",
+    "evidence_note": "Gfinity pre-release article (announced). Contents not retrieved; Octane details conflict between summaries. Horizon inference from Emergence notes (https://www.ea.com/games/apex-legends/news/emergence-patch-notes?isLocalized=true)."
+   },
+   {
+    "row_id": "seasons-S09-S11-patch-07",
+    "season_id": "S09",
+    "patch_id": "P-20210702-bugfix-july-2",
+    "date": "2021-07-02",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "version": null,
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "bug fixes"
+    ],
+    "developer_rationale": null,
+    "immediate_impact_note": null,
+    "patch_name": "Bug fix update (July 2, 2021)",
+    "patch_type": "hotfix",
+    "summary": "Bug-fix-only update; per DualShockers no balance changes and no new features.",
+    "announced_or_live": "live_confirmed",
+    "source_url": "https://www.dualshockers.com/apex-update-july-2/",
+    "source_tier": 9,
+    "verification_status": "THIRD_PARTY",
+    "evidence_note": "Single outlet; official patch notes not retrieved."
+   },
+   {
+    "row_id": "seasons-S09-S11-patch-08",
+    "season_id": "S09",
+    "patch_id": null,
+    "date": null,
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "version": null,
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [],
+    "developer_rationale": null,
+    "immediate_impact_note": null,
+    "patch_name": "Other S09 patches (weekly hotfixes, server-side changes, ranked split reset) - not retrieved",
+    "patch_type": "other",
+    "summary": null,
+    "announced_or_live": null,
+    "source_url": null,
+    "source_tier": null,
+    "verification_status": "UNAVAILABLE",
+    "evidence_note": "Search budget exhausted; S09 midseason timing, Ranked split/rules and weekly hotfixes were not found. Genesis event patch (9.1) is the only mid-season item found."
+   },
+   {
+    "row_id": "seasons-S09-S11-patch-09",
+    "season_id": "S10",
+    "patch_id": "P-20210803-emergence-launch",
+    "date": "2021-08-03",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "version": "Update 1.76 (per psu.com)",
+    "event_id": null,
+    "affected_legends": [
+     "seer",
+     "horizon",
+     "caustic",
+     "revenant",
+     "fuse"
+    ],
+    "affected_weapons": [
+     "rampage-lmg",
+     "eva-8"
+    ],
+    "affected_maps": [
+     "worlds-edge"
+    ],
+    "affected_systems": [
+     "ranked arenas",
+     "supply drop loot"
+    ],
+    "developer_rationale": null,
+    "immediate_impact_note": null,
+    "patch_name": "Emergence Update (Season 10 launch)",
+    "patch_type": "launch",
+    "summary": "Season 10 launch: Seer, Rampage LMG, World's Edge 'Talos Reborn' changes and Ranked Arenas. Only four legends adjusted: Horizon buffed (partly undoing earlier nerfs), Caustic gas damage buffed (starts at 5, rising by 1 every other tick), Revenant nerfed (a source says an ability duration cut from 20 to 15 s), Fuse tweaked. EVA-8 reportedly nerfed and care-package loot rotated.",
+    "announced_or_live": "live_confirmed",
+    "source_url": "https://www.ea.com/games/apex-legends/news/emergence-patch-notes?isLocalized=true",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Official EA patch page URL returned; summary from psu.com (https://www.psu.com/news/apex-legends-update-1-76-kicks-off-season-10-with-seer-ranked-arenas-and-rampage-weapon/), upcomer, esports.gg. Pre-release notes were published Aug 2 (9to5toys URL date), so some coverage is announced rather than live. Revenant specifics (which ability, 20 to 15) from one summary only. A search summary attributed Seer tactical nerfs (range beyond 75 m, smaller FOV, slower detonation) to the Emergence page, but that text also referenced later events, so it was NOT recorded as an S10 change."
+   },
+   {
+    "row_id": "seasons-S09-S11-patch-10",
+    "season_id": "S10",
+    "patch_id": null,
+    "date": null,
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "version": null,
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [],
+    "developer_rationale": null,
+    "immediate_impact_note": null,
+    "patch_name": "S10 midseason / event / hotfix patches - not retrieved",
+    "patch_type": "other",
+    "summary": null,
+    "announced_or_live": null,
+    "source_url": null,
+    "source_tier": null,
+    "verification_status": "UNAVAILABLE",
+    "evidence_note": "Search for an Emergence midseason patch returned only the launch patch. Event (October) patches, hotfixes and ranked split changes not found; search budget then exhausted."
+   },
+   {
+    "row_id": "seasons-S09-S11-patch-11",
+    "season_id": "S11",
+    "patch_id": "P-20211102-escape-launch",
+    "date": "2021-11-02",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "version": null,
+    "event_id": null,
+    "affected_legends": [
+     "ash",
+     "wattson"
+    ],
+    "affected_weapons": [
+     "car-smg",
+     "l-star",
+     "triple-take",
+     "g7-scout"
+    ],
+    "affected_maps": [
+     "storm-point",
+     "world-s-edge"
+    ],
+    "affected_systems": [
+     "map rotation",
+     "floor loot",
+     "ranked"
+    ],
+    "developer_rationale": null,
+    "immediate_impact_note": null,
+    "patch_name": "Escape Update (Season 11 launch)",
+    "patch_type": "launch",
+    "summary": "Season 11 launch: Ash, Storm Point, C.A.R. SMG. Wattson buffed, L-STAR nerfed, map rotation reduced to Storm Point and World's Edge per one source; floor-loot swap involving Triple Take and G7 Scout reported with unverified direction.",
+    "announced_or_live": "announced",
+    "source_url": "https://www.ea.com/able/news/escape-patch-notes",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "EA patch page URL returned (partial text). Details from gamesradar (https://www.gamesradar.com/apex-legends-escape-patch-notes), upcomer, mp1st (pre-release coverage), so marked announced; live confirmation not retrieved. Forum copy: https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends-escape-patch-notes/9464224"
+   },
+   {
+    "row_id": "seasons-S09-S11-patch-12",
+    "season_id": "S11",
+    "patch_id": "P-20211102-escape-ranked",
+    "date": "2021-11-02",
+    "game_mode": "ranked_br",
+    "platform": "all",
+    "region": "global",
+    "version": null,
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "ranked points",
+     "kill points",
+     "ranked arenas splits"
+    ],
+    "developer_rationale": null,
+    "immediate_impact_note": null,
+    "patch_name": "Escape ranked overhaul",
+    "patch_type": "ranked",
+    "summary": "Kill RP now depends on the rank difference between killer and victim (higher-rank kills worth more); kill points reworked and uncapped; no extra penalty for dying to a lower rank; placement points unchanged; no demotion added; Ranked Arenas also split into two splits and received matchmaking improvements.",
+    "announced_or_live": "announced",
+    "source_url": "https://upcomer.com/heres-how-escape-is-changing-apex-legends-ranked/",
+    "source_tier": 9,
+    "verification_status": "CORROBORATED",
+    "evidence_note": "Upcomer, Dexerto (https://www.dexerto.com/apex-legends/apex-legends-season-11-ranked-rework-completely-changes-rp-and-kp-systems-1676722/), gamepur and charlieintel headlines/summaries agree; exact RP numbers not retrieved. Announced pre-launch coverage."
+   },
+   {
+    "row_id": "seasons-S09-S11-patch-13",
+    "season_id": "S11",
+    "patch_id": null,
+    "date": null,
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "version": null,
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [],
+    "developer_rationale": null,
+    "immediate_impact_note": null,
+    "patch_name": "S11 midseason / event (Holo-Day) / hotfix patches - not retrieved",
+    "patch_type": "other",
+    "summary": null,
+    "announced_or_live": null,
+    "source_url": null,
+    "source_tier": null,
+    "verification_status": "UNAVAILABLE",
+    "evidence_note": "Not found in searches before budget ran out."
+   }
+  ]
+ }
+}

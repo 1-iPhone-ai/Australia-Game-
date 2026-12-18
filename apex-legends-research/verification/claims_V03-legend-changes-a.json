@@ -1,0 +1,382 @@
+[
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:001",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "revenant",
+   "season_id": "S18",
+   "date": "2023-08-08",
+   "ability": "general",
+   "ability_name": "Revenant Reborn",
+   "metric": "kit_rework",
+   "previous_value": "Silence (tactical) + Death Totem (ultimate)",
+   "new_value": "Shadow Pounce (tactical) + Forged Shadows (ultimate)",
+   "unit": "text",
+   "classification": "rework"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://www.si.com/esports/apex-legends/season-18-patch-notes-revenant-reborn"
+ },
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:007",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "revenant",
+   "season_id": "S18",
+   "date": "2023-08-08",
+   "ability": "tactical",
+   "ability_name": "Shadow Pounce",
+   "metric": "base_cooldown",
+   "new_value": 25,
+   "unit": "s",
+   "classification": "new"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://gamespot.com/articles/revenant-guide-apex-legends/1100-6473464/"
+ },
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:019",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "crypto",
+   "season_id": "S31",
+   "date": "2026-11-03",
+   "ability": "upgrade",
+   "ability_name": "Hackathon (Level 3)",
+   "metric": "replacement",
+   "previous_value": "Hackathon",
+   "new_value": "Charged Up (+10 s drone battery)",
+   "unit": "text",
+   "classification": "rework"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://gameriv.com/apex-legends-season-31-patch-notes/"
+ },
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:027",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "ballistic",
+   "season_id": "S24",
+   "date": "2025-02-11",
+   "ability": "general",
+   "ability_name": "Ballistic rework",
+   "metric": "kit_rework",
+   "previous_value": "sling and dual tactical charge were upgrades",
+   "new_value": "sling and dual Whistler charge integrated into base kit",
+   "unit": "text",
+   "classification": "rework"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.sportskeeda.com/esports/all-legend-changes-apex-legends-season-24"
+ },
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:034",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "all-legends",
+   "season_id": "S16",
+   "date": "2023-02-14",
+   "ability": "class",
+   "ability_name": "Support perk",
+   "metric": "class_perk",
+   "new_value": "craft ally banners; access extended supply bins",
+   "unit": "text",
+   "classification": "new"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/all-new-class-perks-in-apex-legends"
+ },
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:043",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "conduit",
+   "season_id": "S30",
+   "date": "2026-08-04",
+   "ability": "ultimate",
+   "ability_name": "Ultimate",
+   "metric": "polish",
+   "new_value": "ultimate refined/polished",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/apex-legends/news/marked-patch-notes"
+ },
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:057",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "bangalore",
+   "season_id": "S26",
+   "date": "2025-08-05",
+   "ability": "passive",
+   "ability_name": "Passive speed",
+   "metric": "speed_bonus",
+   "new_value": 5,
+   "unit": "%",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.sportskeeda.com/esports/all-legend-changes-apex-legends-season-26"
+ },
+ {
+  "row_id": "gap-legend-balance-top-picked:lc:008",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "wraith",
+   "season_id": "S08",
+   "ability": "hitbox",
+   "ability_name": "Hitbox size",
+   "metric": "hitbox_size",
+   "previous_value": "smaller",
+   "new_value": "larger",
+   "unit": "text",
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.ea.com/en-au/news/season-8-patch-notes"
+ },
+ {
+  "row_id": "gap-legend-balance-top-picked:lc:018",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "octane",
+   "season_id": "S27",
+   "date": "2026-01-05",
+   "ability": "tactical",
+   "ability_name": "Stim",
+   "metric": "cooldown",
+   "previous_value": 1.8,
+   "new_value": 0.7,
+   "unit": "s",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://allthings.how/apex-legends-season-27-split-2-legend-tuning-reshapes-octane-newcastle-and-crypto/"
+ },
+ {
+  "row_id": "gap-legend-balance-top-picked:lc:025",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "horizon",
+   "season_id": "S10",
+   "date": "2021-08-03",
+   "ability": "tactical",
+   "ability_name": "Gravity Lift",
+   "metric": "lift_up_speed",
+   "previous_value": "Legacy launch value",
+   "new_value": "between 9.1 and Legacy launch values",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/ea-play/news/emergence-patch-notes"
+ },
+ {
+  "row_id": "gap-legend-balance-top-picked:lc:034",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "mad-maggie",
+   "season_id": "S26",
+   "ability": "ultimate",
+   "ability_name": "Wrecking Ball",
+   "metric": "throw_animation_speed",
+   "new_value": 25,
+   "unit": "%",
+   "classification": "buff"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/wild-iron-event"
+ },
+ {
+  "row_id": "gap-legend-balance-top-picked:lc:043",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "caustic",
+   "season_id": "S08",
+   "date": "2021-03-09",
+   "ability": "ultimate",
+   "ability_name": "Nox Gas Trap/Grenade",
+   "metric": "damage_per_tick",
+   "previous_value": "6 to 12 (ramping)",
+   "new_value": 5,
+   "unit": "hp",
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.dexerto.com/apex-legends/apex-legends-chaos-theory-update-patch-notes-legend-buffs-and-nerfs-1526803/"
+ },
+ {
+  "row_id": "gap-s31-cipher-state-legend_changes-003",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "crypto",
+   "season_id": "S31",
+   "date": "2026-11-03",
+   "ability": "tactical",
+   "ability_name": "Surveillance Drone",
+   "metric": "recharge_model",
+   "previous_value": "cooldown",
+   "new_value": "battery system",
+   "unit": "text",
+   "classification": "rework"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://gameriv.com/apex-legends-season-31-designer-notes-reveal-crypto-rework-akimbo-wingman-and-strongholds/"
+ },
+ {
+  "row_id": "gap-s31-cipher-state-legend_changes-009",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "crypto",
+   "season_id": "S31",
+   "ability": "tactical",
+   "ability_name": "Surveillance Drone",
+   "metric": "revive_cancel_on_battery_end",
+   "previous_value": "revive cancelled",
+   "new_value": "revive not cancelled",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://gameriv.com/apex-legends-crypto-gets-more-buffs-as-worlds-edge-loot-vaults-are-removed/"
+ },
+ {
+  "row_id": "legends-01-bloodhound-chg-003",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "bloodhound",
+   "ability": "tactical",
+   "ability_name": "Eye of the Allfather",
+   "metric": "scan_range",
+   "previous_value": "base",
+   "new_value": "3x base (tripled)",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.gamespot.com/articles/apex-legends-update-makes-bloodhound-play-as-they-/1100-6474318/"
+ },
+ {
+  "row_id": "legends-03-crypto:chg:047",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "revenant",
+   "ability": "tactical",
+   "ability_name": "Silence",
+   "metric": "status_effect_duration",
+   "previous_value": 10,
+   "new_value": 20,
+   "unit": "s",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://gamespot.com/articles/apex-legends-the-old-ways-update-gives-revenant-so/1100-6475744/"
+ },
+ {
+  "row_id": "legends-03-crypto:chg:055",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "crypto",
+   "season_id": "S27",
+   "date": "2026-01-06",
+   "ability": "tactical",
+   "ability_name": "Surveillance Drone",
+   "metric": "ultimate_charge_from_scan_beacons_and_scanning_enemies",
+   "previous_value": "Satellite Imagery",
+   "new_value": "drone scanning charges ultimate",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/apex-legends/news/27-1-designers-notes"
+ },
+ {
+  "row_id": "legends-05-newcastle-legend_changes-001",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "newcastle",
+   "season_id": "S13",
+   "date": "2022-05-10",
+   "ability": "general",
+   "ability_name": "Newcastle",
+   "metric": "release",
+   "new_value": "new legend",
+   "unit": "text",
+   "classification": "new"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/able/news/saviors-patch-notes"
+ },
+ {
+  "row_id": "legends-05-newcastle-legend_changes-009",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "newcastle",
+   "season_id": "S19",
+   "ability": "tactical",
+   "ability_name": "Mobile Shield",
+   "metric": "interaction_vs_crypto_drone_emp",
+   "previous_value": "unaffected",
+   "new_value": "can be destroyed by Crypto drone EMP",
+   "unit": "text",
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.wiki.gg/wiki/Newcastle"
+ },
+ {
+  "row_id": "legends-05-newcastle-legend_changes-015",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "newcastle",
+   "season_id": "S23",
+   "date": "2024-12-09",
+   "ability": "tactical",
+   "ability_name": "Mobile Shield",
+   "metric": "damage_taken",
+   "previous_value": "no longer takes damage",
+   "new_value": "takes damage, 750 HP",
+   "unit": "text",
+   "classification": "revert"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.fandom.com/wiki/Newcastle"
+ },
+ {
+  "row_id": "legends-05-newcastle-legend_changes-023",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "vantage",
+   "season_id": "S14",
+   "date": "2022-08-09",
+   "ability": "general",
+   "ability_name": "Vantage",
+   "metric": "release",
+   "new_value": "new legend",
+   "unit": "text",
+   "classification": "new"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends%E2%84%A2-hunted-patch-notes/9465063"
+ },
+ {
+  "row_id": "legends-05-newcastle-legend_changes-030",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "vantage",
+   "season_id": "S29",
+   "ability": "tactical",
+   "ability_name": "Echo Relocation",
+   "metric": "cooldown",
+   "previous_value": 20,
+   "new_value": 17,
+   "unit": "s",
+   "classification": "buff"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/en/games/apex-legends/apex-legends/news/overclocked-patch-notes"
+ }
+]

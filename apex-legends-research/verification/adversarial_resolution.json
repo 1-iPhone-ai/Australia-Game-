@@ -1,0 +1,457 @@
+[
+ {
+  "id": "M01",
+  "severity": "methodology / high",
+  "topic": "Popularity vs strength (Q1)",
+  "resolution": "LIMITATION STATED: No popularity-implies-strength claim is made anywhere; report states the only joint snapshots show no positive pick/win association (n=3-4).",
+  "where": "report ch. Statistics; analysis METHODS"
+ },
+ {
+  "id": "M02",
+  "severity": "methodology / high",
+  "topic": "Low pick vs weak (Q2)",
+  "resolution": "LIMITATION STATED: Low pick rate is never read as weakness.",
+  "where": "report"
+ },
+ {
+  "id": "M03",
+  "severity": "methodology / high",
+  "topic": "Buff/nerf -> popularity causality (Q3)",
+  "resolution": "FIXED: Pre/post analysis restricted to same-source pairs on both sides of a dated change; 0 eligible pairs; reported as insufficient data, no causal claim.",
+  "where": "analysis.py pre_post_balance_effect"
+ },
+ {
+  "id": "M04",
+  "severity": "methodology / high",
+  "topic": "Confounding by simultaneous changes (Q4)",
+  "resolution": "LIMITATION STATED: Confounding by simultaneous changes disclosed; no single-cause attributions.",
+  "where": "report"
+ },
+ {
+  "id": "M05",
+  "severity": "methodology / high",
+  "topic": "Metric-definition mixing (Q5)",
+  "resolution": "FIXED: Four pick metrics kept separate; sets grouped per source article, scope, tier, window and metric; tracker_name strings not used for grouping.",
+  "where": "analysis.py; consolidate.py DEDUPE_EXTRA_IGNORE"
+ },
+ {
+  "id": "M06",
+  "severity": "methodology / high",
+  "topic": "Tracker selection bias (Q5)",
+  "resolution": "LIMITATION STATED: Tracker populations are labelled self-selected subsets; no whole-player-base claims.",
+  "where": "report; figure captions"
+ },
+ {
+  "id": "M07",
+  "severity": "methodology / high",
+  "topic": "Analysis over-claim: concentration statistics (audit)",
+  "resolution": "FIXED: Concentration computed only for sets with >=8 unique legends summing to 85-115; none currently qualify, so reported as insufficient data.",
+  "where": "analysis.py"
+ },
+ {
+  "id": "M08",
+  "severity": "methodology / high",
+  "topic": "Analysis over-claim: population percentages (audit)",
+  "resolution": "FIXED: first_to_last_pct_change deleted; population shown as isolated observations per metric and scope.",
+  "where": "analysis.py; figures F14; dashboard"
+ },
+ {
+  "id": "M09",
+  "severity": "methodology / high",
+  "topic": "Analysis over-claim: weapon TTK carries stale inputs forward (audit, Q7)",
+  "resolution": "FIXED: TTK trend dropped; S31 values only, each flagged with input provenance and oldest-input age.",
+  "where": "analysis.py; consolidate.py compute_ttk"
+ },
+ {
+  "id": "M10",
+  "severity": "methodology / high",
+  "topic": "Theoretical DPS/TTK vs practical effectiveness (Q7)",
+  "resolution": "FIXED: Theoretical-only caveat on every table; source-backed vs mixed inputs marked.",
+  "where": "report Appendix C; analysis"
+ },
+ {
+  "id": "M11",
+  "severity": "methodology / medium",
+  "topic": "Weapon usage evidence (Q7/Q8)",
+  "resolution": "LIMITATION STATED: Weapon usage evidence is thin (9 rows); no claims about meta weapons beyond what rows state.",
+  "where": "report"
+ },
+ {
+  "id": "M12",
+  "severity": "methodology / high",
+  "topic": "Ranked statistics comparability (Q6)",
+  "resolution": "LIMITATION STATED: Rank distributions shown per source and season; ranked systems are not comparable across seasons.",
+  "where": "report"
+ },
+ {
+  "id": "M13",
+  "severity": "methodology / high",
+  "topic": "Pro (ALGS) vs ranked translation (Q8)",
+  "resolution": "LIMITATION STATED: ALGS presence is not translated into pubs/ranked strength.",
+  "where": "report"
+ },
+ {
+  "id": "M14",
+  "severity": "methodology / medium",
+  "topic": "Steam CCU vs cross-platform population (Q9)",
+  "resolution": "FIXED: Steam CCU labelled Steam-only; kept separate from EA-reported and other metrics.",
+  "where": "data dictionary; dashboard; F14"
+ },
+ {
+  "id": "M15",
+  "severity": "methodology / medium",
+  "topic": "Population figure F14 and time-series construction (audit)",
+  "resolution": "FIXED: F14 re-drawn as separate observations per metric/scope, no connecting lines; dashboard same.",
+  "where": "figures.py; dashboard template"
+ },
+ {
+  "id": "M16",
+  "severity": "methodology / medium",
+  "topic": "Events vs engagement (Q10)",
+  "resolution": "LIMITATION STATED: No claim that events changed engagement.",
+  "where": "report"
+ },
+ {
+  "id": "M17",
+  "severity": "methodology / medium",
+  "topic": "Event duration statistics (audit)",
+  "resolution": "FIXED: Non-event rows (Overdrive, S31 launch) removed; duplicates merged by event_id; duration stats rerun with n reported.",
+  "where": "corrections C030/C031/C090; consolidate.py"
+ },
+ {
+  "id": "M18",
+  "severity": "methodology / medium",
+  "topic": "Season ranking / balance counts (audit)",
+  "resolution": "FIXED: Season rankings relabelled documentation density.",
+  "where": "analysis.py; dashboard"
+ },
+ {
+  "id": "M19",
+  "severity": "methodology / medium",
+  "topic": "Developer intent vs outcome (Q12)",
+  "resolution": "LIMITATION STATED: \"Worked/failed\" judgements about balance decisions are not made from popularity data.",
+  "where": "report"
+ },
+ {
+  "id": "M20",
+  "severity": "methodology / medium",
+  "topic": "Historical vs current comparability (Q11)",
+  "resolution": "LIMITATION STATED: Cross-era comparisons carry explicit comparability warnings.",
+  "where": "report"
+ },
+ {
+  "id": "M21",
+  "severity": "methodology / medium",
+  "topic": "Patch cadence statistics (audit)",
+  "resolution": "FIXED: Patch cadence excludes announcements, future-dated rows and placeholders.",
+  "where": "analysis.py"
+ },
+ {
+  "id": "M22",
+  "severity": "methodology / medium",
+  "topic": "Season duration statistics (audit)",
+  "resolution": "FIXED: One end-date convention; first vs second half tested (Mann-Whitney) and reported.",
+  "where": "consolidate.py; analysis.py"
+ },
+ {
+  "id": "M23",
+  "severity": "methodology / medium",
+  "topic": "Duplicate / mislabeled observations inflating n (audit)",
+  "resolution": "FIXED: Pick-rate dedupe ignores tracker_name/population_note text; source_article grouping added.",
+  "where": "consolidate.py"
+ },
+ {
+  "id": "M24",
+  "severity": "methodology / medium",
+  "topic": "Predator 'win rate' definition and mixed scopes (audit)",
+  "resolution": "LIMITATION STATED: Predator win rates labelled with scope; not used as legend-strength evidence.",
+  "where": "report"
+ },
+ {
+  "id": "M25",
+  "severity": "methodology / medium",
+  "topic": "Weekly-change and blended-snapshot figures (audit)",
+  "resolution": "LIMITATION STATED: Weekly-change blended snapshots are not used in any statistic.",
+  "where": "report"
+ },
+ {
+  "id": "M26",
+  "severity": "methodology / low",
+  "topic": "Metabot and secondary-site pick rates (Q5)",
+  "resolution": "LIMITATION STATED: Secondary-site pick rates labelled with their own definitions.",
+  "where": "report"
+ },
+ {
+  "id": "M27",
+  "severity": "methodology / low",
+  "topic": "Coverage-derived 'evidence quality' shares (audit)",
+  "resolution": "FIXED: Evidence-quality shares split into any-citation vs 2+-source corroboration, over assessable rows.",
+  "where": "analysis.py"
+ },
+ {
+  "id": "M28",
+  "severity": "methodology / low",
+  "topic": "Class-level and legend-count conclusions (Q1/Q2 extension)",
+  "resolution": "LIMITATION STATED: No class-level balance conclusions are drawn.",
+  "where": "report"
+ },
+ {
+  "id": "AF-01",
+  "severity": "factual / medium",
+  "topic": "seasons: end_date / duration_days",
+  "resolution": "FIXED: Season end = next start - 1 day (S01 now ends 2019-07-01).",
+  "where": "consolidate.py postprocess"
+ },
+ {
+  "id": "AF-02",
+  "severity": "factual / medium",
+  "topic": "patches: season_id (audit flag: date outside window)",
+  "resolution": "RESOLVED: Consequence of AF-01: June-20 update now falls inside S01.",
+  "where": "consolidate.py"
+ },
+ {
+  "id": "AF-03",
+  "severity": "factual / high",
+  "topic": "patches: date / patch_id / season window",
+  "resolution": "FIXED: C001",
+  "where": "corrections"
+ },
+ {
+  "id": "AF-04",
+  "severity": "factual / high",
+  "topic": "patches: date / duplicate row",
+  "resolution": "FIXED: C002; the two rows merge on patch_id",
+  "where": "corrections"
+ },
+ {
+  "id": "AF-05",
+  "severity": "factual / low",
+  "topic": "patches: date vs season window",
+  "resolution": "FIXED: C003/C004 patch_type announcement; excluded from cadence",
+  "where": "corrections; analysis.py"
+ },
+ {
+  "id": "AF-06",
+  "severity": "factual / high",
+  "topic": "legend_changes: classification (audit flag: direction mismatch)",
+  "resolution": "NO CHANGE (false positive): Mad Maggie fire damage taken 100->50 is a buff as recorded.",
+  "where": "-"
+ },
+ {
+  "id": "AF-07",
+  "severity": "factual / high",
+  "topic": "weapon_changes: classification (audit flag: direction mismatch)",
+  "resolution": "NO CHANGE (false positive): Charge Rifle selectfire penalty 40->25 is a buff as recorded.",
+  "where": "-"
+ },
+ {
+  "id": "AF-08",
+  "severity": "factual / high",
+  "topic": "seasons: new_map_ids",
+  "resolution": "FIXED: new_legend/weapon/map ids are now derived from the legends/weapons/maps tables (BR maps only)",
+  "where": "consolidate.py postprocess"
+ },
+ {
+  "id": "AF-09",
+  "severity": "factual / high",
+  "topic": "seasons: new_weapon_ids",
+  "resolution": "FIXED: new_legend/weapon/map ids are now derived from the legends/weapons/maps tables (BR maps only)",
+  "where": "consolidate.py postprocess"
+ },
+ {
+  "id": "AF-10",
+  "severity": "factual / high",
+  "topic": "seasons: new_weapon_ids",
+  "resolution": "FIXED: new_legend/weapon/map ids are now derived from the legends/weapons/maps tables (BR maps only)",
+  "where": "consolidate.py postprocess"
+ },
+ {
+  "id": "AF-11",
+  "severity": "factual / high",
+  "topic": "seasons: new_weapon_ids",
+  "resolution": "FIXED: new_legend/weapon/map ids are now derived from the legends/weapons/maps tables (BR maps only)",
+  "where": "consolidate.py postprocess"
+ },
+ {
+  "id": "AF-12",
+  "severity": "factual / medium",
+  "topic": "seasons: new_weapon_ids",
+  "resolution": "FIXED: new_legend/weapon/map ids are now derived from the legends/weapons/maps tables (BR maps only)",
+  "where": "consolidate.py postprocess"
+ },
+ {
+  "id": "AF-13",
+  "severity": "factual / medium",
+  "topic": "seasons: new_weapon_ids",
+  "resolution": "FIXED: new_legend/weapon/map ids are now derived from the legends/weapons/maps tables (BR maps only)",
+  "where": "consolidate.py postprocess"
+ },
+ {
+  "id": "AF-14",
+  "severity": "factual / low",
+  "topic": "seasons: new_weapon_ids",
+  "resolution": "FIXED: new_legend/weapon/map ids are now derived from the legends/weapons/maps tables (BR maps only)",
+  "where": "consolidate.py postprocess"
+ },
+ {
+  "id": "AF-15",
+  "severity": "factual / medium",
+  "topic": "weapons: release_date",
+  "resolution": "FIXED (medium confidence): C050 Havoc 2019-02-20, S00",
+  "where": "corrections"
+ },
+ {
+  "id": "AF-16",
+  "severity": "factual / low",
+  "topic": "weapons: release_season_id / release_date",
+  "resolution": "FIXED: alias hemlok -> hemlok-burst-ar; Hemlok release corrected to S00 2019-02-04 (C100, gap-fill 4); 15 launch weapons remain RECALL_UNVERIFIED at S00 with the launch date and Devotion has a null date",
+  "where": "WEAPON_ALIAS; corrections C100"
+ },
+ {
+  "id": "AF-17",
+  "severity": "factual / high",
+  "topic": "weapons: weapon_id (duplicate variant ids)",
+  "resolution": "FIXED: Weapon id alias map; 46 -> 37 weapon rows",
+  "where": "consolidate.py"
+ },
+ {
+  "id": "AF-18",
+  "severity": "factual / medium",
+  "topic": "maps: map_id (variant ids inflating BR map count)",
+  "resolution": "FIXED: parent_map_id and map_category; only 6 BR maps count",
+  "where": "consolidate.py"
+ },
+ {
+  "id": "AF-19",
+  "severity": "factual / high",
+  "topic": "legend_changes: season_id / date",
+  "resolution": "FIXED (medium confidence): C011-C015 class-change rows moved to S16/2023-02-14",
+  "where": "corrections"
+ },
+ {
+  "id": "AF-20",
+  "severity": "factual / high",
+  "topic": "game_modes: date",
+  "resolution": "FIXED: C020",
+  "where": "corrections"
+ },
+ {
+  "id": "AF-21",
+  "severity": "factual / low",
+  "topic": "game_modes: season_id vs date",
+  "resolution": "FIXED: C021-C023",
+  "where": "corrections"
+ },
+ {
+  "id": "AF-22",
+  "severity": "factual / high",
+  "topic": "seasons: end_date convention / duration_days",
+  "resolution": "FIXED: single end-date convention",
+  "where": "consolidate.py"
+ },
+ {
+  "id": "AF-23",
+  "severity": "factual / high",
+  "topic": "seasons: meta_summary",
+  "resolution": "FIXED: S12-S31 profiles filled by gap-fill 2; richest narrative kept on merge",
+  "where": "raw/gapfill2-*; consolidate.py RICHEST_FIELDS"
+ },
+ {
+  "id": "AF-24",
+  "severity": "factual / medium",
+  "topic": "events: row (not an event)",
+  "resolution": "FIXED: C030/C031",
+  "where": "corrections"
+ },
+ {
+  "id": "AF-25",
+  "severity": "factual / high",
+  "topic": "events: verification_status / field_conflicts",
+  "resolution": "FIXED: C032",
+  "where": "corrections"
+ },
+ {
+  "id": "AF-26",
+  "severity": "factual / medium",
+  "topic": "events: season_id / start_date / end_date",
+  "resolution": "FIXED: C033",
+  "where": "corrections"
+ },
+ {
+  "id": "AF-27",
+  "severity": "factual / high",
+  "topic": "events: event_id duplicates",
+  "resolution": "FIXED: Events merged on event_id; C090 removes the alternate-end row; events 59 -> 51",
+  "where": "consolidate.py; corrections"
+ },
+ {
+  "id": "AF-28",
+  "severity": "factual / medium",
+  "topic": "legends: class_original",
+  "resolution": "FIXED: C040",
+  "where": "corrections"
+ },
+ {
+  "id": "AF-29",
+  "severity": "factual / medium",
+  "topic": "legends: class_original",
+  "resolution": "FIXED: C041",
+  "where": "corrections"
+ },
+ {
+  "id": "AF-30",
+  "severity": "factual / low",
+  "topic": "legends: class_original -> class_current",
+  "resolution": "FIXED: Ballistic class_current Assault is corroborated (GameSpot, EA help guide); class_original corrected to Assault (C101); Alter original left null (C102)",
+  "where": "corrections C101/C102"
+ },
+ {
+  "id": "AF-31",
+  "severity": "factual / low",
+  "topic": "legend_changes: new_value vs legends.class_current",
+  "resolution": "PARTLY FIXED: Revenant (C091) and Ballistic corrected; Valkyrie and Horizon pre-S16 classes remain DISPUTED (Offensive per a Gamerant-attributed list vs Recon per apexdb); Mirage history unresolved",
+  "where": "corrections"
+ },
+ {
+  "id": "AF-32",
+  "severity": "factual / low",
+  "topic": "legend_changes: previous_value / new_value / classification",
+  "resolution": "FIXED: C042",
+  "where": "corrections"
+ },
+ {
+  "id": "AF-33",
+  "severity": "factual / low",
+  "topic": "player_population: season_id vs date",
+  "resolution": "FIXED: date->season rule with 1-day tolerance; originals in season_id_reported",
+  "where": "consolidate.py postprocess"
+ },
+ {
+  "id": "AF-34",
+  "severity": "factual / medium",
+  "topic": "matchmaking_changes: season_id",
+  "resolution": "FIXED: same rule",
+  "where": "consolidate.py postprocess"
+ },
+ {
+  "id": "AF-35",
+  "severity": "factual / low",
+  "topic": "game_modes|map_changes|gameplay_changes: date semantics",
+  "resolution": "FIXED: future-dated rows flagged temporal_status; leaks flagged is_leak_or_rumour",
+  "where": "consolidate.py"
+ },
+ {
+  "id": "AF-36",
+  "severity": "factual / medium",
+  "topic": "patches: field_conflicts / verification_status DISPUTED",
+  "resolution": "PARTLY FIXED: patch_name removed from conflict fields; the Eclipse merged-facts row not split",
+  "where": "consolidate.py"
+ },
+ {
+  "id": "AF-37",
+  "severity": "factual / medium",
+  "topic": "seasons: start_date (field_conflicts)",
+  "resolution": "FIXED: S11 forum-thread date ignored as a competing start date",
+  "where": "consolidate.py IGNORE_CONFLICT_VALUES"
+ }
+]

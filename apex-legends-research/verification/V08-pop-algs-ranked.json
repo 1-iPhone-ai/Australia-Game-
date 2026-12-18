@@ -1,0 +1,236 @@
+[
+ {
+  "row_id": "gap-population-steam-ea-001",
+  "dataset": "player_population",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://upcomer.com/apex-legends-hits-new-all-time-peak-players-on-steam-with-season-16/",
+  "independent_of_original_source": true,
+  "note": "Upcomer and a Gfinity-linked summary: Steam all-time peak 624,473 on 2023-02-18 (first record 610,433 on Feb 15). Steam only."
+ },
+ {
+  "row_id": "gap-population-steam-ea-006",
+  "dataset": "player_population",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://gamesradar.com/apex-legends-season-9-draws-over-300k-peak-players-on-steam-alone",
+  "independent_of_original_source": true,
+  "note": "277,417 cited by PCGamesN (SteamDB) but other outlets report 241,882, 313,839, 330k and >300k for Legacy; sources conflict, likely timing differences."
+ },
+ {
+  "row_id": "gap-population-steam-ea-010",
+  "dataset": "player_population",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.gfinityesports.com/article/apex-legends-reaches-over-325k-concurrent-players-on-steam-for-the-first-time-in-2-years",
+  "independent_of_original_source": true,
+  "note": "Search result summary: Steam Charts monthly peak June 2024 = 326,928; 325,502 (2026) described as highest since June 2024. Exact source of figure not directly viewed."
+ },
+ {
+  "row_id": "gap-population-steam-ea-014",
+  "dataset": "player_population",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "No date given; 301,520 24h peak not located. PCGamesN notes Steam broke 300k on 2026-04-11 but exact figure unchecked."
+ },
+ {
+  "row_id": "gap-population-steam-ea-021",
+  "dataset": "player_population",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Oct 2025 monthly average not searched (budget)."
+ },
+ {
+  "row_id": "gap-population-steam-ea-027",
+  "dataset": "player_population",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.techradar.com/news/apex-legends-hits-25-million-players-in-a-week-smashing-fortnites-record",
+  "independent_of_original_source": true,
+  "note": "TechRadar and others: Respawn announced 25M players in first week (2019-02-11); cross-platform developer-reported total."
+ },
+ {
+  "row_id": "gap-population-steam-ea-032",
+  "dataset": "player_population",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "2026 MAU estimate not searched (budget)."
+ },
+ {
+  "row_id": "player-population-001",
+  "dataset": "player_population",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://upcomer.com/apex-legends-hits-new-all-time-peak-players-on-steam-with-season-16/",
+  "independent_of_original_source": true,
+  "note": "Same Steam-only peak 624,473 on 2023-02-18; sources note it excludes console and non-Steam PC players."
+ },
+ {
+  "row_id": "competitive-algs-2020-2022-001",
+  "dataset": "competitive_meta",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Year 1 no-global-champion claim not searched (budget)."
+ },
+ {
+  "row_id": "competitive-algs-2020-2022-005",
+  "dataset": "competitive_meta",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Year 3 Championship EA page existence not checked."
+ },
+ {
+  "row_id": "competitive-algs-2023-2026-3",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esportsinsider.com/2026/01/oblivion-win-algs-year-5-championship-2026",
+  "independent_of_original_source": true,
+  "note": "Oblivion won Y5 Champs (Sapporo, Jan 2026) via Americas LCQ; reported first LCQ team to win an ALGS Championship and first unsigned champion."
+ },
+ {
+  "row_id": "gap-algs-meta-y4-winner",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esports.gg/news/apex-legends/gonext-take-shock-algs-year-4-championship-win-in-japan",
+  "independent_of_original_source": true,
+  "note": "GoNext Esports won ALGS Y4 Championship in Sapporo (Jan 29-Feb 2, 2025); Alliance 2nd, Falcons 3rd."
+ },
+ {
+  "row_id": "gap-algs-meta-y5-final-map",
+  "dataset": "competitive_meta",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esportsinsider.com/2026/01/oblivion-win-algs-year-5-championship-2026",
+  "independent_of_original_source": false,
+  "note": "Match 9 on Storm Point won by Oblivion confirmed (same article as recorded source). Rampart ban not verified."
+ },
+ {
+  "row_id": "gap-algs-meta-y5-mappool-olympus",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.esports.net/news/apex-legends/apex-legends-makes-major-map-pool-change-for-algs-champs-pros-arent-happy",
+  "independent_of_original_source": true,
+  "note": "Olympus replaced Broken Moon in ALGS Champs map pool; announced 2025-11-23 per search summary."
+ },
+ {
+  "row_id": "gap-algs-meta-y5-wpn-bocek-compound-bow",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esportsinsider.com/2026/01/algs-most-popular-weapons-year-5-championship",
+  "independent_of_original_source": false,
+  "note": "Same article as recorded source (EA stats): Bocek 8th with 132 kills. No second source retrieved."
+ },
+ {
+  "row_id": "gap-algs-meta-y5-wpn-mozambique",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esportsinsider.com/2026/01/algs-most-popular-weapons-year-5-championship",
+  "independent_of_original_source": false,
+  "note": "Same article as recorded source: Mozambique 9th with 85 kills. No second source retrieved."
+ },
+ {
+  "row_id": "gap-algs-meta-y5-wpn-triple-take",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esportsinsider.com/2026/01/algs-most-popular-weapons-year-5-championship",
+  "independent_of_original_source": false,
+  "note": "Same article as recorded source: Triple Take 4th with 266 kills (R-99 top with 1,007). No second source retrieved."
+ },
+ {
+  "row_id": "gap-algs-meta-y6s1-format",
+  "dataset": "competitive_meta",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.techtimes.com/articles/320002/20260709/algs-group-stage-finale-14-teams-lock-2m-finals-six-go-home-today.htm",
+  "independent_of_original_source": false,
+  "note": "Paris Split 1 Playoffs: full round-robin Group Stage replacing Pool Play per TechTimes/Dot Esports snippets; no official ALGS page retrieved."
+ },
+ {
+  "row_id": "gap-ranked-s31-and-distribution-rr-001",
+  "dataset": "ranked_rules",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esports.gg/news/apex-legends/apex-legends-season-31-release-date-and-patch-notes-crypto-rework-revenant-and-lifeline-buffs/",
+  "independent_of_original_source": true,
+  "note": "Cipher live 2026-11-03 with Diamond+ ranked legend bans confirmed; patch number 3.23/1.000.138 and scoring adjustments not verified."
+ },
+ {
+  "row_id": "gap-ranked-s31-and-distribution-rr-003",
+  "dataset": "ranked_rules",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.gameleap.com/articles/apex-legendstm-ranked-roadmap",
+  "independent_of_original_source": true,
+  "note": "Oct 20 2026 roadmap: new Iron/Emerald/Grandmaster, Open vs Pro-Am leagues. Pro-Am threshold Emerald vs Diamond read differently; top-750 and ladder removal unverified."
+ },
+ {
+  "row_id": "gap-ranked-s31-and-distribution-rr-006",
+  "dataset": "ranked_rules",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/ranked-roadmap-31-32",
+  "independent_of_original_source": true,
+  "note": "EA roadmap: Goliath = 2+ tiers above Lobby Tier, 9 RP example; Challenger = 2+ below, reduced cost (7 RP example). Gold-Diamond range unverified."
+ },
+ {
+  "row_id": "gap-ranked-s31-and-distribution-rr-010",
+  "dataset": "ranked_rules",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/saviors-ranked-update",
+  "independent_of_original_source": false,
+  "note": "Retrieved summary: 30%-200% modifier percentages listed on EA page, but described as tier-based (carried from S12), not placement-based. Basis unclear."
+ },
+ {
+  "row_id": "gap-ranked-s31-and-distribution-rr-014",
+  "dataset": "ranked_rules",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Claim has only 'Split 2'; no checkable value."
+ },
+ {
+  "row_id": "gap-ranked-s31-and-distribution-rr-017",
+  "dataset": "ranked_rules",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/ranked-roadmap-31-32",
+  "independent_of_original_source": true,
+  "note": "Each player votes; bans drawn randomly weighted by vote share (pley.gg detail). Both sources partly right; EA exact wording not seen."
+ },
+ {
+  "row_id": "gap-ranked-s31-and-distribution-rr-021",
+  "dataset": "ranked_rules",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Claim has only 'S29'; no checkable value."
+ },
+ {
+  "row_id": "ranked-S00-S11-rr-005",
+  "dataset": "ranked_rules",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "S11 175 RP kill-total forum recollection not searched."
+ }
+]

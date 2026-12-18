@@ -1,0 +1,585 @@
+[
+ {
+  "row_id": "gapfill2-seasons-S12-S14-weapon_changes-004",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S12",
+   "date": "2022-02-08",
+   "weapon_id": "volt-smg",
+   "metric": "loot_pool",
+   "previous_value": "unknown",
+   "new_value": "care_package (per Esports.gg headline) vs floor (per other summary)",
+   "unit": "text",
+   "classification": "other",
+   "weapon_id_reported": "volt"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://esports.gg/news/apex-legends/season-12-patch-notes-new-kinetic-loader-hop-up-crypto-rework-volt-to-care-package-and-more"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-033",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S20",
+   "date": "2024-02-13",
+   "weapon_id": "eva-8",
+   "metric": "care_package_changes",
+   "previous_value": "baseline",
+   "new_value": "changed (details not retrieved)",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.dexerto.com/apex-legends/all-weapon-buffs-nerfs-in-apex-legends-season-20-r-99-30-30-eva-8-more-2528645/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-weapon_changes-008",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S13",
+   "date": "2022-05-10",
+   "weapon_id": "lmg-class",
+   "metric": "multiple",
+   "previous_value": "baseline",
+   "new_value": "changed (values not retrieved)",
+   "unit": "text",
+   "classification": "mixed"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.ginx.tv/en/apex-legends-season-13-weapon-nerfs-buffs"
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-weapon_changes-015",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S14",
+   "date": "2022-08-09",
+   "weapon_id": "m600-spitfire",
+   "metric": "ammo_type",
+   "new_value": "light ammo",
+   "unit": "text",
+   "classification": "other",
+   "weapon_id_reported": "spitfire"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://www.gamespot.com/articles/apex-legends-season-14-patch-notes-put-self-revive-shield-in-a-deathbox/1100-6506244/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-002",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S18",
+   "date": "2023-08-08",
+   "weapon_id": "smg-class",
+   "metric": "headshot_multiplier",
+   "new_value": 1.25,
+   "unit": "x",
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.sportskeeda.com/esports/apex-legends-season-18-weapon-changes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-weapon_changes-006",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S13",
+   "date": "2022-05-10",
+   "weapon_id": "devotion",
+   "metric": "draw_holster_raise_lower_time",
+   "previous_value": "baseline",
+   "new_value": "slightly increased",
+   "unit": "text",
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dexerto.com/apex-legends/apex-legends-weapon-buffs-nerfs-in-season-13-kraber-nerf-lmg-nerfs-more-1819912"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-008",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S18",
+   "date": "2023-08-08",
+   "weapon_id": "charge-rifle",
+   "metric": "damage_retained_on_player_passthrough",
+   "new_value": 80,
+   "unit": "%",
+   "classification": "rework"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.videogamer.com/news/apex-legends-resurrection-season-18-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-wc-14",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S23",
+   "date": "2024-11-05",
+   "weapon_id": "charge-rifle",
+   "metric": "breaks_doors",
+   "previous_value": "no",
+   "new_value": "yes",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dexerto.com/apex-legends/apex-legends-devs-finally-address-secret-weapon-change-missed-in-season-23-update-patch-notes-2979737"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-015",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S19",
+   "date": "2023-10-31",
+   "weapon_id": "wingman",
+   "metric": "skullpiercer_elite_hop_up",
+   "new_value": "ignores helmet headshot damage reduction",
+   "unit": "text",
+   "classification": "new"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/news/ignite-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-017",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S19",
+   "date": "2024-01-09",
+   "weapon_id": "car-smg",
+   "metric": "body_damage",
+   "previous_value": 13,
+   "new_value": 12,
+   "unit": "dmg",
+   "pct_change": -7.7,
+   "classification": "nerf"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.sportskeeda.com/esports/apex-legends-mid-season-update-patch-notes-season-19-legend-changes-weapon-changes-map-updates"
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:wc:008",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S25",
+   "date": "2025-06-24",
+   "weapon_id": "30-30-repeater",
+   "metric": "skullpiercer_headshot_damage_uncharged",
+   "previous_value": 86,
+   "new_value": 80,
+   "unit": "dmg",
+   "pct_change": -7.0,
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://bo3.gg/games/news/apex-legends-season-25-midseason-patch-legend-reworks-weapon-nerfs"
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-wc-12",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S22",
+   "date": "2024-09-17",
+   "weapon_id": "havoc",
+   "metric": "loot_ticks_chase_item",
+   "previous_value": "present",
+   "new_value": "removed",
+   "unit": "text",
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/space-hunt-event"
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-wc-16",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S17",
+   "date": "2023-06-20",
+   "weapon_id": "eva-8",
+   "metric": "overall",
+   "previous_value": "baseline",
+   "new_value": "adjusted (values not retrieved)",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.sportskeeda.com/esports/news-apex-legends-arsenal-all-weapon-changes-mid-season-update"
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:wc:009",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S25",
+   "date": "2025-06-24",
+   "weapon_id": "30-30-repeater",
+   "metric": "skullpiercer_headshot_damage_charged",
+   "previous_value": 130,
+   "new_value": 120,
+   "unit": "dmg",
+   "pct_change": -7.7,
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://bo3.gg/games/news/apex-legends-season-25-midseason-patch-legend-reworks-weapon-nerfs"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-006",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S18",
+   "date": "2023-08-08",
+   "weapon_id": "hemlok-burst-ar",
+   "metric": "boosted_loader_overload_ammo",
+   "new_value": 9,
+   "unit": "rounds",
+   "classification": "other",
+   "weapon_id_reported": "hemlok"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.sportskeeda.com/esports/apex-legends-season-18-weapon-changes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-wc-havoc-longbow-dmr",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S29",
+   "date": "2026-06-22",
+   "weapon_id": "longbow-dmr",
+   "metric": "havoc_hop_up_compatibility",
+   "previous_value": "compatible",
+   "new_value": "not compatible",
+   "unit": "text",
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/apex-legends-nerf-buff-season-29-axle-pathfinder-ballistic-seer"
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-wc-02",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S21",
+   "date": "2024-05-07",
+   "weapon_id": "wingman",
+   "metric": "loot_pool",
+   "previous_value": "care_package",
+   "new_value": "floor",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/upheaval-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-wc-hemlok-breach-intro",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S28",
+   "date": "2026-03-23",
+   "weapon_id": "hemlok-breach-elite",
+   "metric": "availability",
+   "previous_value": "not in game",
+   "new_value": "added as elite weapon (automatic silenced AR; secondary Breach Charge)",
+   "unit": "text",
+   "classification": "new"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/aftershock-event"
+ },
+ {
+  "row_id": "gapfill2-seasons-S30-S31:wc:car-accuracy-unquantified",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S31",
+   "date": "2026-12-09",
+   "weapon_id": "car-smg",
+   "metric": "hipfire_spread",
+   "previous_value": "baseline",
+   "new_value": "wider; magnitude not published",
+   "unit": "text",
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://jeu.video/article/apex-legends-patch-car-nemesis"
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-wc-light-ammo-stack",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S29",
+   "date": "2026-05-05",
+   "weapon_id": "light-ammo",
+   "metric": "stack_size",
+   "previous_value": 72,
+   "new_value": 60,
+   "unit": "count",
+   "pct_change": -16.7,
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://seasontimer.live/apex/patch-notes/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-wc-06",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S16",
+   "date": "2023-02-14",
+   "weapon_id": "shotgun-bolt",
+   "metric": "tier",
+   "new_value": "legendary tier added",
+   "unit": "text",
+   "classification": "new"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.gamespot.com/articles/apex-legends-season-16-patch-notes-buff-peacekeeper-and-mastiff-add-shiny-gold-shotgun-bolt/1100-6511419/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-009",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S18",
+   "date": "2023-08-08",
+   "weapon_id": "charge-rifle",
+   "metric": "ballistics",
+   "previous_value": "hitscan beam",
+   "new_value": "projectile",
+   "unit": "text",
+   "classification": "rework"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.videogamer.com/news/apex-legends-resurrection-season-18-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-wc-04",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S21",
+   "date": "2024-05-07",
+   "weapon_id": "charge-rifle",
+   "metric": "ads_recoil",
+   "previous_value": "unstable",
+   "new_value": "improved and stabilised",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/upheaval-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-030",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S20",
+   "date": "2024-02-13",
+   "weapon_id": "hemlok-burst-ar",
+   "metric": "body_damage",
+   "previous_value": 21,
+   "new_value": 20,
+   "unit": "dmg",
+   "pct_change": -4.8,
+   "classification": "nerf",
+   "weapon_id_reported": "hemlok"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://www.videogamer.com/news/apex-legends-season-20-patch-notes/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:wc:004",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S25",
+   "date": "2025-05-06",
+   "weapon_id": "bocek-compound-bow",
+   "metric": "damage_blue_tier",
+   "previous_value": 12,
+   "new_value": 10,
+   "unit": "dmg",
+   "pct_change": -16.7,
+   "classification": "nerf"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.destructoid.com/apex-legends-season-25-patch-notes-all-weapon-buffs-and-nerfs/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-012",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S19",
+   "date": "2023-10-31",
+   "weapon_id": "hemlok-burst-ar",
+   "metric": "body_damage",
+   "previous_value": 22,
+   "new_value": 21,
+   "unit": "dmg",
+   "pct_change": -4.5,
+   "classification": "nerf",
+   "weapon_id_reported": "hemlok"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dotesports.com/?p=1009513"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-014",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S19",
+   "date": "2023-10-31",
+   "weapon_id": "l-star",
+   "metric": "loot_pool",
+   "previous_value": "care_package",
+   "new_value": "floor",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/news/ignite-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-wc-hemlok-breach-mag",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S29",
+   "date": "2026-06-22",
+   "weapon_id": "hemlok-breach-elite",
+   "metric": "mag_lvl1",
+   "previous_value": 21,
+   "new_value": 20,
+   "unit": "rounds",
+   "pct_change": -4.8,
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://allthings.how/apex-legends-overclocked-split-2-patch-notes-season-29-mid-season-update/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:wc:002",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S24",
+   "date": "2025-03-25",
+   "weapon_id": "g7-scout",
+   "metric": "accelerator_hop_up",
+   "previous_value": "available",
+   "new_value": "removed",
+   "unit": "text",
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://vip-develop.dotesports.com/?p=1534994"
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-weapon_changes-011",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S13",
+   "date": "2022-05-10",
+   "weapon_id": "longbow-dmr",
+   "metric": "loot_pool",
+   "previous_value": "crafting",
+   "new_value": "floor",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.ea.com/en-gb/news/saviors-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-wc-prowler-burst-delay-revert",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S27",
+   "date": "2026-01-06",
+   "weapon_id": "prowler-burst-pdw",
+   "metric": "burst_delay",
+   "previous_value": "increased at S27 launch",
+   "new_value": "rolled back at 27.1",
+   "unit": "text",
+   "classification": "revert",
+   "developer_rationale": "Reversing launch-season burst delay increase."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dotesports.com/?p=1611403"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-034",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S20",
+   "weapon_id": "r-301-carbine",
+   "metric": "care_package_first_set",
+   "previous_value": "care package weapon",
+   "new_value": "seasonal gold weapon",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esports.gg/news/apex-legends/apex-season-20-patch-delivers-game-changing-bangalore-nerf/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-021",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S19",
+   "date": "2024-01-09",
+   "weapon_id": "volt-smg",
+   "metric": "crafting_rotation",
+   "previous_value": "in rotation",
+   "new_value": "removed",
+   "unit": "text",
+   "classification": "other",
+   "weapon_id_reported": "volt"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.si.com/esports/apex-legends/ignite-mid-season-19-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-010",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S18",
+   "date": "2023-08-08",
+   "weapon_id": "charge-rifle",
+   "metric": "pre_fire_laser",
+   "previous_value": "present",
+   "new_value": "removed",
+   "unit": "text",
+   "classification": "rework"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.videogamer.com/news/apex-legends-resurrection-season-18-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-wc-07",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S22",
+   "date": "2024-08-06",
+   "weapon_id": "eva-8",
+   "metric": "loot_pool",
+   "previous_value": "care_package",
+   "new_value": "floor (per EA snippet) / care_package (per summary)",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/shockwave-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-wc-mozambique-handling",
+  "dataset": "weapon_changes",
+  "claim": {
+   "season_id": "S29",
+   "date": "2026-06-22",
+   "weapon_id": "mozambique",
+   "metric": "handling_speed",
+   "new_value": "small increase (value not retrieved)",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://allthings.how/apex-legends-overclocked-split-2-patch-notes-season-29-mid-season-update/"
+ }
+]

@@ -1,0 +1,377 @@
+[
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:010",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "revenant",
+   "ability": "upgrade",
+   "ability_name": "Tactical Cooldown perk",
+   "metric": "shadow_pounce_cooldown_reduction",
+   "previous_value": 25,
+   "new_value": 20,
+   "unit": "s",
+   "classification": "buff"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://apexlegends.fandom.com/wiki/File:RevenantConcept1.jpg"
+ },
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:011",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "revenant",
+   "season_id": "S23",
+   "date": "2024-11-05",
+   "ability": "ultimate",
+   "ability_name": "Forged Shadows",
+   "metric": "shield_regeneration",
+   "previous_value": "instant refresh",
+   "new_value": "regenerates up to 50 HP after 3 s delay",
+   "unit": "text",
+   "classification": "nerf"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/apex-legends-season-23-patch-notes-gibraltar-newcastle-buffs-and-more"
+ },
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:015",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "revenant",
+   "season_id": "S31",
+   "date": "2026-11-03",
+   "ability": "tactical",
+   "ability_name": "Silence",
+   "metric": "status_in_s31_notes",
+   "previous_value": "removed in S18",
+   "new_value": "listed as buffed in Cipher",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://noping.com/blog/apex-legends-season-31-crypto-lifeline-revenant"
+ },
+ {
+  "row_id": "gap-legend-balance-top-picked:lc:005",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "pathfinder",
+   "season_id": "S25",
+   "ability": "tactical",
+   "ability_name": "Grappling Hook",
+   "metric": "cooldown_range",
+   "previous_value": "10-35 (distance-based)",
+   "new_value": "15-30 (variable, restored)",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://esports.gg/news/apex-legends/justice-pathfinder-is-getting-a-buff-in-apex-season-25"
+ },
+ {
+  "row_id": "gap-s31-cipher-state-legend_changes-014",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "revenant",
+   "season_id": "S31",
+   "date": "2026-11-03",
+   "ability": "upgrade",
+   "ability_name": "Upgrade effects (extend ultimate per knock; silence nearby after Shadow Pounce; refresh on marked enemy)",
+   "metric": "upgrade_effects",
+   "new_value": "as described",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://gameriv.com/apex-legends-season-31-designer-notes-reveal-crypto-rework-akimbo-wingman-and-strongholds/"
+ },
+ {
+  "row_id": "legends-01-bloodhound-chg-009",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "bloodhound",
+   "season_id": "S30",
+   "date": "2026-08-04",
+   "ability": "general",
+   "ability_name": "White Ravens",
+   "metric": "activation_method / travel_distance",
+   "new_value": "activate by glancing; ~400 m toward nearest enemy",
+   "unit": "text",
+   "classification": "new"
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": "https://games.gg/apex-legends/guides/apex-legends-bloodhound-rework-all-changes-explained/"
+ },
+ {
+  "row_id": "legends-01-bloodhound-chg-011",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "gibraltar",
+   "season_id": "S09",
+   "date": "2021-11-02",
+   "ability": "class",
+   "ability_name": "Class",
+   "metric": "class",
+   "previous_value": "Defensive",
+   "new_value": "Support",
+   "unit": "text",
+   "classification": "rework"
+  },
+  "recorded_status": "RECALL_UNVERIFIED",
+  "recorded_source_url": null
+ },
+ {
+  "row_id": "legends-01-bloodhound-chg-012",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "lifeline",
+   "season_id": "S09",
+   "date": "2021-11-02",
+   "ability": "class",
+   "ability_name": "Class",
+   "metric": "class",
+   "previous_value": "Support",
+   "new_value": "Support",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "RECALL_UNVERIFIED",
+  "recorded_source_url": null
+ },
+ {
+  "row_id": "legends-01-bloodhound-chg-013",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "pathfinder",
+   "season_id": "S09",
+   "date": "2021-11-02",
+   "ability": "class",
+   "ability_name": "Class",
+   "metric": "class",
+   "previous_value": "Recon",
+   "new_value": "Recon",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "RECALL_UNVERIFIED",
+  "recorded_source_url": null
+ },
+ {
+  "row_id": "legends-03-crypto:chg:051",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "revenant",
+   "ability": "tactical",
+   "ability_name": "Silence",
+   "metric": "duration",
+   "previous_value": 10,
+   "new_value": 8,
+   "unit": "s",
+   "classification": "nerf"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.ea.com/ea-studios/motive/news/resurrection-patch-notes"
+ },
+ {
+  "row_id": "legends-03-crypto:chg:058",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "crypto",
+   "season_id": "S31",
+   "ability": "upgrade",
+   "ability_name": "Unknown base-kit element",
+   "metric": "removed_from_base_kit",
+   "previous_value": "present",
+   "new_value": "removed",
+   "unit": "text",
+   "classification": "removal"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://forums.ea.com/discussions/apex-legends-feedback-en/crypto-changes--early-thoughts--feedback/13849181"
+ },
+ {
+  "row_id": "legends-04-fuse:chg:fuse:s08-launch",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "fuse",
+   "season_id": "S08",
+   "date": "2021-02-02",
+   "ability": "general",
+   "ability_name": "Fuse",
+   "metric": "release",
+   "new_value": "released",
+   "classification": "new"
+  },
+  "recorded_status": "RECALL_UNVERIFIED",
+  "recorded_source_url": "https://ea.com/games/apex-legends/news/season-8-patch-notes"
+ },
+ {
+  "row_id": "legends-05-newcastle-legend_changes-020",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "newcastle",
+   "date": "2026-01-06",
+   "ability": "passive",
+   "ability_name": "Retrieve the Wounded",
+   "metric": "movement_speed_penalty_while_reviving",
+   "previous_value": 25,
+   "new_value": 75,
+   "unit": "%",
+   "classification": "buff"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://apexlegends.fandom.com/wiki/Newcastle"
+ },
+ {
+  "row_id": "legends-05-newcastle-legend_changes-035",
+  "dataset": "legend_changes",
+  "claim": {
+   "legend_id": "catalyst",
+   "season_id": "S15",
+   "date": "2022-11-01",
+   "ability": "general",
+   "ability_name": "Catalyst",
+   "metric": "release",
+   "new_value": "new legend",
+   "unit": "text",
+   "classification": "new"
+  },
+  "recorded_status": "RECALL_UNVERIFIED",
+  "recorded_source_url": null
+ },
+ {
+  "row_id": "gameplay-systems-1-001",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "system": "other",
+   "season_id": "S31",
+   "date": "2026-11-03",
+   "description": "Season 31 'Cipher' is the current season; launched 2026-11-03 per EA patch-notes page and Designer's Notes (URL slug 31-0). Season number cross-checked against EA slug.",
+   "new_value": "Season 31 Cipher"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/apex-legends/news/cipher-patch-notes"
+ },
+ {
+  "row_id": "gameplay-systems-1-007",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "system": "evo",
+   "season_id": "S05",
+   "description": "Evolving ('Evo') body shield introduced in the Season 5-era (mid-2020) as a damage-dealt-driven upgradeable armour alongside floor armour.",
+   "new_value": "evo armour introduced"
+  },
+  "recorded_status": "RECALL_UNVERIFIED",
+  "recorded_source_url": null
+ },
+ {
+  "row_id": "gameplay-systems-2-004",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "system": "other",
+   "season_id": "S31",
+   "date": "2026-11-03",
+   "description": "Legend Banning introduced for Diamond+ ranked matches (also new Ranked UI tab, squad/lobby tier display, RP in kill feed). Recorded here for context; owned by ranked/matchmaking agents.",
+   "previous_value": "no legend bans",
+   "new_value": "bans in Diamond+"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/apex-legends/news/cipher-patch-notes"
+ },
+ {
+  "row_id": "gap-gameplay-armor-ttk-004",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "system": "armor",
+   "season_id": "S06",
+   "date": "2020-08-18",
+   "description": "Reported damage thresholds per armor tier in S6 patch notes (possibly Evo upgrade thresholds).",
+   "new_value": "50 / 125 / 250 / 500"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.gamesradar.com/uk/apex-legends-season-6-patch-notes"
+ },
+ {
+  "row_id": "gap-gameplay-armor-ttk-011",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "system": "aim_assist",
+   "season_id": "S22",
+   "date": "2024-08-06",
+   "description": "Controller aim assist strength reduced about 25% for controller players in PC lobbies.",
+   "previous_value": "100% (pre-S22)",
+   "new_value": "~75% (-25%)"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://www.pcgamesn.com/apex-legends/aim-assist-nerf-season-22"
+ },
+ {
+  "row_id": "gap-gameplay-armor-ttk-019",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "system": "ring",
+   "season_id": "S18",
+   "date": "2023-08-08",
+   "description": "Ring 2 damage per tick increased.",
+   "previous_value": 3,
+   "new_value": 4
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/en-au/news/resurrection-patch-notes"
+ },
+ {
+  "row_id": "gap-gameplay-armor-ttk-026",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "system": "armor",
+   "season_id": "S24",
+   "date": "2025-02-11",
+   "description": "Maximum armor reachable via leveling lowered: Evo armor capped at Level 3 (100 shields); red-tier (125) no longer reached by leveling.",
+   "previous_value": 125,
+   "new_value": 100
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/takeover-patch-notes"
+ },
+ {
+  "row_id": "gap-gameplay-armor-ttk-032",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "system": "ttk",
+   "season_id": "S24",
+   "date": "2025-02-11",
+   "description": "Community backlash to the combined S24 TTK / armor / helmet changes.",
+   "new_value": "revert requested, not confirmed"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://sportskeeda.com/esports/the-community-deserves-better-apex-legends-players-want-new-ttk-changes-reverted"
+ },
+ {
+  "row_id": "gap-gameplay-armor-ttk-038",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "system": "healing",
+   "season_id": "S29",
+   "date": "2026-05-05",
+   "description": "Chain Healing: another healing item can be queued to start automatically after the current one finishes (setting Single by default, Auto option).",
+   "previous_value": "one item per use",
+   "new_value": "queueable / auto repeat"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/overclocked-patch-notes"
+ },
+ {
+  "row_id": "gap-s31-cipher-state-gameplay_changes-001",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "system": "other",
+   "season_id": "S31",
+   "date": "2026-11-03",
+   "description": "Strongholds introduced as an evolution of Care Packages: high-tier, loud, capturable loot vaults; capture progress shared globally and cannot decay; deploy cover on landing; can crush players/objects; opening alerts nearby players; rewards include Care Package weapons, gold guns, corrupted attachments, EVO.",
+   "previous_value": "Care Packages only",
+   "new_value": "Strongholds + Care Packages"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://gladiatorboost.com/news/apex-legends-season-31-crypto-akimbo-wingman-strongholds/"
+ }
+]

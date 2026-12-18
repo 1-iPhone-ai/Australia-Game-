@@ -1,0 +1,597 @@
+[
+ {
+  "row_id": "gapfill2-technical-039",
+  "dataset": "technical_changes",
+  "claim": {
+   "season_id": "S30",
+   "category": "input",
+   "description": "Console crossplay opt-out was used in the Season 30 crossplay matchmaking test (console players could opt out by disabling cross-play) - an input/platform-pool lever distinct from input-based matchmaking.",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "EA Game Info Hub",
+   "metric": "console_optout_for_test",
+   "value": true,
+   "unit": "text"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends-latest-update-061026/13776544"
+ },
+ {
+  "row_id": "gapfill2-technical-029",
+  "dataset": "technical_changes",
+  "claim": {
+   "season_id": "S30",
+   "category": "input",
+   "description": "Post-July-2026 anti-cheat/aim-assist change produced minor aim-assist behaviour differences, especially at long range; EA data says ~2-4% reduction in controller accuracy, partly attributed to blocking exploit users. Players call it a nerf to legitimate controller users.",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "EA Game Info Hub: 'Anti-cheat and aim assist update' (via GameRiv/AltChar)",
+   "metric": "controller_accuracy_change",
+   "value": -3,
+   "unit": "pct_points"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://gameriv.com/apex-legends-controller-aim-assist-nerfed-as-accuracy-drops-2-4/"
+ },
+ {
+  "row_id": "gapfill2-technical-031",
+  "dataset": "technical_changes",
+  "claim": {
+   "season_id": "S22",
+   "date": "2024-10-31",
+   "category": "anticheat",
+   "description": "EA reported (ComputerBase paraphrase) roughly six million accounts banned for cheating to date, with 100,000+ more banned monthly on average, alongside the Linux block.",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "EA (via ComputerBase)",
+   "metric": "accounts_banned_cumulative",
+   "value": 6000000,
+   "unit": "count"
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": "https://www.computerbase.de/news/gaming/wegen-cheatern-apex-legends-fliegt-vom-steam-deck-und-dem-linux-desktop.90156/about:blank"
+ },
+ {
+  "row_id": "gapfill2-technical-009",
+  "dataset": "technical_changes",
+  "claim": {
+   "season_id": "S30",
+   "date": "2026-08-04",
+   "category": "platform",
+   "description": "Nintendo Switch 1 support ended: EA announced on 2026-01-30 that Apex Legends service on Switch 1 ends 2026-08-04 (the start of Season 30); Season 29 is the last update Switch 1 receives.",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "EA 'Update on Nintendo Switch support' (official)",
+   "metric": "switch1_service_end",
+   "value": "2026-08-04",
+   "unit": "text",
+   "corrects_row_id": "technical-evolution-010"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/update-on-nintendo-switch-support"
+ },
+ {
+  "row_id": "gapfill2-technical-026",
+  "dataset": "technical_changes",
+  "claim": {
+   "category": "anticheat",
+   "description": "Apex Legends 'Rookie rank' exploit: anti-cheat team identified root cause and deployed a fix to prevent further abuse; details of exploit not retrieved.",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "EA Apex Legends Game Info Hub: 'An update from the anti-cheat team' (slug 11042026)",
+   "metric": "rookie_rank_exploit_fix",
+   "value": "fix deployed",
+   "unit": "text"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/an-update-from-the-anti-cheat-team---11042026/13850748"
+ },
+ {
+  "row_id": "gapfill2-technical-015",
+  "dataset": "technical_changes",
+  "claim": {
+   "season_id": "S18",
+   "date": "2023-10-26",
+   "category": "crossprogression",
+   "description": "Cross-progression announced by EA on 2023-10-26 (just before Season 19 Ignite started 2023-10-31) and phased in over time: players were prompted in-game to migrate, others auto-migrated later; progress is tied to the EA account.",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "EA Apex Legends cross-progression news page",
+   "metric": "cross_progression_announcement",
+   "value": "2023-10-26",
+   "unit": "text",
+   "corrects_row_id": "technical-evolution-008"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/apex-legends/news/cross-progression"
+ },
+ {
+  "row_id": "gapfill2-technical-014",
+  "dataset": "technical_changes",
+  "claim": {
+   "season_id": "S16",
+   "date": "2023-05-01",
+   "category": "platform",
+   "description": "Apex Legends Mobile lifespan: about 11.5 months from launch (2022-05-17) to end of service (2023-05-01) = ~349 days.",
+   "verified_or_reported": "verified_engineering",
+   "metric": "mobile_lifespan_days",
+   "value": 349,
+   "unit": "count"
+  },
+  "recorded_status": "CALCULATED",
+  "recorded_source_url": "https://gematsu.com/2023/01/apex-legends-mobile-to-end-service-on-may-1"
+ },
+ {
+  "row_id": "gapfill2-technical-033",
+  "dataset": "technical_changes",
+  "claim": {
+   "season_id": "S20",
+   "category": "anticheat",
+   "description": "Respawn's first response (~48 hours after) acknowledged 'a few' pro accounts were hacked and said the pause was the best way to address game and player security; criticised by PC Gamer as saying 'basically nothing' about the access gained. A follow-up said no changes were anticipated for the Split 1",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "Respawn / ALGS statements",
+   "metric": "respawn_statement_lag",
+   "value": 48,
+   "unit": "count"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/respawn-release-statement-following-viral-apex-legends-hack"
+ },
+ {
+  "row_id": "gapfill2-technical-001",
+  "dataset": "technical_changes",
+  "claim": {
+   "season_id": "S06",
+   "date": "2020-10-06",
+   "category": "crossplay",
+   "description": "Cross-play (PS4, Xbox One, PC via Origin and Steam) entered beta with the Season 6 'Aftermarket' event in October 2020 - not Season 14. EA's Season 6 Aftermarket announcement describes the long-requested cross-play as 'now in beta release'; a Dexerto excerpt cites an Oct 1 2020 tweet putting the eve",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "EA / Respawn Season 6 Aftermarket event announcement",
+   "metric": "crossplay_beta_start",
+   "corrects_row_id": "technical-evolution-007"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://ea.com/games/apex-legends/news/season-6-aftermarket-event"
+ },
+ {
+  "row_id": "gapfill2-technical-010",
+  "dataset": "technical_changes",
+  "claim": {
+   "season_id": "S27",
+   "date": "2026-01-30",
+   "category": "platform",
+   "description": "Switch 1 end-of-support announcement date: 2026-01-30 (during Season 27 Amped).",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "EA / Respawn",
+   "metric": "switch1_end_announcement",
+   "value": "2026-01-30",
+   "unit": "text"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://www.gematsu.com/2026/01/apex-legends-for-switch-to-end-service-on-august-4"
+ },
+ {
+  "row_id": "gapfill2-technical-011",
+  "dataset": "technical_changes",
+  "claim": {
+   "season_id": "S26",
+   "category": "platform",
+   "description": "A Switch 2 version launched in August 2025 and continues to operate alongside PS5/PS4/Xbox/PC; progress and purchases carry via EA account, but currency bought/earned on Nintendo consoles stays separate.",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "EA (via search summary of Switch support update)",
+   "metric": "switch2_launch_month",
+   "value": "2025-08",
+   "unit": "text"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/apex-legends/news/update-on-nintendo-switch-support"
+ },
+ {
+  "row_id": "gapfill2-technical-021",
+  "dataset": "technical_changes",
+  "claim": {
+   "category": "netcode",
+   "description": "Respawn said some of the most serious code:net bugs may have more to do with its supporting services than the core netcode, which may need investigation (deep dive).",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "Respawn deep dive (via Dot Esports / search summary)"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/respawn-addresses-netcode-servers-not-upgrading-apex-tick-rate-soon"
+ },
+ {
+  "row_id": "gapfill2-technical-003",
+  "dataset": "technical_changes",
+  "claim": {
+   "category": "crossplay",
+   "description": "Cross-play announced together with the Steam release and the Switch port (PC Gamer: 'Apex Legends is coming to Steam, getting crossplay'), covering Origin, Steam, Xbox One, PS4 and then-future Switch. At the Oct 2020 beta only PS4, Xbox One, Origin and Steam were included because Switch had not laun",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "Respawn (via PC Gamer report)",
+   "metric": "crossplay_platform_scope",
+   "value": "PS4,XB1,PC(Origin,Steam); Switch later",
+   "unit": "text"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://pcgamer.com/apex-legends-is-coming-to-steam-getting-crossplay"
+ },
+ {
+  "row_id": "gapfill2-technical-020",
+  "dataset": "technical_changes",
+  "claim": {
+   "season_id": "S09",
+   "category": "netcode",
+   "description": "Deep dive announced a unique Server ID (SID) and an in-game performance metrics menu planned for the following season (Legacy, Season 9, began 2021-05-04), letting players report the exact server in problem reports; Respawn also moved to real-time alerting alongside weekly server reports, claiming i",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "Respawn deep dive (via Dot Esports)",
+   "metric": "server_id_metrics_menu_planned_season",
+   "value": "S09",
+   "unit": "text",
+   "corrects_row_id": "technical-evolution-003"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/respawn-addresses-netcode-servers-not-upgrading-apex-tick-rate-soon"
+ },
+ {
+  "row_id": "gapfill2-technical-013",
+  "dataset": "technical_changes",
+  "claim": {
+   "season_id": "S15",
+   "date": "2023-01-31",
+   "category": "platform",
+   "description": "Apex Legends Mobile shutdown: announced 2023-01-31 (90 days notice), service ended 2023-05-01; real-money store closed and app removed from stores. Respawn said the content pipeline fell short on quality, quantity and cadence; PC/console unaffected. Battlefield Mobile also cancelled.",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "Respawn / EA statement (via press)",
+   "metric": "mobile_end_of_service",
+   "value": "2023-05-01",
+   "unit": "text"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://gematsu.com/2023/01/apex-legends-mobile-to-end-service-on-may-1"
+ },
+ {
+  "row_id": "gapfill2-technical-002",
+  "dataset": "technical_changes",
+  "claim": {
+   "season_id": "S14",
+   "date": "2022-08-09",
+   "category": "crossplay",
+   "description": "CORRECTION: the existing row placing cross-play introduction at Season 14 Hunted (2022) is contradicted by retrieved evidence. A Season 14 search found only the 9 Aug 2022 season launch and no Season 14 crossplay announcement; the crossplay announcement/beta predates it by about two years.",
+   "verified_or_reported": "verified_engineering",
+   "metric": "crossplay_intro_season",
+   "value": "S06 (beta) not S14",
+   "unit": "text",
+   "corrects_row_id": "technical-evolution-007"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://ea.com/games/apex-legends/news/season-6-aftermarket-event"
+ },
+ {
+  "row_id": "gapfill2-technical-016",
+  "dataset": "technical_changes",
+  "claim": {
+   "season_id": "S18",
+   "date": "2023-10-26",
+   "category": "crossprogression",
+   "description": "Cross-progression rules: a 'primary platform' (highest level reached across platforms) is chosen; only the primary platform's stats carry over (other platforms' stats become inaccessible); Apex Coins from PC/Xbox/PlayStation merge into one wallet while Nintendo Switch coins stay separate; no refunds",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "EA Apex Legends cross-progression news page",
+   "metric": "cross_progression_primary_platform_rule",
+   "value": "highest level wins; stats of others lost",
+   "unit": "text"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/apex-legends/news/cross-progression"
+ },
+ {
+  "row_id": "gapfill2-technical-030",
+  "dataset": "technical_changes",
+  "claim": {
+   "season_id": "S22",
+   "date": "2024-10-31",
+   "category": "anticheat",
+   "description": "Apex Legends blocked Linux (including Steam Deck/SteamOS) on 2024-10-31 for anti-cheat reasons: EA called Linux 'a path for a variety of impactful exploits and cheats' and said it could not distinguish a real Steam Deck from a cheat claiming to be one. Players could still use Windows on Steam Deck.",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "EA 'Dev team update: Linux & anti-cheat' (official forum)",
+   "metric": "linux_block",
+   "value": "blocked",
+   "unit": "text"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://pcgamer.com/games/battle-royale/apex-legends-ditches-steam-deck-support-ea-says-linux-is-a-path-for-a-variety-of-impactful-exploits-and-cheats"
+ },
+ {
+  "row_id": "gapfill2-technical-025",
+  "dataset": "technical_changes",
+  "claim": {
+   "season_id": "S30",
+   "category": "anticheat",
+   "description": "EA anti-cheat team update after the Javelin move: 265,550 cheating attempts 'prevented before they could impact gameplay' in the first week (EA self-reported metric; method/definition not retrieved).",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "EA Apex Legends Game Info Hub: 'An update from the anti-cheat team' (slug 081026)",
+   "metric": "javelin_first_week_attempts_prevented",
+   "value": 265550,
+   "unit": "count"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/an-update-from-the-anti-cheat-team---081026/13782733"
+ },
+ {
+  "row_id": "gapfill2-technical-012",
+  "dataset": "technical_changes",
+  "claim": {
+   "season_id": "S13",
+   "date": "2022-05-17",
+   "category": "platform",
+   "description": "Apex Legends Mobile launched 2022-05-17 on iOS and Android (Season 13 Saviors window).",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "Respawn / EA",
+   "metric": "mobile_launch",
+   "value": "2022-05-17",
+   "unit": "text",
+   "corrects_row_id": "technical-evolution-013"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://gematsu.com/2023/01/apex-legends-mobile-to-end-service-on-may-1"
+ },
+ {
+  "row_id": "gapfill2-technical-024",
+  "dataset": "technical_changes",
+  "claim": {
+   "season_id": "S30",
+   "date": "2026-09-29",
+   "category": "anticheat",
+   "description": "Apex Legends PC anti-cheat switched to EA Javelin Anticheat effective 2026-09-29 (Season 30).",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "EA Javelin anticheat announcement",
+   "metric": "javelin_effective_date",
+   "value": "2026-09-29",
+   "unit": "text"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/javelin-anticheat-announcement"
+ },
+ {
+  "row_id": "gapfill2-technical-023",
+  "dataset": "technical_changes",
+  "claim": {
+   "season_id": "S30",
+   "category": "anticheat",
+   "description": "Easy Anti-Cheat (kernel-level, described by EA as such) was the PC anti-cheat before the September 2026 move to EA Javelin Anticheat.",
+   "verified_or_reported": "verified_engineering",
+   "developer_source": "EA Javelin anticheat announcement",
+   "metric": "pc_anticheat_before_javelin",
+   "value": "Easy Anti-Cheat",
+   "unit": "text",
+   "corrects_row_id": "technical-evolution-014"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/javelin-anticheat-announcement"
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:abil:011",
+  "dataset": "legend_abilities",
+  "claim": {
+   "season_id": "S15",
+   "legend_id": "catalyst",
+   "ability_slot": "tactical",
+   "ability_name": "Piercing Spikes",
+   "description": "Raises a permeable ferrofluid wall; enemies walking through are slowed and blinded.",
+   "valid_from_season_id": "S15"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://help.ea.com/articles/apex-legends/abilities"
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:abil:009",
+  "dataset": "legend_abilities",
+  "claim": {
+   "season_id": "S25",
+   "date": "2025-05-06",
+   "legend_id": "sparrow",
+   "ability_slot": "tactical",
+   "description": "Reported by Sportskeeda to detect enemies behind you when retreating; name and numbers not retrieved.",
+   "valid_from_season_id": "S25"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.sportskeeda.com/esports/apex-legends-sparrow-guide-all-abilities-use"
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:abil:004",
+  "dataset": "legend_abilities",
+  "claim": {
+   "season_id": "S29",
+   "date": "2026-05-05",
+   "legend_id": "axle",
+   "ability_slot": "passive",
+   "ability_name": "Drift",
+   "description": "Increased lateral control and faster acceleration while sliding. (A pre-release designer note also mentioned tracking bonuses; shipped status unverified.)",
+   "valid_from_season_id": "S29"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/news/apex-legends-s29-meet-axle"
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:abil:007",
+  "dataset": "legend_abilities",
+  "claim": {
+   "season_id": "S25",
+   "date": "2025-05-06",
+   "legend_id": "sparrow",
+   "ability_slot": "passive",
+   "ability_name": "Double Jump",
+   "description": "Press jump while airborne to jump again; esports.gg adds wall-running and a boost while using the Bocek.",
+   "valid_from_season_id": "S25"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/introducing-sparrow"
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:abil:005",
+  "dataset": "legend_abilities",
+  "claim": {
+   "season_id": "S29",
+   "date": "2026-05-05",
+   "legend_id": "axle",
+   "ability_slot": "tactical",
+   "ability_name": "Nitro Gate",
+   "description": "Deploys a speed gate that sends users into a boosted slide; team-agnostic (affects friendly and enemy alike) but only Axle gains extra slide control.",
+   "valid_from_season_id": "S29"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/news/apex-legends-s29-meet-axle"
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:abil:010",
+  "dataset": "legend_abilities",
+  "claim": {
+   "season_id": "S29",
+   "date": "2026-06-01",
+   "legend_id": "ballistic",
+   "ability_slot": "tactical",
+   "ability_name": "Whistler",
+   "description": "Projectile tactical. Originally overheated the target's gun. June 2026 (S29 midseason) rework: no overheat; now silences and slows on hit, with a longer cooldown (numbers not retrieved).",
+   "valid_from_season_id": "S17"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://gamespot.com/articles/apex-legends-ballistic-abilities-lore-and-everything-we-know/1100-6513514/"
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:abil:002",
+  "dataset": "legend_abilities",
+  "claim": {
+   "season_id": "S31",
+   "date": "2026-12-10",
+   "legend_id": "crypto",
+   "ability_slot": "ultimate",
+   "ability_name": "Drone EMP",
+   "description": "S31 rework: EMP can be fired without piloting the drone; damage to shields is variable (scaling details not retrieved). Dec 10 2026 hotfix cut full-shield damage to 50.",
+   "valid_from_season_id": "S31"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://games.gg/apex-legends/guides/apex-legends-crypto-rework-guide-drone-emp-upgrades/"
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:abil:006",
+  "dataset": "legend_abilities",
+  "claim": {
+   "season_id": "S29",
+   "date": "2026-05-05",
+   "legend_id": "axle",
+   "ability_slot": "ultimate",
+   "ability_name": "Kickstart",
+   "description": "Enemy-seeking drone that displaces targets on impact; victims are revealed while airborne, take explosive damage and are briefly stunned. Midseason (June 2026) change gives victims some influence over where they are tossed.",
+   "valid_from_season_id": "S29"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/news/apex-legends-s29-meet-axle"
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:stat:033",
+  "dataset": "legend_stats",
+  "claim": {
+   "legend_id": "rampart",
+   "ability_slot": "tactical",
+   "metric": "cooldown",
+   "value": 25,
+   "unit": "s"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.fandom.com/wiki/Ability"
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:stat:024",
+  "dataset": "legend_stats",
+  "claim": {
+   "season_id": "S30",
+   "date": "2026-10-01",
+   "legend_id": "axle",
+   "ability_slot": "ultimate",
+   "metric": "seeker_chase_time",
+   "value": 8,
+   "unit": "s",
+   "valid_from_season_id": "S30"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://bloxodes.com/articles/apex-legends-season-31-cipher-whats-new"
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:stat:037",
+  "dataset": "legend_stats",
+  "claim": {
+   "legend_id": "gibraltar",
+   "ability_slot": "tactical",
+   "metric": "cooldown_min_2021",
+   "value": 15,
+   "unit": "s"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.dexerto.com/apex-legends/apex-legends-abilities-guide-how-long-each-legend-charge-their-three-abilities-384798"
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:stat:036",
+  "dataset": "legend_stats",
+  "claim": {
+   "legend_id": "wraith",
+   "ability_slot": "tactical",
+   "metric": "cooldown_min_2021",
+   "value": 15,
+   "unit": "s"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.dexerto.com/apex-legends/apex-legends-abilities-guide-how-long-each-legend-charge-their-three-abilities-384798"
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:stat:018",
+  "dataset": "legend_stats",
+  "claim": {
+   "season_id": "S31",
+   "date": "2026-11-03",
+   "legend_id": "lifeline",
+   "ability_slot": "tactical",
+   "metric": "cooldown",
+   "value": 15,
+   "unit": "s",
+   "valid_from_season_id": "S31"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://bloxodes.com/articles/apex-legends-season-31-cipher-whats-new"
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:stat:034",
+  "dataset": "legend_stats",
+  "claim": {
+   "legend_id": "mirage",
+   "ability_slot": "tactical",
+   "metric": "cooldown_min_2021",
+   "value": 15,
+   "unit": "s"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.dexerto.com/apex-legends/apex-legends-abilities-guide-how-long-each-legend-charge-their-three-abilities-384798"
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:stat:023",
+  "dataset": "legend_stats",
+  "claim": {
+   "season_id": "S29",
+   "legend_id": "axle",
+   "ability_slot": "ultimate",
+   "metric": "seeker_chase_time",
+   "value": 10,
+   "unit": "s",
+   "valid_from_season_id": "S29",
+   "valid_to_season_id": "S30"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://bloxodes.com/articles/apex-legends-season-31-cipher-whats-new"
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:stat:016",
+  "dataset": "legend_stats",
+  "claim": {
+   "season_id": "S31",
+   "date": "2026-11-03",
+   "legend_id": "revenant",
+   "ability_slot": "ultimate",
+   "metric": "cooldown",
+   "value": 150,
+   "unit": "s",
+   "valid_from_season_id": "S31"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://bloxodes.com/articles/apex-legends-season-31-cipher-whats-new"
+ }
+]

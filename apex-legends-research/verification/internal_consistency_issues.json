@@ -1,0 +1,52 @@
+[
+ [
+  "patch date outside its season window",
+  "Ignite midseason",
+  "2023-09-12",
+  "S19",
+  "2023-10-31",
+  "2024-02-12"
+ ],
+ [
+  "patch date outside its season window",
+  "June 20 PC Client Update",
+  "2019-06-20",
+  "S01",
+  "2019-03-19",
+  "2019-06-18"
+ ],
+ [
+  "patch date outside its season window",
+  "New Updates Coming with Apex Legends: Takeover (pre-season announcement)",
+  "2025-02-10",
+  "S24",
+  "2025-02-11",
+  "2025-05-06"
+ ],
+ [
+  "damage/health-like metric direction vs classification",
+  "mad-maggie",
+  "fire_damage_taken",
+  "100",
+  "50",
+  "buff",
+  "gap-legend-balance-top-picked:lc:035"
+ ],
+ [
+  "damage/health-like metric direction vs classification",
+  "charge-rifle",
+  "selectfire_damage_penalty_pct",
+  "40",
+  "25",
+  "buff",
+  "gap-weapons-other-wc-005"
+ ],
+ [
+  "season gap/overlap",
+  "S01",
+  "2019-06-18",
+  "S02",
+  "2019-07-02",
+  "14"
+ ]
+]

@@ -1,0 +1,236 @@
+[
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:001",
+  "dataset": "weapon_stats",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://metabot.gg/en/apex-legends/weapons/r-301",
+  "independent_of_original_source": false,
+  "note": "MetaBot (S31) lists 15 body; same source as recorded. Older EA forum S9 post lists 14. No official S31 patch note found."
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:007",
+  "dataset": "weapon_stats",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://forums.ea.com/discussions/apex-legends-feedback-en/apex-legends-r-301-carbine-stats-season-9-damage-handling-and-more/8498396",
+  "independent_of_original_source": true,
+  "note": "EA forum S9 and Gfinity list base mag 18; MetaBot (S31) lists 21. Sources conflict by season; claim has no season."
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:014",
+  "dataset": "weapon_stats",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Searched Flatline rate of fire; no source with 10 rps/600 RPM retrieved."
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:022",
+  "dataset": "weapon_stats",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dotesports.com/apex-legends/news/apex-legends-weapon-damage-stats-list",
+  "independent_of_original_source": true,
+  "note": "Dotesports (stats as of S25) lists HAVOC base mag 18; esports.gg S18 lists 24 base mag variant. No S31 source found."
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:043",
+  "dataset": "weapon_stats",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://upcomer.com/how-to-use-the-nemesis-in-apex-legends-tips-stats-and-more/",
+  "independent_of_original_source": true,
+  "note": "Upcomer and esports.gg S18 list Nemesis 17 body; value consistent but no S31-dated independent source."
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:062",
+  "dataset": "weapon_stats",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.dexerto.com/wikis/apex-legends/weapons/smg/prowler-burst-pdw/",
+  "independent_of_original_source": false,
+  "note": "Dexerto (Apr 2026) lists 14 body; Dotesports S25 lists 16 body. Conflict between sources; Dexerto is recorded source."
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:069",
+  "dataset": "weapon_stats",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://apexlegends.wiki.gg/wiki/Alternator",
+  "independent_of_original_source": true,
+  "note": "wiki.gg and EA forum state Alternator fires 10 shots/s; Gfinity 600 RPM. Source states no season."
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:080",
+  "dataset": "weapon_stats",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.dexerto.com/wikis/apex-legends/weapons/smg/volt-smg/",
+  "independent_of_original_source": false,
+  "note": "Dexerto (Apr 2026) lists Volt 15 body (recorded source). Liquipedia differs on head/mag but body not retrieved."
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:088",
+  "dataset": "weapon_stats",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dotesports.com/apex-legends/news/apex-legends-weapon-damage-stats-list",
+  "independent_of_original_source": true,
+  "note": "Dotesports S25 lists CAR 14 body/18 head; Liquipedia lists 20 head. Sources conflict; no S31 source."
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:105",
+  "dataset": "weapon_stats",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dotesports.com/apex-legends/news/apex-legends-weapon-damage-stats-list",
+  "independent_of_original_source": false,
+  "note": "Dotesports S25 lists Spitfire 35 mag (recorded source); Liquipedia lists 55 mag. Conflict, no independent confirm."
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:115",
+  "dataset": "weapon_stats",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dotesports.com/apex-legends/news/apex-legends-weapon-damage-stats-list",
+  "independent_of_original_source": false,
+  "note": "Dotesports S25 lists Rampage 30 body, 28 mag; only the recorded source retrieved."
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:ws:123",
+  "dataset": "weapon_stats",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dotesports.com/apex-legends/news/apex-legends-weapon-damage-stats-list",
+  "independent_of_original_source": true,
+  "note": "Dotesports (stats as of S25) lists Devotion 16 body / 20 head; independent of wiki.gg recorded source."
+ },
+ {
+  "row_id": "gap-weapons-other-ws-006",
+  "dataset": "weapon_stats",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dotesports.com/apex-legends/news/apex-legends-weapon-damage-stats-list",
+  "independent_of_original_source": true,
+  "note": "Dotesports S25 lists Longbow head 108; MetaBot S31 also 108 (but body 60 vs Dotesports 55). Head value consistent."
+ },
+ {
+  "row_id": "gap-weapons-other-ws-019",
+  "dataset": "weapon_stats",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Searched Wingman body damage; no usable figure retrieved (only mag 6-9, 156 RPM from Gfinity)."
+ },
+ {
+  "row_id": "gap-weapons-other-ws-028",
+  "dataset": "weapon_stats",
+  "verdict": "CONTRADICTED",
+  "correct_value": "88 total (8 pellets x 11)",
+  "evidence_url": "https://www.dexerto.com/wikis/apex-legends/weapons/shotgun/mastiff-shotgun/",
+  "independent_of_original_source": true,
+  "note": "Dexerto (Apr 2026) lists 88 body/112 head; esports.gg 8x11=88. No source states 95; could reflect S31 change (unverified)."
+ },
+ {
+  "row_id": "gap-weapons-other-ws-033",
+  "dataset": "weapon_stats",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.dexerto.com/wikis/apex-legends/weapons/shotgun/mastiff-shotgun/",
+  "independent_of_original_source": true,
+  "note": "Dexerto (Apr 2026) and Gfinity S18 list Mastiff mag 5; undated esports.gg lists 6."
+ },
+ {
+  "row_id": "gap-weapons-other-ws-043",
+  "dataset": "weapon_stats",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": "https://liquipedia.net/apexlegends/Weapons",
+  "independent_of_original_source": false,
+  "note": "Liquipedia lists EVA-8 54 body (likely pre-S25 nerf); Dotesports 48 value not retrieved. Conflict unresolved."
+ },
+ {
+  "row_id": "gap-weapons-other-ws-048",
+  "dataset": "weapon_stats",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Mozambique head figures conflict (16/pellet=48 total Gfinity; 22/pellet Digital Trends); Hammerpoint 54 not found."
+ },
+ {
+  "row_id": "gap-weapons-other-ws-053",
+  "dataset": "weapon_stats",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://apexlegends.wiki.gg/wiki/Mozambique",
+  "independent_of_original_source": true,
+  "note": "wiki.gg lists 2.2 shots/s; Gfinity (recorded) says 132 RPM, equivalent. Season not stated."
+ },
+ {
+  "row_id": "gap-weapons-other-ws-062",
+  "dataset": "weapon_stats",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dotesports.com/apex-legends/news/apex-legends-weapon-damage-stats-list",
+  "independent_of_original_source": false,
+  "note": "Older Dotesports list shows Triple Take mag 6; S25 Dotesports table shows 12. Recorded source itself conflicts by version."
+ },
+ {
+  "row_id": "gap-weapons-other-ws-075",
+  "dataset": "weapon_stats",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://liquipedia.net/apexlegends/Weapons",
+  "independent_of_original_source": true,
+  "note": "Liquipedia lists 30-30 body 42-57 vs Dotesports 43-58; near value, 1 off."
+ },
+ {
+  "row_id": "gap-weapons-other-ws-089",
+  "dataset": "weapon_stats",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://liquipedia.net/apexlegends/Weapons",
+  "independent_of_original_source": true,
+  "note": "Liquipedia lists Sentinel 70 body, 140 head; older guide agrees. Season not stated."
+ },
+ {
+  "row_id": "gap-weapons-other-ws-106",
+  "dataset": "weapon_stats",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Searched Charge Rifle fire rate; no stated RPM/rps found (only charge time 0.85s on a variant page)."
+ },
+ {
+  "row_id": "weapons-01-throwing-knife:stat:016",
+  "dataset": "weapon_stats",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://forums.ea.com/discussions/apex-legends-feedback-en/apex-legends-r-301-carbine-stats-season-9-damage-handling-and-more/8498396",
+  "independent_of_original_source": true,
+  "note": "EA forum S9 post lists R-301 body 14; S00 launch value not verified; MetaBot S31 lists 15."
+ },
+ {
+  "row_id": "weapons-02-re-45-stat-019",
+  "dataset": "weapon_stats",
+  "verdict": "CONTRADICTED",
+  "correct_value": "18 (Dotesports S25); Liquipedia lists 16",
+  "evidence_url": "https://dotesports.com/apex-legends/news/apex-legends-weapon-damage-stats-list",
+  "independent_of_original_source": true,
+  "note": "Dotesports S25 base mag 18, Liquipedia 16; neither states 20. Sources conflict with each other."
+ },
+ {
+  "row_id": "weapons-03-kraber-50-cal-sniper-ws-075",
+  "dataset": "weapon_stats",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.gfinityesports.com/guides/apex-legends-kraber-weapon-guide-damage-replica-bullet-drop-ammo-skins-location-scope-onse-shot",
+  "independent_of_original_source": true,
+  "note": "Gfinity and Liquipedia state Kraber 25 RPM (=0.4167 rps). Gfinity guide is S18-era."
+ }
+]

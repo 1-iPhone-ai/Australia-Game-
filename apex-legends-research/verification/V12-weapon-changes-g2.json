@@ -1,0 +1,326 @@
+[
+ {
+  "row_id": "gapfill2-seasons-S12-S14-weapon_changes-004",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "care_package (Volt replaced Alternator in neutral care packages); Alternator returned to floor",
+  "evidence_url": "https://www.upcomer.com/all-the-loot-changes-in-apex-legends-season-12",
+  "independent_of_original_source": true,
+  "note": "Multiple S12 outlets say Volt entered care packages, replacing Alternator; the 'floor' alternative appears to be Alternator's change. Dispute resolved to care_package."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-033",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/breakout-patch-notes",
+  "independent_of_original_source": true,
+  "note": "EA S20 notes: EVA-8 enters Care Package (Prowler returns to floor). Claim is vague but consistent."
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-weapon_changes-008",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "LMG nerfs referenced in S13; no values found",
+  "evidence_url": "https://www.ginx.tv/en/apex-legends-season-13-weapon-nerfs-buffs",
+  "independent_of_original_source": null,
+  "note": "Search only noted 'LMG nerfs' in S13 coverage (Rampage still strong); no specifics. Vague claim neither refuted nor quantified."
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-weapon_changes-015",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends%E2%84%A2-hunted-patch-notes/9465063",
+  "independent_of_original_source": true,
+  "note": "Multiple S14 sources report Spitfire moved from heavy to light ammo; patch live 2022-08-09. Label CORROBORATED is fair."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-002",
+  "dataset": "weapon_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": "https://afkgaming.com/esports/guide/apex-legends-season-18-patch-notes-revenant-reborn-smg-nerfs-and-more",
+  "independent_of_original_source": null,
+  "note": "S18 SMG nerfs exist per headline, but no source seen states a 1.25 headshot multiplier. Value unverified."
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-weapon_changes-006",
+  "dataset": "weapon_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": "https://www.ginx.tv/en/apex-legends-season-13-weapon-nerfs-buffs",
+  "independent_of_original_source": null,
+  "note": "No Devotion draw/holster time info found; one S13 source reports Devotion damage 16 to 15 instead. Claim unverified; possible mismatch."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-008",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://thenerdstash.com/?p=445575",
+  "independent_of_original_source": true,
+  "note": "Copy of S18 notes: Charge Rifle projectiles pass through players retaining 80% damage."
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-wc-14",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.sportskeeda.com/esports/the-charge-rifle-apex-legends-hidden-feature-everything-know",
+  "independent_of_original_source": true,
+  "note": "Sportskeeda: Charge Rifle door-breaking silently added in S23, found by player; Dexerto says patch notes later updated. Both secondary outlets."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-015",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Skullpiercer Elite hop-up new in S19 on care-package Wingman; effect text unverified",
+  "evidence_url": "https://gamespot.com/articles/apex-legends-season-19-patch-notes-include-welcome-respawning-changes-catalyst-nerf/1100-6518761/",
+  "independent_of_original_source": true,
+  "note": "GameSpot confirms new Skullpiercer Elite hop-up for Wingman in S19; 'ignores helmet reduction' effect not seen in results. OFFICIAL_CONFIRMED label not independently checked."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-017",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.si.com/esports/apex-legends/ignite-mid-season-19-patch-notes",
+  "independent_of_original_source": true,
+  "note": "Mid-season coverage: CAR damage 13 to 12 (R-99 12 to 11). Date 2024-01-09 not stated in results; values match, DISPUTED status resolved."
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:wc:008",
+  "dataset": "weapon_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Search found no S25 mid-season 30-30 skullpiercer values (86 to 80). Sportskeeda S25 Split 2 roundup exists but snippet cut off."
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-wc-12",
+  "dataset": "weapon_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "No result mentions Havoc loot ticks removal in Space Hunt/S22; only an unspecified Havoc nerf in 22.1 mid-season. Date 2024-09-17 unverified."
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-wc-16",
+  "dataset": "weapon_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget."
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:wc:009",
+  "dataset": "weapon_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Search found no S25 mid-season 30-30 charged skullpiercer values (130 to 120)."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-006",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/news/resurrection-patch-notes",
+  "independent_of_original_source": true,
+  "note": "EA S18 notes list Boosted Loader with Hemlok overload ammo: 9 (snippet truncated but value shown)."
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-wc-havoc-longbow-dmr",
+  "dataset": "weapon_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": "https://www.destructoid.com/apex-legends-season-29-split-2-patch-notes/",
+  "independent_of_original_source": null,
+  "note": "No clear Longbow/Havoc compatibility change found; Destructoid snippet 'Removed from: Longbow DMR...' ambiguous. EA notes dated 2026-06-22; AllThings says live 06-23."
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-wc-02",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Care-package Wingman buffs reverted (damage 45 from 50, Skullpiercer Elite removed), implying move to floor; summary wording ambiguous",
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/upheaval-patch-notes",
+  "independent_of_original_source": false,
+  "note": "Search summary of EA S21 notes says Wingman care-package buffs removed but also worded 'returned to care package'; direction implied but ambiguous."
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-wc-hemlok-breach-intro",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Live date 2026-03-31 (Aftershock event 03-31 to 04-21); 2026-03-23 was announcement. Mode named Breach Charge/Breach Shot inconsistently",
+  "evidence_url": "https://bleedingcool.com/games/apex-legends-reveals-details-for-upcoming-aftershock-event",
+  "independent_of_original_source": true,
+  "note": "Hemlok Breach added as elite, first full-auto silenced weapon. But event runs from March 31; Mar 23 is announcement, so date is announced-vs-live. OFFICIAL_CONFIRMED stands only for existence."
+ },
+ {
+  "row_id": "gapfill2-seasons-S30-S31:wc:car-accuracy-unquantified",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://pley.gg/apex-legends/respawn-cut-c-a-r-damage-and-nemesis-magazines-in-apex-legends/",
+  "independent_of_original_source": true,
+  "note": "Pley.gg: Dec 9 patch cut CAR damage 14 to 13 and widened hipfire spread; jeu.video notes magnitude not quantified. Third-party only; no official post seen."
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-wc-light-ammo-stack",
+  "dataset": "weapon_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "No result mentioned light ammo stack size change (72 to 60) in S29 launch notes."
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-wc-06",
+  "dataset": "weapon_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-009",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://thenerdstash.com/?p=445575",
+  "independent_of_original_source": true,
+  "note": "S18 notes: Charge Rifle gets new ballistics and projectile, hitscan removed."
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-wc-04",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/ru-ru/games/apex-legends/news/upheaval-patch-notes",
+  "independent_of_original_source": false,
+  "note": "EA S21 notes (Russian page) list Charge Rifle ADS recoil improved and stabilised. Same EA document as recorded source, so not independent."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-030",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://gameleap.com/articles/apex-legends-breakout-patch-notes",
+  "independent_of_original_source": true,
+  "note": "GameLeap S20 notes: Hemlok damage reduced to 20 (was 21). Note EA's own notes not seen; label CORROBORATED fair."
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:wc:004",
+  "dataset": "weapon_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "No S25 launch Bocek blue-tier damage 12 to 10 found; only old S9-era Bocek nerf articles surfaced."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-012",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Hemlok damage nerf confirmed in S19; exact 22 to 21 not seen",
+  "evidence_url": "https://dexerto.com/apex-legends/apex-legends-season-19-weapon-changes-care-package-wingman-hemlok-nerf-more-2353828",
+  "independent_of_original_source": true,
+  "note": "Dexerto/dbltap confirm S19 Hemlok nerf, but search snippets give no numeric values."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-014",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "L-STAR removed from care package (replaced by Wingman); floor destination not verified",
+  "evidence_url": "https://gamespot.com/articles/apex-legends-season-19-patch-notes-include-welcome-respawning-changes-catalyst-nerf/1100-6518761/",
+  "independent_of_original_source": true,
+  "note": "GameSpot confirms L-STAR leaves care package for Wingman. Move to floor not stated in results. OFFICIAL_CONFIRMED label not fully verified."
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-wc-hemlok-breach-mag",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Numbers match (White mag 21 to 20); EA notes dated 2026-06-22, AllThings says live 2026-06-23",
+  "evidence_url": "https://allthings.how/apex-legends-overclocked-split-2-patch-notes-season-29-mid-season-update/",
+  "independent_of_original_source": false,
+  "note": "Magazine values confirmed only by the recorded source; date may be announcement (06-22) vs live (06-23)."
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:wc:002",
+  "dataset": "weapon_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget."
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-weapon_changes-011",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/en-gb/news/saviors-patch-notes",
+  "independent_of_original_source": false,
+  "note": "EA S13 notes: Flatline and Longbow leave crafting and return to floor loot (Dotesports snippet also agrees). Same EA doc as recorded source."
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-wc-prowler-burst-delay-revert",
+  "dataset": "weapon_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-034",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "R-301 is in S20 gold weapon rotation (with RE-45, Mastiff, Devotion, 30-30); prior care-package status not verified",
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/breakout-patch-notes",
+  "independent_of_original_source": true,
+  "note": "EA S20 notes list R-301 in gold weapon rotation; 'previous care package' part and 'first set' wording not confirmed."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-021",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.sportskeeda.com/esports/apex-legends-mid-season-update-patch-notes-season-19-legend-changes-weapon-changes-map-updates",
+  "independent_of_original_source": false,
+  "note": "S19 mid-season: R-301 and Volt leave crafter back to floor; Hemlok and Alternator enter. Date not stated in results."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-w-010",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://thenerdstash.com/?p=445575",
+  "independent_of_original_source": true,
+  "note": "S18 notes: Charge Rifle pre-fire laser removed."
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-wc-07",
+  "dataset": "weapon_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "floor (EVA-8 returns to floor in S22; R-99 enters care package)",
+  "evidence_url": "https://beebom.com/apex-legends-season-22-shockwave-patch-notes",
+  "independent_of_original_source": true,
+  "note": "EA notes: EVA-8 returns to floor; Beebom: EVA-8 out of care package, R-99 in. Resolves dispute to floor; claim lists both options."
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-wc-mozambique-handling",
+  "dataset": "weapon_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://allthings.how/apex-legends-overclocked-split-2-patch-notes-season-29-mid-season-update/",
+  "independent_of_original_source": false,
+  "note": "AllThings lists small Mozambique handling speed increase; same source as recorded. Date: EA notes 06-22, live possibly 06-23."
+ }
+]

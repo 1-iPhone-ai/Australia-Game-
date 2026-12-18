@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex Legends Historical Intelligence Platform</title>
+<style>
+:root{--font:system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme=dark]{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--surface2:#222;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);--accent:#338ced;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;--good:#53c556;--warn:#fbb315;--serious:#f18a59;--crit:#dc3c3d;--seq0:#0e3d7e;--seq1:#1757ac;--seq2:#257de0;--seq3:#6aabf1;--seq4:#cce3fd}
+[data-theme=light]{color-scheme:light;--page:#f9f9f9;--surface:#fff;--surface2:#f2f2f2;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--border:rgba(11,11,11,.10);--accent:#257de0;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;--good:#006c10;--warn:#b07d00;--serious:#c0541a;--crit:#dc3c3d;--seq0:#cce3fd;--seq1:#9dc8f7;--seq2:#519ced;--seq3:#1b64be;--seq4:#0e3d7e}
+*{box-sizing:border-box}html,body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 var(--font)}
+a{color:var(--accent)}
+#app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+nav{background:var(--surface);border-right:1px solid var(--border);padding:14px 10px;position:sticky;top:0;height:100vh;overflow:auto}
+nav h1{font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:4px 8px 2px;color:var(--ink)}
+nav small{display:block;margin:0 8px 12px;color:var(--ink2);font-size:11px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink2);padding:7px 10px;border-radius:6px;font:inherit;cursor:pointer}
+nav button:hover{background:var(--surface2);color:var(--ink)}
+nav button.on{background:var(--surface2);color:var(--ink);box-shadow:inset 3px 0 0 var(--accent);font-weight:600}
+main{padding:0 22px 40px;min-width:0}
+header.bar{position:sticky;top:0;z-index:5;background:var(--page);padding:12px 0;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header.bar label{font-size:11px;color:var(--ink2);display:flex;flex-direction:column;gap:2px}
+select,input[type=search],input[type=text]{background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:6px;padding:5px 8px;font:inherit;min-width:0;max-width:170px}
+button.btn{background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer}
+button.btn:hover{border-color:var(--accent)}
+h2{font-size:22px;margin:22px 0 4px}h3{font-size:15px;margin:22px 0 8px}
+.sub{color:var(--ink2);margin:0 0 14px;max-width:900px}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;min-width:0}
+.kpi b{display:block;font-size:30px;line-height:1.1}.kpi span{color:var(--ink2);font-size:12px}
+.badge{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:99px;border:1px solid var(--axis);color:var(--ink2);white-space:nowrap}
+.st-OFFICIAL_CONFIRMED{border-color:var(--good);color:var(--good)}.st-CORROBORATED{border-color:var(--s1);color:var(--s1)}.st-THIRD_PARTY{border-color:var(--s3);color:var(--s3)}
+.st-DISPUTED{border-color:var(--serious);color:var(--serious)}.st-RECALL_UNVERIFIED{border-color:var(--warn);color:var(--warn)}.st-UNAVAILABLE{border-color:var(--crit);color:var(--crit)}.st-CALCULATED,.st-ESTIMATE,.st-INFERENCE{border-color:var(--s7);color:var(--s7)}
+.warn{border-left:4px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:6px;margin:10px 0;color:var(--ink)}
+.warn b{color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{border-bottom:1px solid var(--grid);padding:5px 8px;text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--surface);cursor:pointer;color:var(--ink2);font-weight:600;white-space:nowrap}th:hover{color:var(--ink)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}td.nw{white-space:nowrap}
+.tw{max-height:560px;overflow:auto;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.tools{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}.tools .n{color:var(--ink2);font-size:12px;margin-left:auto}
+svg text{fill:var(--ink2);font:11px var(--font)}svg .lbl{fill:var(--ink)}svg .grid{stroke:var(--grid)}svg .axis{stroke:var(--axis)}
+#tip{position:fixed;pointer-events:none;background:var(--surface2);border:1px solid var(--axis);border-radius:6px;padding:6px 9px;font-size:12px;max-width:340px;z-index:50;display:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.pill{display:inline-block;margin:2px 4px 2px 0;padding:1px 8px;background:var(--surface2);border-radius:99px;font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:900px){#app{grid-template-columns:1fr}nav{position:static;height:auto;display:flex;flex-wrap:wrap}nav button{width:auto}.two{grid-template-columns:1fr}}
+.diff-add{color:var(--good)}.diff-del{color:var(--crit)}.diff-chg{color:var(--warn)}
+details summary{cursor:pointer;color:var(--ink2);margin:6px 0}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin:4px 0}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<div id="app">
+<nav id="nav"></nav>
+<main>
+<header class="bar" id="filters"></header>
+<div id="view"></div>
+<footer style="color:var(--ink2);font-size:12px;margin-top:30px;border-top:1px solid var(--border);padding-top:12px" id="foot"></footer>
+</main>
+</div>
+<div id="tip"></div>
+<script id="data" type="application/json">/*__DATA__*/</script>
+<script>
+'use strict';
+const DS = JSON.parse(document.getElementById('data').textContent);
+const META = DS._meta, SNAP = DS.snapshots, AN = DS.analysis;
+const $ = (s, e = document) => e.querySelector(s);
+const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(a || {})) { if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v !== null && v !== undefined && v !== false) e.setAttribute(k, v); } for (const c of kids.flat()) if (c !== null && c !== undefined && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c))); return e; };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const sn = s => (s && /^S\d+$/.test(s)) ? +s.slice(1) : null;
+const SEASONS = DS.seasons.filter(s => s.season_id).sort((a, b) => sn(a.season_id) - sn(b.season_id));
+const SID = SEASONS.map(s => s.season_id);
+const sname = id => { const s = SEASONS.find(x => x.season_id === id); return s ? `${id} ${s.season_name || ''}`.trim() : (id || '—'); };
+const BACKED = ['OFFICIAL_CONFIRMED', 'CORROBORATED', 'THIRD_PARTY'];
+const COLORS = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)', 'var(--s6)', 'var(--s7)', 'var(--s8)'];
+const fmt = v => v === null || v === undefined || v === '' ? '—' : (typeof v === 'number' ? (Math.abs(v) >= 1000 ? v.toLocaleString() : (Number.isInteger(v) ? v : +v.toFixed(3))) : v);
+const badge = s => h('span', { class: 'badge st-' + s, title: s }, (s || '?').replace(/_/g, ' ').toLowerCase());
+const link = u => u ? h('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, 'src') : '';
+
+/* ---------- state & filters ---------- */
+const F = { from: SID[0], to: SID[SID.length - 1], legend: '', weapon: '', map: '', evclass: '', mode: '', tier: '', status: '', platform: '' };
+let VIEW = 'overview';
+const uniq = (arr, f) => [...new Set(arr.map(f).filter(Boolean))].sort();
+const inSeason = r => { const n = sn(r.season_id); if (n === null) return true; return n >= sn(F.from) && n <= sn(F.to); };
+const inDate = r => { const d = r.start_date || r.date || r.observation_start || r.event_date; const lo = SEASONS.find(s => s.season_id === F.from)?.start_date, hi = SEASONS.find(s => s.season_id === F.to)?.end_date || '2100'; if (!d || !lo) return true; return d >= lo && d <= hi; };
+const statusOk = r => !F.status || (F.status === 'BACKED' ? BACKED.includes(r.verification_status) : r.verification_status === F.status);
+function passes(r) { return inSeason(r) && statusOk(r) && (!F.legend || !r.legend_id || r.legend_id === F.legend) && (!F.weapon || !r.weapon_id || r.weapon_id === F.weapon) && (!F.map || !r.map_id || r.map_id === F.map) && (!F.tier || !('ranked_tier' in r) || !r.ranked_tier || r.ranked_tier === F.tier) && (!F.platform || !r.platform || r.platform === F.platform || r.platform === 'all') && (!F.mode || !(r.game_mode || r.mode_id) || (r.game_mode || r.mode_id) === F.mode) && (!F.evclass || !r.official_classification || r.official_classification === F.evclass); }
+
+function buildFilters() {
+  const bar = $('#filters'); bar.innerHTML = '';
+  const sel = (label, key, opts, allLabel) => { const s = h('select', { onchange: e => { F[key] = e.target.value; render(); } }, allLabel !== null ? h('option', { value: '' }, allLabel) : null, ...opts.map(o => h('option', { value: o[0] }, o[1]))); s.value = F[key]; return h('label', {}, label, s); };
+  bar.append(sel('Season from', 'from', SEASONS.map(s => [s.season_id, sname(s.season_id)]), null), sel('Season to', 'to', SEASONS.map(s => [s.season_id, sname(s.season_id)]), null),
+    sel('Legend', 'legend', DS.legends.map(l => [l.legend_id, l.name || l.legend_id]).sort((a, b) => a[1].localeCompare(b[1])), 'All'),
+    sel('Weapon', 'weapon', DS.weapons.map(w => [w.weapon_id, w.name || w.weapon_id]).sort((a, b) => a[1].localeCompare(b[1])), 'All'),
+    sel('Map', 'map', DS.maps.map(m => [m.map_id, m.name || m.map_id]).sort((a, b) => a[1].localeCompare(b[1])), 'All'),
+    sel('Event class', 'evclass', uniq(DS.events, e => e.official_classification).map(c => [c, c]), 'All'),
+    sel('Game mode', 'mode', uniq([...DS.game_modes.map(m => m.mode_id), ...Object.values(DS).filter(Array.isArray).flat().map(r => r.game_mode)], x => x).map(c => [c, c]), 'All'),
+    sel('Ranked tier', 'tier', ['rookie', 'bronze', 'silver', 'gold', 'platinum', 'diamond', 'master', 'predator', 'all_tiers'].map(c => [c, c]), 'All'),
+    sel('Platform', 'platform', ['pc', 'console', 'mnk', 'controller'].map(c => [c, c]), 'All'),
+    sel('Evidence', 'status', [['BACKED', 'Source-backed only'], ...['OFFICIAL_CONFIRMED', 'CORROBORATED', 'THIRD_PARTY', 'DISPUTED', 'RECALL_UNVERIFIED', 'UNAVAILABLE', 'CALCULATED'].map(c => [c, c])], 'All'),
+    h('button', { class: 'btn', onclick: () => { Object.assign(F, { from: SID[0], to: SID[SID.length - 1], legend: '', weapon: '', map: '', evclass: '', mode: '', tier: '', status: '', platform: '' }); buildFilters(); render(); } }, 'Reset'),
+    h('button', { class: 'btn', onclick: () => { const t = document.documentElement; t.dataset.theme = t.dataset.theme === 'dark' ? 'light' : 'dark'; render(); } }, 'Theme'));
+}
+
+/* ---------- tooltip ---------- */
+const tip = $('#tip');
+document.addEventListener('mousemove', e => { const t = e.target.closest && e.target.closest('[data-tip]'); if (!t) { tip.style.display = 'none'; return; } tip.innerHTML = t.getAttribute('data-tip'); tip.style.display = 'block'; const w = tip.offsetWidth; tip.style.left = Math.min(e.clientX + 14, innerWidth - w - 8) + 'px'; tip.style.top = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 8) + 'px'; });
+
+/* ---------- table ---------- */
+function csvOf(cols, rows) { const q = v => { v = v === null || v === undefined ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }; return [cols.map(c => q(c.label || c.key)).join(','), ...rows.map(r => cols.map(c => q(c.get ? c.get(r) : r[c.key])).join(','))].join('\n'); }
+function download(name, text, type = 'text/csv') { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name }); document.body.append(a); a.click(); a.remove(); }
+function table(name, cols, rows, o = {}) {
+  let sort = o.sort || null, dir = 1, q = '', limit = 150;
+  const wrap = h('div'), tools = h('div', { class: 'tools' }), tw = h('div', { class: 'tw' }), cnt = h('span', { class: 'n' });
+  const search = h('input', { type: 'search', placeholder: 'Search…', oninput: e => { q = e.target.value.toLowerCase(); limit = 150; draw(); } });
+  tools.append(search, h('button', { class: 'btn', onclick: () => download(name + '.csv', csvOf(cols, view())) }, 'Download CSV'), h('button', { class: 'btn', onclick: () => download(name + '.json', JSON.stringify(view(), null, 1), 'application/json') }, 'JSON'), cnt);
+  const txt = (c, r) => { const v = c.get ? c.get(r) : r[c.key]; return v === null || v === undefined ? '' : (typeof v === 'object' ? JSON.stringify(v) : String(v)); };
+  const view = () => { let v = rows; if (q) v = v.filter(r => cols.some(c => txt(c, r).toLowerCase().includes(q))); if (sort) { const c = cols.find(x => x.key === sort); v = [...v].sort((a, b) => { const x = c.get ? c.get(a) : a[c.key], y = c.get ? c.get(b) : b[c.key]; if (x === y) return 0; if (x === null || x === undefined || x === '') return 1; if (y === null || y === undefined || y === '') return -1; return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true })) * dir; }); } return v; };
+  function draw() {
+    const v = view(); cnt.textContent = `${v.length.toLocaleString()} of ${rows.length.toLocaleString()} rows`;
+    const t = h('table', {}, h('thead', {}, h('tr', {}, ...cols.map(c => h('th', { class: c.num ? 'num' : '', onclick: () => { if (sort === c.key) dir = -dir; else { sort = c.key; dir = 1; } draw(); } }, c.label || c.key, sort === c.key ? (dir > 0 ? ' ▲' : ' ▼') : '')))),
+      h('tbody', {}, ...v.slice(0, limit).map(r => h('tr', {}, ...cols.map(c => { const val = c.get ? c.get(r) : r[c.key]; let cell; if (c.render) cell = c.render(r); else if (c.key === 'verification_status') cell = badge(val); else if (c.key === 'source_url') cell = link(val); else cell = fmt(val); return h('td', { class: (c.num ? 'num ' : '') + (/date|^start$|^end$|^from$|^to$|^season_id$|^since$/i.test(c.key) ? 'nw' : '') }, cell); })))));
+    tw.innerHTML = ''; tw.append(t); if (v.length > limit) tw.append(h('div', { style: 'padding:8px' }, h('button', { class: 'btn', onclick: () => { limit += 300; draw(); } }, `Show more (${v.length - limit} left)`)));
+  }
+  wrap.append(tools, tw); draw(); return wrap;
+}
+const col = (key, label, o = {}) => ({ key, label, ...o });
+
+/* ---------- charts ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+const svg = (w, hgt) => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', `0 0 ${w} ${hgt}`); s.setAttribute('width', '100%'); s.style.maxWidth = w + 'px'; s.setAttribute('role', 'img'); return s; };
+const sv = (p, tag, a = {}, text) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); if (text !== undefined) e.textContent = text; p.append(e); return e; };
+function niceMax(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; }
+function noData(msg) { return h('div', { class: 'warn' }, h('b', {}, 'No data: '), msg); }
+function barChart(items, o = {}) {
+  items = items.filter(i => i.value !== null && i.value !== undefined && !isNaN(i.value));
+  if (!items.length) return noData(o.empty || 'no values available for the current filters.');
+  const W = o.width || 760, rowH = 22, L = o.left || 150, H = items.length * rowH + 30; const s = svg(W, H); const mx = niceMax(Math.max(...items.map(i => i.value), 0.0001)); const x = v => L + (W - L - 60) * v / mx;
+  for (let i = 0; i <= 4; i++) { const gx = L + (W - L - 60) * i / 4; sv(s, 'line', { x1: gx, x2: gx, y1: 0, y2: H - 22, class: 'grid' }); sv(s, 'text', { x: gx, y: H - 8, 'text-anchor': 'middle' }, fmt(mx * i / 4)); }
+  items.forEach((it, i) => { const y = i * rowH + 3; sv(s, 'text', { x: L - 6, y: y + 13, 'text-anchor': 'end', class: 'lbl' }, String(it.label).slice(0, 26)); const r = sv(s, 'rect', { x: L, y, width: Math.max(2, x(it.value) - L), height: 15, rx: 3, fill: it.color || 'var(--s1)', 'data-tip': `<b>${esc(it.label)}</b><br>${fmt(it.value)}${o.unit ? ' ' + o.unit : ''}${it.tip ? '<br>' + it.tip : ''}` }); sv(s, 'text', { x: x(it.value) + 5, y: y + 12 }, fmt(it.value)); });
+  return s;
+}
+function colChart(items, o = {}) {
+  if (!items.length) return noData(o.empty || 'no values.'); const W = o.width || 900, H = o.height || 260, L = 40, B = 46; const s = svg(W, H); const mx = niceMax(Math.max(...items.map(i => i.value), 1)); const bw = (W - L - 10) / items.length;
+  for (let i = 0; i <= 4; i++) { const y = H - B - (H - B - 10) * i / 4; sv(s, 'line', { x1: L, x2: W - 6, y1: y, y2: y, class: 'grid' }); sv(s, 'text', { x: L - 5, y: y + 4, 'text-anchor': 'end' }, fmt(mx * i / 4)); }
+  items.forEach((it, i) => { const hh = (H - B - 10) * it.value / mx; sv(s, 'rect', { x: L + i * bw + 2, y: H - B - hh, width: Math.max(2, bw - 4), height: Math.max(0, hh), rx: 3, fill: it.color || 'var(--s1)', 'data-tip': `<b>${esc(it.label)}</b><br>${fmt(it.value)}${o.unit ? ' ' + o.unit : ''}${it.tip ? '<br>' + it.tip : ''}` }); if (bw > 15 || i % 2 === 0) { const t = sv(s, 'text', { x: L + i * bw + bw / 2, y: H - B + 12, 'text-anchor': 'end', transform: `rotate(-50 ${L + i * bw + bw / 2} ${H - B + 12})` }, it.short || it.label); } });
+  return s;
+}
+function lineChart(series, o = {}) {
+  series = series.map(s => ({ ...s, points: s.points.filter(p => p.y !== null && !isNaN(p.y)) })).filter(s => s.points.length); if (!series.length) return noData(o.empty || 'no values.');
+  const W = o.width || 860, H = o.height || 300, L = 56, B = 30, R = 14; const s = svg(W, H); const xs = series.flatMap(q => q.points.map(p => p.x)), ys = series.flatMap(q => q.points.map(p => p.y)); let x0 = Math.min(...xs), x1 = Math.max(...xs); if (x0 === x1) { x0 -= 1; x1 += 1; } const my = niceMax(Math.max(...ys)); const X = v => L + (W - L - R) * (v - x0) / (x1 - x0), Y = v => H - B - (H - B - 12) * v / my;
+  for (let i = 0; i <= 4; i++) { const y = Y(my * i / 4); sv(s, 'line', { x1: L, x2: W - R, y1: y, y2: y, class: 'grid' }); sv(s, 'text', { x: L - 6, y: y + 4, 'text-anchor': 'end' }, fmt(my * i / 4)); }
+  const tf = o.xfmt || (v => v); for (let i = 0; i <= 5; i++) { const v = x0 + (x1 - x0) * i / 5; sv(s, 'text', { x: X(v), y: H - 8, 'text-anchor': 'middle' }, tf(v)); }
+  series.forEach((q, k) => { const c = q.color || COLORS[k % 8]; if (!o.noLine) sv(s, 'polyline', { points: q.points.map(p => `${X(p.x)},${Y(p.y)}`).join(' '), fill: 'none', stroke: c, 'stroke-width': 2 }); q.points.forEach(p => sv(s, 'circle', { cx: X(p.x), cy: Y(p.y), r: 4, fill: c, stroke: 'var(--surface)', 'stroke-width': 2, 'data-tip': `<b>${esc(q.name)}</b><br>${esc(tf(p.x))}: ${fmt(p.y)}${o.unit ? ' ' + o.unit : ''}${p.tip ? '<br>' + p.tip : ''}` })); });
+  const w = h('div'); w.append(s); if (series.length > 1) w.append(h('div', { class: 'legend' }, ...series.map((q, k) => h('span', {}, h('i', { style: `background:${q.color || COLORS[k % 8]}` }), q.name)))); return w;
+}
+function heatmap(rowsL, colsL, get, o = {}) {
+  const W = o.width || 900, cw = Math.max(38, Math.min(70, (W - 150) / colsL.length)), rh = 20, L = 150, T = 54; const Wd = L + cw * colsL.length + 10, H = T + rh * rowsL.length + 8; const s = svg(Wd, H); let mx = 0; rowsL.forEach(r => colsL.forEach(c => { const v = get(r, c); if (v !== null && v !== undefined) mx = Math.max(mx, v); })); mx = mx || 1;
+  colsL.forEach((c, j) => sv(s, 'text', { x: L + j * cw + cw / 2, y: T - 6, 'text-anchor': 'start', transform: `rotate(-45 ${L + j * cw + cw / 2} ${T - 6})` }, c.label || c));
+  rowsL.forEach((r, i) => { sv(s, 'text', { x: L - 6, y: T + i * rh + 14, 'text-anchor': 'end', class: 'lbl' }, String(r.label || r).slice(0, 24)); colsL.forEach((c, j) => { const v = get(r, c); const t = v === null || v === undefined ? null : v / mx; const fill = t === null ? 'transparent' : `color-mix(in srgb, var(--seq2) ${Math.round(12 + t * 88)}%, var(--surface))`; const rc = sv(s, 'rect', { x: L + j * cw + 1, y: T + i * rh + 1, width: cw - 2, height: rh - 2, rx: 3, fill, stroke: t === null ? 'var(--grid)' : 'none', 'stroke-dasharray': t === null ? '2 2' : '0', 'data-tip': `<b>${esc(r.label || r)}</b> × ${esc(c.label || c)}<br>${v === null || v === undefined ? (o.naText || 'no data') : fmt(v) + (o.unit || '')}` }); if (v !== null && v !== undefined && cw >= 38) sv(s, 'text', { x: L + j * cw + cw / 2, y: T + i * rh + 14, 'text-anchor': 'middle', class: 'lbl', style: 'font-size:10px' }, fmt(v)); }); });
+  return s;
+}
+const card = (title, ...kids) => h('div', { class: 'card' }, title ? h('h3', { style: 'margin-top:0' }, title) : null, ...kids);
+const head = (t, sub) => [h('h2', {}, t), sub ? h('p', { class: 'sub' }, sub) : null];
+const notice = (txt) => h('div', { class: 'warn' }, h('b', {}, 'Evidence note: '), txt);
+const filt = rows => rows.filter(passes);
+function covFor(name) { const r = DS[name] || []; const c = {}; r.forEach(x => c[x.verification_status] = (c[x.verification_status] || 0) + 1); const backed = BACKED.reduce((a, k) => a + (c[k] || 0), 0); return { n: r.length, backed, unavailable: c.UNAVAILABLE || 0, recall: c.RECALL_UNVERIFIED || 0 }; }
+function dsNote(name, extra) { const c = covFor(name); return notice(`${name}: ${c.n} rows — ${c.backed} source-backed, ${c.recall} recall-unverified, ${c.unavailable} marked unavailable.` + (extra ? ' ' + extra : '')); }
+
+/* ---------- views ---------- */
+const VIEWS = {};
+VIEWS.overview = () => {
+  const v = h('div'); v.append(...head('Overview', `Apex Legends from launch (2019-02-04) to Season 31 “Cipher” — reconstructed from ${META.rows_total.toLocaleString()} evidence-labelled rows. Research as of ${META.as_of}.`));
+  const k = (n, l) => h('div', { class: 'card kpi' }, h('b', {}, n), h('span', {}, l));
+  v.append(h('div', { class: 'grid g4' }, k(SEASONS.length, 'seasons incl. launch period'), k(DS.legends.length, 'playable Legends'), k(DS.weapons.length, 'weapons catalogued'), k(DS.patches.length, 'patch registry rows'), k(DS.events.length, 'events catalogued'), k(DS.maps.length, 'map / map-variant rows'), k(DS.game_modes.length, 'game-mode rows'), k(META.backed_share + '%', 'rows source-backed (all datasets)')));
+  v.append(notice(META.disclosure));
+  const cs = SNAP['S31'] || SNAP[SID[SID.length - 1]]; v.append(h('h3', {}, 'Current game state (' + sname(SID[SID.length - 1]) + ')'));
+  v.append(h('div', { class: 'grid g2' }, card('Snapshot', h('p', {}, `Reconstruction level: `, h('b', {}, cs?.reconstruction_level || 'n/a')), h('p', {}, `${cs?.legends_available?.length || 0} Legends · ${cs?.weapons_available?.length || 0} weapons · ${cs?.maps_available?.length || 0} maps · ${cs?.game_modes?.length || 0} modes`), h('p', { class: 'sub' }, cs?.season?.meta_summary || 'No meta summary retrieved for this season.')), card('Evidence composition by dataset (source-backed share)', barChart(META.datasets.filter(d => d.rows).map(d => ({ label: d.name, value: Math.round(d.backed / d.rows * 100), color: d.backed / d.rows > .6 ? 'var(--s3)' : d.backed / d.rows > .3 ? 'var(--s4)' : 'var(--s8)', tip: `${d.backed}/${d.rows} rows` })), { unit: '%', left: 160 }))));
+  v.append(h('h3', {}, 'Key findings'), h('ul', {}, ...META.headlines.map(t => h('li', {}, t))));
+  return v;
+};
+VIEWS.seasons = () => {
+  const v = h('div'); v.append(...head('Season Explorer', 'One standardized profile per season; never merged. Season dates marked DISPUTED have conflicting sources (see field conflicts).'));
+  v.append(table('seasons', [col('season_id', 'ID'), col('season_name', 'Name'), col('start_date', 'Start'), col('end_date', 'End'), col('duration_days', 'Days', { num: 1, get: r => { const a = Date.parse(r.start_date), b = Date.parse(r.end_date); return isNaN(a) || isNaN(b) ? null : Math.round((b - a) / 864e5); } }), col('transformative_flag', 'Transformative'), col('verification_status', 'Evidence')], filt(DS.seasons).sort((a, b) => sn(a.season_id) - sn(b.season_id)), { sort: 'season_id' }));
+  const pick = h('select', { onchange: e => show(e.target.value) }, ...SEASONS.map(s => h('option', { value: s.season_id }, sname(s.season_id)))); const out = h('div');
+  function show(id) {
+    const s = SEASONS.find(x => x.season_id === id), sp = SNAP[id]; out.innerHTML = '';
+    const ps = DS.patches.filter(p => p.season_id === id), es = DS.events.filter(e => e.season_id === id), lc = DS.legend_changes.filter(r => r.season_id === id && r.verification_status !== 'UNAVAILABLE'), wc = DS.weapon_changes.filter(r => r.season_id === id && r.verification_status !== 'UNAVAILABLE');
+    out.append(card(sname(id), h('p', {}, badge(s.verification_status), ' ', `${fmt(s.start_date)} → ${fmt(s.end_date)}`, s.field_conflicts ? h('div', { class: 'warn' }, h('b', {}, 'Conflicting sources: '), s.field_conflicts) : ''),
+      h('p', {}, h('b', {}, 'Headline changes: '), s.headline_changes || '—'), h('p', {}, h('b', {}, 'Meta: '), s.meta_summary || '—'), h('p', {}, h('b', {}, 'Historical significance: '), s.historical_significance || '—'),
+      h('p', {}, h('b', {}, 'New legends: '), s.new_legend_ids || '—', ' · ', h('b', {}, 'New weapons: '), s.new_weapon_ids || '—', ' · ', h('b', {}, 'New maps: '), s.new_map_ids || '—'),
+      h('p', {}, `Reconstructed state: `, h('b', {}, sp?.reconstruction_level || 'n/a'), ` · ${ps.length} patches · ${es.length} events · ${lc.length} legend changes · ${wc.length} weapon changes documented`), s.patchnotes_url ? h('a', { href: s.patchnotes_url, target: '_blank', rel: 'noopener' }, 'Official patch notes') : ''));
+    out.append(h('h3', {}, 'Patches'), table('patches-' + id, [col('date', 'Date'), col('patch_name', 'Patch'), col('patch_type', 'Type'), col('summary', 'Summary'), col('verification_status', 'Evidence'), col('source_url', 'Src')], ps), h('h3', {}, 'Events'), table('events-' + id, [col('event_name', 'Event'), col('official_classification', 'Classification'), col('start_date', 'Start'), col('end_date', 'End'), col('verification_status', 'Evidence')], es));
+  }
+  v.append(h('h3', {}, 'Season profile'), h('div', { class: 'tools' }, pick), out); pick.value = SID[SID.length - 1]; show(pick.value); return v;
+};
+VIEWS.timeline = () => {
+  const v = h('div'); v.append(...head('Timeline', 'Seasons (bars), Legend releases (diamonds), events (ticks) and patches (dots). Hover for details.'));
+  const lo = Date.parse(SEASONS.find(s => s.season_id === F.from).start_date || '2019-02-04'), hi = Date.parse(SEASONS.find(s => s.season_id === F.to).end_date || '2026-12-18') || Date.parse('2026-12-18'); const W = 1200, H = 190, L = 10, X = d => L + (W - 2 * L) * (Date.parse(d) - lo) / (hi - lo); const s = svg(W, H); s.style.maxWidth = '100%';
+  const yrs = new Date(hi).getFullYear() - new Date(lo).getFullYear(); for (let y = new Date(lo).getFullYear(); y <= new Date(hi).getFullYear(); y++) { const x = X(y + '-01-01'); if (x >= L && x <= W) { sv(s, 'line', { x1: x, x2: x, y1: 20, y2: H - 20, class: 'grid' }); sv(s, 'text', { x: x + 3, y: 14 }, y); } }
+  SEASONS.filter(inSeason).forEach((q, i) => { if (!q.start_date) return; const x0 = Math.max(L, X(q.start_date)), x1 = Math.min(W - L, X(q.end_date || '2026-12-18')); sv(s, 'rect', { x: x0, y: 24, width: Math.max(2, x1 - x0 - 1), height: 26, rx: 3, fill: COLORS[i % 8], opacity: .85, 'data-tip': `<b>${esc(sname(q.season_id))}</b><br>${esc(q.start_date)} → ${esc(q.end_date || 'ongoing')}` }); if (x1 - x0 > 26) sv(s, 'text', { x: x0 + 4, y: 41, style: 'fill:#fff;font-size:10px;font-weight:600' }, q.season_id); });
+  DS.legends.filter(l => l.release_date && inSeason({ season_id: l.release_season_id })).forEach(l => { const x = X(l.release_date); sv(s, 'path', { d: `M${x} 60 l5 6 l-5 6 l-5 -6z`, fill: 'var(--s2)', 'data-tip': `<b>${esc(l.name)}</b><br>Legend release ${esc(l.release_date)}` }); });
+  DS.events.filter(e => e.start_date && passes(e)).forEach(e => { const x = X(e.start_date); if (x < L || x > W - L) return; sv(s, 'rect', { x: x - 1, y: 90, width: 3, height: 22, fill: 'var(--s3)', 'data-tip': `<b>${esc(e.event_name)}</b><br>${esc(e.official_classification || '')}<br>${esc(e.start_date)} → ${esc(e.end_date || '?')}` }); });
+  DS.patches.filter(p => p.date && passes(p)).forEach(p => { const x = X(p.date); if (x < L || x > W - L) return; sv(s, 'circle', { cx: x, cy: 140, r: 3, fill: 'var(--s1)', 'data-tip': `<b>${esc(p.patch_name || p.patch_id)}</b><br>${esc(p.date)} · ${esc(p.patch_type || '')}` }); });
+  [['Seasons', 38], ['Legend releases', 66], ['Events', 101], ['Patches', 140]].forEach(([t, y]) => sv(s, 'text', { x: L + 2, y: y + 62 + (t === 'Seasons' ? -62 : 0), style: 'display:none' }, t));
+  v.append(card('', s, h('div', { class: 'legend' }, h('span', {}, h('i', { style: 'background:var(--s1)' }), 'season bar / patch dot'), h('span', {}, h('i', { style: 'background:var(--s2)' }), 'legend release'), h('span', {}, h('i', { style: 'background:var(--s3)' }), 'event start'))));
+  v.append(h('h3', {}, 'Chronological feed'));
+  const feed = [...DS.legends.filter(l => l.release_date).map(l => ({ date: l.release_date, type: 'Legend release', what: l.name, season_id: l.release_season_id, verification_status: l.verification_status })), ...DS.events.filter(e => e.start_date).map(e => ({ date: e.start_date, type: 'Event', what: e.event_name + ' (' + (e.official_classification || '?') + ')', season_id: e.season_id, verification_status: e.verification_status })), ...DS.patches.filter(p => p.date).map(p => ({ date: p.date, type: 'Patch', what: p.patch_name || p.patch_id, season_id: p.season_id, verification_status: p.verification_status })), ...DS.maps.filter(m => m.release_date).map(m => ({ date: m.release_date, type: 'Map', what: m.name, season_id: m.release_season_id, verification_status: m.verification_status })), ...SEASONS.filter(q => q.start_date).map(q => ({ date: q.start_date, type: 'Season start', what: sname(q.season_id), season_id: q.season_id, verification_status: q.verification_status }))].filter(passes);
+  v.append(table('timeline', [col('date', 'Date'), col('type', 'Type'), col('what', 'What'), col('season_id', 'Season'), col('verification_status', 'Evidence')], feed, { sort: 'date' }));
+  return v;
+};
+VIEWS.legends = () => {
+  const v = h('div'); v.append(...head('Legend Explorer', 'Abilities, numeric statistics, balance history, class and pick rates. Choose two legends to compare.'));
+  const names = DS.legends.map(l => [l.legend_id, l.name || l.legend_id]).sort((a, b) => a[1].localeCompare(b[1]));
+  const A = h('select', {}, ...names.map(n => h('option', { value: n[0] }, n[1]))), B = h('select', {}, h('option', { value: '' }, '— compare with —'), ...names.map(n => h('option', { value: n[0] }, n[1]))); const out = h('div', { class: 'two' });
+  const panel = id => { const l = DS.legends.find(x => x.legend_id === id); if (!l) return h('div'); const ab = DS.legend_abilities.filter(r => r.legend_id === id && !r.valid_to_season_id), st = DS.legend_stats.filter(r => r.legend_id === id && r.verification_status !== 'UNAVAILABLE' && !r.valid_to_season_id), ch = DS.legend_changes.filter(r => r.legend_id === id && r.verification_status !== 'UNAVAILABLE' && passes(r)), up = DS.legend_upgrades.filter(r => r.legend_id === id && r.verification_status !== 'UNAVAILABLE'), pk = DS.legend_pick_rates.filter(r => r.legend_id === id && r.value !== null && passes(r));
+    return h('div', {}, card(l.name || id, h('p', {}, badge(l.verification_status), ' ', h('span', { class: 'pill' }, l.class_current || l.class_original || 'class n/a'), h('span', { class: 'pill' }, 'released ' + (l.release_date || '?') + ' (' + (l.release_season_id || '?') + ')'), l.notes ? h('div', { class: 'sub' }, l.notes) : ''),
+      h('h3', {}, 'Abilities (current)'), ab.length ? h('ul', {}, ...ab.map(a => h('li', {}, h('b', {}, (a.ability_slot || '') + ': ' + (a.ability_name || '')), ' — ', a.description || '', ' ', badge(a.verification_status)))) : noData('no ability rows retrieved.'),
+      h('h3', {}, 'Numeric stats (current)'), st.length ? table('stats-' + id, [col('ability_slot', 'Slot'), col('metric', 'Metric'), col('value', 'Value', { num: 1 }), col('unit', 'Unit'), col('valid_from_season_id', 'Since'), col('verification_status', 'Evidence')], st) : noData('no numeric ability stats retrieved.'),
+      h('h3', {}, 'Upgrades / perks'), up.length ? h('ul', {}, ...up.map(a => h('li', {}, `L${a.upgrade_level || '?'} ${a.upgrade_name || ''}: ${a.description || ''} `, badge(a.verification_status)))) : noData('none retrieved.'),
+      h('h3', {}, 'Balance history (' + ch.length + ')'), ch.length ? table('changes-' + id, [col('season_id', 'Season'), col('date', 'Date'), col('ability', 'Ability'), col('metric', 'Metric'), col('previous_value', 'From'), col('new_value', 'To'), col('pct_change', '%', { num: 1 }), col('classification', 'Class'), col('developer_rationale', 'Rationale'), col('verification_status', 'Evidence'), col('source_url', 'Src')], ch) : noData('no balance changes retrieved for this legend/filter.'),
+      h('h3', {}, 'Pick-rate observations'), pk.length ? table('pick-' + id, [col('mode_scope', 'Scope'), col('ranked_tier', 'Tier'), col('value', '%', { num: 1 }), col('metric', 'Metric'), col('observation_start', 'From'), col('observation_end', 'To'), col('tracker_name', 'Tracker'), col('verification_status', 'Evidence'), col('source_url', 'Src')], pk) : noData('no source-backed pick-rate observations.'))); };
+  const draw = () => { out.innerHTML = ''; out.append(panel(A.value)); if (B.value) out.append(panel(B.value)); out.className = B.value ? 'two' : ''; };
+  A.onchange = B.onchange = draw; A.value = F.legend || (names.find(n => n[0] === 'wraith') || names[0])[0]; draw();
+  v.append(h('div', { class: 'tools' }, A, B), out, h('h3', {}, 'Release timeline & class mix'), card('', colChart(Object.entries(AN.legend_release_cadence?.by_release_season || {}).map(([k, n]) => ({ label: k, short: k, value: n })), { unit: 'legends' }), h('div', { class: 'legend' }, ...Object.entries(AN.legend_classes || {}).map(([k, n]) => h('span', { class: 'pill' }, `${k}: ${n}`)))));
+  return v;
+};
+VIEWS.weapons = () => {
+  const v = h('div'); v.append(...head('Weapon Explorer', 'Statistics by season, calculated theoretical DPS/TTK (body shots, no recall/accuracy), and balance history. Calculated values state whether their inputs are source-backed.'));
+  const names = DS.weapons.map(w => [w.weapon_id, w.name || w.weapon_id]).sort((a, b) => a[1].localeCompare(b[1]));
+  const A = h('select', {}, ...names.map(n => h('option', { value: n[0] }, n[1]))), B = h('select', {}, h('option', { value: '' }, '— compare with —'), ...names.map(n => h('option', { value: n[0] }, n[1]))); const out = h('div'); const SS = h('select', {}, ...SID.map(s => h('option', { value: s }, sname(s)))); SS.value = SID[SID.length - 1];
+  const dpsChart = () => { const rows = DS.weapon_ttk.filter(r => r.season_id === SS.value && r.metric === 'theoretical_dps_body'); const w = h('div'); w.append(h('h3', {}, 'Theoretical body-shot DPS — ' + sname(SS.value)), rows.length ? barChart(rows.sort((a, b) => b.value - a.value).map(r => ({ label: r.weapon_id, value: r.value, color: r.input_provenance === 'all_inputs_source_backed' ? 'var(--s1)' : 'var(--s4)', tip: r.input_provenance.replace(/_/g, ' ') })), { unit: 'dmg/s' }) : noData('no weapon has complete damage + rate-of-fire inputs valid for this season.'), h('div', { class: 'legend' }, h('span', {}, h('i', { style: 'background:var(--s1)' }), 'all inputs source-backed'), h('span', {}, h('i', { style: 'background:var(--s4)' }), 'includes unverified/disputed inputs')));
+    const t = DS.weapon_ttk.filter(r => r.season_id === SS.value && r.metric === 'ttk_body_s'); if (t.length) w.append(h('h3', {}, 'Time-to-kill by shield tier (s, body shots, theoretical)'), table('ttk-' + SS.value, [col('weapon_id', 'Weapon'), col('health_config', 'Target'), col('value', 'TTK s', { num: 1 }), col('input_provenance', 'Inputs')], t)); return w; };
+  const panel = id => { const wp = DS.weapons.find(x => x.weapon_id === id); if (!wp) return h('div'); const st = DS.weapon_stats.filter(r => r.weapon_id === id && r.verification_status !== 'UNAVAILABLE' && passes({ ...r, season_id: r.valid_from_season_id })), ch = DS.weapon_changes.filter(r => r.weapon_id === id && r.verification_status !== 'UNAVAILABLE' && passes(r)), lp = DS.loot_pools.filter(r => r.item_id === id);
+    return h('div', {}, card(wp.name || id, h('p', {}, badge(wp.verification_status), ' ', h('span', { class: 'pill' }, wp.category || '?'), h('span', { class: 'pill' }, wp.ammo_type || 'ammo ?'), h('span', { class: 'pill' }, 'since ' + (wp.release_season_id || '?')), h('span', { class: 'pill' }, wp.current_status || '')),
+      h('h3', {}, 'Statistics'), st.length ? table('wstats-' + id, [col('metric', 'Metric'), col('value', 'Value', { num: 1 }), col('unit', 'Unit'), col('valid_from_season_id', 'From'), col('valid_to_season_id', 'To'), col('attachments_note', 'Note'), col('verification_status', 'Evidence'), col('source_url', 'Src')], st) : noData('no numeric statistics retrieved for this weapon.'),
+      h('h3', {}, 'Balance history'), ch.length ? table('wchg-' + id, [col('season_id', 'Season'), col('date', 'Date'), col('metric', 'Metric'), col('previous_value', 'From'), col('new_value', 'To'), col('pct_change', '%', { num: 1 }), col('classification', 'Class'), col('developer_rationale', 'Rationale'), col('verification_status', 'Evidence'), col('source_url', 'Src')], ch) : noData('none retrieved.'),
+      h('h3', {}, 'Loot-pool history'), lp.length ? table('loot-' + id, [col('pool', 'Pool'), col('available_from_season_id', 'From'), col('available_to_season_id', 'To'), col('notes', 'Notes'), col('verification_status', 'Evidence')], lp) : noData('none retrieved.'))); };
+  const draw = () => { out.innerHTML = ''; const g = h('div', { class: B.value ? 'two' : '' }, panel(A.value), B.value ? panel(B.value) : ''); out.append(g); };
+  A.onchange = B.onchange = draw; A.value = F.weapon || names[0][0]; draw();
+  const dpsBox = h('div'); const redo = () => { dpsBox.innerHTML = ''; dpsBox.append(dpsChart()); }; SS.onchange = redo; redo();
+  v.append(dsNote('weapon_stats', 'Most weapons lack complete current stats because the research budget was exhausted; see coverage.'), h('div', { class: 'tools' }, A, B), out, h('div', { class: 'tools' }, 'Season for DPS/TTK: ', SS), dpsBox, h('h3', {}, 'Weapon catalogue'), table('weapons', [col('name', 'Weapon'), col('category', 'Category'), col('ammo_type', 'Ammo'), col('release_season_id', 'Since'), col('current_status', 'Status'), col('loot_source', 'Loot'), col('verification_status', 'Evidence')], filt(DS.weapons)));
+  return v;
+};
+VIEWS.maps = () => {
+  const v = h('div'); v.append(...head('Map Explorer', 'Maps and variants, redesigns (permanent vs temporary event versions), points of interest and playlist rotations.'));
+  v.append(table('maps', [col('name', 'Map'), col('mode_type', 'Type'), col('release_date', 'Released'), col('release_season_id', 'Season'), col('current_status', 'Status'), col('size_note', 'Size'), col('field_conflicts', 'Conflicts'), col('verification_status', 'Evidence')], filt(DS.maps)),
+    h('h3', {}, 'Redesigns & changes'), table('map_changes', [col('map_id', 'Map'), col('change_type', 'Kind'), col('start_date', 'From'), col('end_date', 'To'), col('description', 'What changed'), col('gameplay_implication', 'Gameplay implication'), col('verification_status', 'Evidence'), col('source_url', 'Src')], filt(DS.map_changes)),
+    h('h3', {}, 'Point-of-interest registry'), table('map_pois', [col('map_id', 'Map'), col('poi_name', 'POI'), col('change_type', 'Change'), col('change_description', 'Description'), col('gameplay_implication', 'Implication'), col('season_id', 'Season'), col('verification_status', 'Evidence'), col('source_url', 'Src')], filt(DS.map_pois)),
+    h('h3', {}, 'Rotations'), table('map_rotations', [col('map_id', 'Map'), col('playlist', 'Playlist'), col('start_date', 'From'), col('end_date', 'To'), col('rotation_note', 'Note'), col('verification_status', 'Evidence'), col('source_url', 'Src')], filt(DS.map_rotations)));
+  return v;
+};
+VIEWS.events = () => {
+  const v = h('div'); v.append(...head('Event Encyclopedia', 'Classifications are kept verbatim as published at the time (e.g. “Collection Event”, “Milestone Collection Event”, “Themed Event”); nothing is retro-labelled.'));
+  const ev = filt(DS.events); const cls = {}; ev.forEach(e => { const c = e.official_classification || 'unspecified'; cls[c] = (cls[c] || 0) + 1; });
+  const per = {}; ev.forEach(e => { per[e.season_id] = (per[e.season_id] || 0) + 1; });
+  const dur = ev.map(e => { const a = Date.parse(e.start_date), b = Date.parse(e.end_date); return { e, d: isNaN(a) || isNaN(b) ? null : Math.round((b - a) / 864e5) }; }).filter(x => x.d !== null);
+  v.append(h('div', { class: 'grid g2' }, card('Events per season', colChart(SID.filter(s => sn(s) >= sn(F.from) && sn(s) <= sn(F.to)).map(s => ({ label: sname(s), short: s, value: per[s] || 0 })), { unit: 'events' })), card('Classification breakdown (verbatim)', barChart(Object.entries(cls).sort((a, b) => b[1] - a[1]).map(([k, n], i) => ({ label: k, value: n, color: COLORS[i % 8] })), { left: 210 }))));
+  v.append(card('Event duration (days) — events with both dates known', barChart(dur.sort((a, b) => Date.parse(a.e.start_date) - Date.parse(b.e.start_date)).map((x, i) => ({ label: x.e.event_name, value: x.d, color: 'var(--s3)', tip: x.e.start_date + ' → ' + x.e.end_date })), { unit: 'days', left: 190 })));
+  v.append(h('h3', {}, 'All events'), table('events', [col('start_date', 'Start'), col('end_date', 'End'), col('event_name', 'Event'), col('official_classification', 'Classification (as published)'), col('season_id', 'Season'), col('heirloom_or_mythic_release', 'Heirloom / Mythic'), col('pricing_note', 'Pricing'), col('historical_significance', 'Significance'), col('verification_status', 'Evidence'), col('source_url', 'Src')], ev, { sort: 'start_date' }),
+    h('h3', {}, 'Reward structures'), table('event_rewards', [col('event_id', 'Event'), col('reward_type', 'Type'), col('reward_name', 'Reward'), col('acquisition', 'Acquisition'), col('tier', 'Tier'), col('cost_note', 'Cost'), col('verification_status', 'Evidence')], filt(DS.event_rewards)),
+    h('h3', {}, 'Event gameplay changes'), table('event_gameplay_changes', [col('event_id', 'Event'), col('system', 'System'), col('description', 'Description'), col('previous_value', 'From'), col('new_value', 'To'), col('verification_status', 'Evidence')], filt(DS.event_gameplay_changes)));
+  return v;
+};
+VIEWS.patches = () => {
+  const v = h('div'); v.append(...head('Patch Archive', 'Searchable gameplay-update registry. Each row links to its official URL where retrieved; summaries are paraphrased. Announced vs live-confirmed is recorded where known.'));
+  v.append(dsNote('patches'), table('patches', [col('date', 'Date'), col('patch_name', 'Patch'), col('version', 'Version'), col('season_id', 'Season'), col('patch_type', 'Type'), col('affected_legends', 'Legends'), col('affected_weapons', 'Weapons'), col('summary', 'Summary'), col('developer_rationale', 'Rationale'), col('announced_or_live', 'Announced/Live'), col('verification_status', 'Evidence'), col('source_url', 'Src')], filt(DS.patches), { sort: 'date' }));
+  const a = h('select', {}, ...DS.patches.map((p, i) => h('option', { value: i }, `${p.date || '?'} — ${p.patch_name || p.patch_id}`))), b = h('select', {}, ...DS.patches.map((p, i) => h('option', { value: i }, `${p.date || '?'} — ${p.patch_name || p.patch_id}`))); const out = h('div', { class: 'two' }); b.value = Math.min(DS.patches.length - 1, 1);
+  const dr = () => { out.innerHTML = ''; [a, b].forEach(s => { const p = DS.patches[s.value]; out.append(card(p.patch_name || p.patch_id, h('p', {}, badge(p.verification_status), ' ', p.date, ' · ', sname(p.season_id)), ...['patch_type', 'version', 'affected_legends', 'affected_weapons', 'affected_maps', 'affected_systems', 'summary', 'developer_rationale', 'immediate_impact_note', 'announced_or_live'].map(k => p[k] ? h('p', {}, h('b', {}, k.replace(/_/g, ' ') + ': '), p[k]) : ''), p.source_url ? h('a', { href: p.source_url, target: '_blank', rel: 'noopener' }, 'Official/source link') : '')); }); };
+  a.onchange = b.onchange = dr; dr(); v.append(h('h3', {}, 'Compare two patches'), h('div', { class: 'tools' }, a, b), out); return v;
+};
+VIEWS.modes = () => {
+  const v = h('div'); v.append(...head('Game Mode Explorer', 'Permanent, limited-time and discontinued modes with rules, scoring, dates and the developers’ stated reasons.'));
+  const rows = filt(DS.game_modes), TOD = Date.parse(META.as_of); const bars = rows.map(m => ({ m, a: Date.parse(m.intro_date), b: m.removed_date ? Date.parse(m.removed_date) : ((m.status === 'permanent' || m.status === 'returning') ? TOD : NaN) })).filter(x => !isNaN(x.a) && !isNaN(x.b) && x.b >= x.a);
+  v.append(card('Mode lifespans (days; intro → removal or today for permanent modes)', barChart(bars.sort((x, y) => x.a - y.a).map(x => ({ label: x.m.name || x.m.mode_id, value: Math.round((x.b - x.a) / 864e5), color: x.m.status === 'permanent' ? 'var(--s1)' : x.m.status === 'ltm' ? 'var(--s4)' : 'var(--s8)', tip: `${x.m.intro_date} → ${x.m.removed_date || 'today'} (${x.m.status || '?'})` })), { unit: 'days', left: 190 }), h('div', { class: 'legend' }, h('span', {}, h('i', { style: 'background:var(--s1)' }), 'permanent'), h('span', {}, h('i', { style: 'background:var(--s4)' }), 'limited-time'), h('span', {}, h('i', { style: 'background:var(--s8)' }), 'discontinued / other'))));
+  v.append(table('game_modes', [col('name', 'Mode'), col('status', 'Status'), col('intro_date', 'Introduced'), col('removed_date', 'Removed'), col('team_size', 'Team'), col('lobby_size', 'Lobby'), col('scoring_summary', 'Scoring'), col('rules_summary', 'Rules'), col('developer_rationale', 'Developer rationale'), col('popularity_note', 'Popularity'), col('verification_status', 'Evidence'), col('source_url', 'Src')], rows), h('h3', {}, 'Mode changes'), table('mode_changes', [col('mode_id', 'Mode'), col('date', 'Date'), col('change_description', 'Change'), col('previous_value', 'From'), col('new_value', 'To'), col('developer_rationale', 'Rationale'), col('verification_status', 'Evidence')], filt(DS.game_mode_changes)));
+  return v;
+};
+VIEWS.ranked = () => {
+  const v = h('div'); v.append(...head('Ranked Intelligence', 'Scoring systems, matchmaking changes, rank distributions and legend pick rates by tier. Empty cells mean NO retrievable source-backed observation — never zero.'));
+  const TIERS = ['rookie', 'bronze', 'silver', 'gold', 'platinum', 'diamond', 'master', 'predator'];
+  const pr = DS.legend_pick_rates.filter(r => BACKED.includes(r.verification_status) && r.value !== null && r.value !== undefined && !isNaN(+r.value));
+  const sets = {}; pr.forEach(r => { const k = [r.tracker_name || '?', r.observation_start || '', r.observation_end || '', r.metric || 'pick_rate'].join(' | '); (sets[k] = sets[k] || []).push(r); });
+  const keys = Object.keys(sets).sort((a, b) => sets[b].length - sets[a].length); const sel = h('select', {}, ...keys.map(k => h('option', { value: k }, `${k}  (${sets[k].length} obs)`))); const out = h('div');
+  const draw = () => { out.innerHTML = ''; const g = sets[sel.value] || []; const lg = [...new Set(g.map(r => r.legend_id))].sort(); const cols = ['general_br', 'ranked_overall', ...TIERS]; const cell = (l, c) => { const f = g.filter(r => r.legend_id === l && ((c === 'general_br' && r.mode_scope === 'general_br') || (c === 'ranked_overall' && r.mode_scope === 'ranked_overall') || (r.mode_scope === 'ranked_tier' && r.ranked_tier === c))); return f.length ? +f[0].value : null; };
+    out.append(lg.length ? heatmap(lg.map(l => ({ label: (DS.legends.find(x => x.legend_id === l) || {}).name || l })), cols.map(c => ({ label: c })), (r, c) => cell(lg.find(l => ((DS.legends.find(x => x.legend_id === l) || {}).name || l) === r.label), c.label), { unit: '%', naText: 'not observed in this tracker/window' }) : noData('this tracker/window has no per-legend rows.'), h('p', { class: 'sub' }, 'Population note: ', [...new Set(g.map(r => r.population_note).filter(Boolean))].join(' · ') || 'tracker populations are not the whole player base.')); };
+  sel.onchange = draw; if (keys.length) draw(); else out.append(noData('no source-backed pick-rate observations were retrieved at all. See data_coverage for details.'));
+  v.append(dsNote('legend_pick_rates', 'Different trackers measure different things (all-mode pick rate vs squad presence); sets are never merged.'), h('h3', {}, 'Legend × scope/tier heatmap'), h('div', { class: 'tools' }, sel), out);
+  v.append(h('h3', {}, 'All pick-rate observations'), table('legend_pick_rates', [col('legend_id', 'Legend'), col('mode_scope', 'Scope'), col('ranked_tier', 'Tier'), col('value', 'Value', { num: 1 }), col('metric', 'Metric'), col('observation_start', 'From'), col('observation_end', 'To'), col('tracker_name', 'Tracker'), col('sample_size', 'Sample'), col('verification_status', 'Evidence'), col('source_url', 'Src')], filt(DS.legend_pick_rates)));
+  v.append(h('h3', {}, 'Ranked rules history'), table('ranked_rules', [col('season_id', 'Season'), col('split', 'Split'), col('tiers', 'Tiers'), col('entry_cost_rp', 'Entry RP'), col('kill_rp', 'Kill RP'), col('assist_rp', 'Assist RP'), col('placement_rp_table', 'Placement'), col('demotion_rules', 'Demotion'), col('reset_rules', 'Reset'), col('scoring_notes', 'Notes'), col('verification_status', 'Evidence'), col('source_url', 'Src')], filt(DS.ranked_rules)),
+    h('h3', {}, 'Rank distribution'), dsNote('ranked_distribution'), table('ranked_distribution', [col('split', 'Split'), col('tier', 'Tier'), col('share_pct', '% of players', { num: 1 }), col('tracker_name', 'Tracker'), col('observation_date', 'Date'), col('comparability_note', 'Comparability'), col('verification_status', 'Evidence')], filt(DS.ranked_distribution)),
+    h('h3', {}, 'Matchmaking changes'), table('matchmaking_changes', [col('date', 'Date'), col('season_id', 'Season'), col('description', 'Change'), col('previous_rule', 'Before'), col('new_rule', 'After'), col('developer_rationale', 'Rationale'), col('behaviour_impact_note', 'Behaviour impact'), col('verification_status', 'Evidence')], filt(DS.matchmaking_changes)));
+  return v;
+};
+VIEWS.competitive = () => {
+  const v = h('div'); v.append(...head('Competitive Intelligence', 'ALGS and professional-scene statistics. Popularity, tournament effectiveness and theoretical strength are three different things and are not conflated here.'));
+  v.append(dsNote('competitive_meta'), table('competitive_meta', [col('event_date', 'Date'), col('tournament_name', 'Tournament'), col('region', 'Region'), col('subject_type', 'Subject'), col('subject_id', 'Who/what'), col('metric', 'Metric'), col('value', 'Value', { num: 1 }), col('unit', 'Unit'), col('sample_size', 'n'), col('verification_status', 'Evidence'), col('source_url', 'Src')], filt(DS.competitive_meta)), h('h3', {}, 'Team compositions'), table('legend_compositions', [col('composition', 'Composition'), col('metric', 'Metric'), col('value', 'Value', { num: 1 }), col('scope', 'Scope'), col('event_name', 'Event'), col('sample_size', 'n'), col('verification_status', 'Evidence'), col('source_url', 'Src')], filt(DS.legend_compositions)));
+  return v;
+};
+VIEWS.population = () => {
+  const v = h('div'); v.append(...head('Player Population', 'Steam concurrent players ≠ cross-platform active players. Each metric/scope is plotted separately as isolated dated observations (no connecting lines: intervals are irregular and definitions differ); nothing is combined or extrapolated.'));
+  const rows = DS.player_population.filter(r => r.value !== null && !isNaN(+r.value) && r.verification_status !== 'UNAVAILABLE'); const by = {}; rows.forEach(r => { const k = r.metric + ' · ' + String(r.platform_scope || 'scope n/a').split(';')[0].slice(0, 48); (by[k] = by[k] || []).push(r); });
+  if (!rows.length) v.append(noData('no numeric population observations were retrieved.')); Object.entries(by).forEach(([m, g]) => { const pts = g.map(r => ({ x: Date.parse(r.observation_start || r.observation_end || r.date), y: +r.value, tip: esc((r.platform_scope || '') + ' ' + (r.verification_status || '')) })).filter(p => !isNaN(p.x)).sort((a, b) => a.x - b.x); v.append(card(m + ' (n=' + g.length + ')', pts.length > 1 ? lineChart([{ name: m, points: pts }], { noLine: true, xfmt: x => new Date(x).toISOString().slice(0, 7), unit: g[0].unit || '' }) : h('p', {}, pts.length ? 'Single observation: ' + fmt(pts[0].y) : 'no dated points'), h('details', {}, h('summary', {}, 'Table view'), table('pop-' + m, [col('observation_start', 'From'), col('observation_end', 'To'), col('value', 'Value', { num: 1 }), col('unit', 'Unit'), col('platform_scope', 'Scope'), col('source_note', 'Note'), col('verification_status', 'Evidence'), col('source_url', 'Src')], g)))); });
+  v.append(h('h3', {}, 'All observations incl. unavailable markers'), table('player_population', [col('metric', 'Metric'), col('observation_start', 'From'), col('observation_end', 'To'), col('value', 'Value', { num: 1 }), col('unit', 'Unit'), col('platform_scope', 'Scope'), col('source_note', 'Note'), col('verification_status', 'Evidence'), col('source_url', 'Src')], DS.player_population));
+  return v;
+};
+function rankingsView() {
+  const R = AN.rankings || {}; const box = h('div', { class: 'grid g2' });
+  const lst = (t, arr, k = 'id') => card(t, Array.isArray(arr) && arr.length ? h('ol', {}, ...arr.map(x => h('li', {}, `${x[k]} — ${x.count}`))) : noData('insufficient data'));
+  box.append(lst('Legends: most documented buffs', R.legend_most_documented_buffs), lst('Legends: most documented nerfs', R.legend_most_documented_nerfs), lst('Legends: most reworks / class changes', R.legend_most_reworks), lst('Weapons: most frequently adjusted', R.weapon_most_frequently_adjusted));
+  const lt = (R.weapon_lethality_S31_all_computable || {}).rows || [];
+  box.append(card('Weapons (S31, theoretical body-shot, flagged by input provenance): highest DPS', lt.length ? table('rk-dps', [col('weapon_id', 'Weapon'), col('category', 'Category'), col('dps_body', 'DPS', { num: 1 }), col('dmg_per_mag', 'Dmg/mag', { num: 1 }), col('ttk_purple_s', 'TTK purple s', { num: 1 }), col('input_provenance', 'Inputs')], lt.slice().sort((a, b) => (b.dps_body || 0) - (a.dps_body || 0))) : noData('insufficient data')));
+  box.append(card('Basis', h('p', { class: 'note' }, (R.method_note || '') + ' ' + (R.legend_ranking_basis || ''))));
+  return box;
+}
+VIEWS.meta = () => {
+  const v = h('div'); v.append(...head('Meta Analysis', 'Documentation density and balance activity by season, plus the per-season meta narrative. Counts are lower bounds of what was retrievable, not the full official record.'));
+  const rows = (AN.season_rankings_all || []).filter(r => sn(r.season_id) >= sn(F.from) && sn(r.season_id) <= sn(F.to));
+  v.append(h('div', { class: 'grid g2' }, card('Documentation density: balance-change rows retrieved per season (legends + weapons) — reflects retrieval depth, not true change volume', colChart(rows.map(r => ({ label: r.name ? r.season_id + ' ' + r.name : r.season_id, short: r.season_id, value: r.legend_changes + r.weapon_changes, tip: `${r.legend_changes} legend · ${r.weapon_changes} weapon` })), { unit: 'changes' })), card('Documentation density: patch registry rows retrieved per season', colChart(rows.map(r => ({ label: r.season_id + ' ' + (r.name || ''), short: r.season_id, value: r.patches_documented, color: 'var(--s3)' })), { unit: 'patches' }))));
+  const cn = AN.pick_rates?.concentration_by_set || []; v.append(h('h3', {}, 'Pick-rate concentration (HHI / effective legends)'), cn.length ? table('concentration', [col('source', 'Source article'), col('scope', 'Scope'), col('tier', 'Tier'), col('start', 'From'), col('end', 'To'), col('legends_n', 'Legends', { num: 1 }), col('hhi_0_10000', 'HHI', { num: 1 }), col('effective_n_legends_exp_shannon', 'Effective N', { num: 1 }), col('top1_share_pct_of_listed', 'Top-1 share %', { num: 1 })], cn) : noData('no source-backed pick-rate set lists ≥8 legends; concentration indices are not computed rather than guessed.'));
+  v.append(h('h3', {}, 'Meta narrative by season'), table('meta_summary', [col('season_id', 'Season'), col('season_name', 'Name'), col('meta_summary', 'Meta summary'), col('historical_significance', 'Significance'), col('verification_status', 'Evidence')], filt(DS.seasons).sort((a, b) => sn(a.season_id) - sn(b.season_id)), { sort: 'season_id' }), h('h3', {}, 'Rankings (explicit methods; counts are documentation, not strength)'), rankingsView(), h('h3', {}, 'Statistical findings'), card('', h('pre', { style: 'white-space:pre-wrap;color:var(--ink2);font-size:12px;max-height:380px;overflow:auto' }, JSON.stringify({ pre_post_balance_effect: AN.pre_post_balance_effect, pick_rate_cross_set_correlations: AN.pick_rate_cross_set_correlations, patch_cadence: AN.patch_cadence?.gap_days, season_duration_days: AN.season_duration_days?.overall }, null, 1))));
+  return v;
+};
+VIEWS.compare = () => {
+  const v = h('div'); v.append(...head('Historical Comparison', 'Side-by-side reconstructed game states. Carry-forward applies only to structural values; pick rates are never carried forward.'));
+  const a = h('select', {}, ...SID.map(s => h('option', { value: s }, sname(s)))), b = h('select', {}, ...SID.map(s => h('option', { value: s }, sname(s)))); a.value = SID[Math.max(0, SID.length - 9)]; b.value = SID[SID.length - 1]; const out = h('div');
+  const setDiff = (x, y) => ({ add: y.filter(i => !x.includes(i)), del: x.filter(i => !y.includes(i)) });
+  const mapOf = (arr, k, vf) => { const m = {}; (arr || []).forEach(r => m[k(r)] = r[vf || 'value']); return m; };
+  const draw = () => { out.innerHTML = ''; const A = SNAP[a.value], B = SNAP[b.value]; if (!A || !B) { out.append(noData('snapshot missing')); return; }
+    out.append(h('div', { class: 'two' }, ...[A, B].map((S, i) => card(sname(i ? b.value : a.value), h('p', {}, 'Reconstruction: ', h('b', {}, S.reconstruction_level)), h('p', { class: 'sub' }, S.season?.meta_summary || 'no meta summary'), h('p', {}, `${S.legends_available.length} legends · ${S.weapons_available.length} weapons · ${S.maps_available.length} maps · ${S.game_modes.length} modes · ${S.events.length} events`)))));
+    const sec = (t, d) => h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, t), d.add.length ? h('p', { class: 'diff-add' }, '+ ', d.add.join(', ')) : '', d.del.length ? h('p', { class: 'diff-del' }, '− ', d.del.join(', ')) : '', !d.add.length && !d.del.length ? h('p', { class: 'sub' }, 'no difference') : '');
+    out.append(h('div', { class: 'grid g2', style: 'margin-top:12px' }, sec('Legends added/removed', setDiff(A.legends_available, B.legends_available)), sec('Weapons added/removed', setDiff(A.weapons_available, B.weapons_available)), sec('Maps', setDiff(A.maps_available, B.maps_available)), sec('Game modes', setDiff(A.game_modes, B.game_modes))));
+    const diffStats = (la, lb, key) => { const ma = mapOf(la, key), mb = mapOf(lb, key); const keys = [...new Set([...Object.keys(ma), ...Object.keys(mb)])].sort(); return keys.filter(k => String(ma[k]) !== String(mb[k])).map(k => ({ item: k, a: ma[k], b: mb[k], pct: (isFinite(+ma[k]) && isFinite(+mb[k]) && +ma[k] !== 0) ? +((+mb[k] - +ma[k]) / +ma[k] * 100).toFixed(1) : null })); };
+    const wd = diffStats(A.weapon_stats, B.weapon_stats, r => r.weapon_id + ' · ' + r.metric), ld = diffStats(A.legend_stats, B.legend_stats, r => r.legend_id + ' · ' + r.ability_slot + ' · ' + r.metric);
+    const dcols = [col('item', 'Item'), col('a', sname(a.value)), col('b', sname(b.value)), col('pct', 'Δ %', { num: 1 })];
+    out.append(h('h3', {}, 'Weapon stat differences'), wd.length ? table('cmp-weapons', dcols, wd) : noData('no differing weapon statistics between these snapshots (or none retrieved).'), h('h3', {}, 'Legend stat differences'), ld.length ? table('cmp-legends', dcols, ld) : noData('no differing legend statistics between these snapshots (or none retrieved).'));
+    const between = r => sn(r.season_id) > sn(a.value) && sn(r.season_id) <= sn(b.value);
+    out.append(h('h3', {}, 'Documented changes between the two seasons'), table('cmp-changes', [col('season_id', 'Season'), col('who', 'Who/what'), col('metric', 'Metric'), col('previous_value', 'From'), col('new_value', 'To'), col('classification', 'Class'), col('verification_status', 'Evidence')], [...DS.legend_changes.filter(r => between(r) && r.verification_status !== 'UNAVAILABLE').map(r => ({ ...r, who: r.legend_id })), ...DS.weapon_changes.filter(r => between(r) && r.verification_status !== 'UNAVAILABLE').map(r => ({ ...r, who: r.weapon_id }))], { sort: 'season_id' })); };
+  a.onchange = b.onchange = draw; draw(); v.append(h('div', { class: 'tools' }, 'Compare ', a, ' with ', b), out); return v;
+};
+VIEWS.data = () => {
+  const v = h('div'); v.append(...head('Data Explorer', 'Every dataset, the source registry, the claim-verification ledger and the statistical coverage matrix. All tables are downloadable.'));
+  const names = META.datasets.map(d => d.name); const sel = h('select', {}, ...names.map(n => h('option', { value: n }, `${n} (${(DS[n] || []).length})`))); const out = h('div');
+  const draw = () => { out.innerHTML = ''; const rows = filt(DS[sel.value] || []); const cs = [...new Set(rows.slice(0, 400).flatMap(r => Object.keys(r)))].filter(k => !['row_id', 'agent', '_dur'].includes(k)).slice(0, 14); out.append(table(sel.value, cs.map(k => col(k, k, { num: typeof rows.find(r => r[k] != null)?.[k] === 'number' })), rows)); };
+  sel.onchange = draw; draw();
+  v.append(h('div', { class: 'tools' }, 'Dataset: ', sel), out);
+  const cov = DS.data_coverage || []; const ds = [...new Set(cov.map(c => c.dataset))]; v.append(h('h3', {}, 'Statistical coverage matrix — rows per dataset × season (source-backed rows)'), heatmap(ds.map(d => ({ label: d })), SID.map(s => ({ label: s })), (r, c) => { const f = cov.find(x => x.dataset === r.label && x.season_id === c.label); return f ? f.source_backed : null; }, { naText: 'no rows' }));
+  v.append(h('h3', {}, 'Claim verification ledger'), DS.claim_verification?.length ? table('claim_verification', Object.keys(DS.claim_verification[0]).map(k => col(k, k)), DS.claim_verification) : noData('verification pass has not produced ledger rows.'));
+  v.append(h('h3', {}, 'Source registry'), table('sources', [col('source_id', 'ID'), col('domain', 'Domain'), col('url', 'URL', { render: r => h('a', { href: r.url, target: '_blank', rel: 'noopener noreferrer' }, r.url.length > 80 ? r.url.slice(0, 80) + '…' : r.url) }), col('source_tier', 'Tier'), col('rows_supported', 'Rows', { num: 1 }), col('datasets', 'Datasets')], DS.sources));
+  return v;
+};
+
+const NAV = [['overview', 'Overview'], ['seasons', 'Season Explorer'], ['timeline', 'Timeline'], ['legends', 'Legend Explorer'], ['weapons', 'Weapon Explorer'], ['maps', 'Map Explorer'], ['events', 'Event Encyclopedia'], ['patches', 'Patch Archive'], ['modes', 'Game Mode Explorer'], ['ranked', 'Ranked Intelligence'], ['competitive', 'Competitive Intelligence'], ['population', 'Player Population'], ['meta', 'Meta Analysis'], ['compare', 'Historical Comparison'], ['data', 'Data Explorer']];
+function buildNav() { const n = $('#nav'); n.innerHTML = ''; n.append(h('h1', {}, 'Apex Legends'), h('small', {}, 'Historical Intelligence Platform')); NAV.forEach(([k, l]) => n.append(h('button', { class: k === VIEW ? 'on' : '', onclick: () => { VIEW = k; location.hash = k; buildNav(); render(); } }, l))); }
+function render() { const v = $('#view'); v.innerHTML = ''; try { v.append(VIEWS[VIEW]()); } catch (e) { v.append(h('div', { class: 'warn' }, h('b', {}, 'Render error: '), e.message)); console.error(e); } $('#foot').textContent = `Built ${META.built} · research as of ${META.as_of} · ${META.rows_total.toLocaleString()} rows · evidence labels: ${Object.entries(META.status_counts).map(([k, n]) => k.toLowerCase() + ' ' + n).join(' · ')}`; }
+if (location.hash && VIEWS[location.hash.slice(1)]) VIEW = location.hash.slice(1);
+buildNav(); buildFilters(); render();
+</script>
+</body>
+</html>

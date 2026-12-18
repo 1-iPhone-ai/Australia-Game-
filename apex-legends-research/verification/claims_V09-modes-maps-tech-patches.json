@@ -1,0 +1,346 @@
+[
+ {
+  "row_id": "catalog-seasons-events-modes-mode-arenas",
+  "dataset": "game_modes",
+  "claim": {
+   "name": "Arenas",
+   "status": "discontinued",
+   "intro_date": "2021-05-04",
+   "removed_date": "2023-02-14",
+   "team_size": 3
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://charlieintel.com/will-arenas-return-to-apex-legends/228801"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-mode-br-solos",
+  "dataset": "game_modes",
+  "claim": {
+   "name": "Solos (Apex Solo)",
+   "status": "ltm",
+   "intro_date": "2019-08-13",
+   "team_size": 1
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.wiki.gg/wiki/Apex_Solo"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-mode-control",
+  "dataset": "game_modes",
+  "claim": {
+   "name": "Control",
+   "status": "ltm",
+   "intro_date": "2022-02-08"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/new-ltm-control/9464598"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-mode-knockout",
+  "dataset": "game_modes",
+  "claim": {
+   "name": "Knockout",
+   "status": "ltm",
+   "intro_date": "2024-09-17",
+   "removed_date": "2024-10-08"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.wiki.gg/wiki/Knockout"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-mode-ranked-arenas",
+  "dataset": "game_modes",
+  "claim": {
+   "name": "Ranked Arenas",
+   "status": "discontinued",
+   "intro_date": "2021-05-04",
+   "team_size": 3
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://charlieintel.com/will-arenas-return-to-apex-legends/228801"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-mode-shadow-royale",
+  "dataset": "game_modes",
+  "claim": {
+   "name": "Shadow Royale",
+   "status": "returning",
+   "intro_date": "2021-10-12",
+   "team_size": 3
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.wiki.gg/wiki/Monsters_Within"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-mode-team-deathmatch",
+  "dataset": "game_modes",
+  "claim": {
+   "name": "Team Deathmatch",
+   "status": "returning",
+   "intro_date": "2023-02-14"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.wiki.gg/wiki/Team_Deathmatch"
+ },
+ {
+  "row_id": "game-modes-m11",
+  "dataset": "game_modes",
+  "claim": {
+   "name": "Training / Firing Range",
+   "status": "permanent",
+   "intro_date": "2019-02-04",
+   "team_size": 1
+  },
+  "recorded_status": "RECALL_UNVERIFIED",
+  "recorded_source_url": null
+ },
+ {
+  "row_id": "catalog-weapons-maps:cat-map-broken-moon",
+  "dataset": "maps",
+  "claim": {
+   "name": "Broken Moon",
+   "release_date": "2022-11-01",
+   "release_season_id": "S15"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://www.windowscentral.com/gaming/apex-legends-eclipse-brings-item-gifting-and-a-new-map-called-broken-moon"
+ },
+ {
+  "row_id": "catalog-weapons-maps:cat-map-e-district",
+  "dataset": "maps",
+  "claim": {
+   "name": "E-District",
+   "release_date": "2024-08-06",
+   "release_season_id": "S22"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://dotesports.com/?p=1304041"
+ },
+ {
+  "row_id": "catalog-weapons-maps:cat-map-kings-canyon",
+  "dataset": "maps",
+  "claim": {
+   "name": "Kings Canyon",
+   "release_date": "2019-02-04",
+   "release_season_id": "S00"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://ea.com/games/apex-legends/maps"
+ },
+ {
+  "row_id": "catalog-weapons-maps:cat-map-storm-point",
+  "dataset": "maps",
+  "claim": {
+   "name": "Storm Point",
+   "release_date": "2021-11-02",
+   "release_season_id": "S11"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-weapons-maps:cat-map-training-area",
+  "dataset": "maps",
+  "claim": {
+   "name": "Training area (tutorial)",
+   "release_date": "2019-02-04",
+   "release_season_id": "S00"
+  },
+  "recorded_status": "RECALL_UNVERIFIED",
+  "recorded_source_url": null
+ },
+ {
+  "row_id": "maps-kings-canyon-worlds-edge:maps:004",
+  "dataset": "maps",
+  "claim": {
+   "name": "World's Edge",
+   "release_date": "2019-10-01",
+   "release_season_id": "S03"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "technical-evolution-001",
+  "dataset": "technical_changes",
+  "claim": {
+   "category": "tickrate",
+   "description": "Server tick rate documented as 20 Hz; Respawn engineers explained the 20 Hz design in the 'What makes Apex tick' servers/netcode developer deep dive (2021)."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://forums.ea.com/discussions/apex-legends-general-discussion-en/apex-servers-tick-rate-in-2026-has-it-improved/12692789"
+ },
+ {
+  "row_id": "technical-evolution-002",
+  "dataset": "technical_changes",
+  "claim": {
+   "category": "tickrate",
+   "description": "Respawn lead engineer Samy Duc argued a 60 Hz tick under the same model gives a 3-frame delay vs 5 frames at 20 Hz: only ~2 frames of best-case latency saved for roughly triple bandwidth and CPU cost. Respawn therefore did not move to 60 Hz at that time."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/respawn-addresses-netcode-servers-not-upgrading-apex-tick-rate-soon"
+ },
+ {
+  "row_id": "technical-evolution-004",
+  "dataset": "technical_changes",
+  "claim": {
+   "category": "netcode",
+   "description": "A patch reportedly raised the client update rate from 20 to over 60 updates per second (client-side rate, distinct from the server tick rate)."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://forums.ea.com/discussions/apex-legends-general-discussion-en/tickrate-stuff/5524360"
+ },
+ {
+  "row_id": "technical-evolution-007",
+  "dataset": "technical_changes",
+  "claim": {
+   "category": "crossplay",
+   "season_id": "S14",
+   "description": "Cross-play between PC and consoles introduced around Season 14 (Hunted), 2022."
+  },
+  "recorded_status": "RECALL_UNVERIFIED",
+  "recorded_source_url": null
+ },
+ {
+  "row_id": "technical-evolution-011",
+  "dataset": "technical_changes",
+  "claim": {
+   "category": "platform",
+   "description": "Native PS5 and Xbox Series X|S versions released (recalled as 2021, season unverified); later frame-rate options (e.g. 120 fps on consoles) not verified."
+  },
+  "recorded_status": "RECALL_UNVERIFIED",
+  "recorded_source_url": null
+ },
+ {
+  "row_id": "technical-evolution-014",
+  "dataset": "technical_changes",
+  "claim": {
+   "category": "anticheat",
+   "description": "Easy Anti-Cheat used as the anti-cheat in Apex Legends (recalled as in place from launch)."
+  },
+  "recorded_status": "RECALL_UNVERIFIED",
+  "recorded_source_url": null
+ },
+ {
+  "row_id": "gap-s31-cipher-state-patches-001",
+  "dataset": "patches",
+  "claim": {
+   "patch_name": "Apex Legends: Cipher patch notes (Season 31 launch)",
+   "date": "2026-11-03",
+   "season_id": "S31",
+   "version": "3.23 | 1.000.138",
+   "summary": "Season 31 Cipher launch: Crypto drone rework (battery), Lifeline and Revenant buffs, Loba and Axle nerfs, Akimbo Wingman added, Hemlok Burst returns, Strongholds replace/evolve Care Packages, Legend Banning in Diamond+ ranked. Third-party summaries also cite 99 QoL fixes and an install about 30 GB smaller."
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/cipher-patch-notes"
+ },
+ {
+  "row_id": "gap-weapons-balance-history-p-006",
+  "dataset": "patches",
+  "claim": {
+   "patch_name": "Ignite midseason",
+   "date": "2023-09-12",
+   "season_id": "S19",
+   "summary": "R-99 and C.A.R. 12->11; crafter swap (Hemlok, Alternator in); Wingman/sniper buffs per S19 summary."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.ea.com/ea-originals/news/ignite-mid-season-patch-notes"
+ },
+ {
+  "row_id": "seasons-S00-S02:patch:07",
+  "dataset": "patches",
+  "claim": {
+   "patch_name": "First live balance update (March 2019)",
+   "date": "2019-03-06",
+   "season_id": "S00",
+   "summary": "First live balance patch: Wingman and Peacekeeper nerfed; reported buffs to Longbow DMR and Havoc and nerfs to G7 Scout and Spitfire; no Legend ability changes (minor ability tweaks deferred to Season 1). Hitbox and character changes were previewed for Season 1."
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://dexerto.com/apex-legends/respawn-release-apex-legends-balance-update-wingman-and-peacekeeper-nerfs-and-much-more-429658"
+ },
+ {
+  "row_id": "seasons-S00-S02:patch:17",
+  "dataset": "patches",
+  "claim": {
+   "patch_name": "Server Patch 7/10/2019",
+   "date": "2019-07-10",
+   "season_id": "S02",
+   "summary": "Server patch fixing some script-error crashes and turning off the Spectator Indicator."
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://forums.ea.com/discussions/apex-legends-general-discussion-en/server-patch-live-on-all-platforms---7102019/5294461"
+ },
+ {
+  "row_id": "seasons-S03-S05-P-20191205-peacekeeper-projectile-width",
+  "dataset": "patches",
+  "claim": {
+   "patch_name": "Peacekeeper projectile width reduction",
+   "date": "2019-12-05",
+   "season_id": "S03",
+   "summary": "Peacekeeper projectile width reduced (value not retrieved)."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.wiki.gg/wiki/Season_3"
+ },
+ {
+  "row_id": "seasons-S03-S05-P-20200514-hit-reg-server-hotfix",
+  "dataset": "patches",
+  "claim": {
+   "patch_name": "Hit registration server-side hotfix",
+   "date": "2020-05-14",
+   "season_id": "S05",
+   "summary": "Server-side patch for all platforms to address hit-registration problems introduced around Season 5 launch; did not fully resolve the issue."
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": "https://www.gamespot.com/articles/new-apex-legends-update-fixes-hit-registration-iss/1100-6477587/"
+ },
+ {
+  "row_id": "seasons-S06-S08-boosted-launch",
+  "dataset": "patches",
+  "claim": {
+   "patch_name": "Season 6 Boosted launch patch",
+   "date": "2020-08-18",
+   "season_id": "S06",
+   "version": "1.43",
+   "summary": "Adds Rampart, universal Evo Armor starting at level 0, replicator crafting and a reworked World's Edge. Recon legends get large buffs (Bloodhound ult duration scaling and cheaper Eye of the Allfather cooldown, Crypto drone tougher with instant beacon deploy). Gibraltar bombardment cooldown up, Bangalore smoke cooldown down, Loba Black Market ult cooldown roughly halved or better. Hemlok, Charge Rifle, Triple Take, Mozambique and Havoc tuned."
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/season-6-patch-notes"
+ },
+ {
+  "row_id": "seasons-S06-S08-ranked-season-7",
+  "dataset": "patches",
+  "claim": {
+   "patch_name": "Ranked Season 7 announcement",
+   "date": "2020-11-04",
+   "season_id": "S07",
+   "summary": "First ranked split on Olympus, second on World's Edge."
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://ea.com/games/apex-legends/news/season-7-ranked"
+ },
+ {
+  "row_id": "seasons-S09-S11-patch-07",
+  "dataset": "patches",
+  "claim": {
+   "patch_name": "Bug fix update (July 2, 2021)",
+   "date": "2021-07-02",
+   "season_id": "S09",
+   "summary": "Bug-fix-only update; per DualShockers no balance changes and no new features."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.dualshockers.com/apex-update-july-2/"
+ },
+ {
+  "row_id": "seasons-S21-S23-patch-20240507-upheaval-launch",
+  "dataset": "patches",
+  "claim": {
+   "patch_name": "Upheaval launch patch notes",
+   "date": "2024-05-07",
+   "season_id": "S21",
+   "summary": "Season 21 launch: Alter added as new Legend, Broken Moon updated, Solos LTM returned, Wingman back in Care Package, 1x Digital Threat removed from floor loot, ranked reset rule changed, Exotic Shards added for Apex Artifacts. Numeric legend/weapon tuning not retrieved."
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/upheaval-patch-notes"
+ }
+]

@@ -1,0 +1,343 @@
+[
+ {
+  "row_id": "gap-population-steam-ea-001",
+  "dataset": "player_population",
+  "claim": {
+   "metric": "steam_peak_ccu",
+   "value": 624473,
+   "unit": "players",
+   "observation_start": "2023-02-18",
+   "observation_end": "2023-02-18",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://steamdb.info/app/1172470/charts"
+ },
+ {
+  "row_id": "gap-population-steam-ea-006",
+  "dataset": "player_population",
+  "claim": {
+   "metric": "steam_peak_ccu",
+   "value": 277417,
+   "unit": "players",
+   "observation_start": "2021-05-04",
+   "observation_end": "2021-05-06",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.pcgamesn.com/apex-legends/legacy-players-record"
+ },
+ {
+  "row_id": "gap-population-steam-ea-010",
+  "dataset": "player_population",
+  "claim": {
+   "metric": "steam_peak_ccu",
+   "value": 326928,
+   "unit": "players",
+   "observation_start": "2024-06-01",
+   "observation_end": "2024-06-30",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; monthly peak"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://gameriv.com/apex-legends-hits-325502-concurrent-players-on-steam-highest-peak-since-june-2024/"
+ },
+ {
+  "row_id": "gap-population-steam-ea-014",
+  "dataset": "player_population",
+  "claim": {
+   "metric": "steam_peak_ccu",
+   "value": 301520,
+   "unit": "players",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; 24h peak"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://gameriv.com/apex-legends-sets-a-new-player-record-for-the-season-with-a-huge-24-hour-peak/"
+ },
+ {
+  "row_id": "gap-population-steam-ea-021",
+  "dataset": "player_population",
+  "claim": {
+   "metric": "steam_avg_ccu",
+   "value": 73654,
+   "unit": "players",
+   "observation_start": "2025-10-01",
+   "observation_end": "2025-10-31",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; monthly average (approx)"
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": null
+ },
+ {
+  "row_id": "gap-population-steam-ea-027",
+  "dataset": "player_population",
+  "claim": {
+   "metric": "reported_players",
+   "value": 25000000,
+   "unit": "players",
+   "observation_start": "2019-02-04",
+   "observation_end": "2019-02-11",
+   "platform_scope": "All platforms (cross-platform); not Steam"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://www.engadget.com/2019-02-11-apex-legends-25-million-players.html"
+ },
+ {
+  "row_id": "gap-population-steam-ea-032",
+  "dataset": "player_population",
+  "claim": {
+   "metric": "mau",
+   "value": 20000000,
+   "unit": "players",
+   "observation_start": "2026-01-01",
+   "observation_end": "2026-12-14",
+   "platform_scope": "All platforms (cross-platform); not Steam; third-party estimate"
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": null
+ },
+ {
+  "row_id": "player-population-001",
+  "dataset": "player_population",
+  "claim": {
+   "metric": "steam_peak_ccu",
+   "value": 624473,
+   "unit": "players",
+   "observation_start": "2023-02-18",
+   "observation_end": "2023-02-18",
+   "platform_scope": "Steam only (PC); excludes console, Switch, mobile, EA app/Origin-launched PC players not counted via Steam"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://steamdb.info/app/1172470/charts"
+ },
+ {
+  "row_id": "competitive-algs-2020-2022-001",
+  "dataset": "competitive_meta",
+  "claim": {
+   "tournament_name": "ALGS Year 1 (overall)",
+   "subject_type": "rule",
+   "subject_id": "year1-online-regional-format-no-global-champion",
+   "metric": "rule_change",
+   "value": "No single global champion in Year 1 due to online regional format",
+   "unit": "text"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.fragster.com/every-team-that-has-won-the-algs-championship/"
+ },
+ {
+  "row_id": "competitive-algs-2020-2022-005",
+  "dataset": "competitive_meta",
+  "claim": {
+   "tournament_name": "ALGS Year 3 Championship",
+   "subject_type": "rule",
+   "subject_id": "algs-year3-championship-official-page-exists",
+   "metric": "rule_change",
+   "value": "Official EA page exists (content not retrieved)",
+   "unit": "text"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/news/year3-championship"
+ },
+ {
+  "row_id": "competitive-algs-2023-2026-3",
+  "dataset": "competitive_meta",
+  "claim": {
+   "tournament_name": "ALGS Year 5 Championship (2026 ALGS Championship), Sapporo",
+   "event_date": "2026-01",
+   "subject_type": "team",
+   "subject_id": "oblivion",
+   "metric": "rule_change",
+   "value": "First team from a Last Chance Qualifier to win an ALGS trophy",
+   "unit": "text"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esports.gg/news/apex-legends/algs-2026-championship-schedule-matches-and-results/"
+ },
+ {
+  "row_id": "gap-algs-meta-y4-winner",
+  "dataset": "competitive_meta",
+  "claim": {
+   "tournament_name": "ALGS Year 4 Championship (Sapporo)",
+   "event_date": "2025-02-02",
+   "subject_type": "team",
+   "subject_id": "gonext-esports",
+   "metric": "placement",
+   "value": 1,
+   "unit": "rank"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://sportskeeda.com/esports/news-gonext-esports-win-algs-year-4-championship-2025"
+ },
+ {
+  "row_id": "gap-algs-meta-y5-final-map",
+  "dataset": "competitive_meta",
+  "claim": {
+   "tournament_name": "ALGS Year 5 Championship (Sapporo)",
+   "event_date": "2026-01-18",
+   "subject_type": "map",
+   "subject_id": "storm-point",
+   "metric": "placement",
+   "value": "Deciding final game (match 9) on Storm Point; Oblivion won; Rampart banned",
+   "unit": "text"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esportsinsider.com/2026/01/oblivion-win-algs-year-5-championship-2026"
+ },
+ {
+  "row_id": "gap-algs-meta-y5-mappool-olympus",
+  "dataset": "competitive_meta",
+  "claim": {
+   "tournament_name": "ALGS Year 5 Championship (Sapporo)",
+   "event_date": "2025-11-23",
+   "subject_type": "map",
+   "subject_id": "olympus",
+   "metric": "rule_change",
+   "value": "Olympus added to Championship map pool, replacing Broken Moon (announced ~2025-11-23)",
+   "unit": "text"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://esportsinsider.com/2025/11/algs-championship-map-pool-change"
+ },
+ {
+  "row_id": "gap-algs-meta-y5-wpn-bocek-compound-bow",
+  "dataset": "competitive_meta",
+  "claim": {
+   "tournament_name": "ALGS Year 5 Championship (Sapporo)",
+   "event_date": "2026-01-18",
+   "subject_type": "weapon",
+   "subject_id": "bocek-compound-bow",
+   "metric": "kills",
+   "value": 132,
+   "unit": "count"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esportsinsider.com/2026/01/algs-most-popular-weapons-year-5-championship"
+ },
+ {
+  "row_id": "gap-algs-meta-y5-wpn-mozambique",
+  "dataset": "competitive_meta",
+  "claim": {
+   "tournament_name": "ALGS Year 5 Championship (Sapporo)",
+   "event_date": "2026-01-18",
+   "subject_type": "weapon",
+   "subject_id": "mozambique",
+   "metric": "kills",
+   "value": 85,
+   "unit": "count"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esportsinsider.com/2026/01/algs-most-popular-weapons-year-5-championship"
+ },
+ {
+  "row_id": "gap-algs-meta-y5-wpn-triple-take",
+  "dataset": "competitive_meta",
+  "claim": {
+   "tournament_name": "ALGS Year 5 Championship (Sapporo)",
+   "event_date": "2026-01-18",
+   "subject_type": "weapon",
+   "subject_id": "triple-take",
+   "metric": "kills",
+   "value": 266,
+   "unit": "count"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esportsinsider.com/2026/01/algs-most-popular-weapons-year-5-championship"
+ },
+ {
+  "row_id": "gap-algs-meta-y6s1-format",
+  "dataset": "competitive_meta",
+  "claim": {
+   "tournament_name": "ALGS Year 6 Split 1 Playoffs (Paris)",
+   "event_date": "2026-07-07",
+   "subject_type": "rule",
+   "subject_id": "group-stage-roundrobin",
+   "metric": "rule_change",
+   "value": "Split 1 Playoffs debuted a restructured Group Stage: full round-robin replacing previous Pool Play",
+   "unit": "text"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.techtimes.com/articles/319830/20260707/apex-legends-algs-split-1-playoffs-live-paris-2m-new-format-vk-gaming-defends.htm"
+ },
+ {
+  "row_id": "gap-ranked-s31-and-distribution-rr-001",
+  "dataset": "ranked_rules",
+  "claim": {
+   "season_id": "S31",
+   "split": "Split 1",
+   "scoring_notes": "Season 31 Cipher went live 2026-11-03 (patch 3.23 / 1.000.138 per mp1st). Official notes include Ranked section: Diamond+ legend bans plus scoring adjustments for wide-skill matches."
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/cipher-patch-notes"
+ },
+ {
+  "row_id": "gap-ranked-s31-and-distribution-rr-003",
+  "dataset": "ranked_rules",
+  "claim": {
+   "season_id": "S32",
+   "tiers": "Iron, Bronze, Silver, Gold, Platinum, Emerald, Diamond, Master, Grandmaster; Apex Predator becomes season-end badge for top 750 Grandmasters",
+   "scoring_notes": "ANNOUNCED not live. Diamond+ move to Pro-Am League (placement weighted above kills); Iron-Emerald Open League (kills weighted more). Weekly Ladders removed in S32; matches begin from Dropship; scoring slightly more kill-emphasis; team kill RP and revised rewards planned; exact S32 RP values unconfirmed. EA says roadmap 'may change'. Roadmap dated 2026-10-20."
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/ranked-roadmap-31-32"
+ },
+ {
+  "row_id": "gap-ranked-s31-and-distribution-rr-006",
+  "dataset": "ranked_rules",
+  "claim": {
+   "season_id": "S31",
+   "split": "Split 1",
+   "entry_cost_rp": "increased; example 9 RP (Gold-Diamond) per AgataSmurf only",
+   "scoring_notes": "Squad two or more tiers above opponents enters a 'Goliath match' with higher entry cost (first search summary); 'Challenger' counterpart not defined in retrieved text."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://agatasmurf.com/apex-ranked-roadmap-2027/"
+ },
+ {
+  "row_id": "gap-ranked-s31-and-distribution-rr-010",
+  "dataset": "ranked_rules",
+  "claim": {
+   "season_id": "S13",
+   "kill_rp": "Placement-based kill modifier list 30%, 50%, 80%, 100%, 120%, 150%, 200%"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/saviors-ranked-update"
+ },
+ {
+  "row_id": "gap-ranked-s31-and-distribution-rr-014",
+  "dataset": "ranked_rules",
+  "claim": {
+   "split": "Split 2"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/ranked/"
+ },
+ {
+  "row_id": "gap-ranked-s31-and-distribution-rr-017",
+  "dataset": "ranked_rules",
+  "claim": {
+   "season_id": "S31",
+   "scoring_notes": "Source A (roadmap coverage): ban selection from picks is deliberately random to prevent a ban meta. Source B (GameRiv): vote-weighted bans in matches with Diamond+ players."
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://gameriv.com/apex-legends-ranked-overhaul-season-31-legend-bans-season-32-new-ranks-and-pro-am-league/"
+ },
+ {
+  "row_id": "gap-ranked-s31-and-distribution-rr-021",
+  "dataset": "ranked_rules",
+  "claim": {
+   "season_id": "S29"
+  },
+  "recorded_status": "RECALL_UNVERIFIED",
+  "recorded_source_url": null
+ },
+ {
+  "row_id": "ranked-S00-S11-rr-005",
+  "dataset": "ranked_rules",
+  "claim": {
+   "season_id": "S11",
+   "split": "Season 11 (Escape) - claim only",
+   "scoring_notes": "Claimed max kill-point total per match 175 RP (forum recollection, unverified)."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends-escape-patch-notes/9464224"
+ }
+]

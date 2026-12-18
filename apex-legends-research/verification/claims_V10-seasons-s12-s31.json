@@ -1,0 +1,513 @@
+[
+ {
+  "row_id": "gapfill2-seasons-S21-S23-season-S21",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S21",
+   "date": "2024-05-07",
+   "season_number": 21,
+   "season_name": "Upheaval",
+   "start_date": "2024-05-07",
+   "end_date": "2024-08-05",
+   "duration_days": 91,
+   "new_legend_ids": [
+    "alter"
+   ],
+   "headline_changes": "New Legend Alter (ultimate creates a one-way portal); Solos returned as a takeover/limited playlist; Broken Moon updated; Wingman returned from the Care Package to the floor with projectile size back to pre-Care-Package values and damage 50->45 (as reported); 1x Digital Threat optic removed from the",
+   "meta_summary": "Press coverage retrieved is patch-note summaries, not meta analysis. Launch patch bundled a new Legend with a broad weapon/hop-up pass (Wingman, Longbow, Charge Rifle, Digital Threat removal) and Catalyst/Ash tweaks. Midseason June 25 targeted R-99 (buff) and Bloodhound (nerf) per Dexerto slug only.",
+   "historical_significance": "INFERENCE: an iterative content season (one new Legend plus balance pass, map update, Solos playlist) rather than a structural change; no new weapon/map/mode system was introduced. Alter later appears among 'struggling' Legends (PCGamesN, S23 midseason buff article), suggesting a weak long-term impa",
+   "transformative_flag": false,
+   "patchnotes_url": "Upheaval patch notes",
+   "end_date_reported": "2024-08-06"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/upheaval-patch-notes"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S28",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S28",
+   "date": "2026-02-10",
+   "season_number": 28,
+   "season_name": "Breach",
+   "start_date": "2026-02-10",
+   "end_date": "2026-05-04",
+   "duration_days": 84,
+   "new_weapon_ids": [
+    "hemlok-breach-elite"
+   ],
+   "headline_changes": "Hardlight Mesh; Fuse rework.",
+   "meta_summary": "No retrieved source states dominant legends/weapons by mode for S28. Evidence of intent: launch notes buffed three under-picked legends (Fuse, Bloodhound, Catalyst); EA's later S29 notes say Catalyst's pick rate rose only slightly after the S28 buffs and her stats did not hold, so she was adjusted a",
+   "historical_significance": "INFERENCE: moderately structural. Hardlight Mesh added a new destructible-environment layer and a new Controller toolkit, three legends were reworked/buffed, and ranked was moved to the ALGS-style Dropship entry, which is a notable policy reversal of the earlier Drop Zone approach. However, the retr",
+   "transformative_flag": true,
+   "patchnotes_url": "https://www.ea.com/games/apex-legends/apex-legends/news/breach-patch-notes"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S17",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S17",
+   "date": "2023-05-09",
+   "season_number": 17,
+   "season_name": "Arsenal",
+   "start_date": "2023-05-09",
+   "end_date": "2023-08-07",
+   "duration_days": 91,
+   "new_legend_ids": [
+    "ballistic"
+   ],
+   "headline_changes": "Ballistic.",
+   "meta_summary": "Support-class Legends (Loba noted by GameSpot/SI a week after launch) gained pick share under the new ranked rules (SI headline: ranked changes causing concerning meta changes and support picks). Weapon meta shifted by L-Star/Triple Take buffs and R-99/Charge Rifle nerfs. Mid-season (2023-06-20) cut",
+   "historical_significance": "Mostly an iterative season built on S16's class framework: one new Legend, Weapon Mastery progression and a ranked overhaul. Assessed as not transformative to core gameplay, though Weapon Mastery and ranked rules were notable additions (INFERENCE).",
+   "transformative_flag": false,
+   "patchnotes_url": "https://www.ea.com/ea-play/news/arsenal-patch-notes",
+   "end_date_reported": "2023-08-08"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.wiki.gg/wiki/Season"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S30",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S30",
+   "date": "2026-08-04",
+   "season_number": 30,
+   "season_name": "Marked",
+   "start_date": "2026-08-04",
+   "end_date": "2026-11-02",
+   "duration_days": 91,
+   "headline_changes": "Bloodhound rework.",
+   "meta_summary": "No tracker-grade pick/win/ALGS data retrieved for S30 (all UNAVAILABLE). Qualitative only: one third-party guide (allthings.how tier list, unverified opinion) placed Axle, Loba, Seer and Pathfinder at the top and called Bloodhound the season's clearest disappointment, despite the rework. EA's own se",
+   "historical_significance": "Mostly a legend-rework and loot-tuning season rather than a systemic one: single legend rework, POI changes on one map, a new attachment class and energy-weapon overhaul, minor ranked changes. EA explicitly said larger ranked changes would come in S31 and S32 (ranked roadmap), so S30 reads as a brid",
+   "transformative_flag": false,
+   "patchnotes_url": "https://www.ea.com/games/apex-legends/apex-legends/news/marked-patch-notes",
+   "transformative_reasoning": "INFERENCE: false. Reworked one legend and tuned loot/attachments; no new map, legend, mode or ranked-structure change; EA itself deferred ranked changes to S31/S32. Counter-consideration: Corrupted Attachments + energy-weapon overhaul + streamlined looting touch every match, so the call is moderate-",
+   "field_status": {
+    "headline_changes": "THIRD_PARTY/CORROBORATED (EA page snippets were navigation text only)",
+    "meta_summary": "UNAVAILABLE for tracker data; opinion only",
+    "new_ids": "No new legend/weapon retrieved; POI East Village is a map POI not a new map",
+    "end_date": "INFERENCE (day before S31 start)"
+   },
+   "duration_note": "INFERENCE: S31 start (2026-11-03) minus S30 start (2026-08-04) = 91 days if S30 start is correct.",
+   "incidental_s30_fact": "The Cipher search summary says a 1 October (2026) hotfix changed 'Axle' (not further described); that falls inside S30 by the draft dates. See patches row."
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S27",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S27",
+   "date": "2025-11-04",
+   "season_number": 27,
+   "season_name": "Amped",
+   "start_date": "2025-11-04",
+   "end_date": "2026-02-09",
+   "duration_days": 98,
+   "headline_changes": "Olympus update; Ranked kill points.",
+   "meta_summary": "No retrieved source states dominant legends/weapons by mode for S27. What the sources do say: the launch patch was a legend-buff-heavy balance pass (Valkyrie/Rampart/Horizon) plus an Olympus rework; the midseason Designer's Notes (Jan 6 2026) bought back power for staple ARs (R-301, Flatline) and re",
+   "historical_significance": "INFERENCE: an iterative map-refresh-plus-balance season. Olympus rework and movement/legend tuning were notable but no new legend, weapon, mode or core system appeared, and the midseason patch partly walked back launch weapon changes. Not transformative.",
+   "transformative_flag": false,
+   "patchnotes_url": "https://www.ea.com/games/apex-legends/apex-legends/news/amped-patch-notes"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S23",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S23",
+   "date": "2024-11-05",
+   "season_number": 23,
+   "season_name": "From the Rift",
+   "start_date": "2024-11-05",
+   "end_date": "2025-02-10",
+   "duration_days": 98,
+   "new_weapon_ids": [
+    "epg-1"
+   ],
+   "headline_changes": "Lifeline rework; Launch Royale LTM.",
+   "meta_summary": "Retrieved sources are patch-note summaries. Support class (Gibraltar, Newcastle, Lifeline, Conduit) was the obvious beneficiary of the launch patch; midseason continued 'season of support' framing with Loba/Mirage buffs (esports.gg). No ranked/pub usage statistics retrieved.",
+   "historical_significance": "INFERENCE: significant for the Support class (rework + perks) and LTM nostalgia mode, but built on the Class Perks framework started in S22; borderline. Flag set false pending evidence of meta shift.",
+   "transformative_flag": false,
+   "patchnotes_url": "https://forums.ea.com/discussions/apex-legends-general-discussion-en/season-23-from-the-rift-updates--patch-notes/5737011"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S15",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S15",
+   "date": "2022-11-01",
+   "season_number": 15,
+   "season_name": "Eclipse",
+   "start_date": "2022-11-01",
+   "end_date": "2023-02-13",
+   "duration_days": 105,
+   "new_legend_ids": [
+    "catalyst"
+   ],
+   "new_map_ids": [
+    "broken-moon"
+   ],
+   "headline_changes": "Catalyst; Broken Moon.",
+   "meta_summary": "Press coverage stresses that Eclipse shipped with no balance tweaks to any existing Legend, so the Legend meta (scan-heavy, Horizon strong at high ranks per one pick-rate article, Octane top overall pick per AFK Gaming) carried over from S14 largely unchanged; the weapon meta was nudged via hop-up/c",
+   "historical_significance": "Added the first new BR map since Storm Point (Season 11) and a defensive-control legend; Broken Moon introduced a smaller medium-sized map to the rotation. Further assessment not sourced.",
+   "transformative_flag": true,
+   "patchnotes_url": "https://www.ea.com/ea-originals/news/eclipse-patch-notes",
+   "field_conflicts": "end_date: 2023-02-13 <https://help.ea.com/en/articles/apex-legends/seasons-and-updates/> | 2023-02-14 <https://www.ea.com/ea-originals/news/eclipse-patch-notes>"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-s-001",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S18",
+   "date": "2023-08-08",
+   "season_number": 18,
+   "season_name": "Resurrection",
+   "start_date": "2023-08-08",
+   "end_date": "2023-10-30",
+   "duration_days": 84,
+   "headline_changes": [
+    "Revenant reworked from Assault to Skirmisher with new passive/tactical/ultimate; Forged Shadows shroud absorbs 75 damage; free to all players all season with challenges to unlock permanently",
+    "Charge Rifle reworked: projectile ballistics, no hitscan, no pre-fire laser, 80% damage retained when passing through players, opens doors, slightly better hipfire spread; Mastiff blast pattern tightened",
+    "Ring reworked: ring 1 about 20% larger in area; Airdrops, Mobile Respawn Beacon and Capture Bonus about 30% sooner in match time",
+    "Armor: White-to-Blue evo requirement 150 to 200; Blue and Purple armor spawn rate reduced 30%",
+    "Disruptor Rounds returned to hop-up rotation with higher shield damage (Alternator +20%, Peacekeeper +25% per pellet); Boosted Loader reworked to speed reload when nearly empty",
+    "All SMGs: ADS strafe speed 0.85 to 0.75 and headshot multiplier set to 1.25 (SMG nerfs); R-99 vertical recoil increased",
+    "Ranked retuned rather than reverted to pre-S17 (bonuses reduced); BR maps Broken Moon, Kings Canyon, Olympus"
+   ],
+   "meta_summary": "Patch-note-driven meta only (no tracker data retrieved): SMG nerfs (ADS strafe 0.75, headshot multiplier 1.25, R-99 recoil), Charge Rifle rework to a piercing projectile, Disruptor Rounds returning for shield-heavy fights, slower early armor evo (200 to reach Blue) with 30% fewer Blue/Purple armors,",
+   "historical_significance": "A rework-and-systems-tuning season rather than a content season: no new Legend, but a full kit rework of a legacy Legend (Revenant), a weapon rework (Charge Rifle), and early-game economy/armor/ring changes. Moderately impactful on pacing, not a structural reset.",
+   "transformative_flag": false,
+   "patchnotes_url": "https://www.ea.com/news/resurrection-patch-notes"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/news/resurrection-patch-notes"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S25",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S25",
+   "date": "2025-05-06",
+   "season_number": 25,
+   "season_name": "Prodigy",
+   "start_date": "2025-05-06",
+   "end_date": "2025-08-04",
+   "duration_days": 91,
+   "new_legend_ids": [
+    "sparrow"
+   ],
+   "headline_changes": "Sparrow; Arenas LTM.",
+   "meta_summary": "Retrieved coverage is patch-note level only: Sparrow described as having three strong abilities; Pathfinder, Wattson and Ash adjusted. No retrieved source states the dominant legends, weapons or ALGS strategies for this season. Pick-rate/win-rate data UNAVAILABLE here.",
+   "historical_significance": "Content-and-polish season rather than a systemic reset: one new legend, Arenas LTM return, a bow rework and loot-pool shuffles. Marked transformative=false (INFERENCE) because no retrieved source reports a mode, map or progression overhaul; mid-season Wattson buff was the highlight of Split 2.",
+   "transformative_flag": false,
+   "patchnotes_url": "https://www.ea.com/games/apex-legends/apex-legends/news/prodigy-patch-notes"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-seasons-003",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S14",
+   "date": "2022-08-09",
+   "season_number": 14,
+   "season_name": "Hunted",
+   "start_date": "2022-08-09",
+   "end_date": "2022-10-31",
+   "duration_days": 84,
+   "new_legend_ids": [
+    "vantage"
+   ],
+   "new_weapon_ids": [
+    "throwing-knife"
+   ],
+   "headline_changes": [
+    "Vantage (sniper/recon legend) added; Sniper's Mark ultimate: rifle does 50 unmarked vs 100 on marked targets, mark lasts 10 s, needs line of sight (forum quote via search summary).",
+    "Kings Canyon reforged (map overhaul); public rotation Kings Canyon, World's Edge, Storm Point.",
+    "Level cap raised.",
+    "Gold Knockdown Shield no longer grants Self Revive (GameSpot: self-revive moved to a deathbox mechanic).",
+    "Laser Sights attachment added for SMGs and pistols; Spitfire switched to light ammo with a recoil nerf; Wingman moved to sniper ammo/magazines.",
+    "Valkyrie nerfed (VTOL Jets 8% less acceleration, 33% more fuel use); Newcastle and Mad Maggie buffed; Crypto ultimate reportedly destroys Wattson Pylons (season attribution DISPUTED).",
+    "Ranked entry cost +5 for all tiers (summary).",
+    "Ginx headline lists an Arc Star nerf."
+   ],
+   "meta_summary": "Outlet headlines (Esports.gg: Valkyrie mains on life support, Newcastle mains rejoice; TheGamer winners and losers; Sportskeeda: newly improved Newcastle, Valkyrie nerfed) frame the balance direction: mobility legend Valkyrie down, Newcastle up. No retrieved source supplies pick rates, win rates or ",
+   "historical_significance": "High on systems: ended gold-shield self revive, reforged Kings Canyon and added an attachment type, i.e. several permanent changes to survivability and map. INFERENCE from coverage.",
+   "transformative_flag": true,
+   "patchnotes_url": "https://www.ea.com/games/apex-legends/news/hunted-patch-notes",
+   "field_conflicts": "end_date: 2022-11-01 <https://www.ea.com/able/news/hunted-patch-notes> | 2022-10-31 <https://help.ea.com/en/articles/apex-legends/seasons-and-updates/>",
+   "end_date_reported": "2022-11-01"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.ea.com/able/news/hunted-patch-notes"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S26",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S26",
+   "date": "2025-08-05",
+   "season_number": 26,
+   "season_name": "Showdown",
+   "start_date": "2025-08-05",
+   "end_date": "2025-11-03",
+   "duration_days": 91,
+   "new_weapon_ids": [
+    "re-45-burst-elite"
+   ],
+   "headline_changes": "Wildcard mode; Ranked Drop Zones.",
+   "meta_summary": "Pre-season reporting framed Ash and Alter (movement legends) as losers and Caustic/Bangalore as winners (esports.gg). At the mid-season patch esports.gg reported Ash was picked in about 20% of matches versus 10.8% for the second legend (tracker unspecified) and the dev nerfed her dash. No retrieved ",
+   "historical_significance": "Marked transformative=true (INFERENCE): permanent Wildcard mode, a ranked ruleset deliberately aligned with ALGS and Ranked loot (Heat Shield) changes, and a daytime E-District. Strength of effect on retention is not verified by retrieved data.",
+   "transformative_flag": true,
+   "patchnotes_url": "https://www.ea.com/en/games/apex-legends/apex-legends/news/showdown-patch-notes"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-season-S22",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S22",
+   "date": "2024-08-06",
+   "season_number": 22,
+   "season_name": "Shockwave",
+   "start_date": "2024-08-06",
+   "end_date": "2024-11-04",
+   "duration_days": 91,
+   "new_weapon_ids": [
+    "akimbo-mozambique",
+    "akimbo-p2020"
+   ],
+   "new_map_ids": [
+    "e-district"
+   ],
+   "headline_changes": "Class Perks extended to Controller (+25 shield while in the zone) and Recon (threat vision when ADS: Seer, Bloodhound, Crypto, Vantage); aim flinch removed from all weapons and most Legend abilities; aim assist strength reduced (18% console-crossplay-into-PC, 22% console performance-mode crossplay i",
+   "meta_summary": "Retrieved sources are patch-note summaries. Class-perk expansion plus aim flinch removal and aim assist cuts are the structural themes. No retrieved source states dominant legends/weapons by mode for the season.",
+   "historical_significance": "INFERENCE: transformative for system design - second/third class perk waves reshape Controller/Recon, aim flinch removal changes gunfight feel for all weapons, and aim assist reductions are a major input-balance change. Counterpoint: reception data not retrieved.",
+   "transformative_flag": true,
+   "patchnotes_url": "Shockwave patch notes"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/shockwave-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-s-002",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S19",
+   "date": "2023-10-31",
+   "season_number": 19,
+   "season_name": "Ignite",
+   "start_date": "2023-10-31",
+   "end_date": "2024-02-12",
+   "duration_days": 105,
+   "new_legend_ids": [
+    "conduit"
+   ],
+   "headline_changes": [
+    "New Legend Conduit (passive: speed burst when running toward a teammate outside tactical range)",
+    "Wingman replaces L-STAR in the Care Package with usual care-package buffs and new Skullpiercer Elite hop-up (ignores helmet headshot damage reduction); Hemlok damage 22 to 21",
+    "Catalyst Piercing Spikes reworked/nerfed (projectile distance cut about 50%, max sets on map reduced; core no longer blocks bullets)",
+    "Ranked Promotional Trials introduced and 3-stack premade restriction removed (per Dexerto ranked-update article; details in existing seasons row)",
+    "Storm Point update (ZEUS Station, ECHO HQ cover changes; new POIs per existing row); cross progression and welcome-respawn changes cited in coverage",
+    "Mid-season (2024-01-09): Crafting rotation R-301 and Volt out, Hemlok and Alternator in; R-99 and CAR damage reduced; Mastiff reload times reduced; Catalyst Piercing Spikes no longer need line of sight; Control map rotation Hammond Labs/Production Yard out, Lava Siphon/Caustic Treatment in; Final Fantasy VII Rebirth event tie-in"
+   ],
+   "meta_summary": "Patch-note-driven only: Wingman (now Care Package, with Skullpiercer Elite) and Hemlok trimmed; R-99/CAR damage reduced at mid-season (see DISPUTED CAR figure); Catalyst nerfed at launch and tweaked again at mid-season; Conduit introduced as a support/mobility Legend. No pick/win rate or ALGS usage ",
+   "historical_significance": "Mixed: a new Legend plus a ranked ladder change (Promotional Trials) that was reversed within one season (S20 removed them), and a Storm Point refresh. Not a lasting structural change on its own; its main lasting effect was the ranked experiment that S20 replaced.",
+   "transformative_flag": false,
+   "patchnotes_url": "https://www.ea.com/news/ignite-patch-notes"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/news/ignite-patch-notes"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S16",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S16",
+   "date": "2023-02-14",
+   "season_number": 16,
+   "season_name": "Revelry",
+   "start_date": "2023-02-14",
+   "end_date": "2023-05-08",
+   "duration_days": 84,
+   "new_weapon_ids": [
+    "nemesis-burst-ar"
+   ],
+   "headline_changes": "Legend class remaster; Arenas retired; Mixtape/TDM.",
+   "meta_summary": "Seer and Bloodhound were targeted by the heaviest nerfs to curb the scan meta, while Wraith, Pathfinder and Mirage were buffed. The Loadout's one-week pick-rate analysis said Pathfinder led the new meta and called the Wraith buff potentially meta-breaking (no figures retained). Weapon side: assault ",
+   "historical_significance": "Restructured the Legend class system (Offensive/Defensive splitting into Assault/Skirmisher and Controller/Support) and gave each class passive perks (supply-bin access, ring console, survey beacon, banner crafting), the most fundamental systemic change of the 15-17 window; also introduced Team Deat",
+   "transformative_flag": true,
+   "patchnotes_url": "https://www.ea.com/able/news/revelry-patch-notes",
+   "end_date_reported": "2023-05-09"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S31",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S31",
+   "date": "2026-11-03",
+   "season_number": 31,
+   "season_name": "Cipher",
+   "start_date": "2026-11-03",
+   "new_weapon_ids": [
+    "akimbo-wingman",
+    "hemlok-burst-ar"
+   ],
+   "headline_changes": "Crypto rework; Ranked legend bans.",
+   "meta_summary": "No tracker-grade pick/win/ALGS numbers retrieved for S31 (UNAVAILABLE). Third-party tier lists after launch (GameRiv, updated Nov 4) rated Crypto A-tier with Lifeline, Wraith and Bangalore and Ballistic C-tier; Skycoach's list said no single legend leads pick rate by a wide margin - both are opinion",
+   "historical_significance": "Structurally the most ambitious recent season on paper: first Legend Banning in Diamond+ ranked (per EA's ranked roadmap, a response to dominant metas), ranked entry gates (Level 20) and dynamic entry cost, a new mid-match loot objective (Strongholds), and a core-kit rework of a long-unloved legend ",
+   "transformative_flag": false,
+   "patchnotes_url": "https://www.ea.com/games/apex-legends/apex-legends/news/cipher-game-updates",
+   "transformative_reasoning": "INFERENCE (provisional): true because it changes ranked structure (legend bans, level gate, entry-cost model) and adds a new loot-structure system, not just numbers. Not outcome-tested: the season is 45 days old, and the midseason update is still pending.",
+   "field_status": {
+    "end_date": "UNAVAILABLE (ongoing)",
+    "meta_summary": "UNAVAILABLE for stats; opinion tier lists only",
+    "new_legend_ids": "none new (Crypto reworked)"
+   },
+   "duration_note": "Ongoing. CALCULATED elapsed days at 2026-12-18 = 45 (2026-11-03 to 2026-12-18); end date not retrieved, so total duration unknown."
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-seasons-002",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S13",
+   "date": "2022-05-10",
+   "season_number": 13,
+   "season_name": "Saviors",
+   "start_date": "2022-05-10",
+   "end_date": "2022-08-08",
+   "duration_days": 91,
+   "new_legend_ids": [
+    "newcastle"
+   ],
+   "headline_changes": [
+    "Newcastle (fortified support legend) added.",
+    "Fortified passive no longer reduces headshot damage (GameSpot headline: finally nerfs Fortified legends).",
+    "Large weapon pass: Ginx counted 16 guns affected; Kraber headshot multiplier 3.0 to 2.0 and body damage 145 to 140; LMGs, Spitfire, Rampage, Devotion, Havoc, Mastiff changed; Dual Shell removed from floor loot/crafting; Flatline and Longbow moved to floor loot.",
+    "Ranked overhaul reported (tier demotions, entry-cost adjustments, reworked ranked points to promote teamplay).",
+    "Storm Point additions (Downed Beast, IMC Armories) per earlier agent row.",
+    "13.1 midseason (slated 2022-06-21): legend buffs/nerfs, Awakening Collection Event, ranked softer split reset, R-301 and Rampage returned from crafting to floor loot."
+   ],
+   "meta_summary": "Launch-time tier lists (DBLTAP, Gamerant) put Gibraltar, Valkyrie and Bloodhound at the top, with Valkyrie described as strong into fortified teams; AFK Gaming listed Mastiff, Volt, Spitfire, Flatline and Kraber as S-tier weapons. These are outlet opinions, not statistics. Inverse/DBLTAP published S",
+   "historical_significance": "Higher than a typical legend-drop season: removed the Fortified headshot-damage reduction and rebalanced a large share of the weapon sandbox in one patch (Kraber one-shot headshot on fully armored players ended), plus a reported ranked structure change. INFERENCE from outlet coverage; long-term effe",
+   "transformative_flag": true,
+   "patchnotes_url": "https://www.ea.com/games/apex-legends/news/saviors-patch-notes",
+   "end_date_reported": "2022-08-09"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://www.ea.com/en-gb/news/saviors-patch-notes"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S29",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S29",
+   "date": "2026-05-05",
+   "season_number": 29,
+   "season_name": "Overclocked",
+   "start_date": "2026-05-05",
+   "end_date": "2026-08-03",
+   "duration_days": 91,
+   "new_legend_ids": [
+    "axle"
+   ],
+   "headline_changes": "Axle; Deathbox Respawns.",
+   "meta_summary": "Retrieved sources give legend-level direction only: Conduit 'spiked to the top of pick rates' after her S29 changes and was nerfed at midseason; Ballistic's pick rate was 'near the bottom' after several nerf rounds and he was buffed; Axle was nerfed within two months of release for tactical uptime a",
+   "historical_significance": "INFERENCE: probably the most system-altering of the three. Deathbox Respawns/Chained Healing changed the death/respawn loop, removing Tridents and rotational Ziprails changed traversal and rotation, and a light-ammo stack cut changed looting economy; one outlet calls it a 'massive meta shift'. Count",
+   "transformative_flag": false,
+   "patchnotes_url": "https://www.ea.com/en/games/apex-legends/apex-legends/news/overclocked-patch-notes"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S20",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S20",
+   "date": "2024-02-13",
+   "season_number": 20,
+   "season_name": "Breakout",
+   "start_date": "2024-02-13",
+   "end_date": "2024-05-06",
+   "duration_days": 84,
+   "headline_changes": "Legend upgrade system; ranked updates.",
+   "meta_summary": "Patch-note-driven only: the upgrade system added per-Legend mid-match power choices; the first Care Package set lost Care Package weapons at mid-season (replaced by seasonal Gold weapons R-301, RE-45, Mastiff, Devotion, 30-30); Bangalore, Conduit, Horizon and the 30-30/Hemlok/Wingman were the main n",
+   "historical_significance": "The most structurally significant of the three: replaced evo-armor progression with Legend Upgrades, rebuilt Ranked entry/RP rules (undoing S19 Promotional Trials), and reworked crafting. Fits the 'major systems reset' pattern more than S18/S19.",
+   "transformative_flag": true,
+   "patchnotes_url": "https://www.ea.com/en/games/apex-legends/apex-legends/news/breakout-patch-notes"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S12",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S12",
+   "date": "2022-02-08",
+   "season_number": 12,
+   "season_name": "Defiance",
+   "start_date": "2022-02-08",
+   "end_date": "2022-05-09",
+   "duration_days": 91,
+   "new_legend_ids": [
+    "mad-maggie"
+   ],
+   "headline_changes": "Mad Maggie; Control LTM.",
+   "meta_summary": "Retrieved sources describe S12 as a roster-light balance patch (only two existing legends, Crypto and Caustic, changed) built around a new offensive legend and an SMG-slot refresh (Volt in, Alternator back to the floor). GameSpot framed the Crypto change as making the least-popular legend finally vi",
+   "historical_significance": "Moderate. Opened Year 4, put Control (9v9) into the game as the first large-team LTM, reworked Olympus, and began the pattern of low-roster-churn legend tuning. INFERENCE: not a structural shake-up of BR gameplay.",
+   "transformative_flag": false,
+   "patchnotes_url": "https://www.ea.com/able/news/defiance-patch-notes",
+   "end_date_reported": "2022-05-10"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S24",
+  "dataset": "seasons",
+  "claim": {
+   "season_id": "S24",
+   "date": "2025-02-11",
+   "season_number": 24,
+   "season_name": "Takeover",
+   "start_date": "2025-02-11",
+   "end_date": "2025-05-05",
+   "duration_days": 84,
+   "headline_changes": "Ash rework.",
+   "meta_summary": "Per retrieved third-party reporting: Ash went from a low-pick legend to the most-picked legend after launch (esports.gg reports pick rate rising from about 4.5% to 26.2%; tracker and window not stated, so not entered as a pick-rate row). Assault legends (Ash, Ballistic) dominated pubs; Ash received ",
+   "historical_significance": "Systemic season: the EVO/armor ladder was recapped and Red armor made a purchasable-style mythic upgrade, while class perks were rewritten (Assault at launch, Skirmisher at midseason). Chosen as transformative=true on INFERENCE grounds: it changed progression (armor ceiling), re-tuned two classes an",
+   "transformative_flag": false,
+   "patchnotes_url": "https://www.ea.com/games/apex-legends/news/takeover-patch-notes",
+   "field_conflicts": "end_date: 2025-05-06 <https://help.ea.com/en/articles/apex-legends/seasons-and-updates/> | 2025-05-05 <https://www.ea.com/games/apex-legends/news/takeover-patch-notes>",
+   "end_date_reported": "2025-05-06"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ }
+]

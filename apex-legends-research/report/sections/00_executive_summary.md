@@ -1,0 +1,40 @@
+# 0. Executive summary
+
+## 0.1 Purpose
+
+This report reconstructs the history of Apex Legends from its launch on 2019-02-04 to Season 31 "Cipher" (research as of 2026-12-18) and attaches an explicit evidence label to every fact. It answers, as far as retrieved evidence allows, how the game evolved, what is known about Legend and weapon popularity, ranked play, the competitive scene and player numbers, and how much confidence each answer deserves. Where evidence is thin, disputed or absent, the report says so.
+
+## 0.2 What was built
+
+- **A canonical database** of 3,600 rows in 33 datasets (seasons, patches, Legends, weapons, equipment, maps, events, modes, ranked rules, ALGS results, pick and win rates, population, gameplay and technical changes). It was assembled from 85 specialist research files holding 4,049 raw rows, with 21 exact duplicates removed, 416 rows merged into entity rows, 8 rows deleted by corrections and 4 statistic rows quarantined for lacking a source URL.
+- **Derived products:** a statistical analysis, 15 generated figures (a 16th, a per-tier pick-rate heatmap, was deliberately not generated for lack of data), one reconstructed game state per season (32 snapshots), encyclopedias, per-Legend and per-weapon reference dossiers, an interactive dashboard, a source registry of 803 URLs, and a claim-verification ledger of 555 independently checked claims.
+- **A written report** with season-by-season history, thematic analysis, a final assessment of sixteen questions, and appendices on seasons, Legends, weapons, rankings, coverage, evidence quality, verification, corrections and adversarial review.
+
+## 0.3 Most important findings
+
+1. **Timeline.** Apex launched on 2019-02-04 (corroborated) and Season 31 began on 2026-11-03 (official). The 30 completed seasons average 92.9 days (calculated).
+2. **Growth of content.** The roster grew from 8 Legends to 28 (15 official and 11 corroborated rows; 2 rows are DISPUTED on class labels only, not on existence), with one new Legend per season through Season 15 and five more since. There are six battle-royale maps, the newest being E-District on 2024-08-06 (corroborated), and 37 registered weapon entities, with no new standard loot-pool weapon after Season 16 (later additions are Akimbo or Elite variants and the limited-use EPG-1; inference).
+3. **Systems were rebuilt repeatedly.** Ranked Leagues began in Season 2 (official), a five-class system in Season 16 (corroborated), Legend Upgrades in Season 20 (corroborated), an armor cap and helmet removal in Season 24 (official), Deathbox Respawns in Season 29 (official), and Legend Banning for Diamond+ ranked in Season 31 (official). Which seasons were "most transformative" is an inference from counting structural changes; no retention or sentiment data exists.
+4. **Balance records are lower bounds.** The database holds 380 Legend-change rows and 298 weapon-change rows; among source-backed weapon rows nerfs outnumber buffs 103 to 57. These counts measure what was retrieved, not how much Respawn changed.
+5. **Popularity data are thin.** No official numeric pick-rate table was retrieved. Of 142 numeric popularity rows (36 of them ALGS presence rows and 4 squad-presence rows, kept as separate metrics), 115 are source-backed (3rd-party or corroborated), grouped into 49 single-source sets; 21 are DISPUTED and 6 are estimates. Tracker (non-ALGS) numeric rows touch 13 of 32 seasons, but only 12 of them have source-backed values (Season 28 rests on a single estimate), and the figures come from trackers with self-selected populations (3rd-party). No source-backed Season 31 pick rate was retrieved for Rookie to Master (only three Predator top-100 figures from one commercial page), and the analysis found zero eligible before/after pairs, so no claim is made that any balance change moved popularity.
+6. **Casual versus competitive.** The only direct contrast is Gibraltar: about 100% presence in one ALGS playoff table against 3.6% in casual play in the same undated article (3rd-party; the casual value corroborated). Other pairings are inference: ALGS figures are shares of team slots, public figures shares of tracked players.
+7. **Lethality and time to kill.** No measured time-to-kill series exists. Dated changes include an armor cut reverted within about a month (Season 6, official revert), a deliberate shortening in Season 24 (official damage increases; intent 3rd-party) and a later acknowledged drift upward (3rd-party summary). Season 31 theoretical values exist for 19 of 37 weapons, only 3 with fully source-backed inputs (calculated).
+8. **Player population.** Retrieved Steam peaks include 117,193 (November 2020), 624,473 on 2023-02-18 (corroborated) and 263,888 in November 2026 (3rd-party). These are mixed-window observations from different sources, not a continuous time series, so no trend rate is claimed. Steam is a PC subset; no all-platform series exists, and cumulative unique players across all platforms passed 100 million by April 2021 (corroborated).
+9. **Ranked and competitive.** Ranked rules changed in nearly every era and are not comparable across seasons. An S32 redesign was announced (official, announced, not live). ALGS champions are documented for recent years, including Oblivion at the Year 5 Championship and Team Liquid at the Year 6 Split 2 Playoffs (corroborated), but per-Legend presence for Year 6 was not retrieved.
+10. **Developer philosophy.** Official rows show a move from a 2019 goal of rough parity across rig sizes to a multi-input approach using availability-adjusted pick rate, encounter win rate, fight effectiveness and "frustration to face" (official, read as search summaries). No numeric pick-rate or win-rate target bands were found.
+
+## 0.4 Main caveats
+
+- **All research used web-search summaries.** Official pages were seen as titles and snippets, so an "official" label means a search result attributed a fact to an official page, not that the page was read.
+- **Placeholders and recall.** 24.2% of rows are recorded gaps (UNAVAILABLE) and 6.7% are recall-unverified structural rows that are not used as facts. The evidence mix is 11.6% official, 10.8% corroborated, 33.7% 3rd-party and 9.1% DISPUTED.
+- **Statistical discipline.** Pick rate, win rate, squad presence and ALGS presence are different metrics and are never merged. Steam concurrent players are not total players. Theoretical damage and time-to-kill ignore recoil, accuracy and delays. Documentation counts measure retrieval depth, not change volume. Judgements such as "transformative" are inference.
+- **Not assessable.** Whether balance improved, how map design shaped play, and what ranked or event changes did to behaviour or engagement cannot be answered from the retrieved evidence.
+
+## 0.5 Verification outcomes
+
+- **Consolidation:** the consolidation report logged no problems; 47 reviewed corrections changed 71 raw rows; 18 season end dates were normalised (a season ends the day before the next begins), 6 disputed season rows were resolved to the official source, and 23 rows were reassigned to the season containing their date.
+- **Independent claim verification:** 555 claims were sampled in a purposive, not random, way. Of 469 actually checked, 215 were confirmed (45.8%), 154 partially confirmed (32.8%), 85 unverifiable (18.1%) and 15 contradicted (3.2%); 86 were not checked, mostly for search budget. Recall-only rows fared worst (4 of 9 checked were contradicted).
+- **Adversarial review:** two reviews raised 65 items, resolved as 44 fixed, 2 fixed at medium confidence, 2 partly fixed, 14 limitations stated, 2 rejected as false positives and 1 resolved.
+- **Game-state coverage:** of 32 season snapshots, 15 are rated full and 17 partial by the build rule; a stricter recount finds 7 fully source-backed.
+
+Overall confidence is medium for names, dates and what changed when (high only for season names and start dates), low for every statistic, and not assessable for causal or quality questions.

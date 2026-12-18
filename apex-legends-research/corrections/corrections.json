@@ -1,0 +1,643 @@
+[
+ {
+  "id": "C001",
+  "dataset": "patches",
+  "op": "set",
+  "match": {
+   "row_id": "gap-weapons-balance-history-p-006"
+  },
+  "set": {
+   "patch_id": "P-20240109-ignite-midseason",
+   "date": "2024-01-09"
+  },
+  "reason": "Ignite mid-season patch went live 2024-01-09, not the estimated 2023-09-12 (which precedes S19 start 2023-10-31)",
+  "origin": "AF-03",
+  "evidence_url": "https://www.si.com/esports/apex-legends/ignite-mid-season-19-patch-notes"
+ },
+ {
+  "id": "C002",
+  "dataset": "patches",
+  "op": "set",
+  "match": {
+   "row_id": "seasons-S18-S20-p-s19-mid"
+  },
+  "set": {
+   "patch_id": "P-20240109-ignite-midseason",
+   "date": "2024-01-09"
+  },
+  "reason": "Undated official row for the same patch as C001; date supplied by independent search result (SportsKeeda/SI); official URL retained",
+  "origin": "AF-04"
+ },
+ {
+  "id": "C003",
+  "dataset": "patches",
+  "op": "set",
+  "match": {
+   "row_id": "seasons-S24-S26:takeover-game-updates"
+  },
+  "set": {
+   "patch_type": "announcement",
+   "announced_or_live": "announced"
+  },
+  "reason": "Pre-season announcement article, not a live patch; excluded from patch-cadence statistics",
+  "origin": "AF-05"
+ },
+ {
+  "id": "C004",
+  "dataset": "patches",
+  "op": "set",
+  "match": {
+   "row_id": "seasons-S18-S20-p-s19-announce"
+  },
+  "set": {
+   "patch_type": "announcement",
+   "announced_or_live": "announced"
+  },
+  "reason": "Pre-release preview article, not a live patch",
+  "origin": "AF-05"
+ },
+ {
+  "id": "C011",
+  "dataset": "legend_changes",
+  "op": "set",
+  "match": {
+   "row_id": "legends-01-bloodhound-chg-010"
+  },
+  "set": {
+   "season_id": "S16",
+   "date": "2023-02-14"
+  },
+  "reason": "Class-system change rows were dated 2021-11-02 (S11 start / S09); independent review places the class-rework change in S16 (2023-02-14). Medium confidence; original date kept in original_values",
+  "origin": "AF-19"
+ },
+ {
+  "id": "C012",
+  "dataset": "legend_changes",
+  "op": "set",
+  "match": {
+   "row_id": "legends-01-bloodhound-chg-011"
+  },
+  "set": {
+   "season_id": "S16",
+   "date": "2023-02-14"
+  },
+  "reason": "Class-system change rows were dated 2021-11-02 (S11 start / S09); independent review places the class-rework change in S16 (2023-02-14). Medium confidence; original date kept in original_values",
+  "origin": "AF-19"
+ },
+ {
+  "id": "C013",
+  "dataset": "legend_changes",
+  "op": "set",
+  "match": {
+   "row_id": "legends-01-bloodhound-chg-012"
+  },
+  "set": {
+   "season_id": "S16",
+   "date": "2023-02-14"
+  },
+  "reason": "Class-system change rows were dated 2021-11-02 (S11 start / S09); independent review places the class-rework change in S16 (2023-02-14). Medium confidence; original date kept in original_values",
+  "origin": "AF-19"
+ },
+ {
+  "id": "C014",
+  "dataset": "legend_changes",
+  "op": "set",
+  "match": {
+   "row_id": "legends-01-bloodhound-chg-013"
+  },
+  "set": {
+   "season_id": "S16",
+   "date": "2023-02-14"
+  },
+  "reason": "Class-system change rows were dated 2021-11-02 (S11 start / S09); independent review places the class-rework change in S16 (2023-02-14). Medium confidence; original date kept in original_values",
+  "origin": "AF-19"
+ },
+ {
+  "id": "C015",
+  "dataset": "legend_changes",
+  "op": "set",
+  "match": {
+   "row_id": "legends-01-bloodhound-chg-014"
+  },
+  "set": {
+   "season_id": "S16",
+   "date": "2023-02-14"
+  },
+  "reason": "Class-system change rows were dated 2021-11-02 (S11 start / S09); independent review places the class-rework change in S16 (2023-02-14). Medium confidence; original date kept in original_values",
+  "origin": "AF-19"
+ },
+ {
+  "id": "C020",
+  "dataset": "game_modes",
+  "op": "set",
+  "match": {
+   "row_id": "gap-s31-cipher-state-game_modes-001",
+   "mode_id": "ranked-br"
+  },
+  "set": {
+   "intro_date": "2019-07-02",
+   "intro_season_id": "S02"
+  },
+  "reason": "Ranked BR introduced S02 (2019-07-02); 2026-11-03 is the S31 start (current-state snapshot date)",
+  "origin": "AF-20"
+ },
+ {
+  "id": "C021",
+  "dataset": "game_modes",
+  "op": "set",
+  "match": {
+   "row_id": "gap-maps-modes-current-game_modes-001"
+  },
+  "set": {
+   "intro_date": "2021-05-04",
+   "removed_date": "2023-02-14"
+  },
+  "reason": "Keep intro and removal dates in separate fields (removal date was interpreted as intro)",
+  "origin": "AF-21"
+ },
+ {
+  "id": "C022",
+  "dataset": "game_modes",
+  "op": "set",
+  "match": {
+   "row_id": "game-modes-m06"
+  },
+  "set": {
+   "intro_season_id": "S09"
+  },
+  "reason": "Ranked Arenas intro season reconciled with its own date 2021-05-04 (S09)",
+  "origin": "AF-21"
+ },
+ {
+  "id": "C023",
+  "dataset": "game_modes",
+  "op": "set",
+  "match": {
+   "row_id": "catalog-seasons-events-modes-mode-ranked-arenas"
+  },
+  "set": {
+   "intro_season_id": "S09"
+  },
+  "reason": "as C022",
+  "origin": "AF-21"
+ },
+ {
+  "id": "C030",
+  "dataset": "events",
+  "op": "delete",
+  "match": {
+   "event_id": "overdrive"
+  },
+  "set": {},
+  "reason": "Overdrive is the Season 29 name (EA slug overclocked), not an event; both rows removed",
+  "origin": "AF-24"
+ },
+ {
+  "id": "C031",
+  "dataset": "events",
+  "op": "delete",
+  "match": {
+   "event_id": "season-31-cipher-launch"
+  },
+  "set": {},
+  "reason": "Season launch context row, not an event",
+  "origin": "AF-24"
+ },
+ {
+  "id": "C032",
+  "dataset": "events",
+  "op": "set",
+  "match": {
+   "event_id": "galactic-games"
+  },
+  "set": {
+   "start_date": "2025-08-19",
+   "end_date": "2025-09-09",
+   "season_id": "S26"
+  },
+  "reason": "Wiki end 2025-11-04 is Raise Hell end; EA + 4 outlets say 2025-08-19 to 2025-09-09",
+  "origin": "AF-25",
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/galactic-games-event"
+ },
+ {
+  "id": "C033",
+  "dataset": "events",
+  "op": "set",
+  "match": {
+   "row_id": "events-S11-S21-010"
+  },
+  "set": {
+   "season_id": "S19",
+   "start_date": "2024-01-09",
+   "end_date": "2024-01-30"
+  },
+  "reason": "FF VII Rebirth crossover ran 2024-01-09 to 2024-01-30 with the Ignite mid-season update",
+  "origin": "AF-26",
+  "evidence_url": "https://www.si.com/esports/apex-legends/ignite-mid-season-19-patch-notes"
+ },
+ {
+  "id": "C040",
+  "dataset": "legends",
+  "op": "set",
+  "match": {
+   "row_id": "legends-04-fuse:legend:fuse"
+  },
+  "set": {
+   "class_original": "Offensive"
+  },
+  "reason": "Fuse launched as Offensive (Assault is the S09+ class name)",
+  "origin": "AF-28"
+ },
+ {
+  "id": "C041",
+  "dataset": "legends",
+  "op": "set",
+  "match": {
+   "row_id": "legends-05-newcastle-legends-001"
+  },
+  "set": {
+   "class_original": "Defensive"
+  },
+  "reason": "Newcastle launched as Defensive (Support is incorrect for launch class)",
+  "origin": "AF-29"
+ },
+ {
+  "id": "C042",
+  "dataset": "legend_changes",
+  "op": "set",
+  "match": {
+   "row_id": "legends-05-newcastle-legend_changes-020"
+  },
+  "set": {
+   "previous_value": null,
+   "new_value": null,
+   "classification": "other",
+   "pct_change": null
+  },
+  "reason": "Source text internally inconsistent (penalty \"reduced from 25% to 75%\"); numeric direction cannot be determined",
+  "origin": "AF-32"
+ },
+ {
+  "id": "C050",
+  "dataset": "weapons",
+  "op": "set",
+  "match": {
+   "weapon_id": "havoc"
+  },
+  "set": {
+   "release_date": "2019-02-20",
+   "release_season_id": "S00"
+  },
+  "reason": "Havoc added to the game with the Launch/Season 0 update on 2019-02-20 per independent review (medium confidence)",
+  "origin": "AF-15"
+ },
+ {
+  "id": "C060",
+  "dataset": "legend_changes",
+  "op": "set",
+  "match": {
+   "row_id": "gapfill2-seasons-S18-S20-l-008"
+  },
+  "set": {
+   "classification": "other",
+   "verification_status": "DISPUTED"
+  },
+  "reason": "Verifier: EA Ignite mid-season notes describe spikes needing line of sight to activate; recorded direction (requirement removed, buff) appears reversed",
+  "origin": "V11"
+ },
+ {
+  "id": "C061",
+  "dataset": "legend_changes",
+  "op": "set",
+  "match": {
+   "row_id": "gapfill2-seasons-S24-S26:lc:009"
+  },
+  "set": {
+   "metric": "passive_shield_regen_rate",
+   "previous_value": 1,
+   "new_value": 2,
+   "unit": "per_s",
+   "classification": "buff",
+   "pct_change": 100.0
+  },
+  "reason": "Two independent sources (The Spike, DBLTap) say the passive regen doubled (faster); the \"timer 1s to 2s\" metric label was mislabelled",
+  "origin": "V11",
+  "evidence_url": "https://www.thespike.gg/apex-legends/legends/wattson-mid-season-buff"
+ },
+ {
+  "id": "C062",
+  "dataset": "player_population",
+  "op": "set",
+  "match": {
+   "row_id": "gapfill2-population-045"
+  },
+  "set": {
+   "date": "2019-05-03",
+   "season_id": "S01"
+  },
+  "reason": "The 770K cheater-ban figure dates to early May 2019 (Engadget 2019-05-03), not 2024",
+  "origin": "V15",
+  "evidence_url": "https://www.engadget.com/2019/05/03/apex-legends-blocked-cheater-accounts/"
+ },
+ {
+  "id": "C063",
+  "dataset": "player_population",
+  "op": "delete",
+  "match": {
+   "row_id": "gapfill2-population-046"
+  },
+  "set": {},
+  "reason": "\"Nearly 800,000\" is a headline rounding of the 2019 770K figure (row 045), not a separate count",
+  "origin": "V15"
+ },
+ {
+  "id": "C064",
+  "dataset": "player_population",
+  "op": "delete",
+  "match": {
+   "row_id": "gapfill2-population-006"
+  },
+  "set": {},
+  "reason": "Rounded variant (410k) of the same S13 Steam peak as row 007; not an independent observation",
+  "origin": "V15"
+ },
+ {
+  "id": "C065",
+  "dataset": "player_population",
+  "op": "delete",
+  "match": {
+   "row_id": "gapfill2-population-008"
+  },
+  "set": {},
+  "reason": "Rounded variant (411k) of the same S13 Steam peak as row 007; not an independent observation",
+  "origin": "V15"
+ },
+ {
+  "id": "C066",
+  "dataset": "player_population",
+  "op": "set",
+  "match": {
+   "row_id": "gapfill2-population-007"
+  },
+  "set": {
+   "verification_status": "ESTIMATE"
+  },
+  "reason": "Three rounded/lower-bound variants of one peak (SteamDB ~412.5k); kept as one rounded observation, \"over 412,000\"",
+  "origin": "V15"
+ },
+ {
+  "id": "C067",
+  "dataset": "competitive_meta",
+  "op": "set",
+  "match": {
+   "row_id": "gapfill2-algs-early-007"
+  },
+  "set": {
+   "verification_status": "DISPUTED"
+  },
+  "reason": "Verifier: 1,000,000 USD was the initial base pool; the final Championship pool was 2,580,590 USD. Kept as DISPUTED/historical announcement figure",
+  "origin": "V14"
+ },
+ {
+  "id": "C068",
+  "dataset": "competitive_meta",
+  "op": "set",
+  "match": {
+   "row_id": "gapfill2-algs-early-008"
+  },
+  "set": {
+   "value": "2580590",
+   "verification_status": "THIRD_PARTY"
+  },
+  "reason": "Verifier: final pool 2,580,590 USD",
+  "origin": "V14"
+ },
+ {
+  "id": "C069",
+  "dataset": "competitive_meta",
+  "op": "set",
+  "match": {
+   "row_id": "gapfill2-algs-early-009"
+  },
+  "set": {
+   "verification_status": "DISPUTED"
+  },
+  "reason": "One source says the Winter Circuit start was delayed to 2021-01-29; OFFICIAL_CONFIRMED label overconfident",
+  "origin": "V14"
+ },
+ {
+  "id": "C079",
+  "dataset": "competitive_meta",
+  "op": "set",
+  "match": {
+   "row_id": "gapfill2-algs-early-029"
+  },
+  "set": {
+   "verification_status": "DISPUTED"
+  },
+  "reason": "Two different maps carry identical value text (probable copy-paste error); neither verified",
+  "origin": "V14"
+ },
+ {
+  "id": "C070",
+  "dataset": "competitive_meta",
+  "op": "set",
+  "match": {
+   "row_id": "gapfill2-algs-early-030"
+  },
+  "set": {
+   "verification_status": "DISPUTED"
+  },
+  "reason": "Two different maps carry identical value text (probable copy-paste error); neither verified",
+  "origin": "V14"
+ },
+ {
+  "id": "C073",
+  "dataset": "ranked_distribution",
+  "op": "set",
+  "match": {
+   "row_id": "gapfill2-ranked-history-rd-005"
+  },
+  "set": {
+   "verification_status": "DISPUTED"
+  },
+  "reason": "Single tracker table sums to 99.98% but values implausible against official S26 data (Diamond III+ <2%); tracker population/method unknown",
+  "origin": "V16"
+ },
+ {
+  "id": "C074",
+  "dataset": "ranked_distribution",
+  "op": "set",
+  "match": {
+   "row_id": "gapfill2-ranked-history-rd-006"
+  },
+  "set": {
+   "verification_status": "DISPUTED"
+  },
+  "reason": "as C073",
+  "origin": "V16"
+ },
+ {
+  "id": "C075",
+  "dataset": "ranked_rules",
+  "op": "set",
+  "match": {
+   "row_id": "gapfill2-ranked-history-rr-001"
+  },
+  "set": {
+   "scoring_notes": "Kill/assist RP cap 175 to 125 confirmed; the mid-game per-kill bonus change was about 12 to 11 RP, NOT \"roughly halved\" (verifier correction)"
+  },
+  "reason": "Verifier correction of overstated claim",
+  "origin": "V16"
+ },
+ {
+  "id": "C076",
+  "dataset": "ranked_rules",
+  "op": "set",
+  "match": {
+   "row_id": "gapfill2-ranked-history-rr-018"
+  },
+  "set": {
+   "kill_rp": "Challenger bonus scales with the tier gap: +15% (one tier higher) up to +50% (4+ tiers) per a leak article; official percentages not retrieved",
+   "verification_status": "THIRD_PARTY"
+  },
+  "reason": "Apparent conflict is a scale, not two competing values",
+  "origin": "V16"
+ },
+ {
+  "id": "C077",
+  "dataset": "legend_abilities",
+  "op": "set",
+  "match": {
+   "row_id": "gapfill2-legend-perks-current:abil:010"
+  },
+  "set": {
+   "description": "Projectile tactical (Whistler). S29 mid-season: Overheat no longer decays when not firing/swapping and applies to one weapon (per EA mid-season notes summary). An earlier claim that it was reworked to silence+slow was NOT supported by the independent check.",
+   "verification_status": "DISPUTED"
+  },
+  "reason": "Verifier contradicted silence+slow rework",
+  "origin": "V18"
+ },
+ {
+  "id": "C078",
+  "dataset": "legend_stats",
+  "op": "set",
+  "match": {
+   "row_id": "gapfill2-legend-perks-current:stat:033"
+  },
+  "set": {
+   "value": 20,
+   "verification_status": "CORROBORATED"
+  },
+  "reason": "Two sources (Dexerto cooldown table, wiki.gg) give Amped Cover cooldown 20 s, not 25 s",
+  "origin": "V18"
+ },
+ {
+  "id": "C080",
+  "dataset": "seasons",
+  "op": "set",
+  "match": {
+   "season_id": "S24"
+  },
+  "set": {
+   "transformative_flag": true
+  },
+  "reason": "Season row text concludes transformative=true on inference; stored flag contradicted its own reasoning (flag remains an INFERENCE, not a published classification)",
+  "origin": "V10"
+ },
+ {
+  "id": "C081",
+  "dataset": "seasons",
+  "op": "set",
+  "match": {
+   "season_id": "S29"
+  },
+  "set": {
+   "transformative_flag": true
+  },
+  "reason": "as C080 (medium-low confidence per the researcher)",
+  "origin": "V10"
+ },
+ {
+  "id": "C082",
+  "dataset": "seasons",
+  "op": "set",
+  "match": {
+   "season_id": "S31"
+  },
+  "set": {
+   "transformative_flag": null
+  },
+  "reason": "Season ongoing; significance provisional; flag not assessed",
+  "origin": "V10"
+ },
+ {
+  "id": "C090",
+  "dataset": "events",
+  "op": "delete",
+  "match": {
+   "event_id": "techno-terror-end-alt"
+  },
+  "set": {},
+  "reason": "Alternate-end-date row for Techno Terror: a 1-day difference (timezone/inclusive day) is a convention artefact, not a separate event",
+  "origin": "AF-27"
+ },
+ {
+  "id": "C091",
+  "dataset": "legends",
+  "op": "set",
+  "match": {
+   "legend_id": "revenant"
+  },
+  "set": {
+   "class_current": "Skirmisher"
+  },
+  "reason": "Official S18 notes: Revenant reworked from Assault to Skirmisher; class_current was stale",
+  "origin": "AF-31"
+ },
+ {
+  "id": "C100",
+  "dataset": "weapons",
+  "op": "set",
+  "match": {
+   "weapon_id": "hemlok-burst-ar"
+  },
+  "set": {
+   "release_season_id": "S00",
+   "release_date": "2019-02-04"
+  },
+  "evidence_url": "https://liquipedia.net/apexlegends/Weapons",
+  "reason": "Hemlok is a launch weapon (Liquipedia, metabot.gg); the S31 value recorded the return to floor loot, not release (gapfill4-weapon-release).",
+  "origin": "AF-16/gapfill4"
+ },
+ {
+  "id": "C101",
+  "dataset": "legends",
+  "op": "set",
+  "match": {
+   "legend_id": "ballistic"
+  },
+  "set": {
+   "class_original": "Assault",
+   "class_original_status": "CORROBORATED"
+  },
+  "evidence_url": "https://help.ea.com/en/articles/apex-legends/abilities/",
+  "reason": "Ballistic debuted in S17 as Assault (GameSpot guide, EA help guide); earlier 'Support' original had no source (AF-30, gapfill4-legend-classes).",
+  "origin": "AF-30"
+ },
+ {
+  "id": "C102",
+  "dataset": "legends",
+  "op": "set",
+  "match": {
+   "legend_id": "alter"
+  },
+  "set": {
+   "class_original": null,
+   "class_current": "Skirmisher"
+  },
+  "evidence_url": "https://www.ea.com/games/apex-legends/apex-legends/characters-hub/alter",
+  "reason": "EA characters hub and Fandom list Alter as Skirmisher; earlier 'Support'/'Controller' original values were unsupported, so class_original is left null (debut class not retrieved).",
+  "origin": "gapfill4"
+ }
+]

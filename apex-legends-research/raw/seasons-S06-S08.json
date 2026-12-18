@@ -1,0 +1,775 @@
+{
+ "agent": "seasons-S06-S08",
+ "datasets": {
+  "seasons": [
+   {
+    "row_id": "seasons-S06-S08-s06",
+    "season_id": "S06",
+    "patch_id": null,
+    "date": "2020-08-18",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/season-6-patch-notes/9462069",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Start 2020-08-18 from EA ranked announcement (ea.com/games/apex-legends/news/season-6-ranked: 'Season 6 - Boosted launches on August 18'); end = Season 7 start per EA help seasons page. Transformative flag and meta_summary are INFERENCE. Volt SMG as new S6 weapon rests on a Gfinity headline only (THIRD_PARTY); one search summary mis-dated S6 ranked as 2021 - ignored. new_map_ids empty: World's Edge was modified not new.",
+    "season_number": 6,
+    "season_name": "Boosted",
+    "start_date": "2020-08-18",
+    "end_date": "2020-11-04",
+    "duration_days": 78,
+    "new_legend_ids": [
+     "rampart"
+    ],
+    "new_weapon_ids": [
+     "volt-smg"
+    ],
+    "new_map_ids": [],
+    "headline_changes": [
+     "Rampart added as the new Legend (LMG/minigun specialist; builds Amped Cover walls and a Sheila turret)",
+     "All armor except Gold became Evo Armor, spawning at level 0 (per EA Season 6 notes as summarised by search results)",
+     "Replicator crafting system introduced and World's Edge redesigned (per update 1.43 coverage)",
+     "Recon rebalance: Bloodhound heavily buffed (Beast of the Hunt extension scales, Eye of the Allfather cooldown cut), Crypto drone sturdier with faster beacon deployment",
+     "Gibraltar Defensive Bombardment cooldown raised; Bangalore Rolling Thunder cooldown lowered; Loba Black Market ultimate cooldown cut from about 3 min to 90 s (reported)",
+     "Hemlok burst delay 0.32 -> 0.28 s, Charge Rifle now 2 ammo per shot with mag 8, Triple Take fire rate 1.25 -> 1.4 (reported by third parties)",
+     "Aug 20 hotfix: Rampart wall disconnect bug fixed, Devotion damage reduced, fewer Devotions/Turbochargers and fewer gold helmets/backpacks/knockdown shields on World's Edge",
+     "Fight or Fright Halloween event (Oct 22 - Nov 3 2020) with Shadow Royale LTM on Kings Canyon After Dark"
+    ],
+    "meta_summary": "No retrieved S6 tier list. Evidence of meta pressure: Devotion LMG was hot enough as floor loot to be nerfed within 2 days; Bloodhound was the most buffed legend. Public/ranked/ALGS usage data UNAVAILABLE.",
+    "historical_significance": "Introduced the crafting-replicator economy and universal Evo Armor, plus a legend (Rampart) built around static defence; first season in which ranked terminology moved from 'series' to 'season'.",
+    "transformative_flag": true,
+    "patchnotes_url": "https://www.ea.com/games/apex-legends/news/season-6-patch-notes"
+   },
+   {
+    "row_id": "seasons-S06-S08-s07",
+    "season_id": "S07",
+    "patch_id": null,
+    "date": "2020-11-04",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/",
+    "source_tier": 1,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Dates per EA help seasons page as quoted by search summary. One summary wrongly said S7 launched Nov 4 2021 - ignored (year 2020 confirmed by other sources). Launch version disputed (1.50 vs 1.51). No new weapon found in retrieved sources (empty list = nothing retrieved, not proven none). Transformative flag INFERENCE.",
+    "season_number": 7,
+    "season_name": "Ascension",
+    "start_date": "2020-11-04",
+    "end_date": "2021-02-02",
+    "duration_days": 90,
+    "new_legend_ids": [
+     "horizon"
+    ],
+    "new_weapon_ids": [],
+    "new_map_ids": [
+     "olympus"
+    ],
+    "headline_changes": [
+     "Horizon added (Gravity Lift tactical, Black Hole ultimate)",
+     "Olympus, a sky-city map above Psamathe, added; Kings Canyon vaulted; World's Edge kept",
+     "First drivable vehicle: the Trident hover car (Olympus only)",
+     "Replicator weapon crafting removed in favour of shield batteries; R-99 returned to floor loot, Prowler moved to supply drop",
+     "Evo Armor upgrade thresholds raised (L0->1 50->100 dmg, L1->2 125->150, L2->3 250->300, L3->4 500->750) to curb late-game red armor",
+     "Ring damage softened from ring 2 onward (sources conflict on exact per-tick values)",
+     "Weekly challenge format reverted to Season 6 style on Nov 18 after complaints, with 10 free battle pass levels",
+     "Holo-Day Bash event (from Dec 1) and Fight Night collection event (from Jan 5): Rampart Amped Cover cooldown 30 -> 20 s, Hemlok damage 22 -> 20, Prowler reserve 175 -> 210"
+    ],
+    "meta_summary": "Third-party tier lists conflict: DBLTAP (Dec 2020) S-tier Wraith, Gibraltar, Bloodhound; EssentiallySports puts Lifeline A, Bangalore B, Octane C, Rampart D. Bloodhound reported as notably stronger after S6 buffs. Pro/ALGS and pick-rate data UNAVAILABLE.",
+    "historical_significance": "Added the first vertical sky map and the first vehicle; shifted map pool away from Kings Canyon for a season; first Evo Armor and ring-damage retuning to slow late-game power creep.",
+    "transformative_flag": true,
+    "patchnotes_url": "https://ea.com/games/apex-legends/news/ascension-patch-notes"
+   },
+   {
+    "row_id": "seasons-S06-S08-s08",
+    "season_id": "S08",
+    "patch_id": null,
+    "date": "2021-02-02",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/",
+    "source_tier": 1,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Dates per EA help seasons page and EA patch-note page (launch Feb 2 10am PT). Transformative flag INFERENCE (borderline because of no-fill). Fully kitted list and Fuse/30-30 descriptions from third-party summaries of EA notes. new_map_ids empty: Kings Canyon was modified, not new.",
+    "season_number": 8,
+    "season_name": "Mayhem",
+    "start_date": "2021-02-02",
+    "end_date": "2021-05-04",
+    "duration_days": 91,
+    "new_legend_ids": [
+     "fuse"
+    ],
+    "new_weapon_ids": [
+     "30-30-repeater"
+    ],
+    "new_map_ids": [],
+    "headline_changes": [
+     "Fuse added (cluster-grenade launcher, incendiary mortar)",
+     "30-30 Repeater lever-action rifle added (heavy ammo, reloads one round at a time)",
+     "Kings Canyon overhauled: ship crash site in the north, flooding replaced Slum Lakes with Spotted Lakes, observation towers and explosive holds added",
+     "Ranked: RP for placement starts at top 13 (was 10), kill/assist cap for RP raised to 6, skydive trails returned as reward, first split on Kings Canyon until Mar 23 then Olympus",
+     "Balance: Wraith hitbox enlarged, Rampart build-phase wall health 1 -> 45, Horizon Gravity Lift cooldown lengthened, Mirage decoys gain footstep sounds",
+     "Fully kitted rotation removed Wingman, Sentinel, Havoc, G7, Alternator and added R-301, 30-30, Mozambique, Longbow, Spitfire (reported)",
+     "Damage counter added to HUD; gold magazine attachment (auto-reload holstered weapon)",
+     "Chaos Theory event (Mar 9 - 23 2021, update 1.60) added a Fill Matchmaking option so players can queue trios alone (no-fill), plus Caustic ultimate cooldown 2.5 -> 3.5 min"
+    ],
+    "meta_summary": "Third-party tier lists disagree: one puts Horizon first with Rampart and Fuse last; another puts Wraith (and Lifeline) in S tier. Wraith hitbox buff aimed to lower her win rate (developer rationale reported). Public/ranked/ALGS usage data UNAVAILABLE.",
+    "historical_significance": "Brought Kings Canyon back reshaped and introduced no-fill (solo into trios) queueing in the Chaos Theory update, a notable matchmaking/queue-policy shift.",
+    "transformative_flag": false,
+    "patchnotes_url": "https://ea.com/games/apex-legends/news/season-8-patch-notes"
+   }
+  ],
+  "patches": [
+   {
+    "row_id": "seasons-S06-S08-boosted-launch",
+    "season_id": "S06",
+    "patch_id": "P-20200818-boosted-launch",
+    "date": "2020-08-18",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://www.ea.com/games/apex-legends/news/season-6-patch-notes",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Official URL returned by search (also forums.ea.com .../season-6-patch-notes/9462069). Version 1.43 from MSN/Gfinity-style coverage (THIRD_PARTY). Conflicting claim that fully kitted DMR/Hemlok/Spitfire/EVA-8/RE-45 were removed appeared in one summary and contradicts weapon-buff reporting - unverified, not recorded as fact. A phrase about supply drop weapons moving to Heirloom tier in one summary is implausible and omitted.",
+    "patch_name": "Season 6 Boosted launch patch",
+    "version": "1.43",
+    "patch_type": "launch",
+    "event_id": null,
+    "affected_legends": [
+     "rampart",
+     "bloodhound",
+     "crypto",
+     "gibraltar",
+     "bangalore",
+     "loba"
+    ],
+    "affected_weapons": [
+     "hemlok",
+     "charge-rifle",
+     "triple-take",
+     "volt-smg",
+     "mozambique",
+     "havoc"
+    ],
+    "affected_maps": [
+     "worlds-edge"
+    ],
+    "affected_systems": [
+     "armor",
+     "crafting",
+     "evo",
+     "ranked"
+    ],
+    "summary": "Adds Rampart, universal Evo Armor starting at level 0, replicator crafting and a reworked World's Edge. Recon legends get large buffs (Bloodhound ult duration scaling and cheaper Eye of the Allfather cooldown, Crypto drone tougher with instant beacon deploy). Gibraltar bombardment cooldown up, Bangalore smoke cooldown down, Loba Black Market ult cooldown roughly halved or better. Hemlok, Charge Rifle, Triple Take, Mozambique and Havoc tuned.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Official notes exist; numeric details here come from third-party summaries and need checking against the EA page. A reported armor revert exists (see separate DISPUTED row)."
+   },
+   {
+    "row_id": "seasons-S06-S08-ranked-season-6",
+    "season_id": "S06",
+    "patch_id": "P-20200818-ranked-season-6",
+    "date": "2020-08-18",
+    "game_mode": "ranked_br",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://ea.com/games/apex-legends/news/season-6-ranked",
+    "source_tier": 1,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "A search summary dated this announcement to 2021 and quoted S6 distribution figures (0.12% Master, 1.89% Diamond) - year mis-label, figures not verified and not recorded.",
+    "patch_name": "Ranked Season 6 announcement",
+    "version": null,
+    "patch_type": "ranked",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [
+     "worlds-edge",
+     "kings-canyon"
+    ],
+    "affected_systems": [
+     "ranked",
+     "terminology"
+    ],
+    "summary": "Ranked 'series' wording retired in favour of 'season'; first split on World's Edge and second on Kings Canyon; EA targeted matchmaking disparity (e.g. share of Platinum matches containing Master/Predator players).",
+    "developer_rationale": "Reduce rank disparity between tiers; stated by EA in the announcement per snippet.",
+    "announced_or_live": "announced",
+    "immediate_impact_note": "Matchmaking rank-disparity statistic quoted by the page is not recorded here as dataset value (belongs to ranked agent)."
+   },
+   {
+    "row_id": "seasons-S06-S08-boosted-hotfix-aug20",
+    "season_id": "S06",
+    "patch_id": "P-20200820-boosted-hotfix-aug20",
+    "date": "2020-08-20",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/season-6-game-update-patch---aug-20/9462154",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Official forum post URL returned; details from Gfinity/GameSpot/Dexerto/ComicBook snippets.",
+    "patch_name": "Season 6 game update patch - Aug 20",
+    "version": null,
+    "patch_type": "hotfix",
+    "event_id": null,
+    "affected_legends": [
+     "rampart"
+    ],
+    "affected_weapons": [
+     "devotion",
+     "turbocharger"
+    ],
+    "affected_maps": [
+     "worlds-edge"
+    ],
+    "affected_systems": [
+     "loot",
+     "bugfix"
+    ],
+    "summary": "Fixes a server error disconnecting players when Rampart placed a wall, cuts Devotion damage and lowers spawn counts of Devotions, Turbochargers and gold helmets/backpacks/knockdown shields on World's Edge.",
+    "developer_rationale": "Devotion became over-represented once it appeared as ground loot (inference from the nerf; no explicit rationale quoted).",
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Quick correction two days into the season of a dominant LMG and loot inflation."
+   },
+   {
+    "row_id": "seasons-S06-S08-fight-or-fright",
+    "season_id": "S06",
+    "patch_id": "P-20201022-fight-or-fright",
+    "date": "2020-10-22",
+    "game_mode": "ltm",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://ea.com/games/apex-legends/news/season-6-fight-or-fright",
+    "source_tier": 3,
+    "verification_status": "DISPUTED",
+    "evidence_note": "Version number conflicts: Game Revolution titles this update 1.50 while MP1st titles the Nov 4 Season 7 patch 1.50. Dates corroborated by Republic World/Game Revolution. One source claimed event start Oct 4 - rejected. An EA page listing Oct 15 - Nov 5 likely refers to another year.",
+    "patch_name": "Fight or Fright event update",
+    "version": "DISPUTED: 1.50 (Game Revolution) vs earlier number implied by 1.50 = S7 launch (MP1st)",
+    "patch_type": "event",
+    "event_id": "fight-or-fright-2020",
+    "affected_legends": [
+     "loba",
+     "revenant"
+    ],
+    "affected_weapons": [],
+    "affected_maps": [
+     "kings-canyon"
+    ],
+    "affected_systems": [
+     "ltm",
+     "cosmetics"
+    ],
+    "summary": "Halloween event Oct 22 - Nov 3 2020 adding the Shadow Royale trios LTM (eliminated players return in Shadow form with infinite lives and melee) on Kings Canyon After Dark, plus cosmetics and a prize track.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Full balance note list not retrieved; only event content."
+   },
+   {
+    "row_id": "seasons-S06-S08-armor-health-revert",
+    "season_id": "S06",
+    "patch_id": null,
+    "date": null,
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://ea.com/games/apex-legends/news/season-6-armor-changes",
+    "source_tier": 1,
+    "verification_status": "DISPUTED",
+    "evidence_note": "Search summary says both 'all armor drops 25 health' and 'EA later said armor health will revert'. Official page ea.com/games/apex-legends/news/season-6-armor-changes was returned but content not seen. date null.",
+    "patch_name": "Season 6 armor health reduction and later revert",
+    "version": null,
+    "patch_type": "revert",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "armor"
+    ],
+    "summary": "Launch notes said all armor lost 25 health; a later source says EA stated armor health would return to pre-Season 6 values. Date and live state of the revert not retrieved.",
+    "developer_rationale": null,
+    "announced_or_live": "announced",
+    "immediate_impact_note": "Unclear whether the -25 ever reached live."
+   },
+   {
+    "row_id": "seasons-S06-S08-ascension-launch",
+    "season_id": "S07",
+    "patch_id": "P-20201104-ascension-launch",
+    "date": "2020-11-04",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://ea.com/games/apex-legends/news/ascension-patch-notes",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Official URL (also forums.ea.com .../season-7-ascension-patch-notes/9462737). Ring tick values conflict between sources (ring 2 3% in both; later rings differ) - not recorded numerically. One summary erroneously said the patch launched 2021.",
+    "patch_name": "Season 7 Ascension launch patch",
+    "version": "DISPUTED: 1.50 (MP1st) / 1.51 (Game Revolution) / '7.0' (Shacknews)",
+    "patch_type": "launch",
+    "event_id": null,
+    "affected_legends": [
+     "horizon",
+     "caustic",
+     "mirage",
+     "rampart",
+     "wattson",
+     "bangalore",
+     "pathfinder",
+     "octane",
+     "bloodhound"
+    ],
+    "affected_weapons": [
+     "r-99",
+     "prowler"
+    ],
+    "affected_maps": [
+     "olympus",
+     "worlds-edge",
+     "kings-canyon"
+    ],
+    "affected_systems": [
+     "evo",
+     "ring",
+     "vehicle",
+     "crafting",
+     "ranked",
+     "map-rotation"
+    ],
+    "summary": "Adds Horizon, Olympus and the Trident hover car; Kings Canyon vaulted. Replicator weapons removed in favour of shield batteries; R-99 back to floor, Prowler to supply drops. Evo Armor thresholds raised and ring damage reduced to cut red armor and early deaths to ring. Caustic gas no longer blurs vision but hurts more; Mirage decoy health up; Rampart Sheila spins up faster; Wattson fence damage up; Bangalore Amped Wall builds faster (4 -> 3 s); Pathfinder hitbox adjusted.",
+    "developer_rationale": "Evo Armor thresholds raised explicitly to reduce late-game red-armor players (EA wording per summary).",
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Olympus was the only map for the first two weeks (reported)."
+   },
+   {
+    "row_id": "seasons-S06-S08-ranked-season-7",
+    "season_id": "S07",
+    "patch_id": "P-20201104-ranked-season-7",
+    "date": "2020-11-04",
+    "game_mode": "ranked_br",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://ea.com/games/apex-legends/news/season-7-ranked",
+    "source_tier": 1,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Map order from a search summary of Season 7 coverage; official URL returned but page text not seen; other rule changes not retrieved.",
+    "patch_name": "Ranked Season 7 announcement",
+    "version": null,
+    "patch_type": "ranked",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [
+     "olympus",
+     "worlds-edge"
+    ],
+    "affected_systems": [
+     "ranked"
+    ],
+    "summary": "First ranked split on Olympus, second on World's Edge.",
+    "developer_rationale": null,
+    "announced_or_live": "announced",
+    "immediate_impact_note": null
+   },
+   {
+    "row_id": "seasons-S06-S08-weekly-challenge-revert",
+    "season_id": "S07",
+    "patch_id": "P-20201118-weekly-challenge-revert",
+    "date": "2020-11-18",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://comicbook.com/gaming/amp/news/apex-legends-season-7-update-patch-notes-today/",
+    "source_tier": 9,
+    "verification_status": "CORROBORATED",
+    "evidence_note": "ComicBook, GamerRant and Dot Esports all describe it (per search summary); date Nov 18 from ComicBook.",
+    "patch_name": "Weekly challenge revert patch",
+    "version": null,
+    "patch_type": "revert",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "progression",
+     "audio",
+     "bugfix"
+    ],
+    "summary": "Weekly challenges restored to Season 6 format after player complaints; all players granted 10 battle pass levels; fix for Rampart turret on Crypto's drone and audio adjustments.",
+    "developer_rationale": "Response to player complaints about the new challenge format.",
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "A fast community-driven reversal within two weeks of launch. Audio bug (distant heal/shield sounds) reported by a player but unclear whether fixed."
+   },
+   {
+    "row_id": "seasons-S06-S08-holo-day-bash",
+    "season_id": "S07",
+    "patch_id": "P-20201201-holo-day-bash",
+    "date": "2020-12-01",
+    "game_mode": "ltm",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://ea.com/games/apex-legends/news/season-7-holoday-bash",
+    "source_tier": 3,
+    "verification_status": "CORROBORATED",
+    "evidence_note": "Version 1.54 from MP1st; dates from apexlegends.wiki.gg and Gfinity; EA event page URL returned.",
+    "patch_name": "Holo-Day Bash event update",
+    "version": "1.54",
+    "patch_type": "event",
+    "event_id": "holo-day-bash-2020",
+    "affected_legends": [
+     "rampart"
+    ],
+    "affected_weapons": [],
+    "affected_maps": [
+     "olympus"
+    ],
+    "affected_systems": [
+     "ltm",
+     "vehicle",
+     "cosmetics"
+    ],
+    "summary": "Event Dec 1 2020 - Jan 4 2021 (wiki) bringing back the Winter Express LTM and holiday cosmetics, no new heirloom. Small patch re-enabled placing Rampart's turret on the Trident and fixed menu pages sticking.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Event end date from one wiki; another set of dates in a summary referred to a different Holo-Day Bash."
+   },
+   {
+    "row_id": "seasons-S06-S08-winter-express-spawn-fix",
+    "season_id": "S07",
+    "patch_id": "P-20201209-winter-express-spawn-fix",
+    "date": "2020-12-09",
+    "game_mode": "ltm",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://essentiallysports.com/apex-legends-patch-fixes-winter-express-bugs-and-algs-winter-circuit-announced-esports-news",
+    "source_tier": 9,
+    "verification_status": "THIRD_PARTY",
+    "evidence_note": "Single outlet; date Dec 9 from search summary.",
+    "patch_name": "Winter Express spawn fix",
+    "version": null,
+    "patch_type": "hotfix",
+    "event_id": "holo-day-bash-2020",
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "ltm",
+     "bugfix"
+    ],
+    "summary": "Stopped players being killed while spawning on the Winter Express train before gaining control.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": null
+   },
+   {
+    "row_id": "seasons-S06-S08-fight-night",
+    "season_id": "S07",
+    "patch_id": "P-20210105-fight-night",
+    "date": "2021-01-05",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://ea.com/en-gb/games/apex-legends/news/season-7-fightnight-collection-event",
+    "source_tier": 3,
+    "verification_status": "CORROBORATED",
+    "evidence_note": "Version 1.55 and numbers from Game Revolution, ComicBook, Dot Esports snippets; wiki lists an 'January 05 2021 Patch' page. Horizon nerf details not retrieved.",
+    "patch_name": "Fight Night collection event patch",
+    "version": "1.55",
+    "patch_type": "event",
+    "event_id": "fight-night-2021",
+    "affected_legends": [
+     "rampart",
+     "caustic",
+     "horizon",
+     "pathfinder",
+     "mirage"
+    ],
+    "affected_weapons": [
+     "hemlok",
+     "mastiff",
+     "prowler"
+    ],
+    "affected_maps": [
+     "olympus"
+    ],
+    "affected_systems": [
+     "balance",
+     "loot-mrvn",
+     "event"
+    ],
+    "summary": "Fight Night event with a Pathfinder town takeover and Loot MRVNs returning. Rampart Amped Cover cooldown 30 -> 20 s; Hemlok damage 22 -> 20; Mastiff pellet spread widened reducing four-pellet range; Prowler reserve 175 -> 210; late Horizon nerf and ring changes. A planned Caustic Nox trap cooldown buff was pulled before launch (cooldown stays 25 s).",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Sources disagree on the Caustic buff; announced vs live differ here."
+   },
+   {
+    "row_id": "seasons-S06-S08-fight-night-notes-amendment",
+    "season_id": "S07",
+    "patch_id": "P-20210112-fight-night-notes-amendment",
+    "date": "2021-01-12",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://www.ea.com/en-gb/games/apex-legends/news/season-7-fightnight-collection-event",
+    "source_tier": 3,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Per search summary of the EA event post; Season 8 shipping of the footsteps is from a separate wiki-style snippet.",
+    "patch_name": "Fight Night notes amendment",
+    "version": null,
+    "patch_type": "other",
+    "event_id": "fight-night-2021",
+    "affected_legends": [
+     "mirage",
+     "caustic"
+    ],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "documentation"
+    ],
+    "summary": "EA edited the event post to remove references to Mirage decoy footsteps and Caustic Death Hammer door-breaking, saying they would come in a later patch (Mirage footsteps arrived with Season 8).",
+    "developer_rationale": null,
+    "announced_or_live": "announced",
+    "immediate_impact_note": "Shows announced notes ran ahead of what shipped."
+   },
+   {
+    "row_id": "seasons-S06-S08-mayhem-launch",
+    "season_id": "S08",
+    "patch_id": "P-20210202-mayhem-launch",
+    "date": "2021-02-02",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://ea.com/games/apex-legends/news/season-8-patch-notes",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Official URL returned (also forums.ea.com .../season-8-patch-notes/9463075). Version not retrieved. Footsteps note conflicts with Jan 12 amendment timing - consistent (shipped S8). Fully kitted rotation list is third-party.",
+    "patch_name": "Season 8 Mayhem launch patch",
+    "version": null,
+    "patch_type": "launch",
+    "event_id": null,
+    "affected_legends": [
+     "fuse",
+     "wraith",
+     "horizon",
+     "rampart",
+     "caustic",
+     "mirage"
+    ],
+    "affected_weapons": [
+     "30-30-repeater",
+     "wingman",
+     "sentinel",
+     "havoc",
+     "g7-scout",
+     "alternator",
+     "r-301-carbine",
+     "mozambique",
+     "longbow-dmr",
+     "spitfire"
+    ],
+    "affected_maps": [
+     "kings-canyon"
+    ],
+    "affected_systems": [
+     "hud",
+     "ranked",
+     "loot",
+     "balance"
+    ],
+    "summary": "Adds Fuse and the 30-30 Repeater; Kings Canyon reshaped; HUD damage counter; gold magazine. Wraith hitbox enlarged, Rampart build-phase wall HP 1 -> 45, Horizon Gravity Lift cooldown lengthened, Mirage decoy footsteps, Caustic gas persisting after squad wipe fixed, grenade-damage-blocking-by-dropped-items exploit fixed.",
+    "developer_rationale": "Wraith hitbox change aimed at lowering her win rate (reported rationale).",
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Launched Feb 2 2021 10am PT."
+   },
+   {
+    "row_id": "seasons-S06-S08-mayhem-map-updates",
+    "season_id": "S08",
+    "patch_id": "P-20210202-mayhem-map-updates",
+    "date": "2021-02-02",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://www.ea.com/en-au/news/season-8-map-updates",
+    "source_tier": 3,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Official map update page; POI name 'Crash Site' from Gfinity summary only.",
+    "patch_name": "Kings Canyon season 8 map updates",
+    "version": null,
+    "patch_type": "other",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [
+     "kings-canyon"
+    ],
+    "affected_systems": [
+     "map"
+    ],
+    "summary": "Ship crash creates a northern crash site POI, flooding turns Slum Lakes into Spotted Lakes, adds observation towers and explosive holds.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": null
+   },
+   {
+    "row_id": "seasons-S06-S08-ranked-season-8",
+    "season_id": "S08",
+    "patch_id": "P-20210202-ranked-season-8",
+    "date": "2021-02-02",
+    "game_mode": "ranked_br",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://www.ea.com/games/apex-legends/news/season-8-ranked",
+    "source_tier": 1,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Official URL returned; specifics from Dexerto, Gfinity, Sportskeeda, MP1st snippets.",
+    "patch_name": "Ranked Season 8 announcement",
+    "version": null,
+    "patch_type": "ranked",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [
+     "kings-canyon",
+     "olympus"
+    ],
+    "affected_systems": [
+     "ranked",
+     "rewards"
+    ],
+    "summary": "Placement RP starts at 13 teams left (was 10); kill/assist count for RP raised to 6; skydive trails return as reward; Predator pool/Diamond+ health goals; first split Kings Canyon until Mar 23, then Olympus.",
+    "developer_rationale": "Improve match quality and a healthier Diamond+ top end.",
+    "announced_or_live": "announced",
+    "immediate_impact_note": "Announced mid-January 2021; applied from season start."
+   },
+   {
+    "row_id": "seasons-S06-S08-mayhem-hotfix-feb04",
+    "season_id": "S08",
+    "patch_id": "P-20210204-mayhem-hotfix-feb04",
+    "date": "2021-02-04",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/season-8-patch-notes/9463075",
+    "source_tier": 2,
+    "verification_status": "UNAVAILABLE",
+    "evidence_note": "Existence of section seen in summary; specifics UNAVAILABLE.",
+    "patch_name": "Season 8 2/4 hotfixes",
+    "version": null,
+    "patch_type": "hotfix",
+    "event_id": null,
+    "affected_legends": [
+     "octane"
+    ],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "bugfix"
+    ],
+    "summary": "EA's Season 8 notes post carries a '2/4 hotfixes' section (Octane items); contents not retrieved.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": null
+   },
+   {
+    "row_id": "seasons-S06-S08-mayhem-server-update-feb05",
+    "season_id": "S08",
+    "patch_id": "P-20210205-mayhem-server-update-feb05",
+    "date": "2021-02-05",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://mp1st.com/news/apex-legends-february-5-update-fixes-exploits-tweaks-map-rotations",
+    "source_tier": 9,
+    "verification_status": "THIRD_PARTY",
+    "evidence_note": "Single source; exploit list not retrieved.",
+    "patch_name": "February 5 server-side update",
+    "version": null,
+    "patch_type": "server_side",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "exploits",
+     "map-rotation"
+    ],
+    "summary": "Server-side hotfix addressing exploits and adjusting map rotation.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": null
+   },
+   {
+    "row_id": "seasons-S06-S08-mayhem-hotfix-feb10",
+    "season_id": "S08",
+    "patch_id": "P-20210210-mayhem-hotfix-feb10",
+    "date": "2021-02-10",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://mp1st.com/news/apex-legends-update-1-58-february-10-flies-out-for-fixes",
+    "source_tier": 9,
+    "verification_status": "CORROBORATED",
+    "evidence_note": "GameSpot, Shacknews, Dot Esports, MP1st agree on content; wiki.gg has a Feb 10 2021 page. Version label differs between outlets.",
+    "patch_name": "February 10 hotfix",
+    "version": "1.58 (MP1st) / '8.0.2' (another source)",
+    "patch_type": "hotfix",
+    "event_id": null,
+    "affected_legends": [
+     "bloodhound"
+    ],
+    "affected_weapons": [],
+    "affected_maps": [
+     "kings-canyon"
+    ],
+    "affected_systems": [
+     "bugfix",
+     "audio"
+    ],
+    "summary": "Fixes Bloodhound tactical scans failing on targets already scanned by another Bloodhound, errors with explosive holds on Kings Canyon (players stuck underground) and re-enables dialogue wrongly disabled; stability fixes.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "No balance changes."
+   },
+   {
+    "row_id": "seasons-S06-S08-chaos-theory",
+    "season_id": "S08",
+    "patch_id": "P-20210309-chaos-theory",
+    "date": "2021-03-09",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://ea.com/games/apex-legends/news/season-8-chaos-theory-collection-event",
+    "source_tier": 3,
+    "verification_status": "CORROBORATED",
+    "evidence_note": "Dates per EA announcement; end date varies (Mar 21/23/24) across outlets. Notes were announced about Mar 4-5 (Automaton Mar 5) and live Mar 9 (GameSpot, MP1st 1.60). Exact Caustic ability slot not stated.",
+    "patch_name": "Chaos Theory collection event update",
+    "version": "1.60",
+    "patch_type": "event",
+    "event_id": "chaos-theory-2021",
+    "affected_legends": [
+     "caustic",
+     "mirage"
+    ],
+    "affected_weapons": [
+     "mastiff"
+    ],
+    "affected_maps": [
+     "kings-canyon"
+    ],
+    "affected_systems": [
+     "matchmaking",
+     "fill",
+     "care-package",
+     "loot",
+     "event"
+    ],
+    "summary": "Event Mar 9 - 23 2021 with a Caustic town takeover; adds a Fill Matchmaking checkbox letting players queue trios as a solo (no fill); Heat Shield and survival-slot items; Caustic ultimate cooldown 2.5 -> 3.5 min and Mastiff nerf reported; care package tweaks.",
+    "developer_rationale": "Give players a way to play without random teammates (inferred from feature; no direct quote).",
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "PC Gamer warned solo-versus-trio matches would be unfair; Caustic smoke changes triggered accidental nerf coverage."
+   }
+  ]
+ }
+}

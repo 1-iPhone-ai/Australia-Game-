@@ -1,0 +1,272 @@
+[
+ {
+  "row_id": "catalog-seasons-events-modes-mode-arenas",
+  "dataset": "game_modes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.pcgamesn.com/apex-legends/season-16-tdm-arenas",
+  "independent_of_original_source": true,
+  "note": "Arenas sunset at S16 launch 2023-02-14 and was 3v3; launch 'May 2021' (S9) retrieved at month level only, not 05-04."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-mode-br-solos",
+  "dataset": "game_modes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not searched (budget)."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-mode-control",
+  "dataset": "game_modes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://gameriv.com/apex-legends-new-ltm-control/",
+  "independent_of_original_source": true,
+  "note": "Control LTM debuted with S12 Defiance on 2022-02-08 per search summaries (run to ~Mar 1)."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-mode-knockout",
+  "dataset": "game_modes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/space-hunt-event",
+  "independent_of_original_source": true,
+  "note": "EA: Space Hunt event runs Sep 17-Oct 8 2024 and introduced Knockout; no Knockout-only start/end dates found."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-mode-ranked-arenas",
+  "dataset": "game_modes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not searched (budget)."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-mode-shadow-royale",
+  "dataset": "game_modes",
+  "verdict": "CONTRADICTED",
+  "correct_value": "First introduced in 2020 Fight or Fright event; 2021 run was Oct 26-Nov 2 within Monsters Within (event began Oct 12)",
+  "evidence_url": "https://charlieintel.com/apex-legends-halloween-event-skins-start-date-ltm/133066",
+  "independent_of_original_source": true,
+  "note": "2021-10-12 is the event start, not Shadow Royale's; mode first appeared 2020 and ran 2021-10-26 to 11-02."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-mode-team-deathmatch",
+  "dataset": "game_modes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.pcgamesn.com/apex-legends/season-16-tdm-arenas",
+  "independent_of_original_source": true,
+  "note": "TDM added with S16 Revelry launch 2023-02-14 (3-week run, then Mixtape Mar 7)."
+ },
+ {
+  "row_id": "game-modes-m11",
+  "dataset": "game_modes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not searched (budget)."
+ },
+ {
+  "row_id": "catalog-weapons-maps:cat-map-broken-moon",
+  "dataset": "maps",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://pley.gg/apex-legends/apex-legends-release-date/",
+  "independent_of_original_source": true,
+  "note": "Results conflicted: one lists Season 15, one says Nov 1 2022, one garbled 'Nov 2023'. Not resolved."
+ },
+ {
+  "row_id": "catalog-weapons-maps:cat-map-e-district",
+  "dataset": "maps",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esports.gg/news/apex-legends/e-district-becomes-the-first-new-apex-map-in-nearly-two-years",
+  "independent_of_original_source": true,
+  "note": "E-District arrived with Season 22 (Shockwave), starting 2024-08-06."
+ },
+ {
+  "row_id": "catalog-weapons-maps:cat-map-kings-canyon",
+  "dataset": "maps",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not searched (budget)."
+ },
+ {
+  "row_id": "catalog-weapons-maps:cat-map-storm-point",
+  "dataset": "maps",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://pcgamer.com/welcome-to-storm-point-apex-legends-sun-soaked-new-map",
+  "independent_of_original_source": true,
+  "note": "Storm Point launched with Season 11 on Nov 2 (2021)."
+ },
+ {
+  "row_id": "catalog-weapons-maps:cat-map-training-area",
+  "dataset": "maps",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not searched (budget)."
+ },
+ {
+  "row_id": "maps-kings-canyon-worlds-edge:maps:004",
+  "dataset": "maps",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not searched (budget)."
+ },
+ {
+  "row_id": "technical-evolution-001",
+  "dataset": "technical_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/servers-netcode-developer-deep-dive",
+  "independent_of_original_source": true,
+  "note": "EA deep dive states servers run at 20Hz (50ms); publication year 2021 not verified."
+ },
+ {
+  "row_id": "technical-evolution-002",
+  "dataset": "technical_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://forums.ea.com/discussions/apex-legends-general-discussion-en/what-makes-apex-tick-a-developer-deep-dive-into-servers-and-netcode/5501714/replies/5501718",
+  "independent_of_original_source": true,
+  "note": "~3x bandwidth for 60Hz only via forum posts; frame-delay figures (5 vs 2-3) differ; Samy Duc attribution unverified."
+ },
+ {
+  "row_id": "technical-evolution-004",
+  "dataset": "technical_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not searched (budget)."
+ },
+ {
+  "row_id": "technical-evolution-007",
+  "dataset": "technical_changes",
+  "verdict": "CONTRADICTED",
+  "correct_value": "Cross-play beta began 2020-10-06 (Season 6, Aftermarket event); not Season 14/2022",
+  "evidence_url": "https://www.windowscentral.com/apex-legends-cross-play-beta",
+  "independent_of_original_source": true,
+  "note": "Cross-play arrived Oct 2020 as a beta in S6, not S14 2022."
+ },
+ {
+  "row_id": "technical-evolution-011",
+  "dataset": "technical_changes",
+  "verdict": "CONTRADICTED",
+  "correct_value": "Native PS5/Xbox Series X|S versions launched 2022-03-29 (Warriors Collection event); 120fps deferred to later update",
+  "evidence_url": "https://www.gematsu.com/2022/03/apex-legends-for-ps5-xbox-series-launches-march-29",
+  "independent_of_original_source": true,
+  "note": "Recalled 2021 is wrong; native versions launched March 2022. 120fps not at launch."
+ },
+ {
+  "row_id": "technical-evolution-014",
+  "dataset": "technical_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not searched (budget)."
+ },
+ {
+  "row_id": "gap-s31-cipher-state-patches-001",
+  "dataset": "patches",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends%E2%84%A2-cipher-patch-notes/13845884",
+  "independent_of_original_source": true,
+  "note": "Notes published Nov 2, season live Nov 3 2026; Crypto battery, Akimbo Wingman, Strongholds, Diamond+ ban confirmed. Version, 99 fixes, 30GB not verified."
+ },
+ {
+  "row_id": "gap-weapons-balance-history-p-006",
+  "dataset": "patches",
+  "verdict": "CONTRADICTED",
+  "correct_value": "2024-01-09",
+  "evidence_url": "https://mp1st.com/news/apex-legends-update-2-41-brings-ff7-rebirth-content-and-ignite-mid-season-changes-this-jan-9",
+  "independent_of_original_source": true,
+  "note": "Ignite midseason shipped 2024-01-09 (with FF7 Rebirth event); S19 began Oct 31 2023. Hemlok/Alternator swap matches; sources say CAR 13->12."
+ },
+ {
+  "row_id": "seasons-S00-S02:patch:07",
+  "dataset": "patches",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://ea.com/games/apex-legends/news/live-balance-update-march-2019",
+  "independent_of_original_source": true,
+  "note": "First live balance update 2019-03-06; Wingman/Peacekeeper nerfs confirmed. Longbow/Havoc/G7/Spitfire details not verified."
+ },
+ {
+  "row_id": "seasons-S00-S02:patch:17",
+  "dataset": "patches",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dexerto.com/apex-legends/respawn-target-cheaters-in-july-10-apex-legends-update-patch-notes-793220",
+  "independent_of_original_source": true,
+  "note": "Jul 10 2019 server patch fixed script-error crashes and turned off Spectator Indicator (reportedly still showing for some)."
+ },
+ {
+  "row_id": "seasons-S03-S05-P-20191205-peacekeeper-projectile-width",
+  "dataset": "patches",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not searched (budget)."
+ },
+ {
+  "row_id": "seasons-S03-S05-P-20200514-hit-reg-server-hotfix",
+  "dataset": "patches",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dexerto.com/apex-legends/respawn-fix-apex-legends-hit-registration-bug-may-20-patch-1368975",
+  "independent_of_original_source": true,
+  "note": "May 14 2020 server-side patch for all platforms was incomplete; further fixes May 18 and hotfix 1.39 ~May 20."
+ },
+ {
+  "row_id": "seasons-S06-S08-boosted-launch",
+  "dataset": "patches",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not searched (budget)."
+ },
+ {
+  "row_id": "seasons-S06-S08-ranked-season-7",
+  "dataset": "patches",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not searched (budget)."
+ },
+ {
+  "row_id": "seasons-S09-S11-patch-07",
+  "dataset": "patches",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not searched (budget)."
+ },
+ {
+  "row_id": "seasons-S21-S23-patch-20240507-upheaval-launch",
+  "dataset": "patches",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not searched (budget)."
+ }
+]

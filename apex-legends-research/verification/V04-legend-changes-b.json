@@ -1,0 +1,218 @@
+[
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:010",
+  "dataset": "legend_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": "https://noping.com/blog/apex-legends-season-31-crypto-lifeline-revenant",
+  "independent_of_original_source": true,
+  "note": "S31 sources mention a -5s tactical cooldown upgrade replaced by Silence; no source shows 25->20 s. Base cooldown figures (20->15) conflict."
+ },
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:011",
+  "dataset": "legend_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Searched S23 Forged Shadows shield regen change; no S23 source found. Only S18 launch (75 HP shield) and later extension nerfs surfaced."
+ },
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:015",
+  "dataset": "legend_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://noping.com/blog/apex-legends-season-31-crypto-lifeline-revenant",
+  "independent_of_original_source": false,
+  "note": "S31 adds Silence (AOE pulse, 4s silence on tactical landing) as a Level 3 upgrade; 'removed in S18' not independently confirmed. Same domain as recorded."
+ },
+ {
+  "row_id": "gap-legend-balance-top-picked:lc:005",
+  "dataset": "legend_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "10-30 s variable cooldown per EA forum patch notes (esports.gg says 15-30)",
+  "evidence_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends%e2%84%a2-prodigy-patch-notes/12152875",
+  "independent_of_original_source": true,
+  "note": "S25 variable grapple cooldown restored (buff) confirmed; range conflicts: EA forum/ComicBook 10-30 vs esports.gg 15-30; old 10-35 not verified."
+ },
+ {
+  "row_id": "gap-s31-cipher-state-legend_changes-014",
+  "dataset": "legend_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://noping.com/blog/apex-legends-season-31-crypto-lifeline-revenant",
+  "independent_of_original_source": true,
+  "note": "Silence (AOE after pounce) and No Escape (refresh tactical on marked low-health enemy) confirmed; extend-ultimate-per-knock not seen (a refresh-movement upgrade 'Ever Lasting' reported)."
+ },
+ {
+  "row_id": "legends-01-bloodhound-chg-009",
+  "dataset": "legend_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/30-0-designers-notes",
+  "independent_of_original_source": true,
+  "note": "EA designer notes: ravens activate by glancing and have improved range; no numeric distance (~400 m) found in any retrieved source."
+ },
+ {
+  "row_id": "legends-01-bloodhound-chg-011",
+  "dataset": "legend_changes",
+  "verdict": "CONTRADICTED",
+  "correct_value": "Gibraltar became Support in the Season 16 (Revelry) class overhaul, not S09",
+  "evidence_url": "https://www.gosugamers.net/entertainment/news/65166-everything-you-want-to-know-about-apex-legends-season-16-revelry",
+  "independent_of_original_source": true,
+  "note": "Retrieved coverage places the Support reclassification (incl. Gibraltar) in S16; nothing about S9 class change. Prior 'Defensive' unverified."
+ },
+ {
+  "row_id": "legends-01-bloodhound-chg-012",
+  "dataset": "legend_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "No-change row (Support->Support); searched S9 class coverage and found no Lifeline class change in S9. Cannot confirm either way."
+ },
+ {
+  "row_id": "legends-01-bloodhound-chg-013",
+  "dataset": "legend_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "No-change row (Recon->Recon); S9 coverage shows no Pathfinder class change but nothing explicit; Pathfinder later reclassified in S16."
+ },
+ {
+  "row_id": "legends-03-crypto:chg:051",
+  "dataset": "legend_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Searched Revenant Silence; S31 Silence silences for 4s, but no source for a 10->8 s Silence duration change; EA resurrection page not retrievable."
+ },
+ {
+  "row_id": "legends-03-crypto:chg:058",
+  "dataset": "legend_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends%e2%84%a2-cipher-patch-notes/13845884",
+  "independent_of_original_source": false,
+  "note": "S31 notes: upgrades folded into base kit, drone now has a battery (25 s); no clear single 'removed' base-kit element identified."
+ },
+ {
+  "row_id": "legends-04-fuse:chg:fuse:s08-launch",
+  "dataset": "legend_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not checked (budget)."
+ },
+ {
+  "row_id": "legends-05-newcastle-legend_changes-020",
+  "dataset": "legend_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dotesports.com/?p=1611403",
+  "independent_of_original_source": true,
+  "note": "Jan 6 2026 (27.1) Heroes Hustle moved to base kit; sources say penalty '25% to 75%' but wording ambiguous (penalty vs reduction)."
+ },
+ {
+  "row_id": "legends-05-newcastle-legend_changes-035",
+  "dataset": "legend_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not checked (budget)."
+ },
+ {
+  "row_id": "gameplay-systems-1-001",
+  "dataset": "gameplay_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esports.gg/news/apex-legends/apex-legends-season-31-release-date-and-patch-notes-crypto-rework-revenant-and-lifeline-buffs/",
+  "independent_of_original_source": true,
+  "note": "Multiple retrieved sources state Season 31 Cipher went live 3 Nov 2026."
+ },
+ {
+  "row_id": "gameplay-systems-1-007",
+  "dataset": "gameplay_changes",
+  "verdict": "CONTRADICTED",
+  "correct_value": "Evo shield first appeared Season 4 (LTE item); became default armor in Season 6",
+  "evidence_url": "https://beebom.com/apex-legends-evo-shield-changes/amp/",
+  "independent_of_original_source": true,
+  "note": "Beebom and GameSpot say Evo shields debuted in S4 as an event item and replaced standard shields in S6; not S5."
+ },
+ {
+  "row_id": "gameplay-systems-2-004",
+  "dataset": "gameplay_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/apex-legends/news/ranked-roadmap-31-32",
+  "independent_of_original_source": true,
+  "note": "EA ranked roadmap: Legend Ban system in Diamond+ matches from Season 31 (November 2026)."
+ },
+ {
+  "row_id": "gap-gameplay-armor-ttk-004",
+  "dataset": "gameplay_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Values were later reverted (+25 HP per tier) after S6 launch",
+  "evidence_url": "https://ea.com/games/apex-legends/news/season-6-armor-changes",
+  "independent_of_original_source": true,
+  "note": "GamesRadar reported 50/125/250/500 Evo thresholds (all armor -25 HP); EA/PCGamesN say this was reversed later in S6. Thresholds are launch values only."
+ },
+ {
+  "row_id": "gap-gameplay-armor-ttk-011",
+  "dataset": "gameplay_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esports.gg/news/apex-legends/apex-legends-aim-assist-getting-nerfed-on-pc-in-season-22",
+  "independent_of_original_source": true,
+  "note": "S22 (6 Aug 2024): PC controller aim assist strength reduced 25%; console crossplay in PC lobbies -18%/-22%."
+ },
+ {
+  "row_id": "gap-gameplay-armor-ttk-019",
+  "dataset": "gameplay_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esports.gg/news/apex-legends/apex-ring-changes-explained-more-damage-faster-games",
+  "independent_of_original_source": true,
+  "note": "S18 Ring 2 damage 3 -> 4 per tick confirmed by esports.gg and Sportskeeda."
+ },
+ {
+  "row_id": "gap-gameplay-armor-ttk-026",
+  "dataset": "gameplay_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://dexerto.com/apex-legends/apex-legends-makes-huge-changes-to-shield-helmets-and-healing-in-season-24-3057202",
+  "independent_of_original_source": true,
+  "note": "S24: leveling caps at Level 3 (purple); red only via Mythic helmet. Sources conflict on whether the 100 figure refers to gold/Arsenals."
+ },
+ {
+  "row_id": "gap-gameplay-armor-ttk-032",
+  "dataset": "gameplay_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not checked (budget)."
+ },
+ {
+  "row_id": "gap-gameplay-armor-ttk-038",
+  "dataset": "gameplay_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not checked (budget)."
+ },
+ {
+  "row_id": "gap-s31-cipher-state-gameplay_changes-001",
+  "dataset": "gameplay_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not checked (budget); Strongholds appear only in titles of retrieved pages."
+ }
+]

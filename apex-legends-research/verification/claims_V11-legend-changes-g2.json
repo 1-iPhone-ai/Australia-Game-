@@ -1,0 +1,649 @@
+[
+ {
+  "row_id": "gapfill2-seasons-S21-S23-lc-16",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S23",
+   "date": "2024-11-05",
+   "legend_id": "lifeline",
+   "ability": "tactical",
+   "ability_name": "Lifeline reworked tactical",
+   "metric": "cooldown_change_s",
+   "new_value": -10,
+   "unit": "s",
+   "classification": "rework",
+   "developer_rationale": "Lifeline revived as frontline fighter (summary)."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.ea.com/de-de/games/apex-legends/news/from-the-rift-season-updates"
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:lc:004",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S24",
+   "date": "2025-02-11",
+   "legend_id": "all-legends",
+   "ability": "class",
+   "ability_name": "Sentinel class hitbox",
+   "metric": "limb_damage_taken_multiplier",
+   "previous_value": 90,
+   "new_value": 70,
+   "unit": "%",
+   "pct_change": -22.2,
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://vip-develop.dotesports.com/?p=1507265"
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-legend_changes-009",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S14",
+   "date": "2022-08-09",
+   "legend_id": "newcastle",
+   "ability": "ultimate",
+   "ability_name": "Mobile Shield / Castle Wall",
+   "metric": "ultimate_strength",
+   "new_value": "buffed (values in existing legends-05 rows)",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.thegamer.com/apex-legends-season-14-patch-notes-winners-and-losers/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-lc-01",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S15",
+   "date": "2022-11-01",
+   "legend_id": "all-legends",
+   "ability": "general",
+   "ability_name": "Legend balance",
+   "metric": "balance_changes",
+   "previous_value": "existing balance",
+   "new_value": "no changes to existing Legends",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://gamespot.com/articles/apex-legends-season-15-patch-notes-reveal-a-revamped-ui-but-no-legend-tweaks/1100-6508746/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-legend_changes-011",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S14",
+   "date": "2022-08-09",
+   "legend_id": "crypto",
+   "ability": "ultimate",
+   "ability_name": "EMP",
+   "metric": "enemy_Pylon_destroyed_by_EMP",
+   "previous_value": "no",
+   "new_value": "yes",
+   "unit": "text",
+   "classification": "nerf"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://forums.ea.com/discussions/apex-legends-general-discussion-en/season-14-hunted-patch-notes/5660601"
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:lc:013",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S26",
+   "date": "2025-09-16",
+   "legend_id": "ash",
+   "ability": "ultimate",
+   "ability_name": "Phase Breach upgrade",
+   "metric": "upgrade_changes",
+   "new_value": "Phase Breach cooldown reduced by 30s; Longer Reach upgrade +25m range (per one source)",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esports.gg/news/apex-legends/apex-legends-ash-nerf-season-26-patch-26-1/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:lc:014",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S26",
+   "date": "2025-09-16",
+   "legend_id": "mad-maggie",
+   "ability": "tactical",
+   "ability_name": "Riot Drill",
+   "metric": "firing_animation_speed",
+   "new_value": 10,
+   "unit": "%",
+   "classification": "buff",
+   "developer_rationale": "Reliability and team utility"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/wild-iron-event"
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-lc-11",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S17",
+   "date": "2023-05-09",
+   "legend_id": "ash",
+   "ability": "general",
+   "ability_name": "Ash",
+   "metric": "balance",
+   "previous_value": "baseline",
+   "new_value": "buffed (values not retrieved)",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://sportskeeda.com/esports/apex-legends-season-17-legend-changes-ash-mirage-buff-catalyst-ultimate-change-legend-class-updates"
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-lc-15",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S23",
+   "date": "2024-11-05",
+   "legend_id": "conduit",
+   "ability": "upgrade",
+   "ability_name": "Fresh Start",
+   "metric": "status",
+   "previous_value": "present",
+   "new_value": "removed",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esports.gg/news/apex-legends/apex-season-23-patch-notes-all-changes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-lc-rampart-modder",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S27",
+   "date": "2025-11-04",
+   "legend_id": "rampart",
+   "ability": "upgrade",
+   "ability_name": "Battle Modder",
+   "metric": "wall_and_shield_health_per_evo",
+   "new_value": "increased (value not retrieved)",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://pley.gg/apex-legends/apex-legends-season-27-patch-notes/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-lc-ballistic-overheat-one-weapon",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S29",
+   "date": "2026-06-22",
+   "legend_id": "ballistic",
+   "ability": "tactical",
+   "ability_name": "Whistler",
+   "metric": "overheat_applies_to",
+   "new_value": "one weapon only",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/apex-legends-nerf-buff-season-29-axle-pathfinder-ballistic-seer"
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:lc:012",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S26",
+   "date": "2025-09-16",
+   "legend_id": "ash",
+   "ability": "passive",
+   "ability_name": "Predator's Pursuit dash",
+   "metric": "dash_cooldown",
+   "previous_value": 8,
+   "new_value": 12,
+   "unit": "s",
+   "pct_change": 50.0,
+   "classification": "nerf",
+   "developer_rationale": "Ash dominance (about 20% reported pick rate)"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esports.gg/news/apex-legends/apex-legends-ash-nerf-season-26-patch-26-1/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-l-003",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S18",
+   "date": "2023-08-08",
+   "legend_id": "bangalore",
+   "ability": "ultimate",
+   "ability_name": "Rolling Thunder",
+   "metric": "ultimate_not_triggering_on_ziprail_launcher_and_skydive_towers",
+   "previous_value": "bug",
+   "new_value": "fixed",
+   "unit": "text",
+   "classification": "bugfix"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.sportskeeda.com/esports/apex-legends-season-18-weapon-changes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-lc-03",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S16",
+   "date": "2023-02-14",
+   "legend_id": "seer",
+   "ability": "passive",
+   "ability_name": "Heartbeat Sensor",
+   "metric": "audio_and_activation_delay",
+   "previous_value": "baseline",
+   "new_value": "passive audio more audible to enemies; activation tied to weapon raise animation",
+   "unit": "text",
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://videogames.si.com/news/apex-legends-patch-notes-season-16"
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-lc-07",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S22",
+   "date": "2024-08-06",
+   "legend_id": "all-legends",
+   "ability": "general",
+   "ability_name": "Aim assist strength",
+   "metric": "aim_assist_reduction_controller_on_pc",
+   "new_value": 25,
+   "unit": "%",
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/shockwave-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:lc:010",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S25",
+   "date": "2025-06-24",
+   "legend_id": "wattson",
+   "ability": "tactical",
+   "ability_name": "Perimeter Security / Power Pylon",
+   "metric": "pylon_ultimate_hp_heal_rate_capacity_multiplier",
+   "previous_value": 1,
+   "new_value": 2,
+   "unit": "count",
+   "pct_change": 100.0,
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esports.gg/news/apex-legends/wattson-gets-huge-buff-in-apex-season-25-mid-season-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:lc:017",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S26",
+   "date": "2025-08-05",
+   "legend_id": "bangalore",
+   "ability": "tactical",
+   "ability_name": "Smoke Grenades",
+   "metric": "emp_deployables_with_upgrade",
+   "new_value": "smoke can EMP deployables with the right upgrades",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esports.gg/news/apex-legends/apex-season-26-patch-notes-winners-and-losers/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:lc:007",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S24",
+   "date": "2025-03-25",
+   "legend_id": "all-legends",
+   "ability": "class",
+   "ability_name": "Skirmisher class perk: Trailblazer",
+   "metric": "new_perk",
+   "new_value": "squadmates sprinting toward you from 20m+ away get a speed boost",
+   "unit": "text",
+   "classification": "new"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.sportskeeda.com/esports/apex-legends-season-24-split-2-patch-notes-skirmisher-class-overhaul-new-universal-heirloom"
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-lc-12",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S17",
+   "date": "2023-05-09",
+   "legend_id": "mirage",
+   "ability": "general",
+   "ability_name": "Mirage",
+   "metric": "balance",
+   "previous_value": "baseline",
+   "new_value": "buffed (values not retrieved)",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://sportskeeda.com/esports/apex-legends-season-17-legend-changes-ash-mirage-buff-catalyst-ultimate-change-legend-class-updates"
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:lc:006",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S24",
+   "date": "2025-03-25",
+   "legend_id": "ash",
+   "ability": "tactical",
+   "ability_name": "Tactical cooldown (Dot Esports line)",
+   "metric": "tac_cooldown",
+   "previous_value": 20,
+   "new_value": 15,
+   "unit": "s",
+   "pct_change": -25.0,
+   "classification": "other"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://vip-develop.dotesports.com/?p=1534994"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-l-024",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S20",
+   "legend_id": "bangalore",
+   "ability": "upgrade",
+   "ability_name": "Big Bang (Level 2 upgrade)",
+   "metric": "availability",
+   "previous_value": "present",
+   "new_value": "removed",
+   "unit": "text",
+   "classification": "removal"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esports.gg/news/apex-legends/apex-season-20-patch-delivers-game-changing-bangalore-nerf/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-l-008",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S19",
+   "date": "2024-01-09",
+   "legend_id": "catalyst",
+   "ability": "tactical",
+   "ability_name": "Piercing Spikes",
+   "metric": "activation_requires_line_of_sight",
+   "previous_value": "yes",
+   "new_value": "no",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.sportskeeda.com/esports/apex-legends-mid-season-update-patch-notes-season-19-legend-changes-weapon-changes-map-updates"
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-lc-05",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S22",
+   "date": "2024-08-06",
+   "legend_id": "all-legends",
+   "ability": "class",
+   "ability_name": "Recon class perk",
+   "metric": "threat_vision_on_ads",
+   "new_value": "enemy threat visibility when ADS (Seer, Bloodhound, Crypto, Vantage)",
+   "unit": "text",
+   "classification": "new"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/shockwave-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-l-019",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S20",
+   "date": "2024-02-13",
+   "legend_id": "newcastle",
+   "ability": "general",
+   "ability_name": "Movement animation set",
+   "metric": "first_person_movement_animation",
+   "previous_value": "heavy rig",
+   "new_value": "medium rig (no speed change)",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.dexerto.com/apex-legends/apex-legends-season-20-patch-notes-legend-upgrades-buffs-and-nerfs-ranked-revamped-2528038/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-legend_changes-013",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S14",
+   "date": "2022-08-09",
+   "legend_id": "vantage",
+   "ability": "ultimate",
+   "ability_name": "Sniper's Mark",
+   "metric": "sniper_rifle_damage_vs_marked_target",
+   "new_value": 100,
+   "unit": "dmg",
+   "classification": "new"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://forums.ea.com/discussions/apex-legends-general-discussion-en/season-14-hunted-patch-notes/5660601"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-l-015",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S20",
+   "date": "2024-02-13",
+   "legend_id": "horizon",
+   "ability": "tactical",
+   "ability_name": "Gravity Lift",
+   "metric": "cooldown",
+   "previous_value": 20,
+   "new_value": 25,
+   "unit": "s",
+   "pct_change": 25.0,
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.dexerto.com/apex-legends/all-legend-buffs-nerfs-in-apex-legends-season-20-conduit-crypto-mad-maggie-more-2528667/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-l-005",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S19",
+   "date": "2023-10-31",
+   "legend_id": "catalyst",
+   "ability": "tactical",
+   "ability_name": "Piercing Spikes",
+   "metric": "projectile_distance",
+   "previous_value": "baseline",
+   "new_value": "reduced by about 50%",
+   "unit": "text",
+   "pct_change": -50.0,
+   "classification": "nerf"
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": "https://www.gamespot.com/articles/apex-legends-season-19-patch-notes-include-welcome-respawning-changes-catalyst-nerf/1100-6518761/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-lc-01",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S21",
+   "date": "2024-05-07",
+   "legend_id": "catalyst",
+   "ability": "tactical",
+   "ability_name": "Piercing Spikes",
+   "metric": "cooldown",
+   "previous_value": 25,
+   "new_value": 20,
+   "unit": "s",
+   "pct_change": -20.0,
+   "classification": "buff",
+   "developer_rationale": "EA note per summary: Catalyst could use some love after Ultimate nerfs."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/upheaval-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:lc:009",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S25",
+   "date": "2025-06-24",
+   "legend_id": "wattson",
+   "ability": "passive",
+   "ability_name": "Spark of Genius",
+   "metric": "passive_shield_regen_timer",
+   "previous_value": 1,
+   "new_value": 2,
+   "unit": "s",
+   "pct_change": 100.0,
+   "classification": "other"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://esports.gg/news/apex-legends/wattson-gets-huge-buff-in-apex-season-25-mid-season-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-lc-15",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S17",
+   "date": "2023-05-09",
+   "legend_id": "all-legends",
+   "ability": "class",
+   "ability_name": "Assault class perk",
+   "metric": "smart_loot",
+   "previous_value": "baseline",
+   "new_value": "adjusted to reduce skipping upgrade tiers",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://gamespot.com/articles/apex-legends-season-17-patch-notes-make-drastic-changes-to-legend-classes/1100-6513906/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-lc-06",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S22",
+   "date": "2024-08-06",
+   "legend_id": "all-legends",
+   "ability": "general",
+   "ability_name": "Aim flinch",
+   "metric": "aim_flinch",
+   "previous_value": "present",
+   "new_value": "removed from weapons and most abilities",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/shockwave-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-lc-07",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S16",
+   "date": "2023-02-14",
+   "legend_id": "mirage",
+   "ability": "general",
+   "ability_name": "Mirage",
+   "metric": "balance",
+   "previous_value": "baseline",
+   "new_value": "buffed (values not retrieved)",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.charlieintel.com/apex-legends/all-apex-legends-season-16-legend-buffs-nerfs-227500/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S30-S31:lc:loba-s30-buff",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S30",
+   "date": "2026-08-04",
+   "legend_id": "loba",
+   "ability": "general",
+   "ability_name": "Legend balance",
+   "metric": "season_30_buff",
+   "new_value": "buffed (numbers not retrieved)",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esports.gg/guides/apex-legends/apex-legends-season-30-patch-notes-bloodhound-rework-and-all-legend-balance-changes/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-legend_changes-012",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S14",
+   "date": "2022-08-09",
+   "legend_id": "vantage",
+   "ability": "ultimate",
+   "ability_name": "Sniper's Mark",
+   "metric": "sniper_rifle_damage_unmarked",
+   "new_value": 50,
+   "unit": "dmg",
+   "classification": "new"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://forums.ea.com/discussions/apex-legends-general-discussion-en/season-14-hunted-patch-notes/5660601"
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-lc-18",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S17",
+   "date": "2023-06-20",
+   "legend_id": "seer",
+   "ability": "passive",
+   "ability_name": "Heartbeat Sensor",
+   "metric": "initial_heartbeat_delay",
+   "previous_value": "baseline",
+   "new_value": "significantly shortened (values not retrieved)",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://sportskeeda.com/esports/apex-legends-arsenal-all-legend-changes-mid-season-update"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-l-010",
+  "dataset": "legend_changes",
+  "claim": {
+   "season_id": "S20",
+   "date": "2024-02-13",
+   "legend_id": "conduit",
+   "ability": "tactical",
+   "ability_name": "Radiant Flash",
+   "metric": "cooldown",
+   "previous_value": 21,
+   "new_value": 26,
+   "unit": "s",
+   "pct_change": 23.8,
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.dexerto.com/apex-legends/all-legend-buffs-nerfs-in-apex-legends-season-20-conduit-crypto-mad-maggie-more-2528667/"
+ }
+]

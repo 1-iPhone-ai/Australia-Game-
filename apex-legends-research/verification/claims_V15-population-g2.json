@@ -1,0 +1,593 @@
+[
+ {
+  "row_id": "gapfill2-population-021",
+  "dataset": "player_population",
+  "claim": {
+   "metric": "steam_daily_trough_ccu",
+   "value": 40000,
+   "unit": "players",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; upper bound ('below 40k' troughs)",
+   "source_note": "Dexerto (undated in result): using SteamDB, daily peak not this low since the weeks after launch and troughs at times be"
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": "https://dexerto.com/apex-legends/apex-legends-hits-lowest-player-count-since-launch-as-fans-beg-for-new-content-3015796"
+ },
+ {
+  "row_id": "gapfill2-population-029",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S00",
+   "metric": "reported_players",
+   "value": 70000000,
+   "unit": "players",
+   "observation_start": "2019-02-04",
+   "platform_scope": "All platforms; life-to-date",
+   "source_note": "PC Gamer headline retrieved: 'Apex Legends hits 70 million players, Electronic Arts is doubling down on live games' (fro"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.pcgamer.com/apex-legends-hits-70-million-players-electronic-arts-is-doubling-down-on-live-games"
+ },
+ {
+  "row_id": "gapfill2-population-005",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S11",
+   "date": "2022-02-01",
+   "metric": "steam_peak_ccu",
+   "value": 393116,
+   "unit": "players",
+   "observation_start": "2022-02-01",
+   "observation_end": "2022-02-28",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; record before Season 13",
+   "source_note": "Search summary: 'one source' put the Season 12 (Defiance) Steam record at 393,116 in Feb 2022, the prior record before S"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://gamerant.com/apex-legends-season-13-launch-new-steam-player-record/"
+ },
+ {
+  "row_id": "gapfill2-population-041",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S20",
+   "date": "2024-03-15",
+   "metric": "context_event",
+   "value": "Respawn laid off 23 employees, mostly on Apex team, within EA restructuring (~$125M per Game Developer headline)",
+   "unit": "text",
+   "observation_start": "2024-03-15",
+   "observation_end": "2024-03-15",
+   "platform_scope": "Context event; not a population metric",
+   "source_note": "Game World Observer (URL date 2024-03-15), Game Developer 'EA axes Apex Legends developers as part of $125M restructurin"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://gameworldobserver.com/2024/03/15/respawn-layoffs-apex-legends-ea-restructuring"
+ },
+ {
+  "row_id": "gapfill2-population-038",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S16",
+   "date": "2023-05-01",
+   "metric": "mobile_lifetime_installs",
+   "value": 36200000,
+   "unit": "installs",
+   "observation_start": "2022-05-17",
+   "observation_end": "2023-05-01",
+   "platform_scope": "Apex Legends Mobile (separate game/ecosystem, Respawn + Tencent Lightspeed & Quantum; EA published); NOT part of PC/console population; third-party estimate",
+   "source_note": "Mobilegamer.biz: 36.2M installs; another account (unidentified) says ~47M downloads. Installs are not unique/active play"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://mobilegamer.biz/apex-legends-mobile-goes-offline-today-after-earning-ea-around-36m/"
+ },
+ {
+  "row_id": "gapfill2-population-035",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S16",
+   "date": "2023-05-01",
+   "metric": "mobile_lifetime_revenue_usd",
+   "value": 40000000,
+   "unit": "USD",
+   "observation_start": "2022-05-17",
+   "observation_end": "2023-05-01",
+   "platform_scope": "Apex Legends Mobile (separate game/ecosystem, Respawn + Tencent Lightspeed & Quantum; EA published); NOT part of PC/console population; AppMagic-based",
+   "source_note": "Search summary: AppMagic-based reporting put lifetime revenue at $40M; which outlet carried it was not identified (SCMP"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.scmp.com/tech/big-tech/article/3209092/us-game-publisher-electronic-arts-shut-down-apex-legends-mobile-popular-title-co-developed-chinas"
+ },
+ {
+  "row_id": "gapfill2-population-012",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S21",
+   "date": "2024-06-01",
+   "metric": "steam_avg_ccu",
+   "value": 138926,
+   "unit": "players",
+   "observation_start": "2024-05-01",
+   "observation_end": "2024-06-30",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; 30-day average",
+   "source_note": "GGRecon: 30-day Steam average 138,926 in June 2024, lowest since December 2021 per the article. 30-day window end date n"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.ggrecon.com/articles/apex-legends-player-count-drops-to-lowest-in-three-years/"
+ },
+ {
+  "row_id": "gapfill2-population-026",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S11",
+   "date": "2021-12-31",
+   "metric": "ea_reported_apex_net_bookings_expectation",
+   "value": "Management expected Apex Legends net bookings to approach $1 billion in FY22",
+   "unit": "text",
+   "observation_start": "2021-04-01",
+   "observation_end": "2022-03-31",
+   "platform_scope": "All platforms; EA financial statement (guidance)",
+   "source_note": "Earnings call transcript (Motley Fool) quote reported in search summary: 'we continue to expect net bookings for Apex to"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.fool.com/earnings/call-transcripts/2022/02/02/electronic-arts-ea-q3-2022-earnings-call-transcrip/"
+ },
+ {
+  "row_id": "gapfill2-population-009",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S14",
+   "date": "2022-08-11",
+   "metric": "steam_peak_ccu",
+   "value": 511676,
+   "unit": "players",
+   "observation_start": "2022-08-09",
+   "observation_end": "2022-08-11",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; all-time record at the time",
+   "source_note": "Game World Observer (dated 2022-08-11 by URL; headline '511k peak') plus PCGamesN season-14-player-count-steam and PC Ga"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://gameworldobserver.com/2022/08/11/apex-legends-breaks-its-steam-record-511k-peak-concurrent-players"
+ },
+ {
+  "row_id": "gapfill2-population-017",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S23",
+   "date": "2024-12-01",
+   "metric": "steam_peak_ccu",
+   "value": 174000,
+   "unit": "players",
+   "observation_start": "2024-12-01",
+   "observation_end": "2024-12-31",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; monthly peak, rounded",
+   "source_note": "Dexerto: December 2024 monthly peak 174,000 on Steam (rounded)."
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": "https://dexerto.com/gaming/apex-legends-player-count-1525295"
+ },
+ {
+  "row_id": "gapfill2-population-011",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S19",
+   "date": "2024-02-01",
+   "metric": "steam_avg_ccu",
+   "value": 185000,
+   "unit": "players",
+   "observation_start": "2024-02-01",
+   "observation_end": "2024-02-29",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; monthly average, rounded",
+   "source_note": "Dexerto: February 2024 average 185,000 concurrent on Steam (rounded)."
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": "https://dexerto.com/gaming/apex-legends-player-count-1525295"
+ },
+ {
+  "row_id": "gapfill2-population-007",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S13",
+   "date": "2022-05-11",
+   "metric": "steam_peak_ccu",
+   "value": 412000,
+   "unit": "players",
+   "observation_start": "2022-05-10",
+   "observation_end": "2022-05-11",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; lower bound ('over 412,000')",
+   "source_note": "Gamepressure headline/summary: over 412,000 Steam users in the Season 13 record. See sibling rows for 410,000 (GameRant)"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.gamepressure.com/newsroom/apex-legends-sets-new-activity-record-on-steam/z343e7"
+ },
+ {
+  "row_id": "gapfill2-population-019",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S23",
+   "metric": "steam_player_decline_pct",
+   "value": 70,
+   "unit": "%",
+   "observation_start": "2024-01-01",
+   "observation_end": "2025-01-24",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; media-reported decline, windows unspecified",
+   "source_note": "Automaton (JP, URL date 2025-01-24; summarising Forbes/SteamDB): Steam players down 'about 70%' during 2024. Rounded hea"
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": "https://automaton-media.com/articles/newsjp/apex-legends-20250124-326385/"
+ },
+ {
+  "row_id": "gapfill2-population-004",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S08",
+   "date": "2021-02-27",
+   "metric": "steam_peak_ccu",
+   "value": 196799,
+   "unit": "players",
+   "observation_start": "2021-02-27",
+   "observation_end": "2021-02-27",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform",
+   "source_note": "Search summary: SteamDB-sourced report of 196,799 on 27 Feb 2021 (Season 8 Mayhem) as a record at the time. Existing row"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.pcgamer.com/apex-legends-hits-record-steam-player-count-with-198235-concurrents"
+ },
+ {
+  "row_id": "gapfill2-population-020",
+  "dataset": "player_population",
+  "claim": {
+   "metric": "steam_player_decline_pct",
+   "value": 75,
+   "unit": "%",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; media-reported decline; baseline unknown",
+   "source_note": "Gamereactor headline 'Apex Legends has lost 75% of its players on Steam' (Sportskeeda also: 'loses 75% player base on St"
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": "https://embed.gamereactor.eu/apex-legends-has-lost-75-of-its-players-on-steam-1486713/"
+ },
+ {
+  "row_id": "gapfill2-population-047",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S20",
+   "date": "2024-03-12",
+   "metric": "context_event",
+   "value": "ALGS Year 3 NA Finals postponed after pros' PCs were hijacked mid-match (aimbot/wallhack); cause unconfirmed, RCE alleged; Respawn said unrelated to EAC",
+   "unit": "text",
+   "observation_start": "2024-03-01",
+   "observation_end": "2024-03-31",
+   "platform_scope": "Context event; not a population metric",
+   "source_note": "Malwarebytes, NME, PCWorld, Windows Central, GamesRadar agree on postponement and integrity concerns. Exact date (~2024-"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://www.malwarebytes.com/blog/news/2024/03/apex-legends-global-series-plagued-by-hackers"
+ },
+ {
+  "row_id": "gapfill2-population-003",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S07",
+   "metric": "steam_avg_ccu",
+   "value": 75000,
+   "unit": "players",
+   "observation_start": "2020-11-04",
+   "observation_end": "2020-11-30",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; launch-month average, rounded",
+   "source_note": "Same unidentified article as the 117,193 row: 'around 75,000' average in launch month. Rounded; source page not identifi"
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": null
+ },
+ {
+  "row_id": "gapfill2-population-010",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S19",
+   "date": "2024-02-01",
+   "metric": "steam_peak_ccu",
+   "value": 469000,
+   "unit": "players",
+   "observation_start": "2024-02-01",
+   "observation_end": "2024-02-29",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; monthly peak, rounded",
+   "source_note": "Dexerto (2025 player count explainer): February 2024 monthly peak concurrent 469,000 (rounded). Broadly consistent with"
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": "https://dexerto.com/gaming/apex-legends-player-count-1525295"
+ },
+ {
+  "row_id": "gapfill2-population-006",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S13",
+   "date": "2022-05-11",
+   "metric": "steam_peak_ccu",
+   "value": 410000,
+   "unit": "players",
+   "observation_start": "2022-05-10",
+   "observation_end": "2022-05-11",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; lower bound ('over 410,000')",
+   "source_note": "GameRant: Season 13 (Saviors, launched 2022-05-10 per summary) set a new Steam high of over 410,000. Compare Gamepressur"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://gamerant.com/apex-legends-season-13-launch-new-steam-player-record/"
+ },
+ {
+  "row_id": "gapfill2-population-022",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S28",
+   "date": "2026-05-01",
+   "metric": "steam_avg_ccu",
+   "value": 128964,
+   "unit": "players",
+   "observation_start": "2026-05-01",
+   "observation_end": "2026-05-31",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; monthly average (Steam Charts per Icon-Era)",
+   "source_note": "Icon-Era (search summary): May 2026 average 128,964 concurrent. Season id S29 follows the task brief list (S29 Overclock"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://icon-era.com/statistics/apex-player-count/"
+ },
+ {
+  "row_id": "gapfill2-population-027",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S08",
+   "date": "2021-03-31",
+   "metric": "reported_players",
+   "value": 100000000,
+   "unit": "players",
+   "observation_start": "2019-02-04",
+   "observation_end": "2021-03-31",
+   "platform_scope": "All platforms; life-to-date on console/PC per summary",
+   "source_note": "EA Q4 FY21 release (FY ended 2021-03-31) per search summary: >100M players life to date on console/PC. Corroborates exis"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/news/electronic-arts-reports-q4-fy21-financial-results"
+ },
+ {
+  "row_id": "gapfill2-population-039",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S13",
+   "date": "2022-06-17",
+   "metric": "mobile_launch_month_installs",
+   "value": 15400000,
+   "unit": "installs",
+   "observation_start": "2022-05-17",
+   "observation_end": "2022-06-16",
+   "platform_scope": "Apex Legends Mobile (separate game/ecosystem, Respawn + Tencent Lightspeed & Quantum; EA published); NOT part of PC/console population; launch month",
+   "source_note": "Mobilegamer.biz (summary): launch-month installs 15.4M and revenue $6.7M. Launch-date window assumed from recall; exact"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://mobilegamer.biz/apex-legends-mobile-goes-offline-today-after-earning-ea-around-36m/"
+ },
+ {
+  "row_id": "gapfill2-population-023",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S27",
+   "date": "2026-02-01",
+   "metric": "steam_launch_peak_rank_text",
+   "value": "Season 28 launch (Feb 2026) had lowest launch numbers since Season 8; last four launches after the Season 25 spike each lower than the previous",
+   "unit": "text",
+   "observation_start": "2026-02-01",
+   "observation_end": "2026-02-28",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; qualitative",
+   "source_note": "PCGamesN (search summary): S28 'kicked off in February with the lowest launch numbers since Season 8'. The summary may m"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.pcgamesn.com/apex-legends/steam-player-count-high-april-2026"
+ },
+ {
+  "row_id": "gapfill2-population-001",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S07",
+   "date": "2020-11-07",
+   "metric": "steam_peak_ccu",
+   "value": 100000,
+   "unit": "players",
+   "observation_start": "2020-11-04",
+   "observation_end": "2020-11-07",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; rounded threshold",
+   "source_note": "Headline/summary: Apex gained 100,000 concurrent Steam players in one day, a few days after its Steam launch (Steam laun"
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": "https://www.thefpsreview.com/2020/11/07/apex-legends-gains-100000-concurrent-players-on-steam-in-one-day/"
+ },
+ {
+  "row_id": "gapfill2-population-002",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S07",
+   "metric": "steam_peak_ccu",
+   "value": 117193,
+   "unit": "players",
+   "observation_start": "2020-11-04",
+   "observation_end": "2020-11-30",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; launch-month peak, source unidentified",
+   "source_note": "Search summary: one article said Apex averaged ~75,000 players in its Steam launch month and peaked at 117,193. The summ"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.thefpsreview.com/2020/11/07/apex-legends-gains-100000-concurrent-players-on-steam-in-one-day/"
+ },
+ {
+  "row_id": "gapfill2-population-033",
+  "dataset": "player_population",
+  "claim": {
+   "date": "2023-05-01",
+   "metric": "mobile_service_end_date",
+   "value": "2023-05-01",
+   "unit": "text",
+   "observation_start": "2022-05-17",
+   "observation_end": "2023-05-01",
+   "platform_scope": "Apex Legends Mobile (separate game/ecosystem, Respawn + Tencent Lightspeed & Quantum; EA published); NOT part of PC/console population",
+   "source_note": "Shutdown announced Feb 2023 (Axios 2023-02-03, Engadget, GameSpot 'shutting down in 90 days', PocketGamer.biz, NME); ser"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://www.engadget.com/ea-apex-legends-mobile-battlefield-mobile-shutting-down-172943226.html?src=rss"
+ },
+ {
+  "row_id": "gapfill2-population-030",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S21",
+   "date": "2024-06-30",
+   "metric": "ea_reported_apex_trend",
+   "value": "EA CFO Stuart Cranfield acknowledged a year-on-year decline for Apex Legends (Q1 FY25 call, 2024-07-30)",
+   "unit": "text",
+   "observation_start": "2024-04-01",
+   "observation_end": "2024-06-30",
+   "platform_scope": "All platforms; EA earnings call commentary",
+   "source_note": "Dexerto summary: in the Q1 FY25 earnings call on 2024-07-30 the CFO admitted Apex had seen a YoY decline. Primary transc"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dexerto.com/gaming/apex-legends-player-count-1525295"
+ },
+ {
+  "row_id": "gapfill2-population-046",
+  "dataset": "player_population",
+  "claim": {
+   "metric": "cheaters_banned",
+   "value": 800000,
+   "unit": "players",
+   "platform_scope": "Cumulative bans; 'nearly 800,000' per GamesRadar summary",
+   "source_note": "GamesRadar: nearly 800,000 players banned; Respawn says detection improving. Date not retrieved. Rounded upper figure co"
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": "https://www.gamesradar.com/au/respawn-says-apex-legends-anti-cheat-measures-are-working-and-stronger-systems-are-on-the-way"
+ },
+ {
+  "row_id": "gapfill2-population-042",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S20",
+   "date": "2024-04-01",
+   "metric": "context_event",
+   "value": "~50 UK-based contract QA workers for Apex reportedly let go (Insider Gaming / Game Developer)",
+   "unit": "text",
+   "observation_start": "2024-04-01",
+   "observation_end": "2024-04-30",
+   "platform_scope": "Context event; not a population metric",
+   "source_note": "Reported, not confirmed by EA in retrieved text."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://gamedeveloper.com/business/ea-reportedly-kills-apex-legends-uk-based-qa-team"
+ },
+ {
+  "row_id": "gapfill2-population-031",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S25",
+   "date": "2025-06-30",
+   "metric": "ea_reported_apex_trend",
+   "value": "Apex among areas performing better than expected in Q1 FY26; early momentum continues; no Apex-specific figures",
+   "unit": "text",
+   "observation_start": "2025-04-01",
+   "observation_end": "2025-06-30",
+   "platform_scope": "All platforms; EA financial release",
+   "source_note": "EA Q1 FY26 release (quarter ended 2025-06-30) per search summary. Quarter spans Seasons 24-25; S25 used (Prodigy began e"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/news/electronic-arts-reports-q1-fy26-results"
+ },
+ {
+  "row_id": "gapfill2-population-043",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S24",
+   "date": "2025-04-29",
+   "metric": "context_event",
+   "value": "EA cut ~300-400 staff incl. ~100 at Respawn; two early-stage projects cancelled (one reportedly Titanfall); Respawn says Apex remains supported",
+   "unit": "text",
+   "observation_start": "2025-04-29",
+   "observation_end": "2025-04-30",
+   "platform_scope": "Context event; not a population metric",
+   "source_note": "Game Informer (2025-04-29/30), PC Gamer, Gematsu, Nintendo Life, GamePressure agree on 300-400 total and ~100 at Respawn"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://www.gameinformer.com/2025/04/29/respawn-suffers-layoffs-amid-team-adjustments-cancels-two-early-projects"
+ },
+ {
+  "row_id": "gapfill2-population-008",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S13",
+   "date": "2022-05-11",
+   "metric": "steam_peak_ccu",
+   "value": 411000,
+   "unit": "players",
+   "observation_start": "2022-05-11",
+   "observation_end": "2022-05-11",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; SteamCharts per Mein-MMO",
+   "source_note": "Mein-MMO cites ~411,000 on 11 May (SteamCharts). SteamCharts vs SteamDB sampling and rounding explain ~1-2k spread."
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://mein-mmo.de/en/after-3-years-apex-legends-has-more-players-on-steam-than-ever-before-whats-the-reason-for-this,824307"
+ },
+ {
+  "row_id": "gapfill2-population-018",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S23",
+   "date": "2024-12-31",
+   "metric": "steam_peak_ccu_change_vs_feb_2024_pct",
+   "value": -62.9,
+   "unit": "%",
+   "observation_start": "2024-02-01",
+   "observation_end": "2024-12-31",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; derived",
+   "source_note": "Formula: (174,000 - 469,000) / 469,000 x 100 = -62.9%. Average: (74,000-185,000)/185,000 = -60.0%. Both are CALCULATED f"
+  },
+  "recorded_status": "CALCULATED",
+  "recorded_source_url": "https://dexerto.com/gaming/apex-legends-player-count-1525295"
+ },
+ {
+  "row_id": "gapfill2-population-015",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S22",
+   "metric": "steam_avg_ccu",
+   "value": 110000,
+   "unit": "players",
+   "observation_start": "2024-10-01",
+   "observation_end": "2024-12-31",
+   "platform_scope": "Steam only (app 1172470); NOT cross-platform; 30-day average 'just over 110,000'; date uncertain",
+   "source_note": "esports.gg: 30-day Steam average just over 110,000, lowest in ~3 years (last this low Jan 2021). Page shows no publicati"
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": "https://esports.gg/news/apex-legends/apex-legends-steam-player-numbers-drops-to-lowest-level-in-years"
+ },
+ {
+  "row_id": "gapfill2-population-045",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S21",
+   "date": "2024-06-30",
+   "metric": "cheaters_banned",
+   "value": 770000,
+   "unit": "players",
+   "platform_scope": "Cumulative bans per PC Gamer headline",
+   "source_note": "PC Gamer headline '770K Apex Legends cheaters' banned; article date not retrieved (placed after March 2024 by ordering w"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.pcgamer.com/respawn-has-banned-770k-apex-legends-cheaters-were-attacking-this-from-every-angle/"
+ },
+ {
+  "row_id": "gapfill2-population-028",
+  "dataset": "player_population",
+  "claim": {
+   "season_id": "S08",
+   "date": "2021-03-31",
+   "metric": "weekly_average_players",
+   "value": 12000000,
+   "unit": "players",
+   "observation_start": "2021-02-09",
+   "observation_end": "2021-03-31",
+   "platform_scope": "All platforms; Season 8 weekly average",
+   "source_note": "Search summary of EA FY21 release: 'Season 8 had more than 12 million weekly average players'. A follow-up search could"
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": "https://www.ea.com/news/electronic-arts-reports-q4-fy21-financial-results"
+ }
+]

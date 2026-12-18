@@ -1,0 +1,200 @@
+[
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:001",
+  "dataset": "legend_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends%E2%84%A2-resurrection-patch-notes/9466545",
+  "independent_of_original_source": true,
+  "note": "EA S18 Resurrection page/forum title and wiki confirm rework with Shadow Pounce + Forged Shadows; old kit and exact date not read from page text."
+ },
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:007",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://apexlegends.fandom.com/wiki/File:RevenantConcept1.jpg",
+  "independent_of_original_source": true,
+  "note": "Fandom wiki summary gives Shadow Pounce base cooldown 25s (12s in Forged Shadows). Single wiki source; EA notes unreadable."
+ },
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:019",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://games.gg/apex-legends/guides/apex-legends-crypto-rework-guide-drone-emp-upgrades/",
+  "independent_of_original_source": true,
+  "note": "Search summary: S31 Level 3 Charged Up replaces Hackathon, +10s drone battery."
+ },
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:027",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/takeover-patch-notes",
+  "independent_of_original_source": true,
+  "note": "EA Takeover notes: extra Whistler charge and sling leveling integrated into Ballistic base kit. EA dates S24 Feb 10, claim says Feb 11."
+ },
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:034",
+  "dataset": "legend_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Support: extended supply bins remain; banner crafting later opened to all Legends",
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/from-the-rift-season-updates",
+  "independent_of_original_source": true,
+  "note": "S16 preview coverage matches claim, but EA season update says banner crafting is not exclusive to Support; bin access stays."
+ },
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:043",
+  "dataset": "legend_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not checked; budget prioritised numeric claims."
+ },
+ {
+  "row_id": "gap-legend-balance-reworks:legend_changes:057",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://gameriv.com/apex-legends-season-26-patch-notes/",
+  "independent_of_original_source": true,
+  "note": "S26 notes: Bangalore Double Time passive speed +5%. Some date inconsistency in results but Aug 2025 fits."
+ },
+ {
+  "row_id": "gap-legend-balance-top-picked:lc:008",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.sportskeeda.com/esports/apex-legends-season-8-hitboxes-wraith-got-easier-hit",
+  "independent_of_original_source": true,
+  "note": "S8 Mayhem widened Wraith's hitbox (torso/legs), making her easier to hit; low-profile 5% extra damage retained."
+ },
+ {
+  "row_id": "gap-legend-balance-top-picked:lc:018",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/winter-wipeout-event",
+  "independent_of_original_source": true,
+  "note": "Stim reuse delay 1.8s to 0.7s per EA Winter Wipeout notes. EA dates it Jan 6 2026; claim says Jan 5."
+ },
+ {
+  "row_id": "gap-legend-balance-top-picked:lc:025",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/ea-play/news/emergence-patch-notes",
+  "independent_of_original_source": false,
+  "note": "EA Emergence: Gravity Lift lift-up speed set between 9.1 and Legacy launch values. Same URL as recorded; no numeric values given."
+ },
+ {
+  "row_id": "gap-legend-balance-top-picked:lc:034",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/wild-iron-event",
+  "independent_of_original_source": false,
+  "note": "EA Wild Iron page: Wrecking Ball throw animation sped up 25%. Same page as recorded source."
+ },
+ {
+  "row_id": "gap-legend-balance-top-picked:lc:043",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.gamerevolution.com/news/675621-apex-legends-1-60-update-patch-notes-chaos-theory",
+  "independent_of_original_source": true,
+  "note": "Chaos Theory (S8, event from Mar 9 2021): Nox gas flat 5 HP/tick instead of ramping 6 to 12."
+ },
+ {
+  "row_id": "gap-s31-cipher-state-legend_changes-003",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://games.gg/apex-legends/guides/apex-legends-crypto-rework-guide-drone-emp-upgrades/",
+  "independent_of_original_source": true,
+  "note": "S31 rework: drone runs on 25s battery with auto-recall; prior cooldown model not separately verified."
+ },
+ {
+  "row_id": "gap-s31-cipher-state-legend_changes-009",
+  "dataset": "legend_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not checked; budget prioritised numeric claims."
+ },
+ {
+  "row_id": "legends-01-bloodhound-chg-003",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://kakuchopurei.com/2020/03/03/apex-legends-is-tweaking-bloodhounds-scan/",
+  "independent_of_original_source": true,
+  "note": "2020 update: scan range roughly tripled (1000 to 3000 units). Sources conflict on trade-off (activation time vs cooldown)."
+ },
+ {
+  "row_id": "legends-03-crypto:chg:047",
+  "dataset": "legend_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://ea.com/games/apex-legends/news/old-ways-patch-notes",
+  "independent_of_original_source": true,
+  "note": "Old Ways (Apr 2020): Silence status effect duration 10s to 20s per EA patch notes and GameSpot."
+ },
+ {
+  "row_id": "legends-03-crypto:chg:055",
+  "dataset": "legend_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not checked; budget prioritised numeric claims."
+ },
+ {
+  "row_id": "legends-05-newcastle-legend_changes-001",
+  "dataset": "legend_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not checked; budget prioritised numeric claims."
+ },
+ {
+  "row_id": "legends-05-newcastle-legend_changes-009",
+  "dataset": "legend_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Searched; no source confirms Crypto EMP destroys Mobile Shield or a S19 change; wiki text truncated."
+ },
+ {
+  "row_id": "legends-05-newcastle-legend_changes-015",
+  "dataset": "legend_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Searched; found only base 500 HP per segment and Thick Shield +250 to 750; no S23 revert found."
+ },
+ {
+  "row_id": "legends-05-newcastle-legend_changes-023",
+  "dataset": "legend_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not checked; budget prioritised numeric claims."
+ },
+ {
+  "row_id": "legends-05-newcastle-legend_changes-030",
+  "dataset": "legend_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/overclocked-patch-notes",
+  "independent_of_original_source": false,
+  "note": "Searched; Overclocked (S29) Vantage section text not retrievable, so 20s to 17s cooldown unconfirmed."
+ }
+]

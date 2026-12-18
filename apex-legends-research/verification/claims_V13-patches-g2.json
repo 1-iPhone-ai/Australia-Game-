@@ -1,0 +1,782 @@
+[
+ {
+  "row_id": "gapfill2-seasons-S24-S26:patch:showdown-bugfixes",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S26",
+   "patch_name": "Season 26 bug-fix compilation",
+   "patch_type": "other",
+   "affected_systems": [
+    "bug_fixes"
+   ],
+   "summary": "Bug-fix compilation exists; contents UNAVAILABLE.",
+   "announced_or_live": "live_confirmed"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://sportskeeda.com/esports/all-bug-fixes-apex-legends-season-26"
+ },
+ {
+  "row_id": "gap-s31-cipher-state-patches-003",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S31",
+   "date": "2026-12-10",
+   "patch_name": "Hotfix: Crypto EMP full-shield damage cut to 50",
+   "patch_type": "hotfix",
+   "affected_legends": [
+    "crypto"
+   ],
+   "affected_systems": [
+    "shield-damage",
+    "bugfixes"
+   ],
+   "summary": "Crypto's EMP no longer strips a full shield; it now deals 50 shield damage. Hotfix also fixed bugs involving Diamond Goliath Match and Winter Express (names as reported; content unverified).",
+   "announced_or_live": "live_confirmed",
+   "immediate_impact_note": "Winter Express details UNAVAILABLE."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.u4n.com/ja/news/apex-legends-patch-notes-c-a-r-nemesis-and-crypto-nerfs.html"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-p-007",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S20",
+   "date": "2024-02-15",
+   "patch_name": "Season 20 Wingman nerf hotfix",
+   "patch_type": "hotfix",
+   "affected_weapons": [
+    "wingman"
+   ],
+   "summary": "Wingman nerfs rushed out two days after launch; players reportedly welcomed it. Values not retrieved.",
+   "developer_rationale": "UNAVAILABLE",
+   "announced_or_live": "live_confirmed",
+   "immediate_impact_note": "Community reaction positive per headline only."
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/apex-legends-devs-rush-out-wingman-nerfs-2-days-into-season"
+ },
+ {
+  "row_id": "gap-s31-cipher-state-patches-004",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S31",
+   "date": "2026-12-16",
+   "patch_name": "Apex Legends: Latest Update 12/16/2026 (Split 2 / new Battle Pass)",
+   "patch_type": "ranked",
+   "affected_systems": [
+    "ranked-split-2",
+    "battle-pass",
+    "ranked-matchmaking"
+   ],
+   "summary": "EA Game Info Hub post: new Battle Pass and Split 2 started Dec 16 2026; fix for Ranked matchmaking being temporarily unavailable; states the Cipher midseason update begins Jan 5 (separate from season start because of holiday break) with midseason patch notes on Jan 4.",
+   "announced_or_live": "live_confirmed",
+   "immediate_impact_note": "Ranked matchmaking was temporarily unavailable around the update, fixed.",
+   "developer_rationale": "Holiday break explains why midseason update is decoupled from Split 2."
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends-latest-update-12162026/13936854"
+ },
+ {
+  "row_id": "gap-s31-cipher-state-patches-002",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S31",
+   "date": "2026-12-09",
+   "patch_name": "Mid-season-cycle balance update: C.A.R. SMG and Nemesis nerfs",
+   "patch_type": "hotfix",
+   "affected_weapons": [
+    "car-smg",
+    "nemesis"
+   ],
+   "affected_systems": [
+    "ttk"
+   ],
+   "summary": "C.A.R. damage per bullet cut 14 to 13 plus handling nerfs (hipfire spread, reload, post-pickup delay); each Nemesis magazine cut by 4 rounds with more horizontal recoil and vertical randomness.",
+   "developer_rationale": "C.A.R. had been dominating close-range fights in the Cipher meta (as reported by games.gg and pley.gg).",
+   "announced_or_live": "live_confirmed",
+   "immediate_impact_note": "Live date unconfirmed."
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://games.gg/apex-legends/guides/apex-legends-car-nemesis-nerf-patch-notes/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-p-006",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S20",
+   "date": "2024-02-13",
+   "patch_name": "Apex Legends: Breakout Patch Notes",
+   "patch_type": "launch",
+   "affected_legends": [
+    "conduit",
+    "horizon",
+    "bangalore",
+    "gibraltar",
+    "caustic",
+    "pathfinder",
+    "newcastle",
+    "revenant",
+    "crypto",
+    "mad-maggie"
+   ],
+   "affected_weapons": [
+    "30-30-repeater",
+    "hemlok",
+    "eva-8",
+    "r-99",
+    "wingman"
+   ],
+   "affected_systems": [
+    "legend-upgrades",
+    "evo-armor",
+    "ranked",
+    "crafting",
+    "performance-mode",
+    "rewards"
+   ],
+   "summary": "Legend Upgrades system (100+ perks) replaces evo-shield progression; ranked overhauled (level 20 entry, 20 RP entry cost from Silver, public rankings, Promotional Trials removed, higher RP requirements); crafting rework; console performance mode/120 FPS; biweekly free-to-play Legend rotation; nerfs ",
+   "developer_rationale": "Coverage characterises it as the biggest update since 2019 launch; specific developer rationale text not retrieved.",
+   "announced_or_live": "live_confirmed",
+   "immediate_impact_note": "Wingman nerf hotfix shipped within ~2 days."
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/breakout-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-p-S23-launch",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S23",
+   "date": "2024-11-05",
+   "patch_name": "From the Rift season updates / patch notes",
+   "patch_type": "launch",
+   "affected_legends": [
+    "lifeline",
+    "gibraltar",
+    "newcastle",
+    "conduit",
+    "horizon",
+    "revenant"
+   ],
+   "affected_weapons": [
+    "epg-1",
+    "l-star",
+    "charge-rifle"
+   ],
+   "affected_systems": [
+    "class-perks",
+    "support",
+    "ltm",
+    "launch-royale",
+    "rift-relics",
+    "death-boxes"
+   ],
+   "summary": "Season 23 launch: Lifeline rework; Support class perks; Launch Royale LTM (2019 version, no Evo armor/upgrades); Rift Relics; banner crafting opened to all Legends and ally death boxes/respawn beacon changes (as reported); Gibraltar Dome 30s->17s and Dome no longer destroyed by Crypto EMP/Wrecking B",
+   "developer_rationale": "Not retrieved (Support class 'huge buff' framing from esports.gg headline).",
+   "announced_or_live": "announced",
+   "immediate_impact_note": "Relics reportedly not all available at launch (sources differ)."
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://forums.ea.com/discussions/apex-legends-general-discussion-en/season-23-from-the-rift-updates--patch-notes/5737011"
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-patches-007",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S14",
+   "date": "2022-08-09",
+   "patch_name": "Hunted launch patch notes",
+   "patch_type": "launch",
+   "affected_legends": [
+    "vantage",
+    "valkyrie",
+    "newcastle",
+    "mad-maggie",
+    "crypto"
+   ],
+   "affected_weapons": [
+    "spitfire",
+    "wingman",
+    "arc-star",
+    "kraber"
+   ],
+   "affected_maps": [
+    "kings-canyon",
+    "world-s-edge",
+    "storm-point"
+   ],
+   "affected_systems": [
+    "self-revive",
+    "knockdown-shield",
+    "attachments",
+    "level-cap",
+    "ranked",
+    "ring",
+    "map-rotation"
+   ],
+   "summary": "Season 14 launch: Vantage added; Kings Canyon reforged; level cap raised; Gold Knockdown Shield loses Self Revive; Laser Sight attachment for SMGs/pistols; Spitfire light ammo and recoil nerf; Wingman sniper ammo; Valkyrie nerfed (8% less VTOL acceleration, 33% more fuel use); Newcastle and Mad Magg",
+   "developer_rationale": "Not retrieved in developer's words. Outlets (GameSpot) describe self-revive being moved into the deathbox.",
+   "announced_or_live": "announced",
+   "immediate_impact_note": "Esports.gg: Valkyrie mains on life support, Newcastle mains rejoice (reaction headline)."
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://www.ea.com/able/news/hunted-patch-notes"
+ },
+ {
+  "row_id": "gap-weapons-balance-history-p-007",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S24",
+   "date": "2025-02-11",
+   "patch_name": "Takeover (Season 24 launch)",
+   "version": "24.0",
+   "patch_type": "launch",
+   "event_id": "mythic-mayhem-royale",
+   "affected_weapons": [
+    "r-301-carbine",
+    "flatline",
+    "havoc",
+    "alternator"
+   ],
+   "affected_systems": [
+    "weapon_balance"
+   ],
+   "summary": "R-301 13->14, Flatline 18->19, care-package Havoc 18->21 and beam 53->70, Alternator in gold rotation.",
+   "developer_rationale": "Assault legends Ash and Ballistic described as 'flying under the radar' (EA notes as quoted in an existing row); armor change intended to rework progression pacing.",
+   "announced_or_live": "live_confirmed",
+   "immediate_impact_note": "Ash became the most-picked legend (esports.gg reported ~4.5% to ~26.2%; tracker unstated); backlash about Ash mobility on Dexerto/EA forums."
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/takeover-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-p-S23-mid",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S23",
+   "date": "2025-01-07",
+   "patch_name": "From the Rift midseason patch (Astral Anomaly)",
+   "patch_type": "midseason",
+   "event_id": "astral-anomaly",
+   "affected_legends": [
+    "mirage",
+    "loba",
+    "alter",
+    "newcastle"
+   ],
+   "affected_systems": [
+    "event",
+    "ranked"
+   ],
+   "summary": "Midseason: Loba Escape Artist regenerates 50 shields after teleport (damage interrupts); Mirage cloaks while using healing items and moves faster while cloaked after revive; Alter buffs (PCGamesN); Sportskeeda title mentions ranked updates (not retrieved).",
+   "announced_or_live": "announced",
+   "immediate_impact_note": "PCGamesN: buffs struggling Alter, makes Loba 'super strong'."
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://sportskeeda.com/esports/apex-legends-season-23-mid-season-patch-notes-january-6-2025-ranked-updates-mirage-buff"
+ },
+ {
+  "row_id": "gap-s31-cipher-state-patches-001",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S31",
+   "date": "2026-11-03",
+   "patch_name": "Apex Legends: Cipher patch notes (Season 31 launch)",
+   "version": "3.23 | 1.000.138",
+   "patch_type": "launch",
+   "affected_legends": [
+    "crypto",
+    "lifeline",
+    "revenant",
+    "loba",
+    "axle"
+   ],
+   "affected_weapons": [
+    "akimbo-wingman",
+    "hemlok",
+    "nemesis",
+    "prowler"
+   ],
+   "affected_systems": [
+    "strongholds",
+    "care-packages",
+    "ranked-legend-bans",
+    "ranked-entry",
+    "install-size"
+   ],
+   "summary": "Season 31 Cipher launch: Crypto drone rework (battery), Lifeline and Revenant buffs, Loba and Axle nerfs, Akimbo Wingman added, Hemlok Burst returns, Strongholds replace/evolve Care Packages, Legend Banning in Diamond+ ranked. Third-party summaries also cite 99 QoL fixes and an install about 30 GB s",
+   "announced_or_live": "live_confirmed",
+   "immediate_impact_note": "Ranked matchmaking outage occurred around the Split 2 start (see Dec 16 row), not retrieved for launch.",
+   "developer_rationale": "EA notes: Crypto is hard to play and often camps in the drone rather than fighting with the team. EA ranked roadmap: Legend Banning is meant to break up dominant metas at high-tier ranked; entry-cost change meant to make wide-skill-gap matches feel fairer.",
+   "supporting_urls": [
+    "https://www.ea.com/games/apex-legends/apex-legends/news/31-0-designers-notes",
+    "https://www.ea.com/games/apex-legends/apex-legends/news/cipher-game-updates",
+    "https://www.ea.com/games/apex-legends/apex-legends/seasons/cipher",
+    "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+   ]
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/cipher-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-p-S28-launch",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S28",
+   "date": "2026-02-10",
+   "patch_name": "Apex Legends Breach launch patch notes",
+   "version": "3.03 / 1.000.117 (console build per MP1st)",
+   "patch_type": "launch",
+   "affected_legends": [
+    "fuse",
+    "bloodhound",
+    "catalyst"
+   ],
+   "affected_systems": [
+    "hardlight-mesh",
+    "ranked",
+    "audio",
+    "bot-royale",
+    "rewards",
+    "controller-legends"
+   ],
+   "summary": "Season 28 launch: Hardlight Mesh destructible/repairable windows (Controller legends rebuild and reinforce; max 4 Reinforced Hardlights active); Fuse ultimate rework plus upgrades, and Fuse no longer slowed by explosive damage; Bloodhound buffs to cut dead time and reward ultimate uptime; Catalyst b",
+   "developer_rationale": "Drop Zone removed from ranked 'after feedback from players' (per summaries). Fuse/Bloodhound/Catalyst were low-presence legends targeted for buffs; see existing Fuse OFFICIAL_CONFIRMED rows from the Breach Designer's Notes.",
+   "announced_or_live": "announced",
+   "immediate_impact_note": "EA's S29 notes later said Catalyst's pick rate rose only slightly after these buffs and her stats did not hold."
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/breach-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S30-S31:patch:cipher-nov25-update",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S31",
+   "date": "2026-11-25",
+   "patch_name": "Apex Legends update 11/25/2026",
+   "patch_type": "hotfix",
+   "affected_legends": [
+    "crypto"
+   ],
+   "affected_maps": [
+    "e-district-night"
+   ],
+   "affected_systems": [
+    "map_rotation",
+    "lighting",
+    "bans_ui",
+    "bugfix"
+   ],
+   "summary": "E-District Night returns to map rotation with new lighting and fog settings; Crypto drone changes (details not retrieved); in-match ban message added; seven bug fixes. Announced on Steam the same day.",
+   "developer_rationale": "Visibility fix for the map (inferred from Nov 6 pull).",
+   "announced_or_live": "live_confirmed",
+   "immediate_impact_note": "Crypto numbers UNAVAILABLE."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://bloxodes.com/articles/apex-legends-november-25-update"
+ },
+ {
+  "row_id": "gapfill2-seasons-S15-S17-p-S17-mid",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S17",
+   "date": "2023-06-20",
+   "affected_legends": [
+    "seer"
+   ],
+   "affected_weapons": [
+    "nemesis",
+    "eva-8"
+   ],
+   "affected_systems": [
+    "legend_balance",
+    "weapon_balance"
+   ],
+   "developer_rationale": "Sportskeeda says the developer responded to community feedback on Seer.",
+   "patch_name": "Arsenal mid-season update",
+   "patch_type": "midseason",
+   "summary": "Mid-season update 2023-06-20: Seer passive Heartbeat Sensor range cut from 75m to 50m with much shorter initial heartbeat delay, tactical ability usable faster and Exhibit reworked (details not retrieved); Nemesis nerfs and Eva-8 adjustments (details not retrieved).",
+   "announced_or_live": "announced"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://sportskeeda.com/esports/apex-legends-arsenal-all-legend-changes-mid-season-update"
+ },
+ {
+  "row_id": "gapfill2-seasons-S27-S29-p-S28-midseason",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S28",
+   "date": "2026-03-23",
+   "patch_name": "Aftershock Event + Midseason Patch Notes (28.1)",
+   "version": "28.1",
+   "patch_type": "midseason",
+   "event_id": "aftershock",
+   "affected_legends": [
+    "gibraltar",
+    "wraith",
+    "wattson"
+   ],
+   "affected_weapons": [
+    "hemlok-breach-elite"
+   ],
+   "affected_systems": [
+    "audio",
+    "footsteps",
+    "event",
+    "balance"
+   ],
+   "summary": "Midseason update opening with an audio-systems section including a footstep-audio update; special attention to Gibraltar, Wraith and Wattson; Hemlok Breach AR introduced as the newest elite weapon - first fully automatic silenced weapon in Apex, with a secondary fire mode launching an explosive Brea",
+   "developer_rationale": "Gameriv summary: update aimed at making fights more aggressive and faster-paced.",
+   "announced_or_live": "announced",
+   "immediate_impact_note": "Hemlok Breach is the S28 elite weapon; later trimmed in S29.1."
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/aftershock-event"
+ },
+ {
+  "row_id": "gapfill2-seasons-S30-S31:patch:marked-midseason",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S30",
+   "date": "2026-09-15",
+   "patch_name": "Apex Legends: Marked Midseason Patch Notes (Split 2, 30.1)",
+   "version": "3.20 | 1.000.134",
+   "patch_type": "midseason",
+   "affected_legends": [
+    "conduit",
+    "fuse",
+    "catalyst",
+    "axle",
+    "seer"
+   ],
+   "affected_weapons": [
+    "triple-take",
+    "bocek-compound-bow",
+    "charge-rifle"
+   ],
+   "affected_systems": [
+    "anti_cheat",
+    "legend_balance",
+    "loot_distribution",
+    "ranked_split_2"
+   ],
+   "summary": "New systems to detect players using unauthorized controller hardware or software on PC, PlayStation, Xbox and Switch 2, aimed at removing cheaters at all levels including top ranks. Conduit ultimate polish (sonar snapshots clear more readily when the head of the tracked target/snapshot is seen); Fus",
+   "developer_rationale": "Anti-cheat framed as lead-up to Split 2; Conduit polish to give more skill expression and make abilities readable and functional.",
+   "announced_or_live": "live_confirmed",
+   "immediate_impact_note": "Split 2 ranked reset coincided; no tracker data retrieved on effect."
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/marked-midseason-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:patch:showdown-midseason",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S26",
+   "date": "2025-09-16",
+   "patch_name": "Season 26 mid-season patch 26.1 with Wild Iron event",
+   "version": "26.1",
+   "patch_type": "midseason",
+   "event_id": "wild-iron",
+   "affected_legends": [
+    "ash",
+    "mad-maggie"
+   ],
+   "affected_weapons": [
+    "flatline",
+    "peacekeeper"
+   ],
+   "affected_systems": [
+    "legend_balance",
+    "weapon_balance",
+    "event"
+   ],
+   "summary": "Ash passive dash cooldown 8s->12s (esports.gg); Ash upgrade changes listed (Phase Breach cooldown -30s and +25m range per one source, wording unclear); Mad Maggie Riot Drill and Wrecking Ball animations sped up and a tactical damage bug fixed; Peacekeeper choked blast pattern grows (nerf); Wild Iron",
+   "developer_rationale": "Ash nerf attributed to dominance: reported pick rate about 20% vs 10.8% for second place (tracker unspecified).",
+   "announced_or_live": "live_confirmed",
+   "immediate_impact_note": "Not retrieved."
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://esports.gg/news/apex-legends/apex-legends-ash-nerf-season-26-patch-26-1/"
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-p-008",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S20",
+   "patch_name": "Season 20 mid-season patch",
+   "patch_type": "midseason",
+   "affected_legends": [
+    "bangalore",
+    "lifeline"
+   ],
+   "affected_weapons": [
+    "r-301",
+    "re-45",
+    "mastiff",
+    "devotion",
+    "30-30-repeater"
+   ],
+   "affected_systems": [
+    "care-package",
+    "legend-upgrades",
+    "gold-weapons"
+   ],
+   "summary": "Bangalore heavily nerfed (Rolling Thunder cooldown 4 to 4.5 min, Smoke Launcher damage removed and smoke duration 18 to 11 s, Big Bang removed from Level 2 upgrades, Refuge Level 3 heal rate 3.5 HP/s); first Care Package set loses Care Package weapons, replaced by seasonal Gold weapons (R-301, RE-45",
+   "developer_rationale": "UNAVAILABLE",
+   "announced_or_live": "live_confirmed",
+   "immediate_impact_note": "esports.gg: biggest Legend nerf since Seer. One search summary mentioned 'Aurora' in the Lifeline context - attribution unclear."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esports.gg/news/apex-legends/apex-season-20-patch-delivers-game-changing-bangalore-nerf/"
+ },
+ {
+  "row_id": "seasons-S18-S20-p-s19-mid",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S19",
+   "date": "2024-01-09",
+   "patch_name": "Apex Legends: Ignite Mid-Season Patch Notes",
+   "patch_type": "midseason",
+   "event_id": "final-fantasy-vii-rebirth-event",
+   "affected_legends": [
+    "catalyst"
+   ],
+   "affected_weapons": [
+    "mastiff",
+    "r-99",
+    "car-smg"
+   ],
+   "affected_systems": [
+    "weapon-balance"
+   ],
+   "summary": "Midseason patch: Mastiff reload and draw times cut; R-99 and C.A.R. SMG damage reduced; Catalyst's Piercing Spikes activation limited to line of sight.",
+   "developer_rationale": "UNAVAILABLE",
+   "announced_or_live": "live_confirmed",
+   "immediate_impact_note": "Corrects the 2023-09-12 date on earlier rows.",
+   "original_source_url": "https://www.ea.com/ea-originals/news/ignite-mid-season-patch-notes"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/inside-ea/news/ignite-mid-season-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S30-S31:patch:marked-hotfix-aug25",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S30",
+   "date": "2026-08-25",
+   "patch_name": "Marked hotfix (Aug 25)",
+   "patch_type": "hotfix",
+   "announced_or_live": "live_confirmed",
+   "immediate_impact_note": "Contents UNAVAILABLE."
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/marked-midseason-patch-notes"
+ },
+ {
+  "row_id": "gap-weapons-balance-history-p-004",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S13",
+   "date": "2022-05-10",
+   "patch_name": "Saviors launch (Season 13)",
+   "patch_type": "launch",
+   "affected_weapons": [
+    "kraber",
+    "spitfire",
+    "mastiff",
+    "triple-take",
+    "sentinel"
+   ],
+   "affected_systems": [
+    "weapon_balance"
+   ],
+   "summary": "~16 guns changed; Kraber headshot/damage nerf; Spitfire, Mastiff, snipers adjusted; fortified headshot buff removed.",
+   "developer_rationale": "GameSpot frames the Fortified change as removing a headshot-damage shield that made fortified legends hard to kill; no direct developer quote retrieved.",
+   "announced_or_live": "live_confirmed",
+   "immediate_impact_note": "Kraber no longer one-shots a fully armored head (outlet statement)."
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/en-gb/news/saviors-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-seasons-S24-S26:patch:future-icons-event",
+  "dataset": "patches",
+  "claim": {
+   "season_id": "S25",
+   "patch_name": "Future Icons collection event (likely S25 Split 2)",
+   "patch_type": "event",
+   "event_id": "future-icons",
+   "affected_systems": [
+    "event"
+   ],
+   "summary": "Collection event page exists on ea.com; details UNAVAILABLE.",
+   "announced_or_live": "announced"
+  },
+  "recorded_status": "INFERENCE",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/future-icons-event"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-018",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "season_id": "S18",
+   "date": "2023-08-08",
+   "system": "other",
+   "description": "Frag grenade radius increased S18 (outer 320->350, inner 96->125 units); Thermite VFX adjusted to match area.",
+   "previous_value": "320/96",
+   "new_value": "350/125",
+   "unit": "units",
+   "classification": "buff",
+   "intentional_or_bug": "intentional"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/en-au/news/resurrection-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-005",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "season_id": "S20",
+   "date": "2024-02-13",
+   "system": "armor",
+   "description": "Season 20: upgrading to a higher Shield Core temporarily overcharges Armor, extra shield held for 30 s before dropping to Legend Armor max.",
+   "new_value": "30 s overcharge",
+   "unit": "s",
+   "classification": "new",
+   "intentional_or_bug": "intentional"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://gamespot.com/articles/apex-legends-all-legend-upgrades-and-shield-cores-explained/1100-6521025/"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-016",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "season_id": "S30",
+   "date": "2026-08-03",
+   "system": "inventory",
+   "description": "Season 30 Marked: Gold Backpacks removed from loot pool.",
+   "previous_value": "gold backpack in pool",
+   "new_value": "removed",
+   "unit": "text",
+   "classification": "removal",
+   "intentional_or_bug": "intentional"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/apex-legends/news/marked-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-008",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "system": "knockdown",
+   "description": "Knockdown shield tier HP reported 200/450/750 (Lv1/2/3); gold knockdown shield was removed from ALGS rules; gold shield rework was on Respawn radar per an NME headline (date not retrieved).",
+   "new_value": "200/450/750",
+   "unit": "hp",
+   "classification": "other",
+   "intentional_or_bug": "unclear"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://apexlegends.wiki.gg/wiki/Knockdown_Shield"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-019",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "system": "healing",
+   "description": "Item-level healing numbers (older-guide era): Syringe 25 HP/5 s, Med Kit 100 HP/8 s, Phoenix Kit 100 HP + 100 shield/10 s, Shield Cell 25/3 s, Shield Battery 100/5 s. S24 sped healing up; S29 added Chain Healing.",
+   "new_value": "see description",
+   "unit": "hp",
+   "classification": "other",
+   "intentional_or_bug": "unclear"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://rankedboost.com/apex-legends/shield-healing-items/"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-011",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "season_id": "S12",
+   "system": "other",
+   "description": "Crafting history: S12 weapons returned to replicator, Med Kit 20->15 materials, Kinetic Feeder added; S14 Wingman and C.A.R. out, RE-45 and Devotion in, mags 35 materials; S20 complete rework (one use per match, free, reduced menu per SI; gold-kitted weapons no longer at Big Maude per EA).",
+   "previous_value": "varies",
+   "new_value": "varies",
+   "unit": "text",
+   "classification": "rework",
+   "intentional_or_bug": "intentional",
+   "developer_rationale": "S20: streamline crafting (EA)."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.fandom.com/wiki/Crafting"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-012",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "season_id": "S24",
+   "date": "2025-02-11",
+   "system": "armor",
+   "description": "Season 24 Takeover armor/helmet/regen update: red shield only via Red helmet (most a player can level is Purple); EA game-updates post says regen items adjusted so players still have a fighting chance.",
+   "previous_value": "level to red",
+   "new_value": "red helmet only",
+   "unit": "text",
+   "classification": "nerf",
+   "intentional_or_bug": "intentional",
+   "developer_rationale": "Reduce TTK drift / make damage easier to calculate; players still need fighting chance (regen adjustment)."
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://vip-develop.dotesports.com/?p=1507265"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-003",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "season_id": "S04",
+   "system": "evo",
+   "description": "Season 4 Evo damage thresholds reported as 0/100/300/500 damage for 25/50/100/125 shield; conflicts with S6 GamesRadar thresholds 50/125/250/500.",
+   "previous_value": "50/125/250/500 (S6 reported)",
+   "new_value": "0/100/300/500 (S4 reported)",
+   "unit": "text",
+   "classification": "other",
+   "intentional_or_bug": "unclear"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://apexlegends.wiki.gg/wiki/Evo_Shield"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-009",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "season_id": "S05",
+   "date": "2020-07-07",
+   "system": "respawn",
+   "description": "Mobile Respawn Beacon: first appeared in a limited-time event (Lost Treasures vs Armed and Dangerous Evolved - disputed) and was added to all standard ranked/casual duos+trios in July 2020.",
+   "previous_value": "LTE only",
+   "new_value": "all modes",
+   "unit": "text",
+   "classification": "new",
+   "intentional_or_bug": "intentional"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://comicbook.com/gaming/news/apex-legends-respawn-feature-now-in-every-game-mode"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-gam-017",
+  "dataset": "gameplay_changes",
+  "claim": {
+   "season_id": "S31",
+   "date": "2026-11-03",
+   "system": "inventory",
+   "description": "Season 31 Cipher: Stronghold mid-game high-tier loot structure, care package drop timing changes, Akimbo Wingman in floor loot and Heavy Arsenals. No armor/healing/grenade changes found in coverage.",
+   "unit": "text",
+   "classification": "new",
+   "intentional_or_bug": "intentional"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://gameriv.com/apex-legends-season-31-patch-notes/"
+ }
+]

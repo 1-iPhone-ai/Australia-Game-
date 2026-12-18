@@ -1,0 +1,579 @@
+[
+ {
+  "row_id": "catalog-legends:legends-01-bloodhound",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "bloodhound",
+   "name": "Bloodhound",
+   "class_original": "Recon",
+   "release_season_id": "S00",
+   "release_date": "2019-02-04"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexdb.gg/timeline/"
+ },
+ {
+  "row_id": "catalog-legends:legends-02-gibraltar",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "gibraltar",
+   "name": "Gibraltar",
+   "class_original": "Defensive",
+   "release_season_id": "S00",
+   "release_date": "2019-02-04"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexdb.gg/timeline/"
+ },
+ {
+  "row_id": "catalog-legends:legends-03-lifeline",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "lifeline",
+   "name": "Lifeline",
+   "class_original": "Support",
+   "release_season_id": "S00",
+   "release_date": "2019-02-04"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexdb.gg/timeline/"
+ },
+ {
+  "row_id": "catalog-legends:legends-04-pathfinder",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "pathfinder",
+   "name": "Pathfinder",
+   "class_original": "Recon",
+   "release_season_id": "S00",
+   "release_date": "2019-02-04"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexdb.gg/timeline/"
+ },
+ {
+  "row_id": "catalog-legends:legends-05-wraith",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "wraith",
+   "name": "Wraith",
+   "class_original": "Offensive",
+   "release_season_id": "S00",
+   "release_date": "2019-02-04"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexdb.gg/timeline/"
+ },
+ {
+  "row_id": "catalog-legends:legends-06-bangalore",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "bangalore",
+   "name": "Bangalore",
+   "class_original": "Offensive",
+   "release_season_id": "S00",
+   "release_date": "2019-02-04"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexdb.gg/timeline/"
+ },
+ {
+  "row_id": "catalog-legends:legends-07-caustic",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "caustic",
+   "name": "Caustic",
+   "class_original": "Defensive",
+   "release_season_id": "S00",
+   "release_date": "2019-02-04"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexdb.gg/timeline/"
+ },
+ {
+  "row_id": "catalog-legends:legends-08-mirage",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "mirage",
+   "name": "Mirage",
+   "class_original": "Offensive",
+   "release_season_id": "S00",
+   "release_date": "2019-02-04"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexdb.gg/timeline/"
+ },
+ {
+  "row_id": "catalog-legends:legends-09-octane",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "octane",
+   "name": "Octane",
+   "class_original": "Offensive",
+   "release_season_id": "S01",
+   "release_date": "2019-03-19"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexdb.gg/timeline/"
+ },
+ {
+  "row_id": "catalog-legends:legends-10-wattson",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "wattson",
+   "name": "Wattson",
+   "class_original": "Defensive",
+   "release_season_id": "S02",
+   "release_date": "2019-07-02"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-legends:legends-11-crypto",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "crypto",
+   "name": "Crypto",
+   "class_original": "Recon",
+   "release_season_id": "S03",
+   "release_date": "2019-10-01"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-legends:legends-12-revenant",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "revenant",
+   "name": "Revenant",
+   "class_original": "Offensive",
+   "release_season_id": "S04",
+   "release_date": "2020-02-04"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-legends:legends-13-loba",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "loba",
+   "name": "Loba",
+   "class_original": "Support",
+   "release_season_id": "S05",
+   "release_date": "2020-05-12"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-legends:legends-14-rampart",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "rampart",
+   "name": "Rampart",
+   "class_original": "Defensive",
+   "release_season_id": "S06",
+   "release_date": "2020-08-18"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://apexdb.gg/timeline/"
+ },
+ {
+  "row_id": "catalog-legends:legends-15-horizon",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "horizon",
+   "name": "Horizon",
+   "class_original": "Recon",
+   "release_season_id": "S07",
+   "release_date": "2020-11-04"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexdb.gg/timeline/"
+ },
+ {
+  "row_id": "catalog-legends:legends-17-valkyrie",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "valkyrie",
+   "name": "Valkyrie",
+   "class_original": "Recon",
+   "release_season_id": "S09",
+   "release_date": "2021-05-04"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexdb.gg/timeline/"
+ },
+ {
+  "row_id": "catalog-legends:legends-18-seer",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "seer",
+   "name": "Seer",
+   "class_original": "Recon",
+   "release_season_id": "S10",
+   "release_date": "2021-08-03"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexdb.gg/timeline/"
+ },
+ {
+  "row_id": "catalog-legends:legends-19-ash",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "ash",
+   "name": "Ash",
+   "class_original": "Offensive",
+   "release_season_id": "S11",
+   "release_date": "2021-11-02"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexdb.gg/timeline/"
+ },
+ {
+  "row_id": "catalog-legends:legends-20-mad-maggie",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "mad-maggie",
+   "name": "Mad Maggie",
+   "class_original": "Offensive",
+   "release_season_id": "S12",
+   "release_date": "2022-02-08"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://apexdb.gg/timeline/"
+ },
+ {
+  "row_id": "catalog-legends:legends-23-catalyst",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "catalyst",
+   "name": "Catalyst",
+   "class_original": "Defensive",
+   "release_season_id": "S15",
+   "release_date": "2022-11-01"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://apexdb.gg/timeline/"
+ },
+ {
+  "row_id": "catalog-legends:legends-24-ballistic",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "ballistic",
+   "name": "Ballistic",
+   "class_original": "Support",
+   "release_season_id": "S17",
+   "release_date": "2023-05-09"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-legends:legends-25-conduit",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "conduit",
+   "name": "Conduit",
+   "class_original": "Support",
+   "release_season_id": "S19",
+   "release_date": "2023-10-31"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-legends:legends-26-alter",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "alter",
+   "name": "Alter",
+   "class_original": "Support",
+   "release_season_id": "S21",
+   "release_date": "2024-05-07"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-legends:legends-27-sparrow",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "sparrow",
+   "name": "Sparrow",
+   "class_original": "Recon",
+   "release_season_id": "S25",
+   "release_date": "2025-05-06"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "catalog-legends:legends-28-axle",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "axle",
+   "name": "Axle",
+   "class_original": "Skirmisher",
+   "release_season_id": "S29",
+   "release_date": "2026-05-05"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/"
+ },
+ {
+  "row_id": "legends-04-fuse:legend:fuse",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "fuse",
+   "name": "Fuse",
+   "class_original": "Assault",
+   "release_season_id": "S08",
+   "release_date": "2021-02-02"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/breach-designer%e2%80%99s-notes/13171471"
+ },
+ {
+  "row_id": "legends-05-newcastle-legends-001",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "newcastle",
+   "name": "Newcastle",
+   "class_original": "Support",
+   "release_season_id": "S13",
+   "release_date": "2022-05-10"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.ea.com/able/news/saviors-patch-notes"
+ },
+ {
+  "row_id": "legends-05-newcastle-legends-002",
+  "dataset": "legends",
+  "claim": {
+   "legend_id": "vantage",
+   "name": "Vantage",
+   "class_original": "Recon",
+   "release_season_id": "S14",
+   "release_date": "2022-08-09"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends%E2%84%A2-hunted-patch-notes/9465063"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-event-4th-anniversary",
+  "dataset": "events",
+  "claim": {
+   "event_name": "4th Anniversary",
+   "official_classification": "Collection Event",
+   "start_date": "2023-02-14",
+   "end_date": "2023-02-28",
+   "season_id": "S16"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.fandom.com/wiki/4th_Anniversary"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-event-aftershock",
+  "dataset": "events",
+  "claim": {
+   "event_name": "Aftershock",
+   "official_classification": "Event (+ midseason patch)",
+   "start_date": "2026-03-31",
+   "end_date": "2026-04-21",
+   "season_id": "S28",
+   "heirloom_or_mythic_release": "Fuse Prestige skin (esports.gg headline); Hemlock Breach AR elite weapon (Game*Spark); all Legends get a new ability"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/apex-legends/news/aftershock-event"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-event-end-of-year-sale-2023",
+  "dataset": "events",
+  "claim": {
+   "event_name": "End of Year Sale (2023)",
+   "official_classification": "Store sale",
+   "start_date": "2023-12-26",
+   "end_date": "2024-01-09",
+   "season_id": "S19"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.fandom.com/wiki/End_of_Year_Sale_(2023)"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-event-fight-or-fright-2019",
+  "dataset": "events",
+  "claim": {
+   "event_name": "Fight or Fright (2019)",
+   "official_classification": "Collection Event",
+   "start_date": "2019-10-15",
+   "end_date": "2019-11-05",
+   "season_id": "S03",
+   "heirloom_or_mythic_release": "Lifeline Heirloom Set"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/fight-or-fright-collection-event-coming-october-15th/9458984"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-event-grand-soiree",
+  "dataset": "events",
+  "claim": {
+   "event_name": "Grand Soiree",
+   "official_classification": "Themed Event",
+   "start_date": "2020-01-14",
+   "end_date": "2020-01-28",
+   "season_id": "S03"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.fandom.com/wiki/Event"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-event-iron-crown",
+  "dataset": "events",
+  "claim": {
+   "event_name": "Iron Crown",
+   "official_classification": "Collection Event",
+   "start_date": "2019-08-13",
+   "end_date": "2019-08-27",
+   "season_id": "S02",
+   "heirloom_or_mythic_release": "Bloodhound Heirloom Set"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.wiki.gg/wiki/Iron_Crown"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-event-merry-mayhem",
+  "dataset": "events",
+  "claim": {
+   "event_name": "Merry Mayhem",
+   "official_classification": "Event",
+   "start_date": "2025-12-16",
+   "end_date": "2026-01-06",
+   "season_id": "S27"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/apex-legends/news/merry-mayhem-event"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-event-the-old-ways",
+  "dataset": "events",
+  "claim": {
+   "event_name": "The Old Ways",
+   "official_classification": "Themed Event",
+   "start_date": "2020-04-07",
+   "end_date": "2020-04-21",
+   "season_id": "S04"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.fandom.com/wiki/Event"
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-event-winter-express-2026",
+  "dataset": "events",
+  "claim": {
+   "event_name": "Winter Express (2026) + Holo-Day Bash Store",
+   "official_classification": "Event / LTM return",
+   "start_date": "2026-12-08",
+   "end_date": "2027-01-05",
+   "season_id": "S31"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://idcgames.com/en/apex-legends/news/winter-express-returns-to-apex-legends-for-a-festive-train-battle-2026-12-04-08-55-14392"
+ },
+ {
+  "row_id": "events-S00-S10:ev:evolution",
+  "dataset": "events",
+  "claim": {
+   "event_name": "Evolution Collection Event",
+   "official_classification": "Collection Event (draft label; unverified)",
+   "start_date": "2021-09-14",
+   "end_date": "2021-09-28",
+   "season_id": "S10"
+  },
+  "recorded_status": "RECALL_UNVERIFIED",
+  "recorded_source_url": null
+ },
+ {
+  "row_id": "events-S00-S10:ev:legendary-hunt",
+  "dataset": "events",
+  "claim": {
+   "event_name": "Legendary Hunt",
+   "official_classification": "Limited-time event (EA page slug: 'legendary-hunt-event-june-2019'; coverage calls it Apex's first limited-time event; the label 'LTE' appears in PC Gamer headline)",
+   "start_date": "2019-06-04",
+   "end_date": "2019-06-18",
+   "season_id": "S01"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://ea.com/games/apex-legends/news/legendary-hunt-event-june-2019"
+ },
+ {
+  "row_id": "events-S22-S31-ev-space-hunt",
+  "dataset": "events",
+  "claim": {
+   "event_name": "Space Hunt",
+   "official_classification": "Milestone Collection Event",
+   "start_date": "2024-09-17",
+   "end_date": "2024-10-08",
+   "season_id": "S22",
+   "heirloom_or_mythic_release": "Serpent's Sting (Mythic universal melee heirloom)"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/space-hunt-event"
+ },
+ {
+  "row_id": "gap-events-modern-ev-death-by-design",
+  "dataset": "events",
+  "claim": {
+   "event_name": "Death By Design",
+   "official_classification": "Season event / progression event (UNVERIFIED wording)",
+   "start_date": "2025-05-06",
+   "end_date": "2025-06-24",
+   "season_id": "S25"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/apex-legends/news/prodigy-patch-notes"
+ },
+ {
+  "row_id": "gap-events-modern-ev-galactic-games",
+  "dataset": "events",
+  "claim": {
+   "event_name": "Galactic Games",
+   "official_classification": "Event (EA page galactic-games-event)",
+   "start_date": "2025-08-19",
+   "end_date": "2025-09-09",
+   "season_id": "S26",
+   "heirloom_or_mythic_release": "Grand Slam Bat (universal melee heirloom) via Galactic Games Event Apex Packs"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/galactic-games-event"
+ },
+ {
+  "row_id": "gap-events-modern-ev-overdrive",
+  "dataset": "events",
+  "claim": {
+   "event_name": "Overdrive / Overclocked (Season 29, not an event)",
+   "start_date": "2026-05-05",
+   "end_date": "2026-08-04",
+   "season_id": "S29"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.ea.com/ja/games/apex-legends/apex-legends/seasons/overclocked"
+ },
+ {
+  "row_id": "gap-events-modern-ev-seven-legendary-years",
+  "dataset": "events",
+  "claim": {
+   "event_name": "7th Anniversary (EA slug '7-year-anniversary'; name 'Seven Legendary Years' unconfirmed)",
+   "official_classification": "Anniversary event",
+   "start_date": "2026-02-10",
+   "end_date": "2026-03-10",
+   "season_id": "S28",
+   "heirloom_or_mythic_release": "Predator Peacekeeper (Mythic) listed in Milestone rewards by one outlet only (unverified)"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/apex-legends/news/7-year-anniversary"
+ }
+]

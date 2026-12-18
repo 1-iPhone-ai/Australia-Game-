@@ -1,0 +1,326 @@
+[
+ {
+  "row_id": "gapfill2-equipment-survival-equ-010",
+  "dataset": "equipment",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached in search budget."
+ },
+ {
+  "row_id": "equipment-attachments-hopups-eq-020",
+  "dataset": "equipment",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Turbocharger on Devotion and HAVOC confirmed via S15 notes; S00 intro date and spin-up effect not verified",
+  "evidence_url": "https://dotesports.com/apex-legends/news/all-apex-legends-season-15-patch-notes",
+  "independent_of_original_source": true,
+  "note": "S15 notes mention Turbocharger on Devotion and HAVOC; launch-day introduction and current pool status not checked."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-013",
+  "dataset": "equipment",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Removed S30, but season start is 2026-08-04, not 2026-08-03",
+  "evidence_url": "https://www.ea.com/games/apex-legends/apex-legends/news/marked-patch-notes",
+  "independent_of_original_source": false,
+  "note": "EA S30 notes: Gold Backpacks removed from loot pool. Row date 2026-08-03 precedes S30 start 2026-08-04 (off by one)."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-005",
+  "dataset": "equipment",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Evo Cache gives a large amount of Evo points, not shared with squad; full-level claim unverified",
+  "evidence_url": "https://www.gamespot.com/articles/apex-legends-season-20-removes-evo-shields-adds-legend-upgrades-ranked-changes-and-120-fps-for-console/1100-6520837/",
+  "independent_of_original_source": null,
+  "note": "S20 introduction confirmed; sources say large Evo amount, cannot pick up at max level; \"full level\" per GameSpot not confirmed."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-012",
+  "dataset": "equipment",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached in search budget."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-007",
+  "dataset": "equipment",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://cache.esports.gg/news/apex-legends/apex-legends-season-24-patch-notes",
+  "independent_of_original_source": true,
+  "note": "Esports.gg: white/blue/purple helmets removed, no headshot damage reduction; Dexerto and EA notes agree; red upgrade helmet added."
+ },
+ {
+  "row_id": "equipment-attachments-hopups-eq-022",
+  "dataset": "equipment",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Skullpiercer removed S21 (30-30 Repeater, loot pool); weapon list and S01/S14 fields unverified",
+  "evidence_url": "https://sportskeeda.com/esports/apex-legends-season-21-weapon-changes-charge-rifle-buff-wingman-nerfed-skullpiercer-removed",
+  "independent_of_original_source": true,
+  "note": "S21 removal confirmed; S9 Legacy also removed it; Longbow/Wingman compatibility unverified; returned_S14 precedes removed_S21 so fields look inconsistent."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-004",
+  "dataset": "equipment",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.gamespot.com/articles/apex-legends-season-20-removes-evo-shields-adds-legend-upgrades-ranked-changes-and-120-fps-for-console/1100-6520837/",
+  "independent_of_original_source": null,
+  "note": "S20 Evo Harvesters give Evo to the whole squad (about 350 EP each)."
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-eq-003",
+  "dataset": "equipment",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Anvil Receiver return in S15 confirmed; S10 vaulting unverified",
+  "evidence_url": "https://www.wepc.com/news/apex-season-15-patch-notes/",
+  "independent_of_original_source": true,
+  "note": "S15 notes: Anvil Receiver replaced Kinetic Feeder/Hammerpoint/Boosted Loader. S10 Emergence search found nothing on removal. Conflicts with ch-002 (S05 removal)."
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-eq-005",
+  "dataset": "equipment",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.dexerto.com/apex-legends/apex-legends-season-9-legacy-patch-notes-update-1562634/",
+  "independent_of_original_source": true,
+  "note": "Legacy (S9, 2021-05-04) added Deadeye's Tempo; also fits Sentinel, Bocek can hold it with Shatter Caps. Floor-pool/current status unverified."
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-035",
+  "dataset": "equipment_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Skullpiercer Elite removal under Care Package listed by one outlet; previous_value wording unclear",
+  "evidence_url": "https://sportskeeda.com/esports/apex-legends-season-21-weapon-changes-charge-rifle-buff-wingman-nerfed-skullpiercer-removed",
+  "independent_of_original_source": true,
+  "note": "S21 Skullpiercer Elite removal under Care Package noted; \"wingman_care_package\" previous value not clearly confirmed."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-010",
+  "dataset": "equipment_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://progameguides.com/apex-legends/apex-legends-healing-shields-list-guide/",
+  "independent_of_original_source": true,
+  "note": "Shield Battery restores 100 shield (about 5s use). Unit labelled hp but it is shield."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-007",
+  "dataset": "equipment_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://apexlegends.fandom.com/wiki/Regen",
+  "independent_of_original_source": true,
+  "note": "Phoenix Kit use time 10 s per wiki Regen page and dotesports; mobile version differs (8s)."
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-017",
+  "dataset": "equipment_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.wepc.com/news/apex-season-15-patch-notes/",
+  "independent_of_original_source": true,
+  "note": "S15 (2022-11-01) EA notes copy: Boosted Loader removed from floor and crafting. It returned in S18."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-023",
+  "dataset": "equipment_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.dexerto.com/apex-legends/major-inventory-changes-coming-to-apex-legends-in-system-override-update-1336131",
+  "independent_of_original_source": true,
+  "note": "System Override event 2020-03-03: epic backpack 14 to 16 slots. Occurred mid-S4 via event."
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-033",
+  "dataset": "equipment_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Corrupted Attachments are new in S30 per designer notes; core-pool/care-package distribution unverified",
+  "evidence_url": "https://www.ea.com/tr/games/apex-legends/apex-legends/news/30-0-designers-notes",
+  "independent_of_original_source": false,
+  "note": "S30 designer notes list NEW Corrupted Attachments; specific availability (core pool and care packages) not confirmed. S30 start 2026-08-04 fits."
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-007",
+  "dataset": "equipment_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Emergence search returned no mention of Quickdraw Holster being vaulted."
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-002",
+  "dataset": "equipment_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "No result on Anvil Receiver removal in S5; conflicts with eq-003 which says S10."
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-013",
+  "dataset": "equipment_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "S12 search found Kinetic Feeder and RE-45 but nothing on Hammerpoint compatibility."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-018",
+  "dataset": "equipment_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://progameguides.com/apex-legends/all-changes-to-shields-in-apex-legends-breakout/",
+  "independent_of_original_source": null,
+  "note": "S20 Shield Core overcharge lasts 30 seconds before returning to normal max shield."
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-015",
+  "dataset": "equipment_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "No per-pellet damage figure for Kinetic Feeder found; it was removed from loot in S15 so nerf is doubtful."
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-012",
+  "dataset": "equipment_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Kinetic Feeder new in S12 for Peacekeeper/Triple Take, but Precision Choke removal not found."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-005",
+  "dataset": "equipment_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://progameguides.com/apex-legends/apex-legends-healing-shields-list-guide/",
+  "independent_of_original_source": true,
+  "note": "Phoenix Kit heals 100 shield plus 100 health."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-009",
+  "dataset": "equipment_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://rankedboost.com/apex-legends/shield-healing-items/",
+  "independent_of_original_source": true,
+  "note": "Shield Cell 25 shield, 3s use; one wiki lists 2.5s."
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-021",
+  "dataset": "equipment_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Removed from floor and crafting loot in S18; \"removed entirely\" not confirmed",
+  "evidence_url": "https://sportskeeda.com/esports/news-apex-legends-season-18-patch-notes-all-weapon-changes-legends",
+  "independent_of_original_source": true,
+  "note": "S18 notes: Double Tap Trigger removed from EVA-8/G7 Scout floor and crafting bundles."
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-020",
+  "dataset": "equipment_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Disruptor Rounds returned to floor loot S18; prior state not care_package_only per one outlet",
+  "evidence_url": "https://gamespot.com/articles/apex-legends-season-18-patch-notes-confirm-disruptor-rounds-are-returning/1100-6516621/",
+  "independent_of_original_source": false,
+  "note": "Return confirmed; one outlet says first floor loot since S2, so previous_value care_package_only unverified."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-loo-004",
+  "dataset": "loot_pools",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Evo Cache introduced S20; floor pool unverified",
+  "evidence_url": "https://www.gamespot.com/articles/apex-legends-season-20-removes-evo-shields-adds-legend-upgrades-ranked-changes-and-120-fps-for-console/1100-6520837/",
+  "independent_of_original_source": null,
+  "note": "S20 introduction confirmed; described as hard-to-find map loot; floor pool classification not verified."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-loo-012",
+  "dataset": "loot_pools",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "S14 search found nothing on C.A.R. SMG in Replicator."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-loo-005",
+  "dataset": "loot_pools",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "S24 new helmet is in mythic bins and late-game care packages, not general floor",
+  "evidence_url": "https://dexerto.com/apex-legends/apex-legends-makes-huge-changes-to-shield-helmets-and-healing-in-season-24-3057202",
+  "independent_of_original_source": true,
+  "note": "Introduced S24, only route to red armor confirmed; Dexerto: ultra rare, mythic bins and late care packages (pool field \"floor\" imprecise)."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-loo-011",
+  "dataset": "loot_pools",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "S14 search found nothing on Wingman in Replicator."
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-lp-007",
+  "dataset": "loot_pools",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.wepc.com/news/apex-season-15-patch-notes/",
+  "independent_of_original_source": true,
+  "note": "Kinetic Feeder removed from loot pool in S15 (replaced by Anvil Receiver). Return not checked."
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-lp-001",
+  "dataset": "loot_pools",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/en-gb/games/apex-legends/news/upheaval-patch-notes",
+  "independent_of_original_source": false,
+  "note": "S21: 1x Digital Threat removed from loot pool and locked set weapons (hiatus); relies on official page appearing in results."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-loo-014",
+  "dataset": "loot_pools",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "S14 search found nothing on Devotion in Replicator."
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-loo-007",
+  "dataset": "loot_pools",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Knockdown shield level tied to Legend Level in S28; removal from floor loot not confirmed",
+  "evidence_url": "https://www.gfinityesports.com/article/apex-legends-season-28-patch-notes",
+  "independent_of_original_source": true,
+  "note": "S28 notes say knockdown level tied to legend level; \"no longer floor loot\" not found."
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-lp-018",
+  "dataset": "loot_pools",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.dexerto.com/apex-legends/apex-legends-season-9-legacy-patch-notes-update-1562634/",
+  "independent_of_original_source": true,
+  "note": "Deadeye's Tempo added S9 Legacy (2021-05-04); floor pool and current availability unverified."
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-lp-015",
+  "dataset": "loot_pools",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/cipher-patch-notes",
+  "independent_of_original_source": false,
+  "note": "EA S31 notes: Stronghold loot includes two Corrupted Attachments, three gold guns, three amps, one care package weapon. EA notes dated 2026-11-02, launch 11-03."
+ }
+]

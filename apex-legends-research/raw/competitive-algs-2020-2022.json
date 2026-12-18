@@ -1,0 +1,108 @@
+{
+  "agent": "competitive-algs-2020-2022",
+  "datasets": {
+    "competitive_meta": [
+      {
+        "row_id": "competitive-algs-2020-2022-001",
+        "season_id": null, "patch_id": null, "date": null, "game_mode": "algs", "platform": "all", "region": "global",
+        "source_url": "https://www.fragster.com/every-team-that-has-won-the-algs-championship/", "source_tier": 9,
+        "verification_status": "THIRD_PARTY",
+        "evidence_note": "Search summary (one session search) states ALGS Year 1 had no single global champion because of the online regional format. The summary text did not clearly tie this claim to a single URL; fragster 'every team that has won the algs championship' is the most likely origin (attribution uncertain). Low confidence; not cross-checked against Liquipedia/EA.",
+        "tournament_name": "ALGS Year 1 (overall)", "event_date": null, "subject_type": "rule", "subject_id": "year1-online-regional-format-no-global-champion",
+        "metric": "rule_change", "value": "No single global champion in Year 1 due to online regional format", "unit": "text", "sample_size": null, "map_id": null
+      },
+      {
+        "row_id": "competitive-algs-2020-2022-002",
+        "season_id": null, "patch_id": null, "date": null, "game_mode": "algs", "platform": "all", "region": "North America",
+        "source_url": "https://www.fragster.com/every-team-that-has-won-the-algs-championship/", "source_tier": 9,
+        "verification_status": "DISPUTED",
+        "evidence_note": "Search summary listed regional winners 'North America: Team Kungarna, EMEA: SCARZ, South America: Paradox Esports' but explicitly said the source did not clearly state which year/event these refer to. Event, date and attribution unresolved, so marked DISPUTED/unverified rather than assigned to a specific tournament. Needs Liquipedia check.",
+        "tournament_name": "UNSPECIFIED (Year 1 regional event? unverified)", "event_date": null, "subject_type": "team", "subject_id": "kungarna",
+        "metric": "placement", "value": "1 (region NA, event unspecified)", "unit": "text", "sample_size": null, "map_id": null
+      },
+      {
+        "row_id": "competitive-algs-2020-2022-003",
+        "season_id": null, "patch_id": null, "date": null, "game_mode": "algs", "platform": "all", "region": "EMEA",
+        "source_url": "https://www.fragster.com/every-team-that-has-won-the-algs-championship/", "source_tier": 9,
+        "verification_status": "DISPUTED",
+        "evidence_note": "Same caveat as row 002: SCARZ named as EMEA regional winner, event/year not stated in the retrieved summary.",
+        "tournament_name": "UNSPECIFIED (Year 1 regional event? unverified)", "event_date": null, "subject_type": "team", "subject_id": "scarz",
+        "metric": "placement", "value": "1 (region EMEA, event unspecified)", "unit": "text", "sample_size": null, "map_id": null
+      },
+      {
+        "row_id": "competitive-algs-2020-2022-004",
+        "season_id": null, "patch_id": null, "date": null, "game_mode": "algs", "platform": "all", "region": "South America",
+        "source_url": "https://www.fragster.com/every-team-that-has-won-the-algs-championship/", "source_tier": 9,
+        "verification_status": "DISPUTED",
+        "evidence_note": "Same caveat as row 002: Paradox Esports named as South America regional winner, event/year not stated in the retrieved summary.",
+        "tournament_name": "UNSPECIFIED (Year 1 regional event? unverified)", "event_date": null, "subject_type": "team", "subject_id": "paradox-esports",
+        "metric": "placement", "value": "1 (region South America, event unspecified)", "unit": "text", "sample_size": null, "map_id": null
+      },
+      {
+        "row_id": "competitive-algs-2020-2022-005",
+        "season_id": null, "patch_id": null, "date": null, "game_mode": "algs", "platform": "all", "region": "global",
+        "source_url": "https://www.ea.com/news/year3-championship", "source_tier": 3,
+        "verification_status": "OFFICIAL_CONFIRMED",
+        "evidence_note": "Only the existence/title of an official EA page 'year3-championship' (plus ea.com 'algs-championship-thank-you') was returned; no page text was retrieved, so winners, dates and results are NOT confirmed. Year 3 Championship is outside the 2020-2022 window (boundary marker only).",
+        "tournament_name": "ALGS Year 3 Championship", "event_date": null, "subject_type": "rule", "subject_id": "algs-year3-championship-official-page-exists",
+        "metric": "rule_change", "value": "Official EA page exists (content not retrieved)", "unit": "text", "sample_size": null, "map_id": null
+      },
+      {
+        "row_id": "competitive-algs-2020-2022-006",
+        "season_id": null, "patch_id": null, "date": null, "game_mode": "algs", "platform": "all", "region": "global",
+        "source_url": "https://www.si.com/esports/apex-legends/algs-2023-results-tsm-apex-legends-global-series-champions", "source_tier": 9,
+        "verification_status": "THIRD_PARTY",
+        "evidence_note": "Inferred only from the returned URL slug/title ('algs 2023 results tsm apex legends global series champions'); article text not retrieved. Out of the 2020-2022 window; boundary marker.",
+        "tournament_name": "ALGS Year 3 Championship (2023, slug-only evidence)", "event_date": null, "subject_type": "team", "subject_id": "tsm",
+        "metric": "placement", "value": "1 (per URL slug only)", "unit": "text", "sample_size": null, "map_id": null
+      },
+      {
+        "row_id": "competitive-algs-2020-2022-007",
+        "season_id": null, "patch_id": null, "date": null, "game_mode": "algs", "platform": "all", "region": "global",
+        "source_url": null, "source_tier": null,
+        "verification_status": "UNAVAILABLE",
+        "evidence_note": "Search budget for the shared session was exhausted after a single query. Preseason Invitational, Year 1 Championship, Year 2 Championship (Raleigh) and Year 2/3 circuits: results, winners, dates, formats, scoring and ruleset changes were NOT retrieved. Not filled from memory.",
+        "tournament_name": "ALGS Preseason Invitational / Year 1 / Year 2 events", "event_date": null, "subject_type": "team", "subject_id": "winners-all-events-2020-2022",
+        "metric": "placement", "value": null, "unit": "text", "sample_size": null, "map_id": null
+      },
+      {
+        "row_id": "competitive-algs-2020-2022-008",
+        "season_id": null, "patch_id": null, "date": null, "game_mode": "algs", "platform": "all", "region": "global",
+        "source_url": null, "source_tier": null,
+        "verification_status": "UNAVAILABLE",
+        "evidence_note": "ALGS format/scoring/map-rotation/rule changes 2020-2022 (e.g. match-point format, ranking points, map pool) not retrieved; no recall used.",
+        "tournament_name": "ALGS 2020-2022 (all)", "event_date": null, "subject_type": "rule", "subject_id": "format-scoring-map-rotation-changes",
+        "metric": "rule_change", "value": null, "unit": "text", "sample_size": null, "map_id": null
+      },
+      {
+        "row_id": "competitive-algs-2020-2022-009",
+        "season_id": null, "patch_id": null, "date": null, "game_mode": "algs", "platform": "all", "region": "global",
+        "source_url": null, "source_tier": null,
+        "verification_status": "UNAVAILABLE",
+        "evidence_note": "Per-event legend/weapon/class/map pick and team-presence rates for ALGS 2020-2022 were not retrieved. Not permitted from memory.",
+        "tournament_name": "ALGS 2020-2022 (all)", "event_date": null, "subject_type": "legend", "subject_id": "all-legends",
+        "metric": "team_presence", "value": null, "unit": "%", "sample_size": null, "map_id": null
+      }
+    ],
+    "legend_compositions": [
+      {
+        "row_id": "competitive-algs-2020-2022-comp-001",
+        "season_id": null, "patch_id": null, "date": null, "game_mode": "algs", "platform": "all", "region": "global",
+        "source_url": null, "source_tier": null, "verification_status": "UNAVAILABLE",
+        "evidence_note": "No ALGS composition presence/win data retrieved (search budget exhausted). Not recalled.",
+        "composition": null, "metric": "presence_rate", "value": null, "unit": "%", "scope": "algs", "event_name": "ALGS 2020-2022", "sample_size": null
+      }
+    ],
+    "legend_pick_rates": [
+      {
+        "row_id": "competitive-algs-2020-2022-pick-001",
+        "season_id": null, "patch_id": null, "date": null, "game_mode": "algs", "platform": "all", "region": "global",
+        "source_url": null, "source_tier": null, "verification_status": "UNAVAILABLE",
+        "evidence_note": "No ALGS legend pick rates retrieved. Not recalled.",
+        "legend_id": null, "metric": "pick_rate", "value": null, "unit": "%", "mode_scope": "algs", "ranked_tier": "n/a",
+        "observation_start": null, "observation_end": null, "sample_size": null, "denominator": null, "tracker_name": null,
+        "population_note": "UNAVAILABLE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+event,classification,season_id,start,end,duration_days,status
+Legendary Hunt,Limited-time event (EA page slug: 'legendary-hunt-event-june-2019'; coverage calls it Apex's first limited-time event; the label 'LTE' appears in PC Gamer headline),S01,2019-06-04,2019-06-18,14,CORROBORATED
+Iron Crown Collection Event,Collection Event (official EA URL slug: 'iron-crown-collection-event-august-2019'),S02,2019-08-13,2019-08-27,14,CORROBORATED
+Voidwalker,unknown (listed as Season 2 event on wiki),S02,2019-09-03,2019-09-17,14,THIRD_PARTY
+Fight or Fright (2019),Collection Event,S03,2019-10-15,2019-11-05,21,CORROBORATED
+Holo-Day Bash (2019),Themed event (per Fandom category),S03,2019-12-10,2020-01-07,28,RECALL_UNVERIFIED
+Grand Soiree,Themed Event,S03,2020-01-14,2020-01-28,14,CORROBORATED
+The Old Ways,Themed Event,S04,2020-04-07,2020-04-21,14,CORROBORATED
+Lost Treasures,Collection Event,S05,2020-06-23,2020-07-07,14,THIRD_PARTY
+Genesis,Collection Event,S09,2021-06-29,2021-07-13,14,THIRD_PARTY
+Evolution,Collection Event,S10,2021-09-14,2021-09-28,14,THIRD_PARTY
+Monsters Within,Themed event (draft label; coverage calls it 'Halloween event'); official EA page slug 'monsters-within-event',S10,2021-10-12,2021-11-02,21,CORROBORATED
+Awakening,Collection Event,S13,2022-06-21,2022-07-05,14,THIRD_PARTY
+Celestial Sunrise,Collection Event,S15,2023-01-24,2023-02-07,14,THIRD_PARTY
+4th Anniversary,Collection Event,S16,2023-02-14,2023-02-28,14,THIRD_PARTY
+Imperial Guard,Collection Event,S16,2023-03-07,2023-03-21,14,THIRD_PARTY
+Post Malone,Themed Event (crossover),S19,2023-11-07,2023-11-21,14,THIRD_PARTY
+End of Year Sale (2023),Store sale,S19,2023-12-26,2024-01-09,14,THIRD_PARTY
+Space Hunt,Milestone Collection Event,S22,2024-09-17,2024-10-08,21,OFFICIAL_CONFIRMED
+Techno Terror,Collection Event,S22,2024-10-15,2024-11-04,20,THIRD_PARTY
+Temporal Chaos,Collection Event,S22,,,,OFFICIAL_CONFIRMED
+Void Mercenaries,unknown (wiki major event),S23,,,,RECALL_UNVERIFIED
+Winter's Haunt,Event (EA title: 'Face the Frost in the Winter's Haunt Event'; announcement dated 2024-12-12),S23,2024-12-17,2025-01-07,21,OFFICIAL_CONFIRMED
+Celebrate 6 Years of Apex (6th Anniversary event),Anniversary event (EA announcement title: 'Celebrate 6 Years of Apex'; announced 2025-02-11),S24,2025-02-11,2025-03-04,21,CORROBORATED
+Beast Mode,unknown (wiki major event),S24,,,,RECALL_UNVERIFIED
+Fight Force,Collection event (Sportskeeda URL wording 'fight-force-collection-event'; EA title 'Fight Force Event'),S24,2025-04-15,2025-04-29,14,OFFICIAL_CONFIRMED
+Death By Design,Season event / progression event (UNVERIFIED wording),S25,2025-05-06,2025-06-24,49,THIRD_PARTY
+Future Icons,Mid-season update event (Prodigy Season 25 midseason),S25,2025-06-24,2025-07-15,21,THIRD_PARTY
+Haute Shot,Event (EA title: 'Bring the heat in the Haute Shot Event'; announced 2025-07-10),S25,2025-07-15,2025-08-05,21,THIRD_PARTY
+Galactic Games,Milestone Collection Event,S26,2025-08-19,2025-09-09,21,OFFICIAL_CONFIRMED
+Apex Legends VS Street Fighter 6,Crossover event,S26,2025-09-22,2025-10-13,21,THIRD_PARTY
+Raise Hell,Halloween collection event (EA title: 'Rev your shells in the Raise Hell Event'),S26,2025-10-14,2025-11-04,21,OFFICIAL_CONFIRMED
+Wild Iron,Major event (wiki),S26,,,,RECALL_UNVERIFIED
+Fight or Fright Sale (2025),Store sale,S26,2025-10-08,2025-11-05,28,THIRD_PARTY
+Merry Mayhem,Event,S27,2025-12-16,2026-01-06,21,OFFICIAL_CONFIRMED
+Winter Wipeout,Event,S27,2026-01-06,2026-01-27,21,OFFICIAL_CONFIRMED
+7th Anniversary (EA slug '7-year-anniversary'; name 'Seven Legendary Years' unconfirmed),Anniversary event,S28,2026-02-10,2026-03-10,28,CORROBORATED
+Aftershock,Event (+ midseason patch),S28,2026-03-31,2026-04-21,21,OFFICIAL_CONFIRMED
+Winter Express (2026) + Holo-Day Bash Store,Event / LTM return,S31,2026-12-08,2027-01-05,28,CORROBORATED
+5th Anniversary Collection Event,Collection Event (per GameSpot headline; classification at time unverified),S20,,,,THIRD_PARTY
+Final Fantasy VII event,Crossover event (unverified label),S19,2024-01-09,2024-01-30,21,THIRD_PARTY
+Apex Legends VS Street Fighter 6,,S26,2025-09-22,2025-10-13,21,DISPUTED
+Halloween / Fight or Fright (2026),,S30,,,,RECALL_UNVERIFIED

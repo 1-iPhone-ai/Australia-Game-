@@ -1,0 +1,33 @@
+season_id,name,patches_documented,legend_changes,weapon_changes,events,total_documented_changes,transformative_flag_by_research
+S31,Cipher,10,28,58,1,96,False
+S16,Revelry,1,29,11,2,41,True
+S30,Marked,5,21,15,1,41,False
+S29,Overclocked,5,21,12,0,38,True
+S20,Breakout,3,17,15,1,35,True
+S27,Amped,4,18,10,2,32,False
+S18,Resurrection,4,15,12,0,31,False
+S19,Ignite,2,13,16,3,31,False
+S13,Saviors,2,4,21,1,27,True
+S23,From the Rift,2,22,3,2,27,False
+S17,Arsenal,3,11,9,0,23,False
+S24,Takeover,4,10,8,3,22,True
+S14,Hunted,1,13,7,0,21,True
+S26,Showdown,3,14,3,6,20,True
+S25,Prodigy,3,5,11,3,19,False
+S22,Shockwave,3,2,13,3,18,True
+S00,Launch period (pre-season; EA URL slugs call these 'preseason' updates),9,1,7,0,17,True
+S12,Defiance,3,5,9,0,17,False
+S21,Upheaval,2,6,7,0,15,False
+S09,Legacy,7,6,1,1,14,True
+S03,Meltdown,11,0,2,3,13,True
+S06,Boosted,5,5,3,0,13,False
+S08,Mayhem,6,6,1,0,13,False
+S28,Breach,4,6,3,2,13,True
+S05,Fortune's Favor,9,2,0,1,11,False
+S01,Wild Frontier,8,2,0,1,10,True
+S04,Assimilation,6,0,3,1,9,False
+S02,Battle Charge,6,0,1,2,7,True
+S07,Ascension,7,0,0,0,7,True
+S10,Emergence,1,3,3,2,7,False
+S15,Eclipse,1,1,2,1,4,True
+S11,Escape,2,0,0,0,2,True

@@ -1,0 +1,366 @@
+[
+ {
+  "row_id": "gap-s31-cipher-state-weapon_changes-001",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "car-smg",
+   "season_id": "S31",
+   "date": "2026-12-09",
+   "metric": "body_damage",
+   "previous_value": 14,
+   "new_value": 13,
+   "unit": "dmg",
+   "classification": "nerf"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://games.gg/apex-legends/guides/apex-legends-car-nemesis-nerf-patch-notes/"
+ },
+ {
+  "row_id": "gap-s31-cipher-state-weapon_changes-005",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "nemesis",
+   "season_id": "S31",
+   "date": "2026-12-09",
+   "metric": "recoil",
+   "previous_value": "previous",
+   "new_value": "more horizontal recoil and vertical randomness",
+   "unit": "text",
+   "classification": "nerf"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://games.gg/apex-legends/guides/apex-legends-car-nemesis-nerf-patch-notes/"
+ },
+ {
+  "row_id": "gap-s31-cipher-state-weapon_changes-010",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "elite-hemlok-breach",
+   "season_id": "S31",
+   "date": "2026-11-03",
+   "metric": "availability",
+   "previous_value": "in pool",
+   "new_value": "vaulted",
+   "unit": "text",
+   "classification": "removal"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://gameriv.com/apex-legends-season-31-designer-notes-reveal-crypto-rework-akimbo-wingman-and-strongholds/"
+ },
+ {
+  "row_id": "gap-weapons-ar-smg-lmg:wc:042",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "hemlok-burst-ar",
+   "metric": "mag_base",
+   "previous_value": 18,
+   "new_value": 21,
+   "unit": "rounds",
+   "classification": "buff"
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": "https://metabot.gg/en/apex-legends/weapons/hemlok"
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-001",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "r-301-carbine",
+   "season_id": "S16",
+   "date": "2023-02-14",
+   "metric": "body_damage",
+   "previous_value": 14,
+   "new_value": 13,
+   "unit": "dmg",
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.sportskeeda.com/esports/news-r-301-get-massive-nerf-apex-legends-season-16"
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-005",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "r-301-carbine",
+   "metric": "loot_pool",
+   "previous_value": "crafting",
+   "new_value": "floor",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.si.com/esports/apex-legends/ignite-mid-season-19-patch-notes"
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-010",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "havoc",
+   "season_id": "S04",
+   "metric": "horizontal_recoil",
+   "previous_value": "baseline",
+   "new_value": "reduced",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.gamespot.com/articles/apex-legends-season-4-nerfs-the-havoc-makes-big-ch/1100-6473387/"
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-015",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "havoc",
+   "season_id": "S25",
+   "metric": "loot_pool",
+   "previous_value": "care_package",
+   "new_value": "floor",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.sportskeeda.com/esports/all-weapon-buffs-nerfs-apex-legends-season-25"
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-019",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "prowler",
+   "season_id": "S27",
+   "date": "2026-01-06",
+   "metric": "selectfire_body_damage",
+   "previous_value": 16,
+   "new_value": 17,
+   "unit": "dmg",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dotesports.com/?p=1611403"
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-024",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "peacekeeper",
+   "metric": "overall_power",
+   "previous_value": "buffed_one_split",
+   "new_value": "triple_nerfed",
+   "unit": "text",
+   "classification": "nerf"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/let%e2%80%99s-talk-about-weapons-and-legend-meta-s28-1/13318215"
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-028",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "wingman",
+   "metric": "baseline_headshot_multiplier",
+   "previous_value": 2.15,
+   "new_value": 2.1,
+   "unit": "x",
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://upcomer.com/?p=39018"
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-034",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "kraber",
+   "season_id": "S27",
+   "date": "2026-01-06",
+   "metric": "care_package_attachment_compatibility",
+   "new_value": "enabled for care package weapons (infinite ammo route)",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/apex-legends/news/27-1-designers-notes"
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-040",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "volt",
+   "season_id": "S12",
+   "metric": "magazine_size_promised_buff",
+   "new_value": 28,
+   "unit": "rounds",
+   "classification": "other"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dexerto.com/apex-legends/apex-legends-season-12-secretly-nerfs-smgs-r99-prowler-alternator-1759228"
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-044",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "prowler",
+   "season_id": "S12",
+   "metric": "unspecified_secret_nerf",
+   "previous_value": "baseline",
+   "new_value": "reverted",
+   "unit": "text",
+   "classification": "revert"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dexerto.com/apex-legends/apex-legends-season-12-secretly-nerfs-smgs-r99-prowler-alternator-1759228"
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-049",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "spitfire",
+   "season_id": "S13",
+   "date": "2022-05-10",
+   "metric": "barrel_attachment_slot",
+   "previous_value": "present",
+   "new_value": "removed",
+   "unit": "text",
+   "classification": "nerf"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/en-gb/news/saviors-patch-notes"
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-054",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "mastiff",
+   "season_id": "S13",
+   "date": "2022-05-10",
+   "metric": "loot_pool",
+   "previous_value": "floor",
+   "new_value": "care_package",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/en-gb/news/saviors-patch-notes"
+ },
+ {
+  "row_id": "gap-weapons-balance-history-wc-059",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "car-smg",
+   "season_id": "S19",
+   "metric": "body_damage",
+   "previous_value": 12,
+   "new_value": 11,
+   "unit": "dmg",
+   "classification": "nerf"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://www.si.com/esports/apex-legends/ignite-mid-season-19-patch-notes"
+ },
+ {
+  "row_id": "gap-weapons-other-wc-001",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "triple-take",
+   "season_id": "S30",
+   "date": "2026-09-15",
+   "metric": "mag_lvl2",
+   "previous_value": 8,
+   "new_value": 9,
+   "unit": "rounds",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://allthings.how/apex-legends-season-30-split-2-every-weapon-change-explained/"
+ },
+ {
+  "row_id": "gap-weapons-other-wc-009",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "akimbo-wingman",
+   "season_id": "S31",
+   "date": "2026-11-03",
+   "metric": "release",
+   "previous_value": "absent",
+   "new_value": "added",
+   "unit": "text",
+   "classification": "new"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/cipher-patch-notes"
+ },
+ {
+  "row_id": "weapons-01-throwing-knife:chg:065",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "throwing-knife",
+   "season_id": "S14",
+   "date": "2022-09-20",
+   "metric": "availability",
+   "previous_value": "not in game",
+   "new_value": "Gun Run LTM final weapon",
+   "unit": "text",
+   "classification": "new"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://apexlegends.wiki.gg:443/wiki/Gun_Run"
+ },
+ {
+  "row_id": "weapons-02-re-45-chg-093",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "wingman",
+   "season_id": "S31",
+   "date": "2026-11-03",
+   "metric": "akimbo variant",
+   "new_value": "new weapon variant (Akimbo Wingman)",
+   "unit": "text",
+   "classification": "new"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esports.gg/news/apex-legends/apex-legends-cipher-patch-notes-all-buffs-and-nerfs-in-season-31/"
+ },
+ {
+  "row_id": "weapons-04-nemesis-burst-ar:wc:004",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "nemesis",
+   "metric": "loot_pool",
+   "previous_value": "care_package/crafting (unconfirmed)",
+   "new_value": "floor loot",
+   "unit": "text",
+   "classification": "other"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://cache.esports.gg/news/apex-legends/apex-legends-nemesis-new-apex-weapon"
+ },
+ {
+  "row_id": "weapons-04-nemesis-burst-ar:wc:008",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "akimbo-mozambique",
+   "season_id": "S22",
+   "metric": "added_to_game",
+   "previous_value": "absent",
+   "new_value": "akimbo mode added",
+   "unit": "text",
+   "classification": "new"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.gfinityesports.com/article/apex-legends-season-22-patch-notes"
+ },
+ {
+  "row_id": "weapons-04-nemesis-burst-ar:wc:013",
+  "dataset": "weapon_changes",
+  "claim": {
+   "weapon_id": "epg-1",
+   "season_id": "S23",
+   "metric": "added_to_game",
+   "previous_value": "absent",
+   "new_value": "added",
+   "unit": "text",
+   "classification": "new"
+  },
+  "recorded_status": "RECALL_UNVERIFIED",
+  "recorded_source_url": null
+ }
+]

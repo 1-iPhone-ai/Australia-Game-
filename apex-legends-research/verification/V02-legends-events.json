@@ -1,0 +1,398 @@
+[
+ {
+  "row_id": "catalog-legends:legends-01-bloodhound",
+  "dataset": "legends",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Launch roster (2019-02-04) not searched due to budget."
+ },
+ {
+  "row_id": "catalog-legends:legends-02-gibraltar",
+  "dataset": "legends",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Launch roster (2019-02-04) not searched due to budget."
+ },
+ {
+  "row_id": "catalog-legends:legends-03-lifeline",
+  "dataset": "legends",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Launch roster (2019-02-04) not searched due to budget."
+ },
+ {
+  "row_id": "catalog-legends:legends-04-pathfinder",
+  "dataset": "legends",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Launch roster (2019-02-04) not searched due to budget."
+ },
+ {
+  "row_id": "catalog-legends:legends-05-wraith",
+  "dataset": "legends",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Launch roster (2019-02-04) not searched due to budget."
+ },
+ {
+  "row_id": "catalog-legends:legends-06-bangalore",
+  "dataset": "legends",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Launch roster (2019-02-04) not searched due to budget."
+ },
+ {
+  "row_id": "catalog-legends:legends-07-caustic",
+  "dataset": "legends",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Launch roster (2019-02-04) not searched due to budget."
+ },
+ {
+  "row_id": "catalog-legends:legends-08-mirage",
+  "dataset": "legends",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Launch roster (2019-02-04) not searched due to budget."
+ },
+ {
+  "row_id": "catalog-legends:legends-09-octane",
+  "dataset": "legends",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/",
+  "independent_of_original_source": true,
+  "note": "EA season list: Season 1 ran 2019-03-19 to 2019-06-18 with Octane. Class (Offensive) not checked."
+ },
+ {
+  "row_id": "catalog-legends:legends-10-wattson",
+  "dataset": "legends",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/",
+  "independent_of_original_source": false,
+  "note": "EA season list: Wattson season starts 2019-07-02 (S2). Class not checked. Same domain as recorded source."
+ },
+ {
+  "row_id": "catalog-legends:legends-11-crypto",
+  "dataset": "legends",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/",
+  "independent_of_original_source": false,
+  "note": "EA season list: Crypto season starts 2019-10-01 (S3). Class not checked. Same page as recorded source."
+ },
+ {
+  "row_id": "catalog-legends:legends-12-revenant",
+  "dataset": "legends",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/",
+  "independent_of_original_source": false,
+  "note": "EA season list: Revenant season starts 2020-02-04 (S4). Class not checked. Same page as recorded source."
+ },
+ {
+  "row_id": "catalog-legends:legends-13-loba",
+  "dataset": "legends",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/",
+  "independent_of_original_source": false,
+  "note": "EA season list: Season 5 Fortune's Favor from 2020-05-12, Legend Loba. Class not checked."
+ },
+ {
+  "row_id": "catalog-legends:legends-14-rampart",
+  "dataset": "legends",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/",
+  "independent_of_original_source": true,
+  "note": "EA list: S5 ends 2020-08-18, Rampart in S6 (Aug 2020). Exact start inferred from S5 end. Class unchecked."
+ },
+ {
+  "row_id": "catalog-legends:legends-15-horizon",
+  "dataset": "legends",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/",
+  "independent_of_original_source": true,
+  "note": "Season 7 / Nov 2020 per EA season history; exact day 2020-11-04 not shown in retrieved text. Class unchecked."
+ },
+ {
+  "row_id": "catalog-legends:legends-17-valkyrie",
+  "dataset": "legends",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.gamespot.com/articles/apex-legends-season-9-adds-new-valkyrie-character-bow-and-arrow-and-olympus-changes/1100-6490307/",
+  "independent_of_original_source": true,
+  "note": "Season 9 Legacy with Valkyrie began May 4 (10AM PT). Year implied by season. Class unchecked."
+ },
+ {
+  "row_id": "catalog-legends:legends-18-seer",
+  "dataset": "legends",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://pcgamer.com/apex-legends-season-10-release-date-time",
+  "independent_of_original_source": true,
+  "note": "Season 10 Emergence launched Aug 3 introducing Seer (year not stated in snippet; 2021). Class unchecked."
+ },
+ {
+  "row_id": "catalog-legends:legends-19-ash",
+  "dataset": "legends",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://videogameschronicle.com/news/apex-legends-season-11-has-been-dated-and-detailed",
+  "independent_of_original_source": true,
+  "note": "Season 11 Escape started 2021-11-02; Ash is its Legend. Class unchecked."
+ },
+ {
+  "row_id": "catalog-legends:legends-20-mad-maggie",
+  "dataset": "legends",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://comicbook.com/gaming/amp/news/apex-legends-season-12-start-date-mad-maggie/",
+  "independent_of_original_source": true,
+  "note": "Season 12 with Mad Maggie launched Feb 8, 2022. Class unchecked."
+ },
+ {
+  "row_id": "catalog-legends:legends-23-catalyst",
+  "dataset": "legends",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://gamespot.com/articles/apex-legends-season-15-start-date-patch-notes-catalyst-and-everything-we-know/1100-6508308/",
+  "independent_of_original_source": true,
+  "note": "Catalyst debuted Season 15 Eclipse on Nov 1, 2022. Class (Defensive) not checked."
+ },
+ {
+  "row_id": "catalog-legends:legends-24-ballistic",
+  "dataset": "legends",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://news.xbox.com/en-us/?p=192898",
+  "independent_of_original_source": true,
+  "note": "Season 17 Arsenal confirmed; 2023-05-09 date not retrieved. Xbox snippet called him Assault class (later reclass?) vs recorded Support."
+ },
+ {
+  "row_id": "catalog-legends:legends-25-conduit",
+  "dataset": "legends",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Searched; results only mention Conduit as a buff recipient. S19 / 2023-10-31 not confirmed."
+ },
+ {
+  "row_id": "catalog-legends:legends-26-alter",
+  "dataset": "legends",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "2024-05-07 (most specific source; others say May 6 or May 8 JST)",
+  "evidence_url": "https://Gamespot.com/articles/everything-to-know-about-apex-legends-season-21-new-legend-alter-map-makeovers-and-solos-mode/1100-6523159/",
+  "independent_of_original_source": true,
+  "note": "Alter is S21 Upheaval's Legend. Outlets disagree May 6/7/8; May 7 10AM PT is most specific. Class unchecked."
+ },
+ {
+  "row_id": "catalog-legends:legends-27-sparrow",
+  "dataset": "legends",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/",
+  "independent_of_original_source": false,
+  "note": "EA S25 Prodigy began 2025-05-06 with Sparrow as new Legend. Class unchecked. Same domain as recorded."
+ },
+ {
+  "row_id": "catalog-legends:legends-28-axle",
+  "dataset": "legends",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/news/apex-legends-s29-meet-axle?cid=89160",
+  "independent_of_original_source": true,
+  "note": "EA: S29 Overclocked launches May 5, 2026 with Axle new Legend. Class Skirmisher not checked."
+ },
+ {
+  "row_id": "legends-04-fuse:legend:fuse",
+  "dataset": "legends",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/",
+  "independent_of_original_source": true,
+  "note": "EA season history: Fuse in Season 8 (Feb 2021); exact day 2021-02-02 and Assault class not retrieved."
+ },
+ {
+  "row_id": "legends-05-newcastle-legends-001",
+  "dataset": "legends",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "class_original: Defensive",
+  "evidence_url": "https://www.nme.com/news/apex-legends-season-13-introduces-heroic-defender-newcastle-3212821",
+  "independent_of_original_source": true,
+  "note": "S13 Saviors began 2022-05-10 (GameSpot/Inverse). Sources call Newcastle a defensive character, not Support."
+ },
+ {
+  "row_id": "legends-05-newcastle-legends-002",
+  "dataset": "legends",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Searched Vantage/Hunted; no usable result. S14 / 2022-08-09 not confirmed."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-event-4th-anniversary",
+  "dataset": "events",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Searched; nothing found on 2023 4th Anniversary collection event dates."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-event-aftershock",
+  "dataset": "events",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/aftershock-event",
+  "independent_of_original_source": false,
+  "note": "EA announcement: Aftershock runs Mar 31 to Apr 21 (2026). Heirloom/mythic field not checked. Same page as recorded."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-event-end-of-year-sale-2023",
+  "dataset": "events",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Not searched (budget)."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-event-fight-or-fright-2019",
+  "dataset": "events",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://ea.com/games/apex-legends/news/fight-or-fright-collection-event",
+  "independent_of_original_source": true,
+  "note": "EA and wiki.gg: Oct 15 to Nov 5, 2019, Season 3 Collection Event. Lifeline heirloom not checked."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-event-grand-soiree",
+  "dataset": "events",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.oneesports.gg/apex-legends/apex-legends-ushers-in-the-new-decade-with-a-grand-soiree-starting-january-14/",
+  "independent_of_original_source": true,
+  "note": "Grand Soiree arcade event Jan 14 to Jan 28, 2020 per multiple outlets; 'Themed Event' label unchecked."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-event-iron-crown",
+  "dataset": "events",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://apexlegends.wiki.gg/wiki/Iron_Crown",
+  "independent_of_original_source": false,
+  "note": "Wiki: Season 2 Collection Event Aug 13 to Aug 27, 2019. Evidence is the recorded wiki itself; Bloodhound heirloom not checked."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-event-merry-mayhem",
+  "dataset": "events",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/games/apex-legends/apex-legends/news/merry-mayhem-event",
+  "independent_of_original_source": false,
+  "note": "Event runs Dec 16 2025 to Jan 6 2026 per EA (same page as recorded); GamersHeroes headline corroborates Dec 16 start."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-event-the-old-ways",
+  "dataset": "events",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.gameinformer.com/news/2020/04/02/apex-legends-event-the-old-ways-begins-april-7",
+  "independent_of_original_source": true,
+  "note": "Game Informer: begins April 7, 2020; wiki.gg gives Apr 7 to Apr 21, Season 4."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-event-winter-express-2026",
+  "dataset": "events",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/winter-express-returns-for-the-holidays-in-apex-legends/13912264",
+  "independent_of_original_source": true,
+  "note": "Dec 8, 2026 to Jan 5, 2027 per EA forum/other sources; Holo-Day Bash Store accompanies."
+ },
+ {
+  "row_id": "events-S00-S10:ev:evolution",
+  "dataset": "events",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://worthplaying.com/article/2021/9/9/news/128376-apex-legends-evolution-collection-event-begins-next-week-trailer/",
+  "independent_of_original_source": true,
+  "note": "Evolution Collection Event Sep 14 to Sep 28, 2021 (one source says to Sep 27). Collection Event label fits."
+ },
+ {
+  "row_id": "events-S00-S10:ev:legendary-hunt",
+  "dataset": "events",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Searched; no dates found for 2019 Legendary Hunt (only mentioned as Season 1 event)."
+ },
+ {
+  "row_id": "events-S22-S31-ev-space-hunt",
+  "dataset": "events",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://destructoid.com/?p=600214",
+  "independent_of_original_source": true,
+  "note": "Space Hunt Sep 17 to Oct 8, 2024; Serpent's Sting Mythic melee from event packs."
+ },
+ {
+  "row_id": "gap-events-modern-ev-death-by-design",
+  "dataset": "events",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": false,
+  "note": "Searched; no results on Death By Design event."
+ },
+ {
+  "row_id": "gap-events-modern-ev-galactic-games",
+  "dataset": "events",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.gamersheroes.com/gaming-news/apex-legends-showdown-galactic-games-event-beginning-august-19/",
+  "independent_of_original_source": true,
+  "note": "Galactic Games Aug 19 to Sep 9, 2025; Grand Slam Bat universal melee from event packs. Dates agree across sources."
+ },
+ {
+  "row_id": "gap-events-modern-ev-overdrive",
+  "dataset": "events",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "end_date 2026-08-03 per EA season list (next season Marked from 08-04)",
+  "evidence_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/",
+  "independent_of_original_source": false,
+  "note": "S29 Overclocked starts 2026-05-05; EA lists end 2026-08-03 vs recorded 08-04. Name Overdrive unverified. Same page as recorded."
+ },
+ {
+  "row_id": "gap-events-modern-ev-seven-legendary-years",
+  "dataset": "events",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.gfinityesports.com/article/apex-legends-7th-anniversary-event",
+  "independent_of_original_source": true,
+  "note": "7th anniversary starts Tue Feb 10 (2026), 4 weeks to Mar 10. Event name/Peacekeeper mythic not checked."
+ }
+]

@@ -1,0 +1,1004 @@
+{
+ "agent": "seasons-S03-S05",
+ "datasets": {
+  "seasons": [
+   {
+    "row_id": "seasons-S03-S05-s03",
+    "season_id": "S03",
+    "patch_id": null,
+    "date": "2019-10-01",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/",
+    "source_tier": 1,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "EA help page (seasons-and-updates) lists Meltdown/Season 3 as Oct 1 2019 - Feb 4 2020 with Crypto, Charge Rifle, World's Edge; EA forum patch-note URL slug 'season-3-meltdown-patch-notes' agrees on number+name. Dates also corroborated by PCGamesN/OneEsports/Senseos. Third-party French source (Gamewave) mislabels the season 'Fusion' (ignored). transformative_flag is an analytical judgement (INFERENCE).",
+    "season_number": 3,
+    "season_name": "Meltdown",
+    "start_date": "2019-10-01",
+    "end_date": "2020-02-04",
+    "duration_days": 126,
+    "new_legend_ids": [
+     "crypto"
+    ],
+    "new_weapon_ids": [
+     "charge-rifle"
+    ],
+    "new_map_ids": [
+     "worlds-edge"
+    ],
+    "headline_changes": [
+     "Crypto added as the new Legend (surveillance-drone hacker/recon)",
+     "World's Edge (Planet Talos) introduced as the only playable map at launch; Kings Canyon removed from the playlists (event-only cameos later)",
+     "Charge Rifle (Titanfall-style charged energy beam weapon) added; nerfed twice within weeks (Oct 17 and Oct 25 server patches)",
+     "Weapon Charms added as a new cosmetic type",
+     "Ranked Series 2 began with a soft reset of ~1.5 tiers; all Legends gained a perk so finishers fully recharge shields even without gold armor",
+     "Design goal stated by Respawn: encourage/improve longer-range gunfights and trim weapons that had been dominating",
+     "Gibraltar buffed (Dome Shield users use healing items 25% faster per third-party summary of the notes)",
+     "Ultimate Accelerant recharge 20% -> 35% with spawn rate cut ~40% (third-party summary)",
+     "Events: Fight or Fright (Oct 15 - Nov 5), Duos LTM (Nov 5-19), Holo-Day Bash (Dec 12 - Jan 7, Winter Express mode, Pathfinder heirloom), Grand Soiree Arcade (Jan 14-28, 2020)"
+    ],
+    "meta_summary": "No retrieved pick-rate/win-rate statistics (UNAVAILABLE). Qualitative: the Charge Rifle was widely called overpowered by pros and the community in its first weeks (hence two rapid nerfs); Wingman remained a strong burst weapon; Gibraltar was buffed; the larger, more open World's Edge pushed longer-range play. Third-party outlets described Season 3 as well received overall.",
+    "historical_significance": "First map swap in the game's life: a second, structurally different map (World's Edge, with lava/train/Harvester-style set pieces) replaced Kings Canyon as the primary map, and the first time ranked played on a different map. Established the seasonal rhythm of one Legend + one weapon + map change per season and a rapid hotfix-nerf pattern for new weapons.",
+    "transformative_flag": true,
+    "patchnotes_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/season-3-meltdown-patch-notes/9458756"
+   },
+   {
+    "row_id": "seasons-S03-S05-s04",
+    "season_id": "S04",
+    "patch_id": null,
+    "date": "2020-02-04",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/",
+    "source_tier": 1,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "EA help page: Assimilation/Season 4 = Feb 4 - May 12 2020 with Revenant and Sentinel; EA forum slug 'season-4-assimilation-patch-notes'. Ranked details from EA forum Season 4 notes and EA 'ranked-series-3-details' news page. The Kings Canyon ranked-split dates (Mar 24 - May 5) come from pre-launch GameSpot/DotEsports coverage (THIRD_PARTY). Flag 'transformative' is INFERENCE.",
+    "season_number": 4,
+    "season_name": "Assimilation",
+    "start_date": "2020-02-04",
+    "end_date": "2020-05-12",
+    "duration_days": 98,
+    "new_legend_ids": [
+     "revenant"
+    ],
+    "new_weapon_ids": [
+     "sentinel"
+    ],
+    "new_map_ids": [],
+    "headline_changes": [
+     "Revenant added as the new Legend (abilities: Stalker, Silence, Death Totem)",
+     "Sentinel added: first charge-based sniper (shield-charging mechanic); new sniper ammo type with ~10 rounds per pickup; sniper-class weapons rebalanced to promote a deeper long-range meta",
+     "World's Edge reworked: Planet Harvester at map centre, Capitol City split into Fragment West/East by a lava fissure; stuck-spot fixes",
+     "Ranked Series 3: two splits per season (~6 weeks each) with a soft reset each split; Master tier added between Diamond and Predator (10,000 RP); Apex Predator limited to top 500 players per platform; RP loss forgiveness for leaving limited; dive trails became seasonal",
+     "Kings Canyon returns: practice weekend Mar 20-23 then ranked split 2 on Kings Canyon (Season 2 version) Mar 24 - May 5; permanent map rotation in pubs from Apr 7",
+     "Assist credit window lengthened from 5s to 7.5s (EA season notes)",
+     "Bloodhound buffed (Beast of the Hunt +5s on knockdown), Crypto and Gibraltar interactions fixed/buffed, Wraith combined Void+Rift speed boost removed",
+     "System Override event (Mar 3-17): Evo Shield introduced (Deja Loot first, later in pubs/ranked), base inventory 8 -> 10 slots",
+     "The Old Ways event (Apr 7-21): permanent Duos alongside Trios, Revenant/Lifeline buffs"
+    ],
+    "meta_summary": "No retrieved pick-rate/win-rate statistics (UNAVAILABLE). Qualitative: PC Gamer judged Revenant's kit insufficient to displace the entrenched Wraith/Pathfinder-driven meta (teams cap at three), prompting Respawn's Revenant buffs on Apr 7; GameSpot reported Wraith and Pathfinder as consistently high picks across seasons. The new Sentinel plus sniper ammo and sniper-class rebalancing aimed at a 'deeper, more balanced long-range meta' (Respawn's stated goal, paraphrased). Evo Shields added a damage-driven progression layer from March.",
+    "historical_significance": "Most system-heavy season of the three: it set the ranked split structure and Master tier still referenced in later EA ranked posts, introduced Evo Shields (which became a long-term feature), made Duos permanent, and returned Kings Canyon to the permanent rotation. Also first season in which ranked used two different maps.",
+    "transformative_flag": true,
+    "patchnotes_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/season-4-assimilation-patch-notes/9460998"
+   },
+   {
+    "row_id": "seasons-S03-S05-s05",
+    "season_id": "S05",
+    "patch_id": null,
+    "date": "2020-05-12",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://help.ea.com/en/articles/apex-legends/seasons-and-updates/",
+    "source_tier": 1,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "EA help page: Fortune's Favor/Season 5 = May 12 - Aug 18 2020, Loba, Quests; EA forum slug 'season-5-patch-notes'. Season 6 (Boosted) started Aug 18 2020 per GamesRadar/TheSixthAxis, matching S5 end. transformative_flag false is INFERENCE (incremental vs S3/S4). Reconnect from Fandom wiki summary only.",
+    "season_number": 5,
+    "season_name": "Fortune's Favor",
+    "start_date": "2020-05-12",
+    "end_date": "2020-08-18",
+    "duration_days": 98,
+    "new_legend_ids": [
+     "loba"
+    ],
+    "new_weapon_ids": [],
+    "new_map_ids": [],
+    "headline_changes": [
+     "Loba added as the new Legend (Jump Drive teleport tactical, loot-highlighting passive, Black Market ultimate)",
+     "Quests: first season-long PvE/PvP Quest, 'The Broken Ghost' (nine weekly Hunts, treasure packs, Weapon Charm rewards), ~9 weeks",
+     "Ranked Series 4: Kings Canyon first (from May 12), World's Edge from Jun 23 midseason split; format largely unchanged",
+     "Mirage reworked (decoy control, new ultimate) and Bloodhound buffed; Pathfinder grapple cooldown increased (15s -> 35s per GamesRadar patch summary; DISPUTED sourcing, see patch row)",
+     "Skullpiercer hop-up (headshot scale) for Longbow DMR and Wingman; Anvil Receiver vaulted; Mastiff moved to floor loot then spawn rate reduced May 27",
+     "Reconnect: players can rejoin a match after crash/disconnect (per Fandom wiki summary of the May 12 patch)",
+     "Hit-registration problems after launch: server hotfix ~May 14, patch May 20 (1.39), further fixes May 21",
+     "Lost Treasures event (Jun 23 - Jul 7): Crypto's Map Room takeover on Kings Canyon, Armed & Dangerous Evolved LTM, Mobile Respawn Beacon (event only, then to pubs/ranked), Mirage heirloom, balance pass on ~10 Legends (Lifeline, Octane, Wraith, Wattson, Revenant)"
+    ],
+    "meta_summary": "No retrieved pick-rate/win-rate statistics (UNAVAILABLE). Qualitative: outlets expected Loba to displace Pathfinder after his mobility nerf; Gamer Revolution ranked Loba first, then Bloodhound, Mirage, Caustic (opinion ranking, not a measured pick rate); GamesRadar said Wraith was widely considered the best Legend before the Lost Treasures pass. DotEsports reported the season's buffs/nerfs did not greatly equalise pick rates (single-source, snippet-level).",
+    "historical_significance": "Introduced seasonal Quests (a season-long PvE/story layer), Reconnect, and Mobile Respawn Beacons into regular loot. Incremental on core combat compared with S4, but it shipped the first full Legend balance pass (Lost Treasures) driven by Wraith dominance. Gameplay on a single map (no new map) - Olympus did not arrive until a later season.",
+    "transformative_flag": false,
+    "patchnotes_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/season-5-patch-notes/9461374"
+   }
+  ],
+  "patches": [
+   {
+    "row_id": "seasons-S03-S05-P-20191001-meltdown-launch",
+    "season_id": "S03",
+    "patch_id": "P-20191001-meltdown-launch",
+    "date": "2019-10-01",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/season-3-meltdown-patch-notes/9458756",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Official EA forum notes URL returned by search; individual numeric values are from third-party summaries of it (PC Gamer, Dexerto, WGTC, Mp1st) and the search tool's paraphrase, not read in full. CONFLICT: one summary attributed grapple speed -33%/zipline cooldown 90->120 to 'Octane'; Octane has no grapple or zipline so this is almost certainly Pathfinder (INFERENCE - needs checking against full notes). Version labelled 1.20 by Mp1st; wiki uses 3.x numbering. Gibraltar buff and R-99 nerf come from Dexerto/summary only. Console 1.20 vs wiki 3.0 numbering is a DISPUTED label, not a content conflict.",
+    "patch_name": "Season 3: Meltdown Patch Notes",
+    "version": "1.20 (console/mp1st); 3.0 (wiki numbering)",
+    "patch_type": "launch",
+    "event_id": null,
+    "affected_legends": [
+     "crypto",
+     "gibraltar",
+     "pathfinder"
+    ],
+    "affected_weapons": [
+     "charge-rifle",
+     "r-99",
+     "longbow-dmr",
+     "wingman"
+    ],
+    "affected_maps": [
+     "worlds-edge",
+     "kings-canyon"
+    ],
+    "affected_systems": [
+     "ranked",
+     "ultimate-accelerant",
+     "finishers",
+     "weapon-charms",
+     "map-playlist"
+    ],
+    "summary": "Season launch: Crypto and Charge Rifle added; World's Edge became the only map (Kings Canyon pulled, with Respawn saying it might return later in the season); Ranked Series 2 started with a ~1.5 tier soft reset; all Legends gained a finisher shield-recharge perk; Gibraltar dome healing speed buff; R-99 reduced; a DMR headshot-multiplier tweak (2.0 -> 2.15 per one summary); Ultimate Accelerant 20% -> 35% charge with spawn rate -40%; a grapple projectile speed -33% and zipline cooldown 90s -> 120s change (search summary labelled it Octane, but grapple/zipline are Pathfinder's - see evidence_note); mantle-during-tactical bug fixed.",
+    "developer_rationale": "Respawn stated weapon goals as improving longer-range fights and reducing the power of weapons that had been dominating (paraphrased from PC Gamer's reproduction of the notes).",
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Charge Rifle rapidly became the most complained-about weapon (see Oct 17/25 patches); World's Edge became the competitive/ranked map."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20191015-fight-or-fright-event",
+    "season_id": "S03",
+    "patch_id": "P-20191015-fight-or-fright-event",
+    "date": "2019-10-15",
+    "game_mode": "ltm",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://ea.com/games/apex-legends/news/fight-or-fright-collection-event",
+    "source_tier": 3,
+    "verification_status": "CORROBORATED",
+    "evidence_note": "Start Oct 15 2019 corroborated by EA collection-event page (as summarised) and Game*Spark (2019-10-08); end Nov 5 from the EA page summary only. EA URL path returned for the event page was served under a different game section, so the summary's attribution is weakly attributed (CORROBORATED not OFFICIAL_CONFIRMED). Patch notes/version UNAVAILABLE.",
+    "patch_name": "Fight or Fright Collection Event",
+    "version": null,
+    "patch_type": "event",
+    "event_id": "fight-or-fright-2019",
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [
+     "kings-canyon"
+    ],
+    "affected_systems": [
+     "event",
+     "cosmetics"
+    ],
+    "summary": "Halloween-style collection event: 24 limited-time cosmetics; a twilight/'creepy' Kings Canyon appeared as an event map, giving the map a cameo during a season where it was otherwise off the playlist. Patch-level gameplay details not retrieved.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Event-only Kings Canyon cameo; no retrieved gameplay balance data."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20191017-first-ring-fix-charge-rifle-tweak",
+    "season_id": "S03",
+    "patch_id": "P-20191017-first-ring-fix-charge-rifle-tweak",
+    "date": "2019-10-17",
+    "game_mode": "br_any",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://www.dexerto.com/apex-legends/apex-legends-oct-17-patch-notes-charge-rifle-nerf-circle-changes-1153473",
+    "source_tier": 9,
+    "verification_status": "CORROBORATED",
+    "evidence_note": "Ring fix from wiki patch list (Fandom/wiki.gg Season 3 pages) and Dexerto headline; Charge Rifle mag change from GamesRadar/GamingBolt summaries. DISPUTED detail: sources differ on which patch cut which magazine amount (see Oct 25 row).",
+    "patch_name": "October 17 server patch",
+    "version": null,
+    "patch_type": "server_side",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [
+     "charge-rifle"
+    ],
+    "affected_maps": [],
+    "affected_systems": [
+     "ring",
+     "weapon-balance"
+    ],
+    "summary": "Small server-side patch: fixed the first ring not starting in the correct spot; Charge Rifle tweaked a little (reported as magazine capacity reduced by one shot).",
+    "developer_rationale": "Respawn said it was acting on community feedback that the Charge Rifle was too powerful (reported by Dexerto/GameSpot).",
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Only a partial nerf; a larger one followed Oct 25."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20191025-charge-rifle-nerf",
+    "season_id": "S03",
+    "patch_id": "P-20191025-charge-rifle-nerf",
+    "date": "2019-10-25",
+    "game_mode": "br_any",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://www.pcgamer.com/apex-legends-big-charge-rifle-nerf-is-now-live/",
+    "source_tier": 9,
+    "verification_status": "DISPUTED",
+    "evidence_note": "Sources conflict: Oct 25 vs Oct 26 (Automaton, JST) vs Oct 28 (GamingBolt article date); Oct 17 summary says default mag 9 ammo (3 shots) while Oct 25 summary says base 12 (4 shots) - the numbers cannot both be a nerf on one timeline, so exact magazine values are unresolved. Also pcgamer/gamespot/oneesports/digitaltrends/wegotthiscovered carried the story.",
+    "patch_name": "Charge Rifle major nerf (server patch)",
+    "version": null,
+    "patch_type": "server_side",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [
+     "charge-rifle"
+    ],
+    "affected_maps": [],
+    "affected_systems": [
+     "weapon-balance",
+     "attachments"
+    ],
+    "summary": "Charge Rifle can no longer take extended energy magazines, base magazine shrunk (reported as 12 energy ammo = 4 shots), fire rate reduced (Automaton: 1.1 -> 0.95 shots/s) and damage falloff added past ~150m.",
+    "developer_rationale": "Weapon had been near-universally criticised as too strong at launch; Respawn had publicly flagged a nerf was coming (GameSpot).",
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Brought the rifle in line; it became a more niche long-range pick."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20191105-patch-3-1-duos-ltm",
+    "season_id": "S03",
+    "patch_id": "P-20191105-patch-3-1-duos-ltm",
+    "date": "2019-11-05",
+    "game_mode": "br_duos",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/3-1-patch-notes/9459568",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Official EA forum 3.1 notes retrieved via search. The Nov 5 date and the Duos Nov 5-19 window come from wiki.gg/Fandom patch list and a forum thread (third party): date linkage between the 3.1 post and Nov 5 is INFERENCE. Wiki text said Duos was added 'for the first time' as an LTM, but EA's April 2020 notes say Duos had been an LTM 'a few times' - minor DISPUTED wording.",
+    "patch_name": "3.1 Patch Notes (Duos limited-time mode)",
+    "version": "3.1",
+    "patch_type": "mode",
+    "event_id": "duos-ltm-nov-2019",
+    "affected_legends": [
+     "lifeline",
+     "crypto"
+    ],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "firing-range",
+     "legend-tokens",
+     "ranked-abandon-penalty",
+     "mode"
+    ],
+    "summary": "Quality-of-life patch: firing range access, Legend Token daily challenge reroll, ranked abandon-penalty adjustment after banner-card timing, assorted bug fixes (Lifeline drone not healing Crypto while in drone, EMP hitting dropped armor, lava issue). Duos returned as a limited-time mode Nov 5-19.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Popular LTM; Duos later made permanent in April 2020 (4.2)."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20191122-peacekeeper-rechamber",
+    "season_id": "S03",
+    "patch_id": "P-20191122-peacekeeper-rechamber",
+    "date": "2019-11-22",
+    "game_mode": "br_any",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://apexlegends.wiki.gg/wiki/Season_3",
+    "source_tier": 8,
+    "verification_status": "THIRD_PARTY",
+    "evidence_note": "Listed in wiki Season 3 patch list as retrieved via search snippet; numeric values from the snippet only. Exact wiki sub-page not retrieved.",
+    "patch_name": "Peacekeeper rechamber time increase",
+    "version": null,
+    "patch_type": "hotfix",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [
+     "peacekeeper"
+    ],
+    "affected_maps": [],
+    "affected_systems": [
+     "weapon-balance"
+    ],
+    "summary": "Peacekeeper rechamber time increased from 1.1 s to 1.2 s.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Small nerf to the shotgun."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20191203-patch-3-2",
+    "season_id": "S03",
+    "patch_id": "P-20191203-patch-3-2",
+    "date": "2019-12-03",
+    "game_mode": "br_any",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://apexlegends.wiki.gg/wiki/December_03,_2019_Patch",
+    "source_tier": 8,
+    "verification_status": "THIRD_PARTY",
+    "evidence_note": "Wiki.gg page returned in search; contents from its snippet/summary. Event-prep content is wiki attribution; sorts of 'progression update' details not retrieved.",
+    "patch_name": "December 03, 2019 Patch (3.2)",
+    "version": "3.2",
+    "patch_type": "event",
+    "event_id": "holo-day-bash-2019",
+    "affected_legends": [
+     "lifeline"
+    ],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "revive",
+     "bug-fix",
+     "event-prep"
+    ],
+    "summary": "Bug-fix patch that fixed rare cases where a player could not revive a teammate while outside the ring, added an inspect animation for Lifeline's Shock Sticks, and prepared the Holo-Day Bash event/Winter Express content and a progression update.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Fixed an annoying revive bug before the holiday event."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20191205-peacekeeper-projectile-width",
+    "season_id": "S03",
+    "patch_id": "P-20191205-peacekeeper-projectile-width",
+    "date": "2019-12-05",
+    "game_mode": "br_any",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://apexlegends.wiki.gg/wiki/Season_3",
+    "source_tier": 8,
+    "verification_status": "THIRD_PARTY",
+    "evidence_note": "From wiki Season 3 patch list snippet only; numeric change UNAVAILABLE.",
+    "patch_name": "Peacekeeper projectile width reduction",
+    "version": null,
+    "patch_type": "hotfix",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [
+     "peacekeeper"
+    ],
+    "affected_maps": [],
+    "affected_systems": [
+     "weapon-balance",
+     "hitreg"
+    ],
+    "summary": "Peacekeeper projectile width reduced (value not retrieved).",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Further small Peacekeeper nerf."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20191212-holo-day-bash-event",
+    "season_id": "S03",
+    "patch_id": "P-20191212-holo-day-bash-event",
+    "date": "2019-12-12",
+    "game_mode": "ltm",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://www.ea.com/games/apex-legends/news/mirages-holoday-bash-event",
+    "source_tier": 3,
+    "verification_status": "CORROBORATED",
+    "evidence_note": "EA event page returned by search; PC Gamer/TechRaptor/wiki.gg corroborate dates (Dec 12 - Jan 7) and Winter Express. Wiki mislabels some entry as 'Mirage Voyage' (ignored).",
+    "patch_name": "Mirage's Holo-Day Bash Collection Event",
+    "version": null,
+    "patch_type": "event",
+    "event_id": "holo-day-bash-2019",
+    "affected_legends": [
+     "mirage",
+     "pathfinder"
+    ],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "event",
+     "cosmetics",
+     "heirloom"
+    ],
+    "summary": "Event Dec 12 2019 - Jan 7 2020: 24 collectable cosmetics, the Winter Express three-team point-capture mode (3 teams of 3, non-BR), event challenges, and the Pathfinder heirloom set unlocked by completing the collection.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Introduced Winter Express; heirloom awarded purely for collection completion."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20200114-grand-soiree-arcade",
+    "season_id": "S03",
+    "patch_id": "P-20200114-grand-soiree-arcade",
+    "date": "2020-01-14",
+    "game_mode": "ltm",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/grand-soir%C3%A9e-patch-notes/9460557",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Official forum URL returned; changes from AltChar/GameSpot/MP1st/wiki summaries. Version label DISPUTED: wiki 3.3 vs Mp1st/GameRevolution update 1.26. Exact Gibraltar/Wraith numbers UNAVAILABLE. Event dates Jan 14-28 from EA event page and GodisaGeek.",
+    "patch_name": "Grand Soiree Arcade Patch Notes",
+    "version": "3.3 (wiki) / 1.26 (console)",
+    "patch_type": "event",
+    "event_id": "grand-soiree-arcade-2020",
+    "affected_legends": [
+     "gibraltar",
+     "wraith"
+    ],
+    "affected_weapons": [],
+    "affected_maps": [
+     "kings-canyon"
+    ],
+    "affected_systems": [
+     "event",
+     "attachments",
+     "energy-magazines"
+    ],
+    "summary": "Event Jan 14-28 2020 with seven rotating 2-day limited-time modes (Gold Rush Duos, LIVE.DIE.LIVE, Third-Person, Always Be Closing, Armed and Dangerous, Kings Canyon After Dark, DUMMIE's Big Day). Balance: Gibraltar buffed, Wraith nerfed, extended energy magazines dropped, bug fixes; direct purchase shop with Art Deco cosmetics.",
+    "developer_rationale": "Respawn said removing extended energy magazines would make more sense once Season 4 arrived (reported). A Season 4 coverage line says it went live earlier than planned by mistake - sources not fully consistent.",
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Teaser of the sniper/energy-ammo changes that arrived with Season 4."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20200204-assimilation-launch",
+    "season_id": "S04",
+    "patch_id": "P-20200204-assimilation-launch",
+    "date": "2020-02-04",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/season-4-assimilation-patch-notes/9460998",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Official EA forum notes URL returned; ranked items and Revenant/Bloodhound/World's Edge from official-page-sourced search summary; weapon-specific numbers and Gibraltar change not retrievable (GameSpot said Gibraltar and Crypto buffed, Twinfinite's pre-release piece said Gibraltar nerfed) -> Gibraltar change DISPUTED. Pathfinder had no specific S4 change retrieved. Energy-mag removal arrived earlier on Jan 14 (see S03 row).",
+    "patch_name": "Season 4: Assimilation Patch Notes",
+    "version": "4.0 (wiki) / 1.27 (console)",
+    "patch_type": "launch",
+    "event_id": null,
+    "affected_legends": [
+     "revenant",
+     "bloodhound",
+     "crypto",
+     "gibraltar",
+     "wraith",
+     "wattson",
+     "pathfinder",
+     "lifeline"
+    ],
+    "affected_weapons": [
+     "sentinel",
+     "havoc",
+     "charge-rifle",
+     "r-301",
+     "flatline"
+    ],
+    "affected_maps": [
+     "worlds-edge",
+     "kings-canyon"
+    ],
+    "affected_systems": [
+     "ranked",
+     "ammo-sniper",
+     "damage-taken",
+     "assist-window",
+     "dive-trails",
+     "maps"
+    ],
+    "summary": "Season launch: Revenant and Sentinel added; sniper ammo introduced (10 rounds per pickup); sniper-class weapons shifted/rebalanced; many iron sights recentered; Havoc, Charge Rifle, R-301 and others adjusted; Bloodhound Beast of the Hunt +5 s on knockdown; Crypto EMP stops destroying friendly Gibraltar shields; Wraith Void+Rift combined speed no longer stacks; Low Profile Legends (Wraith, Pathfinder, Lifeline, Wattson, Revenant) take +5% damage per GameSpot; World's Edge reworked (Planet Harvester, Fragment East/West); Ranked Series 3 begins with two ~6-week splits, Master tier, Predator top 500 per platform; assist window 5 -> 7.5 s; dive trails seasonal.",
+    "developer_rationale": "Respawn aimed to build a deeper, more balanced long-range meta (paraphrased from the notes).",
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Sniper-class and long-range play promoted; Revenant underperformed (see Apr 7)."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20200219-s4-stability-patch",
+    "season_id": "S04",
+    "patch_id": "P-20200219-s4-stability-patch",
+    "date": "2020-02-19",
+    "game_mode": "br_any",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://www.psu.com/news/apex-legends-update-1-28-patch-notes-revealed/",
+    "source_tier": 9,
+    "verification_status": "DISPUTED",
+    "evidence_note": "Date conflict: wiki lists Feb 19 2020; PSU/Game Revolution describe 1.28 notes arriving 'the day after' the season launch (which would be Feb 5). Both retained as a single row with DISPUTED status; no official URL retrieved.",
+    "patch_name": "February 19, 2020 Patch (1.28 stability)",
+    "version": "1.28 (console)",
+    "patch_type": "hotfix",
+    "event_id": null,
+    "affected_legends": [
+     "mirage",
+     "gibraltar"
+    ],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "crashes",
+     "movement"
+    ],
+    "summary": "Stability update with no content: fixes for PS4 crashes, GPU hangs, a Mirage ability crash, Xbox One crashes on Gibraltar Epic skins, and a slow-movement-after-revive bug.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Technical cleanup after Season 4 launch."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20200303-system-override",
+    "season_id": "S04",
+    "patch_id": "P-20200303-system-override",
+    "date": "2020-03-03",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/system-override-collection-event-patch-notes/9461095",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Official forum URL and ea.com system-override-patch-notes returned; numeric values from wiki.gg March_03,_2020_Patch snippet and TechRaptor. Date DISPUTED between Mar 2 (one source) and Mar 3 (wiki/most). Bloodhound scan distance change magnitude UNAVAILABLE.",
+    "patch_name": "System Override Collection Event Patch Notes",
+    "version": "4.1 (wiki) / 1.31 (console)",
+    "patch_type": "event",
+    "event_id": "system-override-2020",
+    "affected_legends": [
+     "bloodhound",
+     "gibraltar"
+    ],
+    "affected_weapons": [],
+    "affected_maps": [
+     "worlds-edge"
+    ],
+    "affected_systems": [
+     "evo-shield",
+     "inventory",
+     "event"
+    ],
+    "summary": "System Override event Mar 3-17: Evo Shield introduced (first exclusive to Deja Loot, later in Play Apex/Ranked/LTMs); base inventory raised from 8 to 10 slots; Gibraltar Gun Shield health reduced 75 -> 50; Bloodhound scan distance changed; other Legend and weapon tweaks.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Evo Shield progression became a lasting game system."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20200320-kings-canyon-practice-weekend",
+    "season_id": "S04",
+    "patch_id": "P-20200320-kings-canyon-practice-weekend",
+    "date": "2020-03-20",
+    "game_mode": "br_any",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://www.gamespot.com/articles/apex-legends-kings-canyon-is-back-again-again/1100-6474979/",
+    "source_tier": 9,
+    "verification_status": "THIRD_PARTY",
+    "evidence_note": "GameSpot/GamesRadar/PCGamer snippets (pre-split coverage); dates from one search summary. Some sources said the map also came back for limited time through Feb 24 2020 - unverified.",
+    "patch_name": "Kings Canyon practice weekend (Season 2 version)",
+    "version": null,
+    "patch_type": "mode",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [
+     "kings-canyon"
+    ],
+    "affected_systems": [
+     "map-rotation",
+     "ranked-prep"
+    ],
+    "summary": "Kings Canyon (Season 2 version) returned to public play Mar 20-23 as practice before ranked split 2 moved there.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Gave players a warm-up before the ranked map switch."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20200324-ranked-split-2-kings-canyon",
+    "season_id": "S04",
+    "patch_id": "P-20200324-ranked-split-2-kings-canyon",
+    "date": "2020-03-24",
+    "game_mode": "ranked_br",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://ea.com/games/apex-legends/news/ranked-series-3-details",
+    "source_tier": 1,
+    "verification_status": "THIRD_PARTY",
+    "evidence_note": "EA ranked-series-3 post returned but the Mar 24 - May 5 dates were stated by GameSpot/DotEsports pre-launch coverage (sources THIRD_PARTY); verification downgraded accordingly. Public-playlist side: Apr 7 notes say ranked stayed on Kings Canyon.",
+    "patch_name": "Ranked Series 3 Split 2 on Kings Canyon",
+    "version": null,
+    "patch_type": "ranked",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [
+     "kings-canyon"
+    ],
+    "affected_systems": [
+     "ranked",
+     "map-rotation"
+    ],
+    "summary": "Ranked Series 3 split 2 moved to the Season 2 version of Kings Canyon from Mar 24 until May 5, with a soft reset between splits.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "GamesRadar called Kings Canyon a poor fit for competitive play (opinion)."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20200407-old-ways",
+    "season_id": "S04",
+    "patch_id": "P-20200407-old-ways",
+    "date": "2020-04-07",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/the-old-ways-event-patch-notes/9461213",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Official forum + ea.com old-ways-patch-notes URLs returned; values from GameSpot/Comicbook/wiki snippets. DISPUTED: sources conflict on Low Profile: wiki lists limb shots on Low Profile Legends equalised with body shots and 'Removed Low Profile' while EA Legacy-update notes attribute Wraith/Lifeline/Wattson Low Profile removal later - treat only Revenant's removal as confirmed here. Silence '10s to 20s' ambiguous extraction.",
+    "patch_name": "The Old Ways Event Patch Notes",
+    "version": "4.2 (wiki) / 1.33 (console)",
+    "patch_type": "event",
+    "event_id": "old-ways-2020",
+    "affected_legends": [
+     "revenant",
+     "lifeline"
+    ],
+    "affected_weapons": [
+     "g7-scout"
+    ],
+    "affected_maps": [
+     "kings-canyon",
+     "worlds-edge"
+    ],
+    "affected_systems": [
+     "duos",
+     "map-rotation",
+     "low-profile",
+     "ring",
+     "event"
+    ],
+    "summary": "Old Ways event Apr 7-21 (Bloodhound lore): Duos became permanent beside Trios; permanent map rotation between World's Edge and Kings Canyon (Season 2 version and After Dark); Revenant buffed (Low Profile removed, Silence duration up - source text '10s to 20s' unclear, Silence also disables Gibraltar's Gun Shield); Lifeline improved; G7 Scout headshot scale 2.0 -> 1.75 and leg-shot scale reduced; fix for rings ending in bad locations.",
+    "developer_rationale": "Respawn said the Revenant changes aimed to raise him toward parity with other Legends (reported by GameSpot).",
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Permanent Duos and Kings Canyon rotation reshaped queue choices."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20200421-wiki-listed-patch",
+    "season_id": "S04",
+    "patch_id": "P-20200421-wiki-listed-patch",
+    "date": "2020-04-21",
+    "game_mode": "br_any",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://apexlegends.wiki.gg/wiki/Season_4",
+    "source_tier": 8,
+    "verification_status": "UNAVAILABLE",
+    "evidence_note": "Only the date was seen in a search snippet; no details found (UNAVAILABLE). Do not infer content; note the Old Ways event ended Apr 21.",
+    "patch_name": "April 21, 2020 patch (listed on wiki Season 4 page)",
+    "version": null,
+    "patch_type": "other",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [],
+    "summary": "Patch date appears on the wiki Season 4 patch list; contents not retrieved.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Unknown."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20200430-wiki-listed-patch",
+    "season_id": "S04",
+    "patch_id": "P-20200430-wiki-listed-patch",
+    "date": "2020-04-30",
+    "game_mode": "br_any",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://apexlegends.wiki.gg/wiki/Season_4",
+    "source_tier": 8,
+    "verification_status": "UNAVAILABLE",
+    "evidence_note": "Only the date was seen in a search snippet; no details found (UNAVAILABLE).",
+    "patch_name": "April 30, 2020 patch (listed on wiki Season 4 page)",
+    "version": null,
+    "patch_type": "other",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [],
+    "summary": "Patch date appears on the wiki Season 4 patch list; contents not retrieved.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Unknown."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20200512-fortunes-favor-launch",
+    "season_id": "S05",
+    "patch_id": "P-20200512-fortunes-favor-launch",
+    "date": "2020-05-12",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/season-5-patch-notes/9461374",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Official forum and ea.com URLs returned (page body not retrieved in full). Items from GameSpot/GamesRadar/Newsweek/PCGamesN/Fandom wiki summaries. Pathfinder 15->35 s from GamesRadar page that covers multiple patches - flagged DISPUTED for patch attribution but corroborated by Loba coverage referring to a Pathfinder mobility nerf. 'Revenant Shadow-form health bar' from Gfinity single source. Reconnect from Fandom wiki. 1.37 from Newsweek.",
+    "patch_name": "Season 5 Patch Notes (Fortune's Favor)",
+    "version": "5.0 (wiki) / 1.37 (console)",
+    "patch_type": "launch",
+    "event_id": null,
+    "affected_legends": [
+     "loba",
+     "mirage",
+     "bloodhound",
+     "pathfinder",
+     "revenant"
+    ],
+    "affected_weapons": [
+     "longbow-dmr",
+     "wingman",
+     "mastiff",
+     "anvil-receiver",
+     "hemlok"
+    ],
+    "affected_maps": [
+     "kings-canyon",
+     "worlds-edge"
+    ],
+    "affected_systems": [
+     "quests",
+     "reconnect",
+     "ranked",
+     "hop-ups",
+     "dialogue"
+    ],
+    "summary": "Season launch: Loba added; Quests (The Broken Ghost) introduced; Reconnect lets players rejoin after a crash; Ranked Series 4 starts on Kings Canyon; Mirage reworked (controllable decoys, new ultimate) and Bloodhound buffed; Pathfinder grapple cooldown increased 15 -> 35 s; new Skullpiercer hop-up for Longbow DMR and Wingman; Anvil Receiver vaulted; Mastiff placed in floor loot with a nerf; Legends have pair-specific dialogue; Revenant gained a health bar for Shadow form.",
+    "developer_rationale": "Wiki-reported rationale for the Pathfinder change: repeated grapples in a fight muddied combat legibility and were too strong.",
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Loba arrived into a meta where Pathfinder was weakened; launch was marred by hit-registration bugs (see May 14/20)."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20200514-hit-reg-server-hotfix",
+    "season_id": "S05",
+    "patch_id": "P-20200514-hit-reg-server-hotfix",
+    "date": "2020-05-14",
+    "game_mode": "br_any",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://www.gamespot.com/articles/new-apex-legends-update-fixes-hit-registration-iss/1100-6477587/",
+    "source_tier": 9,
+    "verification_status": "ESTIMATE",
+    "evidence_note": "Date 'around May 14' from a search summary of GameSpot/Comicbook coverage - approximate (ESTIMATE).",
+    "patch_name": "Hit registration server-side hotfix",
+    "version": null,
+    "patch_type": "server_side",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "hitreg",
+     "netcode"
+    ],
+    "summary": "Server-side patch for all platforms to address hit-registration problems introduced around Season 5 launch; did not fully resolve the issue.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Players kept reporting problems."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20200520-patch-1-39-hit-reg",
+    "season_id": "S05",
+    "patch_id": "P-20200520-patch-1-39-hit-reg",
+    "date": "2020-05-20",
+    "game_mode": "br_any",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://dexerto.com/apex-legends/respawn-fix-apex-legends-hit-registration-bug-may-20-patch-1368975",
+    "source_tier": 9,
+    "verification_status": "CORROBORATED",
+    "evidence_note": "Dexerto, MP1st (update 1.39 May 20) and GameSpot (final fixes) agree; no official URL retrieved.",
+    "patch_name": "Update 1.39 / May 20 hit-reg patch",
+    "version": "1.39 (console)",
+    "patch_type": "hotfix",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "hitreg",
+     "netcode"
+    ],
+    "summary": "Update targeting the root cause of the hit-registration bug; Respawn said on ~May 21 that the remaining issues had been addressed.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Resolved the worst of the launch-window hit-reg complaints."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20200527-mastiff-spawn-rate",
+    "season_id": "S05",
+    "patch_id": "P-20200527-mastiff-spawn-rate",
+    "date": "2020-05-27",
+    "game_mode": "br_any",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://mp1st.com/news/apex-legends-update-today-may-27-tones-down-mastiff-spawn-rates",
+    "source_tier": 9,
+    "verification_status": "THIRD_PARTY",
+    "evidence_note": "Single MP1st source; Gibraltar change magnitude UNAVAILABLE.",
+    "patch_name": "May 27 server patch (Mastiff spawn rates)",
+    "version": null,
+    "patch_type": "server_side",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [
+     "mastiff"
+    ],
+    "affected_maps": [],
+    "affected_systems": [
+     "loot-spawns"
+    ],
+    "summary": "Server patch that lowered Mastiff spawn rates; also touched Gibraltar (details not retrieved).",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Mastiff presence reduced after its move into floor loot."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20200623-lost-treasures",
+    "season_id": "S05",
+    "patch_id": "P-20200623-lost-treasures",
+    "date": "2020-06-23",
+    "game_mode": "ltm",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/lost-treasures-patch-notes/9461841",
+    "source_tier": 2,
+    "verification_status": "OFFICIAL_CONFIRMED",
+    "evidence_note": "Official forum + ea.com lost-treasures-patch-notes URLs returned; details from GameSpot/GamesRadar/PC Gamer/Twinfinite/dbltap summaries - magnitudes UNAVAILABLE. Two summaries attributed a 'death totem range' removal to Bloodhound and to Wattson; Death Totem is Revenant's ability, so these were mis-attributions and are excluded (INFERENCE). Event times: 8 AM PDT vs 20:00 UK noted by different sources.",
+    "patch_name": "Lost Treasures Patch Notes / Collection Event",
+    "version": null,
+    "patch_type": "event",
+    "event_id": "lost-treasures-2020",
+    "affected_legends": [
+     "wraith",
+     "octane",
+     "wattson",
+     "lifeline",
+     "revenant"
+    ],
+    "affected_weapons": [
+     "havoc",
+     "sentinel"
+    ],
+    "affected_maps": [
+     "kings-canyon"
+    ],
+    "affected_systems": [
+     "balance",
+     "ziplines",
+     "event",
+     "respawn-beacon",
+     "town-takeover"
+    ],
+    "summary": "Midseason event/patch Jun 23 - Jul 7: ten Legends adjusted (largest on Wraith, Octane, Wattson; Lifeline passive reworked (Combat Revive in place of Combat Medic per one summary; double-revive per GamesRadar; fast-heal passive removed per PC Gamer); Wattson pylons weakened; Revenant buffed (Shadow-form health bar); Octane jump pad bug fixes); zipline re-grab cooldown; Havoc and Sentinel tweaks; Armed & Dangerous Evolved LTM with Mobile Respawn Beacons (later in regular loot); Crypto's Map Room takeover (event-only); 24-item collection unlocks Mirage heirloom.",
+    "developer_rationale": "Reported intent: Wattson pylon nerfs were meant to create openings for enemies to breach Wattson positions; Lifeline changes pushed her into a more support-focused role (paraphrased from GameSpot/PC Gamer).",
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Wraith, widely seen as best Legend, was the focus; Lifeline/Octane became more viable."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20200623-ranked-split-2-worlds-edge",
+    "season_id": "S05",
+    "patch_id": "P-20200623-ranked-split-2-worlds-edge",
+    "date": "2020-06-23",
+    "game_mode": "ranked_br",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://ea.com/games/apex-legends/news/ranked-series-4-details",
+    "source_tier": 1,
+    "verification_status": "THIRD_PARTY",
+    "evidence_note": "Date from GGRecon summary; EA's ranked-series-4 page (retrieved as URL) states the map change plan but the specific Jun 23 date is third party. 'Olympus ranked in S5' claims in a prompt are false - Olympus is a later season.",
+    "patch_name": "Ranked Series 4 Split 2: World's Edge",
+    "version": null,
+    "patch_type": "ranked",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [
+     "worlds-edge",
+     "kings-canyon"
+    ],
+    "affected_systems": [
+     "ranked",
+     "map-rotation"
+    ],
+    "summary": "Ranked Series 4 moved from Kings Canyon to the larger World's Edge as of Jun 23 with a soft reset.",
+    "developer_rationale": "EA said maps would change around the midpoint of the series, as in the previous season.",
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Ranked played on both maps within the same season for the second season running."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20200707-mrb-all-modes-fixes",
+    "season_id": "S05",
+    "patch_id": "P-20200707-mrb-all-modes-fixes",
+    "date": "2020-07-07",
+    "game_mode": "all",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://gfinityesports.com/article/apex-legends-season-5-patch-notes-fix-loba-mobile-respawn-beacon",
+    "source_tier": 9,
+    "verification_status": "CORROBORATED",
+    "evidence_note": "Gfinity cites the @PlayApex tweet of Jul 7 2020; Lost Treasures coverage agrees MRB joins pubs and ranked after the event.",
+    "patch_name": "July 7 fix updates (Mobile Respawn Beacon to all modes)",
+    "version": null,
+    "patch_type": "hotfix",
+    "event_id": null,
+    "affected_legends": [
+     "loba"
+    ],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "respawn-beacon",
+     "bug-fix"
+    ],
+    "summary": "Respawn shipped two small fix updates; Mobile Respawn Beacons made available in all modes (post-event); fixes announced via @PlayApex.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "MRB entered the regular loot pool."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20200713-loba-wraith-fix",
+    "season_id": "S05",
+    "patch_id": "P-20200713-loba-wraith-fix",
+    "date": "2020-07-13",
+    "game_mode": "br_any",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://dexerto.com/apex-legends/apex-legends-update-patch-notes-loba-bracelet-wraith-hit-reg-fix-1870621",
+    "source_tier": 9,
+    "verification_status": "DISPUTED",
+    "evidence_note": "Dexerto dates it July 13; GameRevolution lists a 'July 16 client update'. Two rows kept (this and P-20200716).",
+    "patch_name": "July 13 server patch: Loba bracelet and Wraith damage fix",
+    "version": null,
+    "patch_type": "server_side",
+    "event_id": null,
+    "affected_legends": [
+     "loba",
+     "wraith"
+    ],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [
+     "bug-fix",
+     "hitreg"
+    ],
+    "summary": "Fixed Loba's tactical bracelet failing without reason and an issue where Wraith took no damage while using abilities.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Closed a gameplay-affecting hit-reg exploit-like bug."
+   },
+   {
+    "row_id": "seasons-S03-S05-P-20200716-client-update",
+    "season_id": "S05",
+    "patch_id": "P-20200716-client-update",
+    "date": "2020-07-16",
+    "game_mode": "br_any",
+    "platform": "all",
+    "region": "global",
+    "source_url": "https://www.gamerevolution.com/guides/653156-apex-legends-patch-notes-july-16-update",
+    "source_tier": 9,
+    "verification_status": "DISPUTED",
+    "evidence_note": "See P-20200713-loba-wraith-fix; contents UNAVAILABLE.",
+    "patch_name": "July 16 client update",
+    "version": null,
+    "patch_type": "other",
+    "event_id": null,
+    "affected_legends": [],
+    "affected_weapons": [],
+    "affected_maps": [],
+    "affected_systems": [],
+    "summary": "Client update listed by GameRevolution on Jul 16 2020; relationship to the July 13 server patch unclear.",
+    "developer_rationale": null,
+    "announced_or_live": "live_confirmed",
+    "immediate_impact_note": "Unknown."
+   }
+  ]
+ }
+}

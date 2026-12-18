@@ -1,0 +1,559 @@
+[
+ {
+  "row_id": "gapfill2-equipment-survival-equ-010",
+  "dataset": "equipment",
+  "claim": {
+   "season_id": "S06",
+   "date": "2020-08-18",
+   "equipment_id": "crafting-materials",
+   "name": "Crafting Materials",
+   "type": "crafting",
+   "introduced_season_id": "S06",
+   "description": "Gained from supply bins (5 per bin per one guide) and Materials Harvesters (25 to every squad member per one guide); spent at Replicators.",
+   "current_status": "current_but_reworked_S20"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://ea.com/games/apex-legends/news/season-6-crafting"
+ },
+ {
+  "row_id": "equipment-attachments-hopups-eq-020",
+  "dataset": "equipment",
+  "claim": {
+   "equipment_id": "hopup-turbocharger",
+   "name": "Turbocharger",
+   "type": "hop_up",
+   "introduced_season_id": "S00",
+   "description": "Reduces spin-up time; a retrieved summary (Apex Legends Wiki) lists it on the Devotion LMG and HAVOC Rifle.",
+   "current_status": "in_pool_per_wiki_unconfirmed",
+   "season_id": "S00",
+   "date": "2019-02-20"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.fandom.com/wiki/Hop-Up"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-013",
+  "dataset": "equipment",
+  "claim": {
+   "season_id": "S30",
+   "date": "2026-08-03",
+   "equipment_id": "gold-backpack",
+   "name": "Gold Backpack",
+   "type": "backpack",
+   "removed_season_id": "S30",
+   "description": "Level-4 backpack with a passive; Guardian Angel moved off it in S14 (disputed); removed from loot pool in S30 Marked notes.",
+   "current_status": "removed_from_loot_pool_S30"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/apex-legends/news/marked-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-005",
+  "dataset": "equipment",
+  "claim": {
+   "season_id": "S20",
+   "date": "2024-02-13",
+   "equipment_id": "evo-cache",
+   "name": "Evo Cache",
+   "type": "survival",
+   "introduced_season_id": "S20",
+   "description": "Rare loot item containing raw Evo that awards a full level when collected (per GameSpot).",
+   "current_status": "current"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://gamespot.com/articles/apex-legends-all-legend-upgrades-and-shield-cores-explained/1100-6521025/"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-012",
+  "dataset": "equipment",
+  "claim": {
+   "season_id": "S05",
+   "date": "2020-07-07",
+   "equipment_id": "mobile-respawn-beacon",
+   "name": "Mobile Respawn Beacon",
+   "type": "survival",
+   "introduced_season_id": "S05",
+   "description": "Deployable respawn beacon item. Debuted as a limited-time-event item (Lost Treasures vs Armed and Dangerous Evolved - sources differ), added to all standard modes July 2020.",
+   "current_status": "current"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://comicbook.com/gaming/news/apex-legends-respawn-feature-now-in-every-game-mode"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-007",
+  "dataset": "equipment",
+  "claim": {
+   "season_id": "S24",
+   "date": "2025-02-11",
+   "equipment_id": "helmet",
+   "name": "Helmet",
+   "type": "helmet",
+   "introduced_season_id": "S00",
+   "description": "S24: white/blue/purple helmets removed and headshot damage reduction from helmets removed (EA notes via summary; existing OFFICIAL row); Mythic Armor Upgrade Helmet remains.",
+   "current_status": "reworked_S24"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/takeover-patch-notes"
+ },
+ {
+  "row_id": "equipment-attachments-hopups-eq-022",
+  "dataset": "equipment",
+  "claim": {
+   "equipment_id": "hopup-skullpiercer-rifling",
+   "name": "Skullpiercer Rifling",
+   "type": "hop_up",
+   "introduced_season_id": "S01",
+   "removed_season_id": "S21",
+   "returned_season_id": "S14",
+   "description": "Raises headshot damage; summary states valid for Longbow DMR and Wingman (citing an EA forum thread).",
+   "current_status": "unknown",
+   "season_id": "S21",
+   "date": "2024-05-07"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://forums.ea.com/discussions/apex-legends-general-discussion-en/every-attachment-explained/5438679"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-004",
+  "dataset": "equipment",
+  "claim": {
+   "season_id": "S20",
+   "date": "2024-02-13",
+   "equipment_id": "evo-harvester",
+   "name": "Evo Harvester",
+   "type": "survival",
+   "introduced_season_id": "S20",
+   "description": "Map object granting Evo to the whole team.",
+   "current_status": "current"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://gamespot.com/articles/apex-legends-all-legend-upgrades-and-shield-cores-explained/1100-6521025/"
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-eq-003",
+  "dataset": "equipment",
+  "claim": {
+   "season_id": "S15",
+   "equipment_id": "hopup-anvil-receiver",
+   "name": "Anvil Receiver",
+   "type": "hop_up",
+   "introduced_season_id": "S03",
+   "removed_season_id": "S10",
+   "returned_season_id": "S15",
+   "description": "Hop-up for R-301 and Flatline (charged-shot damage focus); introduced S3, had removal/return cycles, vaulted at Emergence, returned S15.",
+   "current_status": "returned_s15_current_unverified"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://progameguides.com/apex-legends/anvil-receiver-returns-for-r-301-and-flatline-in-season-15-of-apex-legends/"
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-eq-005",
+  "dataset": "equipment",
+  "claim": {
+   "season_id": "S09",
+   "date": "2021-05-04",
+   "equipment_id": "hopup-deadeyes-tempo",
+   "name": "Deadeye's Tempo",
+   "type": "hop_up",
+   "introduced_season_id": "S09",
+   "description": "Bocek bow hop-up (can be stacked with Shatter Caps) introduced with the Legacy update.",
+   "current_status": "unverified_current"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/ea-play/news/legacy-update-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-035",
+  "dataset": "equipment_changes",
+  "claim": {
+   "season_id": "S21",
+   "date": "2024-05-07",
+   "equipment_id": "hopup-skullpiercer-rifling-elite",
+   "metric": "availability",
+   "previous_value": "wingman_care_package",
+   "new_value": "removed",
+   "unit": "text",
+   "classification": "removal"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/upheaval-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-010",
+  "dataset": "equipment_changes",
+  "claim": {
+   "equipment_id": "shield-battery",
+   "metric": "shield_restored",
+   "new_value": 100,
+   "unit": "hp",
+   "classification": "other"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://dotesports.com/?p=99568"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-007",
+  "dataset": "equipment_changes",
+  "claim": {
+   "equipment_id": "phoenix-kit",
+   "metric": "use_time",
+   "new_value": 10,
+   "unit": "s",
+   "classification": "other"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dotesports.com/?p=99568"
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-017",
+  "dataset": "equipment_changes",
+  "claim": {
+   "season_id": "S15",
+   "date": "2022-11-01",
+   "equipment_id": "hopup-boosted-loader",
+   "metric": "availability",
+   "previous_value": "in_loot_pool",
+   "new_value": "removed_from_loot_pool",
+   "unit": "text",
+   "classification": "removal"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.gfinityesports.com/article/apex-legends-season-15-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-023",
+  "dataset": "equipment_changes",
+  "claim": {
+   "season_id": "S04",
+   "date": "2020-03-03",
+   "equipment_id": "backpack",
+   "metric": "epic_purple_backpack_slots",
+   "new_value": 16,
+   "unit": "count",
+   "classification": "new"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://ea.com/games/apex-legends/news/system-override-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-033",
+  "dataset": "equipment_changes",
+  "claim": {
+   "season_id": "S30",
+   "date": "2026-08-04",
+   "equipment_id": "corrupted-attachments",
+   "metric": "availability",
+   "previous_value": "not_in_game",
+   "new_value": "added_core_pool_and_care_packages",
+   "unit": "text",
+   "classification": "new"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/marked-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-007",
+  "dataset": "equipment_changes",
+  "claim": {
+   "season_id": "S10",
+   "date": "2021-08-03",
+   "equipment_id": "hopup-quickdraw-holster",
+   "metric": "availability",
+   "previous_value": "in_game",
+   "new_value": "vaulted",
+   "unit": "text",
+   "classification": "removal"
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/ea-play/news/emergence-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-002",
+  "dataset": "equipment_changes",
+  "claim": {
+   "season_id": "S05",
+   "date": "2020-05-12",
+   "equipment_id": "hopup-anvil-receiver",
+   "metric": "availability",
+   "previous_value": "in_game",
+   "new_value": "removed",
+   "unit": "text",
+   "classification": "removal"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://dbltap.com/posts/apex-legends-to-bring-back-anvil-receiver-and-add-hop-up-in-season-8-01ex7b0arqqg"
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-013",
+  "dataset": "equipment_changes",
+  "claim": {
+   "season_id": "S12",
+   "date": "2022-02-08",
+   "equipment_id": "hopup-hammerpoint-rounds",
+   "metric": "compatible_weapons",
+   "previous_value": "p2020; mozambique",
+   "new_value": "p2020; mozambique; re-45-auto",
+   "unit": "text",
+   "classification": "buff"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esports.gg/news/apex-legends/season-12-patch-notes-new-kinetic-loader-hop-up-crypto-rework-volt-to-care-package-and-more"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-018",
+  "dataset": "equipment_changes",
+  "claim": {
+   "season_id": "S20",
+   "date": "2024-02-13",
+   "equipment_id": "shield-core",
+   "metric": "overcharge_duration_after_upgrade",
+   "new_value": 30,
+   "unit": "s",
+   "classification": "new"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://gamespot.com/articles/apex-legends-all-legend-upgrades-and-shield-cores-explained/1100-6521025/"
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-015",
+  "dataset": "equipment_changes",
+  "claim": {
+   "season_id": "S15",
+   "date": "2022-11-01",
+   "equipment_id": "hopup-kinetic-feeder",
+   "metric": "damage_per_pellet_equipped",
+   "previous_value": 14,
+   "new_value": 11,
+   "unit": "dmg",
+   "pct_change": -21.4,
+   "classification": "nerf"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.gfinityesports.com/article/apex-legends-season-15-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-012",
+  "dataset": "equipment_changes",
+  "claim": {
+   "season_id": "S12",
+   "date": "2022-02-08",
+   "equipment_id": "hopup-precision-choke",
+   "metric": "availability",
+   "previous_value": "in_game_triple_take_peacekeeper",
+   "new_value": "replaced_by_kinetic_feeder",
+   "unit": "text",
+   "classification": "removal"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esports.gg/news/apex-legends/season-12-patch-notes-new-kinetic-loader-hop-up-crypto-rework-volt-to-care-package-and-more"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-005",
+  "dataset": "equipment_changes",
+  "claim": {
+   "equipment_id": "phoenix-kit",
+   "metric": "heal_amount",
+   "new_value": 100,
+   "unit": "hp",
+   "classification": "other"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dotesports.com/?p=99568"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-equ-009",
+  "dataset": "equipment_changes",
+  "claim": {
+   "equipment_id": "shield-cell",
+   "metric": "use_time",
+   "new_value": 3,
+   "unit": "s",
+   "classification": "other"
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://dotesports.com/?p=99568"
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-021",
+  "dataset": "equipment_changes",
+  "claim": {
+   "season_id": "S18",
+   "date": "2023-08-08",
+   "equipment_id": "hopup-double-tap-trigger",
+   "metric": "availability",
+   "previous_value": "in_game",
+   "new_value": "removed_entirely",
+   "unit": "text",
+   "classification": "removal"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://gamespot.com/articles/apex-legends-season-18-patch-notes-confirm-disruptor-rounds-are-returning/1100-6516621/"
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-ch-020",
+  "dataset": "equipment_changes",
+  "claim": {
+   "season_id": "S18",
+   "date": "2023-08-08",
+   "equipment_id": "hopup-disruptor-rounds",
+   "metric": "availability",
+   "previous_value": "care_package_only",
+   "new_value": "returned_loot_pool",
+   "unit": "text",
+   "classification": "revert"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://gamespot.com/articles/apex-legends-season-18-patch-notes-confirm-disruptor-rounds-are-returning/1100-6516621/"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-loo-004",
+  "dataset": "loot_pools",
+  "claim": {
+   "season_id": "S20",
+   "date": "2024-02-13",
+   "item_id": "evo-cache",
+   "item_type": "equipment",
+   "pool": "floor",
+   "available_from_season_id": "S20",
+   "notes": "Rare loot item with raw Evo."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://gamespot.com/articles/apex-legends-all-legend-upgrades-and-shield-cores-explained/1100-6521025/"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-loo-012",
+  "dataset": "loot_pools",
+  "claim": {
+   "season_id": "S14",
+   "date": "2022-08-09",
+   "item_id": "car-smg",
+   "item_type": "weapon",
+   "pool": "crafting",
+   "available_from_season_id": "S12",
+   "available_to_season_id": "S13",
+   "notes": "S14 summary: C.A.R. SMG removed from Replicator."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.fandom.com/wiki/Crafting"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-loo-005",
+  "dataset": "loot_pools",
+  "claim": {
+   "season_id": "S24",
+   "date": "2025-02-11",
+   "item_id": "mythic-armor-upgrade-helmet",
+   "item_type": "equipment",
+   "pool": "floor",
+   "available_from_season_id": "S24",
+   "notes": "Rare helmet; only route to red armor."
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://vip-develop.dotesports.com/?p=1507265"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-loo-011",
+  "dataset": "loot_pools",
+  "claim": {
+   "season_id": "S14",
+   "date": "2022-08-09",
+   "item_id": "wingman",
+   "item_type": "weapon",
+   "pool": "crafting",
+   "available_from_season_id": "S06",
+   "available_to_season_id": "S13",
+   "notes": "Per summary: S14 removed Wingman from Replicator (earlier S12 weapons returned to crafting); in crafting from S06 era not verified."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.fandom.com/wiki/Crafting"
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-lp-007",
+  "dataset": "loot_pools",
+  "claim": {
+   "season_id": "S15",
+   "date": "2022-11-01",
+   "item_id": "hopup-kinetic-feeder",
+   "item_type": "equipment",
+   "pool": "removed",
+   "available_from_season_id": "S15",
+   "notes": "Removed from loot pool in S15; return not found."
+  },
+  "recorded_status": "CORROBORATED",
+  "recorded_source_url": "https://www.gfinityesports.com/article/apex-legends-season-15-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-lp-001",
+  "dataset": "loot_pools",
+  "claim": {
+   "season_id": "S21",
+   "date": "2024-05-07",
+   "item_id": "optic-1x-digital-threat",
+   "item_type": "equipment",
+   "pool": "removed",
+   "notes": "Removed from loot pool and locked set weapons in S21; availability_from unknown."
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/upheaval-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-loo-014",
+  "dataset": "loot_pools",
+  "claim": {
+   "season_id": "S14",
+   "date": "2022-08-09",
+   "item_id": "devotion-lmg",
+   "item_type": "weapon",
+   "pool": "crafting",
+   "available_from_season_id": "S14",
+   "notes": "Devotion added to replicator S14."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegends.fandom.com/wiki/Crafting"
+ },
+ {
+  "row_id": "gapfill2-equipment-survival-loo-007",
+  "dataset": "loot_pools",
+  "claim": {
+   "season_id": "S28",
+   "date": "2026-02-10",
+   "item_id": "knockdown-shield",
+   "item_type": "equipment",
+   "pool": "removed",
+   "available_from_season_id": "S28",
+   "notes": "No longer floor loot; strength scales with Legend Level (S28)."
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/apex-legends/news/28-0-designers-notes"
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-lp-018",
+  "dataset": "loot_pools",
+  "claim": {
+   "season_id": "S09",
+   "date": "2021-05-04",
+   "item_id": "hopup-deadeyes-tempo",
+   "item_type": "equipment",
+   "pool": "floor",
+   "available_from_season_id": "S09",
+   "notes": "Bocek hop-up at Legacy; current availability unverified."
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/ea-play/news/legacy-update-patch-notes"
+ },
+ {
+  "row_id": "gapfill2-equipment-attachments-lp-015",
+  "dataset": "loot_pools",
+  "claim": {
+   "season_id": "S31",
+   "date": "2026-11-03",
+   "item_id": "corrupted-attachments",
+   "item_type": "equipment",
+   "pool": "mode_specific",
+   "available_from_season_id": "S31",
+   "notes": "Strongholds (Cipher) loot includes 2x Corrupted Attachments, gold guns, amps, care package weapon."
+  },
+  "recorded_status": "OFFICIAL_CONFIRMED",
+  "recorded_source_url": "https://www.ea.com/games/apex-legends/news/cipher-patch-notes"
+ }
+]

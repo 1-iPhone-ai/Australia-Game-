@@ -1,0 +1,344 @@
+[
+ {
+  "row_id": "gapfill2-technical-039",
+  "dataset": "technical_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget."
+ },
+ {
+  "row_id": "gapfill2-technical-029",
+  "dataset": "technical_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget."
+ },
+ {
+  "row_id": "gapfill2-technical-031",
+  "dataset": "technical_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Searched Linux block/six million bans; Linux block on 2024-10-31 confirmed but no result mentioned the 6,000,000 or 100,000/month ban figures."
+ },
+ {
+  "row_id": "gapfill2-technical-009",
+  "dataset": "technical_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.techpowerup.com/345854/apex-legends-to-drop-nintendo-switch-1-support-in-august",
+  "independent_of_original_source": true,
+  "note": "Announced 2026-01-30; Switch 1 service ends 2026-08-04; Season 29 final update; Switch 2 continues. Purchases stop 2026-08-03."
+ },
+ {
+  "row_id": "gapfill2-technical-026",
+  "dataset": "technical_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget."
+ },
+ {
+  "row_id": "gapfill2-technical-015",
+  "dataset": "technical_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/technology/news/cross-progression",
+  "independent_of_original_source": false,
+  "note": "EA cross-progression post dated 2023-10-26 confirmed. Only EA's own page seen, so not independent; auto-migration detail not checked."
+ },
+ {
+  "row_id": "gapfill2-technical-014",
+  "dataset": "technical_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://Gamespot.com/articles/apex-legends-mobile-is-shutting-down-for-good-in-90-days/1100-6511047/",
+  "independent_of_original_source": true,
+  "note": "Shutdown 2023-05-01 confirmed by several outlets; launch 2022-05-17 seen in one result. 349 days arithmetic is correct."
+ },
+ {
+  "row_id": "gapfill2-technical-033",
+  "dataset": "technical_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Statement and PC Gamer criticism confirmed; 48-hour lag not confirmed",
+  "evidence_url": "https://www.pcgamer.com/games/battle-royale/respawn-finally-comments-on-apex-cheating-scandal-that-saw-pro-players-games-hijacked-basically-says-nothing-at-all",
+  "independent_of_original_source": true,
+  "note": "'A few professional players accounts were hacked' and 'basically says nothing' confirmed; Split 1 no-change reported. The ~48h lag and 'best way' wording not verified."
+ },
+ {
+  "row_id": "gapfill2-technical-001",
+  "dataset": "technical_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Beta began 2020-10-06 with Aftermarket on Origin, Xbox One and PS4; Steam not yet live",
+  "evidence_url": "https://www.pcgamer.com/au/apex-legends-crossplay-beta-and-a-new-ltm-begins-on-october-6",
+  "independent_of_original_source": true,
+  "note": "Date and Season 6 event confirmed. Results say Steam was not live at beta; Steam compatibility came later, so 'via Origin and Steam' overstated."
+ },
+ {
+  "row_id": "gapfill2-technical-010",
+  "dataset": "technical_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.techpowerup.com/345854/apex-legends-to-drop-nintendo-switch-1-support-in-august",
+  "independent_of_original_source": true,
+  "note": "Announcement dated 2026-01-30 confirmed; falls in S27 window (2025-11-04 to 2026-02-10)."
+ },
+ {
+  "row_id": "gapfill2-technical-011",
+  "dataset": "technical_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Results confirm Switch 2 continues after Switch 1 shutdown but gave no Switch 2 launch month (Aug 2025) or separate-currency detail."
+ },
+ {
+  "row_id": "gapfill2-technical-021",
+  "dataset": "technical_changes",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Dot Esports article not returned; EA deep-dive snippets did not state services-vs-netcode conclusion."
+ },
+ {
+  "row_id": "gapfill2-technical-003",
+  "dataset": "technical_changes",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "At Oct 2020 beta: PS4, Xbox One, Origin only; Steam added later when it launched",
+  "evidence_url": "https://www.pcgamer.com/au/apex-legends-crossplay-beta-and-a-new-ltm-begins-on-october-6",
+  "independent_of_original_source": true,
+  "note": "Switch-later and Steam-compatibility-later fit, but Steam was not live at the beta, contradicting 'Origin, Steam' in the beta scope. PC Gamer announcement not checked."
+ },
+ {
+  "row_id": "gapfill2-technical-020",
+  "dataset": "technical_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/inside-ea/news/servers-netcode-developer-deep-dive",
+  "independent_of_original_source": true,
+  "note": "EA April 2021 deep dive: server unique ID in performance display and real-time alerting rolling out in the upcoming season, Legacy (S9). S9 start date not checked."
+ },
+ {
+  "row_id": "gapfill2-technical-013",
+  "dataset": "technical_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://Gamespot.com/articles/apex-legends-mobile-is-shutting-down-for-good-in-90-days/1100-6511047/",
+  "independent_of_original_source": true,
+  "note": "Announced 2023-01-31, ends 2023-05-01, no refunds, content pipeline reason, Battlefield Mobile cancelled, PC/console unaffected - all confirmed."
+ },
+ {
+  "row_id": "gapfill2-technical-002",
+  "dataset": "technical_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.pcgamer.com/au/apex-legends-crossplay-beta-and-a-new-ltm-begins-on-october-6",
+  "independent_of_original_source": true,
+  "note": "Crossplay beta shipped 2020-10-06 in S6 Aftermarket, so S14 as intro season is wrong. No S14 crossplay-launch search was done."
+ },
+ {
+  "row_id": "gapfill2-technical-016",
+  "dataset": "technical_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/technology/news/cross-progression",
+  "independent_of_original_source": false,
+  "note": "Primary platform = highest level; stats default to primary profile; PC/Xbox/PS coins merge; Switch coins separate. EA page only, not independent."
+ },
+ {
+  "row_id": "gapfill2-technical-030",
+  "dataset": "technical_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/dev-team-update-linux--anti-cheat/9468053",
+  "independent_of_original_source": true,
+  "note": "EA announced the Linux/Steam Deck block 2024-10-31; 'path for a variety of impactful exploits and cheats' and no reliable Steam Deck identification confirmed; Windows still works."
+ },
+ {
+  "row_id": "gapfill2-technical-025",
+  "dataset": "technical_changes",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget."
+ },
+ {
+  "row_id": "gapfill2-technical-012",
+  "dataset": "technical_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://Gamespot.com/articles/apex-legends-mobile-is-shutting-down-for-good-in-90-days/1100-6511047/",
+  "independent_of_original_source": true,
+  "note": "Launch 2022-05-17 appeared in one result without clear attribution; within S13 window."
+ },
+ {
+  "row_id": "gapfill2-technical-024",
+  "dataset": "technical_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://mixed-news.com/en/apex-legends-ea-javelin-anticheat-respawn-steam-launcher/",
+  "independent_of_original_source": true,
+  "note": "EA announced 2026-09-24; switch to Javelin effective and happened 2026-09-29."
+ },
+ {
+  "row_id": "gapfill2-technical-023",
+  "dataset": "technical_changes",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://mixed-news.com/en/apex-legends-ea-javelin-anticheat-respawn-steam-launcher/",
+  "independent_of_original_source": true,
+  "note": "Easy Anti-Cheat replaced by EA Javelin on 2026-09-29. 'Kernel-level' wording not verified."
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:abil:011",
+  "dataset": "legend_abilities",
+  "verdict": "NOT_CHECKED",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Not reached within 14-search budget."
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:abil:009",
+  "dataset": "legend_abilities",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Sportskeeda says detects enemies behind you when retreating; no independent confirmation",
+  "evidence_url": "https://www.sportskeeda.com/esports/apex-legends-sparrow-guide-all-abilities-use",
+  "independent_of_original_source": false,
+  "note": "Only the same Sportskeeda source seen; EA/other tactical details not found. S25 start 2025-05-06 confirmed."
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:abil:004",
+  "dataset": "legend_abilities",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/en-gb/news/apex-legends-s29-meet-axle",
+  "independent_of_original_source": false,
+  "note": "Drift: faster acceleration and more lateral control while sliding per EA S29 notes. A tracking-bonus detail was mentioned in a result but not resolved. Same EA source."
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:abil:007",
+  "dataset": "legend_abilities",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esports.gg/news/apex-legends/apex-legends-sparrow-abilities-and-more",
+  "independent_of_original_source": true,
+  "note": "Double jump on second jump press (Comicbook patch notes); esports.gg adds wall run and Bocek boost."
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:abil:005",
+  "dataset": "legend_abilities",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.ea.com/en-gb/news/apex-legends-s29-meet-axle",
+  "independent_of_original_source": false,
+  "note": "Nitro Gate: speed gate to boosted slide, affects friends and enemies, only Axle gets extra slide control. EA page only."
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:abil:010",
+  "dataset": "legend_abilities",
+  "verdict": "CONTRADICTED",
+  "correct_value": "Midseason Split 2 kept Overheat (no longer decays when not firing/swapping; applies to one weapon); no silence/slow found",
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/overclocked-midseason-patch-notes",
+  "independent_of_original_source": true,
+  "note": "EA/press S29 Split 2 notes describe Overheat changes, not silence+slow; silence idea appears only in a fan forum proposal. Date 2026-06-01 not checked."
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:abil:002",
+  "dataset": "legend_abilities",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "S31 launch: EMP does full shield damage with line of sight, 50 damage with lighter slow without; Dec 10 hotfix not found",
+  "evidence_url": "https://esports.gg/news/apex-legends/apex-legends-cipher-patch-notes-all-buffs-and-nerfs-in-season-31/",
+  "independent_of_original_source": true,
+  "note": "Crypto rework confirmed; EMP damage depends on line of sight, 50 damage is the no-LOS value at launch. Dec 10 hotfix and fire-without-piloting not verified."
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:abil:006",
+  "dataset": "legend_abilities",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Midseason toss-influence change not verified",
+  "evidence_url": "https://www.ea.com/en-gb/news/apex-legends-s29-meet-axle",
+  "independent_of_original_source": false,
+  "note": "Seeking drone displacing targets confirmed; reveal while airborne, explosive damage, stun appear in results. June 2026 victim-influence change not found."
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:stat:033",
+  "dataset": "legend_stats",
+  "verdict": "CONTRADICTED",
+  "correct_value": "20 s (Amped Cover, 3 charges per Dexerto table; wiki.gg 20s)",
+  "evidence_url": "https://dexerto.com/apex-legends/apex-legends-ultimate-tactical-ability-cooldowns-all-legends-1512776",
+  "independent_of_original_source": true,
+  "note": "Two sources give 20s, not 25s. Claim is undated, so a historical value may differ; moderate confidence."
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:stat:024",
+  "dataset": "legend_stats",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Searched S31 notes; sources say Axle ultimate nerfed (Oct 1 hotfix) but no Kickstart chase-time seconds found."
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:stat:037",
+  "dataset": "legend_stats",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Gibraltar tactical cooldown not found in results; metric 'cooldown_min_2021' is ambiguous."
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:stat:036",
+  "dataset": "legend_stats",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Dexerto table lists Wraith Into the Void at 25s base; claim's 15s 'min_2021' metric is ambiguous and not confirmed."
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:stat:018",
+  "dataset": "legend_stats",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esports.gg/news/apex-legends/apex-legends-cipher-patch-notes-all-buffs-and-nerfs-in-season-31/",
+  "independent_of_original_source": true,
+  "note": "S31 Lifeline tactical cooldown cut from 25s to 15s."
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:stat:034",
+  "dataset": "legend_stats",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Mirage tactical cooldown not found in results; metric 'cooldown_min_2021' is ambiguous."
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:stat:023",
+  "dataset": "legend_stats",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Searched S31 notes; sources say Axle ultimate nerfed (Oct 1 hotfix) but no Kickstart chase-time seconds found."
+ },
+ {
+  "row_id": "gapfill2-legend-perks-current:stat:016",
+  "dataset": "legend_stats",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esports.gg/news/apex-legends/apex-legends-cipher-patch-notes-all-buffs-and-nerfs-in-season-31/",
+  "independent_of_original_source": true,
+  "note": "S31 Revenant ultimate cooldown cut from 180s to 150s."
+ }
+]

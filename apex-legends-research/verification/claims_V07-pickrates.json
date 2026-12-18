@@ -1,0 +1,449 @@
+[
+ {
+  "row_id": "gap-algs-meta-apacn-crypto",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "crypto",
+   "mode_scope": "algs",
+   "metric": "pick_rate",
+   "value": 37.05,
+   "unit": "%",
+   "tracker_name": "apexlegendsstatus.com"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esports.gg/news/apex-legends/which-legend-has-the-highest-algs-pick-rate"
+ },
+ {
+  "row_id": "gap-algs-meta-y4champ-gibraltar",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "gibraltar",
+   "mode_scope": "algs",
+   "metric": "pick_rate",
+   "value": 99.5,
+   "unit": "%",
+   "observation_start": "2025-01-29",
+   "observation_end": "2025-02-02",
+   "tracker_name": "Sportskeeda (source not stated)"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://sportskeeda.com/esports/5-most-picked-legends-algs-year-4-championship-2025"
+ },
+ {
+  "row_id": "gap-algs-meta-y4na-valkyrie",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "valkyrie",
+   "mode_scope": "algs",
+   "metric": "pick_rate",
+   "value": 70.69,
+   "unit": "%",
+   "tracker_name": "apexlegendsstatus.com"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esports.gg/news/apex-legends/which-legend-has-the-highest-algs-pick-rate"
+ },
+ {
+  "row_id": "gap-algs-meta-y5fin-bangalore",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "bangalore",
+   "mode_scope": "algs",
+   "metric": "pick_rate",
+   "value": 47.22,
+   "unit": "%",
+   "observation_start": "2026-01-18",
+   "observation_end": "2026-01-18",
+   "tracker_name": "apexlegendsstatus.com"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://apexlegendsstatus.com/algs/Y5-Split2/ALGS-Championships/Global/Finals/Finals"
+ },
+ {
+  "row_id": "gap-pickrates-current-pr-003",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "mad-maggie",
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "metric": "pick_rate",
+   "value": 7.1,
+   "unit": "%",
+   "observation_end": "2026-12-10",
+   "tracker_name": "Apex Legends Status (as cited by timesaver.gg)"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://timesaver.gg/blog/apex-legends-tier-list"
+ },
+ {
+  "row_id": "gap-pickrates-current-pr-010",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "pathfinder",
+   "mode_scope": "ranked_tier",
+   "ranked_tier": "predator",
+   "metric": "pick_rate",
+   "value": 16.4,
+   "unit": "%",
+   "observation_end": "2026-11-03",
+   "tracker_name": "Apex Legends Status top-100 Predator view (as cited by epiccarry.com)"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://epiccarry.com/blogs/apex-legends-tier-list/"
+ },
+ {
+  "row_id": "gap-pickrates-current-pr-017",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "revenant",
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "metric": "pick_rate",
+   "value": 8.9,
+   "unit": "%",
+   "tracker_name": "Unknown (pley.gg article)"
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": "https://pley.gg/apex-legends/apex-legends-pick-rates/"
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-004",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "octane",
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "metric": "pick_rate",
+   "value": 6.0,
+   "unit": "%",
+   "observation_end": "2024-10-14",
+   "tracker_name": "Apex Legends Status (as reported by outlet)"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/all-apex-legends-character-pick-rates"
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-009",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "wraith",
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "metric": "pick_rate",
+   "value": 7.2,
+   "unit": "%",
+   "observation_end": "2024-02-20",
+   "tracker_name": "Apex Legends Status (as reported by outlet)"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/all-apex-legends-character-pick-rates"
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-016",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "lifeline",
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "metric": "pick_rate",
+   "value": 10.2,
+   "unit": "%",
+   "tracker_name": "Apex Legends Status (as reported by outlet)"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.thespike.gg/apex-legends/legends/apex-legends-pick-rates"
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-021",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "wraith",
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "metric": "pick_rate",
+   "value": 10.1,
+   "unit": "%",
+   "tracker_name": "Not stated (likely Apex Legends Status)"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esports.gg/guides/apex-legends/apex-legends-pick-rates/"
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-027",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "crypto",
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "metric": "pick_rate",
+   "value": 1.9,
+   "unit": "%",
+   "tracker_name": "Apex Legends Status (as reported by outlet)"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dexerto.com/apex-legends/cryptos-rock-bottom-apex-legends-pick-rate-could-force-respawn-into-another-buff-1787324"
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-032",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "pathfinder",
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "metric": "pick_rate",
+   "value": 9.6,
+   "unit": "%",
+   "tracker_name": "Apex Legends Status (as reported by outlet)"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.sportskeeda.com/esports/apex-legends-pick-rates-all-legends-tierlist-may-2025"
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-037",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "ash",
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "metric": "pick_rate",
+   "value": 18.4,
+   "unit": "%",
+   "tracker_name": "Apex Legends Status (as reported by outlet)"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.sportskeeda.com/esports/ash-tops-pick-rate-chart-apex-legends-season-26-despite-caustic-bangalore-buff"
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-043",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "bangalore",
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "metric": "pick_rate",
+   "value": 6.5,
+   "unit": "%",
+   "tracker_name": "Not stated"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.setup.gg/news/apex-legends-season-26-meta-picks-and-top-picks/"
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-048",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "vantage",
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "metric": "pick_rate",
+   "value": 1.6,
+   "unit": "%",
+   "tracker_name": "Apex Legends Status (as reported by outlet)"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://www.sportskeeda.com/esports/ash-tops-pick-rate-chart-apex-legends-season-26-despite-caustic-bangalore-buff"
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-053",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "horizon",
+   "mode_scope": "ranked_tier",
+   "ranked_tier": "master_predator_combined",
+   "metric": "pick_rate",
+   "value": 6.5,
+   "unit": "%",
+   "tracker_name": "Not stated (likely Apex Legends Status)"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esportstales.com/apex-legends/most-played-characters-and-tier-list"
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-058",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "loba",
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "metric": "pick_rate",
+   "value": 22.8,
+   "unit": "%",
+   "observation_end": "2026-08-24",
+   "tracker_name": "Not stated"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esports.gg/guides/apex-legends/apex-legends-tier-list/"
+ },
+ {
+  "row_id": "gap-pickrates-historical-pr-064",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "bloodhound",
+   "mode_scope": "ranked_tier",
+   "ranked_tier": "master_predator_combined",
+   "metric": "pick_rate",
+   "value": 0.5,
+   "unit": "%",
+   "tracker_name": "Not stated"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://allthings.how/?p=101655"
+ },
+ {
+  "row_id": "stats-legend-pick-rates-historical-pr-002",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "ash",
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "metric": "pick_rate",
+   "value": 15.4,
+   "unit": "%",
+   "tracker_name": "Apex Legends Status (as credited by third-party article)"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://dotesports.com/apex-legends/news/all-apex-legends-character-pick-rates"
+ },
+ {
+  "row_id": "stats-legend-pick-rates-historical-pr-007",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "octane",
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "metric": "pick_rate",
+   "value": 10.1,
+   "unit": "%",
+   "tracker_name": "Apex Legends Status (as credited by third-party article)"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://attackofthefanboy.com/guides/apex-legends-pick-rates-who-is-the-most-popular-legend-in-season-16/"
+ },
+ {
+  "row_id": "stats-legend-pick-rates-historical-pr-012",
+  "dataset": "legend_pick_rates",
+  "claim": {
+   "legend_id": "wraith",
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "metric": "pick_rate",
+   "value": 7.2,
+   "unit": "%",
+   "tracker_name": "Apex Legends Status (as credited by third-party article)"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://www.esports.net/news/apex-legends/apex-legends-pick-rates/"
+ },
+ {
+  "row_id": "gap-pickrates-current-pf-001",
+  "dataset": "legend_performance",
+  "claim": {
+   "legend_id": "octane",
+   "metric": "win_rate",
+   "value": 8.3,
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "tracker_name": "Metabot (desktop-app recorded matches)"
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": "https://metabot.gg/en/apex-legends/tier-list"
+ },
+ {
+  "row_id": "gap-pickrates-current-pf-003",
+  "dataset": "legend_performance",
+  "claim": {
+   "legend_id": "octane",
+   "metric": "top5_rate",
+   "value": 34.9,
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "tracker_name": "Metabot (desktop-app recorded matches)"
+  },
+  "recorded_status": "DISPUTED",
+  "recorded_source_url": "https://metabot.gg/en/apex-legends/tier-list"
+ },
+ {
+  "row_id": "gap-pickrates-current-pf-006",
+  "dataset": "legend_performance",
+  "claim": {
+   "legend_id": "octane",
+   "metric": "win_rate",
+   "value": 50.5,
+   "mode_scope": "ranked_tier",
+   "ranked_tier": "predator",
+   "tracker_name": "Apex Legends Status top-100 Predator view (as cited by epiccarry.com)"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://epiccarry.com/blogs/apex-legends-tier-list/"
+ },
+ {
+  "row_id": "gap-pickrates-current-pf-008",
+  "dataset": "legend_performance",
+  "claim": {
+   "legend_id": "axle",
+   "metric": "win_rate",
+   "value": 50.4,
+   "mode_scope": "ranked_tier",
+   "ranked_tier": "predator",
+   "tracker_name": "Apex Legends Status top-100 Predator view (as cited by lfcarry.com)"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://lfcarry.com/guides/apex-legends-tier-list"
+ },
+ {
+  "row_id": "gap-pickrates-current-pf-011",
+  "dataset": "legend_performance",
+  "claim": {
+   "legend_id": "lifeline",
+   "metric": "pick_rate_weekly_change",
+   "value": -13.7,
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "tracker_name": "Apex Legends Status (as cited by timesaver.gg)"
+  },
+  "recorded_status": "ESTIMATE",
+  "recorded_source_url": "https://timesaver.gg/blog/apex-legends-tier-list"
+ },
+ {
+  "row_id": "gap-pickrates-historical-pf-001",
+  "dataset": "legend_performance",
+  "claim": {
+   "legend_id": "axle",
+   "metric": "win_rate",
+   "value": 49.0,
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "tracker_name": "Not stated"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esports.gg/guides/apex-legends/apex-legends-tier-list/"
+ },
+ {
+  "row_id": "gap-pickrates-historical-pf-004",
+  "dataset": "legend_performance",
+  "claim": {
+   "legend_id": "pathfinder",
+   "metric": "win_rate",
+   "value": 50.0,
+   "mode_scope": "general_br",
+   "ranked_tier": "all_tiers",
+   "tracker_name": "Not stated"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://esports.gg/guides/apex-legends/apex-legends-tier-list/"
+ },
+ {
+  "row_id": "gap-pickrates-historical-pf-006",
+  "dataset": "legend_performance",
+  "claim": {
+   "legend_id": "bangalore",
+   "metric": "win_rate",
+   "value": 54.8,
+   "mode_scope": "ranked_tier",
+   "ranked_tier": "predator",
+   "tracker_name": "Not stated"
+  },
+  "recorded_status": "THIRD_PARTY",
+  "recorded_source_url": "https://gameriv.com/top-10-meta-characters-in-apex-legends/"
+ }
+]

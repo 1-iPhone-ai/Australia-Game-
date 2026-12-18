@@ -1,0 +1,804 @@
+source_id,url,domain,source_tier,is_official_ea,rows_supported,datasets,statuses
+SRC00001,https://afkgaming.com/amp/story/esports/news/algs-championship-day-1-recap-mad-maggie-and-seer-break-into-the-meta,afkgaming.com,9,False,1,legend_pick_rates,THIRD_PARTY:1
+SRC00002,https://afkgaming.com/esports/guide/apex-legends-season-16-pick-rates-wraith-overtakes-octane-for-number-one-spot,afkgaming.com,9,False,3,legend_pick_rates,THIRD_PARTY:3
+SRC00003,https://afkgaming.com/esports/news/one-team-comp-was-the-key-to-success-at-algs-2022-with-over-46-pick-rate,afkgaming.com,9,False,4,legend_compositions; legend_pick_rates,THIRD_PARTY:4
+SRC00004,https://afkgaming.com/esports/news/tsm-imperialhal-expresses-concerns-over-algs-points-system,afkgaming.com,9,False,1,competitive_meta,DISPUTED:1
+SRC00005,https://agatasmurf.com/apex-ranked-roadmap-2027/,agatasmurf.com,9,False,1,ranked_rules,THIRD_PARTY:1
+SRC00006,https://allthings.how/?p=101655,allthings.how,9,False,4,legend_pick_rates,THIRD_PARTY:4
+SRC00007,https://allthings.how/apex-legends-diamond-solo-queue-only-ranked-test-explained/,allthings.how,9,False,1,ranked_rules,CORROBORATED:1
+SRC00008,https://allthings.how/apex-legends-diamond-solo-queue-ranked-test-goes-live/,allthings.how,9,False,1,matchmaking_changes,CORROBORATED:1
+SRC00009,https://allthings.how/apex-legends-marked-midseason-patch-notes-catalyst-and-charge-rifle-buffs/,allthings.how,9,False,1,legend_changes,THIRD_PARTY:1
+SRC00010,https://allthings.how/apex-legends-overclocked-split-2-patch-notes-season-29-mid-season-update/,allthings.how,9,False,7,legend_changes; weapon_changes,DISPUTED:4; THIRD_PARTY:3
+SRC00011,https://allthings.how/apex-legends-season-27-split-2-legend-tuning-reshapes-octane-newcastle-and-crypto/,allthings.how,9,False,13,legend_changes; legend_stats,THIRD_PARTY:12; CORROBORATED:1
+SRC00012,https://allthings.how/apex-legends-season-30-split-2-every-weapon-change-explained/,allthings.how,9,False,12,weapon_changes; weapon_stats,THIRD_PARTY:12
+SRC00013,https://answers.ea.com/t5/News-Game-Updates/Apex-Legends-Shockwave-Patch-Notes/td-p/13933766,answers.ea.com,2,True,3,legend_changes,OFFICIAL_CONFIRMED:3
+SRC00014,https://apexdb.gg/timeline/,apexdb.gg,8,False,3,legends,CORROBORATED:3
+SRC00015,https://apexlegends.fandom.com/wiki/3rd_Anniversary,apexlegends.fandom.com,8,False,1,events,UNAVAILABLE:1
+SRC00016,https://apexlegends.fandom.com/wiki/4th_Anniversary,apexlegends.fandom.com,8,False,1,events,THIRD_PARTY:1
+SRC00017,https://apexlegends.fandom.com/wiki/Ability,apexlegends.fandom.com,8,False,1,legend_stats,CORROBORATED:1
+SRC00018,https://apexlegends.fandom.com/wiki/Charge_Rifle,apexlegends.fandom.com,8,False,7,weapon_stats,ESTIMATE:2; DISPUTED:2; THIRD_PARTY:3
+SRC00019,https://apexlegends.fandom.com/wiki/Control,apexlegends.fandom.com,8,False,6,maps,THIRD_PARTY:6
+SRC00020,https://apexlegends.fandom.com/wiki/Crafting,apexlegends.fandom.com,8,False,7,equipment_changes; gameplay_changes; loot_pools,THIRD_PARTY:7
+SRC00021,https://apexlegends.fandom.com/wiki/End_of_Year_Sale_(2023),apexlegends.fandom.com,8,False,1,events,THIRD_PARTY:1
+SRC00022,https://apexlegends.fandom.com/wiki/Event,apexlegends.fandom.com,8,False,5,events,CORROBORATED:2; THIRD_PARTY:3
+SRC00023,"https://apexlegends.fandom.com/wiki/February_08,_2019_Patch",apexlegends.fandom.com,8,False,1,patches,THIRD_PARTY:1
+SRC00024,https://apexlegends.fandom.com/wiki/File:RevenantConcept1.jpg,apexlegends.fandom.com,8,False,1,legend_changes,DISPUTED:1
+SRC00025,https://apexlegends.fandom.com/wiki/Genesis,apexlegends.fandom.com,8,False,1,events,THIRD_PARTY:1
+SRC00026,https://apexlegends.fandom.com/wiki/Hop-Up,apexlegends.fandom.com,8,False,7,equipment; equipment_changes; loot_pools,THIRD_PARTY:5; DISPUTED:2
+SRC00027,https://apexlegends.fandom.com/wiki/Lost_Treasures,apexlegends.fandom.com,8,False,1,events,THIRD_PARTY:1
+SRC00028,"https://apexlegends.fandom.com/wiki/May_11,_2021_Patch",apexlegends.fandom.com,8,False,1,patches,DISPUTED:1
+SRC00029,https://apexlegends.fandom.com/wiki/Newcastle,apexlegends.fandom.com,8,False,29,legend_abilities; legend_changes; legend_stats; legend_upgrades,THIRD_PARTY:24; ESTIMATE:4; DISPUTED:1
+SRC00030,https://apexlegends.fandom.com/wiki/Regen,apexlegends.fandom.com,8,False,1,equipment_changes,THIRD_PARTY:1
+SRC00031,https://apexlegends.fandom.com/wiki/Season_2,apexlegends.fandom.com,8,False,1,events,THIRD_PARTY:1
+SRC00032,https://apexlegends.fandom.com/wiki/Sentinel,apexlegends.fandom.com,8,False,16,weapon_stats,THIRD_PARTY:11; CORROBORATED:3; ESTIMATE:2
+SRC00033,https://apexlegends.wiki.gg/index.php?title=Winter_Express,apexlegends.wiki.gg,8,False,1,game_modes,THIRD_PARTY:1
+SRC00034,https://apexlegends.wiki.gg/wiki/Apex_Solo,apexlegends.wiki.gg,8,False,1,game_modes,THIRD_PARTY:1
+SRC00035,https://apexlegends.wiki.gg/wiki/Arenas:_Duels,apexlegends.wiki.gg,8,False,1,game_modes,THIRD_PARTY:1
+SRC00036,https://apexlegends.wiki.gg/wiki/Beast_Mode,apexlegends.wiki.gg,8,False,1,events,RECALL_UNVERIFIED:1
+SRC00037,https://apexlegends.wiki.gg/wiki/Bow,apexlegends.wiki.gg,8,False,1,weapon_changes,CORROBORATED:1
+SRC00038,https://apexlegends.wiki.gg/wiki/C.A.R._SMG,apexlegends.wiki.gg,8,False,4,weapon_stats,DISPUTED:3; THIRD_PARTY:1
+SRC00039,"https://apexlegends.wiki.gg/wiki/December_03,_2019_Patch",apexlegends.wiki.gg,8,False,1,patches,THIRD_PARTY:1
+SRC00040,https://apexlegends.wiki.gg/wiki/Devotion,apexlegends.wiki.gg,8,False,4,weapon_stats,DISPUTED:3; THIRD_PARTY:1
+SRC00041,https://apexlegends.wiki.gg/wiki/EPG_Extreme,apexlegends.wiki.gg,8,False,2,event_gameplay_changes; game_modes,THIRD_PARTY:2
+SRC00042,https://apexlegends.wiki.gg/wiki/Evo_Shield,apexlegends.wiki.gg,8,False,2,equipment_changes; gameplay_changes,DISPUTED:2
+SRC00043,"https://apexlegends.wiki.gg/wiki/February_26,_2019_Patch",apexlegends.wiki.gg,8,False,1,patches,THIRD_PARTY:1
+SRC00044,https://apexlegends.wiki.gg/wiki/Fight_or_Fright_Sale_(2025),apexlegends.wiki.gg,8,False,1,events,THIRD_PARTY:1
+SRC00045,https://apexlegends.wiki.gg/wiki/Game_mode,apexlegends.wiki.gg,8,False,11,game_modes,THIRD_PARTY:11
+SRC00046,https://apexlegends.wiki.gg/wiki/HAVOC_Rifle,apexlegends.wiki.gg,8,False,11,weapon_stats,THIRD_PARTY:9; CORROBORATED:2
+SRC00047,https://apexlegends.wiki.gg/wiki/Iron_Crown,apexlegends.wiki.gg,8,False,3,event_rewards,THIRD_PARTY:3
+SRC00048,"https://apexlegends.wiki.gg/wiki/June_10,_2019_Patch",apexlegends.wiki.gg,8,False,1,patches,THIRD_PARTY:1
+SRC00049,https://apexlegends.wiki.gg/wiki/Knockdown_Shield,apexlegends.wiki.gg,8,False,2,equipment_changes; gameplay_changes,DISPUTED:2
+SRC00050,https://apexlegends.wiki.gg/wiki/Knockout,apexlegends.wiki.gg,8,False,1,game_modes,THIRD_PARTY:1
+SRC00051,https://apexlegends.wiki.gg/wiki/Launch_Royale,apexlegends.wiki.gg,8,False,1,game_modes,THIRD_PARTY:1
+SRC00052,https://apexlegends.wiki.gg/wiki/Legendary_Hunt,apexlegends.wiki.gg,8,False,1,event_rewards,THIRD_PARTY:1
+SRC00053,https://apexlegends.wiki.gg/wiki/Lockdown,apexlegends.wiki.gg,8,False,1,game_modes,THIRD_PARTY:1
+SRC00054,https://apexlegends.wiki.gg/wiki/M600_Spitfire,apexlegends.wiki.gg,8,False,6,weapon_stats,CORROBORATED:3; THIRD_PARTY:3
+SRC00055,"https://apexlegends.wiki.gg/wiki/May_07,_2024_Patch",apexlegends.wiki.gg,8,False,4,legend_changes; legend_stats,THIRD_PARTY:4
+SRC00056,https://apexlegends.wiki.gg/wiki/Monsters_Within,apexlegends.wiki.gg,8,False,1,game_modes,DISPUTED:1
+SRC00057,https://apexlegends.wiki.gg/wiki/Nemesis_Burst_AR,apexlegends.wiki.gg,8,False,1,weapons,CORROBORATED:1
+SRC00058,https://apexlegends.wiki.gg/wiki/Newcastle,apexlegends.wiki.gg,8,False,3,legend_abilities; legend_changes,THIRD_PARTY:3
+SRC00059,"https://apexlegends.wiki.gg/wiki/October_31,_2023_Patch",apexlegends.wiki.gg,8,False,7,legend_abilities; legend_changes; legend_stats,THIRD_PARTY:7
+SRC00060,https://apexlegends.wiki.gg/wiki/RE-45,apexlegends.wiki.gg,8,False,7,weapon_stats,CORROBORATED:1; THIRD_PARTY:2; DISPUTED:4
+SRC00061,https://apexlegends.wiki.gg/wiki/Rampage_LMG,apexlegends.wiki.gg,8,False,1,weapon_stats,THIRD_PARTY:1
+SRC00062,https://apexlegends.wiki.gg/wiki/Rampart/Mobile_Minigun_%22Sheila%22,apexlegends.wiki.gg,8,False,1,weapon_stats,THIRD_PARTY:1
+SRC00063,https://apexlegends.wiki.gg/wiki/Season,apexlegends.wiki.gg,8,False,4,events; seasons; weapons,CORROBORATED:1; THIRD_PARTY:1; RECALL_UNVERIFIED:2
+SRC00064,https://apexlegends.wiki.gg/wiki/Season_3,apexlegends.wiki.gg,8,False,2,patches,THIRD_PARTY:2
+SRC00065,https://apexlegends.wiki.gg/wiki/Season_4,apexlegends.wiki.gg,8,False,2,patches,UNAVAILABLE:2
+SRC00066,https://apexlegends.wiki.gg/wiki/Skullpiercer_Rifling,apexlegends.wiki.gg,8,False,2,equipment_changes,THIRD_PARTY:2
+SRC00067,https://apexlegends.wiki.gg/wiki/Team_Deathmatch,apexlegends.wiki.gg,8,False,1,game_modes,CORROBORATED:1
+SRC00068,https://apexlegends.wiki.gg:443/wiki/Gun_Run,apexlegends.wiki.gg:443,8,False,4,loot_pools; weapon_changes; weapons,CORROBORATED:2; THIRD_PARTY:2
+SRC00069,https://apexlegendsstatus.com/algs/Y4-Split2/ALGS-Playoffs/Global/Day2,apexlegendsstatus.com,6,False,2,competitive_meta,DISPUTED:2
+SRC00070,https://apexlegendsstatus.com/algs/Y5-Split1/Pro-League/NA/Day4,apexlegendsstatus.com,6,False,2,legend_pick_rates,THIRD_PARTY:2
+SRC00071,https://apexlegendsstatus.com/algs/Y5-Split2/ALGS-Championships/Global/Finals/Finals,apexlegendsstatus.com,6,False,7,legend_compositions; legend_pick_rates,THIRD_PARTY:5; DISPUTED:1; UNAVAILABLE:1
+SRC00072,https://apexlegendsstatus.com/algs/Y5-Split2/Pro-League/APAC_S/Finals,apexlegendsstatus.com,6,False,2,competitive_meta,THIRD_PARTY:2
+SRC00073,https://apexlegendsstatus.com/algs/Y6-Split1/Pro-League/NA/Day3/BvC,apexlegendsstatus.com,6,False,2,competitive_meta,THIRD_PARTY:2
+SRC00074,https://apexlegendsstatus.com/interactive-map?map=mp_rr_tropic_island_mu2_landscape,apexlegendsstatus.com,6,False,1,maps,THIRD_PARTY:1
+SRC00075,https://apexranked.com/apex-legends-season-31-patch-notes,apexranked.com,9,False,1,weapon_changes,THIRD_PARTY:1
+SRC00076,https://appfigures.com/resources/insights/20230203?f=3,appfigures.com,9,False,1,player_population,THIRD_PARTY:1
+SRC00077,https://attackofthefanboy.com/guides/apex-legends-pick-rates-who-is-the-most-popular-legend-in-season-16/,attackofthefanboy.com,9,False,4,legend_pick_rates,THIRD_PARTY:4
+SRC00078,https://automaton-media.com/articles/newsjp/apex-legends-20250124-326385/,automaton-media.com,9,False,1,player_population,ESTIMATE:1
+SRC00079,https://beebom.com/alter-abilities-apex-legends,beebom.com,9,False,7,legend_abilities; legend_stats; legend_upgrades,THIRD_PARTY:6; ESTIMATE:1
+SRC00080,https://beebom.com/apex-legends-evo-shield-changes,beebom.com,9,False,1,gameplay_changes,DISPUTED:1
+SRC00081,https://bloxodes.com/articles/apex-legends-november-25-update,bloxodes.com,9,False,3,legend_changes; patches,THIRD_PARTY:3
+SRC00082,https://bloxodes.com/articles/apex-legends-season-31-cipher-whats-new,bloxodes.com,9,False,12,legend_stats,THIRD_PARTY:10; CORROBORATED:2
+SRC00083,https://bo3.gg/games/articles/apex-legends-worlds-edge-map-guide,bo3.gg,9,False,1,map_changes,THIRD_PARTY:1
+SRC00084,https://bo3.gg/games/news/apex-legends-season-25-midseason-patch-legend-reworks-weapon-nerfs,bo3.gg,9,False,3,weapon_changes,THIRD_PARTY:3
+SRC00085,https://boostpirate.com/guides/apex-legends-map-rotation-guide,boostpirate.com,9,False,1,maps,THIRD_PARTY:1
+SRC00086,https://cache.esports.gg/news/apex-legends/apex-legends-nemesis-new-apex-weapon,cache.esports.gg,9,False,3,loot_pools; weapon_changes,THIRD_PARTY:2; INFERENCE:1
+SRC00087,https://charlieintel.com/apex-legends-season-12-ranked-leagues-split-dates-maps-rewards/160626,charlieintel.com,9,False,1,ranked_rules,CORROBORATED:1
+SRC00088,https://charlieintel.com/apex-legends/apex-legends-stats-reveal-best-team-comp-used-by-algs-championship-pros-271805,charlieintel.com,9,False,1,legend_compositions,DISPUTED:1
+SRC00089,https://charlieintel.com/apex-legends/every-apex-legends-season-19-weapon-buff-nerf-281833,charlieintel.com,9,False,1,equipment_changes,ESTIMATE:1
+SRC00090,https://charlieintel.com/will-arenas-return-to-apex-legends/228801,charlieintel.com,9,False,2,game_modes,CORROBORATED:1; THIRD_PARTY:1
+SRC00091,https://clutchpoints.com/apex-legends-hunted-vantage-patch,clutchpoints.com,9,False,1,weapon_changes,THIRD_PARTY:1
+SRC00092,https://cms.ggrecon.com/articles/apex-legends-fans-call-for-hard-horizon-nerf-after-seeing-algs-pick-rate,cms.ggrecon.com,9,False,1,legend_pick_rates,UNAVAILABLE:1
+SRC00093,https://comicbook.com/2019/02/12/apex-legends-hits-over-25-million-players-in-first-week,comicbook.com,1,False,1,player_population,CORROBORATED:1
+SRC00094,https://comicbook.com/gaming/amp/news/apex-legends-season-7-update-patch-notes-today/,comicbook.com,9,False,1,patches,CORROBORATED:1
+SRC00095,https://comicbook.com/gaming/feature/apex-legends-matchmaking-changes-are-a-step-in-the-right-direction/,comicbook.com,9,False,1,matchmaking_changes,THIRD_PARTY:1
+SRC00096,https://comicbook.com/gaming/news/apex-legends-patch-delay-tap-strafing/,comicbook.com,9,False,1,gameplay_changes,THIRD_PARTY:1
+SRC00097,https://comicbook.com/gaming/news/apex-legends-respawn-feature-now-in-every-game-mode,comicbook.com,9,False,4,equipment; gameplay_changes; loot_pools,DISPUTED:1; CORROBORATED:3
+SRC00098,https://dbltap.com/posts/apex-legends-to-bring-back-anvil-receiver-and-add-hop-up-in-season-8-01ex7b0arqqg,dbltap.com,9,False,2,equipment_changes,DISPUTED:1; THIRD_PARTY:1
+SRC00099,https://destructoid.com/apex-legends-pick-rates-ranks-continue-to-dominate-by-pathfinder-lifeline-octane,destructoid.com,9,False,5,legend_pick_rates,THIRD_PARTY:5
+SRC00100,https://dexerto.com/apex-legends/all-legends-buffs-nerfs-in-apex-legends-season-23-massive-lifeline-rework-support-class-changes-2969839,dexerto.com,9,False,1,legend_changes,THIRD_PARTY:1
+SRC00101,https://dexerto.com/apex-legends/apex-legends-dev-confirms-wraith-is-no-longer-the-most-popular-legend-1518597,dexerto.com,9,False,1,legend_pick_rates,THIRD_PARTY:1
+SRC00102,https://dexerto.com/apex-legends/apex-legends-devs-finally-address-secret-weapon-change-missed-in-season-23-update-patch-notes-2979737,dexerto.com,9,False,1,weapon_changes,CORROBORATED:1
+SRC00103,https://dexerto.com/apex-legends/apex-legends-devs-finally-fix-annoying-ranked-trials-issue-2443769,dexerto.com,9,False,1,ranked_rules,THIRD_PARTY:1
+SRC00104,https://dexerto.com/apex-legends/apex-legends-devs-want-gibraltar-rework-shake-up-must-pick-status-1746766,dexerto.com,9,False,1,legend_pick_rates,THIRD_PARTY:1
+SRC00105,https://dexerto.com/apex-legends/apex-legends-hits-lowest-player-count-since-launch-as-fans-beg-for-new-content-3015796,dexerto.com,9,False,1,player_population,ESTIMATE:1
+SRC00106,https://dexerto.com/apex-legends/apex-legends-is-bringing-back-iconic-titanfall-weapons-in-season-23-2969857,dexerto.com,9,False,1,weapons,CORROBORATED:1
+SRC00107,https://dexerto.com/apex-legends/apex-legends-june-25-patch-notes-r-99-buffs-major-bloodhound-nerfs-more-2789366,dexerto.com,9,False,1,patches,THIRD_PARTY:1
+SRC00108,https://dexerto.com/apex-legends/apex-legends-just-hit-a-new-player-count-record-on-steam-with-season-9-launch-1568012,dexerto.com,9,False,1,player_population,DISPUTED:1
+SRC00109,https://dexerto.com/apex-legends/apex-legends-makes-huge-changes-to-shield-helmets-and-healing-in-season-24-3057202,dexerto.com,9,False,1,gameplay_changes,THIRD_PARTY:1
+SRC00110,https://dexerto.com/apex-legends/apex-legends-may-22-update-wraith-seer-balancing-more-2153340,dexerto.com,9,False,1,legend_changes,THIRD_PARTY:1
+SRC00111,https://dexerto.com/apex-legends/apex-legends-pick-rates-most-popular-legends-1587860/,dexerto.com,9,False,1,legend_pick_rates,UNAVAILABLE:1
+SRC00112,https://dexerto.com/apex-legends/apex-legends-players-baffled-by-silent-nerf-in-harbingers-collection-event-update-2310121,dexerto.com,9,False,1,legend_changes,THIRD_PARTY:1
+SRC00113,https://dexerto.com/apex-legends/apex-legends-season-12-rank-changes-placement-points-max-kill-kp-1758052,dexerto.com,9,False,1,ranked_rules,CORROBORATED:1
+SRC00114,https://dexerto.com/apex-legends/apex-legends-season-12-secretly-nerfs-smgs-r99-prowler-alternator-1759228,dexerto.com,9,False,5,weapon_changes,THIRD_PARTY:4; CORROBORATED:1
+SRC00115,https://dexerto.com/apex-legends/apex-legends-update-patch-notes-loba-bracelet-wraith-hit-reg-fix-1870621,dexerto.com,9,False,1,patches,DISPUTED:1
+SRC00116,https://dexerto.com/apex-legends/apex-legends-weapon-buffs-nerfs-in-season-13-kraber-nerf-lmg-nerfs-more-1819912,dexerto.com,9,False,4,weapon_changes,THIRD_PARTY:3; CORROBORATED:1
+SRC00117,https://dexerto.com/apex-legends/complete-apex-legends-attachments-guide-498577,dexerto.com,9,False,1,equipment,THIRD_PARTY:1
+SRC00118,https://dexerto.com/apex-legends/cryptos-rock-bottom-apex-legends-pick-rate-could-force-respawn-into-another-buff-1787324,dexerto.com,9,False,2,legend_pick_rates,THIRD_PARTY:2
+SRC00119,https://dexerto.com/apex-legends/evo-shields-made-permanent-in-apex-legends-following-system-override-event-1342389,dexerto.com,9,False,3,equipment; gameplay_changes; loot_pools,DISPUTED:1; THIRD_PARTY:1; CORROBORATED:1
+SRC00120,https://dexerto.com/apex-legends/nemesis-ar-finally-nerfed-in-apex-legends-harbingers-collection-event-2294112,dexerto.com,9,False,3,weapon_changes; weapon_stats,INFERENCE:1; THIRD_PARTY:2
+SRC00121,https://dexerto.com/apex-legends/respawn-fix-apex-legends-hit-registration-bug-may-20-patch-1368975,dexerto.com,9,False,1,patches,CORROBORATED:1
+SRC00122,https://dexerto.com/apex-legends/respawn-release-apex-legends-balance-update-wingman-and-peacekeeper-nerfs-and-much-more-429658,dexerto.com,9,False,1,patches,CORROBORATED:1
+SRC00123,https://dexerto.com/apex-legends/these-3-legends-are-absolutely-dominating-apex-legends-algs-championship-2284249,dexerto.com,9,False,3,competitive_meta; legend_compositions,DISPUTED:2; THIRD_PARTY:1
+SRC00124,https://dexerto.com/gaming/apex-legends-player-count-1525295,dexerto.com,9,False,6,player_population,ESTIMATE:4; CALCULATED:1; THIRD_PARTY:1
+SRC00125,https://docs.google.com/spreadsheets/d/1a_0N5UJvpTYsF9nh9ybkX0HDRMGygqu7zoDJCq7y46s/edit,docs.google.com,9,False,3,weapon_stats,DISPUTED:1; THIRD_PARTY:2
+SRC00126,https://dotesports.com/?p=1009513,dotesports.com,8,False,1,weapon_changes,THIRD_PARTY:1
+SRC00127,https://dotesports.com/?p=1304041,dotesports.com,9,False,1,maps,CORROBORATED:1
+SRC00128,https://dotesports.com/?p=1501783,dotesports.com,9,False,3,competitive_meta,DISPUTED:3
+SRC00129,https://dotesports.com/?p=1611403,dotesports.com,9,False,3,weapon_changes,CORROBORATED:1; THIRD_PARTY:2
+SRC00130,https://dotesports.com/?p=241424,dotesports.com,9,False,1,legend_changes,THIRD_PARTY:1
+SRC00131,https://dotesports.com/?p=290238,dotesports.com,9,False,1,weapon_changes,THIRD_PARTY:1
+SRC00132,https://dotesports.com/?p=929138,dotesports.com,9,False,1,weapon_changes,THIRD_PARTY:1
+SRC00133,https://dotesports.com/?p=99568,dotesports.com,9,False,7,equipment_changes,CORROBORATED:6; THIRD_PARTY:1
+SRC00134,https://dotesports.com/apex-legends/guides/apex-legends-22-1-mid-season-patch-notes-valkyrie-buffs-havoc-nerf-and-more,dotesports.com,9,False,2,legend_changes; weapon_changes,UNAVAILABLE:1; DISPUTED:1
+SRC00135,https://dotesports.com/apex-legends/news/algs-2025-champs-year-5-results-winners-oblivion,dotesports.com,9,False,5,competitive_meta,CORROBORATED:1; THIRD_PARTY:4
+SRC00136,https://dotesports.com/apex-legends/news/algs-split-1-2026-ewc-standings-results-recap-apex-legends,dotesports.com,9,False,1,competitive_meta,THIRD_PARTY:1
+SRC00137,https://dotesports.com/apex-legends/news/algs-year-6-calendar-2026,dotesports.com,9,False,1,map_rotations,UNAVAILABLE:1
+SRC00138,https://dotesports.com/apex-legends/news/all-apex-legends-character-pick-rates,dotesports.com,9,False,14,legend_pick_rates,THIRD_PARTY:14
+SRC00139,https://dotesports.com/apex-legends/news/all-apex-legends-season-15-patch-notes,dotesports.com,9,False,2,weapon_changes,THIRD_PARTY:2
+SRC00140,https://dotesports.com/apex-legends/news/all-hop-ups-in-apex-legends-explained,dotesports.com,9,False,7,equipment; equipment_changes; loot_pools,THIRD_PARTY:6; DISPUTED:1
+SRC00141,https://dotesports.com/apex-legends/news/all-new-class-perks-in-apex-legends,dotesports.com,9,False,2,legend_changes,THIRD_PARTY:2
+SRC00142,https://dotesports.com/apex-legends/news/apex-legends-devs-rush-out-wingman-nerfs-2-days-into-season,dotesports.com,9,False,1,patches,ESTIMATE:1
+SRC00143,https://dotesports.com/apex-legends/news/apex-legends-nerf-axle-bloodhound-seer-abilities-season-30,dotesports.com,9,False,1,legend_pick_rates,UNAVAILABLE:1
+SRC00144,https://dotesports.com/apex-legends/news/apex-legends-nerf-buff-season-29-axle-pathfinder-ballistic-seer,dotesports.com,9,False,18,legend_changes; weapon_changes,THIRD_PARTY:15; CORROBORATED:2; ESTIMATE:1
+SRC00145,https://dotesports.com/apex-legends/news/apex-legends-season-20-perks-all-legend-upgrades,dotesports.com,9,False,3,legend_abilities; legend_changes; legend_upgrades,THIRD_PARTY:3
+SRC00146,https://dotesports.com/apex-legends/news/apex-legends-season-23-patch-notes-gibraltar-newcastle-buffs-and-more,dotesports.com,9,False,5,legend_changes,DISPUTED:1; THIRD_PARTY:4
+SRC00147,https://dotesports.com/apex-legends/news/apex-legends-season-30-bloodhound-rework-loba-rampart-changes,dotesports.com,9,False,4,legend_abilities; legend_stats,THIRD_PARTY:4
+SRC00148,https://dotesports.com/apex-legends/news/apex-legends-season-31-crypto-lifeline-revenant-buff,dotesports.com,9,False,8,legend_abilities; legend_changes; legend_upgrades,THIRD_PARTY:7; CORROBORATED:1
+SRC00149,https://dotesports.com/apex-legends/news/apex-legends-space-hunt-event-brings-new-universal-heirloom-ltm,dotesports.com,9,False,3,event_rewards,THIRD_PARTY:3
+SRC00150,https://dotesports.com/apex-legends/news/apex-legends-weapon-damage-stats-list,dotesports.com,8,False,98,weapon_stats,THIRD_PARTY:55; ESTIMATE:8; DISPUTED:23; CORROBORATED:7; CALCULATED:5
+SRC00151,https://dotesports.com/apex-legends/news/apex-self-resurrection-ability-removed-season-14,dotesports.com,9,False,2,equipment_changes; gameplay_changes,DISPUTED:2
+SRC00152,https://dotesports.com/apex-legends/news/here-are-all-the-playable-maps-for-apexs-arenas,dotesports.com,9,False,12,maps,CORROBORATED:8; ESTIMATE:1; RECALL_UNVERIFIED:3
+SRC00153,https://dotesports.com/apex-legends/news/respawn-addresses-netcode-servers-not-upgrading-apex-tick-rate-soon,dotesports.com,9,False,5,technical_changes,CORROBORATED:2; THIRD_PARTY:3
+SRC00154,https://dotesports.com/apex-legends/news/respawn-entertainment-interview-ranked-changes-roadmap-scott-rudi-apex-legends,dotesports.com,4,False,1,gameplay_changes,THIRD_PARTY:1
+SRC00155,https://dotesports.com/apex-legends/news/respawn-release-statement-following-viral-apex-legends-hack,dotesports.com,9,False,1,technical_changes,CORROBORATED:1
+SRC00156,https://dotesports.com/apex-legends/news/respawn-to-nerf-prowler-and-l-star-in-apex-patch-later-today-plans-to-balance-seer-next-week,dotesports.com,9,False,1,weapon_changes,THIRD_PARTY:1
+SRC00157,https://dotesports.com/apex-legends/news/the-volt-smg-will-finally-make-its-way-to-apex-legends-in-season-6-boosted,dotesports.com,9,False,1,weapon_changes,CORROBORATED:1
+SRC00158,https://ea.com/en-au/news/temporal-chaos-event,ea.com,3,True,5,event_gameplay_changes; event_rewards; events,OFFICIAL_CONFIRMED:5
+SRC00159,https://ea.com/en-gb/games/apex-legends/news/season-7-fightnight-collection-event,ea.com,3,True,1,patches,CORROBORATED:1
+SRC00160,https://ea.com/games/apex-legends/maps,ea.com,1,True,3,map_rotations; maps,THIRD_PARTY:2; CORROBORATED:1
+SRC00161,https://ea.com/games/apex-legends/news/aftermarket-patch-notes,ea.com,2,True,5,legend_changes; legend_stats,OFFICIAL_CONFIRMED:5
+SRC00162,https://ea.com/games/apex-legends/news/algs-winter-circuit,ea.com,1,True,2,competitive_meta,DISPUTED:2
+SRC00163,https://ea.com/games/apex-legends/news/algs-year-2-announcement,ea.com,1,True,1,competitive_meta,OFFICIAL_CONFIRMED:1
+SRC00164,https://ea.com/games/apex-legends/news/arsenal-patch-notes,ea.com,2,True,2,legend_changes; legends,OFFICIAL_CONFIRMED:2
+SRC00165,https://ea.com/games/apex-legends/news/ascension-patch-notes,ea.com,2,True,3,map_changes; map_rotations; patches,OFFICIAL_CONFIRMED:3
+SRC00166,https://ea.com/games/apex-legends/news/breakout-season-game-updates,ea.com,1,True,1,legend_upgrades,OFFICIAL_CONFIRMED:1
+SRC00167,https://ea.com/games/apex-legends/news/defiance-olympus-map-update,ea.com,1,True,1,map_changes,RECALL_UNVERIFIED:1
+SRC00168,https://ea.com/games/apex-legends/news/fight-or-fright-collection-event,ea.com,3,True,2,map_changes; patches,CORROBORATED:2
+SRC00169,https://ea.com/games/apex-legends/news/game-and-event-update-june-2019,ea.com,3,True,2,event_rewards,OFFICIAL_CONFIRMED:2
+SRC00170,https://ea.com/games/apex-legends/news/iron-crown-collection-event-august-2019,ea.com,3,True,1,events,CORROBORATED:1
+SRC00171,https://ea.com/games/apex-legends/news/legacy-ranked,ea.com,1,True,1,ranked_rules,UNAVAILABLE:1
+SRC00172,https://ea.com/games/apex-legends/news/legendary-hunt-event-june-2019,ea.com,3,True,1,events,CORROBORATED:1
+SRC00173,https://ea.com/games/apex-legends/news/live-balance-update-march-2019,ea.com,1,True,12,equipment_changes; gameplay_changes; legend_changes; legend_stats; patches; weapon_changes,OFFICIAL_CONFIRMED:11; THIRD_PARTY:1
+SRC00174,https://ea.com/games/apex-legends/news/lost-treasures-patch-notes,ea.com,2,True,1,legend_changes,OFFICIAL_CONFIRMED:1
+SRC00175,https://ea.com/games/apex-legends/news/monsters-within-event,ea.com,3,True,1,events,CORROBORATED:1
+SRC00176,https://ea.com/games/apex-legends/news/performance-update-may-2019,ea.com,3,True,1,patches,DISPUTED:1
+SRC00177,https://ea.com/games/apex-legends/news/preseason-update-april-3-2019,ea.com,3,True,1,patches,DISPUTED:1
+SRC00178,https://ea.com/games/apex-legends/news/ranked-series-3-details,ea.com,1,True,4,map_rotations; patches; ranked_rules,THIRD_PARTY:2; UNAVAILABLE:2
+SRC00179,https://ea.com/games/apex-legends/news/ranked-series-4-details,ea.com,1,True,3,map_rotations; patches; ranked_rules,THIRD_PARTY:2; UNAVAILABLE:1
+SRC00180,https://ea.com/games/apex-legends/news/season-6-aftermarket-event,ea.com,3,True,2,technical_changes,OFFICIAL_CONFIRMED:1; DISPUTED:1
+SRC00181,https://ea.com/games/apex-legends/news/season-6-armor-changes,ea.com,1,True,6,equipment_changes; gameplay_changes; patches,DISPUTED:1; OFFICIAL_CONFIRMED:3; CORROBORATED:1; CALCULATED:1
+SRC00182,https://ea.com/games/apex-legends/news/season-6-crafting,ea.com,1,True,5,equipment; gameplay_changes; loot_pools,OFFICIAL_CONFIRMED:5
+SRC00183,https://ea.com/games/apex-legends/news/season-6-fight-or-fright,ea.com,3,True,3,map_changes; map_rotations; patches,DISPUTED:3
+SRC00184,https://ea.com/games/apex-legends/news/season-6-ranked,ea.com,1,True,4,map_rotations; patches; ranked_rules,OFFICIAL_CONFIRMED:3; UNAVAILABLE:1
+SRC00185,https://ea.com/games/apex-legends/news/season-7-holoday-bash,ea.com,3,True,1,patches,CORROBORATED:1
+SRC00186,https://ea.com/games/apex-legends/news/season-7-ranked,ea.com,1,True,3,map_rotations; patches; ranked_rules,OFFICIAL_CONFIRMED:2; UNAVAILABLE:1
+SRC00187,https://ea.com/games/apex-legends/news/season-8-chaos-theory-collection-event,ea.com,3,True,1,patches,CORROBORATED:1
+SRC00188,https://ea.com/games/apex-legends/news/season-8-patch-notes,ea.com,2,True,5,equipment_changes; legend_changes; patches; weapon_changes; weapons,OFFICIAL_CONFIRMED:3; RECALL_UNVERIFIED:1; DISPUTED:1
+SRC00189,https://ea.com/games/apex-legends/news/system-override-patch-notes,ea.com,2,True,6,equipment_changes; gameplay_changes,OFFICIAL_CONFIRMED:6
+SRC00190,https://ea.com/games/apex-legends/news/voidwalker-event-patch-notes,ea.com,2,True,1,patches,DISPUTED:1
+SRC00191,https://ea.com/games/apex-legends/shockwave,ea.com,3,True,1,event_gameplay_changes,OFFICIAL_CONFIRMED:1
+SRC00192,https://embed.gamereactor.eu/apex-legends-has-lost-75-of-its-players-on-steam-1486713/,embed.gamereactor.eu,9,False,1,player_population,ESTIMATE:1
+SRC00193,https://epiccarry.com/blogs/apex-legends-tier-list/,epiccarry.com,9,False,6,legend_performance; legend_pick_rates,THIRD_PARTY:6
+SRC00194,https://esports-news.co.uk/?p=175288,esports-news.co.uk,9,False,6,competitive_meta; legend_pick_rates,INFERENCE:1; THIRD_PARTY:2; ESTIMATE:3
+SRC00195,https://esports.gg/guides/apex-legends/apex-gun-stats-sheet-for-apex-legends-season-12/,esports.gg,8,False,2,weapon_stats,DISPUTED:2
+SRC00196,https://esports.gg/guides/apex-legends/apex-legends-pick-rates/,esports.gg,9,False,3,legend_pick_rates,THIRD_PARTY:3
+SRC00197,https://esports.gg/guides/apex-legends/apex-legends-season-30-patch-notes-bloodhound-rework-and-all-legend-balance-changes/,esports.gg,9,False,11,legend_abilities; legend_changes; weapon_changes,THIRD_PARTY:11
+SRC00198,https://esports.gg/guides/apex-legends/apex-legends-tier-list/,esports.gg,9,False,8,legend_performance; legend_pick_rates,THIRD_PARTY:7; CORROBORATED:1
+SRC00199,https://esports.gg/guides/apex-legends/apex-ttk-spreadsheet-for-season-11/,esports.gg,9,False,3,weapon_stats,THIRD_PARTY:2; CALCULATED:1
+SRC00200,https://esports.gg/news/apex-legends/algs-2026-championship-schedule-matches-and-results,esports.gg,9,False,1,competitive_meta,THIRD_PARTY:1
+SRC00201,https://esports.gg/news/apex-legends/algs-2026-championship-schedule-matches-and-results/,esports.gg,9,False,1,competitive_meta,CORROBORATED:1
+SRC00202,https://esports.gg/news/apex-legends/algs-champs-meta-pick-rates-leave-out-seer-in-favor-of-bangalore-and-catalyst,esports.gg,9,False,4,legend_pick_rates,THIRD_PARTY:3; UNAVAILABLE:1
+SRC00203,https://esports.gg/news/apex-legends/algs-hit-by-major-hacking-genburten-and-imperialhal-get-cheats,esports.gg,9,False,1,technical_changes,CORROBORATED:1
+SRC00204,https://esports.gg/news/apex-legends/algs-year-5-champions,esports.gg,9,False,1,competitive_meta,CORROBORATED:1
+SRC00205,https://esports.gg/news/apex-legends/algs-year-6-roadmap/,esports.gg,9,False,2,competitive_meta,CORROBORATED:1; THIRD_PARTY:1
+SRC00206,https://esports.gg/news/apex-legends/analysis-gibraltar-pick-rate-apex-legends,esports.gg,9,False,5,legend_compositions; legend_pick_rates,THIRD_PARTY:3; CORROBORATED:1; ESTIMATE:1
+SRC00207,https://esports.gg/news/apex-legends/apex-elite-weapons-re45/,esports.gg,9,False,1,weapon_stats,THIRD_PARTY:1
+SRC00208,https://esports.gg/news/apex-legends/apex-legends-aftershock-event-release-date-fuse-prestige-skin-and-more,esports.gg,9,False,1,event_rewards,THIRD_PARTY:1
+SRC00209,https://esports.gg/news/apex-legends/apex-legends-ash-nerf-season-26-patch-26-1/,esports.gg,9,False,5,legend_changes; legend_pick_rates; patches,CORROBORATED:1; THIRD_PARTY:3; ESTIMATE:1
+SRC00210,https://esports.gg/news/apex-legends/apex-legends-cipher-patch-notes-all-buffs-and-nerfs-in-season-31/,esports.gg,9,False,22,legend_changes; legend_upgrades; map_changes; weapon_changes; weapon_stats,THIRD_PARTY:10; UNAVAILABLE:4; CORROBORATED:7; ESTIMATE:1
+SRC00211,https://esports.gg/news/apex-legends/apex-legends-patch-notes-season-28-gets-hardlight-plus-fuse-bloodhound-and-catalyst-buffs,esports.gg,9,False,1,legend_changes,CORROBORATED:1
+SRC00212,https://esports.gg/news/apex-legends/apex-legends-season-13-storm-point-map,esports.gg,9,False,1,map_changes,THIRD_PARTY:1
+SRC00213,https://esports.gg/news/apex-legends/apex-legends-season-16-unveils-class-rework-no-new-legend-added/,esports.gg,9,False,21,gameplay_changes; legend_changes; legends,CORROBORATED:16; DISPUTED:4; THIRD_PARTY:1
+SRC00214,https://esports.gg/news/apex-legends/apex-legends-sparrow-abilities-and-more,esports.gg,9,False,3,legend_abilities; legend_upgrades,THIRD_PARTY:3
+SRC00215,https://esports.gg/news/apex-legends/apex-legends-steam-player-numbers-drops-to-lowest-level-in-years,esports.gg,9,False,1,player_population,ESTIMATE:1
+SRC00216,https://esports.gg/news/apex-legends/apex-mid-season-22-patch-notes-finally-nerfs-revenant,esports.gg,9,False,1,legend_changes,THIRD_PARTY:1
+SRC00217,https://esports.gg/news/apex-legends/apex-ranked-changes-season-26/,esports.gg,9,False,1,ranked_rules,CORROBORATED:1
+SRC00218,https://esports.gg/news/apex-legends/apex-ring-changes-explained-more-damage-faster-games,esports.gg,9,False,1,gameplay_changes,THIRD_PARTY:1
+SRC00219,https://esports.gg/news/apex-legends/apex-season-20-patch-delivers-game-changing-bangalore-nerf/,esports.gg,9,False,12,legend_changes; patches; weapon_changes,THIRD_PARTY:12
+SRC00220,https://esports.gg/news/apex-legends/apex-season-23-patch-notes-all-changes,esports.gg,9,False,11,legend_changes; legend_upgrades; weapon_changes,THIRD_PARTY:11
+SRC00221,https://esports.gg/news/apex-legends/apex-season-26-patch-notes-winners-and-losers/,esports.gg,9,False,2,legend_changes,THIRD_PARTY:2
+SRC00222,https://esports.gg/news/apex-legends/apex-space-hunt-event-adds-new-universal-heirloom-to-the-game,esports.gg,9,False,6,event_gameplay_changes; event_rewards,CORROBORATED:2; THIRD_PARTY:4
+SRC00223,https://esports.gg/news/apex-legends/ash-becomes-most-picked-legend-after-apex-season-24-buffs,esports.gg,9,False,1,legend_changes,THIRD_PARTY:1
+SRC00224,https://esports.gg/news/apex-legends/everything-you-need-to-know-about-ordnances-in-apex-legends,esports.gg,9,False,2,equipment_changes,THIRD_PARTY:2
+SRC00225,https://esports.gg/news/apex-legends/gonext-take-shock-algs-year-4-championship-win-in-japan,esports.gg,9,False,1,competitive_meta,CORROBORATED:1
+SRC00226,https://esports.gg/news/apex-legends/how-much-does-the-apex-legends-universal-heirloom-cost,esports.gg,9,False,3,event_rewards,THIRD_PARTY:2; DISPUTED:1
+SRC00227,https://esports.gg/news/apex-legends/justice-pathfinder-is-getting-a-buff-in-apex-season-25,esports.gg,9,False,3,legend_changes; legend_stats,DISPUTED:3
+SRC00228,https://esports.gg/news/apex-legends/loba-and-mirage-get-huge-buffs-in-apex-mid-season-patch-notes,esports.gg,9,False,2,legend_changes,THIRD_PARTY:2
+SRC00229,https://esports.gg/news/apex-legends/season-12-patch-notes-new-kinetic-loader-hop-up-crypto-rework-volt-to-care-package-and-more,esports.gg,8,False,9,equipment; equipment_changes; loot_pools; weapon_changes,DISPUTED:2; CORROBORATED:3; THIRD_PARTY:4
+SRC00230,https://esports.gg/news/apex-legends/spacestation-gaming-take-algs-split-2-playoff-title,esports.gg,9,False,2,competitive_meta,THIRD_PARTY:1; CORROBORATED:1
+SRC00231,https://esports.gg/news/apex-legends/the-assault-class-is-getting-a-huge-buff-in-apex-season-24,esports.gg,9,False,1,legend_changes,CORROBORATED:1
+SRC00232,https://esports.gg/news/apex-legends/tsm-crowned-winners-of-algs-year-3-champs,esports.gg,9,False,3,competitive_meta,CORROBORATED:3
+SRC00233,https://esports.gg/news/apex-legends/wattson-gets-huge-buff-in-apex-season-25-mid-season-patch-notes,esports.gg,9,False,4,legend_changes; patches,THIRD_PARTY:4
+SRC00234,https://esports.gg/news/apex-legends/which-legend-has-the-highest-algs-pick-rate,esports.gg,9,False,9,legend_pick_rates,THIRD_PARTY:9
+SRC00235,https://esportsinsider.com/2025/01/alliance-algs-year-4-championship-group-stage-win,esportsinsider.com,9,False,1,competitive_meta,THIRD_PARTY:1
+SRC00236,https://esportsinsider.com/2025/02/apex-legends-global-series-algs-year-5,esportsinsider.com,9,False,1,competitive_meta,THIRD_PARTY:1
+SRC00237,https://esportsinsider.com/2025/11/algs-championship-map-pool-change,esportsinsider.com,9,False,1,competitive_meta,CORROBORATED:1
+SRC00238,https://esportsinsider.com/2026/01/algs-most-popular-weapons-year-5-championship,esportsinsider.com,9,False,10,competitive_meta,THIRD_PARTY:10
+SRC00239,https://esportsinsider.com/2026/01/imperialhal-controller-banned-for-algs-year-5-championship,esportsinsider.com,9,False,1,competitive_meta,CORROBORATED:1
+SRC00240,https://esportsinsider.com/2026/01/oblivion-win-algs-year-5-championship-2026,esportsinsider.com,9,False,6,competitive_meta,CORROBORATED:1; DISPUTED:1; THIRD_PARTY:4
+SRC00241,https://esportsinsider.com/?p=198091,esportsinsider.com,9,False,1,map_rotations,THIRD_PARTY:1
+SRC00242,https://esportstales.com/apex-legends/most-played-characters-and-tier-list,esportstales.com,9,False,4,legend_pick_rates,THIRD_PARTY:4
+SRC00243,https://esportstales.com/apex-legends/rank-distribution-and-percentage-of-players-by-tier,esportstales.com,9,False,1,ranked_distribution,UNAVAILABLE:1
+SRC00244,https://esportsworldcup.com/en/news/algs-midseason-playoffs-at-ewc25-vk-gaming-champions,esportsworldcup.com,9,False,1,competitive_meta,CORROBORATED:1
+SRC00245,https://esportsworldcup.com/en/press-releases/unlimit-stage-last-minute-comeback,esportsworldcup.com,9,False,1,competitive_meta,CORROBORATED:1
+SRC00246,https://essentiallysports.com/apex-legends-patch-fixes-winter-express-bugs-and-algs-winter-circuit-announced-esports-news,essentiallysports.com,9,False,1,patches,THIRD_PARTY:1
+SRC00247,https://forums.ea.com/blog/apex-legends-game-info-hub-en/1-1-1-patch-notes---live-04162019/9457495,forums.ea.com,1,True,2,gameplay_changes; patches,DISPUTED:1; OFFICIAL_CONFIRMED:1
+SRC00248,https://forums.ea.com/blog/apex-legends-game-info-hub-en/3-1-patch-notes/9459568,forums.ea.com,2,True,1,patches,OFFICIAL_CONFIRMED:1
+SRC00249,https://forums.ea.com/blog/apex-legends-game-info-hub-en/an-update-from-the-anti-cheat-team---081026/13782733,forums.ea.com,1,True,1,technical_changes,OFFICIAL_CONFIRMED:1
+SRC00250,https://forums.ea.com/blog/apex-legends-game-info-hub-en/an-update-from-the-anti-cheat-team---11042026/13850748,forums.ea.com,1,True,1,technical_changes,DISPUTED:1
+SRC00251,https://forums.ea.com/blog/apex-legends-game-info-hub-en/anti-cheat-and-aim-assist-update---1782026/13651832,forums.ea.com,3,True,1,gameplay_changes,THIRD_PARTY:1
+SRC00252,https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends%E2%84%A2-cipher-patch-notes/13845884,forums.ea.com,2,True,4,legend_changes; patches,OFFICIAL_CONFIRMED:3; DISPUTED:1
+SRC00253,https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends%E2%84%A2-hunted-patch-notes/9465063,forums.ea.com,2,True,2,legend_changes; legends,OFFICIAL_CONFIRMED:2
+SRC00254,https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends%e2%84%a2-cipher-patch-notes/13845884,forums.ea.com,2,True,2,gameplay_changes; map_changes,OFFICIAL_CONFIRMED:2
+SRC00255,https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends%e2%84%a2-matchmaking-test-update/12964365,forums.ea.com,1,True,1,ranked_distribution,UNAVAILABLE:1
+SRC00256,https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends-2-19-2019-preseason-patch-notes-02/9457076,forums.ea.com,2,True,1,patches,OFFICIAL_CONFIRMED:1
+SRC00257,https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends-escape-patch-notes/9464224,forums.ea.com,9,True,1,ranked_rules,THIRD_PARTY:1
+SRC00258,https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends-latest-update-061026/13776544,forums.ea.com,1,True,2,technical_changes,OFFICIAL_CONFIRMED:2
+SRC00259,https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends-latest-update-12162026/13936854,forums.ea.com,2,True,2,patches,OFFICIAL_CONFIRMED:2
+SRC00260,https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends-matchmaking-test-results---09302026/13761856,forums.ea.com,1,True,2,matchmaking_changes,OFFICIAL_CONFIRMED:1; DISPUTED:1
+SRC00261,https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends-season-2-patch-notes---722019/9458102,forums.ea.com,2,True,4,map_changes; map_pois; patches,OFFICIAL_CONFIRMED:2; THIRD_PARTY:2
+SRC00262,https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends™-breakout-patch-notes/9467127,forums.ea.com,2,True,2,legend_stats,OFFICIAL_CONFIRMED:2
+SRC00263,https://forums.ea.com/blog/apex-legends-game-info-hub-en/breach-designer%e2%80%99s-notes/13171471,forums.ea.com,4,True,4,legend_abilities; legend_changes; legend_upgrades,OFFICIAL_CONFIRMED:4
+SRC00264,https://forums.ea.com/blog/apex-legends-game-info-hub-en/controller-anti-cheat-enforcement--ban-wave-update-%E2%80%94-09022026/13686028,forums.ea.com,1,True,1,technical_changes,DISPUTED:1
+SRC00265,https://forums.ea.com/blog/apex-legends-game-info-hub-en/fight-or-fright-collection-event-coming-october-15th/9458984,forums.ea.com,1,True,2,events; game_modes,CORROBORATED:2
+SRC00266,https://forums.ea.com/blog/apex-legends-game-info-hub-en/grand-soir%C3%A9e-patch-notes/9460557,forums.ea.com,2,True,2,map_changes; patches,OFFICIAL_CONFIRMED:2
+SRC00267,https://forums.ea.com/blog/apex-legends-game-info-hub-en/legend-meta---dev-ama-recap/13008512,forums.ea.com,4,True,3,gameplay_changes; patches,OFFICIAL_CONFIRMED:3
+SRC00268,https://forums.ea.com/blog/apex-legends-game-info-hub-en/let%E2%80%99s-talk-about-weapons-and-legend-meta-s28-1/13318215,forums.ea.com,4,True,2,gameplay_changes,OFFICIAL_CONFIRMED:2
+SRC00269,https://forums.ea.com/blog/apex-legends-game-info-hub-en/let%e2%80%99s-talk-about-weapons-and-legend-meta-s28-1/13318215,forums.ea.com,1,True,1,weapon_changes,OFFICIAL_CONFIRMED:1
+SRC00270,https://forums.ea.com/blog/apex-legends-game-info-hub-en/lost-treasures-patch-notes/9461841,forums.ea.com,2,True,3,map_changes; map_pois; patches,OFFICIAL_CONFIRMED:3
+SRC00271,https://forums.ea.com/blog/apex-legends-game-info-hub-en/new-ltm-control/9464598,forums.ea.com,1,True,1,game_modes,OFFICIAL_CONFIRMED:1
+SRC00272,https://forums.ea.com/blog/apex-legends-game-info-hub-en/new-updates-coming-with-apex-legends%E2%84%A2-cipher/13836778,forums.ea.com,1,True,1,weapon_changes,THIRD_PARTY:1
+SRC00273,https://forums.ea.com/blog/apex-legends-game-info-hub-en/new-updates-coming-with-apex-legends%E2%84%A2-resurrection/9466484,forums.ea.com,1,True,1,patches,OFFICIAL_CONFIRMED:1
+SRC00274,https://forums.ea.com/blog/apex-legends-game-info-hub-en/patch-notes-the-iron-crown-event-is-going-live-on-all-platforms---8132019/9458351,forums.ea.com,2,True,1,patches,DISPUTED:1
+SRC00275,https://forums.ea.com/blog/apex-legends-game-info-hub-en/ranked-matchmaking-test---season-26/12817823,forums.ea.com,1,True,3,matchmaking_changes; ranked_distribution; ranked_rules,OFFICIAL_CONFIRMED:1; UNAVAILABLE:2
+SRC00276,https://forums.ea.com/blog/apex-legends-game-info-hub-en/season-3-meltdown-patch-notes/9458756,forums.ea.com,2,True,3,map_changes; map_rotations; patches,OFFICIAL_CONFIRMED:2; THIRD_PARTY:1
+SRC00277,https://forums.ea.com/blog/apex-legends-game-info-hub-en/season-4-assimilation-patch-notes/9460998,forums.ea.com,2,True,1,patches,OFFICIAL_CONFIRMED:1
+SRC00278,https://forums.ea.com/blog/apex-legends-game-info-hub-en/season-5-patch-notes/9461374,forums.ea.com,2,True,2,map_rotations; patches,OFFICIAL_CONFIRMED:2
+SRC00279,https://forums.ea.com/blog/apex-legends-game-info-hub-en/season-6-game-update-patch---aug-20/9462154,forums.ea.com,2,True,1,patches,OFFICIAL_CONFIRMED:1
+SRC00280,https://forums.ea.com/blog/apex-legends-game-info-hub-en/season-8-patch-notes/9463075,forums.ea.com,2,True,1,patches,UNAVAILABLE:1
+SRC00281,https://forums.ea.com/blog/apex-legends-game-info-hub-en/system-override-collection-event-patch-notes/9461095,forums.ea.com,2,True,1,patches,OFFICIAL_CONFIRMED:1
+SRC00282,https://forums.ea.com/blog/apex-legends-game-info-hub-en/test-ranked-premades-limited-to-1-tier/13419915,forums.ea.com,1,True,1,matchmaking_changes,OFFICIAL_CONFIRMED:1
+SRC00283,https://forums.ea.com/blog/apex-legends-game-info-hub-en/the-legendary-hunt-begins--patch-notes/9457641,forums.ea.com,2,True,1,patches,OFFICIAL_CONFIRMED:1
+SRC00284,https://forums.ea.com/blog/apex-legends-game-info-hub-en/the-old-ways-event-patch-notes/9461213,forums.ea.com,2,True,4,map_changes; map_rotations; patches,OFFICIAL_CONFIRMED:4
+SRC00285,https://forums.ea.com/discussions/apex-legends-feedback-en/apex-legends-r-301-carbine-stats-season-9-damage-handling-and-more/8498396,forums.ea.com,8,True,1,weapon_stats,DISPUTED:1
+SRC00286,https://forums.ea.com/discussions/apex-legends-feedback-en/apex-legends-sentinel-stats-season-9-damage-handling-and-more/8498528,forums.ea.com,9,True,4,weapon_stats,THIRD_PARTY:1; DISPUTED:2; CALCULATED:1
+SRC00287,https://forums.ea.com/discussions/apex-legends-feedback-en/crypto-changes--early-thoughts--feedback/13849181,forums.ea.com,9,True,3,legend_changes,THIRD_PARTY:2; DISPUTED:1
+SRC00288,https://forums.ea.com/discussions/apex-legends-feedback-en/legends%EF%BC%9Adesigner%E2%80%99s-notes/13375788,forums.ea.com,9,True,1,gameplay_changes,INFERENCE:1
+SRC00289,https://forums.ea.com/discussions/apex-legends-feedback-en/ranked-integrity-ban-waves-are-not-enough-for-free-accounts/13377879,forums.ea.com,9,True,1,technical_changes,THIRD_PARTY:1
+SRC00290,https://forums.ea.com/discussions/apex-legends-general-discussion-en/apex-legends-season-24-early-patch-notes/11869312,forums.ea.com,1,True,1,patches,OFFICIAL_CONFIRMED:1
+SRC00291,https://forums.ea.com/discussions/apex-legends-general-discussion-en/apex-servers-tick-rate-in-2026-has-it-improved/12692789,forums.ea.com,9,True,2,technical_changes,CORROBORATED:1; THIRD_PARTY:1
+SRC00292,https://forums.ea.com/discussions/apex-legends-general-discussion-en/early-s12-patch-notes/5643021,forums.ea.com,9,True,1,patches,DISPUTED:1
+SRC00293,https://forums.ea.com/discussions/apex-legends-general-discussion-en/every-attachment-explained/5438679,forums.ea.com,9,True,4,equipment; equipment_changes; loot_pools,THIRD_PARTY:2; DISPUTED:2
+SRC00294,https://forums.ea.com/discussions/apex-legends-general-discussion-en/input-based-matchmaking/5765524,forums.ea.com,9,True,1,technical_changes,UNAVAILABLE:1
+SRC00295,https://forums.ea.com/discussions/apex-legends-general-discussion-en/legend-bans/13622861,forums.ea.com,1,True,1,gameplay_changes,OFFICIAL_CONFIRMED:1
+SRC00296,https://forums.ea.com/discussions/apex-legends-general-discussion-en/season-1-wild-frontier-patch-notes/5218062,forums.ea.com,2,True,1,patches,DISPUTED:1
+SRC00297,https://forums.ea.com/discussions/apex-legends-general-discussion-en/season-14-hunted-patch-notes/5660601,forums.ea.com,9,True,4,legend_changes,DISPUTED:1; THIRD_PARTY:3
+SRC00298,https://forums.ea.com/discussions/apex-legends-general-discussion-en/season-18-resurrection-and-revenant-rework/5712619,forums.ea.com,9,True,1,legend_changes,THIRD_PARTY:1
+SRC00299,https://forums.ea.com/discussions/apex-legends-general-discussion-en/season-20-breakout-discussion/5797843,forums.ea.com,8,True,1,game_modes,CORROBORATED:1
+SRC00300,https://forums.ea.com/discussions/apex-legends-general-discussion-en/season-23-from-the-rift-updates--patch-notes/5737011,forums.ea.com,1,True,2,patches; weapon_changes,OFFICIAL_CONFIRMED:1; UNAVAILABLE:1
+SRC00301,https://forums.ea.com/discussions/apex-legends-general-discussion-en/season-23-from-the-rift-updates--patch-notes/5737011/replies/5737018,forums.ea.com,9,True,1,legend_stats,THIRD_PARTY:1
+SRC00302,https://forums.ea.com/discussions/apex-legends-general-discussion-en/server-patch-live-on-all-platforms---7102019/5294461,forums.ea.com,2,True,1,patches,OFFICIAL_CONFIRMED:1
+SRC00303,https://forums.ea.com/discussions/apex-legends-general-discussion-en/tickrate-stuff/5524360,forums.ea.com,9,True,2,technical_changes,UNAVAILABLE:1; THIRD_PARTY:1
+SRC00304,https://gamedeveloper.com/business/ea-reportedly-kills-apex-legends-uk-based-qa-team,gamedeveloper.com,9,False,1,player_population,THIRD_PARTY:1
+SRC00305,https://gameinformer.com/2019/02/04/respawn-reveals-and-releases-apex-legends-a-battle-royale-game-set-in-titanfalls,gameinformer.com,9,False,2,patches; seasons,CORROBORATED:2
+SRC00306,https://gameleap.com/articles/apex-legends-season-20-all-ranked-matchmaking-changes,gameleap.com,9,False,1,ranked_rules,THIRD_PARTY:1
+SRC00307,https://gamepur.com/?p=429845,gamepur.com,9,False,2,weapon_changes; weapon_stats,THIRD_PARTY:2
+SRC00308,https://gamerant.com/apex-legends-movement-update-tap-strafing-problems/,gamerant.com,9,False,1,gameplay_changes,THIRD_PARTY:1
+SRC00309,https://gamerant.com/apex-legends-season-13-launch-new-steam-player-record/,gamerant.com,9,False,1,player_population,THIRD_PARTY:1
+SRC00310,https://gameriv.com/apex-legends-controller-aim-assist-nerfed-as-accuracy-drops-2-4/,gameriv.com,9,False,1,technical_changes,THIRD_PARTY:1
+SRC00311,https://gameriv.com/apex-legends-crypto-gets-more-buffs-as-worlds-edge-loot-vaults-are-removed/,gameriv.com,9,False,2,legend_changes,THIRD_PARTY:2
+SRC00312,https://gameriv.com/apex-legends-hits-325502-concurrent-players-on-steam-highest-peak-since-june-2024/,gameriv.com,9,False,3,player_population,CORROBORATED:2; DISPUTED:1
+SRC00313,https://gameriv.com/apex-legends-players-think-respawn-secretly-nerfed-aim-assist-after-season-30-update/,gameriv.com,9,False,1,gameplay_changes,THIRD_PARTY:1
+SRC00314,https://gameriv.com/apex-legends-rank-distribution/,gameriv.com,9,False,1,ranked_distribution,DISPUTED:1
+SRC00315,https://gameriv.com/apex-legends-ranked-overhaul-season-31-legend-bans-season-32-new-ranks-and-pro-am-league/,gameriv.com,9,False,2,gameplay_changes; ranked_rules,DISPUTED:1; THIRD_PARTY:1
+SRC00316,https://gameriv.com/apex-legends-season-19-ignite-ranked-changes/,gameriv.com,9,False,1,ranked_rules,CORROBORATED:1
+SRC00317,https://gameriv.com/apex-legends-season-31-designer-notes-reveal-crypto-rework-akimbo-wingman-and-strongholds/,gameriv.com,9,False,8,gameplay_changes; legend_changes; weapon_changes; weapons,CORROBORATED:1; DISPUTED:2; THIRD_PARTY:5
+SRC00318,https://gameriv.com/apex-legends-season-31-patch-notes/,gameriv.com,9,False,20,equipment; equipment_changes; gameplay_changes; legend_abilities; legend_changes; legend_upgrades; loot_pools; map_rotations; weapon_changes,CORROBORATED:4; THIRD_PARTY:11; INFERENCE:1; UNAVAILABLE:4
+SRC00319,https://gameriv.com/apex-legends-season-32-leak/,gameriv.com,9,False,2,map_changes,THIRD_PARTY:2
+SRC00320,https://gameriv.com/apex-legends-sets-a-new-player-record-for-the-season-with-a-huge-24-hour-peak/,gameriv.com,9,False,1,player_population,DISPUTED:1
+SRC00321,https://gameriv.com/top-10-meta-characters-in-apex-legends/,gameriv.com,9,False,5,legend_performance; legend_pick_rates,THIRD_PARTY:2; DISPUTED:3
+SRC00322,https://games.gg/apex-legends/guides/apex-legends-bloodhound-rework-all-changes-explained/,games.gg,9,False,5,legend_abilities; legend_changes; legend_stats,THIRD_PARTY:3; ESTIMATE:2
+SRC00323,https://games.gg/apex-legends/guides/apex-legends-car-nemesis-nerf-patch-notes/,games.gg,9,False,19,gameplay_changes; patches; weapon_changes; weapon_stats,CORROBORATED:6; THIRD_PARTY:7; INFERENCE:4; DISPUTED:2
+SRC00324,https://games.gg/apex-legends/guides/apex-legends-crypto-rework-guide-drone-emp-upgrades/,games.gg,9,False,6,legend_abilities; legend_stats; legend_upgrades,CORROBORATED:2; THIRD_PARTY:4
+SRC00325,https://gamespot.com/articles/apex-legends-all-legend-upgrades-and-shield-cores-explained/1100-6521025/,gamespot.com,9,False,13,equipment; equipment_changes; gameplay_changes; loot_pools,CORROBORATED:4; THIRD_PARTY:9
+SRC00326,https://gamespot.com/articles/apex-legends-ballistic-abilities-lore-and-everything-we-know/1100-6513514/,gamespot.com,9,False,1,legend_abilities,DISPUTED:1
+SRC00327,https://gamespot.com/articles/apex-legends-chaos-theory-patch-notes-released-lots-of-quality-of-life-updates/1100-6488423/,gamespot.com,9,False,2,legend_changes; legend_stats,THIRD_PARTY:2
+SRC00328,https://gamespot.com/articles/apex-legends-imperial-guard-collection-event-includes-discounted-wraith-heirloom/1100-6511988/,gamespot.com,9,False,1,event_rewards,THIRD_PARTY:1
+SRC00329,https://gamespot.com/articles/apex-legends-monsters-within-2021-skins-and-everything-to-know-about-the-halloween-event/1100-6497009/,gamespot.com,9,False,2,event_gameplay_changes; event_rewards,THIRD_PARTY:2
+SRC00330,https://gamespot.com/articles/apex-legends-new-character-classes-explained/1100-6511265/,gamespot.com,9,False,2,legend_changes; legend_upgrades,THIRD_PARTY:1; UNAVAILABLE:1
+SRC00331,https://gamespot.com/articles/apex-legends-peacekeeper-shotgun-has-been-nerfed-u/1100-6471962/,gamespot.com,9,False,2,patches; weapon_changes,THIRD_PARTY:2
+SRC00332,https://gamespot.com/articles/apex-legends-season-13-patch-notes-finally-nerf-fortified-legends/1100-6503262/,gamespot.com,9,False,3,legend_changes; weapon_changes,CORROBORATED:1; THIRD_PARTY:2
+SRC00333,https://gamespot.com/articles/apex-legends-season-15-patch-notes-reveal-a-revamped-ui-but-no-legend-tweaks/1100-6508746/,gamespot.com,9,False,1,legend_changes,CORROBORATED:1
+SRC00334,https://gamespot.com/articles/apex-legends-season-16-sees-highest-peak-player-count-on-steam-since-season-14/1100-6511563/,gamespot.com,9,False,1,player_population,UNAVAILABLE:1
+SRC00335,https://gamespot.com/articles/apex-legends-season-17-patch-notes-make-drastic-changes-to-legend-classes/1100-6513906/,gamespot.com,9,False,3,legend_changes,CORROBORATED:1; THIRD_PARTY:2
+SRC00336,https://gamespot.com/articles/apex-legends-season-18-patch-notes-confirm-disruptor-rounds-are-returning/1100-6516621/,gamespot.com,9,False,5,equipment; equipment_changes; loot_pools,DISPUTED:2; THIRD_PARTY:3
+SRC00337,https://gamespot.com/articles/apex-legends-sets-new-player-record-at-season-9-launch/1100-6491025,gamespot.com,9,False,1,player_population,DISPUTED:1
+SRC00338,https://gamespot.com/articles/apex-legends-the-old-ways-update-gives-revenant-so/1100-6475744/,gamespot.com,9,False,6,legend_changes; legend_stats,THIRD_PARTY:5; CORROBORATED:1
+SRC00339,https://gamespot.com/articles/apex-legends-throwing-knife-isnt-here-to-stay-but-more-ltms-are-on-the-way/1100-6507756/,gamespot.com,9,False,1,weapon_stats,THIRD_PARTY:1
+SRC00340,https://gamespot.com/articles/respawn-announces-new-celestial-sunrise-collection-event-featuring-new-hardcore-ltm/1100-6510692/,gamespot.com,9,False,3,event_gameplay_changes; event_rewards,THIRD_PARTY:3
+SRC00341,https://gamespot.com/articles/respawn-unveils-170-peacekeeper-skin-and-players-are-furious/1100-6510854/,gamespot.com,9,False,1,event_rewards,DISPUTED:1
+SRC00342,https://gamespot.com/articles/revenant-guide-apex-legends/1100-6473464/,gamespot.com,9,False,8,legend_abilities; legend_changes,CORROBORATED:4; THIRD_PARTY:4
+SRC00343,https://gamespot.com/gallery/apex-legends-5th-anniversary-collection-event-rewards-players-with-heirloom-shards-free-event-packs/2900-5084/,gamespot.com,9,False,3,event_rewards; events,THIRD_PARTY:3
+SRC00344,https://gamesradar.com/apex-legends-bans-2000-dashboarding-cheaters,gamesradar.com,9,False,1,technical_changes,THIRD_PARTY:1
+SRC00345,https://gameworldobserver.com/2022/08/11/apex-legends-breaks-its-steam-record-511k-peak-concurrent-players,gameworldobserver.com,9,False,1,player_population,CORROBORATED:1
+SRC00346,https://gameworldobserver.com/2024/03/15/respawn-layoffs-apex-legends-ea-restructuring,gameworldobserver.com,9,False,1,player_population,CORROBORATED:1
+SRC00347,https://gamingbolt.com/?p=552160,gamingbolt.com,9,False,1,weapon_changes,THIRD_PARTY:1
+SRC00348,https://gamingroute.com/apex-legends-season-31-cipher/,gamingroute.com,9,False,1,weapon_changes,CORROBORATED:1
+SRC00349,https://gematsu.com/2023/01/apex-legends-mobile-to-end-service-on-may-1,gematsu.com,9,False,3,technical_changes,CORROBORATED:2; CALCULATED:1
+SRC00350,https://gfinityesports.com/article/apex-legends-season-5-patch-notes-fix-loba-mobile-respawn-beacon,gfinityesports.com,9,False,1,patches,CORROBORATED:1
+SRC00351,https://gladiatorboost.com/news/apex-legends-season-31-crypto-akimbo-wingman-strongholds/,gladiatorboost.com,9,False,2,gameplay_changes,CORROBORATED:1; THIRD_PARTY:1
+SRC00352,https://help.ea.com/articles/apex-legends/abilities,help.ea.com,9,True,1,legend_abilities,THIRD_PARTY:1
+SRC00353,https://help.ea.com/en/articles/apex-legends/abilities/,help.ea.com,1,True,4,legends,OFFICIAL_CONFIRMED:4
+SRC00354,https://help.ea.com/en/articles/apex-legends/crafting-and-currency/,help.ea.com,1,True,1,event_rewards,OFFICIAL_CONFIRMED:1
+SRC00355,https://help.ea.com/en/articles/apex-legends/ranked/,help.ea.com,1,True,4,ranked_rules,OFFICIAL_CONFIRMED:3; DISPUTED:1
+SRC00356,https://help.ea.com/en/articles/apex-legends/seasons-and-updates/,help.ea.com,1,True,46,game_modes; legends; map_changes; map_pois; map_rotations; maps; seasons; weapon_changes; weapons,OFFICIAL_CONFIRMED:43; CORROBORATED:2; THIRD_PARTY:1
+SRC00357,https://icon-era.com/statistics/apex-player-count/,icon-era.com,9,False,1,player_population,THIRD_PARTY:1
+SRC00358,https://idcgames.com/en/apex-legends/news/winter-express-returns-to-apex-legends-for-a-festive-train-battle-2026-12-04-08-55-14392,idcgames.com,9,False,1,events,CORROBORATED:1
+SRC00359,https://insider-gaming.com/apex-legends-season-30-marked-update-early-patch-notes-bloodhound-loba-rampart-buffs-worlds-edge-map-changed/,insider-gaming.com,9,False,6,map_changes; map_pois; maps,DISPUTED:6
+SRC00360,https://insider-gaming.com/team-liquid-win-algs-split-2-playoffs-final/,insider-gaming.com,9,False,4,competitive_meta,CORROBORATED:1; THIRD_PARTY:3
+SRC00361,https://jamtest.dexerto.com/apex-legends/apex-legends-is-losing-players-as-steam-player-count-hits-lowest-in-over-3-years-2894034,jamtest.dexerto.com,9,False,1,player_population,ESTIMATE:1
+SRC00362,https://jamtest.dexerto.com/apex-legends/underrated-apex-legends-character-is-s-tier-after-small-season-24-buffs-3133145,jamtest.dexerto.com,9,False,1,legend_changes,THIRD_PARTY:1
+SRC00363,https://jeu.video/article/apex-legends-patch-car-nemesis,jeu.video,9,False,1,weapon_changes,CORROBORATED:1
+SRC00364,https://kotaku.com/apex-legends-ranked-season-20-changes-rp-lp-mmr-trials-1851225999,kotaku.com,9,False,1,matchmaking_changes,THIRD_PARTY:1
+SRC00365,https://lfcarry.com/guides/apex-legends-tier-list,lfcarry.com,9,False,2,legend_performance; legend_pick_rates,THIRD_PARTY:2
+SRC00366,https://liquipedia.net/apexlegends/30-30_Repeater,liquipedia.net,8,False,1,weapon_stats,THIRD_PARTY:1
+SRC00367,https://liquipedia.net/apexlegends/Peacekeeper,liquipedia.net,8,False,2,weapon_stats; weapons,THIRD_PARTY:1; CORROBORATED:1
+SRC00368,https://liquipedia.net/apexlegends/Portal:Weapons,liquipedia.net,8,False,6,weapon_stats; weapons,CORROBORATED:1; DISPUTED:4; ESTIMATE:1
+SRC00369,https://liquipedia.net/apexlegends/R-99,liquipedia.net,8,False,8,weapon_changes; weapon_stats,THIRD_PARTY:7; DISPUTED:1
+SRC00370,https://liquipedia.net/apexlegends/Season/Legacy,liquipedia.net,8,False,1,weapons,CORROBORATED:1
+SRC00371,https://liquipedia.net/apexlegends/Weapons,liquipedia.net,8,False,40,weapon_stats; weapons,THIRD_PARTY:14; DISPUTED:11; ESTIMATE:3; CORROBORATED:7; CALCULATED:5
+SRC00372,https://metabot.gg/en/apex-legends/legends,metabot.gg,9,False,1,legend_pick_rates,ESTIMATE:1
+SRC00373,https://metabot.gg/en/apex-legends/legends/rampart,metabot.gg,6,False,1,weapon_stats,THIRD_PARTY:1
+SRC00374,https://metabot.gg/en/apex-legends/map-rotation,metabot.gg,6,False,7,map_rotations,THIRD_PARTY:6; DISPUTED:1
+SRC00375,https://metabot.gg/en/apex-legends/maps,metabot.gg,6,False,4,map_changes; map_rotations,THIRD_PARTY:4
+SRC00376,https://metabot.gg/en/apex-legends/ranked,metabot.gg,6,False,3,legend_pick_rates; ranked_rules,DISPUTED:2; THIRD_PARTY:1
+SRC00377,https://metabot.gg/en/apex-legends/tier-list,metabot.gg,9,False,6,legend_performance; legend_pick_rates,THIRD_PARTY:2; ESTIMATE:2; DISPUTED:2
+SRC00378,https://metabot.gg/en/apex-legends/weapons,metabot.gg,6,False,24,weapon_stats,THIRD_PARTY:4; DISPUTED:14; CORROBORATED:6
+SRC00379,https://metabot.gg/en/apex-legends/weapons/car-smg,metabot.gg,6,False,13,weapon_stats,DISPUTED:6; THIRD_PARTY:3; CORROBORATED:4
+SRC00380,https://metabot.gg/en/apex-legends/weapons/eva-8,metabot.gg,8,False,7,weapon_stats,THIRD_PARTY:4; DISPUTED:1; CORROBORATED:2
+SRC00381,https://metabot.gg/en/apex-legends/weapons/hemlok,metabot.gg,8,False,15,weapon_changes; weapon_stats,CORROBORATED:2; THIRD_PARTY:6; DISPUTED:4; ESTIMATE:3
+SRC00382,https://metabot.gg/en/apex-legends/weapons/kraber,metabot.gg,6,False,15,weapon_changes; weapon_stats,THIRD_PARTY:10; CALCULATED:2; DISPUTED:2; CORROBORATED:1
+SRC00383,https://metabot.gg/en/apex-legends/weapons/longbow,metabot.gg,6,False,8,weapon_stats; weapons,THIRD_PARTY:5; CORROBORATED:3
+SRC00384,https://metabot.gg/en/apex-legends/weapons/mastiff,metabot.gg,6,False,8,weapon_stats,DISPUTED:2; THIRD_PARTY:4; CORROBORATED:2
+SRC00385,https://metabot.gg/en/apex-legends/weapons/nemesis,metabot.gg,8,False,14,weapon_stats,CORROBORATED:5; ESTIMATE:1; DISPUTED:4; THIRD_PARTY:3; CALCULATED:1
+SRC00386,https://metabot.gg/en/apex-legends/weapons/p2020,metabot.gg,6,False,11,weapon_stats,DISPUTED:4; THIRD_PARTY:7
+SRC00387,https://metabot.gg/en/apex-legends/weapons/prowler,metabot.gg,6,False,8,weapon_stats,DISPUTED:3; THIRD_PARTY:4; CORROBORATED:1
+SRC00388,https://metabot.gg/en/apex-legends/weapons/r-301,metabot.gg,8,False,9,weapon_stats; weapons,THIRD_PARTY:6; DISPUTED:3
+SRC00389,https://metabot.gg/en/apex-legends/weapons/re-45,metabot.gg,6,False,12,weapon_stats,THIRD_PARTY:7; CORROBORATED:1; DISPUTED:4
+SRC00390,https://metabot.gg/en/apex-legends/weapons/volt,metabot.gg,6,False,10,weapon_stats,DISPUTED:5; CORROBORATED:1; THIRD_PARTY:3; ESTIMATE:1
+SRC00391,https://metabot.gg/en/apex-legends/weapons/wingman,metabot.gg,6,False,10,weapon_stats,DISPUTED:3; THIRD_PARTY:6; CALCULATED:1
+SRC00392,https://mixed-news.com/en/apex-legends-season-31-akimbo-wingman-strongholds-lifeline/,mixed-news.com,9,False,5,map_changes; weapon_changes; weapon_stats,CORROBORATED:2; THIRD_PARTY:3
+SRC00393,https://mmobomb.com/news/apex-legends-revamps-battle-pass-removing-option-to-buy-coins-splitting-seasons-into-2-splits,mmobomb.com,9,False,2,gameplay_changes; patches,CORROBORATED:2
+SRC00394,https://mobilegamer.biz/apex-legends-mobile-goes-offline-today-after-earning-ea-around-36m/,mobilegamer.biz,9,False,3,player_population,DISPUTED:2; THIRD_PARTY:1
+SRC00395,https://mp1st.com/news/apex-legends-february-5-update-fixes-exploits-tweaks-map-rotations,mp1st.com,9,False,1,patches,THIRD_PARTY:1
+SRC00396,https://mp1st.com/news/apex-legends-update-1-58-february-10-flies-out-for-fixes,mp1st.com,9,False,1,patches,CORROBORATED:1
+SRC00397,https://mp1st.com/news/apex-legends-update-today-may-27-tones-down-mastiff-spawn-rates,mp1st.com,9,False,1,patches,THIRD_PARTY:1
+SRC00398,https://mp1st.com/title-updates-and-patches/apex-legends-marked-mid-season-update-3-20-1-000-134-issued-september-15,mp1st.com,9,False,2,legend_changes,THIRD_PARTY:2
+SRC00399,https://nerdstreet.com/news/2022/5/apex-legends-algs-split-2-playoffs-reignite-win-na-teams-perform-well,nerdstreet.com,9,False,1,competitive_meta,INFERENCE:1
+SRC00400,https://news.ea.com/press-releases/press-releases-details/2026/Electronic-Arts-Reports-Q3-FY26-Results,news.ea.com,1,True,2,player_population,UNAVAILABLE:1; OFFICIAL_CONFIRMED:1
+SRC00401,https://noping.com/blog/apex-legends-season-31-crypto-lifeline-revenant,noping.com,9,False,3,legend_changes,DISPUTED:2; THIRD_PARTY:1
+SRC00402,https://opera.sportskeeda.com/esports/apex-legends-pick-rates-all-legends-tierlist-may-2025,opera.sportskeeda.com,9,False,3,legend_pick_rates,THIRD_PARTY:3
+SRC00403,https://patched.gg/games/apex-legends/apex-legends-cipher-patch-notes,patched.gg,9,False,1,weapon_changes,THIRD_PARTY:1
+SRC00404,https://patched.gg/games/apex-legends/apex-legends-latest-update-11122026,patched.gg,9,False,1,weapon_changes,THIRD_PARTY:1
+SRC00405,https://patched.gg/games/apex-legends/apex-legends-latest-update-12092026,patched.gg,9,False,5,weapon_changes; weapon_stats,CORROBORATED:2; THIRD_PARTY:3
+SRC00406,https://patched.gg/games/apex-legends/apex-legends-marked-patch-notes,patched.gg,9,False,1,weapon_changes,THIRD_PARTY:1
+SRC00407,https://pcgamer.com/apex-legends-is-coming-to-steam-getting-crossplay,pcgamer.com,9,False,1,technical_changes,THIRD_PARTY:1
+SRC00408,https://pcgamer.com/apex-legends-is-crushing-its-concurrent-playercount-record-on-steam,pcgamer.com,9,False,1,player_population,DISPUTED:1
+SRC00409,https://pcgamer.com/fuse-and-caustic-will-get-major-buffs-in-apex-legends-season-10,pcgamer.com,9,False,1,legend_changes,CORROBORATED:1
+SRC00410,https://pcgamer.com/games/battle-royale/apex-legends-ditches-steam-deck-support-ea-says-linux-is-a-path-for-a-variety-of-impactful-exploits-and-cheats,pcgamer.com,9,False,1,technical_changes,CORROBORATED:1
+SRC00411,https://pley.gg/?p=66027,pley.gg,9,False,1,ranked_rules,THIRD_PARTY:1
+SRC00412,https://pley.gg/apex-legends/apex-legends-pick-rates/,pley.gg,9,False,3,legend_pick_rates,ESTIMATE:3
+SRC00413,https://pley.gg/apex-legends/apex-legends-season-27-patch-notes/,pley.gg,8,False,5,legend_changes,THIRD_PARTY:5
+SRC00414,https://pley.gg/apex-legends/ranked-distribution-season-26-split-1/,pley.gg,9,False,2,ranked_distribution,THIRD_PARTY:1; DISPUTED:1
+SRC00415,https://pley.gg/apex-legends/respawn-cut-c-a-r-damage-and-nemesis-magazines-in-apex-legends/,pley.gg,9,False,3,gameplay_changes; weapon_changes,THIRD_PARTY:1; DISPUTED:1; CORROBORATED:1
+SRC00416,https://pley.gg/apex-legends/season-27-designer-notes/,pley.gg,8,False,1,legend_changes,THIRD_PARTY:1
+SRC00417,https://pley.gg/apex-legends/season-27-ranked-matchmaking-changes/,pley.gg,9,False,1,matchmaking_changes,UNAVAILABLE:1
+SRC00418,https://pley.gg/apex-legends/season-28-patch-notes/,pley.gg,8,False,2,gameplay_changes; legend_changes,THIRD_PARTY:2
+SRC00419,https://primagames.com/tips/all-new-apex-legends-class-perks-and-changes-february-2023,primagames.com,9,False,2,legend_changes,THIRD_PARTY:2
+SRC00420,https://progameguides.com/apex-legends/all-legend-buffs-and-nerfs-in-apex-legends-season-14-hunted/,progameguides.com,9,False,3,legend_changes,CORROBORATED:2; THIRD_PARTY:1
+SRC00421,https://progameguides.com/apex-legends/all-original-legends-in-apex-legends/,progameguides.com,9,False,1,legend_changes,THIRD_PARTY:1
+SRC00422,https://progameguides.com/apex-legends/anvil-receiver-returns-for-r-301-and-flatline-in-season-15-of-apex-legends/,progameguides.com,9,False,3,equipment; equipment_changes; loot_pools,DISPUTED:1; THIRD_PARTY:2
+SRC00423,https://progameguides.com/apex-legends/apex-legends-monsters-within-event-prizes-skins-start-date-and-everything-we-know/,progameguides.com,9,False,1,event_rewards,THIRD_PARTY:1
+SRC00424,https://rankedboost.com/apex-legends/shield-healing-items/,rankedboost.com,9,False,3,equipment_changes; gameplay_changes,CORROBORATED:3
+SRC00425,https://rg.org/news/esports/team-liquid-win-algs-split-2-playoffs-las-vegas-zer0-100-match-wins-600k,rg.org,9,False,1,competitive_meta,CALCULATED:1
+SRC00426,https://rockpapershotgun25.pages.dev/posts/apex-legends-rampage-stats,rockpapershotgun25.pages.dev,8,False,2,weapon_stats,DISPUTED:2
+SRC00427,https://s204.q4cdn.com/701424631/files/doc_financials/2026/q4/Q4-FY26-Earnings-Release_FINAL.pdf,s204.q4cdn.com,1,False,1,player_population,OFFICIAL_CONFIRMED:1
+SRC00428,https://seasontimer.live/apex/patch-notes/,seasontimer.live,8,False,1,weapon_changes,THIRD_PARTY:1
+SRC00429,https://shacknews.com/article/120779/how-to-turn-off-crossplay-apex-legends,shacknews.com,9,False,1,technical_changes,THIRD_PARTY:1
+SRC00430,https://siege.gg/ape/apex-legends-season-25-mid-season-patch-buffs-nerfs-new-modes-and-more,siege.gg,9,False,1,equipment_changes,THIRD_PARTY:1
+SRC00431,https://siege.gg/news/apex-legends-season-22-patch-notes,siege.gg,9,False,4,weapon_changes; weapon_stats,CORROBORATED:4
+SRC00432,https://sportskeeda.com/esports/5-most-picked-legends-algs-year-4-championship-2025,sportskeeda.com,9,False,4,legend_pick_rates,DISPUTED:2; THIRD_PARTY:1; UNAVAILABLE:1
+SRC00433,https://sportskeeda.com/esports/5-most-picked-weapons-algs-year-4-championship-2025,sportskeeda.com,9,False,1,competitive_meta,THIRD_PARTY:1
+SRC00434,https://sportskeeda.com/esports/algs-split-1-playoffs-results-bracket-stage-schedule,sportskeeda.com,9,False,1,competitive_meta,THIRD_PARTY:1
+SRC00435,https://sportskeeda.com/esports/all-bug-fixes-apex-legends-season-26,sportskeeda.com,9,False,1,patches,THIRD_PARTY:1
+SRC00436,https://sportskeeda.com/esports/all-weapon-buffs-nerfs-apex-legends-mid-season-patch,sportskeeda.com,9,False,1,weapon_changes,ESTIMATE:1
+SRC00437,https://sportskeeda.com/esports/apex-legends-arsenal-all-legend-changes-mid-season-update,sportskeeda.com,9,False,4,legend_changes; patches,CORROBORATED:1; THIRD_PARTY:3
+SRC00438,https://sportskeeda.com/esports/apex-legends-season-17-arsenal-weapon-changes-massive-l-star-triple-take-buff-charge-rifle-nerf,sportskeeda.com,9,False,4,weapon_changes,CORROBORATED:4
+SRC00439,https://sportskeeda.com/esports/apex-legends-season-17-legend-changes-ash-mirage-buff-catalyst-ultimate-change-legend-class-updates,sportskeeda.com,9,False,3,legend_changes,THIRD_PARTY:3
+SRC00440,https://sportskeeda.com/esports/apex-legends-season-19-weapons-buffs-nerfs,sportskeeda.com,9,False,1,weapon_changes,THIRD_PARTY:1
+SRC00441,https://sportskeeda.com/esports/apex-legends-season-21-weapon-changes-charge-rifle-buff-wingman-nerfed-skullpiercer-removed,sportskeeda.com,9,False,6,equipment; equipment_changes; loot_pools,THIRD_PARTY:2; CORROBORATED:1; DISPUTED:3
+SRC00442,https://sportskeeda.com/esports/apex-legends-season-23-mid-season-patch-notes-january-6-2025-ranked-updates-mirage-buff,sportskeeda.com,9,False,1,patches,DISPUTED:1
+SRC00443,https://sportskeeda.com/esports/apex-legends-techno-terror-event-release-countdown,sportskeeda.com,9,False,3,event_gameplay_changes; event_rewards; events,THIRD_PARTY:3
+SRC00444,https://sportskeeda.com/esports/news-gonext-esports-win-algs-year-4-championship-2025,sportskeeda.com,9,False,1,competitive_meta,CORROBORATED:1
+SRC00445,https://sportskeeda.com/esports/the-community-deserves-better-apex-legends-players-want-new-ttk-changes-reverted,sportskeeda.com,9,False,1,gameplay_changes,THIRD_PARTY:1
+SRC00446,https://steamdb.info/app/1172470/charts,steamdb.info,6,False,2,player_population,CORROBORATED:2
+SRC00447,https://theloadout.com/algs-2027-championship,theloadout.com,9,False,1,competitive_meta,THIRD_PARTY:1
+SRC00448,https://timesaver.gg/blog/apex-legends-patch-notes,timesaver.gg,9,False,1,ranked_rules,DISPUTED:1
+SRC00449,https://timesaver.gg/blog/apex-legends-player-count,timesaver.gg,9,False,4,player_population,DISPUTED:1; THIRD_PARTY:2; CALCULATED:1
+SRC00450,https://timesaver.gg/blog/apex-legends-tier-list,timesaver.gg,9,False,8,legend_performance; legend_pick_rates,THIRD_PARTY:5; ESTIMATE:3
+SRC00451,https://timesaver.gg/blog/apex-rank-distribution,timesaver.gg,9,False,12,ranked_distribution; ranked_rules,THIRD_PARTY:10; DISPUTED:1; CALCULATED:1
+SRC00452,https://tracker.gg/population/steam/1172470,tracker.gg,9,False,1,player_population,THIRD_PARTY:1
+SRC00453,https://tribune.net.ph/2023/08/14/revenant-turned-into-skirmisher,tribune.net.ph,9,False,1,legend_abilities,THIRD_PARTY:1
+SRC00454,https://twinfinite.net/2022/05/apex-legends-saviors-patch-notes-list-rampart-buffs-a-valkyrie-nerf/,twinfinite.net,9,False,2,legend_changes,THIRD_PARTY:2
+SRC00455,https://twistedvoxel.com/apex-legends-season-28-patch-adjusts-octane-stim-and-removes-fortified/,twistedvoxel.com,9,False,1,legend_changes,THIRD_PARTY:1
+SRC00456,https://upcomer.com/?p=142736,upcomer.com,9,False,3,legend_pick_rates,THIRD_PARTY:3
+SRC00457,https://upcomer.com/?p=39018,upcomer.com,9,False,1,weapon_changes,THIRD_PARTY:1
+SRC00458,https://upcomer.com/all-class-perks-in-apex-legends-reverly-explained,upcomer.com,9,False,3,legend_upgrades,DISPUTED:1; THIRD_PARTY:2
+SRC00459,https://upcomer.com/heres-how-escape-is-changing-apex-legends-ranked/,upcomer.com,9,False,1,patches,CORROBORATED:1
+SRC00460,https://upcomer.com/how-to-use-the-nemesis-in-apex-legends-tips-stats-and-more/,upcomer.com,9,False,13,weapon_changes; weapon_stats,THIRD_PARTY:9; CALCULATED:2; UNAVAILABLE:2
+SRC00461,https://upcomer.com/triple-take-apex-legends-gun-guides/,upcomer.com,8,False,2,weapon_stats,THIRD_PARTY:1; DISPUTED:1
+SRC00462,https://upcomer.com/what-do-apex-legends-season-12-defiances-changes-mean-for-ranked,upcomer.com,9,False,1,ranked_rules,THIRD_PARTY:1
+SRC00463,https://upcomer.com/worlds-edge-night-variant-proved-fake-by-apex-legends-data-miners/,upcomer.com,9,False,1,map_changes,UNAVAILABLE:1
+SRC00464,https://videogames.si.com/guides/apex-legends-ignite-storm-point-changes,videogames.si.com,9,False,12,map_changes; map_pois; map_rotations,CORROBORATED:11; THIRD_PARTY:1
+SRC00465,https://videogames.si.com/news/apex-legends-patch-notes-season-16,videogames.si.com,9,False,4,legend_changes; patches; weapon_changes,THIRD_PARTY:4
+SRC00466,https://videogames.si.com/news/apex-legends-season-20-breakout-ranked-reset-changes,videogames.si.com,9,False,1,ranked_rules,CORROBORATED:1
+SRC00467,https://vip-develop.dotesports.com/?p=1507265,vip-develop.dotesports.com,9,False,6,equipment; equipment_changes; gameplay_changes; legend_changes; loot_pools,THIRD_PARTY:2; CORROBORATED:4
+SRC00468,https://vip-develop.dotesports.com/?p=1534994,vip-develop.dotesports.com,9,False,4,legend_changes; weapon_changes,DISPUTED:1; THIRD_PARTY:3
+SRC00469,https://vip-develop.dotesports.com/?p=721234,vip-develop.dotesports.com,8,False,3,equipment; equipment_changes; loot_pools,CORROBORATED:3
+SRC00470,https://wccftech.com/apex-legends-for-next-gen-consoles-launches-today-in-native-4k-hdr/,wccftech.com,9,False,1,technical_changes,CORROBORATED:1
+SRC00471,https://wegotthiscovered.com/gaming/apex-legends-season-6-update-major-buffs-characters,wegotthiscovered.com,9,False,5,legend_changes; legend_stats,THIRD_PARTY:5
+SRC00472,https://widgets.sportskeeda.com/esports/all-olympus-map-changes-apex-legends-season-27,widgets.sportskeeda.com,9,False,12,map_changes; map_pois,THIRD_PARTY:12
+SRC00473,https://widgets.sportskeeda.com/esports/apex-legends-merry-mayhem-event-weekly-challenges-rewards,widgets.sportskeeda.com,9,False,1,event_rewards,THIRD_PARTY:1
+SRC00474,https://www.altchar.com/game-news/apex-legends-7th-anniversary-event-brings-free-reactive-skin-legendary-rewards-and-heirloom-shards-aZgVQ3a3WRZV,altchar.com,9,False,1,event_rewards,THIRD_PARTY:1
+SRC00475,https://www.charlieintel.com/apex-legends/all-apex-legends-season-16-legend-buffs-nerfs-227500/,charlieintel.com,9,False,6,legend_changes,THIRD_PARTY:5; UNAVAILABLE:1
+SRC00476,https://www.charlieintel.com/apex-legends/all-apex-legends-weapon-buffs-nerfs-in-season-13-kraber-nerf-lmgs-more-175951/,charlieintel.com,9,False,2,weapon_changes,CORROBORATED:2
+SRC00477,https://www.charlieintel.com/apex-legends/all-weapon-buffs-nerfs-apex-legends-legacy-98514/,charlieintel.com,9,False,2,equipment_changes,THIRD_PARTY:2
+SRC00478,https://www.charlieintel.com/apex-legends/apex-legends-13-1-update-patch-notes-181923/,charlieintel.com,9,False,3,patches; weapon_changes,THIRD_PARTY:3
+SRC00479,https://www.charlieintel.com/apex-legends/apex-legends-season-16-weapon-buffs-nerfs-229003/,charlieintel.com,9,False,2,weapon_changes,THIRD_PARTY:2
+SRC00480,https://www.charlieintel.com/apex-legends/how-big-are-the-apex-legends-season-13-kraber-nerfs-175995/,charlieintel.com,9,False,1,weapon_changes,THIRD_PARTY:1
+SRC00481,https://www.computerbase.de/news/gaming/wegen-cheatern-apex-legends-fliegt-vom-steam-deck-und-dem-linux-desktop.90156/about:blank,computerbase.de,9,False,1,technical_changes,ESTIMATE:1
+SRC00482,https://www.dbltap.com/posts/how-to-get-revenant-reborn-s-heirloom-in-apex-legends-01h7daxm6tj3,dbltap.com,9,False,1,event_rewards,THIRD_PARTY:1
+SRC00483,https://www.destructoid.com/apex-legends-season-25-patch-notes-all-weapon-buffs-and-nerfs/,destructoid.com,9,False,2,weapon_changes,DISPUTED:2
+SRC00484,https://www.dexerto.com/apex-legends/all-legend-buffs-nerfs-in-apex-legends-season-20-conduit-crypto-mad-maggie-more-2528667/,dexerto.com,8,False,6,legend_changes,CORROBORATED:2; THIRD_PARTY:4
+SRC00485,https://www.dexerto.com/apex-legends/all-weapon-buffs-nerfs-in-apex-legends-season-20-r-99-30-30-eva-8-more-2528645/,dexerto.com,8,False,7,weapon_changes,THIRD_PARTY:6; CORROBORATED:1
+SRC00486,https://www.dexerto.com/apex-legends/apex-legends-abilities-guide-how-long-each-legend-charge-their-three-abilities-384798,dexerto.com,9,False,4,legend_stats,THIRD_PARTY:4
+SRC00487,https://www.dexerto.com/apex-legends/apex-legends-adding-new-quickdraw-hop-up-in-season-7-1443992/,dexerto.com,9,False,4,equipment; equipment_changes; loot_pools,CORROBORATED:3; THIRD_PARTY:1
+SRC00488,https://www.dexerto.com/apex-legends/apex-legends-buffs-nerfs-season-9-1528418/,dexerto.com,9,False,6,legend_changes; legend_stats,THIRD_PARTY:3; UNAVAILABLE:3
+SRC00489,https://www.dexerto.com/apex-legends/apex-legends-chaos-theory-update-patch-notes-legend-buffs-and-nerfs-1526803/,dexerto.com,9,False,4,legend_changes,THIRD_PARTY:2; CORROBORATED:1; UNAVAILABLE:1
+SRC00490,https://www.dexerto.com/apex-legends/apex-legends-next-gen-update-for-ps5-xbox-series-x-1417342/,dexerto.com,9,False,1,technical_changes,THIRD_PARTY:1
+SRC00491,https://www.dexerto.com/apex-legends/apex-legends-oct-17-patch-notes-charge-rifle-nerf-circle-changes-1153473,dexerto.com,9,False,1,patches,CORROBORATED:1
+SRC00492,https://www.dexerto.com/apex-legends/apex-legends-pro-imperialhal-slams-horrendous-algs-point-system-1683812/,dexerto.com,9,False,1,competitive_meta,THIRD_PARTY:1
+SRC00493,https://www.dexerto.com/apex-legends/apex-legends-season-12-patch-notes-1753136/,dexerto.com,9,False,3,weapon_changes,THIRD_PARTY:3
+SRC00494,https://www.dexerto.com/apex-legends/apex-legends-season-14-update-early-patch-notes-buffs-nerfs-map-changes-more-1886144/,dexerto.com,9,False,2,weapon_changes,THIRD_PARTY:2
+SRC00495,https://www.dexerto.com/apex-legends/apex-legends-season-19-patch-notes-ignite-new-legend-weapon-balancing-more-2359256/,dexerto.com,8,False,2,legend_changes,THIRD_PARTY:2
+SRC00496,https://www.dexerto.com/apex-legends/apex-legends-season-20-patch-notes-legend-upgrades-buffs-and-nerfs-ranked-revamped-2528038/,dexerto.com,8,False,5,legend_changes,THIRD_PARTY:4; CORROBORATED:1
+SRC00497,https://www.dexerto.com/apex-legends/apex-legends-update-1-69-patch-notes-wattson-fence-fix-arenas-leaving-penalty-backpack-issue-1580891/,dexerto.com,9,False,1,patches,CORROBORATED:1
+SRC00498,https://www.dexerto.com/apex-legends/apex-legends-weapon-buff-nerfs-april-16-v1-1-1-update-patch-notes-549951/,dexerto.com,9,False,3,patches; weapon_changes,THIRD_PARTY:1; UNAVAILABLE:2
+SRC00499,https://www.dexerto.com/apex-legends/first-new-apex-legends-weapon-officially-live-all-platforms-381010/,dexerto.com,9,False,2,weapon_changes; weapons,CORROBORATED:2
+SRC00500,https://www.dexerto.com/apex-legends/night-version-kings-canyon-coming-apex-legends-with-catch-1110617/,dexerto.com,9,False,1,map_changes,THIRD_PARTY:1
+SRC00501,https://www.dexerto.com/apex-legends/seer-tops-the-charts-in-apex-legends-season-10-pick-rates-1628135/,dexerto.com,9,False,1,legend_pick_rates,UNAVAILABLE:1
+SRC00502,https://www.dexerto.com/gaming/wraith-most-popular-apex-legends-pick-again-1719557/,dexerto.com,9,False,1,legend_pick_rates,THIRD_PARTY:1
+SRC00503,https://www.dexerto.com/wikis/apex-legends/weapons/lmg/l-star-emg/,dexerto.com,8,False,2,weapon_stats,DISPUTED:2
+SRC00504,https://www.dexerto.com/wikis/apex-legends/weapons/shotgun/mastiff-shotgun/,dexerto.com,9,False,3,weapon_stats,DISPUTED:2; THIRD_PARTY:1
+SRC00505,https://www.dexerto.com/wikis/apex-legends/weapons/smg/prowler-burst-pdw/,dexerto.com,8,False,3,weapon_stats,CORROBORATED:3
+SRC00506,https://www.dexerto.com/wikis/apex-legends/weapons/smg/volt-smg/,dexerto.com,8,False,3,weapon_stats,DISPUTED:3
+SRC00507,https://www.dexerto.com/wikis/apex-legends/weapons/sniper-rifle/kraber-50-cal-sniper/,dexerto.com,8,False,3,weapon_changes; weapon_stats,THIRD_PARTY:1; INFERENCE:2
+SRC00508,https://www.dualshockers.com/apex-update-july-2/,dualshockers.com,9,False,1,patches,THIRD_PARTY:1
+SRC00509,https://www.ea.com/able/news/defiance-patch-notes,ea.com,2,True,5,map_changes; map_rotations; patches,CORROBORATED:1; THIRD_PARTY:3; ESTIMATE:1
+SRC00510,https://www.ea.com/able/news/escape-patch-notes,ea.com,2,True,3,map_changes; map_rotations; patches,OFFICIAL_CONFIRMED:1; THIRD_PARTY:2
+SRC00511,https://www.ea.com/able/news/hunted-patch-notes,ea.com,9,True,2,patches; seasons,CORROBORATED:2
+SRC00512,https://www.ea.com/able/news/post-malone-event,ea.com,1,True,1,events,THIRD_PARTY:1
+SRC00513,https://www.ea.com/able/news/saviors-patch-notes,ea.com,2,True,2,legend_changes; legends,OFFICIAL_CONFIRMED:2
+SRC00514,https://www.ea.com/de-de/games/apex-legends/news/from-the-rift-season-updates,ea.com,1,True,1,legend_changes,THIRD_PARTY:1
+SRC00515,https://www.ea.com/de/games/apex-legends/apex-legends/news/overclocked-matchmaking-update,ea.com,1,True,1,matchmaking_changes,OFFICIAL_CONFIRMED:1
+SRC00516,https://www.ea.com/ea-originals/news/eclipse-patch-notes,ea.com,2,True,1,patches,OFFICIAL_CONFIRMED:1
+SRC00517,https://www.ea.com/ea-play/news/arsenal-patch-notes,ea.com,2,True,1,patches,CORROBORATED:1
+SRC00518,https://www.ea.com/ea-play/news/astral-anomaly-event,ea.com,3,True,1,legend_changes,THIRD_PARTY:1
+SRC00519,https://www.ea.com/ea-play/news/emergence-patch-notes,ea.com,2,True,8,equipment_changes; legend_changes; loot_pools; weapon_changes; weapons,OFFICIAL_CONFIRMED:8
+SRC00520,https://www.ea.com/ea-play/news/from-the-rift-season-updates,ea.com,2,True,1,gameplay_changes,THIRD_PARTY:1
+SRC00521,https://www.ea.com/ea-play/news/ignite-mid-season-patch-notes,ea.com,2,True,2,legend_changes,OFFICIAL_CONFIRMED:2
+SRC00522,https://www.ea.com/ea-play/news/legacy-update-patch-notes,ea.com,2,True,8,equipment; equipment_changes; legend_changes; loot_pools; weapon_stats,THIRD_PARTY:2; OFFICIAL_CONFIRMED:5; ESTIMATE:1
+SRC00523,https://www.ea.com/ea-play/news/resurrection-patch-notes,ea.com,2,True,1,map_rotations,THIRD_PARTY:1
+SRC00524,https://www.ea.com/ea-studios/motive/news/resurrection-patch-notes,ea.com,2,True,1,legend_changes,DISPUTED:1
+SRC00525,https://www.ea.com/ea-studios/motive/news/takeover-patch-notes,ea.com,2,True,3,equipment_changes; loot_pools,THIRD_PARTY:3
+SRC00526,https://www.ea.com/en-au/games/apex-legends/news/matchmaking-2023,ea.com,1,True,1,matchmaking_changes,OFFICIAL_CONFIRMED:1
+SRC00527,https://www.ea.com/en-au/games/apex-legends/news/ranked-league-series-2,ea.com,1,True,2,matchmaking_changes; ranked_rules,OFFICIAL_CONFIRMED:2
+SRC00528,https://www.ea.com/en-au/news/ranked-leagues-mode-details,ea.com,1,True,2,matchmaking_changes; ranked_rules,OFFICIAL_CONFIRMED:2
+SRC00529,https://www.ea.com/en-au/news/resurrection-patch-notes,ea.com,2,True,6,equipment_changes; gameplay_changes,OFFICIAL_CONFIRMED:6
+SRC00530,https://www.ea.com/en-au/news/season-8-map-updates,ea.com,1,True,5,map_changes; map_pois; patches,OFFICIAL_CONFIRMED:5
+SRC00531,https://www.ea.com/en-au/news/season-8-patch-notes,ea.com,2,True,1,legend_changes,CORROBORATED:1
+SRC00532,https://www.ea.com/en-gb/games/apex-legends/news/season-7-fightnight-collection-event,ea.com,3,True,1,patches,OFFICIAL_CONFIRMED:1
+SRC00533,https://www.ea.com/en-gb/games/apex-legends/news/shockwave-patch-notes,ea.com,2,True,3,gameplay_changes,OFFICIAL_CONFIRMED:3
+SRC00534,https://www.ea.com/en-gb/games/apex-legends/news/takeover-game-updates,ea.com,2,True,1,equipment_changes,UNAVAILABLE:1
+SRC00535,https://www.ea.com/en-gb/news/saviors-patch-notes,ea.com,2,True,10,patches; seasons; weapon_changes,CORROBORATED:1; OFFICIAL_CONFIRMED:7; THIRD_PARTY:2
+SRC00536,https://www.ea.com/en/games/apex-legends/apex-legends/news/28-1-designers-notes,ea.com,4,True,2,legend_pick_rates; weapons,ESTIMATE:1; OFFICIAL_CONFIRMED:1
+SRC00537,https://www.ea.com/en/games/apex-legends/apex-legends/news/game-update-wildcard,ea.com,1,True,1,game_modes,OFFICIAL_CONFIRMED:1
+SRC00538,https://www.ea.com/en/games/apex-legends/apex-legends/news/overclocked-patch-notes,ea.com,2,True,11,legend_abilities; legend_changes; legend_stats,OFFICIAL_CONFIRMED:10; RECALL_UNVERIFIED:1
+SRC00539,https://www.ea.com/en/games/apex-legends/apex-legends/news/prodigy-patch-notes,ea.com,2,True,1,legend_changes,OFFICIAL_CONFIRMED:1
+SRC00540,https://www.ea.com/en/games/apex-legends/apex-legends/news/takeover-game-updates,ea.com,1,True,1,patches,OFFICIAL_CONFIRMED:1
+SRC00541,https://www.ea.com/en/games/apex-legends/apex-legends/news/winter-wipeout-event,ea.com,1,True,1,events,OFFICIAL_CONFIRMED:1
+SRC00542,https://www.ea.com/games/apex-legends/amp/news/pc-client-update-june-2019,ea.com,3,True,1,patches,OFFICIAL_CONFIRMED:1
+SRC00543,https://www.ea.com/games/apex-legends/apex-legends/characters-hub/alter,ea.com,3,True,1,legends,OFFICIAL_CONFIRMED:1
+SRC00544,https://www.ea.com/games/apex-legends/apex-legends/news/27-1-designers-notes,ea.com,1,True,11,gameplay_changes; legend_changes; patches; weapon_changes,OFFICIAL_CONFIRMED:5; THIRD_PARTY:3; CORROBORATED:2; DISPUTED:1
+SRC00545,https://www.ea.com/games/apex-legends/apex-legends/news/28-0-designers-notes,ea.com,2,True,7,equipment; gameplay_changes; loot_pools; patches,OFFICIAL_CONFIRMED:1; THIRD_PARTY:5; DISPUTED:1
+SRC00546,https://www.ea.com/games/apex-legends/apex-legends/news/28-1-designers-notes,ea.com,4,True,2,patches; weapon_changes,OFFICIAL_CONFIRMED:2
+SRC00547,https://www.ea.com/games/apex-legends/apex-legends/news/29-0-designers-notes,ea.com,4,True,3,gameplay_changes; patches,OFFICIAL_CONFIRMED:2; DISPUTED:1
+SRC00548,https://www.ea.com/games/apex-legends/apex-legends/news/29-1-designers-notes,ea.com,4,True,2,gameplay_changes; patches,OFFICIAL_CONFIRMED:2
+SRC00549,https://www.ea.com/games/apex-legends/apex-legends/news/30-1-designers-notes,ea.com,4,True,2,legend_changes; patches,OFFICIAL_CONFIRMED:2
+SRC00550,https://www.ea.com/games/apex-legends/apex-legends/news/31-0-designers-notes,ea.com,4,True,1,patches,OFFICIAL_CONFIRMED:1
+SRC00551,https://www.ea.com/games/apex-legends/apex-legends/news/7-year-anniversary,ea.com,3,True,2,event_rewards; events,CORROBORATED:2
+SRC00552,https://www.ea.com/games/apex-legends/apex-legends/news/aftershock-event,ea.com,1,True,1,events,OFFICIAL_CONFIRMED:1
+SRC00553,https://www.ea.com/games/apex-legends/apex-legends/news/amped-patch-notes,ea.com,9,True,1,legend_changes,THIRD_PARTY:1
+SRC00554,https://www.ea.com/games/apex-legends/apex-legends/news/cipher-game-updates,ea.com,1,True,4,map_changes; map_rotations; maps; patches,OFFICIAL_CONFIRMED:1; THIRD_PARTY:3
+SRC00555,https://www.ea.com/games/apex-legends/apex-legends/news/cipher-patch-notes,ea.com,2,True,36,gameplay_changes; legend_changes; loot_pools; weapon_changes; weapon_stats,UNAVAILABLE:2; OFFICIAL_CONFIRMED:30; THIRD_PARTY:2; DISPUTED:2
+SRC00556,https://www.ea.com/games/apex-legends/apex-legends/news/cross-progression,ea.com,3,True,3,technical_changes,OFFICIAL_CONFIRMED:3
+SRC00557,https://www.ea.com/games/apex-legends/apex-legends/news/marked-patch-notes,ea.com,2,True,9,equipment; equipment_changes; gameplay_changes; legend_changes; loot_pools; patches,CORROBORATED:1; THIRD_PARTY:3; OFFICIAL_CONFIRMED:5
+SRC00558,https://www.ea.com/games/apex-legends/apex-legends/news/merry-mayhem-event,ea.com,1,True,2,events; patches,OFFICIAL_CONFIRMED:2
+SRC00559,https://www.ea.com/games/apex-legends/apex-legends/news/prodigy-patch-notes,ea.com,2,True,3,equipment_changes; events; gameplay_changes,OFFICIAL_CONFIRMED:2; THIRD_PARTY:1
+SRC00560,https://www.ea.com/games/apex-legends/apex-legends/news/ranked-roadmap-31-32,ea.com,1,True,2,gameplay_changes; patches,OFFICIAL_CONFIRMED:2
+SRC00561,https://www.ea.com/games/apex-legends/apex-legends/news/saviors-ranked-update,ea.com,1,True,2,ranked_rules,OFFICIAL_CONFIRMED:1; THIRD_PARTY:1
+SRC00562,https://www.ea.com/games/apex-legends/apex-legends/news/showdown-anti-cheat-update,ea.com,1,True,1,technical_changes,UNAVAILABLE:1
+SRC00563,https://www.ea.com/games/apex-legends/apex-legends/news/street-fighter-6-event,ea.com,1,True,1,events,THIRD_PARTY:1
+SRC00564,https://www.ea.com/games/apex-legends/apex-legends/news/takeover-patch-notes,ea.com,2,True,1,patches,OFFICIAL_CONFIRMED:1
+SRC00565,https://www.ea.com/games/apex-legends/apex-legends/news/update-on-nintendo-switch-support,ea.com,9,True,1,technical_changes,THIRD_PARTY:1
+SRC00566,https://www.ea.com/games/apex-legends/apex-legends/seasons/cipher,ea.com,1,True,1,map_rotations,DISPUTED:1
+SRC00567,https://www.ea.com/games/apex-legends/news/30-0-designers-notes,ea.com,1,True,2,legend_changes; legend_pick_rates,OFFICIAL_CONFIRMED:2
+SRC00568,https://www.ea.com/games/apex-legends/news/30-1-designers-notes,ea.com,4,True,1,legend_changes,OFFICIAL_CONFIRMED:1
+SRC00569,https://www.ea.com/games/apex-legends/news/aftershock-event,ea.com,2,True,6,patches; weapon_changes; weapon_stats,OFFICIAL_CONFIRMED:6
+SRC00570,https://www.ea.com/games/apex-legends/news/amped-game-updates,ea.com,1,True,4,gameplay_changes; map_changes; maps,CORROBORATED:2; OFFICIAL_CONFIRMED:2
+SRC00571,https://www.ea.com/games/apex-legends/news/amped-matchmaking-update,ea.com,1,True,1,matchmaking_changes,OFFICIAL_CONFIRMED:1
+SRC00572,https://www.ea.com/games/apex-legends/news/amped-patch-notes,ea.com,2,True,4,legend_changes; patches; weapon_changes,OFFICIAL_CONFIRMED:3; THIRD_PARTY:1
+SRC00573,https://www.ea.com/games/apex-legends/news/breach-patch-notes,ea.com,2,True,2,legend_changes; patches,OFFICIAL_CONFIRMED:1; THIRD_PARTY:1
+SRC00574,https://www.ea.com/games/apex-legends/news/breakout-patch-notes,ea.com,2,True,2,equipment_changes; patches,OFFICIAL_CONFIRMED:1; DISPUTED:1
+SRC00575,https://www.ea.com/games/apex-legends/news/celebrate-6-years-of-apex,ea.com,3,True,3,event_rewards; events,CORROBORATED:1; OFFICIAL_CONFIRMED:2
+SRC00576,https://www.ea.com/games/apex-legends/news/celestial-sunrise-collection-event?isLocalized=true,ea.com,1,True,1,events,THIRD_PARTY:1
+SRC00577,https://www.ea.com/games/apex-legends/news/cipher-patch-notes,ea.com,2,True,14,gameplay_changes; legend_changes; loot_pools; patches; ranked_rules; weapon_changes; weapon_stats; weapons,OFFICIAL_CONFIRMED:9; INFERENCE:1; THIRD_PARTY:3; UNAVAILABLE:1
+SRC00578,https://www.ea.com/games/apex-legends/news/emergence-patch-notes?isLocalized=true,ea.com,2,True,2,map_changes; patches,OFFICIAL_CONFIRMED:2
+SRC00579,https://www.ea.com/games/apex-legends/news/fight-force-event,ea.com,3,True,3,event_rewards; events,OFFICIAL_CONFIRMED:3
+SRC00580,https://www.ea.com/games/apex-legends/news/future-icons-event,ea.com,3,True,3,event_gameplay_changes; events; patches,INFERENCE:1; THIRD_PARTY:2
+SRC00581,https://www.ea.com/games/apex-legends/news/galactic-games-event,ea.com,3,True,2,event_rewards; events,OFFICIAL_CONFIRMED:2
+SRC00582,https://www.ea.com/games/apex-legends/news/haute-shot-event,ea.com,3,True,2,event_gameplay_changes; events,THIRD_PARTY:2
+SRC00583,https://www.ea.com/games/apex-legends/news/ignite-season-game-updates,ea.com,1,True,1,patches,OFFICIAL_CONFIRMED:1
+SRC00584,https://www.ea.com/games/apex-legends/news/introducing-sparrow,ea.com,1,True,1,legend_abilities,OFFICIAL_CONFIRMED:1
+SRC00585,https://www.ea.com/games/apex-legends/news/javelin-anticheat-announcement,ea.com,1,True,2,technical_changes,OFFICIAL_CONFIRMED:2
+SRC00586,https://www.ea.com/games/apex-legends/news/legacy-update-patch-notes?cid=68491&ts=1620169830356,ea.com,2,True,3,patches,OFFICIAL_CONFIRMED:1; DISPUTED:1; THIRD_PARTY:1
+SRC00587,https://www.ea.com/games/apex-legends/news/marked-midseason-patch-notes,ea.com,2,True,2,patches,OFFICIAL_CONFIRMED:2
+SRC00588,https://www.ea.com/games/apex-legends/news/marked-patch-notes,ea.com,2,True,5,equipment; equipment_changes; loot_pools,OFFICIAL_CONFIRMED:5
+SRC00589,https://www.ea.com/games/apex-legends/news/merry-mayhem-event,ea.com,3,True,1,event_gameplay_changes,THIRD_PARTY:1
+SRC00590,https://www.ea.com/games/apex-legends/news/mirages-holoday-bash-event,ea.com,3,True,1,patches,CORROBORATED:1
+SRC00591,https://www.ea.com/games/apex-legends/news/overclocked-matchmaking-update,ea.com,2,True,1,matchmaking_changes,CORROBORATED:1
+SRC00592,https://www.ea.com/games/apex-legends/news/overclocked-midseason-patch-notes,ea.com,2,True,7,legend_changes; legend_upgrades; patches; technical_changes; weapon_changes; weapon_stats,THIRD_PARTY:2; OFFICIAL_CONFIRMED:2; UNAVAILABLE:1; INFERENCE:2
+SRC00593,https://www.ea.com/games/apex-legends/news/overclocked-patch-notes,ea.com,2,True,7,gameplay_changes; legend_changes; matchmaking_changes; patches,OFFICIAL_CONFIRMED:2; THIRD_PARTY:4; CORROBORATED:1
+SRC00594,https://www.ea.com/games/apex-legends/news/prodigy-patch-notes,ea.com,2,True,1,patches,DISPUTED:1
+SRC00595,https://www.ea.com/games/apex-legends/news/raise-hell-event,ea.com,3,True,3,event_gameplay_changes; event_rewards; events,OFFICIAL_CONFIRMED:3
+SRC00596,https://www.ea.com/games/apex-legends/news/ranked-leagues-mode-details,ea.com,3,True,1,patches,OFFICIAL_CONFIRMED:1
+SRC00597,https://www.ea.com/games/apex-legends/news/ranked-roadmap-31-32,ea.com,1,True,5,matchmaking_changes; ranked_rules,OFFICIAL_CONFIRMED:4; THIRD_PARTY:1
+SRC00598,https://www.ea.com/games/apex-legends/news/saviors-ranked-update,ea.com,1,True,1,ranked_rules,OFFICIAL_CONFIRMED:1
+SRC00599,https://www.ea.com/games/apex-legends/news/season-6-patch-notes,ea.com,2,True,2,map_changes; patches,OFFICIAL_CONFIRMED:1; THIRD_PARTY:1
+SRC00600,https://www.ea.com/games/apex-legends/news/season-8-ranked,ea.com,1,True,2,map_rotations; patches,OFFICIAL_CONFIRMED:2
+SRC00601,https://www.ea.com/games/apex-legends/news/shockwave-patch-notes,ea.com,2,True,9,legend_changes; patches; seasons; weapon_changes,OFFICIAL_CONFIRMED:2; THIRD_PARTY:5; CORROBORATED:1; DISPUTED:1
+SRC00602,https://www.ea.com/games/apex-legends/news/showdown-patch-notes,ea.com,2,True,2,gameplay_changes; patches,DISPUTED:1; THIRD_PARTY:1
+SRC00603,https://www.ea.com/games/apex-legends/news/space-hunt-event,ea.com,3,True,4,events; legend_changes; patches; weapon_changes,OFFICIAL_CONFIRMED:2; THIRD_PARTY:2
+SRC00604,https://www.ea.com/games/apex-legends/news/street-fighter-6-event,ea.com,3,True,3,event_rewards; events,DISPUTED:1; THIRD_PARTY:2
+SRC00605,https://www.ea.com/games/apex-legends/news/takeover-patch-notes,ea.com,2,True,17,equipment; gameplay_changes; legend_changes; loot_pools; patches; weapon_changes,OFFICIAL_CONFIRMED:16; THIRD_PARTY:1
+SRC00606,https://www.ea.com/games/apex-legends/news/update-on-nintendo-switch-support,ea.com,1,True,1,technical_changes,OFFICIAL_CONFIRMED:1
+SRC00607,https://www.ea.com/games/apex-legends/news/upheaval-patch-notes,ea.com,2,True,18,equipment; equipment_changes; legend_changes; loot_pools; map_rotations; patches; seasons; weapon_changes,OFFICIAL_CONFIRMED:5; THIRD_PARTY:12; DISPUTED:1
+SRC00608,https://www.ea.com/games/apex-legends/news/wild-iron-event,ea.com,3,True,6,legend_changes; weapon_changes,OFFICIAL_CONFIRMED:4; THIRD_PARTY:2
+SRC00609,https://www.ea.com/games/apex-legends/news/winters-haunt-event,ea.com,3,True,5,event_gameplay_changes; event_rewards; events,OFFICIAL_CONFIRMED:5
+SRC00610,https://www.ea.com/inside-ea/news/ignite-mid-season-patch-notes,ea.com,2,True,1,patches,OFFICIAL_CONFIRMED:1
+SRC00611,https://www.ea.com/news/apex-legends-s29-meet-axle,ea.com,1,True,7,legend_abilities; legend_stats; legend_upgrades,OFFICIAL_CONFIRMED:7
+SRC00612,https://www.ea.com/news/electronic-arts-reports-q1-fy26-results,ea.com,1,True,1,player_population,OFFICIAL_CONFIRMED:1
+SRC00613,https://www.ea.com/news/electronic-arts-reports-q3-fy22-financial-results,ea.com,1,True,2,player_population,OFFICIAL_CONFIRMED:1; UNAVAILABLE:1
+SRC00614,https://www.ea.com/news/electronic-arts-reports-q4-fy21-financial-results,ea.com,1,True,2,player_population,OFFICIAL_CONFIRMED:1; ESTIMATE:1
+SRC00615,https://www.ea.com/news/ignite-patch-notes,ea.com,2,True,6,legend_changes; patches; seasons; weapon_changes,OFFICIAL_CONFIRMED:6
+SRC00616,https://www.ea.com/news/july-16-client-update,ea.com,3,True,1,patches,CORROBORATED:1
+SRC00617,https://www.ea.com/news/live-balance-update-april-2019,ea.com,2,True,4,legend_changes; legend_stats,OFFICIAL_CONFIRMED:4
+SRC00618,https://www.ea.com/news/ranked-league-series-2,ea.com,1,True,1,ranked_rules,DISPUTED:1
+SRC00619,https://www.ea.com/news/resurrection-patch-notes,ea.com,2,True,2,patches; seasons,OFFICIAL_CONFIRMED:2
+SRC00620,https://www.ea.com/news/season-8-ranked,ea.com,1,True,1,ranked_rules,UNAVAILABLE:1
+SRC00621,https://www.ea.com/news/year3-championship,ea.com,3,True,1,competitive_meta,OFFICIAL_CONFIRMED:1
+SRC00622,https://www.ea.com/tr/games/apex-legends/apex-legends/news/30-0-designers-notes,ea.com,4,True,1,loot_pools,THIRD_PARTY:1
+SRC00623,https://www.ea.com/tr/games/apex-legends/apex-legends/news/arsenal-ranked-update,ea.com,1,True,1,ranked_rules,OFFICIAL_CONFIRMED:1
+SRC00624,https://www.engadget.com/2019-02-11-apex-legends-25-million-players.html,engadget.com,1,False,1,player_population,CORROBORATED:1
+SRC00625,https://www.engadget.com/2019/05/03/apex-legends-blocked-cheater-accounts/,engadget.com,9,False,1,player_population,THIRD_PARTY:1
+SRC00626,https://www.engadget.com/apex-legends-100-million-players-193445914.html,engadget.com,1,False,1,player_population,CORROBORATED:1
+SRC00627,https://www.engadget.com/ea-apex-legends-mobile-battlefield-mobile-shutting-down-172943226.html?src=rss,engadget.com,9,False,1,player_population,CORROBORATED:1
+SRC00628,https://www.esports.gg/guides/apex-legends/apex-care-package-weapons/,esports.gg,9,False,1,weapon_changes,THIRD_PARTY:1
+SRC00629,https://www.esports.net/news/apex-legends/apex-legends-makes-major-map-pool-change-for-algs-champs-pros-arent-happy,esports.net,9,False,8,competitive_meta; map_changes; map_rotations,THIRD_PARTY:7; DISPUTED:1
+SRC00630,https://www.esports.net/news/apex-legends/apex-legends-pick-rates/,esports.net,9,False,4,legend_pick_rates,THIRD_PARTY:4
+SRC00631,https://www.esportstales.com/apex-legends/category/Articles,esportstales.com,9,False,1,ranked_distribution,UNAVAILABLE:1
+SRC00632,https://www.esportstales.com/apex-legends/rank-distribution-and-percentage-of-players-by-tier,esportstales.com,8,False,8,ranked_distribution,THIRD_PARTY:5; DISPUTED:3
+SRC00633,https://www.fool.com/earnings/call-transcripts/2022/02/02/electronic-arts-ea-q3-2022-earnings-call-transcrip/,fool.com,9,False,1,player_population,THIRD_PARTY:1
+SRC00634,https://www.fragster.com/every-team-that-has-won-the-algs-championship/,fragster.com,9,False,10,competitive_meta,THIRD_PARTY:2; DISPUTED:3; CORROBORATED:5
+SRC00635,https://www.gameinformer.com/2025/04/29/respawn-suffers-layoffs-amid-team-adjustments-cancels-two-early-projects,gameinformer.com,9,False,1,player_population,CORROBORATED:1
+SRC00636,https://www.gameleap.com/articles/apex-legends-cipher-patch-notes,gameleap.com,9,False,11,map_changes; map_rotations,CORROBORATED:7; DISPUTED:4
+SRC00637,https://www.gameleap.com/articles/apex-legendstm-ranked-roadmap,gameleap.com,9,False,1,gameplay_changes,DISPUTED:1
+SRC00638,https://www.gamenguide.com/articles/103267/20220708/apex-legends-pros-picking-valkyrie-algs-98-percent-time.htm,gamenguide.com,9,False,1,legend_pick_rates,CORROBORATED:1
+SRC00639,https://www.gamepressure.com/newsroom/apex-legends-sets-new-activity-record-on-steam/z343e7,gamepressure.com,9,False,1,player_population,ESTIMATE:1
+SRC00640,https://www.gamepur.com/guides/apex-legends-healing-and-shields-items-list,gamepur.com,9,False,2,equipment_changes,CORROBORATED:2
+SRC00641,https://www.gamerevolution.com/?p=687454,gamerevolution.com,9,False,1,legend_pick_rates,THIRD_PARTY:1
+SRC00642,https://www.gamerevolution.com/guides/653156-apex-legends-patch-notes-july-16-update,gamerevolution.com,9,False,1,patches,DISPUTED:1
+SRC00643,https://www.gameskinny.com/tips/apex-legends-gun-and-weapon-stats-guide/,gameskinny.com,8,False,2,weapon_stats,DISPUTED:2
+SRC00644,https://www.gamespark.jp/article/2026/03/24/164254.html,gamespark.jp,9,False,2,event_gameplay_changes; event_rewards,THIRD_PARTY:2
+SRC00645,https://www.gamespot.com/articles/apex-legends-all-legend-upgrades-and-shield-cores-explained/1100-6521025/,gamespot.com,9,False,1,gameplay_changes,THIRD_PARTY:1
+SRC00646,https://www.gamespot.com/articles/apex-legends-kings-canyon-is-back-again-again/1100-6474979/,gamespot.com,9,False,2,map_changes; patches,THIRD_PARTY:2
+SRC00647,https://www.gamespot.com/articles/apex-legends-patch-01-notes-valentines-day-items-b/1100-6464990/,gamespot.com,9,False,1,patches,CORROBORATED:1
+SRC00648,https://www.gamespot.com/articles/apex-legends-season-12-buffs-crypto-and-hes-finally-good/1100-6500170/,gamespot.com,9,False,1,legend_changes,THIRD_PARTY:1
+SRC00649,https://www.gamespot.com/articles/apex-legends-season-12-release-time-crypto-buff-and-everything-to-know/1100-6500354/,gamespot.com,9,False,2,legend_changes,CORROBORATED:2
+SRC00650,https://www.gamespot.com/articles/apex-legends-season-14-patch-notes-put-self-revive-shield-in-a-deathbox/1100-6506244/,gamespot.com,9,False,2,weapon_changes,CORROBORATED:1; THIRD_PARTY:1
+SRC00651,https://www.gamespot.com/articles/apex-legends-season-16-patch-notes-buff-peacekeeper-and-mastiff-add-shiny-gold-shotgun-bolt/1100-6511419/,gamespot.com,9,False,3,weapon_changes,THIRD_PARTY:3
+SRC00652,https://www.gamespot.com/articles/apex-legends-season-18-patch-notes-confirm-disruptor-rounds-are-returning/1100-6516621/,gamespot.com,8,False,2,weapon_changes,THIRD_PARTY:2
+SRC00653,https://www.gamespot.com/articles/apex-legends-season-19-patch-notes-include-welcome-respawning-changes-catalyst-nerf/1100-6518761/,gamespot.com,8,False,1,legend_changes,ESTIMATE:1
+SRC00654,https://www.gamespot.com/articles/apex-legends-season-20-removes-evo-shields-adds-legend-upgrades-ranked-changes-and-120-fps-for-console/1100-6520837/,gamespot.com,9,False,1,gameplay_changes,CORROBORATED:1
+SRC00655,https://www.gamespot.com/articles/apex-legends-season-4-nerfs-the-havoc-makes-big-ch/1100-6473387/,gamespot.com,9,False,2,weapon_changes,DISPUTED:1; THIRD_PARTY:1
+SRC00656,https://www.gamespot.com/articles/apex-legends-update-makes-bloodhound-play-as-they-/1100-6474318/,gamespot.com,9,False,3,legend_changes,CORROBORATED:1; THIRD_PARTY:2
+SRC00657,https://www.gamespot.com/articles/new-apex-legends-season-6-hotfix-patch-nerfs-devot/1100-6481214/,gamespot.com,9,False,1,weapon_changes,ESTIMATE:1
+SRC00658,https://www.gamespot.com/articles/new-apex-legends-update-fixes-hit-registration-iss/1100-6477587/,gamespot.com,9,False,1,patches,ESTIMATE:1
+SRC00659,https://www.gamesradar.com/apex-legends-new-gun,gamesradar.com,9,False,1,patches,CORROBORATED:1
+SRC00660,https://www.gamesradar.com/apex-legends-patch-notes,gamesradar.com,9,False,1,legend_changes,THIRD_PARTY:1
+SRC00661,https://www.gamesradar.com/au/apex-legends-is-now-one-of-just-8-games-to-have-had-over-half-a-million-concurrent-players-on-steam/,gamesradar.com,9,False,1,player_population,ESTIMATE:1
+SRC00662,https://www.gamesradar.com/best-apex-legends-weapons,gamesradar.com,9,False,1,weapon_stats,DISPUTED:1
+SRC00663,https://www.gamesradar.com/uk/apex-legends-season-6-patch-notes,gamesradar.com,9,False,1,gameplay_changes,DISPUTED:1
+SRC00664,https://www.gematsu.com/2026/01/apex-legends-for-switch-to-end-service-on-august-4,gematsu.com,9,False,2,technical_changes,THIRD_PARTY:1; CORROBORATED:1
+SRC00665,https://www.gfinityesports.com/apex-legends/apex-legends-hemlok-weapon-guide-gameplay-skins-macro-full-auto-damage-buff-nerf/,gfinityesports.com,9,False,2,weapon_stats,THIRD_PARTY:1; CORROBORATED:1
+SRC00666,https://www.gfinityesports.com/apex-legends/apex-legends-r-301-weapon-guide-legendary-skins-nerf/,gfinityesports.com,9,False,3,weapon_stats,DISPUTED:3
+SRC00667,https://www.gfinityesports.com/apex-legends/charge-sniper-rifle-stats-dps-how-to-use-skins/,gfinityesports.com,8,False,1,weapon_stats,DISPUTED:1
+SRC00668,https://www.gfinityesports.com/article/alternator-smg-stats-dps-how-to-use-skins,gfinityesports.com,9,False,2,weapon_stats,ESTIMATE:2
+SRC00669,https://www.gfinityesports.com/article/apex-legends-91-patch-notes-update-release-date-weapon-changes-what-else-to-expect,gfinityesports.com,9,False,1,patches,DISPUTED:1
+SRC00670,https://www.gfinityesports.com/article/apex-legends-june-29-patch-notes,gfinityesports.com,9,False,1,patches,THIRD_PARTY:1
+SRC00671,https://www.gfinityesports.com/article/apex-legends-m600-spitfire-weapon-guide-gameplay-nerf-damage-skins-buff-gold-dps,gfinityesports.com,9,False,3,weapon_stats,DISPUTED:1; CORROBORATED:2
+SRC00672,https://www.gfinityesports.com/article/apex-legends-prowler-pdw-weapon-guide-gameplay-select-fire-damage-smg-legendary-gold-dps-skins,gfinityesports.com,9,False,1,weapon_stats,DISPUTED:1
+SRC00673,https://www.gfinityesports.com/article/apex-legends-season-15-patch-notes,gfinityesports.com,9,False,6,equipment_changes; loot_pools,CORROBORATED:2; THIRD_PARTY:1; DISPUTED:3
+SRC00674,https://www.gfinityesports.com/article/apex-legends-season-22-patch-notes,gfinityesports.com,9,False,12,loot_pools; weapon_changes; weapon_stats; weapons,CORROBORATED:5; THIRD_PARTY:5; INFERENCE:2
+SRC00675,https://www.gfinityesports.com/article/apex-legends-season-26-mid-season-patch-notes,gfinityesports.com,9,False,1,legend_changes,THIRD_PARTY:1
+SRC00676,https://www.gfinityesports.com/article/apex-legends-season-28-patch-notes,gfinityesports.com,9,False,1,gameplay_changes,UNAVAILABLE:1
+SRC00677,https://www.gfinityesports.com/article/apex-legends-season-30-patch-notes,gfinityesports.com,9,False,3,loot_pools; weapon_changes,THIRD_PARTY:2; CORROBORATED:1
+SRC00678,https://www.gfinityesports.com/article/apex-legends-x-street-fighter-6-collab-everything-we-know,gfinityesports.com,9,False,1,event_gameplay_changes,THIRD_PARTY:1
+SRC00679,https://www.gfinityesports.com/article/devotion-lmg-stats-dps-how-to-use-skins,gfinityesports.com,8,False,6,weapon_stats,THIRD_PARTY:2; ESTIMATE:3; DISPUTED:1
+SRC00680,https://www.gfinityesports.com/article/mozambique-stats-dps-how-to-use-skins,gfinityesports.com,9,False,1,weapon_stats,DISPUTED:1
+SRC00681,https://www.gfinityesports.com/article/p2020-stats-dps-how-to-use-skins,gfinityesports.com,9,False,1,weapon_stats,DISPUTED:1
+SRC00682,https://www.gfinityesports.com/article/triple-take-stats-dps-how-to-use-skins,gfinityesports.com,8,False,5,weapon_stats,THIRD_PARTY:1; CORROBORATED:1; CALCULATED:3
+SRC00683,https://www.gfinityesports.com/article/wingman-pistol-stats-dps-how-to-use-skins,gfinityesports.com,9,False,1,weapon_stats,DISPUTED:1
+SRC00684,https://www.gfinityesports.com/guides/apex-legends-kraber-weapon-guide-damage-replica-bullet-drop-ammo-skins-location-scope-onse-shot,gfinityesports.com,8,False,1,weapon_stats,DISPUTED:1
+SRC00685,https://www.gfinityesports.com/guides/apex-legends-pick-rates,gfinityesports.com,9,False,2,legend_pick_rates,THIRD_PARTY:2
+SRC00686,https://www.ggrecon.com/articles/apex-legends-player-count-continues-to-nosedive-and-players-reveal-why/,ggrecon.com,9,False,1,player_population,THIRD_PARTY:1
+SRC00687,https://www.ggrecon.com/articles/apex-legends-player-count-drops-to-lowest-in-three-years/,ggrecon.com,9,False,1,player_population,THIRD_PARTY:1
+SRC00688,https://www.ggrecon.com/articles/reject-winnity-win-apex-legends-year-4-algs-split-1-playoffs/,ggrecon.com,9,False,2,competitive_meta,DISPUTED:1; CORROBORATED:1
+SRC00689,https://www.ggrecon.com/guides/apex-legends-remastered-classes/,ggrecon.com,9,False,7,legend_changes; legends,CORROBORATED:7
+SRC00690,https://www.ginx.tv/en/?p=15811,ginx.tv,9,False,3,legend_changes,THIRD_PARTY:3
+SRC00691,https://www.ginx.tv/en/all-legend-upgrade-perks,ginx.tv,9,False,1,legend_upgrades,DISPUTED:1
+SRC00692,https://www.ginx.tv/en/apex-legends-season-13-weapon-nerfs-buffs,ginx.tv,9,False,2,weapon_changes,THIRD_PARTY:2
+SRC00693,https://www.ginx.tv/en/apex-legends/algs-how-does-the-legend-ban-system-work,ginx.tv,9,False,1,competitive_meta,CORROBORATED:1
+SRC00694,https://www.ginx.tv/en/apex-legends/apex-legends-patch-1-78-nerfs-prowler-and-l-star-fixes-several-bugs,ginx.tv,9,False,1,weapon_changes,CORROBORATED:1
+SRC00695,https://www.ginx.tv/en/new-meta-saw-pick-rate-skyrocket-for-one-legend-algs-year-4-split-2-playoffs,ginx.tv,9,False,2,legend_pick_rates,THIRD_PARTY:2
+SRC00696,https://www.gosugamers.net/entertainment/news/68795-darkzero-esports-wins-its-second-international-lan-with-the-algs-split-2-playoffs,gosugamers.net,9,False,1,competitive_meta,INFERENCE:1
+SRC00697,https://www.gosugamers.net/entertainment/news/68802-the-algs-split-2-playoffs-saw-plenty-of-highs-but-even-more-lows,gosugamers.net,9,False,1,legend_pick_rates,THIRD_PARTY:1
+SRC00698,https://www.malwarebytes.com/blog/news/2024/03/apex-legends-global-series-plagued-by-hackers,malwarebytes.com,9,False,2,player_population,ESTIMATE:1; CORROBORATED:1
+SRC00699,https://www.pcgamer.com/amp/apex-legends-tick-rate/,pcgamer.com,9,False,1,technical_changes,THIRD_PARTY:1
+SRC00700,https://www.pcgamer.com/apex-legends-big-charge-rifle-nerf-is-now-live/,pcgamer.com,9,False,1,patches,DISPUTED:1
+SRC00701,https://www.pcgamer.com/apex-legends-developer-explains-why-a-fan-favourite-movement-trick-has-to-die,pcgamer.com,9,False,3,gameplay_changes,CORROBORATED:1; THIRD_PARTY:2
+SRC00702,https://www.pcgamer.com/apex-legends-hits-70-million-players-electronic-arts-is-doubling-down-on-live-games,pcgamer.com,9,False,1,player_population,THIRD_PARTY:1
+SRC00703,https://www.pcgamer.com/apex-legends-hits-all-time-player-count-peak-on-pc-following-team-deathmatch-update-free-hero-giveaway,pcgamer.com,9,False,2,player_population,THIRD_PARTY:1; UNAVAILABLE:1
+SRC00704,https://www.pcgamer.com/apex-legends-hits-record-steam-player-count-with-198235-concurrents,pcgamer.com,9,False,2,player_population,DISPUTED:1; THIRD_PARTY:1
+SRC00705,https://www.pcgamer.com/apex-legends-lte-is-live-respawn-details-challenges-rewards-and-a-new-apex-elite-queue,pcgamer.com,9,False,1,event_gameplay_changes,THIRD_PARTY:1
+SRC00706,https://www.pcgamer.com/apex-legends-solos-event/,pcgamer.com,9,False,1,event_gameplay_changes,THIRD_PARTY:1
+SRC00707,https://www.pcgamer.com/au/apex-legends-is-crushing-its-concurrent-playercount-record-on-steam,pcgamer.com,9,False,1,player_population,THIRD_PARTY:1
+SRC00708,https://www.pcgamer.com/au/apex-legends-sets-new-player-records-in-wake-of-season-14-drop/,pcgamer.com,9,False,1,player_population,UNAVAILABLE:1
+SRC00709,https://www.pcgamer.com/uk/apex-legends-armor-nerf-has-been-reverted,pcgamer.com,9,False,1,gameplay_changes,THIRD_PARTY:1
+SRC00710,https://www.pcgamesinsider.biz/news/72160/apex-legends-hits-291k-concurrent-users-on-steam-following-season-nine-launch,pcgamesinsider.biz,9,False,1,player_population,DISPUTED:1
+SRC00711,https://www.pcgamesn.com/apex-legends/aim-assist-nerf-season-22,pcgamesn.com,9,False,2,gameplay_changes,CORROBORATED:1; THIRD_PARTY:1
+SRC00712,https://www.pcgamesn.com/apex-legends/legacy-players-record,pcgamesn.com,9,False,1,player_population,DISPUTED:1
+SRC00713,https://www.pcgamesn.com/apex-legends/mozambique-nerf-season-22,pcgamesn.com,9,False,5,weapon_changes; weapon_stats,THIRD_PARTY:5
+SRC00714,https://www.pcgamesn.com/apex-legends/season-14-player-count-steam,pcgamesn.com,9,False,1,player_population,THIRD_PARTY:1
+SRC00715,https://www.pcgamesn.com/apex-legends/season-26-patch,pcgamesn.com,9,False,1,weapon_changes,THIRD_PARTY:1
+SRC00716,https://www.pcgamesn.com/apex-legends/season-27-legend-changes-interview,pcgamesn.com,9,False,1,gameplay_changes,THIRD_PARTY:1
+SRC00717,https://www.pcgamesn.com/apex-legends/steam-player-count-high-april-2026,pcgamesn.com,9,False,4,player_population,ESTIMATE:2; DISPUTED:1; UNAVAILABLE:1
+SRC00718,https://www.pcgamesn.com/apex-legends/update-loba-mirage-alter-buffs,pcgamesn.com,9,False,2,legend_changes,THIRD_PARTY:1; UNAVAILABLE:1
+SRC00719,https://www.player.one/apex-legends-season-17-arsenal-balancing-updates-l-star-replaces-re-45-crate-155738,player.one,9,False,2,weapon_changes,CORROBORATED:2
+SRC00720,https://www.playerauctions.com/apex-legends-guide/tips-tricks/all-7th-anniversary-rewards-how-to-unlock/,playerauctions.com,9,False,1,event_rewards,THIRD_PARTY:1
+SRC00721,https://www.playnews.gg/en/guides/apex-legends-hunted-g7-scout-damage-cut-to-33-and-the-30-30-repeater-moves-to-the-support-pack-what-to-pick-up-in-season-30,playnews.gg,9,False,10,weapon_changes; weapon_stats,CORROBORATED:4; THIRD_PARTY:6
+SRC00722,https://www.psu.com/news/apex-legends-season-12-gives-least-popular-legend-a-buff-and-caustic-gets-a-nerf,psu.com,9,False,1,legend_changes,CORROBORATED:1
+SRC00723,https://www.psu.com/news/apex-legends-season-18-resurrection-full-patch-notes-released-armour-changes-legend-update-bug-fixes/,psu.com,8,False,1,legend_changes,THIRD_PARTY:1
+SRC00724,https://www.psu.com/news/apex-legends-update-1-28-patch-notes-revealed/,psu.com,9,False,1,patches,DISPUTED:1
+SRC00725,https://www.scmp.com/tech/big-tech/article/3209092/us-game-publisher-electronic-arts-shut-down-apex-legends-mobile-popular-title-co-developed-chinas,scmp.com,9,False,1,player_population,DISPUTED:1
+SRC00726,https://www.setup.gg/news/apex-legends-season-26-meta-picks-and-top-picks/,setup.gg,9,False,4,legend_pick_rates,DISPUTED:4
+SRC00727,https://www.shacknews.com/article/134135/apex-legends-season-16-revelry-patch-notes,shacknews.com,9,False,1,legend_upgrades,DISPUTED:1
+SRC00728,https://www.si.com/esports/apex-legends/algs-2023-results-tsm-apex-legends-global-series-champions,si.com,9,False,1,competitive_meta,THIRD_PARTY:1
+SRC00729,https://www.si.com/esports/apex-legends/apex-legends-global-series-match-point-explained,si.com,9,False,1,competitive_meta,THIRD_PARTY:1
+SRC00730,https://www.si.com/esports/apex-legends/apex-legends-season-17-patch-notes,si.com,9,False,1,legend_changes,THIRD_PARTY:1
+SRC00731,https://www.si.com/esports/apex-legends/every-apex-legend-upgrade-perk-in-season-20,si.com,9,False,1,legend_upgrades,CORROBORATED:1
+SRC00732,https://www.si.com/esports/apex-legends/ignite-mid-season-19-patch-notes,si.com,8,False,10,events; weapon_changes,DISPUTED:2; CORROBORATED:2; THIRD_PARTY:6
+SRC00733,https://www.si.com/esports/apex-legends/legend-upgrades-season-20-guide,si.com,9,False,1,legend_upgrades,THIRD_PARTY:1
+SRC00734,https://www.si.com/esports/apex-legends/most-picked-legends-at-algs-championship-2023,si.com,9,False,1,legend_compositions,THIRD_PARTY:1
+SRC00735,https://www.si.com/esports/apex-legends/ranked-changes-for-apex-legends-season-17-arsenal,si.com,9,False,1,ranked_rules,THIRD_PARTY:1
+SRC00736,https://www.si.com/esports/apex-legends/revenant-pick-rate-increase-season-18,si.com,9,False,1,legend_pick_rates,UNAVAILABLE:1
+SRC00737,https://www.si.com/esports/apex-legends/season-18-patch-notes-revenant-reborn,si.com,9,False,3,legend_abilities; legend_changes,CORROBORATED:1; THIRD_PARTY:2
+SRC00738,https://www.si.com/esports/news/season-16-apex-legends-classes,si.com,9,False,3,legend_changes,CORROBORATED:1; UNAVAILABLE:1; THIRD_PARTY:1
+SRC00739,https://www.si.com/esports/news/tsm-storms-algs-split-1-playoffs-finals,si.com,9,False,1,competitive_meta,INFERENCE:1
+SRC00740,https://www.sportskeeda.com/esports/all-legend-buffs-nerfs-apex-legends-season-26-split-2,sportskeeda.com,9,False,2,legend_changes; legend_upgrades,THIRD_PARTY:1; UNAVAILABLE:1
+SRC00741,https://www.sportskeeda.com/esports/all-legend-changes-apex-legends-season-24,sportskeeda.com,9,False,6,legend_abilities; legend_changes; legend_upgrades,CORROBORATED:2; THIRD_PARTY:4
+SRC00742,https://www.sportskeeda.com/esports/all-legend-changes-apex-legends-season-26,sportskeeda.com,9,False,1,legend_changes,CORROBORATED:1
+SRC00743,https://www.sportskeeda.com/esports/all-weapon-buffs-nerfs-apex-legends-season-22,sportskeeda.com,9,False,3,weapon_changes; weapon_stats,THIRD_PARTY:3
+SRC00744,https://www.sportskeeda.com/esports/all-weapon-buffs-nerfs-apex-legends-season-25,sportskeeda.com,9,False,2,weapon_changes,THIRD_PARTY:1; CORROBORATED:1
+SRC00745,https://www.sportskeeda.com/esports/all-weapon-buffs-nerfs-apex-legends-season-25-split-2,sportskeeda.com,9,False,3,weapon_changes,THIRD_PARTY:2; DISPUTED:1
+SRC00746,https://www.sportskeeda.com/esports/all-weapon-changes-apex-legends-season-22-split-2-havoc-nerf-r-99-buff,sportskeeda.com,9,False,3,weapon_changes,UNAVAILABLE:3
+SRC00747,https://www.sportskeeda.com/esports/apex-legends-6th-anniversary-event-mythic-mayhem-royale-free-rewards,sportskeeda.com,9,False,2,event_gameplay_changes; event_rewards,THIRD_PARTY:2
+SRC00748,https://www.sportskeeda.com/esports/apex-legends-alter-all-abilities-explained,sportskeeda.com,9,False,2,legend_abilities; legend_stats,DISPUTED:1; THIRD_PARTY:1
+SRC00749,https://www.sportskeeda.com/esports/apex-legends-mid-season-update-patch-notes-season-19-legend-changes-weapon-changes-map-updates,sportskeeda.com,8,False,5,legend_changes; weapon_changes,DISPUTED:2; THIRD_PARTY:3
+SRC00750,https://www.sportskeeda.com/esports/apex-legends-pick-rates-all-legends-tierlist-may-2025,sportskeeda.com,9,False,6,legend_pick_rates,THIRD_PARTY:6
+SRC00751,https://www.sportskeeda.com/esports/apex-legends-season-18-weapon-changes,sportskeeda.com,8,False,6,legend_changes; weapon_changes,THIRD_PARTY:5; CORROBORATED:1
+SRC00752,https://www.sportskeeda.com/esports/apex-legends-season-23-patch-notes-launch-royale-lifeline-revived-new-support-class-perks,sportskeeda.com,9,False,1,weapon_stats,THIRD_PARTY:1
+SRC00753,https://www.sportskeeda.com/esports/apex-legends-season-24-5-legends-highest-win-rate,sportskeeda.com,9,False,2,legend_performance; legend_pick_rates,THIRD_PARTY:2
+SRC00754,https://www.sportskeeda.com/esports/apex-legends-season-24-patch-notes-ash-rework-armor-changes-major-gameplay-updates,sportskeeda.com,9,False,1,legend_changes,THIRD_PARTY:1
+SRC00755,https://www.sportskeeda.com/esports/apex-legends-season-24-split-2-5-legends-highest-pick-rate,sportskeeda.com,9,False,1,legend_pick_rates,THIRD_PARTY:1
+SRC00756,https://www.sportskeeda.com/esports/apex-legends-season-24-split-2-patch-notes-skirmisher-class-overhaul-new-universal-heirloom,sportskeeda.com,9,False,2,legend_changes; patches,THIRD_PARTY:2
+SRC00757,https://www.sportskeeda.com/esports/apex-legends-season-25-patch-notes-new-legend-sparrow-arena-ltm-returns-anti-cheat-update,sportskeeda.com,9,False,1,weapon_changes,THIRD_PARTY:1
+SRC00758,https://www.sportskeeda.com/esports/apex-legends-season-26-elite-weapons-locked-hop-ups,sportskeeda.com,9,False,1,weapons,CORROBORATED:1
+SRC00759,https://www.sportskeeda.com/esports/apex-legends-season-26-patch-notes-accolades-legend-amps-ranked-updates,sportskeeda.com,9,False,2,legend_changes; legend_upgrades,THIRD_PARTY:1; DISPUTED:1
+SRC00760,https://www.sportskeeda.com/esports/apex-legends-sparrow-guide-all-abilities-use,sportskeeda.com,9,False,1,legend_abilities,THIRD_PARTY:1
+SRC00761,https://www.sportskeeda.com/esports/arenas-ltm-apex-legends,sportskeeda.com,9,False,1,game_modes,THIRD_PARTY:1
+SRC00762,https://www.sportskeeda.com/esports/ash-tops-pick-rate-chart-apex-legends-season-26-despite-caustic-bangalore-buff,sportskeeda.com,9,False,8,legend_pick_rates,DISPUTED:6; THIRD_PARTY:2
+SRC00763,https://www.sportskeeda.com/esports/community-praises-developers-implementing-regular-balance-updates-apex-legends-season-24,sportskeeda.com,9,False,1,gameplay_changes,THIRD_PARTY:1
+SRC00764,https://www.sportskeeda.com/esports/epg-1-apex-legends-how-get-use,sportskeeda.com,9,False,1,weapon_stats,ESTIMATE:1
+SRC00765,https://www.sportskeeda.com/esports/mastiff-spearheads-algs-year-4-weapon-meta-use,sportskeeda.com,9,False,1,competitive_meta,THIRD_PARTY:1
+SRC00766,https://www.sportskeeda.com/esports/most-popular-character-picks-algs-playoffs-scrims,sportskeeda.com,9,False,3,legend_pick_rates,THIRD_PARTY:3
+SRC00767,https://www.sportskeeda.com/esports/new-weapon-changes-make-p2020s-meta-apex-legends-season-24,sportskeeda.com,9,False,1,weapon_stats,DISPUTED:1
+SRC00768,https://www.sportskeeda.com/esports/news-apex-legends-arsenal-all-weapon-changes-mid-season-update,sportskeeda.com,9,False,2,weapon_changes,THIRD_PARTY:2
+SRC00769,https://www.sportskeeda.com/esports/news-apex-legends-harbinger-collection-event-patch-notes-all-weapon-changes-legends,sportskeeda.com,8,False,3,legend_changes; patches,THIRD_PARTY:3
+SRC00770,https://www.sportskeeda.com/esports/news-r-301-get-massive-nerf-apex-legends-season-16,sportskeeda.com,9,False,3,weapon_changes,CORROBORATED:1; THIRD_PARTY:2
+SRC00771,https://www.sportskeeda.com/esports/ranked-changes-apex-legends-season-26-new-drop-zones-kp-adjustment-entry-point-changes,sportskeeda.com,9,False,1,ranked_rules,THIRD_PARTY:1
+SRC00772,https://www.sportskeeda.com/esports/revenant-s-pick-rate-surges-latest-apex-legends-update,sportskeeda.com,9,False,1,legend_pick_rates,DISPUTED:1
+SRC00773,https://www.sportskeeda.com/esports/who-picked-legend-year-4-algs-split-1-playoffs,sportskeeda.com,9,False,3,legend_compositions; legend_pick_rates,THIRD_PARTY:3
+SRC00774,https://www.switchbladegaming.com/apex-legends/legend-tier-list-2026/,switchbladegaming.com,9,False,2,legend_pick_rates,ESTIMATE:2
+SRC00775,https://www.talkesport.com/wiki/apex-legends/algs-championship/2021/,talkesport.com,8,False,1,competitive_meta,THIRD_PARTY:1
+SRC00776,https://www.talkesport.com/wiki/apex-legends/algs-championship/2022/,talkesport.com,8,False,5,competitive_meta,CORROBORATED:3; THIRD_PARTY:2
+SRC00777,https://www.talkesport.com/wiki/apex-legends/algs-championship/2023/,talkesport.com,9,False,15,competitive_meta,CORROBORATED:2; ESTIMATE:7; THIRD_PARTY:5; DISPUTED:1
+SRC00778,https://www.talkesport.com/wiki/apex-legends/algs-championship/2025/,talkesport.com,9,False,3,competitive_meta,CORROBORATED:1; THIRD_PARTY:2
+SRC00779,https://www.talkesport.com/wiki/apex-legends/algs-championship/2026/,talkesport.com,9,False,1,competitive_meta,THIRD_PARTY:1
+SRC00780,https://www.techradar.com/nz/gaming/consoles-pc/respawn-backtracks-on-its-apex-legends-battle-pass-changes,techradar.com,9,False,1,gameplay_changes,THIRD_PARTY:1
+SRC00781,https://www.techradar.com/sg/computing/cyber-security/apex-legends-tournament-disrupted-by-rogue-rce-exploit-hack,techradar.com,9,False,1,technical_changes,DISPUTED:1
+SRC00782,https://www.techspot.com/news/79023-apex-legends-surpasses-50-million-players-first-month.html,techspot.com,1,False,1,player_population,CORROBORATED:1
+SRC00783,https://www.techtimes.com/articles/319830/20260707/apex-legends-algs-split-1-playoffs-live-paris-2m-new-format-vk-gaming-defends.htm,techtimes.com,9,False,1,competitive_meta,THIRD_PARTY:1
+SRC00784,https://www.theclick.gg/?p=97576,theclick.gg,9,False,1,legend_stats,DISPUTED:1
+SRC00785,https://www.theclick.gg/?p=97607,theclick.gg,9,False,1,weapon_changes,THIRD_PARTY:1
+SRC00786,https://www.theclick.gg/apex-legends-season-31-weapon-changes/,theclick.gg,9,False,2,weapon_changes; weapon_stats,CORROBORATED:2
+SRC00787,https://www.thefpsreview.com/2020/11/07/apex-legends-gains-100000-concurrent-players-on-steam-in-one-day/,thefpsreview.com,9,False,2,player_population,ESTIMATE:1; CORROBORATED:1
+SRC00788,https://www.thefpsreview.com/?p=143561,thefpsreview.com,9,False,1,event_gameplay_changes,THIRD_PARTY:1
+SRC00789,https://www.thegamer.com/apex-legends-season-14-patch-notes-winners-and-losers/,thegamer.com,9,False,1,legend_changes,THIRD_PARTY:1
+SRC00790,https://www.theloadout.com/apex-legends/season-16-pick-rates,theloadout.com,9,False,1,legend_changes,THIRD_PARTY:1
+SRC00791,https://www.theloadout.com/apex-legends/season-18-revenant-class-change,theloadout.com,9,False,1,legend_changes,CORROBORATED:1
+SRC00792,https://www.thespike.gg/apex-legends/legends/apex-legends-pick-rates,thespike.gg,9,False,7,legend_performance; legend_pick_rates,DISPUTED:6; THIRD_PARTY:1
+SRC00793,https://www.thespike.gg/apex-legends/legends/wattson-mid-season-buff,thespike.gg,9,False,1,legend_changes,THIRD_PARTY:1
+SRC00794,https://www.thespike.gg/apex-legends/weapons,thespike.gg,8,False,2,weapon_stats,THIRD_PARTY:1; DISPUTED:1
+SRC00795,https://www.u4n.com/ja/news/apex-legends-patch-notes-c-a-r-nemesis-and-crypto-nerfs.html,u4n.com,9,False,6,game_modes; gameplay_changes; legend_abilities; legend_changes; patches,THIRD_PARTY:5; UNAVAILABLE:1
+SRC00796,https://www.videogamer.com/?p=222495,videogamer.com,9,False,1,equipment_changes,THIRD_PARTY:1
+SRC00797,https://www.videogamer.com/guides/apex-legends-class-list-in-season-16,videogamer.com,9,False,2,legend_changes,CORROBORATED:1; DISPUTED:1
+SRC00798,https://www.videogamer.com/news/apex-legends-resurrection-season-18-patch-notes,videogamer.com,8,False,4,weapon_changes,CORROBORATED:3; THIRD_PARTY:1
+SRC00799,https://www.videogamer.com/news/apex-legends-season-20-patch-notes/,videogamer.com,8,False,3,weapon_changes,CORROBORATED:2; THIRD_PARTY:1
+SRC00800,https://www.videogamer.com/news/apex-legends-season-24-buffs-every-weapon-devs-promise-apex-still-apex,videogamer.com,9,False,1,gameplay_changes,THIRD_PARTY:1
+SRC00801,https://www.windowscentral.com/apex-legends-announces-new-hero-crafting-system-season-6,windowscentral.com,9,False,2,weapon_changes; weapons,CORROBORATED:2
+SRC00802,https://www.windowscentral.com/gaming/apex-legends-eclipse-brings-item-gifting-and-a-new-map-called-broken-moon,windowscentral.com,9,False,1,maps,CORROBORATED:1
+SRC00803,https://x.com/ApexLiveComms/status/2117320023945752840,x.com,2,False,1,equipment_changes,UNAVAILABLE:1

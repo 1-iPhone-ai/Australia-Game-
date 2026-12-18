@@ -1,0 +1,571 @@
+[
+ {
+  "id": "AF-01",
+  "dataset": "seasons",
+  "match": {
+   "season_id": "S01"
+  },
+  "field": "end_date / duration_days",
+  "current_value": {
+   "end_date": "2019-06-18",
+   "duration_days": 92
+  },
+  "proposed_value": {
+   "end_date": "2019-07-01",
+   "duration_days": 105
+  },
+  "evidence_url": "https://www.ea.com/news/season-2-update",
+  "confidence": "medium",
+  "rationale": "Season 2 launched 2019-07-02 (EA season-2-update page, Kotaku, Xbox Wire https://news.xbox.com/en-us/2019/06/08/apex-legends-season-2-july-2-xbox-one/). Season 1 therefore ran to the S02 handoff, not 06-18; 06-18 is the Legendary Hunt event end date already stored in events.json (the 'EA help page' range recorded in evidence_note looks like it was transcribed from the event, or EA lists a different notion of end). No retrieved result states an S01 end date explicitly, so this is an inference (medium, not high). Fixes the 14-day S01->S02 gap (audit item) and the duration_days (92) which is also wrong under its own inclusive rule. Use 2019-07-02 instead if the table keeps the 'end == next start' convention used for S02-S15 (see AF-22).",
+  "evidence_type": "external_search"
+ },
+ {
+  "id": "AF-02",
+  "dataset": "patches",
+  "match": {
+   "patch_name": "June 20 PC Client Update"
+  },
+  "field": "season_id (audit flag: date outside window)",
+  "current_value": "S01 (flagged: 2019-06-20 > S01 end 2019-06-18)",
+  "proposed_value": "S01 (no change; flag disappears once AF-01 is applied)",
+  "evidence_url": "https://www.ea.com/news/season-2-update",
+  "confidence": "medium",
+  "rationale": "Not a data error in the patch row: the 'outside window' flag is an artefact of the wrong S01 end_date. With S01 ending 2019-07-01 the patch sits inside S01. The evidence_note's workaround ('after S1 end but before S2 start; assigned to S01 as last pre-S2 update') should be deleted when AF-01 is applied.",
+  "evidence_type": "external_search"
+ },
+ {
+  "id": "AF-03",
+  "dataset": "patches",
+  "match": {
+   "patch_name": "Ignite midseason",
+   "patch_id": "P-20230912-ignite-midseason"
+  },
+  "field": "date / patch_id / season window",
+  "current_value": {
+   "date": "2023-09-12",
+   "patch_id": "P-20230912-ignite-midseason"
+  },
+  "proposed_value": {
+   "date": "2024-01-09",
+   "patch_id": "P-20240109-ignite-midseason"
+  },
+  "evidence_url": "https://www.si.com/esports/apex-legends/ignite-mid-season-19-patch-notes",
+  "confidence": "high",
+  "rationale": "Row's own evidence_note says 'Date 2023-09-12 is an estimate, not retrieved'. 2023-09-12 is before Season 19 even began (S19 start 2023-10-31; it falls in S18 Resurrection). Search result for the Ignite mid-season patch states it went live January 9, 2024 together with the Final Fantasy VII Rebirth crossover (ran Jan 9-30, 2024); the stored summary (R-99/C.A.R. 12->11, Hemlok and Alternator into the crafter, R-301/Volt back to floor) matches that patch. 2024-01-09 is inside S19 (2023-10-31..2024-02-12) and coincides with the end of the end-of-year-sale event row (2024-01-09). Search coverage was a summary, not a fetched page, hence not marked as OFFICIAL_CONFIRMED.",
+  "evidence_type": "external_search"
+ },
+ {
+  "id": "AF-04",
+  "dataset": "patches",
+  "match": {
+   "row_id": "seasons-S18-S20-p-s19-mid",
+   "patch_name": "Apex Legends: Ignite Mid-Season Patch Notes"
+  },
+  "field": "date / duplicate row",
+  "current_value": null,
+  "proposed_value": {
+   "date": "2024-01-09",
+   "action": "merge with gap-weapons-balance-history-p-006 (same patch, undated official row vs. mis-dated estimate row)"
+  },
+  "evidence_url": "https://www.si.com/esports/apex-legends/ignite-mid-season-19-patch-notes",
+  "confidence": "high",
+  "rationale": "The Ignite mid-season patch is stored twice: an undated OFFICIAL_CONFIRMED row (ea.com/inside-ea/news/ignite-mid-season-patch-notes) and the mis-dated 2023-09-12 estimate row. They describe the same release; keep one row dated 2024-01-09 with the official URL and the C.A.R./R-99 summary.",
+  "evidence_type": "external_search"
+ },
+ {
+  "id": "AF-05",
+  "dataset": "patches",
+  "match": {
+   "patch_name": "New Updates Coming with Apex Legends: Takeover (pre-season announcement)"
+  },
+  "field": "date vs season window",
+  "current_value": "2025-02-10, season_id S24 (S24 window starts 2025-02-11)",
+  "proposed_value": "No date change. Treat as a pre-season announcement that belongs to S24 by topic; mark patch_type='announcement' and exempt from the in-window check.",
+  "evidence_url": null,
+  "confidence": "low",
+  "rationale": "Audit flag is a classification artefact, not an error: announcements legitimately precede the season by a day. Date itself was not verified this run (needs_check). Note the same row family has a launch row dated 2025-02-11, so the one-day lead is consistent.",
+  "evidence_type": "none"
+ },
+ {
+  "id": "AF-06",
+  "dataset": "legend_changes",
+  "match": {
+   "row_id": "gap-legend-balance-top-picked:lc:035",
+   "legend_id": "mad-maggie",
+   "metric": "fire_damage_taken"
+  },
+  "field": "classification (audit flag: direction mismatch)",
+  "current_value": "buff (100 -> 50)",
+  "proposed_value": "buff (keep)",
+  "evidence_url": null,
+  "confidence": "high",
+  "rationale": "Audit false positive: fire damage TAKEN halved is a defensive buff. A metric containing 'damage' only reads as a nerf when it is damage dealt. Same for lc:040 caustic and lc:041 gibraltar damage_taken_reduction 0->10 (buff, correct).",
+  "evidence_type": "internal_data"
+ },
+ {
+  "id": "AF-07",
+  "dataset": "weapon_changes",
+  "match": {
+   "row_id": "gap-weapons-other-wc-005",
+   "weapon_id": "charge-rifle",
+   "metric": "selectfire_damage_penalty_pct"
+  },
+  "field": "classification (audit flag: direction mismatch)",
+  "current_value": "buff (40 -> 25)",
+  "proposed_value": "buff (keep)",
+  "evidence_url": null,
+  "confidence": "high",
+  "rationale": "Audit false positive: a damage PENALTY falling from 40% to 25% is a buff.",
+  "evidence_type": "internal_data"
+ },
+ {
+  "id": "AF-08",
+  "dataset": "seasons",
+  "match": {
+   "season_id": "S22"
+  },
+  "field": "new_map_ids",
+  "current_value": [],
+  "proposed_value": [
+   "e-district"
+  ],
+  "evidence_url": "https://esports.gg/news/apex-legends/e-district-becomes-the-first-new-apex-map-in-nearly-two-years",
+  "confidence": "high",
+  "rationale": "maps.json has e-district with release_season_id S22 / 2024-08-06 but seasons.S22.new_map_ids is empty (cross-dataset contradiction). Retrieved sources (esports.gg, Xbox Wire https://news.xbox.com/en-us/2024/08/01/apex-legends-shockwave-arrives-august-6/) confirm E-District launched with Season 22 on 2024-08-06.",
+  "evidence_type": "external_search"
+ },
+ {
+  "id": "AF-09",
+  "dataset": "seasons",
+  "match": {
+   "season_id": "S22"
+  },
+  "field": "new_weapon_ids",
+  "current_value": [],
+  "proposed_value": [
+   "akimbo-mozambique",
+   "akimbo-p2020"
+  ],
+  "evidence_url": "https://comicbook.com/gaming/news/apex-legends-new-map-e-district-akimbo-weapons",
+  "confidence": "high",
+  "rationale": "weapons.json has akimbo-mozambique and akimbo-p2020 with release_season_id S22 but S22 lists no new weapons, and their evidence_note says the introduction season is 'not clearly established'. Search results state Shockwave (S22, 2024-08-06) brought Akimbo weapons (P2020 and Mozambique). Release date 2024-08-06 can also be filled.",
+  "evidence_type": "external_search"
+ },
+ {
+  "id": "AF-10",
+  "dataset": "seasons",
+  "match": {
+   "season_id": "S04"
+  },
+  "field": "new_weapon_ids",
+  "current_value": [],
+  "proposed_value": [
+   "sentinel"
+  ],
+  "evidence_url": "https://gamespot.com/articles/apex-legends-season-4s-the-sentinel-is-another-sni/1100-6473018/",
+  "confidence": "high",
+  "rationale": "weapons.json: sentinel release_season_id S04 (CORROBORATED) but seasons.S04.new_weapon_ids is empty. GameSpot 'Apex Legends Season 4's The Sentinel...' confirms.",
+  "evidence_type": "external_search"
+ },
+ {
+  "id": "AF-11",
+  "dataset": "seasons",
+  "match": {
+   "season_id": "S10"
+  },
+  "field": "new_weapon_ids",
+  "current_value": [],
+  "proposed_value": [
+   "rampage-lmg"
+  ],
+  "evidence_url": "https://compete.playstation.com/en-us/article/best-weapons-apex-legends-season-10-emergence-how-to-get-more-kills-gun-tips",
+  "confidence": "high",
+  "rationale": "weapons.json: rampage-lmg S10 (OFFICIAL_CONFIRMED) but seasons.S10.new_weapon_ids is empty. Search result (PlayStation compete article on Season 10 Emergence) states Season 10 introduced the Rampage LMG.",
+  "evidence_type": "external_search"
+ },
+ {
+  "id": "AF-12",
+  "dataset": "seasons",
+  "match": {
+   "season_id": "S09"
+  },
+  "field": "new_weapon_ids",
+  "current_value": [],
+  "proposed_value": [
+   "bocek-compound-bow"
+  ],
+  "evidence_url": "https://www.ea.com/able/news/legacy-update-patch-notes",
+  "confidence": "medium",
+  "rationale": "EA Legacy (S09) patch notes introduce the Bocek (search result); weapons.json already says S09. Season number itself not stated in the snippet, but dataset maps Legacy=S09.",
+  "evidence_type": "external_search"
+ },
+ {
+  "id": "AF-13",
+  "dataset": "seasons",
+  "match": {
+   "season_id": "S11"
+  },
+  "field": "new_weapon_ids",
+  "current_value": [],
+  "proposed_value": [
+   "car-smg"
+  ],
+  "evidence_url": "https://ea.com/games/apex-legends/news/escape-patch-notes",
+  "confidence": "medium",
+  "rationale": "EA Escape (S11) patch notes list 'New Weapon: C.A.R. SMG' (search result); weapons.json already says S11 but seasons.S11 lists none.",
+  "evidence_type": "external_search"
+ },
+ {
+  "id": "AF-14",
+  "dataset": "seasons",
+  "match": {
+   "season_id": "S06|S08|S14|S16|S26|S28"
+  },
+  "field": "new_weapon_ids",
+  "current_value": "[] for each",
+  "proposed_value": "volt-smg(S06), 30-30-repeater(S08), throwing-knife(S14, LTM only), nemesis-burst-ar(S16), re-45-burst-elite(S26, elite variant), hemlok-breach-elite(S28, elite variant)",
+  "evidence_url": null,
+  "confidence": "low",
+  "rationale": "Same structural gap as AF-09..13: weapons.json assigns these release seasons (mostly CORROBORATED) but seasons.new_weapon_ids omits them (only havoc, l-star-emg, charge-rifle, epg-1 are listed). Volt/30-30 season could not be confirmed this run (search returned nothing on Volt's introduction). needs_check; decide whether variants/LTM-only weapons belong in new_weapon_ids.",
+  "evidence_type": "none"
+ },
+ {
+  "id": "AF-15",
+  "dataset": "weapons",
+  "match": {
+   "weapon_id": "havoc"
+  },
+  "field": "release_date",
+  "current_value": null,
+  "proposed_value": "2019-02-20",
+  "evidence_url": "https://www.dexerto.com/apex-legends/first-new-apex-legends-weapon-officially-live-all-platforms-381010/",
+  "confidence": "medium",
+  "rationale": "Search results state the Havoc was not a launch weapon and went live on February 20, 2019 (about two weeks after launch), the first new weapon. Dataset keeps it in S00 (correct window) but with no date.",
+  "evidence_type": "external_search"
+ },
+ {
+  "id": "AF-16",
+  "dataset": "weapons",
+  "match": {
+   "weapon_id": "hemlok"
+  },
+  "field": "release_season_id / release_date",
+  "current_value": "S31 / 2026-11-03",
+  "proposed_value": "S00 / null (S31 is a RETURN season; merge into hemlok-burst-ar)",
+  "evidence_url": null,
+  "confidence": "low",
+  "rationale": "The row's own evidence_note says release_season_id is the return season and 'original release earlier by recall: Season 1', while hemlok-burst-ar says S00; same weapon, two contradictory release seasons. A search for launch weapons did not return the launch roster, so the original season stays unverified (needs_check). Any 'new in S31' analysis is wrong for Hemlok.",
+  "evidence_type": "none"
+ },
+ {
+  "id": "AF-17",
+  "dataset": "weapons",
+  "match": {
+   "weapon_id": "havoc|havoc-rifle, flatline|vk-47-flatline, devotion|devotion-lmg, re-45|re-45-auto, mastiff|mastiff-shotgun, hemlok-burst-ar|hemlok, prowler-burst-pdw|prowler, nemesis-burst-ar|nemesis, hemlok-breach-elite|elite-hemlok-breach"
+  },
+  "field": "weapon_id (duplicate variant ids)",
+  "current_value": "46 rows / 46 'weapons_registered' in analysis_results.json",
+  "proposed_value": "37 distinct weapons (9 duplicate clusters)",
+  "evidence_url": null,
+  "confidence": "high",
+  "rationale": "Nine weapons are registered twice under variant ids, splitting weapon_stats/weapon_changes histories (e.g. nemesis 9 changes vs nemesis-burst-ar 2; hemlok-burst-ar 19 stat rows vs hemlok 0). Also orphan ids in weapon_changes with no weapons row: kraber(4), volt(2), alternator(3), spitfire(5), 'all-weapons-in-scope'(1); patches.affected_weapons orphans: spitfire, alternator, kraber, l-star, r-301, eva-8, volt, anvil-receiver, turbocharger, disruptor-rounds. Per-weapon change counts in analysis weapon_balance are therefore understated per weapon and weapons_registered is inflated by ~20%.",
+  "evidence_type": "internal_data"
+ },
+ {
+  "id": "AF-18",
+  "dataset": "maps",
+  "match": {
+   "map_id": "kings-canyon*, worlds-edge*, olympus*, storm-point*, e-district*"
+  },
+  "field": "map_id (variant ids inflating BR map count)",
+  "current_value": "12 rows with mode_type='br' for 6 maps",
+  "proposed_value": "6 BR maps (Kings Canyon, World's Edge, Olympus, Storm Point, Broken Moon, E-District) + versions/updates as a child table",
+  "evidence_url": "https://esports.gg/news/apex-legends/e-district-becomes-the-first-new-apex-map-in-nearly-two-years",
+  "confidence": "medium",
+  "rationale": "Variant rows: kings-canyon x3 (kings-canyon, kings-canyon-map-updates-s02-to-s12, kings-canyon-evolved), worlds-edge x2 (+ worlds-edge-night-s30), olympus x2 (+ olympus-season-27-update), storm-point x2 (+ storm-point-map-update-2), e-district x2 (+ e-district-night). Search results call E-District 'the game's sixth map' and the first since Broken Moon (Nov 2022), confirming six BR maps. Release-season fields on variants (e.g. storm-point-map-update-2 has a date 2023-10-31 but release_season_id null) are update dates, not map releases.",
+  "evidence_type": "external_search"
+ },
+ {
+  "id": "AF-19",
+  "dataset": "legend_changes",
+  "match": {
+   "row_id": "legends-01-bloodhound-chg-010..014",
+   "metric": "class"
+  },
+  "field": "season_id / date",
+  "current_value": {
+   "season_id": "S09",
+   "date": "2021-11-02"
+  },
+  "proposed_value": {
+   "season_id": "S16",
+   "date": "2023-02-14"
+  },
+  "evidence_url": "https://gamespot.com/articles/apex-legends-new-character-classes-explained/1100-6511265/",
+  "confidence": "high",
+  "rationale": "Five rows record the pre->post class remap (Offensive->Skirmisher, Defensive->Support, ...) as happening in S09 on 2021-11-02; 2021-11-02 is S11's start (internal season/date contradiction) and the rows' own evidence_note says 'Season 9 introduced the Assault/Skirmisher/... class system (recall)'. Retrieved GameSpot coverage describes the 'Remastered Legend Classes' system (Assault, Controller, Recon, Skirmisher, Support, with class perks) arriving with Season 16 (2023-02-14); no result supports Season 9. Same wrong claim should be removed from legends/dossier notes. Also the pre-existing field_conflicts on legends fuse/newcastle (AF-28, AF-29) stem from mixing the two class taxonomies.",
+  "evidence_type": "external_search"
+ },
+ {
+  "id": "AF-20",
+  "dataset": "game_modes",
+  "match": {
+   "row_id": "catalog-seasons-events-modes-mode-ranked-br"
+  },
+  "field": "date",
+  "current_value": "2026-11-03 (with season_id S02)",
+  "proposed_value": "2019-07-02",
+  "evidence_url": "https://kotaku.com/apex-legends-season-2-starts-july-2nd-includes-ranked-1835347488",
+  "confidence": "high",
+  "rationale": "Row says Ranked BR was introduced in Season 2, but its date is the current-season start (2026-11-03). Season 2 launched 2019-07-02 and Kotaku/GodisaGeek/Gematsu coverage says it included ranked.",
+  "evidence_type": "external_search"
+ },
+ {
+  "id": "AF-21",
+  "dataset": "game_modes",
+  "match": {
+   "row_id": "catalog-seasons-events-modes-mode-arenas|mode-ranked-arenas"
+  },
+  "field": "season_id vs date",
+  "current_value": "arenas: S09 with date 2023-02-14 (removal); ranked-arenas: S10 with date 2021-05-04 (S09 start, removal 'with Arenas')",
+  "proposed_value": "arenas intro date 2021-05-04 (S09 start) with removal date held in a separate field; ranked-arenas season/date to be reconciled",
+  "evidence_url": null,
+  "confidence": "low",
+  "rationale": "season_id and date disagree: arenas row pairs intro season S09 with its REMOVAL date; ranked-arenas pairs S10 with a S09-start date. Need one date semantics column (introduced vs ended). Not verified by search this run.",
+  "evidence_type": "none"
+ },
+ {
+  "id": "AF-22",
+  "dataset": "seasons",
+  "match": {
+   "season_id": "S02..S31 (17 adjacent pairs)"
+  },
+  "field": "end_date convention / duration_days",
+  "current_value": "S02-S15, S17, S18, S21, S24 end_date == next season start_date; S16, S19, S20, S22, S23, S25-S30 end = start-1; duration_days mixes exclusive (S00, S13, S14) and inclusive counts",
+  "proposed_value": "Single convention: end_date = next start - 1, duration_days = end - start + 1",
+  "evidence_url": null,
+  "confidence": "high",
+  "rationale": "Computed from seasons.json. Consequences: (a) 27 of 30 duration_days values do not equal end-start (off by one) and the analysis_results.json season_duration_days summary (mean 92.0, n=30) mixes conventions and includes S01's wrong 92; (b) legends.release_date for crypto, revenant, loba, rampart, horizon, fuse, valkyrie, seer, ash, mad-maggie, newcastle, vantage, catalyst, ballistic(S16 end==S17 start), sparrow falls on the PREVIOUS season's end_date so a date->season lookup gives the wrong season (15 spurious 'release_season_id mismatches'); (c) field_conflicts on S14/S15/S24 end dates (10-31 vs 11-01, 02-13 vs 02-14, 05-05 vs 05-06) are the same boundary-day ambiguity, not real conflicts. S15 end 2023-02-13 / S16 start 2023-02-14 is the pattern to follow.",
+  "evidence_type": "internal_data"
+ },
+ {
+  "id": "AF-23",
+  "dataset": "seasons",
+  "match": {
+   "season_id": "S12..S31"
+  },
+  "field": "meta_summary",
+  "current_value": "empty for all 20 seasons S12-S31 (populated only for S00-S11)",
+  "proposed_value": "populate from patches/legend_changes or set explicit null with reason",
+  "evidence_url": null,
+  "confidence": "high",
+  "rationale": "Internal check: len(meta_summary)==0 for S12..S31. Any narrative 'meta by season' output after S11 has no source field; downstream rankings must not treat these as analysed.",
+  "evidence_type": "internal_data"
+ },
+ {
+  "id": "AF-24",
+  "dataset": "events",
+  "match": {
+   "event_id": "overdrive"
+  },
+  "field": "row (not an event)",
+  "current_value": "two rows: S29 RECALL_UNVERIFIED (no dates) and S29 DISPUTED 2026-05-05..2026-08-04",
+  "proposed_value": "delete both; S29 is the season 'Overclocked'",
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/overclocked-patch-notes",
+  "confidence": "medium",
+  "rationale": "The DISPUTED row's own note says Overdrive is Season 29 (EA slug 'overclocked', seen in search results as ea.com .../overclocked-patch-notes and overclocked-midseason-patch-notes), and its dates equal the season window (91 days), not an event. Same for event row 'season-31-cipher-launch' (season launch, end null). These inflate events_registered and event duration statistics.",
+  "evidence_type": "external_search"
+ },
+ {
+  "id": "AF-25",
+  "dataset": "events",
+  "match": {
+   "event_id": "galactic-games"
+  },
+  "field": "verification_status / field_conflicts",
+  "current_value": "DISPUTED (end 2025-08-19..2025-09-09 vs wiki 2025-11-04)",
+  "proposed_value": "OFFICIAL_CONFIRMED; start 2025-08-19, end 2025-09-09; drop field_conflicts",
+  "evidence_url": "https://www.ea.com/games/apex-legends/news/galactic-games-event",
+  "confidence": "high",
+  "rationale": "Conflict is already resolved in the row's note (wiki's 2025-11-04 is Raise Hell's end). Search results (EA page plus Bleeding Cool, Gamebiz, FPS Review, SportsKeeda) agree: three-week event Aug 19 - Sep 9, 2025, in S26 Showdown (Wildcard).",
+  "evidence_type": "external_search"
+ },
+ {
+  "id": "AF-26",
+  "dataset": "events",
+  "match": {
+   "event_id": "final-fantasy-vii-event"
+  },
+  "field": "season_id / start_date / end_date",
+  "current_value": {
+   "season_id": null,
+   "start_date": null,
+   "end_date": null
+  },
+  "proposed_value": {
+   "season_id": "S19",
+   "start_date": "2024-01-09",
+   "end_date": "2024-01-30"
+  },
+  "evidence_url": "https://www.si.com/esports/apex-legends/ignite-mid-season-19-patch-notes",
+  "confidence": "medium",
+  "rationale": "Row is a placeholder 'MISSING FROM DRAFT' with only a slug. Search result: the Final Fantasy VII Rebirth crossover ran 2024-01-09 to 2024-01-30 alongside the S19 Ignite midseason update. Consistent with AF-03.",
+  "evidence_type": "external_search"
+ },
+ {
+  "id": "AF-27",
+  "dataset": "events",
+  "match": {
+   "event_id": "iron-crown, anniversary-2021, genesis, evolution, 6th-anniversary, seven-legendary-years, overdrive, winter-express-2026; techno-terror vs techno-terror-end-alt"
+  },
+  "field": "event_id duplicates",
+  "current_value": "59 rows, 8 repeated event_ids + 1 alternate row (50 unique per analysis)",
+  "proposed_value": "one row per event; resolve conflicting status/dates (e.g. winter-express-2026: THIRD_PARTY 2026-12-08..2027-01-05 vs UNAVAILABLE no dates; techno-terror end 2024-11-04 vs 2024-11-05)",
+  "evidence_url": null,
+  "confidence": "high",
+  "rationale": "Duplicates verified by counting. winter-express-2026 and techno-terror-end-alt carry contradictory statuses for the same fact. The 1-day techno-terror end difference is unresolved (needs_check) and likely timezone/inclusive-day.",
+  "evidence_type": "internal_data"
+ },
+ {
+  "id": "AF-28",
+  "dataset": "legends",
+  "match": {
+   "legend_id": "fuse"
+  },
+  "field": "class_original",
+  "current_value": "Assault",
+  "proposed_value": "Offensive",
+  "evidence_url": "https://gamespot.com/articles/apex-legends-new-character-classes-explained/1100-6511265/",
+  "confidence": "medium",
+  "rationale": "Contract/notes define class_original as the pre-Season-16 taxonomy (Offensive/Defensive/Support/Recon); fuse (S08) and newcastle (S13) store a post-S16 label as 'original' - fuse 'Assault', newcastle 'Support' - which is why field_conflicts list apexdb 'Offensive'/'Defensive' against them. Retrieved GameSpot coverage confirms the taxonomy changed at S16. Proposed: fuse Offensive, newcastle Defensive (values from the dataset's own retrieved apexdb.gg/timeline conflict entries, not re-verified). Keep class_current.",
+  "evidence_type": "external_search"
+ },
+ {
+  "id": "AF-29",
+  "dataset": "legends",
+  "match": {
+   "legend_id": "newcastle"
+  },
+  "field": "class_original",
+  "current_value": "Support",
+  "proposed_value": "Defensive",
+  "evidence_url": "https://gamespot.com/articles/apex-legends-new-character-classes-explained/1100-6511265/",
+  "confidence": "medium",
+  "rationale": "See AF-28; same defect.",
+  "evidence_type": "external_search"
+ },
+ {
+  "id": "AF-30",
+  "dataset": "legends",
+  "match": {
+   "legend_id": "ballistic"
+  },
+  "field": "class_original -> class_current",
+  "current_value": "Support -> Assault",
+  "proposed_value": "needs_check (class_original Support is consistent with S17 release; class_current Assault unverified)",
+  "evidence_url": null,
+  "confidence": "low",
+  "rationale": "legend_classes tally in analysis (Assault 5) depends on this. No evidence retrieved; flagged because a class change for Ballistic has no matching legend_changes class row.",
+  "evidence_type": "none"
+ },
+ {
+  "id": "AF-31",
+  "dataset": "legend_changes",
+  "match": {
+   "legend_id": "revenant",
+   "metric": "class",
+   "row_id": "gap-legend-balance-reworks:legend_changes:002"
+  },
+  "field": "new_value vs legends.class_current",
+  "current_value": "S18: Assault -> Skirmisher (legends.json says revenant class_current Assault)",
+  "proposed_value": "reconcile: either legends.class_current Skirmisher or drop the legend_changes row",
+  "evidence_url": null,
+  "confidence": "low",
+  "rationale": "Cross-dataset contradiction: legend_changes records Revenant moving to Skirmisher at S18 (2023-08-08) but legends.json has class_current Assault. Also mirage Skirmisher->Support (lc:035, undated) vs legends.json mirage original Offensive. Not resolved by search.",
+  "evidence_type": "none"
+ },
+ {
+  "id": "AF-32",
+  "dataset": "legend_changes",
+  "match": {
+   "row_id": "legends-05-newcastle-legend_changes-020"
+  },
+  "field": "previous_value / new_value / classification",
+  "current_value": "25 -> 75, buff, pct +200%",
+  "proposed_value": "null/null, classification 'other' (source text internally inconsistent)",
+  "evidence_url": null,
+  "confidence": "low",
+  "rationale": "Row's note: summary says 'penalty reduced from 25% to 75%' (impossible); a rising penalty would be a nerf, so the 'buff' label and +200% are unreliable. Likely the true text is 75% -> 25% (buff) but unverified. Also lc:008 (revenant cooldown during Forged Shadows 25 -> 12 s) is classed 'new' although it is a cooldown reduction (buff) on an existing ability; lc:010 (25 -> 20 buff, DISPUTED, season/date null) and three 'UNAVAILABLE' placeholder rows with classification None.",
+  "evidence_type": "none"
+ },
+ {
+  "id": "AF-33",
+  "dataset": "player_population",
+  "match": {
+   "row_id": "gap-population-steam-ea-031|032|035|012|017|022|023"
+  },
+  "field": "season_id vs date",
+  "current_value": "031: S09 date 2021-04-01 (S08); 035: S26 date 2025-12-31 (S27); 032/033: S28 date 2026-12-14 (S31); 012: S19 date 2024-03-02 (S20); 017: S29 2026-05-01 (S28); 022/023: S31 2026-11-01 (S30)",
+  "proposed_value": "031 -> S08; 035 -> S27; 032/033 -> S31 (or date = retrieval date, not observation); 012 -> date ambiguous (2 Mar 2024 = S20, or 3 Feb 2024 = S19); 017 -> S28; 022/023 -> S30",
+  "evidence_url": null,
+  "confidence": "low",
+  "rationale": "Eight rows whose season_id disagrees with their date. Season ids were 'inferred' per the notes. Fixes follow mechanically from the dates but the observation vs retrieval date semantics is unclear (needs_check). Row 012 (Steam peak 465,266) is itself flagged by the row as suspiciously high vs other 2024 data.",
+  "evidence_type": "internal_data"
+ },
+ {
+  "id": "AF-34",
+  "dataset": "matchmaking_changes",
+  "match": {
+   "row_id": "ranked-s31-and-distribution-mm-002"
+  },
+  "field": "season_id",
+  "current_value": "S26 (date 2025-11-26)",
+  "proposed_value": "S27",
+  "evidence_url": null,
+  "confidence": "medium",
+  "rationale": "2025-11-26 is inside S27 (2025-11-04..2026-02-09); evidence_note admits URL attribution uncertain (amped-matchmaking-update = S27 'Amped').",
+  "evidence_type": "internal_data"
+ },
+ {
+  "id": "AF-35",
+  "dataset": "game_modes|map_changes|gameplay_changes",
+  "match": {
+   "row_id": "gap-gameplay-armor-ttk-042; map_changes-005/006 (S32, 2027-02-10)"
+  },
+  "field": "date semantics",
+  "current_value": "S31 date 2026-11-02 (patch notes published day before launch 2026-11-03); S32 rows dated 2027-02-10 (leak)",
+  "proposed_value": "keep but flag as publication/leaked dates; S32 is not in seasons.json",
+  "evidence_url": null,
+  "confidence": "low",
+  "rationale": "Date columns mix publication dates, live dates and leaks. cipher patch row is DISPUTED 2026-11-02 (EA notes) vs 2026-11-03 (live). Not an error to correct without choosing a convention.",
+  "evidence_type": "none"
+ },
+ {
+  "id": "AF-36",
+  "dataset": "patches",
+  "match": {
+   "row_id": "gap-s31-cipher-state-patches-001; gap-weapons-balance-history-p-004; gap-weapons-balance-history-p-007; seasons-S15-S17-p1"
+  },
+  "field": "field_conflicts / verification_status DISPUTED",
+  "current_value": "DISPUTED with field_conflicts listing only patch_name label variants",
+  "proposed_value": "reset to source-backed status; split seasons-S15-S17-p1 (Eclipse launch: RE-45 damage 12->14, ranked entry level 10->20, Hammerpoint removal are distinct changes merged under one name)",
+  "evidence_url": null,
+  "confidence": "medium",
+  "rationale": "Three of four patch field_conflicts contain only alternative titles/URLs of the same EA page (e.g. Takeover patch notes vs 'Takeover mode: Respawn Tokens' at the same URL): merge artefacts, not factual conflicts, yet they push the row to DISPUTED (patches DISPUTED=21 in evidence_quality). Eclipse row actually folds different facts into patch_name variants.",
+  "evidence_type": "internal_data"
+ },
+ {
+  "id": "AF-37",
+  "dataset": "seasons",
+  "match": {
+   "season_id": "S11"
+  },
+  "field": "start_date (field_conflicts)",
+  "current_value": "2021-11-02 (conflict: 2021-10-21 forum trailer thread)",
+  "proposed_value": "2021-11-02 (keep; dismiss conflict)",
+  "evidence_url": null,
+  "confidence": "medium",
+  "rationale": "The 2021-10-21 value comes from a forum thread slug 'season-11-escape---trailer-videos-and-information' i.e. trailer announcement date, not launch. Consistent with S10 end/S12 start chain. Not independently re-searched.",
+  "evidence_type": "internal_data"
+ }
+]

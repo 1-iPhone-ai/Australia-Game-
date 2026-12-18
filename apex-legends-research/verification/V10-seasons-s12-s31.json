@@ -1,0 +1,182 @@
+[
+ {
+  "row_id": "gapfill2-seasons-S21-S23-season-S21",
+  "dataset": "seasons",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.dexerto.com/apex-legends/apex-legends-season-21-patch-notes-new-legend-buffs-nerfs-revamped-map-more-2689433/",
+  "independent_of_original_source": true,
+  "note": "Launch 2024-05-07, Alter (one-way portal ult), Wingman damage 50->45 and Digital Threat removal all match. Dexerto also lists Skullpiercer Elite removed. End 2024-08-05 consistent with S22 start 08-06."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S28",
+  "dataset": "seasons",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://esports.gg/news/apex-legends/apex-legends-patch-notes-season-28-gets-hardlight-plus-fuse-bloodhound-and-catalyst-buffs",
+  "independent_of_original_source": true,
+  "note": "Start 2026-02-10, Hardlight Mesh, Fuse rework, Bloodhound/Catalyst buffs and ranked Drop Zone removal confirmed. Hemlok Breach Elite and end date not checked directly (end 05-04 consistent with S29 start)."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S17",
+  "dataset": "seasons",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.gfinityesports.com/guides/apex-legends-season-17-release-date",
+  "independent_of_original_source": true,
+  "note": "Arsenal and Ballistic launched 2023-05-09; Weapon Mastery confirmed. End 2023-08-07 consistent with S18 start 08-08."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S30",
+  "dataset": "seasons",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://insider-gaming.com/apex-legends-season-30-release-date-launch-times/",
+  "independent_of_original_source": true,
+  "note": "Marked launched 2026-08-04 (one outlet gives 08-05 NZ local) with Bloodhound rework; end 2026-11-02 consistent with S31 start. Ranked/POI details not checked."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S27",
+  "dataset": "seasons",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Start 2025-11-04 confirmed; Olympus update/ranked kill points not verified",
+  "evidence_url": "https://dotesports.com/apex-legends/news/start-end-dates-apex-legends-seasons",
+  "independent_of_original_source": null,
+  "note": "Amped start 2025-11-04 stated in search summary (source attribution unclear). Headline changes, end date (consistent with S28 start 02-10) and balance claims not independently checked."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S23",
+  "dataset": "seasons",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Start 2024-11-05 confirmed; Lifeline rework/Launch Royale/EPG-1 not verified",
+  "evidence_url": "https://dotesports.com/apex-legends/news/start-end-dates-apex-legends-seasons",
+  "independent_of_original_source": null,
+  "note": "From the Rift start 2024-11-05 confirmed; end 2025-02-10 consistent with S24 start 02-11. Content claims unchecked; recorded source is a forum post, so OFFICIAL_CONFIRMED label is weak."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S15",
+  "dataset": "seasons",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Gamepur table lists end 2023-02-14 (S16 start day); claim's 2023-02-13 is last full day, 105 days either way",
+  "evidence_url": "https://www.gamepur.com/guides/all-apex-legends-season-start-and-end-dates",
+  "independent_of_original_source": true,
+  "note": "Start 2022-11-01 confirmed; Catalyst confirmed. End-date convention differs (02-13 inclusive vs 02-14). Broken Moon and 'first map since S11' not seen in results."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-s-001",
+  "dataset": "seasons",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.videogamer.com/news/apex-legends-resurrection-season-18-patch-notes",
+  "independent_of_original_source": true,
+  "note": "Launch 2023-08-08, Revenant skirmisher rework free all season, Charge Rifle projectile rework (no hitscan/laser), Disruptor Rounds return, White-Blue evo 150->200 confirmed. Ring +20%, 30% armor spawn, SMG numbers not verified."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S25",
+  "dataset": "seasons",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Start 2025-05-06 confirmed; Sparrow/Arenas LTM not verified",
+  "evidence_url": "https://dotesports.com/apex-legends/news/start-end-dates-apex-legends-seasons",
+  "independent_of_original_source": null,
+  "note": "Prodigy start 2025-05-06 stated in search summary; end 2025-08-04 consistent with S26 start. New legend Sparrow and headline changes not independently checked."
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-seasons-003",
+  "dataset": "seasons",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.gamespot.com/articles/apex-legends-season-14-patch-notes-put-self-revive-shield-in-a-deathbox/1100-6506244/",
+  "independent_of_original_source": true,
+  "note": "Start 2022-08-09, Vantage, Kings Canyon reforge, level cap, gold-shield self-revive removal, Valkyrie nerf and Newcastle/Maggie buffs confirmed. End date 10-31 vs 11-01 is convention. Sniper's Mark numbers, throwing knife unverified."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S26",
+  "dataset": "seasons",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://wccftech.com/apex-legends-season-26-showdown-gameplay-wildcard/amp/",
+  "independent_of_original_source": true,
+  "note": "Showdown launched 2025-08-05 (EA notes dated 08-04) with Wildcard mode. Sources disagree whether Wildcard is permanent. Ranked Drop Zones and RE-45 Burst Elite not directly verified. One snippet oddly called S26 'Rivalry'."
+ },
+ {
+  "row_id": "gapfill2-seasons-S21-S23-season-S22",
+  "dataset": "seasons",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Aim assist: one source reports ~25% cut (0.4->0.3) alongside the 18% console->PC figure; aim flinch removal and +25 shield not found",
+  "evidence_url": "https://charlieintel.com/apex-legends/apex-legends-season-22-patch-notes-332083",
+  "independent_of_original_source": true,
+  "note": "Start 2024-08-06, Controller and Recon perk expansion and aim assist nerf confirmed. Aim flinch removal, +25 shield and E-District not found in results."
+ },
+ {
+  "row_id": "gapfill2-seasons-S18-S20-s-002",
+  "dataset": "seasons",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://gamespot.com/articles/apex-legends-season-19-patch-notes-include-welcome-respawning-changes-catalyst-nerf/1100-6518761/",
+  "independent_of_original_source": true,
+  "note": "Start 2023-10-31, Conduit, Catalyst nerf and Hemlok damage nerf confirmed. Wingman Care Package/Skullpiercer Elite not found in results. End 2024-02-12 consistent with 105 days."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S16",
+  "dataset": "seasons",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://www.gamepur.com/guides/all-apex-legends-season-start-and-end-dates",
+  "independent_of_original_source": true,
+  "note": "Revelry start 2023-02-14, no new Legend, class overhaul confirmed. End 2023-05-08 consistent with S17 start 05-09. Arenas retirement and Nemesis not checked."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S31",
+  "dataset": "seasons",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://gameriv.com/apex-legends-season-31-release-date-and-time-across-all-regions/",
+  "independent_of_original_source": true,
+  "note": "Cipher launched 2026-11-03 (one outlier says 11-05); Crypto rework, Ranked Legend bans and Akimbo Wingman confirmed. Hemlok Burst not checked. Row's transformative_flag=false contradicts its own reasoning text (true)."
+ },
+ {
+  "row_id": "gapfill2-seasons-S12-S14-seasons-002",
+  "dataset": "seasons",
+  "verdict": "CONFIRMED",
+  "correct_value": null,
+  "evidence_url": "https://gamespot.com/articles/apex-legends-season-13-patch-notes-finally-nerf-fortified-legends/1100-6503262/",
+  "independent_of_original_source": true,
+  "note": "Saviors live 2022-05-10, Newcastle, Fortified headshot nerf, ranked changes and Storm Point IMC Armories confirmed. Kraber 3.0->2.0 figures not found. End 2022-08-08 consistent with S14 start."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S29",
+  "dataset": "seasons",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Axle and deathbox respawn confirmed; start 2026-05-05 only from EA help page (patch notes dated 2026-05-04)",
+  "evidence_url": "https://www.ea.com/games/apex-legends/apex-legends/news/overclocked-patch-notes",
+  "independent_of_original_source": false,
+  "note": "Axle and deathbox respawn confirmed by EA patch notes; no independent source stating launch day. End 2026-08-03 consistent with S30 start. Row's transformative_flag=false conflicts with 'most system-altering' text."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S20",
+  "dataset": "seasons",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Only found that Breakout is S20 (indirect). Start 2024-02-13 and upgrade-system headlines not confirmed; end 2024-05-06 consistent with confirmed S21 start 05-07."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S12",
+  "dataset": "seasons",
+  "verdict": "UNVERIFIABLE",
+  "correct_value": null,
+  "evidence_url": null,
+  "independent_of_original_source": null,
+  "note": "Searches returned nothing on Defiance or 2022-02-08. End 2022-05-09 consistent with confirmed S13 start 05-10, but Mad Maggie/Control LTM unverified."
+ },
+ {
+  "row_id": "catalog-seasons-events-modes-season-S24",
+  "dataset": "seasons",
+  "verdict": "PARTIALLY_CONFIRMED",
+  "correct_value": "Start 2025-02-11 confirmed; Ash rework not verified",
+  "evidence_url": "https://dotesports.com/apex-legends/news/start-end-dates-apex-legends-seasons",
+  "independent_of_original_source": null,
+  "note": "Takeover start 2025-02-11 stated; end 2025-05-05 consistent with S25 start. Ash rework/pick rates unchecked. transformative_flag=false contradicts text saying 'chosen as transformative=true'."
+ }
+]
