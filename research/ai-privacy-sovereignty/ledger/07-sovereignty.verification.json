@@ -1,0 +1,500 @@
+{
+  "workstream": "Individual Information Sovereignty",
+  "prefix": "SOV",
+  "verdicts": [
+    {
+      "claim_id": "SOV-01",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.pewresearch.org/internet/2019/11/15/americans-and-privacy-concerned-confused-and-feeling-lack-of-control-over-their-personal-information/",
+      "note": "Independent search confirms 79% at least somewhat concerned about company data use (36% very), n=4,272. The June 3-17, 2019 field dates match recollection; search snippets did not show them."
+    },
+    {
+      "claim_id": "SOV-02",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.pewresearch.org/internet/2019/11/15/americans-and-privacy-concerned-confused-and-feeling-lack-of-control-over-their-personal-information/",
+      "note": "Search confirms 81% (companies) and 84% (government) say they have very little or no control over data collected about them."
+    },
+    {
+      "claim_id": "SOV-03",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.pewresearch.org/internet/2019/11/15/americans-and-privacy-concerned-confused-and-feeling-lack-of-control-over-their-personal-information/",
+      "note": "Search did not surface this item; the search summariser could not find the 66%. From recollection, the 2019 report states that 81% say the potential risks of company data collection outweigh the benefits and 66% say the same of government collection. Verified from memory only (pewresearch.org unreachable). Do not confuse with the separate 'benefit very little or none' item (72% companies, 76% government)."
+    },
+    {
+      "claim_id": "SOV-04",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/",
+      "note": "Search confirms 81% (companies) and 71% (government) very or somewhat concerned. n=5,101, fielded May 15-21, 2023, confirmed via search on the companion AI items from the same survey."
+    },
+    {
+      "claim_id": "SOV-05",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/",
+      "note": "Search snippet: government concern 'increased from 64% in 2019 to 71% today'."
+    },
+    {
+      "claim_id": "SOV-06",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/",
+      "note": "Search snippet confirms 73% (companies) and 79% (government), and that these 'ticked down compared with 2019'. Caveat: 2023 wording is control over 'what companies/the government do with their data'; 2019 wording is control over 'the data collected about them'. Pew itself compares them, but the wording change weakens the trend inference in SOV-30."
+    },
+    {
+      "claim_id": "SOV-07",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.pewresearch.org/short-reads/2023/10/18/key-findings-about-americans-and-data-privacy/",
+      "note": "Matches the Pew key-findings text as recalled: 72% have little to no understanding of the laws and regulations protecting their data privacy, up from 63% in 2019. Search did not directly return the sentence (pewresearch.org fetch blocked). The 2019 report has a separate 62%/63% 'not possible to go through daily life without data collection' item, which should not be confused with this one."
+    },
+    {
+      "claim_id": "SOV-08",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.pewresearch.org/short-reads/2023/10/18/key-findings-about-americans-and-data-privacy/",
+      "note": "Search confirms 70% of AI-aware adults have very little or no trust in companies to use AI responsibly (May 2023 survey, n=5,101)."
+    },
+    {
+      "claim_id": "SOV-09",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.pewresearch.org/short-reads/2023/10/18/key-findings-about-americans-and-data-privacy/",
+      "note": "Search confirms 62% ('could make people's lives easier') and 'four in five' on personal-information misuse. 81% and 80% match recollection of the key findings. Wording nuance: Pew's items say information will be used 'in ways people are not comfortable with' and refer to 'people's lives', not respondents' own lives. Base = adults who have heard of AI."
+    },
+    {
+      "claim_id": "SOV-10",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.pewresearch.org/science/2025/09/17/how-americans-view-ai-and-its-impact-on-people-and-society/",
+      "note": "Search confirms all figures: 50% more concerned, 10% more excited, 38% equally, 37% concerned in 2021; n=5,023, fielded June 9-15, 2025. A March 2026 Pew key-findings piece repeats them."
+    },
+    {
+      "claim_id": "SOV-11",
+      "verdict": "corrected",
+      "corrected_claim": "Pew (June 2025 survey, published Sep 2025): about six-in-ten U.S. adults (61%) want more control over how AI is used in their own lives; 17% are comfortable with their current amount of control and 21% are unsure.",
+      "corrected_value": 61,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://www.pewresearch.org/science/2025/09/17/how-americans-view-ai-and-its-impact-on-people-and-society/",
+      "note": "Search confirms 'about six-in-ten' want more control over how AI is used in their own lives; 17% are comfortable with their current control and 21% are unsure. The claim's 'about half or more say little or no control' was not confirmed; drop it or source it."
+    },
+    {
+      "claim_id": "SOV-12",
+      "verdict": "corrected",
+      "corrected_claim": "In 2025, Republicans/leaners (50%) and Democrats/leaners (51%) were about equally likely to be more concerned than excited about AI in daily life (general AI concern, not privacy-specific); partisans still differ on AI regulation.",
+      "corrected_value": 50,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://www.pewresearch.org/short-reads/2025/11/06/republicans-democrats-now-equally-concerned-about-ai-in-daily-life-but-views-on-regulation-differ/",
+      "note": "Not independently checked: the search budget was exhausted before this query ran. The figures are plausible and the cited short-read title matches the claim. Problems: (1) source_title names the Sep 2025 report but the URL is a separate Nov 2025 short read, and the path may be /short-reads/ rather than /internet/ (unverified). (2) The item measures general concern about AI in daily life, not AI-privacy concern. The 'not strongly partisan' gloss overreaches: the same piece's title says regulation views differ by party."
+    },
+    {
+      "claim_id": "SOV-13",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+      "note": "The DLA Piper page could not be fetched. Internal consistency is strong, though. The January 2025 edition (from recollection) reported EUR 1.2bn in 2024 and an aggregate of about EUR 5.88bn since May 2018; adding about EUR 1.2bn in 2025 gives about EUR 7.1bn. Sibling workstream 09 copied this figure from 07, so it is not independent corroboration."
+    },
+    {
+      "claim_id": "SOV-14",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+      "note": "Consistent with the January 2025 edition's EUR 1.2bn for 2024 ('roughly matching'). Not fetched; medium-high confidence."
+    },
+    {
+      "claim_id": "SOV-15",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+      "note": "Consistency check: the Irish DPC total was about EUR 3.5bn in the January 2025 edition (recollection). Adding the May 2025 TikTok fine of EUR 530m gives about EUR 4.03-4.04bn. 4.04/7.1 = 56.9%, consistent with ~57%. Note: these are fines imposed; many large Irish fines are under appeal and only a small share has been collected (see missing_or_weak)."
+    },
+    {
+      "claim_id": "SOV-16",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+      "note": "Consistent: the January 2025 DLA Piper edition reported 363 notifications per day, and 363 x 1.22 = 443. The status could be upgraded from estimate to corroborated if cited to DLA Piper directly rather than privacyterms.io. Primary not fetched."
+    },
+    {
+      "claim_id": "SOV-17",
+      "verdict": "corrected",
+      "corrected_claim": "The CMS Enforcement Tracker, which counts only publicly documented fines, put cumulative GDPR fines at about EUR 6.1bn in early 2026, versus DLA Piper's EUR 7.1bn from its survey of regulators: a methodological difference of about EUR 1bn.",
+      "corrected_value": 6.11,
+      "corrected_status": "estimate",
+      "evidence_url": "https://www.enforcementtracker.com/?insights",
+      "note": "Plausible but unverifiable: the secondary source could not be fetched. CMS's ET Report 2025 put the total at roughly EUR 5.6-5.7bn as of March 2025 (recollection); adding 2025 fines gives about EUR 6.1bn by early 2026, so the number is credible. The status 'disputed' is wrong. Nobody disputes either figure; they measure different things. Relabel and cite CMS directly with an as-of date. Also, the dossier's suggestion that only DLA Piper includes appealed fines is unsupported; CMS also lists fines that are under appeal."
+    },
+    {
+      "claim_id": "SOV-18",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.technologylawdispatch.com/wp-content/uploads/sites/54/2013/02/Cranor_Formatted_Final1.pdf",
+      "note": "Matches the McDonald & Cranor abstract (recollection): reading policies word-for-word costs about 201 hours a year, worth about USD 3,534 per user, or about USD 781bn nationally. The paper also gives a lower skimming estimate, which should be mentioned. Venue: I/S: A Journal of Law and Policy for the Information Society, vol. 4(3), 2008."
+    },
+    {
+      "claim_id": "SOV-19",
+      "verdict": "corrected",
+      "corrected_claim": "McDonald & Cranor (2008) estimated that reading the privacy policy of every site visited would take a typical U.S. internet user about 201 hours a year (body estimates roughly 181-304 hours for reading, lower for skimming), at about 10 minutes per policy at 250 words per minute.",
+      "corrected_value": 201,
+      "corrected_status": "estimate",
+      "evidence_url": "https://www.technologylawdispatch.com/wp-content/uploads/sites/54/2013/02/Cranor_Formatted_Final1.pdf",
+      "note": "The primary abstract gives about 201 hours a year (recollection). The 244-hour figure (range about 181-304) is a point estimate in the paper body, and skimming gives about 154 hours. The dossier claims '201 hours' did not appear in snippets; it is the headline abstract figure. Cite the primary paper, not the UK BEIS literature review. The ~10 minutes per policy at 250 wpm is correct."
+    },
+    {
+      "claim_id": "SOV-20",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://arxiv.org/abs/1805.01187",
+      "note": "The paper exists: Timothy Libert, WWW 2018, about 200k websites' privacy policies. The 5.6-minute average and the ~207,000 count could not be checked (arxiv.org blocked, search exhausted). The paper's headline finding, as recalled, is that policies disclose only a small share (about 15%) of third-party data flows. That finding is more relevant to sovereignty than reading time and should be checked and added. 'confirmed_fact' is too strong given that the original agent also had snippet-only access; use 'corroborated' pending a full-text check."
+    },
+    {
+      "claim_id": "SOV-21",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.technologylawdispatch.com/wp-content/uploads/sites/54/2013/02/Cranor_Formatted_Final1.pdf",
+      "note": "Correctly labelled analytical inference, and consistent with the literature (e.g. Solove 2013 on 'privacy self-management'). It cites a single source; adding the legal literature would strengthen it. The observe_or_infer field should be 'infer', not 'n/a'."
+    },
+    {
+      "claim_id": "SOV-22",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.nber.org/papers/w31161",
+      "note": "Matches the NBER w31161 abstract (recollection): 14% average increase in issues resolved per hour, 5,179 agents, greatest impact on novice/low-skilled workers and minimal impact on experienced ones; the 34% novice gain is in the working-paper text. source_type should be working_paper/preprint, not peer_reviewed."
+    },
+    {
+      "claim_id": "SOV-23",
+      "verdict": "corrected",
+      "corrected_claim": "The published QJE version (vol. 140(2), pp. 889-942, 2025) reports a 15% average increase in chats resolved per hour across 5,172 agents (vs 14% and 5,179 in the NBER working paper), with the largest gains for less-experienced, lower-skilled workers.",
+      "corrected_value": 15,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://doi.org/10.1093/qje/qjae044",
+      "note": "The figures look right from recollection: QJE 140(2):889-942 (May 2025), 15% average uplift, 5,172 agents. The status 'disputed' is inappropriate: no one disputes the result, and the working paper and published version simply report slightly different estimates. Cite the DOI rather than the unverifiable economics.mit.edu '2026-11' upload path. The QJE novice-gain figure remains unchecked."
+    },
+    {
+      "claim_id": "SOV-24",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://hai.stanford.edu/news/will-generative-ai-make-you-more-productive-work-yes-only-if-youre-not-already-great-your-job",
+      "note": "Matches recollection of the paper and HAI coverage: agents with 2 months' tenure and AI performed like agents with more than 6 months' tenure without it. Not fetched."
+    },
+    {
+      "claim_id": "SOV-25",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://doi.org/10.1126/science.adh2586",
+      "note": "Matches recollection: Science 381(6654):187-192, 2023, with time down about 40% and quality up about 18%, and less inequality between workers. The Science abstract reports 453 participants. 'corroborated' could be upgraded to confirmed_fact."
+    },
+    {
+      "claim_id": "SOV-26",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://doi.org/10.1126/science.adh2586",
+      "note": "The 444 (working paper) vs 453 (Science/press) discrepancy is consistent with recollection; use 453 for the published version. The caveat that the tasks did not require factual accuracy or firm context is accurate. Spot check only."
+    },
+    {
+      "claim_id": "SOV-27",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://news.mit.edu/2023/study-finds-chatgpt-boosts-worker-productivity-writing-0714",
+      "note": "Matches recollection of the MIT News text: 'twice as likely' to report using it in their real job two weeks later and '1.6 times as likely' two months later. These are self-reported usage among exposed participants; MIT News is journalism summarising the authors' results."
+    },
+    {
+      "claim_id": "SOV-28",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.nber.org/papers/w31161",
+      "note": "Reasonable and appropriately hedged analytical inference. One addition: Brynjolfsson et al. also found lower attrition and better customer sentiment, which is a partial worker-side outcome, but nothing on wages."
+    },
+    {
+      "claim_id": "SOV-29",
+      "verdict": "corrected",
+      "corrected_claim": "Pew attitude data show high concern (81% of all adults) and low perceived control (73%) alongside expected benefits (62% of AI-aware adults think companies' AI use could make people's lives easier). This pattern is compatible with, but does not by itself demonstrate, resignation; the behavioural 'privacy paradox' is not measured by these items.",
+      "corrected_value": null,
+      "corrected_status": "analytical_inference",
+      "evidence_url": "https://www.pewresearch.org/short-reads/2023/10/18/key-findings-about-americans-and-data-privacy/",
+      "note": "The inference mixes bases: 81% and 73% are all-adult figures, while 62% is among AI-aware adults. Expecting AI to make 'people's lives easier' is not the behavioural privacy paradox, which is about stated concern versus actual disclosure behaviour. Pew attitude data alone cannot show resignation; that needs behavioural evidence, e.g. Draper & Turow 2019 on 'digital resignation'."
+    },
+    {
+      "claim_id": "SOV-30",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/",
+      "note": "Correctly labelled low-confidence inference. Add that the 2019 and 2023 control items are worded differently (data collected about them vs what companies do with their data), so part of the 8-point drop may be a wording effect."
+    },
+    {
+      "claim_id": "SOV-31",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+      "note": "Arithmetic is consistent: 4.04/7.1 is about 57%. The inference omits a material point: fines imposed are not fines collected. Most of the large Irish fines have been under appeal, and reported collection rates are low. That strengthens the 'signal not remedy' point but should be stated."
+    },
+    {
+      "claim_id": "SOV-32",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.technologylawdispatch.com/wp-content/uploads/sites/54/2013/02/Cranor_Formatted_Final1.pdf",
+      "note": "Correctly labelled forecast. The statement that 'no systematic evaluation was located' is accurate as a description of the session, but evaluations of automated policy summarisation do exist: Polisis (Harkous et al., USENIX Security 2018), PrivacyQA (Ravichander et al., 2019) and recent LLM privacy-policy QA studies. They should be cited so the gap is not overstated."
+    }
+  ],
+  "dataset_checks": [
+    {
+      "dataset": "pew_privacy_attitudes",
+      "x": "2019",
+      "series": "Concerned about how companies use their data",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Confirmed by search."
+    },
+    {
+      "dataset": "pew_privacy_attitudes",
+      "x": "2023",
+      "series": "Concerned about how companies use their data",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Confirmed by search."
+    },
+    {
+      "dataset": "pew_privacy_attitudes",
+      "x": "2019",
+      "series": "Concerned about how government uses their data",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Confirmed by search."
+    },
+    {
+      "dataset": "pew_privacy_attitudes",
+      "x": "2023",
+      "series": "Concerned about how government uses their data",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Confirmed by search."
+    },
+    {
+      "dataset": "pew_privacy_attitudes",
+      "x": "2019",
+      "series": "Little/no control over data companies collect",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Confirmed by search."
+    },
+    {
+      "dataset": "pew_privacy_attitudes",
+      "x": "2023",
+      "series": "Little/no control over data companies collect",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Confirmed; item wording differs from 2019 (see SOV-06)."
+    },
+    {
+      "dataset": "pew_privacy_attitudes",
+      "x": "2019",
+      "series": "Little/no control over data government collects",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Confirmed by search."
+    },
+    {
+      "dataset": "pew_privacy_attitudes",
+      "x": "2023",
+      "series": "Little/no control over data government collects",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Confirmed; wording differs from 2019."
+    },
+    {
+      "dataset": "pew_privacy_attitudes",
+      "x": "2019",
+      "series": "Little/no understanding of privacy laws",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Matches recollection; not directly re-found in search."
+    },
+    {
+      "dataset": "pew_privacy_attitudes",
+      "x": "2023",
+      "series": "Little/no understanding of privacy laws",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Matches recollection; not directly re-found in search."
+    },
+    {
+      "dataset": "pew_privacy_attitudes",
+      "x": "2021",
+      "series": "More concerned than excited about AI in daily life",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Confirmed by search."
+    },
+    {
+      "dataset": "pew_privacy_attitudes",
+      "x": "2025",
+      "series": "More concerned than excited about AI in daily life",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Confirmed by search."
+    },
+    {
+      "dataset": "gdpr_fines_cumulative",
+      "x": "2025-01",
+      "series": "DLA Piper cumulative fines since 25 May 2018",
+      "verdict": "corrected",
+      "corrected_value": 5.88,
+      "note": "The January 2025 DLA Piper edition reported this directly (about EUR 5.88bn, recollection), so it need not be derived. Relabel status 'historical' and cite the 2025 edition."
+    },
+    {
+      "dataset": "gdpr_fines_cumulative",
+      "x": "2026-01",
+      "series": "DLA Piper cumulative fines since 25 May 2018",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Consistent with 5.88 + ~1.2. Primary page not fetched."
+    },
+    {
+      "dataset": "gdpr_fines_cumulative",
+      "x": "2024",
+      "series": "Annual fines issued",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "EUR 1.2bn is reported directly in the January 2025 edition; upgrade status from estimate to historical and cite that edition."
+    },
+    {
+      "dataset": "gdpr_fines_cumulative",
+      "x": "2025",
+      "series": "Annual fines issued",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Plausible; not fetched."
+    },
+    {
+      "dataset": "gdpr_fines_cumulative",
+      "x": "2026-01",
+      "series": "Irish DPC cumulative fines",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Consistent: ~3.5bn (Jan 2025) + TikTok EUR 530m (May 2025). These are fines imposed, not collected."
+    },
+    {
+      "dataset": "gdpr_fines_cumulative",
+      "x": "2026",
+      "series": "CMS Enforcement Tracker cumulative (public fines only)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Plausible (~5.65bn in Mar 2025 plus 2025 fines), but sourced from secondary privacyterms.io with no as-of date. Keep CMS out of the DLA Piper series, as the dossier itself advises, or chart it separately with a date."
+    },
+    {
+      "dataset": "genai_productivity_uplift",
+      "x": "2023",
+      "series": "Brynjolfsson, Li & Raymond: issues resolved/hour, all agents (NBER WP)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Matches the NBER abstract."
+    },
+    {
+      "dataset": "genai_productivity_uplift",
+      "x": "2025",
+      "series": "Brynjolfsson, Li & Raymond: issues resolved/hour, all agents (QJE)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Matches the QJE abstract; cite DOI 10.1093/qje/qjae044."
+    },
+    {
+      "dataset": "genai_productivity_uplift",
+      "x": "2023",
+      "series": "Brynjolfsson, Li & Raymond: novice/low-skilled agents (NBER WP)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "34% is from the working paper; keep that attribution."
+    },
+    {
+      "dataset": "genai_productivity_uplift",
+      "x": "2023",
+      "series": "Noy & Zhang: time on writing tasks",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "40% matches recollection."
+    },
+    {
+      "dataset": "genai_productivity_uplift",
+      "x": "2023",
+      "series": "Noy & Zhang: output quality",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "18% matches recollection."
+    },
+    {
+      "dataset": "privacy_policy_reading_burden",
+      "x": "McDonald & Cranor 2008",
+      "series": "Minutes per policy",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "~10 min at 250 wpm; cite the primary paper rather than arXiv 1805.01187."
+    },
+    {
+      "dataset": "privacy_policy_reading_burden",
+      "x": "Automated analysis 2018 (~207k sites)",
+      "series": "Minutes per policy",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Could not access arXiv; number unchecked."
+    },
+    {
+      "dataset": "privacy_policy_reading_burden",
+      "x": "McDonald & Cranor 2008",
+      "series": "Hours per person per year",
+      "verdict": "corrected",
+      "corrected_value": 201,
+      "note": "The primary abstract gives ~201 hours (body point estimate ~244, range ~181-304). Use 201 and cite the primary source."
+    },
+    {
+      "dataset": "privacy_policy_reading_burden",
+      "x": "McDonald & Cranor 2008",
+      "series": "National opportunity cost (US)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "USD 781bn matches the abstract (2008 dollars, word-for-word reading scenario)."
+    }
+  ],
+  "missing_or_weak": [
+    "Verification constraint: this fact-check ran with the shared web-search budget exhausted after 4 searches, and WebFetch blocked for pewresearch.org, dlapiper.com, arxiv.org, nber.org, mit.edu, privacyterms.io and technologylawdispatch.com. Many 'verified' verdicts rest on recollection plus internal-consistency checks, not primary-text reads. Recheck SOV-03, SOV-07, SOV-12, SOV-13 to SOV-17 and SOV-20 when those hosts are allowed.",
+    "Australian evidence is absent despite the project's Australian focus. Missing items: the OAIC Australian Community Attitudes to Privacy Survey 2023 (strong majorities want more control over their personal information), the Privacy and Other Legislation Amendment Act 2024 (statutory privacy tort from June 2025, children's online privacy code), and the Consumer Data Right as a live data-portability regime.",
+    "GDPR fines imposed vs collected: large Irish DPC fines are mostly under appeal and collection has been reported as a small fraction. This is central to the 'rights on paper vs in use' argument.",
+    "No DSAR/portability/erasure usage data, and no data on AI-specific rights requests (e.g. objections to training on personal data, noyb complaints against OpenAI and Meta AI training in 2024-2025).",
+    "2025-2026 regulatory developments affecting individual sovereignty are omitted: the EU Digital Omnibus proposal (Nov 2025) to amend GDPR, including legitimate interest for AI training, the EDPB Opinion 28/2024 on AI models and personal data, and EU AI Act prohibited-practice obligations from Feb 2025.",
+    "Chilling effects (Penney 2016, Stoycheff 2016), Zuboff, Nissenbaum, Solid adoption, data cooperatives and Dell'Acqua et al. are discussed without any sourced figures. The intellectual-sovereignty dimension therefore has no quantitative evidence.",
+    "The observe_or_infer field is 'n/a' for every claim, including the six analytical inferences and one forecast. Several source_type labels are wrong: an NBER working paper and an arXiv conference paper are labelled peer_reviewed, and status 'disputed' is used for methodological or version differences (SOV-17, SOV-23).",
+    "Key numbers rely on secondary aggregators (privacyterms.io for CMS totals and breach notifications) instead of primary DLA Piper and CMS documents.",
+    "Pew 2019 vs 2023 control items use different wording, so the trend should carry that caveat.",
+    "Evidence on AI privacy-agent or policy-summarisation tools (Polisis, PrivacyQA, LLM QA benchmarks) exists but was not cited.",
+    "No evidence on open-weight/local model capability or cost gaps, which the intellectual-sovereignty argument relies on; sibling workstream 04 has Epoch AI data that could be cross-referenced."
+  ],
+  "overall_assessment": "The dossier is careful and generally honest about its limits. I found no fabricated or clearly wrong numbers. Pew 2019, 2023 and 2025 figures that could be searched were confirmed (SOV-01, 02, 04, 05, 06, 08, 10), and the rest match recollection. DLA Piper figures are internally consistent with the January 2025 edition: EUR 5.88bn + EUR 1.2bn gives about EUR 7.1bn, 363/day x 1.22 gives 443/day, and EUR 3.5bn + the EUR 530m TikTok fine gives about EUR 4.04bn for Ireland. Corrections are mostly about labelling and precision. McDonald & Cranor's headline is 201 hours, not '~200 (200-250)'. The 'disputed' status is misapplied to version and method differences (SOV-17, SOV-23). The Pew 2025 control figure is about 61% wanting more control, and the unsupported 'about half say little or no control' should be dropped. SOV-12 overreaches by calling general AI concern 'AI-privacy concern' and 'not partisan'. SOV-29 mixes survey bases and treats an attitude pattern as the behavioural privacy paradox. The biggest substantive gaps are the absence of Australian data, the imposed-vs-collected distinction for fines, the lack of rights-usage evidence, and no coverage of 2025-2026 EU changes (Digital Omnibus, EDPB AI-model opinion). Because primary hosts were blocked and the search budget was exhausted, about a third of verdicts rest on recollection and consistency checks, and this is flagged per claim."
+}

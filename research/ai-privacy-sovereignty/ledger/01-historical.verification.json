@@ -1,0 +1,918 @@
+{
+  "workstream": "Historical Surveillance Intelligence",
+  "prefix": "HIS",
+  "verdicts": [
+    {
+      "claim_id": "HIS-01",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.npr.org/2026/06/12/nx-s1-5856291/fisa-702-surveillance",
+      "note": "Independent search: NPR, OPB, NBC Washington, Inquirer, EPIC all report Section 702 lapsed at end of Friday 12 June 2026 after failed bids in both chambers. Dossier omits the proximate cause widely reported: Democratic objections to Bill Pulte's appointment as acting DNI, plus GOP leadership refusing reform amendment votes."
+    },
+    {
+      "claim_id": "HIS-02",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.brennancenter.org/media/16516/download/bcj_one-pager_fake-december-deadline_0.pdf",
+      "note": "Search snippets (Brennan one-pager, EPIC) confirm FISC recertified 702 in March 2026 with certifications running to 17 March 2027. The exact approval date (17 March 2026) was not independently confirmed (primary fetch blocked). Note: continued collection after lapse is a legal position (transition clause), not tested in court for a long lapse."
+    },
+    {
+      "claim_id": "HIS-03",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.rcfp.org/house-passes-2-year-extension-of-section-702/",
+      "note": "Matches the record: House passed H.R. 7888 273-147 on 12 Apr 2024; Biggs warrant amendment failed 212-212; term shortened from five to two years. Checked against prior knowledge (search budget exhausted before a dedicated search)."
+    },
+    {
+      "claim_id": "HIS-04",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.lawfaremedia.org/article/fisa-section-702-reauthorized-for-two-years",
+      "note": "Senate 60-34 shortly after midnight 19/20 Apr 2024; signed 20 Apr 2024. April 2026 sunset is consistent with NPR/KPBS 17 Apr 2026 reports of a 10-day patch to ~30 Apr 2026."
+    },
+    {
+      "claim_id": "HIS-05",
+      "verdict": "corrected",
+      "corrected_claim": "On 29 April 2026 the House voted 235-191 to renew Section 702 for three years (reportedly to 30 April 2029, via a rewritten S. 1318) with added FBI query oversight/penalties and a CBDC ban rider, but no warrant requirement; the Senate rejected it largely over the CBDC rider.",
+      "corrected_value": 235,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://www.gpb.org/news/2026/04/29/house-extends-controversial-spy-tool-senate-path-unclear-ahead-of-deadline",
+      "note": "House 235-191 on 29 Apr 2026 for a three-year renewal without a warrant requirement is confirmed (NPR/GPB, Bloomberg Gov, Washington Examiner: 42 Democrats yes, 22 Republicans no). Material omission: leadership attached a central bank digital currency (CBDC) ban to win Freedom Caucus votes, which Thune called a 'poison pill' and which is why the Senate rejected the House bill. The specific end date 30 Apr 2029 and the S. 1318 vehicle rest only on the Reclaim The Net tracker and were not independently confirmed."
+    },
+    {
+      "claim_id": "HIS-06",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.washingtontimes.com/news/2026/apr/30/congress-passes-45-day-extension-federal-surveillance-law-extending/",
+      "note": "Confirmed: Senate passed 45-day extension by voice vote on 30 Apr 2026 (after Wyden lifted objection) and the House cleared it 261-111. 45 days from 30 Apr would be ~14 June; reported lapse was Friday 12 June, so the exact statutory end date should be cited from the enacted text. 'Public Law 119-87' not independently confirmed."
+    },
+    {
+      "claim_id": "HIS-07",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://rollcall.com/2026/06/05/fisa-reauthorization-stalls-in-early-morning-senate-vote/",
+      "note": "47-52 procedural vote on 5 June 2026 confirmed (Roll Call, PBS, Washington Times); seven Republicans voted no, Fetterman the only Democrat yes. Some outlets describe it as a vote on a bipartisan Senate plan rather than the House-passed bill, so 'House-passed renewal' wording is uncertain. Dossier omits the further failed attempts on 11 June (Senate blocked again; House three-week extension failed 198-218)."
+    },
+    {
+      "claim_id": "HIS-08",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.brennancenter.org/media/16516/download/bcj_one-pager_fake-december-deadline_0.pdf",
+      "note": "The dispute exists as described: Brennan one-pager titled around a 'fake December deadline'; White House December 2026 release pushes renewal. 'disputed' label appropriate. Also relevant: Bloomberg Gov describes H.R. 11245 (Dec 2026) as extending through 31 Dec 2029, and a House rule for the FY2027 NDAA + 702 package failed in December (14 R + 210 D against)."
+    },
+    {
+      "claim_id": "HIS-09",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.dni.gov/files/CLPT/documents/2026_ASTR_for_CY2025.pdf",
+      "note": "Historic series matches known ODNI values (CY2013 89,138 ... CY2024 291,824) and the CY2013-2015 year labels are correct (not merely inferred). The CY2025 figure 349,823 could not be independently confirmed (search budget exhausted; dni.gov fetch blocked). Ratio 349,823/89,138 = 3.92 is arithmetically right. Suggest status 'corroborated' until the CY2025 ASTR is read directly. Note 'targets' are selector-user estimates, not persons."
+    },
+    {
+      "claim_id": "HIS-10",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://dni.gov/index.php/newsroom/press-releases/press-releases-2023/3701-dni-haines-statement-on-declassified-report-on-commercially-available-information",
+      "note": "SAG report dated 27 Jan 2022, released 9 June 2023; it states the IC lacks visibility into how much CAI it acquires. Consistent with prior knowledge."
+    },
+    {
+      "claim_id": "HIS-11",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://yalelawjournal.org/forum/tiny-constables-and-the-cost-of-surveillance-making-cents-out-of-united-states-v-jones",
+      "note": "$275/hr covert car pursuit and $0.36-$10/hr GPS match recollection of Bankston & Soltani. The $1.80/hr cell-phone figure could not be confirmed; the paper reports a carrier-dependent range (roughly $0.04-$4.17/hr), so a single $1.80 value and the '>150x' ratio derived from it should be presented as a midpoint/derived figure. Source_type 'peer_reviewed' is wrong: Yale Law Journal Online/Forum essay plus a personal blog; use 'other'/'academic_essay'."
+    },
+    {
+      "claim_id": "HIS-12",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.law.cornell.edu/supremecourt/text/10-1259",
+      "note": "28 days, >2,000 pages, Scalia majority on trespass, Alito four-justice concurrence (with Ginsburg, Breyer, Kagan) on long-term monitoring. Correct."
+    },
+    {
+      "claim_id": "HIS-13",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://supreme.justia.com/cases/federal/us/585/16-402",
+      "note": "12,898 points over 127 days (~101/day), 5-4, warrant generally required. Correct."
+    },
+    {
+      "claim_id": "HIS-14",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.law.cornell.edu/supremecourt/text/489/749",
+      "note": "Correct; note 'unanimous' is in judgment (Blackmun, joined by Brennan, concurred only in the judgment)."
+    },
+    {
+      "claim_id": "HIS-15",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.ftc.gov/news-events/news/press-releases/2014/05/ftc-recommends-congress-require-data-broker-industry-be-more-transparent-give-consumers-greater",
+      "note": "Nine brokers, 'billions of data elements covering nearly every U.S. consumer', ~$426M combined 2012 revenue. Correct."
+    },
+    {
+      "claim_id": "HIS-16",
+      "verdict": "corrected",
+      "corrected_claim": "The FTC (2014) reported that one (unnamed) data broker held ~3,000 data segments for nearly every U.S. consumer and another held over 700 billion data elements; 2012 press reporting attributed to Acxiom ~1,500 data points on ~500 million consumers worldwide.",
+      "corrected_value": 3000,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://www.ftc.gov/system/files/documents/reports/data-brokers-call-transparency-accountability-report-federal-trade-commission-may-2014/140527databrokerreport.pdf",
+      "note": "The FTC report anonymises brokers: it says 'one data broker' has 3,000 data segments for nearly every U.S. consumer and another holds 'over 700 billion aggregated data elements'. The '700 million consumers' figure appears to be a conflation of 700 billion data elements. The '~1,500 data points' figure is from 2012 NYT reporting on Acxiom (~500 million consumers worldwide). The disagreement is partly an attribution and vintage artefact, not a genuine dispute. Corrected from recollection of the FTC text (fetch blocked); medium confidence."
+    },
+    {
+      "claim_id": "HIS-17",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.irishtimes.com/business/technology/your-apps-know-where-you-were-last-night-and-they-re-not-keeping-it-secret-1.3726102",
+      "note": "NYT Dec 2018: at least 75 companies; some claimed up to 200 million US devices (about half in use). Correct; the 200M is a company claim."
+    },
+    {
+      "claim_id": "HIS-18",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3607247",
+      "note": "de Montjoye et al. 2013 Sci Rep: four points identify 95% of 1.5M users over 15 months. Correct. Minor: observe_or_infer should be 'observe' (empirical result), though the capability it describes is re-identification."
+    },
+    {
+      "claim_id": "HIS-19",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.pulitzer.org/winners/guardian-us",
+      "note": "Verizon order published 5-6 June 2013, PRISM 6 June 2013 naming nine companies. Correct."
+    },
+    {
+      "claim_id": "HIS-20",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://documents.pclob.gov/prod/Documents/OversightReport/87c7e900-6162-4274-8f3a-d15e3ab9c2e4/PCLOB%20USA%20Freedom%20Act%20Report%20(Unclassified).pdf",
+      "note": "PCLOB Jan 2014 found no viable legal foundation; USA FREEDOM Act signed 2 June 2015, bulk program ended 29 Nov 2015 after a 180-day transition. Status could be 'confirmed_fact'."
+    },
+    {
+      "claim_id": "HIS-21",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://securitytoday.com/articles/2019/12/09/one-billion-surveillance-cameras-expected.aspx",
+      "note": "IHS Markit Dec 2019: ~770M cameras in 2019, ~54% China, >1B by 2021. Correct as estimate."
+    },
+    {
+      "claim_id": "HIS-22",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.securitysales.com/news/security-camera-penetration-rate/105543/",
+      "note": "349M (China 2018), 567M (China 2021 proj.) and 85M (US 2021 proj.) are consistent with recollection of the Dec 2019 IHS Markit release. The 210M 2015 figure could not be confirmed and other IHS releases gave ~176M for China in 2016, so the 2015 point is suspect."
+    },
+    {
+      "claim_id": "HIS-23",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.scmp.com/tech/gear/article/3040974/china-most-surveilled-nation-us-has-largest-number-cctv-cameras-capita",
+      "note": "PreciseSecurity figures (US 15.28/100, China 14.36/100; ~50M vs ~200M) match SCMP Dec 2019. The Comparitech ~700M China figure was not confirmed; Comparitech editions have used different China totals (~540M-626M) so the '~49 per 100' contrast is edition-dependent. 'disputed' label appropriate."
+    },
+    {
+      "claim_id": "HIS-24",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://reason.com/?p=195966",
+      "note": "Internal inconsistency: the cited Reason/BSIA source headline is 'one camera for every 11 people' (BSIA 2013, upper estimate ~5.9M), while the dossier assigns 'one per 14' to 4.9M and 'one per 11' to Clarion 2022. Clarion is a vendor blog; many UK secondary sources give ~5.2M. Low confidence label appropriate; recommend status 'estimate' with low confidence and cite BSIA directly."
+    },
+    {
+      "claim_id": "HIS-25",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://nvlpubs.nist.gov/nistpubs/ir/2018/NIST.IR.8238.pdf",
+      "note": "NISTIR 8238: failure rate 4.0% (2014) to 0.2% (2018), ~20x, attributed to deep CNNs. Correct. observe_or_infer should arguably be 'observe' (benchmark measurement); the CNN attribution is NIST's interpretation."
+    },
+    {
+      "claim_id": "HIS-26",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.csis.org/blogs/technology-policy-blog/how-accurate-are-facial-recognition-systems-%E2%80%93-and-why-does-it-matter",
+      "note": "CSIS: best algorithm 0.08% error (Apr 2020) vs 4.1% (2014). Correct; note this is under high-quality mugshot conditions, not in-the-wild."
+    },
+    {
+      "claim_id": "HIS-27",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.biometricupdate.com/202406/clearview-facial-recognition-searches-double-database-reaches-50b-images",
+      "note": "Company claims of 50B (June 2024) and 10B (Oct 2021) correctly reported and correctly labelled unaudited."
+    },
+    {
+      "claim_id": "HIS-28",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.networkworld.com/article/3325397/storage/idc-expect-175-zettabytes-of-data-worldwide-by-2025.html",
+      "note": "IDC/Seagate Data Age 2025 (Nov 2018): 33 ZB in 2018 to 175 ZB in 2025. Correct."
+    },
+    {
+      "claim_id": "HIS-29",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.businesswire.com/news/home/20210324005175/en/Data-Creation-and-Replication-Will-Grow-at-a-Faster-Rate-Than-Installed-Storage-Capacity-According-to-the-IDC-Global-DataSphere-and-StorageSphere-Forecasts",
+      "note": "IDC March 2021: 64.2 ZB created/replicated in 2020; StorageSphere 6.7 ZB; <2% retained into 2021. Correct."
+    },
+    {
+      "claim_id": "HIS-30",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.backblaze.com/blog/hard-drive-cost-per-gigabyte/",
+      "note": "Spot check against recollection of Backblaze's series (~$0.11/GB in 2009, ~$0.028 in 2017, ~$0.014 for 16TB drives in 2022). Plausible; nominal USD, bulk purchase prices. Not re-fetched."
+    },
+    {
+      "claim_id": "HIS-31",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.pewresearch.org/internet/fact-sheet/mobile/",
+      "note": "Pew: 35% in 2011; 91% in latest fact sheet. Correct; survey year label uncertain (2024 vs 2025 fielding)."
+    },
+    {
+      "claim_id": "HIS-32",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-internet-use",
+      "note": "ITU Facts and Figures 2025: ~6 billion, 74% online. 2005 baseline is ~16-17% depending on ITU revision. Correct."
+    },
+    {
+      "claim_id": "HIS-33",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.ericsson.com/en/reports-and-papers/mobility-report/dataforecasts/key-figures",
+      "note": "Plausible: Ericsson reported ~7.2B smartphone subscriptions end-2024 and higher in 2025, but exact 7.47B/7.17B pair not confirmed. Note subscriptions are not unique users (~4.7B-5B unique smartphone users)."
+    },
+    {
+      "claim_id": "HIS-34",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.iab.com/news/digital-ad-revenue-2024/",
+      "note": "IAB/PwC 2024: $258.6B (+14.9%), programmatic ~$134.8B. Matches recollection."
+    },
+    {
+      "claim_id": "HIS-35",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.lightwaveonline.com/home/article/55337257/amazon-microsoft-and-google-command-63-of-the-cloud-infrastructure-services-market",
+      "note": "Synergy Q3 2025: AWS 29%, Microsoft 20%, Google 13%; headline 63% (component shares sum to 62% due to rounding). Acceptable; note the rounding."
+    },
+    {
+      "claim_id": "HIS-36",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://openai.com/api/pricing/",
+      "note": "whisper-1 is $0.006/min per OpenAI pricing. Human tier ($1.50-$1.99/min, e.g. Rev) plausible; secondary source (cekura.ai blog) is weak, cite OpenAI and vendor pricing pages directly."
+    },
+    {
+      "claim_id": "HIS-37",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://epoch.ai/blog/llm-inference-price-trends",
+      "note": "Epoch AI (Mar 2025): 9x-900x/yr depending on threshold; ~40x/yr for GPT-4-level PhD-science (GPQA) performance. Correct."
+    },
+    {
+      "claim_id": "HIS-38",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2310.07298",
+      "note": "Staab et al. (ICLR 2024): up to 85% top-1, 95% top-3, ~100x cost and ~240x time reduction vs humans. Correct. Note: 'real Reddit text' is the PersonalReddit dataset of 520 profiles, a modest benchmark; status could be 'experimental_demo'/'peer_reviewed result' rather than a field-deployment fact."
+    },
+    {
+      "claim_id": "HIS-39",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://openai.com/index/disrupting-malicious-uses-of-ai-peer-review",
+      "note": "OpenAI Feb 2025 'Peer Review' disruption report; operators' claims about reporting to PRC security services are unverified claims by the operators. Correctly worded."
+    },
+    {
+      "claim_id": "HIS-40",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.theregister.com/2025/04/21/ice_enlists_palantir_to_develop/",
+      "note": "ICE $29.8M modification to Palantir contract for ImmigrationOS (April 2025). Correct."
+    },
+    {
+      "claim_id": "HIS-41",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://stateofsurveillance.org/news/ice-social-media-surveillance-zignal-labs-8-billion-posts-2026/",
+      "note": "$5.7M Zignal Labs contract (reported by The Lever, Oct 2025) and the '8 billion posts per day' figure (Zignal marketing claim) are consistent with recollection. The '24/7 monitoring office (30+ analysts)' was reported by WIRED in October 2025, so 'in 2026' may be misdated; the $20-50M range is unconfirmed. Primary cited source is a low-quality aggregator; cite The Lever/WIRED/contract records instead."
+    },
+    {
+      "claim_id": "HIS-42",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2504.19373v2",
+      "note": "'Doxing via the Lens' (arXiv April 2025) on o3 photo geolocation. Status 'experimental_demo' appropriate; source_type should be 'preprint' unless peer-reviewed venue confirmed."
+    },
+    {
+      "claim_id": "HIS-43",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://techcrunch.com/2025/02/02/ai-systems-with-unacceptable-risk-are-now-banned-in-the-eu/",
+      "note": "Article 5 applied from 2 Feb 2025; penalties from 2 Aug 2025. Correct."
+    },
+    {
+      "claim_id": "HIS-44",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://yalelawjournal.org/forum/tiny-constables-and-the-cost-of-surveillance-making-cents-out-of-united-states-v-jones",
+      "note": "Analytical inference, correctly labelled. Not empirically verifiable; reasonable synthesis, though 'doctrine does not regulate inference' overstates: Carpenter's reasoning on aggregation and some state laws (e.g., inference-related provisions in CPRA) partially reach inferences."
+    },
+    {
+      "claim_id": "HIS-45",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.businesswire.com/news/home/20210324005175/en/Data-Creation-and-Replication-Will-Grow-at-a-Faster-Rate-Than-Installed-Storage-Capacity-According-to-the-IDC-Global-DataSphere-and-StorageSphere-Forecasts",
+      "note": "Analytical inference, correctly labelled. Tension with HIS-29 (<2% of data retained) should be acknowledged: retention, not storage price, is the binding constraint."
+    },
+    {
+      "claim_id": "HIS-46",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://allaboutcookies.org/flock-license-plate-tracking",
+      "note": "Flock's own marketing claims ~5,000 communities/agencies, 49 states and ~20B vehicle reads per month; camera counts vary. 'disputed' with low confidence is appropriate; cite Flock's own pages for the company claims."
+    }
+  ],
+  "dataset_checks": [
+    {
+      "dataset": "key_events_timeline",
+      "x": "1989",
+      "series": "event",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Reporters Committee - ok"
+    },
+    {
+      "dataset": "key_events_timeline",
+      "x": "2001",
+      "series": "event",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "PATRIOT Act - ok"
+    },
+    {
+      "dataset": "key_events_timeline",
+      "x": "2008",
+      "series": "event",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "FAA/702 enacted - ok"
+    },
+    {
+      "dataset": "key_events_timeline",
+      "x": "2011",
+      "series": "event",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Pew 35% - ok"
+    },
+    {
+      "dataset": "key_events_timeline",
+      "x": "2012",
+      "series": "event",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Jones - ok"
+    },
+    {
+      "dataset": "key_events_timeline",
+      "x": "2013",
+      "series": "event",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Snowden Verizon/PRISM dates ok"
+    },
+    {
+      "dataset": "key_events_timeline",
+      "x": "2014",
+      "series": "event",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "FTC/Soltani/PCLOB - ok"
+    },
+    {
+      "dataset": "key_events_timeline",
+      "x": "2015",
+      "series": "event",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "USA FREEDOM Act - ok"
+    },
+    {
+      "dataset": "key_events_timeline",
+      "x": "2018",
+      "series": "event",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Carpenter/NIST/NYT - ok"
+    },
+    {
+      "dataset": "key_events_timeline",
+      "x": "2019",
+      "series": "event",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "IHS cameras - ok"
+    },
+    {
+      "dataset": "key_events_timeline",
+      "x": "2022",
+      "series": "event",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "ODNI CAI report - ok"
+    },
+    {
+      "dataset": "key_events_timeline",
+      "x": "2023",
+      "series": "event",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Staab et al. - ok"
+    },
+    {
+      "dataset": "key_events_timeline",
+      "x": "2024",
+      "series": "event",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "RISAA / Clearview 50B - ok"
+    },
+    {
+      "dataset": "key_events_timeline",
+      "x": "2025",
+      "series": "event",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "EU AI Act, Peer Review, ImmigrationOS, Doxing via the Lens - ok"
+    },
+    {
+      "dataset": "key_events_timeline",
+      "x": "2026",
+      "series": "event",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "702 events (17 Mar certs, 29 Apr House 235-191, 30 Apr 45-day ext., 12 Jun lapse, Dec dispute) confirmed by search; 17 Mar approval date not independently confirmed; prospect.org Dec 16 URL not checked. Consider adding 5 Jun Senate 47-52 and failed Dec NDAA rule vote."
+    },
+    {
+      "dataset": "internet_smartphone_penetration",
+      "x": "2000",
+      "series": "US adults using internet (Pew)",
+      "verdict": "corrected",
+      "corrected_value": 52,
+      "note": "Pew trend line gives 52% for 2000 ('about half'); use 52 (medium confidence, from recollection)."
+    },
+    {
+      "dataset": "internet_smartphone_penetration",
+      "x": "2023",
+      "series": "US adults using internet (Pew)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "95%"
+    },
+    {
+      "dataset": "internet_smartphone_penetration",
+      "x": "2024",
+      "series": "US adults using internet (Pew)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "96% plausible; Pew Jan 2024 survey reported 95-96%"
+    },
+    {
+      "dataset": "internet_smartphone_penetration",
+      "x": "2025",
+      "series": "US adults using internet (Pew)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Not independently checked"
+    },
+    {
+      "dataset": "internet_smartphone_penetration",
+      "x": "2011",
+      "series": "US adults owning smartphone (Pew)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "35%"
+    },
+    {
+      "dataset": "internet_smartphone_penetration",
+      "x": "2013",
+      "series": "US adults owning smartphone (Pew)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "56%"
+    },
+    {
+      "dataset": "internet_smartphone_penetration",
+      "x": "2016",
+      "series": "US adults owning smartphone (Pew)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "77%"
+    },
+    {
+      "dataset": "internet_smartphone_penetration",
+      "x": "2019",
+      "series": "US adults owning smartphone (Pew)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "81%"
+    },
+    {
+      "dataset": "internet_smartphone_penetration",
+      "x": "2021",
+      "series": "US adults owning smartphone (Pew)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "85%"
+    },
+    {
+      "dataset": "internet_smartphone_penetration",
+      "x": "2025",
+      "series": "US adults owning smartphone (Pew)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "91%; survey-year label uncertain"
+    },
+    {
+      "dataset": "internet_smartphone_penetration",
+      "x": "2005",
+      "series": "World population using internet (ITU)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "ITU ~16-17% depending on revision"
+    },
+    {
+      "dataset": "internet_smartphone_penetration",
+      "x": "2010",
+      "series": "World population using internet (ITU)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "~29-30%; replace Wikipedia with ITU DataHub"
+    },
+    {
+      "dataset": "internet_smartphone_penetration",
+      "x": "2017",
+      "series": "World population using internet (ITU)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "~46-49% depending on ITU revision; replace Wikipedia source"
+    },
+    {
+      "dataset": "internet_smartphone_penetration",
+      "x": "2019",
+      "series": "World population using internet (ITU)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "53.6% original ITU 2019 estimate; later revised upward"
+    },
+    {
+      "dataset": "internet_smartphone_penetration",
+      "x": "2021",
+      "series": "World population using internet (ITU)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "63% per ITU FF2021; Wikipedia source should be replaced"
+    },
+    {
+      "dataset": "internet_smartphone_penetration",
+      "x": "2024",
+      "series": "World population using internet (ITU)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "71% is FF2025's revised figure; FF2024 originally reported 68%. Note vintage mixing in series."
+    },
+    {
+      "dataset": "internet_smartphone_penetration",
+      "x": "2025",
+      "series": "World population using internet (ITU)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "74%"
+    },
+    {
+      "dataset": "storage_cost_per_gb",
+      "x": "early 2000s",
+      "series": "HDD cost per GB",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Single retail example; non-numeric x; source URL pattern looks malformed for engadget. Consider removing or replacing with a documented series (e.g., jcmit.net)."
+    },
+    {
+      "dataset": "storage_cost_per_gb",
+      "x": "2009",
+      "series": "HDD cost per GB",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "~$0.11"
+    },
+    {
+      "dataset": "storage_cost_per_gb",
+      "x": "2015",
+      "series": "HDD cost per GB",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Plausible (~$0.03-0.04) but not confirmed"
+    },
+    {
+      "dataset": "storage_cost_per_gb",
+      "x": "2017",
+      "series": "HDD cost per GB",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "$0.028"
+    },
+    {
+      "dataset": "storage_cost_per_gb",
+      "x": "2022",
+      "series": "HDD cost per GB",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "$0.014 (16TB)"
+    },
+    {
+      "dataset": "global_datasphere_zb",
+      "x": "2010",
+      "series": "Global DataSphere (data created/replicated)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "IDC Digital Universe 2010 reported ~1.2 ZB (2010) and 1.8 ZB (2011); 2 ZB is the Statista rounded figure. Mixed vintages."
+    },
+    {
+      "dataset": "global_datasphere_zb",
+      "x": "2018",
+      "series": "Global DataSphere (data created/replicated)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "33 ZB"
+    },
+    {
+      "dataset": "global_datasphere_zb",
+      "x": "2020",
+      "series": "Global DataSphere (data created/replicated)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "64.2 ZB"
+    },
+    {
+      "dataset": "global_datasphere_zb",
+      "x": "2024",
+      "series": "Global DataSphere (data created/replicated)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Statista/IDC 149 ZB via secondary blog; plausible"
+    },
+    {
+      "dataset": "global_datasphere_zb",
+      "x": "2025",
+      "series": "Global DataSphere (data created/replicated)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "181 ZB Statista/IDC forecast via secondary blog; plausible"
+    },
+    {
+      "dataset": "global_datasphere_zb",
+      "x": "2025",
+      "series": "IDC 2018 forecast for 2025",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "175 ZB"
+    },
+    {
+      "dataset": "global_datasphere_zb",
+      "x": "2020",
+      "series": "Global StorageSphere installed capacity",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "6.7 ZB"
+    },
+    {
+      "dataset": "surveillance_cameras_installed",
+      "x": "2019",
+      "series": "World installed cameras",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "IHS 770M"
+    },
+    {
+      "dataset": "surveillance_cameras_installed",
+      "x": "2021",
+      "series": "World installed cameras",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "IHS projection >1B; label as forecast (done)"
+    },
+    {
+      "dataset": "surveillance_cameras_installed",
+      "x": "2015",
+      "series": "China installed cameras (IHS)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "210M not confirmed; other IHS releases gave ~176M for 2016"
+    },
+    {
+      "dataset": "surveillance_cameras_installed",
+      "x": "2018",
+      "series": "China installed cameras (IHS)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "349M"
+    },
+    {
+      "dataset": "surveillance_cameras_installed",
+      "x": "2021",
+      "series": "China installed cameras (IHS)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "567M projection"
+    },
+    {
+      "dataset": "surveillance_cameras_installed",
+      "x": "2019",
+      "series": "China installed cameras (PreciseSecurity)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "~200M per SCMP"
+    },
+    {
+      "dataset": "surveillance_cameras_installed",
+      "x": "2021",
+      "series": "China installed cameras (Comparitech)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Comparitech editions vary (~540M-700M); not confirmed"
+    },
+    {
+      "dataset": "surveillance_cameras_installed",
+      "x": "2021",
+      "series": "US installed cameras (IHS)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "85M projection"
+    },
+    {
+      "dataset": "surveillance_cameras_installed",
+      "x": "2019",
+      "series": "US installed cameras (PreciseSecurity)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "~50M"
+    },
+    {
+      "dataset": "surveillance_cameras_installed",
+      "x": "2013",
+      "series": "UK installed cameras (BSIA)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "BSIA range ~4-5.9M; cited Reason headline is 'one per 11 people', inconsistent with dossier's 'one per 14'"
+    },
+    {
+      "dataset": "surveillance_cameras_installed",
+      "x": "2022",
+      "series": "UK installed cameras (Clarion)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Vendor blog; not methodologically documented"
+    },
+    {
+      "dataset": "section_702_targets",
+      "x": "2013",
+      "series": "Section 702 estimated targets",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "89138 matches ODNI ASTR series (CY label is correct, not merely inferred)"
+    },
+    {
+      "dataset": "section_702_targets",
+      "x": "2014",
+      "series": "Section 702 estimated targets",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "92707 matches ODNI ASTR series (CY label is correct, not merely inferred)"
+    },
+    {
+      "dataset": "section_702_targets",
+      "x": "2015",
+      "series": "Section 702 estimated targets",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "94368 matches ODNI ASTR series (CY label is correct, not merely inferred)"
+    },
+    {
+      "dataset": "section_702_targets",
+      "x": "2016",
+      "series": "Section 702 estimated targets",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "106469 matches ODNI ASTR series"
+    },
+    {
+      "dataset": "section_702_targets",
+      "x": "2018",
+      "series": "Section 702 estimated targets",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "164770 matches ODNI ASTR series"
+    },
+    {
+      "dataset": "section_702_targets",
+      "x": "2019",
+      "series": "Section 702 estimated targets",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "204968 matches ODNI ASTR series"
+    },
+    {
+      "dataset": "section_702_targets",
+      "x": "2020",
+      "series": "Section 702 estimated targets",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "202723 matches ODNI ASTR series"
+    },
+    {
+      "dataset": "section_702_targets",
+      "x": "2021",
+      "series": "Section 702 estimated targets",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "232432 matches ODNI ASTR series"
+    },
+    {
+      "dataset": "section_702_targets",
+      "x": "2023",
+      "series": "Section 702 estimated targets",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "268590 matches ODNI ASTR series"
+    },
+    {
+      "dataset": "section_702_targets",
+      "x": "2024",
+      "series": "Section 702 estimated targets",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "291824 matches ODNI ASTR series"
+    },
+    {
+      "dataset": "section_702_targets",
+      "x": "2025",
+      "series": "Section 702 estimated targets",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "349,823 not independently confirmed (fetch/search blocked)"
+    }
+  ],
+  "missing_or_weak": [
+    "Section 702 2026 narrative omits the widely reported proximate cause of the lapse: Democratic objections to Bill Pulte's appointment as acting DNI (PBS, Reuters, NPR), and the CBDC-ban rider that made the House 235-191 bill a Senate 'poison pill'.",
+    "Missing later 2026 votes: House cleared 45-day extension 261-111; 11 June Senate attempt blocked and House 3-week extension failed 198-218; December H.R. 11245 (to 31 Dec 2029) and failed House rule on the FY2027 NDAA + 702 package (14 R + 210 D).",
+    "Section 702 targets series omits CY2017 (129,080) and CY2022 (246,073) although both are published by ODNI.",
+    "No series on FBI US-person queries of 702 data (about 3.4M in CY2021, ~200k in CY2022, ~57k in CY2023 per ODNI/FBI) - the core civil-liberties metric behind the warrant fight.",
+    "Australia/Five Eyes coverage absent despite the project's Australian framing: metadata retention (2015), Assistance and Access Act (2018), Identify and Disrupt Act (2021), Clearview OAIC determination (2021), Bunnings/Kmart facial recognition rulings.",
+    "Thin on enforcement history against location/data brokers (FTC v. Kochava; X-Mode, InMarket, Gravy/Mobilewalla orders 2024) and Clearview penalties (UK, Italy, France, Netherlands EUR 30.5M 2024), which are direct evidence of the 'legal friction' constraint.",
+    "UK IPA 2016 bulk powers and China Skynet/Sharp Eyes are treated only via camera counts; state AI surveillance programs outside the US are under-documented.",
+    "Heavy reliance on search snippets and weak secondary sources (Reclaim The Net tracker, stateofsurveillance.org, allaboutcookies.org, cekura.ai, Wikipedia, rivery.io) for numeric claims; primary sources should replace them.",
+    "Several source_type labels are inflated: Yale LJ Forum essay/blog and arXiv preprints tagged 'peer_reviewed'."
+  ],
+  "overall_assessment": "The dossier is broadly accurate. Every legal-history and benchmark figure I could check (Jones, Carpenter, Reporters Committee, FTC 2014, NYT 2018, de Montjoye, NIST FRVT, IDC, IAB, Epoch, Staab et al.) matches the record. Independent search confirms the main 2026 Section 702 timeline: 10-day patch, House 235-191 on 29 Apr, 45-day extension on 30 Apr, Senate 47-52 on 5 Jun, lapse on 12 Jun, certifications running to Mar 2027, and the December deadline dispute. No claim was refuted. Corrections are mostly context and attribution: the CBDC rider and Pulte controversy are missing, and the Acxiom/FTC attribution is conflated (700 billion data elements turned into 700 million consumers). Several camera, UK CCTV and vendor-capability figures are weak or internally inconsistent. Limitation: the shared web-search budget ran out partway through, and WebFetch could not reach most domains. So the 2026 items were checked by search, while many pre-2025 items were checked against the verifier's prior knowledge rather than re-fetched primaries; the notes flag this."
+}

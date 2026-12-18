@@ -1,0 +1,646 @@
+{
+ "date": "2026-12-18",
+ "method": "6 independent chapter auditors (every bracketed citation checked against the ledger claim text, status and verification verdict; all arithmetic re-done; scenario numbers checked against scenarios.json) + 1 cross-chapter consistency critic. Local files only, no new web research.",
+ "auditor_groups": [
+  [
+   "00-executive-summary.md",
+   "01-introduction.md",
+   "12-final-assessment.md"
+  ],
+  [
+   "02-history.md",
+   "07-power.md"
+  ],
+  [
+   "03-capabilities-cost.md",
+   "04-retroactive.md"
+  ],
+  [
+   "05-economics.md",
+   "06-sovereignty.md"
+  ],
+  [
+   "08-privacy-tech.md",
+   "09-governance.md"
+  ],
+  [
+   "10-scenarios.md",
+   "11-adversarial.md"
+  ]
+ ],
+ "citation_checks_by_group": [
+  108,
+  150,
+  124,
+  142,
+  188,
+  92
+ ],
+ "critic_checks": 140,
+ "findings_total": 51,
+ "unique_findings": 47,
+ "material": 5,
+ "findings": [
+  {
+   "file": "00-executive-summary.md",
+   "quote": "In the US, growth came through procurement rather than statute [GOV-38; GOV-19]",
+   "problem": "GOV-38 is an analytical_inference that was corrected. The original said growth came 'not [through] new statutory collection authority'. The corrected claim says 'more than new statutory collection authority' and names RISAA 2024's expanded ECSP definition as a partial exception. The prose keeps the absolute original framing and states the inference as observed fact.",
+   "category": "overstated_status",
+   "severity": "material",
+   "replacement": "In the US, we infer, growth came mainly through procurement rather than new statute [GOV-38; GOV-19]",
+   "claim_ids": [
+    "GOV-38"
+   ],
+   "outcome": "applied"
+  },
+  {
+   "file": "12-final-assessment.md",
+   "quote": "Growth through procurement rather than statute [GOV-38]",
+   "problem": "This has the same problem as the executive summary. Corrected GOV-38 is an inference that procurement grew 'more than' statutory authority, with RISAA 2024 as a partial exception. The table states the uncorrected absolute version as fact.",
+   "category": "overstated_status",
+   "severity": "minor",
+   "replacement": "Growth mainly through procurement rather than new statute (inference) [GOV-38]",
+   "claim_ids": [
+    "GOV-38"
+   ],
+   "outcome": "applied"
+  },
+  {
+   "file": "00-executive-summary.md",
+   "quote": "for an agent-written dossier of about 12,800 words on a volunteer [AGT-17]",
+   "problem": "The AGT-17 verifier note says the ~$100 cost was confirmed but '~12,800 words' was NOT confirmed, and says to keep that sub-figure out of charts. The headline keybox presents the word count as established.",
+   "category": "unsupported_claim",
+   "severity": "minor",
+   "replacement": "for an agent-written dossier on a volunteer (reported at about 12,800 words, unconfirmed) [AGT-17]",
+   "claim_ids": [
+    "AGT-17"
+   ],
+   "outcome": "applied"
+  },
+  {
+   "file": "00-executive-summary.md",
+   "quote": "doubling time of the task length frontier AI agents complete",
+   "problem": "AGT-25 has status 'estimate': METR's model estimate, 95% CI 2.08-4.94 months, snippet-verified. The keybox states the 3.61-month doubling time as a measured fact.",
+   "category": "overstated_status",
+   "severity": "minor",
+   "replacement": "estimated doubling time (95% CI 2.1–4.9) of the task length frontier AI agents complete",
+   "claim_ids": [
+    "AGT-25"
+   ],
+   "outcome": "applied"
+  },
+  {
+   "file": "01-introduction.md",
+   "quote": "a leading cost analysis showed that physically following",
+   "problem": "ECO-23 and ECO-25 have status 'estimate': Bankston & Soltani's cost estimates. Section 1.5 of this report reserves 'shows' for confirmed or corroborated facts and 'estimated' for estimates, so the prose overstates their status.",
+   "category": "overstated_status",
+   "severity": "minor",
+   "replacement": "a leading cost analysis estimated that physically following",
+   "claim_ids": [
+    "ECO-23",
+    "ECO-25"
+   ],
+   "outcome": "applied"
+  },
+  {
+   "file": "12-final-assessment.md",
+   "quote": "The cost of a fixed level of model capability falls about 4.7x a year",
+   "problem": "ECO-04 and ECO-03 have status 'estimate' (Epoch AI analyses). The prose states the decline rates as observed fact rather than as estimates.",
+   "category": "overstated_status",
+   "severity": "minor",
+   "replacement": "The cost of a fixed level of model capability is estimated to fall about 4.7x a year",
+   "claim_ids": [
+    "ECO-04",
+    "ECO-03"
+   ],
+   "outcome": "applied"
+  },
+  {
+   "file": "12-final-assessment.md",
+   "quote": "Face search misses about 0.1% of matches",
+   "problem": "MMA-25 says only 'the most accurate algorithms' have rank-one miss rates 'approaching 0.1%'. MMA-26 says false-negative rates range beyond 50% across vendors. Stating it as a property of face search in general overstates the claim.",
+   "category": "misstated_number",
+   "severity": "minor",
+   "replacement": "The most accurate face-search algorithms miss about 0.1% of matches",
+   "claim_ids": [
+    "MMA-25"
+   ],
+   "outcome": "applied"
+  },
+  {
+   "file": "12-final-assessment.md",
+   "quote": "telematics sold to brokers and insurers [COR-37]",
+   "problem": "COR-37 says GM/OnStar sold driving data to data brokers (LexisNexis, Verisk). It does not say the data was sold directly to insurers, so the prose names the wrong recipient.",
+   "category": "unsupported_claim",
+   "severity": "minor",
+   "replacement": "telematics sold to data brokers [COR-37]",
+   "claim_ids": [
+    "COR-37"
+   ],
+   "outcome": "applied"
+  },
+  {
+   "file": "07-power.md",
+   "quote": "about EUR 1.2 billion a year in GDPR fines, 57% of it through one regulator",
+   "problem": "SOV-15's 57% is the Irish DPC's share of CUMULATIVE GDPR fines (EUR 4.04bn of about 7.1bn), not 57% of the annual EUR 1.2bn in SOV-14. The prose applies the cumulative share to the annual figure.",
+   "category": "misstated_number",
+   "claim_ids": [
+    "SOV-14",
+    "SOV-15"
+   ],
+   "severity": "material",
+   "replacement": "about EUR 1.2 billion a year in GDPR fines, with 57% of cumulative fines imposed through one regulator",
+   "outcome": "applied"
+  },
+  {
+   "file": "07-power.md",
+   "quote": "US growth came through procurement rather than statute [GOV-38].",
+   "problem": "GOV-38 is an analytical_inference with status 'corrected'. The corrected claim says procurement has been the main growth vector 'more than' new statutory authority, and it treats RISAA's expanded ECSP definition as a partial exception. The prose states the uncorrected 'rather than statute' version as plain fact.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "GOV-38"
+   ],
+   "severity": "minor",
+   "replacement": "US growth came mainly through procurement rather than new statute, on this report's inference, with RISAA's provider definition a partial exception [GOV-38].",
+   "outcome": "applied"
+  },
+  {
+   "file": "07-power.md",
+   "quote": "used Claude for \"stability maintenance\" surveillance and transnational repression, including diaspora targets [AGT-31]",
+   "problem": "In the corrected AGT-31 claim, the diaspora-community dossiers belong to a separate case (GTG-14020), not to the municipal-security-service cluster (GTG-14021). The prose merges the two cases.",
+   "category": "unsupported_claim",
+   "claim_ids": [
+    "AGT-31"
+   ],
+   "severity": "minor",
+   "replacement": "used Claude for \"stability maintenance\" surveillance and transnational repression; a separate case involved dossiers on diaspora communities [AGT-31]",
+   "outcome": "applied"
+  },
+  {
+   "file": "07-power.md",
+   "quote": "licence-plate data reached Border Patrol despite a state sanctuary law [GOV-29]",
+   "problem": "The GOV-29 claim is hedged: agencies 'appear to have enabled' direct Flock sharing with Border Patrol, based on audit logs. The verifier says this hedge is appropriate, but the prose states it as definite fact.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "GOV-29"
+   ],
+   "severity": "minor",
+   "replacement": "licence-plate data appears to have reached Border Patrol despite a state sanctuary law [GOV-29]",
+   "outcome": "applied"
+  },
+  {
+   "file": "07-power.md",
+   "quote": "Figure 15 shows the consequence.",
+   "problem": "The figure that follows, showing empowerment against control, is captioned Fig. 12. Fig. 15 is the governance comparison in chapter 9.",
+   "category": "internal_inconsistency",
+   "claim_ids": [],
+   "severity": "minor",
+   "replacement": "Figure 12 shows the consequence.",
+   "outcome": "applied"
+  },
+  {
+   "file": "02-history.md",
+   "quote": "Figure 3 sets out the principal milestones.",
+   "problem": "The milestones timeline directly below is captioned Fig. 1. Fig. 3 is the collection-to-interpretation figure.",
+   "category": "internal_inconsistency",
+   "claim_ids": [],
+   "severity": "minor",
+   "replacement": "Figure 1 sets out the principal milestones.",
+   "outcome": "applied"
+  },
+  {
+   "file": "02-history.md",
+   "quote": "Figure 6 brings together the state and commercial series.",
+   "problem": "The institutional-scale chart that follows is captioned Fig. 2. Fig. 6 is the capability-evidence chart in chapter 3.",
+   "category": "internal_inconsistency",
+   "claim_ids": [],
+   "severity": "minor",
+   "replacement": "Figure 2 brings together the state and commercial series.",
+   "outcome": "applied"
+  },
+  {
+   "file": "02-history.md",
+   "quote": "Figure 1 sets them against the stages of the surveillance pipeline.",
+   "problem": "The pipeline-stages figure that follows is captioned Fig. 3. Fig. 1 is the milestones timeline.",
+   "category": "internal_inconsistency",
+   "claim_ids": [],
+   "severity": "minor",
+   "replacement": "Figure 3 sets them against the stages of the surveillance pipeline.",
+   "outcome": "applied"
+  },
+  {
+   "file": "03-capabilities-cost.md",
+   "quote": "In a field study, agent-written dossiers on about 140 volunteers averaged some 12,800 words and 12 photos at about USD 100 each; reviewers rated accuracy 8.2 out of 10, and 80% found at least one surprising or shocking disclosure [AGT-17].",
+   "problem": "The AGT-17 verifier note says the sub-figures '~12,800 words, 12 photos' and '80% surprising/shocking' were NOT confirmed. Only about 140 volunteers, the 8.2/10 accuracy rating, about USD 100 per dossier and 30 hours were confirmed. The next sentence then calls these results 'snippet-verified', which overstates the unconfirmed sub-figures.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "AGT-17"
+   ],
+   "severity": "material",
+   "replacement": "In a field study, agent-written dossiers on about 140 volunteers cost about USD 100 each and reviewers rated accuracy 8.2 out of 10; reported figures of some 12,800 words and 12 photos per dossier, and of 80% finding at least one surprising or shocking disclosure, could not be confirmed [AGT-17].",
+   "outcome": "applied"
+  },
+  {
+   "file": "03-capabilities-cost.md",
+   "quote": "Full dossier (~12,800 words, 12 photos)",
+   "problem": "The table row presents the dossier length and photo count as fact. The AGT-17 verifier note says '~12,800 words, 12 photos' was not confirmed and should be kept out of charts.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "AGT-17"
+   ],
+   "severity": "minor",
+   "replacement": "Full dossier (reportedly ~12,800 words, 12 photos; unconfirmed)",
+   "outcome": "applied"
+  },
+  {
+   "file": "04-retroactive.md",
+   "quote": "Real-time bidding exposes the average US person's activity and location about 747 times a day [COR-25]",
+   "problem": "COR-25 has status 'estimate': an ICCL figure from May 2022. The verifier note says it is 2022 vintage, derived from industry data, and 'should not be presented as current'. The prose states it in the present tense as an observed fact.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "COR-25"
+   ],
+   "severity": "material",
+   "replacement": "An ICCL estimate from 2022 put the average US person's exposure of activity and location via real-time bidding at about 747 times a day [COR-25]",
+   "outcome": "applied"
+  },
+  {
+   "file": "04-retroactive.md",
+   "quote": "Rising hard-drive prices, up about 46% since late 2025 [FOR-23]",
+   "problem": "FOR-23 has status 'estimate' (remediated). The note says +46% comes from a single vendor blog, other sources range from +24% to +46%, and one says prices fell. The prose states +46% as an established fact.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "FOR-23"
+   ],
+   "severity": "minor",
+   "replacement": "Rising hard-drive prices, up by as much as 46% since late 2025 on one vendor's estimate [FOR-23]",
+   "outcome": "applied"
+  },
+  {
+   "file": "04-retroactive.md",
+   "quote": "the best speech recognisers average about 5.3% word error [MMA-38]",
+   "problem": "MMA-38 confirms 5.63% (2025). The 5.33% figure comes from a third-party summary of the Oct 2026 snapshot that the verifier could not verify. Chapter 3 correctly gives 5.3–5.6%, so the bare 5.3% here relies only on the unverified figure.",
+   "category": "misstated_number",
+   "claim_ids": [
+    "MMA-38"
+   ],
+   "severity": "minor",
+   "replacement": "the best speech recognisers average about 5.3–5.6% word error [MMA-38]",
+   "outcome": "applied"
+  },
+  {
+   "file": "04-retroactive.md",
+   "quote": "and agent time horizons double about every 3.6 months [AGT-25]",
+   "problem": "AGT-25 has status 'estimate': METR's Q4 2026 trend estimate with a wide 95% CI of 2.08–4.94 months. Here it is stated as an observed regularity. Chapter 3 correctly frames it as an estimate.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "AGT-25"
+   ],
+   "severity": "minor",
+   "replacement": "and METR estimates that agent time horizons double about every 3.6 months [AGT-25]",
+   "outcome": "applied"
+  },
+  {
+   "file": "05-economics.md",
+   "quote": "since 2020 the main US growth vector has been procurement rather than in-house capability",
+   "problem": "GOV-38 (status corrected) contrasts procurement and inter-agency data pooling with new statutory collection authority, not with in-house capability. The prose changes what the claim is contrasted with and leaves out data pooling.",
+   "category": "misstated_number",
+   "claim_ids": [
+    "GOV-38"
+   ],
+   "severity": "minor",
+   "replacement": "since 2020 the main US growth vector has been procurement and inter-agency data pooling rather than new statutory collection authority",
+   "outcome": "applied"
+  },
+  {
+   "file": "05-economics.md",
+   "quote": "The collection rate is therefore **0%**",
+   "problem": "GAP-45's 'paid none' finding is press reporting, not confirmed by a regulator. GAP-47 also notes that 'no cash reported collected' is an absence of evidence, not confirmed non-payment. The prose gives the 0% as an established collection rate.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "GAP-45",
+    "GAP-47"
+   ],
+   "severity": "minor",
+   "replacement": "The reported collection rate is therefore **0%**",
+   "outcome": "applied"
+  },
+  {
+   "file": "05-economics.md",
+   "quote": "A CBP Clearview deal priced",
+   "problem": "GOV-17 (corrected) describes a contract CBP planned in early 2026, not one that was concluded.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "GOV-17"
+   ],
+   "severity": "minor",
+   "replacement": "A planned CBP Clearview deal priced",
+   "outcome": "applied"
+  },
+  {
+   "file": "05-economics.md",
+   "quote": "about 1.4–1.5% of the state's population",
+   "problem": "The sentence is about the figure of more than 550,000 sign-ups by October 2026. FOR-16's verifier note gives 550k as 1.40% of the population. The 1.5% upper end comes from the mid-December figure of more than 600,000, which is 'reportedly' and unconfirmed.",
+   "category": "misstated_number",
+   "claim_ids": [
+    "FOR-16",
+    "COR-20"
+   ],
+   "severity": "minor",
+   "replacement": "about 1.4% of the state's population",
+   "outcome": "applied"
+  },
+  {
+   "file": "05-economics.md",
+   "quote": "At 0.1% prevalence about 91% of flags are false",
+   "problem": "AGT-38 is an analytical_inference: a worked example that assumes a classifier with 95% sensitivity and a 1% false-positive rate. The table's Evidence column gives it as a general empirical finding without those assumptions. The arithmetic checks: PPV 8.7%, so about 91% of flags are false.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "AGT-38"
+   ],
+   "severity": "minor",
+   "replacement": "For an illustrative classifier (95% sensitivity, 1% false-positive rate), at 0.1% prevalence about 91% of flags are false",
+   "outcome": "applied"
+  },
+  {
+   "file": "06-sovereignty.md",
+   "quote": "Analysing a one-hour transcript now costs about",
+   "problem": "ECO-45 is an analytical_inference: a worked estimate built on unsourced assumptions (12k tokens, 1.5 analyst-hours). The sentence gives it as an observed cost. Section 6.7 correctly calls it the synthesis's 'own cost estimates'.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "ECO-45"
+   ],
+   "severity": "minor",
+   "replacement": "Analysing a one-hour transcript now costs an estimated",
+   "outcome": "applied"
+  },
+  {
+   "file": "06-sovereignty.md",
+   "quote": "as counter-evidence to it",
+   "problem": "FOR-13 says the Pew data 'do not by themselves show resignation' and that the drop may reflect a wording change or modestly higher perceived control. That makes the data inconclusive, not counter-evidence to resignation.",
+   "category": "unsupported_claim",
+   "claim_ids": [
+    "FOR-13",
+    "SOV-06",
+    "SOV-30"
+   ],
+   "severity": "minor",
+   "replacement": "as not evidence of it, since the drop may reflect a question-wording change",
+   "outcome": "applied"
+  },
+  {
+   "file": "06-sovereignty.md",
+   "quote": "a viral lip-reading claim that failed blind tests",
+   "problem": "MMA-05 records a single informal blind test (one speaker, 15 of 184 words). It was run on the tester's own footage, not on the viral clip. 'Failed blind tests' (plural) overstates the evidence.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "MMA-04",
+    "MMA-05"
+   ],
+   "severity": "minor",
+   "replacement": "a viral lip-reading claim that did poorly in a single informal blind test",
+   "outcome": "applied"
+  },
+  {
+   "file": "09-governance.md",
+   "quote": "The main growth channel for US government surveillance is procurement of commercial data, face search and analytics, not new statute [GOV-38]",
+   "problem": "GOV-38 is an analytical_inference with verification 'corrected'. The corrected claim says procurement grew 'more than new statutory collection authority' and names RISAA 2024's expanded ECSP definition as a partial exception. The prose follows the original_claim ('not new statutory collection authority') and states it as fact.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "GOV-38"
+   ],
+   "severity": "material",
+   "replacement": "By our inference, the main growth channel for US government surveillance is procurement of commercial data, face search and analytics more than new statute, with RISAA 2024's broader provider definition a partial exception [GOV-38]",
+   "outcome": "applied"
+  },
+  {
+   "file": "09-governance.md",
+   "quote": "A 2026 study re-identified anonymised interview transcripts for under USD 0.50 each by splitting the task into benign-looking steps [REG-36]",
+   "problem": "REG-36 (experimental_demo, a small-n preprint) linked 6 of 24 flagged transcripts (25%) at under USD 0.50 per attempt. The prose suggests transcripts in general were re-identified at that cost each, which overstates a 25% success rate on a small flagged subset.",
+   "category": "misstated_number",
+   "claim_ids": [
+    "REG-36"
+   ],
+   "severity": "minor",
+   "replacement": "A small 2026 preprint linked 6 of 24 flagged anonymised interview transcripts to their authors at under USD 0.50 per attempt by splitting the task into benign-looking steps [REG-36]",
+   "outcome": "applied"
+  },
+  {
+   "file": "09-governance.md",
+   "quote": "OpenAI's GPT-6.3 Astra scored 79.2% on personal-data video safety, down 3.2 points from its predecessor [MMA-03]",
+   "problem": "MMA-03 was corrected because the figure rests only on secondary reporting of the system card, which was not read; 'confirmed_fact' was judged too strong. The comparison is with Advanced Voice Mode's 82.4%. The prose states the figure as observed fact with no attribution.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "MMA-03"
+   ],
+   "severity": "minor",
+   "replacement": "According to secondary reporting of its system card, OpenAI's GPT-6.3 Astra scored 79.2% on personal-data video safety, down 3.2 points from Advanced Voice Mode [MMA-03]",
+   "outcome": "applied"
+  },
+  {
+   "file": "09-governance.md",
+   "quote": "Limits on government surveillance are the weakest dimension everywhere",
+   "problem": "This contradicts the chapter's own Table 9.1. US federal scores GOV 1 but DSR 0 and AI 0, so GOV is not its weakest dimension. In several other rows GOV ties with other dimensions. Only China has GOV as its unique minimum.",
+   "category": "internal_inconsistency",
+   "claim_ids": [],
+   "severity": "minor",
+   "replacement": "Limits on government surveillance are at or near the bottom everywhere",
+   "outcome": "applied"
+  },
+  {
+   "file": "09-governance.md",
+   "quote": "government surveillance is the least-governed dimension everywhere",
+   "problem": "Same inconsistency with Table 9.1: for US federal, DSR and AI (both 0) score below GOV (1).",
+   "category": "internal_inconsistency",
+   "claim_ids": [],
+   "severity": "minor",
+   "replacement": "government surveillance is among the least-governed dimensions everywhere",
+   "outcome": "applied"
+  },
+  {
+   "file": "08-privacy-tech.md",
+   "quote": "In June 2026 Apple announced a third-generation family of five models, two on-device,",
+   "problem": "PET-37 is unverifiable. The verifier confirmed the AFM 3 event but writes that 'the five-model family composition were not seen'. The prose gives the five-model, two-on-device composition as part of the confirmed event and hedges only the 20B size.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "PET-37"
+   ],
+   "severity": "minor",
+   "replacement": "In June 2026 Apple announced a third-generation model family, reported as five models with two on-device,",
+   "outcome": "applied"
+  },
+  {
+   "file": "08-privacy-tech.md",
+   "quote": "General computation remains roughly 10^3–10^6 times slower than plaintext",
+   "problem": "PET-18 is an analytical_inference. The verifier calls the range a commonly cited span with no source. The prose states it as an observed fact.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "PET-18"
+   ],
+   "severity": "minor",
+   "replacement": "General computation remains, on commonly cited estimates, roughly 10^3–10^6 times slower than plaintext",
+   "outcome": "applied"
+  },
+  {
+   "file": "08-privacy-tech.md",
+   "quote": "and layer 7 is technical given the choice of ε",
+   "problem": "Layer 7 covers both DP and federated learning. Table 8.1 (and the synthesis) rates 'Federated learning with DP' as Hybrid; only DP is 'Technical given ε'. The summary therefore contradicts the chapter's own table.",
+   "category": "internal_inconsistency",
+   "claim_ids": [
+    "PET-22",
+    "PET-23"
+   ],
+   "severity": "minor",
+   "replacement": "and layer 7 is technical given the choice of ε for DP but hybrid for federated learning",
+   "outcome": "applied"
+  },
+  {
+   "file": "11-adversarial.md",
+   "quote": "in the one documented AI-run espionage operation",
+   "problem": "AGT-30 has ledger status 'disputed' and was corrected. The '80–90% AI-executed' framing is Anthropic's own statement, and outside researchers questioned it because no IOCs were published. Calling it 'documented' and 'AI-run' presents a disputed attribution as established.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "AGT-30"
+   ],
+   "severity": "minor",
+   "replacement": "in the one reported (and disputed) AI-orchestrated espionage operation",
+   "outcome": "applied"
+  },
+  {
+   "file": "10-scenarios.md",
+   "quote": "China's 5–20% Expansion range for 2040 comes only from the ignorance prior",
+   "problem": "China's driver overrides in scenarios.json still give Expansion 5–10 points on D1, D2, D5, D6 and D7. Of the 2040 central of 9.5%, about 7.5 points come from the prior (0.30×25) and about 2 points from the driver pool (0.60×~3.25). So 'only' overstates the prior's role.",
+   "category": "internal_inconsistency",
+   "claim_ids": [],
+   "severity": "minor",
+   "replacement": "China's 5–20% Expansion range for 2040 comes mainly from the ignorance prior",
+   "outcome": "applied"
+  },
+  {
+   "file": "10-scenarios.md",
+   "quote": "Analysis compute ~80–600x cheaper by 2030 [FOR-39]",
+   "problem": "The cited ledger forecast FOR-39 gives ~500x to ~29,000x by 2030, based on 4.7–13x a year. The ~80–600x figure comes from the report's own 3–5x planning range (3^4=81, 5^4=625), not from FOR-39. As written, the number does not match the cited claim.",
+   "category": "wrong_citation",
+   "claim_ids": [
+    "FOR-39"
+   ],
+   "severity": "minor",
+   "replacement": "Analysis compute ~80–600x cheaper by 2030 on the 3–5x planning range (FOR-39's 4.7–13x a year gives ~500–29,000x) [FOR-39]",
+   "outcome": "applied"
+  },
+  {
+   "file": "11-adversarial.md",
+   "quote": "The collapse in interpretation cost is measured [ECO-44; ECO-28; AGT-17]",
+   "problem": "ECO-44 is an 'analytical_inference' (a worked estimate from list prices, corrected to 70–700x), and ECO-28 is an 'estimate'. Calling the whole collapse 'measured' presents an inference as an observation.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "ECO-44",
+    "ECO-28",
+    "AGT-17"
+   ],
+   "severity": "minor",
+   "replacement": "The collapse in interpretation cost is measured or estimated from list prices [ECO-44; ECO-28; AGT-17]",
+   "outcome": "applied"
+  },
+  {
+   "file": "11-adversarial.md",
+   "quote": "real-time bidding at about 747 exposures per US person per day [COR-25]",
+   "problem": "COR-25 is an 'estimate' (ICCL, May 2022, derived from industry data). The verifier says it should not be presented as current. The prose states it in the present tense with no date or estimate label.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "COR-25"
+   ],
+   "severity": "minor",
+   "replacement": "real-time bidding at an estimated 747 exposures per US person per day in 2022 [COR-25]",
+   "outcome": "applied"
+  },
+  {
+   "file": "11-adversarial.md",
+   "quote": "was driven largely by open-weight models [ECO-13]",
+   "problem": "The corrected ECO-13 claim attributes the 84% fall to 'a shift to open-weight models and caching'. Dropping caching overstates the role of open weights in the deflationary argument.",
+   "category": "misstated_number",
+   "claim_ids": [
+    "ECO-13"
+   ],
+   "severity": "minor",
+   "replacement": "was driven largely by a shift to open-weight models and caching [ECO-13]",
+   "outcome": "applied"
+  },
+  {
+   "file": "11-adversarial.md",
+   "quote": "The largest measured AI productivity gain, 34% for novice customer-support agents [SOV-22]",
+   "problem": "SOV-22 supports a 34% gain for novices in one working paper (14% average). Nothing in the ledger shows it is the largest measured AI productivity gain, and the published QJE version (SOV-23) reports a different headline (15% average). The superlative is unsupported.",
+   "category": "unsupported_claim",
+   "claim_ids": [
+    "SOV-22",
+    "SOV-23"
+   ],
+   "severity": "minor",
+   "replacement": "A large measured AI productivity gain, 34% for novice customer-support agents in the working-paper version [SOV-22]",
+   "outcome": "applied"
+  },
+  {
+   "file": "10-scenarios.md",
+   "quote": "where Dominance leads by 0.9 points",
+   "problem": "The 2040 cell of the adjacent Table 10.2 row 'Escalatory re-reading, original parameters' is 20.5 / 39.9 / 39.6, where Uneven leads by 0.3. The 0.9-point Dominance lead (40.4 vs 39.5, per R3 adjudication) belongs to a different variant that is not in the table: R2's re-reading applied to the original drivers and parameters. As written, the sentence appears to contradict the table.",
+   "category": "internal_inconsistency",
+   "claim_ids": [],
+   "severity": "minor",
+   "replacement": "where Dominance leads by 0.9 points (40.4 vs 39.5; this variant is not shown in Table 10.2, whose 'original parameters' row keeps the revised drivers and is a near-tie)",
+   "outcome": "applied"
+  },
+  {
+   "file": "10-scenarios.md",
+   "quote": "against a 2026 record of zero [GAP-44; GAP-45]",
+   "problem": "GAP-45 is press reporting (Solomon, April 2025) that Clearview had paid none of its EU fines. Its ledger value is '0 EUR collected (reported)'. Presenting a confirmed 2026 record of zero overstates the source. Table 10.7 in the same chapter correctly says 'none reported collected'.",
+   "category": "overstated_status",
+   "claim_ids": [
+    "GAP-44",
+    "GAP-45"
+   ],
+   "severity": "minor",
+   "replacement": "against a reported record of zero [GAP-44; GAP-45]",
+   "outcome": "applied"
+  },
+  {
+   "file": "report/chapters/02-history.md",
+   "quote": "Figure 3 sets out the principal milestones",
+   "problem": "Wrong figure cross-reference. The milestones timeline placed immediately after this sentence is Fig. 1 ('Surveillance and privacy milestones, 1989–2026', fig01_surveillance_timeline.png). Fig. 3 is the collection-to-interpretation pipeline diagram later in the chapter.",
+   "category": "wrong_citation",
+   "severity": "minor",
+   "replacement": "Figure 1 sets out the principal milestones",
+   "claim_ids": [],
+   "outcome": "duplicate_of_earlier_finding"
+  },
+  {
+   "file": "report/chapters/02-history.md",
+   "quote": "Figure 6 brings together the state and commercial series",
+   "problem": "Wrong figure cross-reference. The state and commercial series (Section 702 targets, AI-surveillance countries, US internet ad revenue, broker registries) appear in Fig. 2 (fig02_institutional_scale.png), placed directly after this sentence. Fig. 6 is the capability-evidence chart in Chapter 3.",
+   "category": "wrong_citation",
+   "severity": "minor",
+   "replacement": "Figure 2 brings together the state and commercial series",
+   "claim_ids": [],
+   "outcome": "duplicate_of_earlier_finding"
+  },
+  {
+   "file": "report/chapters/02-history.md",
+   "quote": "Figure 1 sets them against the stages of the surveillance pipeline",
+   "problem": "Wrong figure cross-reference. The pipeline-stages diagram that follows is Fig. 3 ('From mass data collection to mass data interpretation', fig03_collection_to_interpretation.png). Fig. 1 is the milestones timeline.",
+   "category": "wrong_citation",
+   "severity": "minor",
+   "replacement": "Figure 3 sets them against the stages of the surveillance pipeline",
+   "claim_ids": [],
+   "outcome": "duplicate_of_earlier_finding"
+  },
+  {
+   "file": "report/chapters/07-power.md",
+   "quote": "Figure 15 shows the consequence.",
+   "problem": "Wrong figure cross-reference. The empowerment-versus-control actor plot this paragraph describes is Fig. 12 (fig12_empowerment_vs_control.png), placed directly after it. Fig. 15 is the governance comparison chart in Chapter 9.",
+   "category": "wrong_citation",
+   "severity": "minor",
+   "replacement": "Figure 12 shows the consequence.",
+   "claim_ids": [],
+   "outcome": "duplicate_of_earlier_finding"
+  }
+ ]
+}

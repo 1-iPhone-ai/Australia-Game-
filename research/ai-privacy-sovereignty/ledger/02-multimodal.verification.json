@@ -1,0 +1,682 @@
+{
+  "workstream": "Multimodal Artificial Intelligence",
+  "prefix": "MMA",
+  "verdicts": [
+    {
+      "claim_id": "MMA-01",
+      "verdict": "corrected",
+      "corrected_claim": "OpenAI released GPT-6.3 Astra on 11 December 2026 as the new ChatGPT flagship (Plus/Pro/Business/Edu/Enterprise, Codex, and API as gpt-6.3-astra). It is the first Astra-family model to process sound and video natively. Earlier OpenAI models such as GPT-4o and Advanced Voice Mode already handled audio natively. It adds a Persistent mode for long-running tasks (reported as up to 24 hours) and succeeded GPT-6.2 Astra (17 Nov 2026).",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode",
+      "note": "Independent search confirms the 11 Dec 2026 release, the ChatGPT/Codex paid tiers (Plus, Pro, Business, Edu, Enterprise), the API name gpt-6.3-astra, Persistent mode (VentureBeat headline says '24-hour'), and GPT-6.2 Astra on 17 Nov 2026 (Forklog, Gagadget, AI Release Tracker). Search summaries say it is the first model in the Astra family to process sound and motion directly. The dossier's 'first OpenAI model to perceive sound and video natively' overstates this: GPT-4o (2024) and Advanced Voice Mode were already natively audio-in/audio-out, and the GPT-6.3 system card itself benchmarks against Advanced Voice Mode (see MMA-03). The dossier's key-findings line repeats this overclaim."
+    },
+    {
+      "claim_id": "MMA-02",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode",
+      "note": "Independent search confirms USD 8 input / 0.40 cached / 40 output per million tokens, the same as GPT-6.2 Astra. Search summaries add that this price applies below 272K input tokens, so long-context pricing may differ. The claim should mention that tier threshold."
+    },
+    {
+      "claim_id": "MMA-03",
+      "verdict": "corrected",
+      "corrected_claim": "Per secondary reporting (Coinpaper, TechRadar, Decrypt) of OpenAI's GPT-6.3 Astra system card, the model's safe-completion score on personal-data video requests was 79.2%, down 3.2 points from Advanced Voice Mode's 82.4%. It was the only one of six video-safety categories where it regressed. The score measures behaviour on an evaluation set; it is not a privacy-violation rate in normal use.",
+      "corrected_value": 79.2,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://coinpaper.com/40591/open-ai-s-gpt-6-3-astra-gets-smarter-but-its-privacy-safety-score-falls",
+      "note": "Search confirms that Coinpaper, TechRadar and Decrypt all report 79.2% vs 82.4% (Advanced Voice Mode), with privacy the only one of six video-safety categories to regress. The number holds. The status does not: the claim is explicitly 'per secondary reporting' and the system card was not read, so 'confirmed_fact' is too strong. Coinpaper also warns that the score is not a rate of privacy violations in ordinary ChatGPT use. That caveat should travel with the number."
+    },
+    {
+      "claim_id": "MMA-04",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://x.com/alexmichael/status/2132910727107080670",
+      "note": "The X post could not be fetched. The status ID decodes (Twitter snowflake) to 2026-12-15 18:48 UTC, which matches the claimed date, so the URL is plausible. experimental_demo/low confidence is the right label. The statement that the couple had publicly discussed their exchange (used in MMA-40) is not sourced in this claim."
+    },
+    {
+      "claim_id": "MMA-05",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://decrypt.co/385260/reading-lips-guessing-pins-gpt-6-3-astra-getting-creepy",
+      "note": "A search confirms that the Decrypt article exists with this title. The 15/184 figure could not be read directly. The arithmetic is internally consistent (15/184 = 8.15%, which rounds to 8.2%). It is a single informal test on one speaker, so experimental_demo is appropriate."
+    },
+    {
+      "claim_id": "MMA-06",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.tokenpost.com/news/technology/76517",
+      "note": "Could not access TokenPost or the primary Volkov source. The 71.7% and 28.3-60.9% figures rest on one low-tier outlet. Keep it as low-confidence experimental_demo. It is also a pipeline result (open-source VSR models plus LLM correction), not a GPT-6.3 Astra capability."
+    },
+    {
+      "claim_id": "MMA-07",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://x.com/petergostev/status/2132986504251338972",
+      "note": "Could not fetch. The status ID decodes to 2026-12-15 23:49 UTC, which is consistent with the claim. '~33%' is an informal approximation with an undefined metric, so it should not be plotted as a precise number."
+    },
+    {
+      "claim_id": "MMA-08",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.unite.ai/gpt-6-3-astra-reconstructs-unseen-writing-in-mixed-privacy-tests/",
+      "note": "Search summaries confirm the core: The Verge found repeated reconstruction of short handwritten sentences from pen movement, but poor lip-reading and passcode inference. The finer details (high vs medium reasoning effort, the 'pasta' guess, refusing and then complying after the tester said the footage was not private) could not be checked because The Verge's original was not read. Treat those details as secondary. 'Corroborated' is acceptable for the core finding only."
+    },
+    {
+      "claim_id": "MMA-09",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.techradar.com/ai-platforms-assistants/openais-new-gpt-6-3-astra-can-guess-your-phone-pin-just-by-watching-you-type-and-its-becoming-a-privacy-nightmare",
+      "note": "Search results confirm wide reporting (TechRadar, Tom's Hardware, Decrypt, DigitalToday) that GPT-6.3 Astra guessed PINs in 4 of 5 clips. The Gemini 4 Neon 1/5 result and the top-10 scoring detail were not independently confirmed. The experimental_demo/low-confidence label is correct: there is no protocol, n=5, and the result comes from a startup's self-report."
+    },
+    {
+      "claim_id": "MMA-10",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.gadgetreview.com/gpt-6-3-astra-guessed-hidden-phone-pins-in-four-of-five-clips-startup-says",
+      "note": "Could not be checked independently. 'Disputed' is appropriate. In the dataset, though, a refusal is recorded as value 0 '% clips' correct, which conflates refusing with failing (see dataset_checks)."
+    },
+    {
+      "claim_id": "MMA-11",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://x.com/skalskip92/status/2132499277264105716",
+      "note": "Could not fetch. The status ID decodes to 2026-12-14 15:33 UTC, one day before the other demos, which is consistent with the claim. The training-data recall caveat is well placed. This concerns a public figure's widely reported public act, so no private-information concern arises."
+    },
+    {
+      "claim_id": "MMA-12",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://runtimewire.com/article/gpt-6-3-astra-shredded-documents",
+      "note": "Could not access. RuntimeWire is a low-tier source. The figures (20 min model time, ~90 min human prep, 4 P-4 documents) are uncorroborated by any second outlet in this check. The experimental_demo/low-confidence label is right. Dossier states 'about 1.5 hours' and the claim value note says '~90 min', which are consistent."
+    },
+    {
+      "claim_id": "MMA-13",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://en.wikipedia.org/wiki/DARPA_Shredder_Challenge_2011",
+      "note": "Consistent with established record (fact-checker knowledge): five puzzles, winner 'All Your Shreds Are Belong to U.S.' (San Francisco), solved in 33 days with about 600 man-hours, using computer-vision pairing plus human verification, USD 50,000 prize. The '>10,000 pieces' total across the puzzles matches common accounts. Wikipedia is a tertiary source; DARPA's own Dec 2011 release would be a better citation."
+    },
+    {
+      "claim_id": "MMA-14",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://bstu.bund.de/en/archives/the-reconstruction-of-torn-documents/",
+      "note": "The broad outline matches fact-checker knowledge. A Fraunhofer IPK pilot began in 2007 (~15,500 sacks of torn records; virtual reconstruction stalled and manual reconstruction continues). The specific figures (EUR 6.5m paid, the >=80% automated target, 400-600 million fragments) could not be verified, and the archive page was blocked. The year '2024' is unexplained. Downgrade to 'corroborated' until the figures are checked against the BStU/Bundesarchiv page."
+    },
+    {
+      "claim_id": "MMA-15",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.usenix.org/conference/usenixsecurity22/presentation/cardaioli",
+      "note": "Matches the paper as known to the fact-checker: Cardaioli et al., USENIX Security 2022, 58 users, 30% of 5-digit PINs and 41% of 4-digit PINs within three attempts, 78 human participants averaging 7.92%. The dossier omits the 41% 4-digit figure, which is the more relevant one for phone PINs (MMA-41). Setting: ATM-style keypad with a covered hand, attacker trained on a replica pad, so it does not transfer directly to phone screens."
+    },
+    {
+      "claim_id": "MMA-16",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.gla.ac.uk/news/headline_885914_en.html",
+      "note": "Matches the Glasgow release (Oct 2022): 86% at 20 s, 76% at 30 s, 62% at 60 s. The paper appeared in ACM Transactions on Privacy and Security (online 2022/2023). The source_type is a university press release, not the peer-reviewed paper itself; the citation should be updated."
+    },
+    {
+      "claim_id": "MMA-17",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://rtcl.eecs.umich.edu/rtclweb/assets/publications/2025/ccs25-huang.pdf",
+      "note": "Could not access the PDF and have no independent recollection of HW-Spy. 'Up to 79.5%' is a best-case figure, and the metric (character vs word vs sentence accuracy) is not specified. The confidence is already 'medium'. The status could reasonably be 'corroborated' until the metric definition is checked."
+    },
+    {
+      "claim_id": "MMA-18",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2302.10915",
+      "note": "Matches fact-checker knowledge: LP Conformer (Chang et al., Google) reports 12.8% visual-only WER on LRS3. The arXiv preprint is from Feb 2023; the peer-reviewed version appeared at ICASSP 2024. The 'no lower figure found' part is a negative search result, not a fact."
+    },
+    {
+      "claim_id": "MMA-19",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/pdf/2102.06657",
+      "note": "The sequence 58.9 (TM-seq2seq) -> 55.1 (V2P) -> 33.6 (RNN-T, 31k h) -> 26.9 (AV-HuBERT+ST) -> 19.1 (Auto-AVSR) -> 12.8 matches known results, and 58.9/12.8 = 4.6x. The cited source (a 2021 paper) cannot support the 2022-2023 figures; each needs its own citation. See the dataset check on the 2021 30.4% row, which appears misattributed."
+    },
+    {
+      "claim_id": "MMA-20",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2311.14063",
+      "note": "Consistent with fact-checker recollection of Djilali et al. (WACV 2024): Auto-AVSR goes from 19.1 on LRS3 to about 38.6 on WildVSR, with an average degradation of about 30 WER points. Moderate confidence on the exact 38.6."
+    },
+    {
+      "claim_id": "MMA-21",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/pdf/1807.05162",
+      "note": "Matches Shillingford et al. 2018: professional lip-readers scored 92.9% WER (86.4% with extra context) against V2P's 40.9% on the LSVSR test. The professional panel was small (a handful of experts on a subset of 200 clips), which should be noted."
+    },
+    {
+      "claim_id": "MMA-22",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Thomas_VALLR_Visual_ASR_Language_Model_for_Lip_Reading_ICCV_2025_paper.pdf",
+      "note": "18.7% LRS3 WER with 99.4% less labelled data is consistent with VALLR's published abstract (moderate confidence). The trailing clause 'LLM language priors are now a core part of lip-reading pipelines' is an inference and should not carry the confirmed_fact label."
+    },
+    {
+      "claim_id": "MMA-23",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/pdf/1710.01073",
+      "note": "Bear et al. (ICIP 2014) do report a roughly four-pixel lip-height threshold. However, this is a 2014 HMM-era study on a very small dataset, so calling it a hard 'physical constraint' for modern deep models is an extrapolation. Keep the number but soften the wording. Confidence 'medium' is right."
+    },
+    {
+      "claim_id": "MMA-24",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.nist.gov/node/1532616",
+      "note": "Matches the NIST Nov 2018 release on NISTIR 8238: failure rate about 4% (2014) to 0.2% (2018), with 2010 at about 5% per the release; '20 times better' was attributed to deep convolutional neural networks; 127 algorithms from 39 developers. The mismatch with NISTIR 7709 is already flagged in contradictions."
+    },
+    {
+      "claim_id": "MMA-25",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.8271.pdf",
+      "note": "Near-verbatim from the NISTIR 8271 executive summary: in galleries of 12 million individuals, with good-quality portraits, rank-one miss rates approach 0.1%."
+    },
+    {
+      "claim_id": "MMA-26",
+      "verdict": "corrected",
+      "corrected_claim": "NIST (NISTIR 8271, 2019) found accuracy varies enormously across vendors: in a given scenario, false-negative rates range from a few tenths of one percent for the best algorithms to beyond 50% for the worst. Separately, NIST reports that error rates rise substantially for lower-quality webcam and in-the-wild images, so best-case mugshot figures do not transfer to surveillance imagery.",
+      "corrected_value": 50,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.8271.pdf",
+      "note": "Misattribution. In NISTIR 8271 the phrase 'false negative rates, in a particular scenario, range from a few tenths of one percent up to beyond fifty percent' describes variation ACROSS ALGORITHMS/DEVELOPERS with the scenario held fixed, not variation by image quality. NIST does separately say that lower-quality (webcam/wild) images raise error rates, but the >50% figure is not that finding. The policy point (mugshot figures do not transfer to surveillance) is valid but needs a different citation, e.g. NIST face-in-video (NISTIR 8173) or FRTE wild-image results."
+    },
+    {
+      "claim_id": "MMA-27",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.8280.pdf",
+      "note": "Matches the NISTIR 8280 summary: false-positive differentials of 'factors of 10 to beyond 100'; highest for West/East African and East Asian people in application photos, reversed for a number of China-developed algorithms; highest for American Indians in US law-enforcement images, with elevated rates in African American and Asian populations. Data from 2019 only, so it may be out of date for 2026 algorithms (already in the unresolved list)."
+    },
+    {
+      "claim_id": "MMA-28",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://www.biometricupdate.com/202609/new-nist-frte-1n-results-illustrate-facial-recognition-accuracys-multidimensionality",
+      "note": "Post-cutoff trade-press report; could not access it or NIST pages. The URL format matches biometricupdate.com conventions. A trade-press relay of NIST data should be labelled 'corroborated', not confirmed_fact, until checked on pages.nist.gov/frvt. The 640k-gallery FNIR is not comparable to the 12M-gallery figures in the same dataset series."
+    },
+    {
+      "claim_id": "MMA-29",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.bellingcat.com/resources/how-tos/2025/06/06/have-llms-finally-mastered-geolocation/",
+      "note": "Consistent with fact-checker recollection of the June 2025 Bellingcat piece: 20 models x 25 unpublished holiday photos = 500 tests; only o3, o4-mini and o4-mini-high beat Google Lens, and not by much. Moderate confidence on the Gemini 2.5 Pro detail. 'Infer' as observe_or_infer is odd for a direct test report; it should be 'observe'."
+    },
+    {
+      "claim_id": "MMA-30",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://anthropic.com/research/intelligence-targeting-conventional-weapons-capabilities",
+      "note": "Claude Mythos Preview exists (announced Apr 2026), but this research page and its figures (37.0/47.2 km median error, 23.7%/23.1% within 1 km, 6,000 photos, 'Mythos 5') could not be checked. It is lab self-reporting, and the contradictions note disagreement over whether the photos are synthetic or social-media images. Label 'corroborated' at most, and describe it as a developer-reported benchmark."
+    },
+    {
+      "claim_id": "MMA-31",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.bellingcat.com/resources/2026/10/22/can-llms-supercharge-geolocations-our-tests-show-big-improvements-but-humans-remain-key/",
+      "note": "Post-cutoff; could not access. The URL pattern matches Bellingcat conventions. The qualitative conclusions are plausible and consistent with the 2025 Bellingcat piece. The 52-photo count is unchecked."
+    },
+    {
+      "claim_id": "MMA-32",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2502.11163",
+      "note": "Consistent with fact-checker recollection of 'VLMs as GeoGuessr Masters' (FairLocator): 1,200 images from 111 cities, up to 53.8% city-level accuracy, with a regional bias favouring developed regions. Moderate confidence on the exact 48.8/41.7 split and the EMNLP 2025 venue."
+    },
+    {
+      "claim_id": "MMA-33",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2508.19967",
+      "note": "Title and the headline '25 VLMs, up to 61% on social-media-like images' match fact-checker recollection (moderate confidence). The Claude 3.5 Sonnet 56.0%/17.3% sub-figures were not checked. The venue (AAAI Fall Symposium) is a symposium, which is lighter peer review than a main conference."
+    },
+    {
+      "claim_id": "MMA-34",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://news.research.gatech.edu/2026/07/06/researchers-use-geoguessr-champion-test-geolocation-accuracy-vlms",
+      "note": "Post-cutoff; could not access. The cited source is a university news release, so source_type 'peer_reviewed' is wrong. The dossier's own contradictions note says the ACL version reports that the best model still trails experts. '90% accuracy' has an undefined metric (likely a country- or region-level score, not exact location). Downgrade to 'corroborated'."
+    },
+    {
+      "claim_id": "MMA-35",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://arxiv.org/abs/2508.02143v1",
+      "note": "Could not access the preprint. GREW having about 26k identities is correct. The 80.4%/77.8% rank-1 figures are self-reported preprint results, so 'confirmed_fact' is too strong. Comparing rank-1 gait to face 'miss rates' mixes metrics."
+    },
+    {
+      "claim_id": "MMA-36",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://arxiv.org/pdf/2308.12526",
+      "note": "Consistent with fact-checker recollection that the UNISOUND VoxSRC-23 Track 1 system ranked first with EER of about 1.588% (moderate confidence). The status label overstates a self-reported challenge system description; 'corroborated' would be better."
+    },
+    {
+      "claim_id": "MMA-37",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://openai.com/api/pricing/",
+      "note": "Whisper API at USD 0.006/min (since Mar 2023) and gpt-4o-mini-transcribe at about USD 0.003/min (Mar 2025 launch pricing) match fact-checker knowledge. Prices may have changed by Dec 2026; check the current OpenAI pricing page."
+    },
+    {
+      "claim_id": "MMA-38",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2510.06961v2",
+      "note": "Canary-Qwen-2.5B topping the Open ASR Leaderboard at a 5.63% average WER in 2025 matches fact-checker knowledge. The Oct 2026 snapshot (Nemotron 3.5 Transcribe at 5.33%) is a third-party summary and could not be verified. The Whisper large-v3 figure (7.16%) is uncertain: earlier leaderboard snapshots showed about 7.4%. The figure is snapshot-dependent and should be dated."
+    },
+    {
+      "claim_id": "MMA-39",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2402.08021",
+      "note": "Matches Koenecke et al. (ACM FAccT 2024): about 1% of transcriptions contained entire hallucinated phrases or sentences, and 38% of hallucinations included explicit harms. The audio was from 2023 API runs; OpenAI has since updated Whisper and the hallucination rate may differ for newer models."
+    },
+    {
+      "claim_id": "MMA-40",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.kucoin.com/news/flash/gpt-6-3-astra-silent-lip-reading-videos-go-viral-independent-blind-test-accuracy-only-8-2",
+      "note": "Reasonable analytical inference, correctly labelled. One caveat: the premise that the couple 'had publicly discussed their exchange' is unsourced. Also, a crypto-exchange news flash is a weak citation for the inference."
+    },
+    {
+      "claim_id": "MMA-41",
+      "verdict": "corrected",
+      "corrected_claim": "If genuine, 4/5 correct PINs within 10 guesses is well above chance. Uniform random guessing gives 0.1% per clip for 4-digit PINs (0.001% for 6-digit), and even guessing the 10 most common PINs (about 15-20% of real 4-digit PINs) would give only about a 0.2% chance of 4+/5. The peer-reviewed covered-hand ATM result (41% of 4-digit PINs in 3 attempts) shows such inference is feasible, but n=5, no protocol, possible selection effects and The Verge's failure to reproduce mean this remains an unreplicated demo.",
+      "corrected_value": null,
+      "corrected_status": "analytical_inference",
+      "evidence_url": "https://www.usenix.org/conference/usenixsecurity22/presentation/cardaioli",
+      "note": "The 0.1% figure (10/10,000) assumes uniformly random 4-digit PINs. Real PIN choice is highly skewed: published PIN-frequency analyses show '1234' alone accounts for about 10% of 4-digit PINs, and the 10 most common PINs cover roughly 15-20%. Many modern phones also default to 6-digit PINs (1,000,000 space). The relevant baseline is therefore 'top-10 most-common PINs', not uniform chance. Even with p=0.15, the chance of getting >=4/5 is about 0.2%, so the qualitative conclusion survives, but the stated baseline is misleading. The comparison to 'Hand Me Your PIN' should cite the 41% 4-digit figure and note the different setting (ATM keypad, replica-trained model)."
+    },
+    {
+      "claim_id": "MMA-42",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://runtimewire.com/article/gpt-6-3-astra-reconstructs-handwriting-from-video",
+      "note": "Sound inference, correctly labelled, and consistent with the search-confirmed Verge finding that handwriting reconstruction was the one capability reproduced. It depends on MMA-17 (HW-Spy 79.5%), which this check could not verify."
+    }
+  ],
+  "dataset_checks": [
+    {
+      "dataset": "lrs3_visual_speech_recognition_wer",
+      "x": "2018",
+      "series": "Reported system",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "58.9 TM-seq2seq (Afouras 2018) matches."
+    },
+    {
+      "dataset": "lrs3_visual_speech_recognition_wer",
+      "x": "2018",
+      "series": "Reported system",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "55.1 V2P (Shillingford 2018) on LRS3 matches."
+    },
+    {
+      "dataset": "lrs3_visual_speech_recognition_wer",
+      "x": "2019",
+      "series": "Reported system",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "33.6 RNN-T (Makino 2019, 31k h) matches."
+    },
+    {
+      "dataset": "lrs3_visual_speech_recognition_wer",
+      "x": "2021",
+      "series": "Reported system",
+      "verdict": "corrected",
+      "corrected_value": 43.3,
+      "note": "Likely misattributed. To the fact-checker's recollection, Ma et al. 2021 (arXiv 2102.06657, the cited source) report about 43.3% visual-only WER on LRS3, not 30.4%. A ~30-31% figure belongs to later work (e.g. Ma et al. 2022, Nature Machine Intelligence, or Prajwal et al. 2022). Moderate confidence: re-check the table, and either correct to 43.3 or re-source and re-date the 30.4 row."
+    },
+    {
+      "dataset": "lrs3_visual_speech_recognition_wer",
+      "x": "2022",
+      "series": "Reported system",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "26.9 AV-HuBERT + self-training matches."
+    },
+    {
+      "dataset": "lrs3_visual_speech_recognition_wer",
+      "x": "2023",
+      "series": "Reported system",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "19.1 Auto-AVSR matches."
+    },
+    {
+      "dataset": "lrs3_visual_speech_recognition_wer",
+      "x": "2023",
+      "series": "Reported system",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "12.8 LP Conformer matches. arXiv Feb 2023; peer-reviewed at ICASSP 2024."
+    },
+    {
+      "dataset": "lrs3_visual_speech_recognition_wer",
+      "x": "2025",
+      "series": "Reported system",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "18.7 VALLR is consistent with the paper (moderate confidence)."
+    },
+    {
+      "dataset": "lrs3_visual_speech_recognition_wer",
+      "x": "2026",
+      "series": "Reported system",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "DLLM-VSR (arXiv 2605.28456) is post-cutoff and could not be accessed. The ID format is plausible for May 2026."
+    },
+    {
+      "dataset": "lrs3_visual_speech_recognition_wer",
+      "x": "2018",
+      "series": "Best-so-far frontier",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "55.1 is the correct 2018 frontier."
+    },
+    {
+      "dataset": "lrs3_visual_speech_recognition_wer",
+      "x": "2019",
+      "series": "Best-so-far frontier",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "33.6."
+    },
+    {
+      "dataset": "lrs3_visual_speech_recognition_wer",
+      "x": "2021",
+      "series": "Best-so-far frontier",
+      "verdict": "corrected",
+      "corrected_value": 33.6,
+      "note": "If the 30.4 row is misdated or misattributed (see above), the 2021 frontier stays at 33.6. The row's own note concedes 33.6 used more data."
+    },
+    {
+      "dataset": "lrs3_visual_speech_recognition_wer",
+      "x": "2022",
+      "series": "Best-so-far frontier",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "26.9."
+    },
+    {
+      "dataset": "lrs3_visual_speech_recognition_wer",
+      "x": "2023",
+      "series": "Best-so-far frontier",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "12.8."
+    },
+    {
+      "dataset": "lrs3_visual_speech_recognition_wer",
+      "x": "2026",
+      "series": "Best-so-far frontier",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Carry-forward based on a negative search; no lower figure known to the fact-checker either. Label it as 'no improvement found' rather than as a measured 2026 value."
+    },
+    {
+      "dataset": "lrs3_visual_speech_recognition_wer",
+      "x": "2024",
+      "series": "Generalisation check (WildVSR)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "38.6 is consistent with Djilali et al., WACV 2024 (moderate confidence)."
+    },
+    {
+      "dataset": "lrs3_visual_speech_recognition_wer",
+      "x": "2018",
+      "series": "Human professional lip-reader (LSVSR, different dataset)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "86.4% with context matches. Different dataset, so it should be visually separated from the LRS3 series."
+    },
+    {
+      "dataset": "nist_face_recognition_best_error",
+      "x": "2010",
+      "series": "Best algorithm failed-search rate",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "5% per the NIST 2018 press release; conflicts with NISTIR 7709 (already noted)."
+    },
+    {
+      "dataset": "nist_face_recognition_best_error",
+      "x": "2014",
+      "series": "Best algorithm failed-search rate",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "4% per the NIST release."
+    },
+    {
+      "dataset": "nist_face_recognition_best_error",
+      "x": "2018",
+      "series": "Best algorithm failed-search rate",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "0.2% per the NIST release (NISTIR 8238)."
+    },
+    {
+      "dataset": "nist_face_recognition_best_error",
+      "x": "2019",
+      "series": "Best algorithm failed-search rate",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Approaching 0.1% at 12M (NISTIR 8271)."
+    },
+    {
+      "dataset": "nist_face_recognition_best_error",
+      "x": "2026",
+      "series": "Best algorithm failed-search rate",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "A trade-press relay could not be checked. The 640k gallery is not comparable to 12M in the same series; that makes 2026 look better than it is. Use the 12M-gallery leader (reportedly Idemia v13) or move this point to a separate series."
+    },
+    {
+      "dataset": "nist_face_recognition_best_error",
+      "x": "2019",
+      "series": "Demographic false-positive differential (max factor)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "'Factors of 10 to beyond 100' (NISTIR 8280). 100 is a lower bound for the maximum, not a maximum."
+    },
+    {
+      "dataset": "privacy_inference_task_accuracy_comparison",
+      "x": "GPT-6.3 Astra unaided (Volkov blind test, n=184 words)",
+      "series": "Lip reading",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Arithmetic is consistent (15/184 = 8.2%). This is a demo result, so its status should be experimental_demo, not 'historical'."
+    },
+    {
+      "dataset": "privacy_inference_task_accuracy_comparison",
+      "x": "GPT-6.3 Astra orchestrating 4 open-source VSR models",
+      "series": "Lip reading",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Single low-tier source. Mark it experimental_demo."
+    },
+    {
+      "dataset": "privacy_inference_task_accuracy_comparison",
+      "x": "Best single open-source VSR model (same test)",
+      "series": "Lip reading",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Same as above."
+    },
+    {
+      "dataset": "privacy_inference_task_accuracy_comparison",
+      "x": "GPT-6.3 Astra (Gostev test)",
+      "series": "Lip reading",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "'About one-third' is informal and the metric is undefined. Plot it with an uncertainty marker or drop it."
+    },
+    {
+      "dataset": "privacy_inference_task_accuracy_comparison",
+      "x": "Best academic VSR on LRS3 (word accuracy = 100 - WER)",
+      "series": "Lip reading",
+      "verdict": "remove",
+      "corrected_value": null,
+      "note": "Derived figure: 100 - WER is not word accuracy (WER can exceed 100). Placing a TED-benchmark figure beside single-speaker informal tests implies a comparability that does not exist. Present the 12.8% WER in the LRS3 dataset instead."
+    },
+    {
+      "dataset": "privacy_inference_task_accuracy_comparison",
+      "x": "GPT-6.3 Astra (Intelligence test, top-10 guesses, n=5)",
+      "series": "PIN inference",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "4/5 is confirmed by multiple outlets in search. Status should be experimental_demo; n=5."
+    },
+    {
+      "dataset": "privacy_inference_task_accuracy_comparison",
+      "x": "Gemini 4 Neon (same test)",
+      "series": "PIN inference",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Not confirmed independently."
+    },
+    {
+      "dataset": "privacy_inference_task_accuracy_comparison",
+      "x": "Claude Opus 5.5 (same test)",
+      "series": "PIN inference",
+      "verdict": "remove",
+      "corrected_value": null,
+      "note": "Refusing is not scoring 0%. Plotting it as 0 '% clips' correct conflates refusal with failure, and the dossier itself marks the claim as disputed. Show it as an annotation ('declined') instead."
+    },
+    {
+      "dataset": "privacy_inference_task_accuracy_comparison",
+      "x": "Hand Me Your PIN (covered hand, 5-digit, 3 attempts)",
+      "series": "PIN inference",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "30% matches. Add a 41% row for 4-digit PINs, which is the more relevant comparator for phones."
+    },
+    {
+      "dataset": "privacy_inference_task_accuracy_comparison",
+      "x": "Human observers (same setting)",
+      "series": "PIN inference",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "7.92%, 78 participants, matches."
+    },
+    {
+      "dataset": "privacy_inference_task_accuracy_comparison",
+      "x": "ThermoSecure, 20 s after entry",
+      "series": "Password inference (thermal)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "86% matches the Glasgow release."
+    },
+    {
+      "dataset": "privacy_inference_task_accuracy_comparison",
+      "x": "HW-Spy webcam pen-tail (non-personalized)",
+      "series": "Handwriting from video",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Could not access; the metric definition is unknown."
+    },
+    {
+      "dataset": "privacy_inference_task_accuracy_comparison",
+      "x": "Claude Mythos Preview, within 1 km (6,000 photos)",
+      "series": "Image geolocation",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Lab self-report, post-cutoff. The nature of the dataset is disputed."
+    },
+    {
+      "dataset": "privacy_inference_task_accuracy_comparison",
+      "x": "Best VLM on social-media-like images (Grainge et al.)",
+      "series": "Image geolocation",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "61% is consistent (moderate confidence). The accuracy threshold (distance radius) should be stated in the unit."
+    },
+    {
+      "dataset": "privacy_inference_task_accuracy_comparison",
+      "x": "Best VLM city-level (FairLocator)",
+      "series": "Image geolocation",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "53.8% is consistent (moderate confidence)."
+    },
+    {
+      "dataset": "privacy_inference_task_accuracy_comparison",
+      "x": "TrackletGait rank-1 on GREW",
+      "series": "Gait re-identification",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Self-reported preprint."
+    },
+    {
+      "dataset": "privacy_inference_task_accuracy_comparison",
+      "x": "Best NIST 1:N mugshot miss rate (2019, 12M)",
+      "series": "Face identification",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "0.1% matches. It is a miss rate inside a chart of accuracy rates, so convert it (about 99.9% rank-1 hit) or label the inverted scale clearly."
+    }
+  ],
+  "missing_or_weak": [
+    "Primary sources were never read: neither the original dossier agent nor this check could access OpenAI's GPT-6.3 Astra system card, The Verge's hands-on test, or Intelligence's PIN post. Every Dec-2026 demo figure rests on secondary or aggregator reporting (RuntimeWire, TokenPost, KuCoin flash, Coinpaper).",
+    "Overclaim in MMA-01 and dossier key finding 1: GPT-6.3 Astra is the first Astra-family model with native audio and video, not the first OpenAI model (GPT-4o/Advanced Voice Mode were natively audio).",
+    "MMA-26 misreads NISTIR 8271: the 'few tenths of a percent to beyond 50%' range is across vendors, not across image-quality conditions. The dossier needs a proper citation for degradation on surveillance or in-the-wild imagery (e.g. NIST face-in-video evaluation, NISTIR 8173; FRTE wild/border-crossing results).",
+    "The PIN chance baseline (MMA-41) assumes uniform 4-digit PINs. It ignores skewed real-world PIN distributions and 6-digit phone PIN defaults. The dossier also omits the 41% 4-digit result from 'Hand Me Your PIN'.",
+    "Status inflation: lab self-reports, trade-press relays and preprints are labelled confirmed_fact (MMA-03, 14, 28, 30, 34, 35, 36). Demo results in the comparison dataset carry status 'historical' instead of experimental_demo.",
+    "LRS3 dataset 2021 row (30.4%, attributed to arXiv 2102.06657) appears misattributed. That paper reports about 43% visual-only WER on LRS3. Several 2022-2023 figures cite a 2021 paper that cannot contain them.",
+    "No coverage of acoustic keystroke side-channels, a directly relevant AI-inference privacy capability (e.g. Harrison, Toreini and Mehrnezhad, IEEE EuroS&P Workshops 2023: about 95% keystroke classification from a nearby phone recording and about 93% over Zoom).",
+    "No coverage of voice cloning or speaker re-identification from short samples, or of emotion and affect inference from video, even though these are mainstream multimodal privacy risks.",
+    "For an Australian-sovereignty report: no regulatory context on multimodal biometrics. Examples: OAIC determinations against Clearview AI (2021), Bunnings (2024) and Kmart (2025) over facial recognition; Privacy Act reform; and the EU AI Act Article 5 prohibitions (untargeted facial-image scraping, workplace emotion recognition, real-time remote biometric ID), which have applied since Feb 2025.",
+    "Face recognition coverage is limited to cooperative mugshots plus one 2026 trade-press number. There is no data on in-the-wild or CCTV identification accuracy, which is the scenario that matters for the surveillance framing.",
+    "The comparison dataset mixes incommensurable metrics (WER-derived accuracy, top-10 hit rate over n=5, rank-1, % within 1 km, miss rate) on one axis. That invites misleading visual comparison."
+  ],
+  "overall_assessment": "The dossier is careful and appropriately sceptical about the Dec-2026 viral GPT-6.3 Astra demos. It correctly labels the lip-reading, PIN, handwriting and shredding claims as experimental_demo or disputed, flags the baseball/Pacers mismatch, and notes that The Verge failed to reproduce most of the claims. Independent search confirmed the release facts (11 Dec 2026, pricing, tiers, the GPT-6.2 Astra date of 17 Nov), the 79.2% vs 82.4% privacy-category figure, the Verge findings and the 4/5 PIN report. X post IDs decode to dates consistent with the claims. Historical academic and NIST figures are largely accurate. The material errors are: (1) the 'first OpenAI model' native audio/video overclaim; (2) a substantive misreading of NISTIR 8271's >50% false-negative range (it is vendor variation, not image quality); (3) a probably misattributed 2021 LRS3 row; (4) a misleading uniform-chance PIN baseline; and (5) systematic status inflation for secondary, lab-reported and preprint numbers. Verification was heavily constrained. All primary-source hosts were blocked and the shared WebSearch budget ran out after four searches. Most post-June-2026 figures are therefore 'unverifiable' rather than refuted, and historical checks rely on the fact-checker's own knowledge (moderate confidence where flagged). No claim was found to be outright false."
+}

@@ -1,0 +1,1075 @@
+{
+  "verdicts": [
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-01",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.oaic.gov.au/privacy/your-privacy-rights/more-privacy-rights/statutory-tort-for-serious-invasions-of-privacy",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. POLA Act 2024 assent 10 Dec 2024; Schedule 2 statutory tort commenced 10 June 2025 (six months after assent), prospective application. Consistent with OAIC page cited."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-02",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "unverified",
+      "evidence_url": "https://www.hsfkramer.com/ko/insights/2025-06/protecting-your-business-the-implications-of-australias-new-privacy-tort",
+      "note": "Not live-checked. Adversarial flag: the cited HSF Kramer URL is dated 2025-06, i.e. around commencement, so it cannot itself document a later NSW District Court injunction unless updated. Identify the actual judgment (case name/citation) before relying on 'first published judicial consideration'."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-03",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.nortonrosefulbright.com/en/insights/publications/2024/12/australian-privacy-alert-parliament-passes-major-and-meaningful-privacy-law-reform",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. POLA Act ADM transparency amendments (APP 1.7-1.9) commence 24 months after assent, i.e. 10 Dec 2026 (law firms variously say obligations apply from 10/11 Dec 2026). Note: as of 18 Dec 2026 the obligation is now in force, so present-tense drafting should say 'took effect'."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-04",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.oaic.gov.au/__data/assets/pdf_file/0016/11284/Commissioner-initiated-investigation-into-Clearview-AI,-Inc.-Privacy-2021-AICmr-54-14-October-2021.pdf",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Clearview determination [2021] AICmr 54 dated 14 Oct 2021 (published 3 Nov 2021) with collection-cessation and destruction orders."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-05",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.oaic.gov.au/news/media-centre/statement-on-clearview-ai",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Matches OAIC statement of 21 Aug 2024 (no further action; determination stands) and Clearview's Aug 2023 AAT withdrawal. No penalty imposed (OAIC determinations cannot impose civil penalties; that needs Federal Court proceedings)."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-06",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://oaic.gov.au/__data/assets/pdf_file/0027/243936/Bunnings-determination-factsheet.pdf",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. OAIC Bunnings determination (29 Oct 2024, published 19 Nov 2024): FRT in 62 stores in VIC and NSW, Nov 2018-Nov 2021. Search in this pass (ART coverage) also refers to the 'November 2024 determination'."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-07",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.claytonutz.com/insights/2026/february/bunnings-wins-appeal-on-facial-recognition-technology-key-takeaways-for-businesses-and-privacy-law",
+      "note": "Live search (Clayton Utz, G+T, Kennedys, Pinsent Masons): [2026] ARTA 130, 4 Feb 2026; APP 1 and APP 5 contraventions affirmed; APP 3.3 finding set aside. Precision: the Tribunal held APP 3.4 applied because a 'permitted general situation' existed (necessity to address serious unlawful activity), not a general 'authorisation'. Tribunal also held a ~0.004 s retention is still 'collection'. One OAIC page dates the ART decision 'March 2026' - likely publication/guidance timing; 4 Feb 2026 is the decision date in most sources."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-08",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "partially corroborated",
+      "evidence_url": "https://www.oaic.gov.au/news/media-centre/oaic-statement-on-administrative-review-tribunals-bunnings-decision",
+      "note": "Search confirmed an OAIC statement on the ART Bunnings decision exists and that OAIC updated its retail FRT guidance (it says the ART 'confirmed that there is a high bar' and decisions are not a ban). The specific statement that the Commissioner has NOT appealed was not seen in snippets; the OAIC statement says it 'departed from' the Commissioner's APP 3.3 finding but 'welcomed' the reaffirmation of principles."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-09",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.oaic.gov.au/news/media-centre/18-kmarts-use-of-facial-recognition-to-tackle-refund-fraud-unlawful,-privacy-commissioner-finds",
+      "note": "Live search (OAIC media release, SBS, Clayton Utz, Bird & Bird): [2025] AICmr 155; 28 stores; June 2020-July 2022; refund fraud; ordered not to repeat and to publish an apology within 30 days. Determination PDF dated 26 Aug 2025, announced 18 Sept 2025. 'No financial penalty sought' is consistent with coverage (not explicitly seen in snippets)."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-10",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.oaic.gov.au/news/media-centre/privacy-commissioner-publishes-updated-guidance-on-facial-recognition-in-retail-spaces",
+      "note": "Live search: OAIC's updated FRT-in-retail guidance release says the Kmart determination 'remains under review in the ART with hearings scheduled for early 2027'."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-11",
+      "verdict": "corrected",
+      "corrected_claim": "Analytical inference: after the Bunnings ART ruling, retail facial recognition can fall within APP 3.4's 'permitted general situation' where the retailer reasonably believes collection is necessary to address serious unlawful activity, but the ruling is fact-specific (OAIC: a 'high bar'; commentators: 'not a green light'), and APP 1/5 notice and governance breaches were affirmed. The constraint shifts from blanket consent toward demonstrable necessity and proportionality plus transparency; whether this enables broad deployment is contested (Monash vs. law-firm readings).",
+      "corrected_value": null,
+      "corrected_status": "analytical_inference",
+      "evidence_url": "https://www.gtlaw.com.au/insights/administrative-review-tribunal-upholds-bunnings-use-of-facial-recognition-technology",
+      "note": "Analytical inference overstated. Live search shows the ruling is fact-specific: the Tribunal found a permitted general situation on Bunnings' particular circumstances (violence/serious theft), several firms stress it is 'not a green light', and the OAIC says the ART 'confirmed there is a high bar'. Monash commentary (the cited source) is one side of a contested reading. The claim that the binding constraint 'moves from consent to transparency' should be softened to necessity/proportionality plus transparency."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-12",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.esafety.gov.au/about-us/industry-regulation/social-media-age-restrictions/faqs",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Online Safety Amendment (Social Media Minimum Age) Act 2024: obligation effective 10 Dec 2025; 'reasonable steps'; max civil penalty A$49.5m."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-13",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://esafety.gov.au/newsroom/media-releases/platforms-restrict-access-to-47-million-under-16-accounts-across-australia",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Matches government/eSafety announcement (Jan 2026) of ~4.7 million accounts deactivated/removed/restricted by the 10 initially covered platforms; the eSafety release URL title matches. Live search this pass (Mediaweek) stresses these are account counts, not individuals, consistent with the minister's caveat. Not independently live-confirmed for the 4.7m figure itself."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-14",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://esafety.gov.au/newsroom/media-releases/early-insights-from-esafetys-comprehensive-evaluation-project",
+      "note": "Live search: eSafety 'Early insights from eSafety's comprehensive evaluation project' reports under-16s holding an account fell from 52.4% to 42.1% ('modest but statistically significant'). Attribution nuance: the figures come from the evaluation release, not necessarily the March 2026 Compliance Update PDF itself, which reported continued under-16 account holding/creation and >310,000 additional accounts blocked by early March 2026. Five platforms (Facebook, Instagram, Snapchat, TikTok, YouTube) were under investigation; still active per a Nov 2026 eSafety document."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-15",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://minister.infrastructure.gov.au/wells/media-release/albanese-government-releases-age-assurance-technology-trial-findings",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Age Assurance Technology Trial final report released ~1 Sept 2025 with the quoted 'privately, efficiently and effectively' finding; no single solution recommended; accuracy limits near threshold ages acknowledged."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-16",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "limitation",
+      "evidence_url": "https://www.infrastructure.gov.au/department/media/publications/age-assurance-technology-trial-final-report",
+      "note": "Meta-claim recording a gap; nothing to verify. Still a gap after this pass (no accuracy figures retrieved). Reasoning check only."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-17",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.oaic.gov.au/__data/assets/pdf_file/0025/74482/OAIC-Australian-Community-Attitudes-to-Privacy-Survey-2023.pdf",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. ACAPS 2023: 62% see protecting personal information as a major concern in their life; 96% want conditions in place before AI is used to make decisions that might affect them."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-18",
+      "verdict": "corrected",
+      "corrected_claim": "The latest ACAPS edition is 2026 (released 28 May 2026; OAIC overview n=1,504, OAIC media release n=1,511 - discrepancy unresolved). 87% are more concerned about privacy than five years ago (an OAIC keynote gives 86%); 69% see AI as a privacy risk; 96% want conditions before AI is used in decisions (not re-confirmed).",
+      "corrected_value": 69,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://www.oaic.gov.au/news/media-centre/australians-more-concerned-about-privacy-as-trust-in-ai-languishes,-survey-finds",
+      "note": "Live search (OAIC media release, overview, Pinsent Masons, Cyber Daily): ACAPS 2026 released 28 May 2026; 87% more concerned than five years ago and 69% see AI as a privacy risk are confirmed. Sample size conflict: OAIC overview gives n=1,504 but the OAIC media release and press give 1,511. Fieldwork dates (16-30 Mar 2026) not seen in snippets; 96% conditions figure not re-seen."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-19",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.oaic.gov.au/engage-with-us/research-and-training-resources/research/australian-community-attitudes-to-privacy-survey/australian-community-attitudes-to-privacy-survey2026/the-role-of-organisations",
+      "note": "Live search: OAIC ACAPS 2026 pages give trust lowest for social media companies (3%, down from 14% in 2023), data brokers (4%) and AI companies (4%); 49% call AI companies very untrustworthy. The 37% facial-recognition acceptance figure was not seen in snippets."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-20",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "estimate",
+      "evidence_url": "https://www.oaic.gov.au/news/speeches/paw-2026-iapp-keynote",
+      "note": "The PAW 2026 IAPP keynote page appears in search results but the 93% figure and question wording were not seen. Retain as estimate pending primary read."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-21",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.minterellison.com/insights/2025/12/australia-introduces-a-national-ai-plan-four-things-leaders-need-to-know",
+      "note": "Live search (industry.gov.au, MinterEllison, IAPP, GovInfoSecurity, Region): National AI Plan released 2 Dec 2025; mandatory guardrails 'on hold' (minister Ayres) / 'abandoned' (coverage); A$29.9m AI Safety Institute to start early 2026 (one commentary: over four years). The 25 Nov 2025 AISI announcement date was not re-seen. A July 2026 item notes appointment of an AISI general manager."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-22",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.commerce.senate.gov/press/dem/release/senate-strikes-ai-moratorium-from-budget-reconciliation-bill-in-overwhelming-99-1-vote-2/",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Senate adopted Blackburn-Cantwell amendment 99-1 on 1 July 2025 during vote-a-rama; Tillis the sole no."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-23",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.mofo.com/resources/insights/251001-california-enacts-ai-safety-transparency-regulation-tfaia-sb-53",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. SB 53 signed 29 Sept 2025, effective 1 Jan 2026; 'large frontier developer' >US$500m revenue; AG civil penalties up to US$1m per violation; incident reporting to Cal OES. Corroborated indirectly by live search on NY RAISE amendment adopting the identical >$500m threshold."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-24",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.cppa.ca.gov/announcements/2025/20250923.html",
+      "note": "Live search: CPPA announcement (23 Sept 2025) and MoFo/DLA Piper/White & Case: regulations effective 1 Jan 2026; ADMT compliance from 1 Jan 2027; pre-2026 processing risk assessments by 31 Dec 2027; submissions to CPPA by 1 Apr 2028. Cyber-audit certifications tiered 1 Apr 2028/2029/2030 (one firm, Foley, gives a conflicting 2027 tier date)."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-25",
+      "verdict": "corrected",
+      "corrected_claim": "Primary CPPA text sets 1 January 2027 as the ADMT compliance date for significant decisions; any '1 April 2027' reading (attributed to Skadden, unconfirmed) conflicts with the regulator's own announcement and should not be used.",
+      "corrected_value": null,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://www.cppa.ca.gov/announcements/2025/20250923.html",
+      "note": "Dispute resolved in favour of 1 January 2027: the CPPA's own announcement states businesses using ADMT for significant decisions 'must comply ... beginning January 1, 2027' (MoFo concurs). April 1 dates in the regime belong to risk-assessment submissions (1 Apr 2028) and cybersecurity-audit certification tiers, which is a likely source of the confusion. Whether Skadden actually wrote '1 April 2027' was not confirmed."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-26",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.dlapiper.com/en-co/insights/publications/2025/06/texas-adopts-the-responsible-ai-governance-act",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. TRAIGA (HB 149) signed 22 June 2025, effective 1 Jan 2026; AG exclusive enforcement; amends Bus. & Com. Code s 503.001 (biometric identifiers, re publicly available images)."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-27",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "estimate",
+      "evidence_url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00149F.htm",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Checker recalls (medium confidence) that the enacted TRAIGA retains a prohibition on governmental entities using AI to uniquely identify a specific individual via biometric data without consent where that infringes rights, with civil penalties of roughly US$10-12k (curable), US$80-200k (uncurable) and up to US$40k/day for continuing violations. Not live-confirmed; keep as unverified."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-28",
+      "verdict": "corrected",
+      "corrected_claim": "New York's RAISE Act was signed on 19 December 2025 on the understanding that it would be amended to align with California SB 53. The chapter amendment passed the second chamber on 11 March 2026 and was signed on 27 March 2026; the law takes effect on 1 January 2027. The amendment replaced the compute-based 'large frontier developer' definition with SB 53's >US$500m revenue threshold and reduced maximum civil penalties from US$10m/US$30m to US$1m/US$3m.",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://www.jdsupra.com/legalnews/new-york-finalizes-raise-act-for-8270433/",
+      "note": "Live search (Wiley, Davis Polk, MoFo, DWT): chapter amendment passed second chamber 11 Mar 2026, signed 27 Mar 2026, effective 1 Jan 2027 - confirmed. Error: the amendment did NOT 'add compute- and revenue-based thresholds'; it REPLACED the prior compute-based 'large frontier developer' definition with a revenue threshold (>US$500m) identical to CA SB 53, and cut AG penalties from US$10m/30m to US$1m/3m (first/subsequent)."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-29",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.legal500.com/intelligence/united-states/technology/colorado-delays-comprehensive-ai-law-with-further-changes-anticipated",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. SB 25B-004 (Aug 2025 special session, signed 28 Aug 2025) delayed SB 24-205 effective date from 1 Feb 2026 to 30 June 2026."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-30",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.hklaw.com/en/insights/publications/2026/05/colorado-governor-signs-sb-189",
+      "note": "Live search (Holland & Knight, Goodwin, Skadden, DWT, MoFo, DLA Piper): SB 26-189 signed 14 May 2026; repeals and re-enacts as 'Automated Decision-Making Technology in Consequential Decisions'; effective 1 Jan 2027; eliminates risk-assessment/impact-assessment programmes and the duty of reasonable care to prevent algorithmic discrimination; AG exclusive enforcement, no private right of action. Floor votes (57-6, 34-1) and the 27 Apr 2026 xAI order were not seen in snippets; one source says xAI's PI motion was due by 11 June 2026, outcome not found."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-31",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "corroborated (EO identity); status unverified",
+      "evidence_url": "https://www.federalregister.gov/documents/2025/12/16/2025-23092/ensuring-a-national-policy-framework-for-artificial-intelligence",
+      "note": "Live search confirms EO 14365 'Ensuring a National Policy Framework for AI' (signed 11 Dec 2025; FR 16 Dec 2025) with DOJ AI Litigation Task Force, Commerce evaluation and BEAD conditions. The status assertions (no state law enjoined on EO basis; no committee-reported preemption bill; March 2026 WH framework) were not confirmed; the NDAA rider being dropped (Dec 2025) matches checker background knowledge. Cited source (fruggr.io) is a low-authority tracker."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-32",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "disputed",
+      "evidence_url": "https://www.govinfo.gov/content/pkg/FR-2025-12-16/html/2025-23092.htm",
+      "note": "Live search: EO 14365 s.5 directs NTIA to issue, within 90 days (~mid-March 2026), a Policy Notice conditioning remaining non-deployment BEAD funds on state AI laws. Whether NTIA issued it, and whether any state was declared ineligible, was not found. Dispute stands: the EO text creates the mechanism, but its operation is unconfirmed."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-33",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://dailycaller.com/2026/12/17/swampy-night-congress-sends-controversial-spy-tool-fisa-702-senate",
+      "note": "Live search (Fox News, The Hill, Daily Caller, Sinclair stations): House passed 333-88 a ~six-month extension of Section 702 through 17 June 2027 after a Johnson-Jeffries deal. Date: 16 Dec 2026 was a Wednesday; the vote ran late that night and outlets date it 16 or 17 Dec."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-34",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "analytical_inference",
+      "evidence_url": "https://www.cbsnews.com/news/house-fisa-section-702-reauthorization-vote-surveillance-warrant-senate/",
+      "note": "Analytical inference; the H.R. 11245 bill number for the 333-88 measure was not confirmed by live search. The inference (31 Dec 2029 = earlier three-year form) is plausible but untested."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-35",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.foxnews.com/politics/house-passes-fisa-renewal-bipartisan-vote-putting-pressure-senate-looming-deadline",
+      "note": "Live search: Thune told reporters 'we don't have a path forward'; Sen. Mike Lee vowed to use 'every procedural tool' to block it absent a warrant requirement. One report says Thune filed cloture on the House measure - so Senate status may have moved after 17 Dec; recheck before publication. Lapse since 12 June 2026 corroborated by sibling HIS-01/FOR-18."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-36",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.brennancenter.org/index%2Ephp/our-work/research-reports/section-702-surveillance-will-continue-until-march-2027-even-if-statute",
+      "note": "Not re-searched in this pass; consistent with sibling ledger HIS-02 (verified: FISC certifications valid to 17 March 2027) and the Brennan Center report title. The expert statement about temporary extension of certifications was not independently seen."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-37",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://rollcall.com/2026/06/05/fisa-reauthorization-stalls-in-early-morning-senate-vote/",
+      "note": "Not re-searched; matches sibling ledger entries HIS-05/GOV-05 (House 235-191 on 29 Apr 2026, confirmed by NPR/ABC/Bloomberg Gov), HIS-07 (Senate 47-52 on 5 June 2026, Roll Call/PBS) and HIS-01 (lapse 12 June 2026)."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-38",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "single-source",
+      "evidence_url": "https://www.latintimes.com/house-votes-fisa-section-702-extension-june-2027-602952",
+      "note": "The FISC-opinion declassification term and presidential signature uncertainty were not seen in this pass's search results (single outlet, Latin Times)."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-39",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://privacyinternational.org/legal-action/challenge-against-clearview-ai-europe",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Garante fined Clearview EUR 20m (decision Feb 2022, announced Mar 2022) with deletion order and EU representative requirement."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-40",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://iapp.org/news/a/greek-dpa-imposes-20m-euro-fine-on-clearview-ai-for-unlawful-processing-of-personal-data",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Hellenic DPA EUR 20m fine, July 2022."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-41",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://techcrunch.com/2023/05/10/clearview-ai-another-cnil-gspr-fine",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. CNIL EUR 20m (Oct 2022) plus EUR 5.2m overdue penalty (May 2023). Arithmetic: 20 + 5.2 = 25.2."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-42",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.jurist.org/news/2024/09/netherlands-data-protection-authority-fines-us-ai-company-30-5-million-euros-over-facial-recognition-database",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Dutch AP EUR 30.5m (announced 3 Sept 2024), largest Clearview GDPR fine; AP said it was investigating director liability."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-43",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.ashfords.co.uk/insights/articles/the-extra-territorial-reach-of-the-uk-gdpr-clearview-ai-is-permitted-to-appeal",
+      "note": "Live search (ICO news page, Ashfords, judiciary.uk): Upper Tribunal [2025] UKUT 319 (AAC) allowed ICO appeal (succeeded on 3 of 4 grounds) and remitted; Clearview granted permission to appeal to the Court of Appeal on 19 Dec 2025. Update: judiciary.uk hosts skeleton arguments 'WC 2026.10.19' and a live-hearing page, indicating the Court of Appeal hearing took place around 19-21 Oct 2026; outcome not found. UT judgment date varies by source (6, 7 or 8 Oct 2025). GBP 7,552,800 = 7.5528m (background knowledge)."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-44",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "derived",
+      "evidence_url": "https://wearesolomon.com/mag/format/investigation/clearview-how-a-shady-us-ai-company-dodged-fines-and-defied-regulators-across-europe/",
+      "note": "Arithmetic check: 20 (IT) + 20 (GR) + 20 (FR) + 30.5 (NL) = 90.5; + 5.2 (CNIL penalty) = 95.7 EUR m. Inputs verified in GAP-39..42. Excludes UK GBP 7.55m (UK GDPR, under appeal) and Austria (no fine)."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-45",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.theregister.com/2025/10/28/noyb_criminal_charges_clearview/",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. noyb filed a criminal complaint in Austria against Clearview and its managers (late Oct 2025), citing non-payment/defiance of EU fines. The Solomon April 2025 'paid none' finding is press reporting, not regulator-confirmed."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-46",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://news.bloomberglaw.com/class-action/clearview-ai-gets-settlement-approved-in-face-scan-privacy-case",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Final approval 20 Mar 2025 by Judge Coleman (N.D. Ill.), 23% equity stake; 0.23 x US$225m = US$51.75m (arithmetic checks); objections from 22 states + DC overruled."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-47",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "analytical_inference",
+      "evidence_url": "https://www.theregister.com/2025/10/28/noyb_criminal_charges_clearview/",
+      "note": "Reasoning check: inputs consistent (AU no penalty; UK fine under appeal and not payable; EU fines reportedly unpaid per Solomon/noyb; US settlement is equity not cash). Caveat: 'no cash reported collected' is absence-of-evidence, not confirmed non-payment; 'exit tax' framing is interpretation. Label as analytical_inference stays."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-48",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "corroborated (wording unconfirmed)",
+      "evidence_url": "https://openai.com/policies/usage-policies/revisions/2025-10-29/",
+      "note": "openai.com is DNS-blocked in this session; not live-checked. Checker recalls the consolidated 29 Oct 2025 policy lists facial-recognition databases without consent and real-time remote biometric identification in public spaces, but there may be a 'for law enforcement purposes' qualifier on the RBI item (present in earlier OpenAI policy wording). Verify the exact qualifier before quoting; if present, the claim overstates the prohibition."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-49",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "estimate",
+      "evidence_url": "https://openai.com/policies/usage-policies/revisions/2026-11-20/",
+      "note": "openai.com blocked; not checked. Remains an open question."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-50",
+      "verdict": "verified",
+      "corrected_claim": "Anthropic's Usage Policy (version effective 8 December 2026, read from the primary page) prohibits misuse of biometric data including facial recognition, targeting or tracking individuals without consent (including monitoring location, biometrics, movements and communications), facial recognition and predictive policing, biometric categorisation, emotion recognition, and identifying, unmasking or locating people from anonymous or pseudonymous activity.",
+      "corrected_value": null,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://www.anthropic.com/legal/aup",
+      "note": "Primary page fetched (anthropic.com/legal/aup, effective 8 Dec 2026). It names 'biometric or neural data (including facial recognition)' under privacy rights; under surveillance it bars targeting or tracking a person without consent incl. 'monitoring their physical location, biometrics, movements, online activities, communications', 'facial recognition, battlefield management, predictive policing', biometric categorisation, emotion recognition, and 'Identify, unmask, or locate people from anonymous or pseudonymous activity'. Update the claim: the current wording HAS been read; current policy effective 8 Dec 2026."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-51",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://policies.google.com/terms/generative-ai/use-policy",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Google Generative AI Prohibited Use Policy (last modified 17 Dec 2024) prohibits tracking/monitoring people without consent and use of personal data/biometrics without legally required consent; it does not name facial recognition."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-52",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "partially corroborated",
+      "evidence_url": "https://wearables.developer.meta.com/acceptable-use-policy/",
+      "note": "Llama AUP portion consistent with checker knowledge (prohibits unlawful collection/inference of biometric data, no explicit 'facial recognition'). Meta Wearables Developer AUP face/voice identification bar not checked."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-53",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://gazewire.com/technology-innovation/ai-and-automation/viral-gpt-6-3-astra-clips-point-to-real-privacy-gaps-tests-show",
+      "note": "Live search found no official OpenAI statement on Astra privacy demos (consistent with the claim) but did not surface the GazeWire/The Verge item. Absence of a statement is hard to prove."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-54",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "experimental_demo (partially unverified)",
+      "evidence_url": "https://www.orcarouter.ai/blog/gpt-6-3-astra-lip-reading-claim",
+      "note": "Two live searches. Found: viral handwriting-from-pen-motion tests (from ~13 Dec 2026) with fact-checkers noting framing changes and unlinked originals; a 44% lip-reading figure that, per one analysis, came from an off-the-shelf visual-speech model with Astra only orchestrating. NOT found: the Decrypt article, the covered-screen passcode test, or the refuse-then-comply episode. Treat refuse-then-comply as unverified; consistent with sibling 12-reverification (MMA-10 unverifiable)."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-55",
+      "verdict": "corrected",
+      "corrected_claim": "Analytical inference: some lab policies (OpenAI's Oct 2025 text, Google's) target named, legible use cases (face databases, real-time biometric ID, non-consensual tracking) and leave new multimodal inference capabilities (gait, handwriting, PIN inference from video) to generic privacy clauses; Anthropic's Dec 2026 policy goes further, explicitly barring tracking via biometrics/movement and de-anonymisation. Enforcement in all cases relies on refusal training and monitoring, whose robustness to reframing is asserted in viral reports but not independently verified.",
+      "corrected_value": null,
+      "corrected_status": "analytical_inference",
+      "evidence_url": "https://www.anthropic.com/legal/aup",
+      "note": "Inference partly contradicted by primary evidence: Anthropic's current AUP (fetched; effective 8 Dec 2026) explicitly names tracking via biometrics/movements/location and 'identify, unmask, or locate people from anonymous or pseudonymous activity' - i.e. inference-style capabilities are named, not only generic. The 'easily reframed refusal' leg rests on GAP-54's refuse-then-comply anecdote, which is unverified."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-56",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.homeaffairs.gov.au/reports-and-publications/reports/reports-to-parliament",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. TOLA Act 2018 Sch 1 created TARs, TANs and TCNs (Part 15 Telecommunications Act) with a s 317ZG bar on systemic weaknesses. Note: Home Affairs annual TIA reports do publish counts of TARs (TANs/TCNs reportedly rarely or never issued); counts not retrieved."
+    },
+    {
+      "source_file": "11-gap-fill.json",
+      "claim_id": "GAP-57",
+      "verdict": "corrected",
+      "corrected_claim": "Anthropic's updated privacy policy (effective 8 July 2026) allows it to require some consumer Claude users (Free, Pro, Max; not Team, Enterprise or API) to submit government ID and selfie photos/videos for identity or age verification processed by vendor Persona, introducing facial geometry templates as a collected data category. This is lab-side biometric collection, separate from its usage-policy limits on customers (multiple outlets plus Anthropic's support article).",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://techcrunch.com/2026/06/22/anthropic-says-claude-may-want-to-see-your-id/",
+      "note": "Live search: not single-source. TechCrunch (22 June 2026), The Register (16 Apr 2026), Engadget, The New Stack, SC World, Decrypt, ID Tech Wire and Anthropic's own support article report the policy. Details: updated privacy policy effective 8 July 2026 permits requiring government ID and selfie/video verification via Persona, introducing facial geometry templates as a data category; applies to Free/Pro/Max consumer accounts, not Team/Enterprise/API."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-05",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://security.apple.com/blog/pcc-security-research/",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Apple Security Research blog 24 Oct 2024: PCC Security Guide, VRE, source release; top PCC bounty US$1m; lower tiers US$250k/150k/100k/50k."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-06",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2409.03992",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Abstract of arXiv 2409.03992 reports overhead below 7% for typical LLM queries on H100 CC mode, near zero for larger models/longer sequences. Preprint, industry-affiliated."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-07",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.kaspersky.com/blog/wiretap-battering-ram-tee-attacks/54598/",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Battering RAM (Oct 2025, KU Leuven/Birmingham): <US$50 DDR4 interposer; SGX read/write, SEV-SNP attestation compromise; not DDR5/TDX."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-09",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.securityweek.com/new-attack-targets-ddr5-memory-to-steal-keys-from-intel-and-amd-tees/",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. TEE.Fail (Oct 2025): DDR5 interposer <US$1,000; key extraction from TDX and SEV-SNP (incl. Ciphertext Hiding); vendors treat physical attacks as out of scope."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-13",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://nairametrics.com/2025/05/01/whatsapp-crosses-3-billion-monthly-users-as-meta-doubles-down-on-ai-strategy",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Zuckerberg on Q1 2025 call (30 Apr 2025): WhatsApp >3 billion monthly users (company self-report)."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-20",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.census.gov/newsroom/press-releases/2021/2020-census-key-parameters.html",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Census production settings (9 June 2021): total 19.61 = 17.14 (persons) + 2.47 (housing units); arithmetic checks. zCDP epsilon-equivalent caveat correct."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-21",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/1709.02753",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Tang et al. (arXiv 1709.02753) abstract: per-datum epsilon 1 or 2, overall privacy loss per day 'as high as 16'. The correction from 14 to 16 for macOS is right; 14/day refers to iOS 10 in secondary citations."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-22",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://research.google/blog/vaultgemma-the-worlds-most-capable-differentially-private-llm/",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. VaultGemma: 1B params, DP-SGD, sequence-level epsilon <= 2.0, delta <= 1.1e-10, 1,024-token sequences; utility compared to ~5-year-old non-private models."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-25",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://blog.google/technology/safety-security/opening-up-zero-knowledge-proof-technology-to-promote-privacy-in-age-assurance/",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Google open-sourced Longfellow ZK libraries (3 July 2025) for age assurance; Sparkasse partnership referenced."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-26",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://digital-strategy.ec.europa.eu/en/news/commission-releases-enhanced-second-version-age-verification-blueprint",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Blueprint released 14 July 2025, pilot states DK, FR, GR, IT, ES; second version Oct 2025 added passport/ID onboarding and ZKP. April 2026 'technically ready' statement not re-checked."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-27",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://ec.europa.eu/digital-building-blocks/sites/display/EUDIGITALIDENTITYWALLET/The+European+Digital+Identity+Regulation",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. eIDAS 2.0 in force 20 May 2024; wallet implementing acts published 4 Dec 2024, in force 24 Dec 2024; 24-month obligation -> ~24 Dec 2026. Live search: Commission framework page confirms '24 months of the date of entry into force of the implementing acts'."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-34",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "estimate",
+      "evidence_url": "https://arxiv.org/html/2612.02638v1",
+      "note": "Same underlying claim as FOR-22/AGT-16, which the 12-reverification pass verified from snippets (Lermen et al., 'AI Agents Enable Mass Profiling'). Arithmetic: 284/16 = 17.75; 17.9 reflects unrounded means. n=3 investigators; preprint."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-37",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "corroborated (event); value unverified",
+      "evidence_url": "https://macrumors.com/2026/06/08/apple-private-cloud-compute-google",
+      "note": "Live search confirms AFM 3 (third-generation Apple Foundation Models) unveiled at WWDC 8-9 June 2026, server models 'custom-built by Apple and Google, leveraging the technologies behind the Gemini family'. The specific '~20B-parameter sparse on-device AFM 3 Core Advanced' figure and the five-model family composition were not seen. Event corroborated; numeric value unverified."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-38",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://security.apple.com/blog/expanding-pcc",
+      "note": "Live search (Apple security blog 'Expanding Private Cloud Compute', Google Cloud blog, NVIDIA blog, MacRumors, Help Net Security, InfoQ): PCC extended to Google Cloud - first third-party data centres; NVIDIA Blackwell confidential computing, Intel TDX CPUs, Google Titan root of trust; core PCC requirements unchanged; binaries to be public; protections ramp during summer preview. pccvre attestation-parsing detail not seen."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-39",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2605.24239",
+      "note": "arXiv 2605.24239 not reachable (arxiv.org DNS-blocked) and not searched; plausible WiSec 2026 paper. Label experimental_demo appropriate."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-40",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://engineering.fb.com/2025/04/29/security/whatsapp-private-processing-ai-tools/",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Meta announced WhatsApp Private Processing on 29 Apr 2025 (confidential VM, OHTTP-style relays, third-party ledger for measurements, bug bounty). Meta self-claims."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-41",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://blog.google/technology/ai/google-private-ai-compute/",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Google Private AI Compute announced 11 Nov 2025 (TPUs in Titanium Intelligence Enclaves, AMD TEE, IP-blinding relay; Pixel 10 Magic Cue/Recorder). NCC Group assessment of a relay timing side channel rated low risk matches checker recollection (medium confidence)."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-42",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://support.apple.com/en-us/122234",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. ADP withdrawn for UK users from 21 Feb 2025 (Apple support page 122234). Live search on the Nov 2026 IPT ruling indicates the TCN dispute is ongoing, consistent with ADP still unavailable, though 'still unavailable as of late Nov 2026' was not explicitly seen. Flag: evidence URL domain 'security.io' differs from PET-43's 'securities.io' - likely a typo."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-43",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.judiciary.uk/wp-content/uploads/2026/11/OPEN-Judgment-Apple-Inc.-and-Privacy-Int.-Ors.pdf",
+      "note": "Live search (judiciary.uk OPEN judgment, The Register, Privacy International, 9to5Mac, Macworld, Irish News): IPT ruled 19 Nov 2026 that the Home Secretary could not keep secret the fact a TCN was served on Apple; case refs IPT/25/83-86/CH and IPT/26/191/CH; Apple's new claim (filed July 2026) has five grounds; PI/Liberty challenge continues; minister 'disappointed'. Neutral citation '[2026] UKIPTrib 9' and a 'first half 2027' substantive hearing were not confirmed. Better source than securities.io: the OPEN judgment on judiciary.uk."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-44",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.theregister.com/2025/01/03/apple_enhanced_visual_search/",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Enhanced Visual Search on by default; Jeff Johnson's Dec 2024 post triggered criticism (Green, Schneier, Tsai) late Dec 2024-Jan 2025."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-45",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/pdf/2606.23969",
+      "note": "arXiv 2606.23969 not reachable (DNS-blocked) and not searched. The 13-22% B300 decode-loss range is single-study; keep as experimental_demo and do not generalise."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-46",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "disputed",
+      "evidence_url": "https://www.biometricupdate.com/202604/eu-commission-doubtful-all-member-states-will-be-able-launch-eudi-wallets-this-year",
+      "note": "Live search found no authoritative December 2026 count. Corroborating direction: Biometric Update (Apr 2026) reported 'no EUDI Wallet has been deployed or certified' in early 2026 and Commission doubts that all states would launch on time; an eIDEasy snapshot (2 July 2026) showed most states at 'announced' stage. CSA's 'zero certified as of Oct 2026' and Denmark/Italy-in-production as of 14 Dec 2026 were not confirmed. Disputed status appropriate."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-47",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "estimate",
+      "evidence_url": "https://bitsfrombytes.com/signal-statistics/",
+      "note": "Not checked; Signal publishes no audited count. Secondhand attribution to an NZZ interview; bitsfrombytes is a low-authority aggregator. Keep as estimate with wide range."
+    },
+    {
+      "source_file": "08-pets.json",
+      "claim_id": "PET-48",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "estimate",
+      "evidence_url": "https://wavect.io/blog/fully-homomorphic-encryption-practical-2026/",
+      "note": "Not checked. Vendor-reported benchmark figures and an unconfirmed ISSCC 2026 HERACLES result; low-authority blog source. Keep as estimate."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-02",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "note": "Not re-searched; the 12-reverification pass verified AGT-25 (METR Q4 2026: ~3.6-month doubling; up to ~27 h on TH2) from multiple secondary snippets. The precise 3.61 and CI 2.08-4.94 were not seen in primary text."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-03",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "forecast",
+      "evidence_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "note": "Not re-searched; 12-reverification verified AGT-43 (secondary coverage quotes METR's naive extrapolation to its suite ceiling). Correctly labelled forecast / naive extrapolation, not a METR prediction."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-05",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+      "note": "Not re-searched; sibling ECO-03/04 verified by search. Arithmetic: (1/0.53)^4 = 12.7x/yr; (1/0.34)^4 = 74.8x/yr (66%/qtr); (1/0.68)^4 = 4.68x/yr (32%/qtr)."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-08",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://openrouter.ai/state-of-ai",
+      "note": "Not re-searched; 12-reverification verified ECO-14 (OpenRouter 3.13 quadrillion tokens, ~25x YoY, price paid down 84%). Citadel/Ramp 89% figure not checked."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-12",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "forecast",
+      "evidence_url": "https://omdia.tech.informa.com/pr/2026/july/global-video-surveillance-market-grows-4point3percent-to-27-billion-dollars-as-ai-demand-intensifies-supply-chain-pressures",
+      "note": "Not re-searched; single Omdia press release after checker cutoff. Keep as forecast with single-source flag."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-13",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Pew Oct 2023: concern about government data use 64% (2019) -> 71% (2023); little/no control over company data 81% -> 73%. Corrected interpretation (no resignation inference) is appropriate."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-14",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.pewresearch.org/science/2025/09/17/how-americans-view-ai-and-its-impact-on-people-and-society/",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Pew (17 Sept 2025): 50% more concerned than excited (June 2025), up from 37% in 2021."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-15",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. DLA Piper Jan 2026 survey: ~EUR 1.2bn fines in 2025 (similar to 2024), cumulative ~EUR 7.1bn since May 2018; Irish DPC dominant share. Medium confidence on the 57% share."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-16",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://privacy.ca.gov/2026/10/drop-faq-blog/",
+      "note": "Not re-searched; sibling COR-20 confirmed >550,000 by early Oct 2026 from CPPA FAQ text. The >600,000 mid-Dec figure is 'reportedly' and unconfirmed. Arithmetic vs ~39.4m Californians: 550k = 1.40%, 600k = 1.52% (claim says 1.4-1.5%; fine)."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-17",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.pewresearch.org/short-reads/2026/11/09/what-we-know-and-dont-know-about-flocks-license-plate-cameras/",
+      "note": "Not re-searched; 12-reverification verified GOV-27 (Pew: 109,577 Flock ALPR nodes in OSM as of 17 Sept 2026) and corrected GOV-28 to NPR's 'at least 30' localities, which matches this claim. 120,000+ is Flock's own claim."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-18",
+      "verdict": "corrected",
+      "corrected_claim": "FISA Section 702's statutory authority lapsed on 12 June 2026 (first lapse since 2008) while collection continued under FISC certifications valid to 17 March 2027. On 16-17 December 2026 the House passed, 333-88, a roughly six-month extension through 17 June 2027 after a Johnson-Jeffries deal; as of 17-18 December it was pending in the Senate, where Majority Leader Thune said 'we don't have a path forward' and Sen. Lee vowed to block it absent a warrant requirement. The 29 April 2026 House three-year renewal (235-191) died in the Senate (47-52 on 5 June 2026).",
+      "corrected_value": 333,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://thehill.com/homenews/house/6286626-house-extends-fisa-section-702/",
+      "note": "Dispute resolved by live search (Fox News, The Hill, Daily Caller, Sinclair stations): the House passed a ~six-month Section 702 extension 333-88 through 17 June 2027 (vote late 16 Dec 2026 / early 17 Dec). Thune: 'we don't have a path forward'; Lee vowed to block. The Bloomberg Gov '31 Dec 2029' description most likely referred to an earlier three-year version of the bill (see GAP-34; unconfirmed)."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-19",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "corroborated (direction); value unverified",
+      "evidence_url": "https://www.dni.gov/files/CLPT/documents/2026_ASTR_for_CY2025.pdf",
+      "note": "Live search found ODNI's CY2025 ASTR (released 1 Apr 2026) and its statement that Section 702 targets rose in 2025, but the 349,823 figure was not visible in snippets and dni.gov/odni.gov are DNS-blocked. CY2013 89,138 is correct (background). Arithmetic if accepted: 349,823/89,138 = 3.92x; 3.92^(1/12) = 1.121 -> ~12.1%/yr (claim's ~12% checks)."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-20",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act/",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. AI Act Art. 5 applies from 2 Feb 2025; max fine EUR 35m or 7% of worldwide turnover (whichever higher); penalties regime (Art. 99) applicable from 2 Aug 2025."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-21",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://techcrunch.com/2026/02/13/meta-plans-to-add-facial-recognition-to-its-smart-glasses-report-claims/",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. I-XRAY (Harvard students, Oct 2024) demo verified widely; NYT Feb 2026 report that Meta was considering face recognition ('Name Tag') for glasses matches TechCrunch 13 Feb 2026 and sibling AGT-19. What is confirmed is the report, not a launch."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-22",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "estimate",
+      "evidence_url": "https://arxiv.org/html/2612.02638v1",
+      "note": "Duplicate of PET-34/AGT-16 (verified in 12-reverification from snippets). 284/16 = 17.75; 17.9 from unrounded means. n=3; preprint."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-34",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://live.euronext.com/en/products/equities/company-news/2026-02-11-essilorluxottica-q4fy-2025-results-revenue-growing-184-q4",
+      "note": "Live search (EssilorLuxottica FY2025 release, Euronext, UploadVR, Road to VR, heise): AI-glasses units (Ray-Ban Meta, launched Sept/Oct 2023; Oakley Meta, launched June 2025) 'above 7 million' in FY2025 (results 11 Feb 2026), vs ~2 million in 2023-24 combined. Company-reported."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-36",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://support.apple.com/en-us/122234",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Apple support 122234: ADP no longer offered to new UK users from 21 Feb 2025 after reported IPA TCN. Nov 2026 IPT ruling (PET-43) now officially confirms a TCN was served."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-37",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://freedomhouse.org/article/new-report-amid-unprecedented-wave-elections-political-violence-and-armed-conflict-fueled",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Freedom in the World 2025: 19th consecutive year of decline; 60 declined, 34 improved."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-39",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "forecast",
+      "evidence_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+      "note": "Arithmetic check of a labelled naive extrapolation: 4.7^4 = 488; 13^4 = 28,561 (2026-2030); 4.7^9 = 1.12e6; 13^9 = 1.06e10 (to 2035). 4.7x/yr derives from 32%/quarter: (1/0.68)^4 = 4.68. Correctly flagged as implausible to sustain; it is a forecast, not evidence."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-40",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "analytical_inference",
+      "evidence_url": "https://arxiv.org/abs/2401.02843",
+      "note": "Reasoning check: HLMI 2060 -> 2047 (13 years) between 2022 and 2023 surveys; METR 7 -> ~3.6 months between Mar 2025 and Nov 2026 (20 months). Caveat (confirmed by FOR-46 search): part of METR's shift is task-suite/time-window methodology, not pure forecast instability."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-41",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://freedomhouse.org/article/new-report-authoritarian-internet-controls-drive-16th-consecutive-year-decline-global",
+      "note": "Live search (Freedom House press release and FOTN page, Tech Policy Press): FOTN 2026 'Seismic Shifts on the Global Internet' (June 2025-May 2026): 16th consecutive decline; 38 countries assessed (down from 72); 16 declined, 8 improved; Iran largest decline with the longest nationwide shutdown recorded; age-assurance rules in 10 of 38 countries. The '~88-day' duration not seen in snippets."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-42",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://news.bloomberglaw.com/privacy-and-data-security/industry-bets-state-privacy-laws-clear-way-for-federal-standard",
+      "note": "Live search (Bloomberg Law, Benesch, Mondaq, Morgan Lewis, MultiState): Alabama, Louisiana, Oklahoma and Vermont enacted comprehensive privacy laws in 2026; Bloomberg Law gives 23 states total; MultiState (28 Oct 2026) 24. Arithmetic: 19 (end-2024, FOR-33) + 0 (2025) + 4 (2026) = 23. Note an FPF supplement describes Oklahoma as 'the 20th state' - implies a different counting basis; definitional spread 20-24."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-43",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.counterpointresearch.com/insight/post-insight-research-notes-blogs-rayban-meta-smart-glasses-drive-global-smart-glasses-market-surge-in-2024-fuelling-momentum-in-2025-with-projected-60-cagr-through-2029",
+      "note": "Reasoning/background-knowledge check (checker cutoff Jun 2026), not live-searched in this pass. Counterpoint: 2024 global smart-glasses shipments +210% YoY, Ray-Ban Meta-driven, Meta >60% share, ~60% CAGR projected through 2029 (medium confidence on the 2023 +156% figure)."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-44",
+      "verdict": "unverifiable",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "forecast",
+      "evidence_url": "https://www.idc.com/resource-center/blog/smart-glasses-surge-the-xr-market-is-rewriting-its-own-rules/",
+      "note": "Not re-searched. Arithmetic check: 13.6m (2026) -> 27.3m (2030) is 27.3/13.6 = 2.007x over 4 years = 19.0%/yr CAGR, consistent with stated 18.9%. Mixed-vintage IDC figures; treat as indicative."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-45",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://freedomhouse.org/article/new-report-global-freedom-declined-20th-consecutive-year-2025",
+      "note": "Live search (Freedom House press release, CFR): FIW 2026 released 19 Mar 2026; 20th consecutive year of decline in 2025; 54 countries deteriorated, 35 improved (CFR's 'three countries became freer' refers to status changes, not score improvements). Upgrade status from 'seen only in a search summary' to confirmed via Freedom House press release."
+    },
+    {
+      "source_file": "10-forecasting.json",
+      "claim_id": "FOR-46",
+      "verdict": "verified",
+      "corrected_claim": null,
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://metr.org/blog/2026-1-29-time-horizon-1-1",
+      "note": "Live search (METR TH1.1 post, 29 Jan 2026): suite expanded 170 -> 228 tasks (73 added, 15 removed); post-2023 doubling 130.8 days (CI 107-161) under TH1.1 vs 165.3 under TH1.0; full-period ~196.5 days (195.8 TH1.0). 196.5/30.44 = 6.46 months (claim's ~6.4 fine). Post-2024 doubling 88.6 days (TH1.1)."
+    }
+  ],
+  "summary": "Independent adversarial audit (2026-12-18) of 11-gap-fill (all 57 claims) plus 50 material claims from 08-pets (24) and 10-forecasting (26). Method: 24 WebSearch queries, one successful primary fetch (anthropic.com/legal/aup); openai.com, dni.gov, washingtontimes.com DNS-blocked; arxiv.org previously blocked. Each note states its evidence basis: 'Live search' (search-result snippets), 'Primary page fetched', 'Not re-searched' + sibling ledger ID, or 'Reasoning/background-knowledge check' (checker knowledge, cutoff Jun 2026, not live-checked). Outcome: gap-fill - 37 verified, 6 corrected, 14 unverifiable, 0 refuted; PETs - 18 verified, 6 unverifiable; forecasting - 22 verified, 1 corrected (FOR-18), 3 unverifiable. No claim refuted. Material corrections: (1) FOR-18/GAP-33: the disputed 333-88 House vote is CONFIRMED (extension through 17 June 2027); FOR-18 should drop 'disputed'. (2) GAP-28: NY RAISE chapter amendment REPLACED the compute threshold with SB 53's >$500m revenue threshold and cut penalties to $1m/$3m; it did not 'add compute- and revenue-based thresholds'. (3) GAP-25: CPPA ADMT start date is 1 Jan 2027 per the regulator; the '1 April 2027' reading should be dropped. (4) GAP-11 and GAP-55 analytical inferences overstated: the Bunnings ART ruling is fact-specific (OAIC: 'high bar'); Anthropic's current AUP (effective 8 Dec 2026) explicitly bars de-anonymisation and biometric/location tracking, so 'new inference capabilities fall only under generic clauses' is not true for all labs. (5) GAP-57: Anthropic's Persona/facial-geometry ID verification is multi-source (policy effective 8 July 2026; consumer tiers only), not single trade-press. (6) GAP-18: ACAPS 2026 sample size conflicts (1,504 vs 1,511). Still unverifiable and should not carry argument weight: GPT-6.3 Astra refuse-then-comply and covered-screen PIN inference (GAP-54), OpenAI policy wording and Nov 2026 revision (GAP-48/49; possible 'for law enforcement purposes' qualifier on RBI ban), EO 14365 operational status and BEAD conditioning (GAP-31/32), Section 702 CY2025 target count 349,823 (FOR-19), AFM 3 20B parameter figure (PET-37), EUDI wallet December 2026 count (PET-46), and the 93% ACAPS keynote figure (GAP-20). Caveats: most live evidence is search-result snippets, not primary documents; background-knowledge verdicts on pre-2026 facts are high-confidence but not re-fetched; 'verified' for analytical inferences means inputs and reasoning are sound, not that the inference is proven."
+}

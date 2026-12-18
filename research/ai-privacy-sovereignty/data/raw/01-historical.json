@@ -1,0 +1,1361 @@
+{
+  "workstream": "Historical Surveillance Intelligence",
+  "prefix": "HIS",
+  "claims": [
+    {
+      "id": "HIS-01",
+      "claim": "FISA Section 702 expired as a statute on 12 June 2026 after Congress failed to pass a long-term reauthorization.",
+      "status": "corroborated",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "A key U.S. spy tool has lapsed — now what? (NPR); Brennan Center one-pager",
+      "source_url": "https://www.npr.org/2026/06/12/nx-s1-5856291/fisa-702-surveillance",
+      "source_type": "journalism",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-02",
+      "claim": "Section 702 collection continues after the lapse under FISC certifications approved 17 March 2026, which remain valid until 17 March 2027.",
+      "status": "corroborated",
+      "value": null,
+      "unit": null,
+      "year": 2027,
+      "source_title": "Section 702 surveillance will continue until March 2027 even if statute expires",
+      "source_url": "https://www.brennancenter.org/index%2Ephp/our-work/research-reports/section-702-surveillance-will-continue-until-march-2027-even-if-statute",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-03",
+      "claim": "The House passed RISAA (H.R. 7888) 273-147 on 12 April 2024, shortening the reauthorization from five to two years; a warrant-requirement amendment failed 212-212.",
+      "status": "confirmed_fact",
+      "value": 273,
+      "unit": "House yes votes",
+      "year": 2024,
+      "source_title": "House passes 2-year extension of Section 702",
+      "source_url": "https://www.rcfp.org/house-passes-2-year-extension-of-section-702/",
+      "source_type": "journalism",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-04",
+      "claim": "The Senate passed RISAA 60-34 just after the authority's midnight deadline (early 20 April 2024), and it was signed into law, setting a 20 April 2026 sunset.",
+      "status": "confirmed_fact",
+      "value": 60,
+      "unit": "Senate yes votes",
+      "year": 2024,
+      "source_title": "FISA Section 702 renewed (The Register); CRS R48592",
+      "source_url": "https://theregister.com/2024/04/22/fisa_section_702_renewed/",
+      "source_type": "journalism",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-05",
+      "claim": "On 29 April 2026 the House voted 235-191 to renew Section 702 to 30 April 2029 (via S. 1318) with added FBI query oversight and penalties but no warrant requirement.",
+      "status": "confirmed_fact",
+      "value": 235,
+      "unit": "House yes votes",
+      "year": 2026,
+      "source_title": "FISA Section 702 Reauthorization Tracker",
+      "source_url": "https://reclaimthenet.org/bill/fisa-section-702-reauthorization",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-06",
+      "claim": "Congress passed a 45-day extension of Section 702 on 30 April 2026, carrying the authority to 12 June 2026 (listed by a tracker as Public Law 119-87).",
+      "status": "corroborated",
+      "value": 45,
+      "unit": "days",
+      "year": 2026,
+      "source_title": "FISA Section 702: Congress passes short-term surveillance program extension just before deadline",
+      "source_url": "https://www.cnbc.com/2026/04/30/fisa-section-702-congress-extension.html",
+      "source_type": "journalism",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-07",
+      "claim": "On 5 June 2026 the Senate rejected a motion to take up the House-passed 702 renewal, 47-52.",
+      "status": "confirmed_fact",
+      "value": 47,
+      "unit": "Senate yes votes",
+      "year": 2026,
+      "source_title": "FISA Section 702 Reauthorization Tracker",
+      "source_url": "https://reclaimthenet.org/bill/fisa-section-702-reauthorization",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-08",
+      "claim": "The administration (DNI/AG) asserted Congress must reauthorize 702 by 9 December 2026 to allow new FISC certifications by March 2027; the Brennan Center calls this a false deadline because filing for new certifications auto-extends existing ones under s.702(j)(5)(B).",
+      "status": "disputed",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "Timeline for 702 Reauthorization (December 9) / Brennan Center one-pager",
+      "source_url": "https://www.intel.gov/assets/documents/702-documents/Timeline_for_702_Reauthorization_December_9.pdf",
+      "source_type": "government",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-09",
+      "claim": "Estimated Section 702 targets rose from 89,138 (CY2013, year label inferred) to 349,823 (CY2025), roughly a 3.9x increase.",
+      "status": "confirmed_fact",
+      "value": 349823,
+      "unit": "estimated targets",
+      "year": 2025,
+      "source_title": "ODNI Annual Statistical Transparency Report for CY2025",
+      "source_url": "https://www.dni.gov/files/CLPT/documents/2026_ASTR_for_CY2025.pdf",
+      "source_type": "government",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-10",
+      "claim": "An ODNI Senior Advisory Group report (27 Jan 2022, declassified June 2023) found the IC acquires growing amounts of commercially available information including location data, yet does not know how much CAI it collects or holds.",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 2022,
+      "source_title": "DNI Haines Statement on Declassified Report on Commercially Available Information",
+      "source_url": "https://dni.gov/index.php/newsroom/press-releases/press-releases-2023/3701-dni-haines-statement-on-declassified-report-on-commercially-available-information",
+      "source_type": "government",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-11",
+      "claim": "Bankston & Soltani (2014) estimated covert car pursuit at about $275/hour versus about $1.80/hour for carrier cell-phone tracking (over 150x cheaper), with beeper tracking $105-113/hour and GPS $0.36-$10/hour.",
+      "status": "estimate",
+      "value": 275,
+      "unit": "USD per hour (car pursuit)",
+      "year": 2014,
+      "source_title": "The Cost of Surveillance (Soltani) / Tiny Constables (Yale Law Journal)",
+      "source_url": "https://ashkansoltani.org/2014/01/09/the-cost-of-surveillance/",
+      "source_type": "peer_reviewed",
+      "confidence": "medium",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "HIS-12",
+      "claim": "In US v. Jones (2012) the government tracked a vehicle by GPS for 28 days generating over 2,000 pages of data; the Court held the device installation a search, with a four-justice concurrence focused on long-term monitoring.",
+      "status": "confirmed_fact",
+      "value": 28,
+      "unit": "days tracked",
+      "year": 2012,
+      "source_title": "United States v. Jones, 565 U.S. 400",
+      "source_url": "https://www.law.cornell.edu/supremecourt/text/10-1259",
+      "source_type": "government",
+      "confidence": "high",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "HIS-13",
+      "claim": "In Carpenter v. US (2018, 5-4) prosecutors had obtained 12,898 cell-site location points over 127 days (about 101/day) without a warrant; the Court held acquiring long-term CSLI is a search generally requiring a warrant.",
+      "status": "confirmed_fact",
+      "value": 12898,
+      "unit": "location points",
+      "year": 2018,
+      "source_title": "Carpenter v. United States, 585 U.S. ___ (2018)",
+      "source_url": "https://supreme.justia.com/cases/federal/us/585/16-402",
+      "source_type": "government",
+      "confidence": "high",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "HIS-14",
+      "claim": "DOJ v. Reporters Committee (1989) unanimously recognized a privacy interest in the 'practical obscurity' of compiled rap-sheet information even where underlying records were public.",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 1989,
+      "source_title": "U.S. Dept. of Justice v. Reporters Committee, 489 U.S. 749",
+      "source_url": "https://www.law.cornell.edu/supremecourt/text/489/749",
+      "source_type": "government",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-15",
+      "claim": "The FTC's 2014 study of nine data brokers found they collect and store billions of data elements covering nearly every U.S. consumer; the nine had about $426 million combined revenue in 2012.",
+      "status": "confirmed_fact",
+      "value": 426,
+      "unit": "USD million revenue (2012)",
+      "year": 2014,
+      "source_title": "FTC Recommends Congress Require the Data Broker Industry to be More Transparent",
+      "source_url": "https://www.ftc.gov/news-events/news/press-releases/2014/05/ftc-recommends-congress-require-data-broker-industry-be-more-transparent-give-consumers-greater",
+      "source_type": "government",
+      "confidence": "high",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "HIS-16",
+      "claim": "Acxiom reportedly held data on about 700 million consumers with over 3,000 segments per U.S. consumer; another outlet gives about 1,500 data points per consumer.",
+      "status": "disputed",
+      "value": 3000,
+      "unit": "data segments per consumer",
+      "year": 2014,
+      "source_title": "Data Brokers: A Call for Transparency and Accountability (FTC) and secondary reporting",
+      "source_url": "https://www.ftc.gov/system/files/documents/reports/data-brokers-call-transparency-accountability-report-federal-trade-commission-may-2014/140527databrokerreport.pdf",
+      "source_type": "government",
+      "confidence": "low",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "HIS-17",
+      "claim": "A 2018 NYT investigation found at least 75 companies receiving precise app location data, with some claiming to track up to 200 million U.S. mobile devices.",
+      "status": "confirmed_fact",
+      "value": 75,
+      "unit": "companies",
+      "year": 2018,
+      "source_title": "Your apps know where you were last night, and they're not keeping it secret",
+      "source_url": "https://www.irishtimes.com/business/technology/your-apps-know-where-you-were-last-night-and-they-re-not-keeping-it-secret-1.3726102",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "HIS-18",
+      "claim": "Four random spatio-temporal points uniquely characterize 95% of mobility traces among 1.5 million users (hourly, antenna-level resolution).",
+      "status": "confirmed_fact",
+      "value": 95,
+      "unit": "percent uniquely identified",
+      "year": 2013,
+      "source_title": "Unique in the Crowd: The privacy bounds of human mobility",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3607247",
+      "source_type": "peer_reviewed",
+      "confidence": "high",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "HIS-19",
+      "claim": "In June 2013 the Guardian published a FISC order compelling Verizon to provide call metadata on all calls in its systems, followed by PRISM reporting describing collection from nine US internet companies.",
+      "status": "corroborated",
+      "value": 9,
+      "unit": "companies named in PRISM reporting",
+      "year": 2013,
+      "source_title": "Guardian US — 2014 Pulitzer Prize for Public Service",
+      "source_url": "https://www.pulitzer.org/winners/guardian-us",
+      "source_type": "journalism",
+      "confidence": "high",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "HIS-20",
+      "claim": "PCLOB (Jan 2014) concluded the Section 215 bulk telephone records program lacked a viable legal foundation; the USA FREEDOM Act (2015) ended NSA bulk telephone records collection under Section 215.",
+      "status": "corroborated",
+      "value": null,
+      "unit": null,
+      "year": 2015,
+      "source_title": "PCLOB USA Freedom Act Report (Unclassified)",
+      "source_url": "https://documents.pclob.gov/prod/Documents/OversightReport/87c7e900-6162-4274-8f3a-d15e3ab9c2e4/PCLOB%20USA%20Freedom%20Act%20Report%20(Unclassified).pdf",
+      "source_type": "government",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-21",
+      "claim": "IHS Markit estimated about 770 million surveillance cameras installed worldwide in 2019 (about 54% in China) and projected over 1 billion by 2021.",
+      "status": "estimate",
+      "value": 770,
+      "unit": "million cameras",
+      "year": 2019,
+      "source_title": "One Billion Surveillance Cameras Expected by 2021",
+      "source_url": "https://securitytoday.com/articles/2019/12/09/one-billion-surveillance-cameras-expected.aspx",
+      "source_type": "industry",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-22",
+      "claim": "IHS Markit estimated China's camera installed base at 210M (2015) and 349M (2018), projecting 567M for 2021; the US base was projected at 85M for 2021.",
+      "status": "estimate",
+      "value": 567,
+      "unit": "million cameras (China, 2021 projection)",
+      "year": 2021,
+      "source_title": "U.S. Security Camera Penetration Rate Rivals China's",
+      "source_url": "https://www.securitysales.com/news/security-camera-penetration-rate/105543/",
+      "source_type": "industry",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-23",
+      "claim": "A PreciseSecurity analysis put US camera density (50M cameras, 15.3 per 100 people) slightly above China's (200M, 14.4 per 100); Comparitech's ~700M China estimate implies ~49 per 100, contradicting it.",
+      "status": "disputed",
+      "value": 15.3,
+      "unit": "cameras per 100 people (US)",
+      "year": 2019,
+      "source_title": "China the most surveilled nation? The US has the largest number of CCTV cameras per capita",
+      "source_url": "https://www.scmp.com/tech/gear/article/3040974/china-most-surveilled-nation-us-has-largest-number-cctv-cameras-capita",
+      "source_type": "journalism",
+      "confidence": "low",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-24",
+      "claim": "UK camera estimates rose from about 4.9M (BSIA 2013, range ~4.1-5.9M, one per 14 people) to about 7.37M (Clarion 2022, one per 11).",
+      "status": "estimate",
+      "value": 7.37,
+      "unit": "million cameras (UK, 2022)",
+      "year": 2022,
+      "source_title": "How many CCTV cameras are in the UK? (Clarion)",
+      "source_url": "https://clarionuk.com/?p=6051",
+      "source_type": "industry",
+      "confidence": "low",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-25",
+      "claim": "NIST found 1:N face search failure rates fell from 4% (2014) to 0.2% (2018), a ~20x accuracy gain attributed to industry uptake of convolutional neural networks.",
+      "status": "confirmed_fact",
+      "value": 0.2,
+      "unit": "percent failure rate",
+      "year": 2018,
+      "source_title": "NISTIR 8238: FRVT Part 2 Identification",
+      "source_url": "https://nvlpubs.nist.gov/nistpubs/ir/2018/NIST.IR.8238.pdf",
+      "source_type": "standards",
+      "confidence": "high",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "HIS-26",
+      "claim": "As of April 2020 the best NIST-tested face identification algorithm had an error rate of 0.08% versus 4.1% for the leading algorithm in 2014.",
+      "status": "confirmed_fact",
+      "value": 0.08,
+      "unit": "percent error rate",
+      "year": 2020,
+      "source_title": "How Accurate are Facial Recognition Systems – and Why Does It Matter?",
+      "source_url": "https://www.csis.org/blogs/technology-policy-blog/how-accurate-are-facial-recognition-systems-%E2%80%93-and-why-does-it-matter",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "HIS-27",
+      "claim": "Clearview AI claimed its scraped facial image database reached 50 billion images by June 2024, up from 10 billion in October 2021 (company claims, not audited).",
+      "status": "estimate",
+      "value": 50,
+      "unit": "billion images",
+      "year": 2024,
+      "source_title": "Clearview facial recognition searches double, database reaches 50B images",
+      "source_url": "https://www.biometricupdate.com/202406/clearview-facial-recognition-searches-double-database-reaches-50b-images",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "HIS-28",
+      "claim": "IDC (2018) estimated the Global DataSphere at 33 ZB in 2018 and forecast 175 ZB by 2025.",
+      "status": "forecast",
+      "value": 175,
+      "unit": "zettabytes",
+      "year": 2025,
+      "source_title": "IDC: Expect 175 zettabytes of data worldwide by 2025",
+      "source_url": "https://www.networkworld.com/article/3325397/storage/idc-expect-175-zettabytes-of-data-worldwide-by-2025.html",
+      "source_type": "industry",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-29",
+      "claim": "IDC reported 64.2 ZB of data created or replicated in 2020, with installed storage capacity of 6.7 ZB and less than 2% of the data retained into 2021.",
+      "status": "estimate",
+      "value": 64.2,
+      "unit": "zettabytes",
+      "year": 2020,
+      "source_title": "IDC Global DataSphere and StorageSphere Forecasts (Business Wire)",
+      "source_url": "https://www.businesswire.com/news/home/20210324005175/en/Data-Creation-and-Replication-Will-Grow-at-a-Faster-Rate-Than-Installed-Storage-Capacity-According-to-the-IDC-Global-DataSphere-and-StorageSphere-Forecasts",
+      "source_type": "industry",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-30",
+      "claim": "Backblaze's drive purchases show hard-drive cost per GB falling from over $0.11 (2009) to about $0.028 (2017) and about $0.014 (16TB drives, ~2022), with the rate of decline slowing.",
+      "status": "confirmed_fact",
+      "value": 0.014,
+      "unit": "USD per GB",
+      "year": 2022,
+      "source_title": "Hard Drive Cost Per Gigabyte",
+      "source_url": "https://www.backblaze.com/blog/hard-drive-cost-per-gigabyte/",
+      "source_type": "industry",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-31",
+      "claim": "US smartphone ownership rose from 35% (2011, Pew's first survey) to about 91% in Pew's latest fact sheet.",
+      "status": "confirmed_fact",
+      "value": 91,
+      "unit": "percent of US adults",
+      "year": 2025,
+      "source_title": "Mobile Fact Sheet",
+      "source_url": "https://www.pewresearch.org/internet/fact-sheet/mobile/",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-32",
+      "claim": "ITU estimates 6 billion people (74% of the world population) used the internet in 2025, up from nearly 17% in 2005.",
+      "status": "confirmed_fact",
+      "value": 74,
+      "unit": "percent of world population",
+      "year": 2025,
+      "source_title": "Almost three-quarters of the population are online (Facts and Figures 2025)",
+      "source_url": "https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-internet-use",
+      "source_type": "government",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-33",
+      "claim": "Ericsson counts about 7.47 billion smartphone subscriptions in 2025, up from 7.17 billion in 2024.",
+      "status": "estimate",
+      "value": 7.47,
+      "unit": "billion subscriptions",
+      "year": 2025,
+      "source_title": "Ericsson Mobility Report: key figures",
+      "source_url": "https://www.ericsson.com/en/reports-and-papers/mobility-report/dataforecasts/key-figures",
+      "source_type": "industry",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-34",
+      "claim": "US internet advertising revenue reached $258.6 billion in 2024 (up 14.9%), with programmatic at $134.8 billion.",
+      "status": "confirmed_fact",
+      "value": 258.6,
+      "unit": "USD billion",
+      "year": 2024,
+      "source_title": "Digital Ad Revenue Surges 15% YoY in 2024, Climbing to $259B",
+      "source_url": "https://www.iab.com/news/digital-ad-revenue-2024/",
+      "source_type": "industry",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-35",
+      "claim": "Amazon, Microsoft and Google held 63% of cloud infrastructure services spending in Q3 2025 (29%/20%/13%), up from 61% two years earlier.",
+      "status": "estimate",
+      "value": 63,
+      "unit": "percent market share",
+      "year": 2025,
+      "source_title": "Amazon, Microsoft and Google command 63% of the cloud infrastructure services market",
+      "source_url": "https://www.lightwaveonline.com/home/article/55337257/amazon-microsoft-and-google-command-63-of-the-cloud-infrastructure-services-market",
+      "source_type": "industry",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-36",
+      "claim": "Automated transcription via OpenAI's whisper-1 API costs about $0.006 per minute versus roughly $1.50-$1.99 per minute for human transcription tiers.",
+      "status": "estimate",
+      "value": 0.006,
+      "unit": "USD per audio minute",
+      "year": 2026,
+      "source_title": "Whisper API pricing",
+      "source_url": "https://www.cekura.ai/blogs/whisper-api-pricing",
+      "source_type": "industry",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-37",
+      "claim": "Epoch AI found the price to reach a fixed LLM performance level fell between 9x and 900x per year depending on the milestone (about 40x/yr for GPT-4-level PhD science questions).",
+      "status": "estimate",
+      "value": 40,
+      "unit": "x per year price decline",
+      "year": 2025,
+      "source_title": "LLM inference price trends",
+      "source_url": "https://epoch.ai/blog/llm-inference-price-trends",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-38",
+      "claim": "LLMs inferred personal attributes (location, income, sex, etc.) from real Reddit text with up to 85% top-1 and 95% top-3 accuracy at ~100x lower cost and ~240x less time than humans; anonymization and alignment were ineffective defences.",
+      "status": "confirmed_fact",
+      "value": 85,
+      "unit": "percent top-1 accuracy",
+      "year": 2024,
+      "source_title": "Beyond Memorization: Violating Privacy via Inference with Large Language Models",
+      "source_url": "https://arxiv.org/abs/2310.07298",
+      "source_type": "peer_reviewed",
+      "confidence": "high",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "HIS-39",
+      "claim": "In February 2025 OpenAI banned a likely PRC-origin account cluster ('Peer Review') that used ChatGPT to market and debug a social-media listening tool whose operators claimed it sent protest reports to Chinese security services.",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 2025,
+      "source_title": "Disrupting malicious uses of AI: Peer Review",
+      "source_url": "https://openai.com/index/disrupting-malicious-uses-of-ai-peer-review",
+      "source_type": "ai_lab",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-40",
+      "claim": "ICE awarded Palantir about $29.8-30 million in April 2025 to build the ImmigrationOS prototype integrating ICE, DHS and external data for enforcement prioritization.",
+      "status": "corroborated",
+      "value": 30,
+      "unit": "USD million",
+      "year": 2025,
+      "source_title": "ICE enlists Palantir to develop all-seeing 'ImmigrationOS'",
+      "source_url": "https://www.theregister.com/2025/04/21/ice_enlists_palantir_to_develop/",
+      "source_type": "journalism",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-41",
+      "claim": "ICE HSI signed a $5.7M five-year contract with Zignal Labs (Sept 2025) for an AI platform reportedly scanning 8 billion social media posts per day; in 2026 ICE sought a 24/7 monitoring office ($20-50M, 30+ analysts).",
+      "status": "estimate",
+      "value": 8,
+      "unit": "billion posts per day (vendor capability claim)",
+      "year": 2025,
+      "source_title": "ICE Is Monitoring 8 Billion Social Media Posts a Day",
+      "source_url": "https://stateofsurveillance.org/news/ice-social-media-surveillance-zignal-labs-8-billion-posts-2026/",
+      "source_type": "ngo_research",
+      "confidence": "low",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "HIS-42",
+      "claim": "A 2025 study found a multimodal reasoning model (OpenAI o3) could predict the address and GPS coordinates of a private residence from an everyday photo, a capability usable by non-experts.",
+      "status": "experimental_demo",
+      "value": null,
+      "unit": null,
+      "year": 2025,
+      "source_title": "Doxing via the Lens",
+      "source_url": "https://arxiv.org/abs/2504.19373v2",
+      "source_type": "peer_reviewed",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "HIS-43",
+      "claim": "EU AI Act Article 5 prohibitions, including untargeted scraping of facial images and (with exceptions) real-time remote biometric identification for law enforcement, applied from 2 February 2025.",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 2025,
+      "source_title": "AI systems with 'unacceptable risk' are now banned in the EU",
+      "source_url": "https://techcrunch.com/2025/02/02/ai-systems-with-unacceptable-risk-are-now-banned-in-the-eu/",
+      "source_type": "journalism",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "HIS-44",
+      "claim": "Analytical inference: US privacy doctrine 1989-2018 implicitly priced privacy at the cost of compilation and observation; AI removes the remaining interpretation cost, leaving lawfully held data open to inference that doctrine does not regulate.",
+      "status": "analytical_inference",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "Synthesis of Reporters Committee, Jones, Carpenter, Bankston & Soltani",
+      "source_url": "https://yalelawjournal.org/forum/tiny-constables-and-the-cost-of-surveillance-making-cents-out-of-united-states-v-jones",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "HIS-45",
+      "claim": "Analytical inference: near-zero storage cost plus long retention enables retrospective extraction — archives collected under weaker interpretive capability can be re-analysed by newer AI without any new collection event.",
+      "status": "analytical_inference",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "Synthesis of IDC/Backblaze storage trends and NIST/LLM capability trends",
+      "source_url": "https://www.businesswire.com/news/home/20210324005175/en/Data-Creation-and-Replication-Will-Grow-at-a-Faster-Rate-Than-Installed-Storage-Capacity-According-to-the-IDC-Global-DataSphere-and-StorageSphere-Forecasts",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "HIS-46",
+      "claim": "Flock Safety's ALPR network is reported at 80,000-120,000 cameras across 49 states and ~5,000 agencies, with a company/plaintiff-sourced figure of ~20 billion plate reads per month; figures are inconsistent and unaudited.",
+      "status": "disputed",
+      "value": 20,
+      "unit": "billion plate reads per month (claimed)",
+      "year": 2026,
+      "source_title": "120,000 Flock Cameras Track American Drivers",
+      "source_url": "https://allaboutcookies.org/flock-license-plate-tracking",
+      "source_type": "journalism",
+      "confidence": "low",
+      "observe_or_infer": "observe"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "key_events_timeline",
+      "title": "Key events in surveillance capability and law, 1989-2026",
+      "description": "Dated timeline of legal, technical and institutional milestones; value=1 per event.",
+      "rows": [
+        {
+          "series": "event",
+          "x": "1989",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://www.law.cornell.edu/supremecourt/text/489/749",
+          "note": "DOJ v. Reporters Committee recognizes 'practical obscurity' of compiled records"
+        },
+        {
+          "series": "event",
+          "x": "2001",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://cdt.org/blogs/2103nsa-bulk-collection-more-just-phone-records",
+          "note": "USA PATRIOT Act post-9/11; Section 215 'business records' authority later used for bulk collection"
+        },
+        {
+          "series": "event",
+          "x": "2008",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/04/17/statement-by-national-security-advisor-jake-sullivan-on-the-upcoming-vote-on-reauthorization-and-reform-of-fisa-section-702",
+          "note": "FISA Amendments Act enacts Section 702 (warrantless targeting of non-US persons with provider assistance)"
+        },
+        {
+          "series": "event",
+          "x": "2011",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/internet/fact-sheet/mobile/",
+          "note": "Pew's first smartphone survey: 35% of US adults"
+        },
+        {
+          "series": "event",
+          "x": "2012",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://www.law.cornell.edu/supremecourt/text/10-1259",
+          "note": "US v. Jones: 28-day GPS tracking; concurrences flag long-term monitoring"
+        },
+        {
+          "series": "event",
+          "x": "2013",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://www.pulitzer.org/winners/guardian-us",
+          "note": "Snowden disclosures: Verizon FISC metadata order (5 Jun) and PRISM (6 Jun)"
+        },
+        {
+          "series": "event",
+          "x": "2013",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3607247",
+          "note": "de Montjoye: 4 location points identify 95% of 1.5M people"
+        },
+        {
+          "series": "event",
+          "x": "2014",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://www.ftc.gov/news-events/news/press-releases/2014/05/ftc-recommends-congress-require-data-broker-industry-be-more-transparent-give-consumers-greater",
+          "note": "FTC data broker report; Bankston & Soltani 'Tiny Constables' cost estimates; PCLOB Section 215 report"
+        },
+        {
+          "series": "event",
+          "x": "2015",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://documents.pclob.gov/prod/Documents/OversightReport/87c7e900-6162-4274-8f3a-d15e3ab9c2e4/PCLOB%20USA%20Freedom%20Act%20Report%20(Unclassified).pdf",
+          "note": "USA FREEDOM Act ends NSA bulk telephone records program under Section 215"
+        },
+        {
+          "series": "event",
+          "x": "2018",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://supreme.justia.com/cases/federal/us/585/16-402",
+          "note": "Carpenter v. US requires warrant for 127 days of CSLI"
+        },
+        {
+          "series": "event",
+          "x": "2018",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://nvlpubs.nist.gov/nistpubs/ir/2018/NIST.IR.8238.pdf",
+          "note": "NIST FRVT: face search 20x more accurate 2014-2018 (CNN adoption)"
+        },
+        {
+          "series": "event",
+          "x": "2018",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://www.irishtimes.com/business/technology/your-apps-know-where-you-were-last-night-and-they-re-not-keeping-it-secret-1.3726102",
+          "note": "NYT: at least 75 companies receive precise app location data"
+        },
+        {
+          "series": "event",
+          "x": "2019",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://securitytoday.com/articles/2019/12/09/one-billion-surveillance-cameras-expected.aspx",
+          "note": "IHS Markit: ~770M cameras worldwide, ~54% in China"
+        },
+        {
+          "series": "event",
+          "x": "2022",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://dni.gov/index.php/newsroom/press-releases/press-releases-2023/3701-dni-haines-statement-on-declassified-report-on-commercially-available-information",
+          "note": "ODNI Senior Advisory Group report on commercially available information (declassified 2023)"
+        },
+        {
+          "series": "event",
+          "x": "2023",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://arxiv.org/abs/2310.07298",
+          "note": "Staab et al.: LLMs infer personal attributes from text (ICLR 2024)"
+        },
+        {
+          "series": "event",
+          "x": "2024",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://www.rcfp.org/house-passes-2-year-extension-of-section-702/",
+          "note": "RISAA reauthorizes Section 702 for two years; expands ECSP definition"
+        },
+        {
+          "series": "event",
+          "x": "2024",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://www.biometricupdate.com/202406/clearview-facial-recognition-searches-double-database-reaches-50b-images",
+          "note": "Clearview claims 50B scraped face images"
+        },
+        {
+          "series": "event",
+          "x": "2025",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://techcrunch.com/2025/02/02/ai-systems-with-unacceptable-risk-are-now-banned-in-the-eu/",
+          "note": "EU AI Act Article 5 bans untargeted facial scraping (2 Feb)"
+        },
+        {
+          "series": "event",
+          "x": "2025",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://openai.com/index/disrupting-malicious-uses-of-ai-peer-review",
+          "note": "OpenAI disrupts PRC-linked 'Peer Review' surveillance-tool network (Feb)"
+        },
+        {
+          "series": "event",
+          "x": "2025",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://www.theregister.com/2025/04/21/ice_enlists_palantir_to_develop/",
+          "note": "ICE awards Palantir ImmigrationOS (~$30M, Apr)"
+        },
+        {
+          "series": "event",
+          "x": "2025",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://arxiv.org/abs/2504.19373v2",
+          "note": "o3 photo geolocation privacy study ('Doxing via the Lens')"
+        },
+        {
+          "series": "event",
+          "x": "2026",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://www.brennancenter.org/index%2Ephp/our-work/research-reports/section-702-surveillance-will-continue-until-march-2027-even-if-statute",
+          "note": "FISC approves 702 certifications valid to 17 Mar 2027 (17 Mar)"
+        },
+        {
+          "series": "event",
+          "x": "2026",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://www.cnbc.com/2026/04/30/fisa-section-702-congress-extension.html",
+          "note": "House passes 702 renewal 235-191 without warrant requirement (29 Apr); 45-day extension (30 Apr)"
+        },
+        {
+          "series": "event",
+          "x": "2026",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://www.npr.org/2026/06/12/nx-s1-5856291/fisa-702-surveillance",
+          "note": "Section 702 statute lapses (12 Jun); collection continues under certifications"
+        },
+        {
+          "series": "event",
+          "x": "2026",
+          "value": 1,
+          "unit": "event",
+          "status": "historical",
+          "source_url": "https://prospect.org/2026/12/16/house-republican-leaders-fisa-vote-jim-himes/",
+          "note": "December: dispute over 9 Dec deadline; renewal debated for year-end must-pass bills"
+        }
+      ]
+    },
+    {
+      "name": "internet_smartphone_penetration",
+      "title": "Internet and smartphone adoption, US and world",
+      "description": "Pew US internet use and smartphone ownership; ITU share of world population online.",
+      "rows": [
+        {
+          "series": "US adults using internet (Pew)",
+          "x": "2000",
+          "value": 50,
+          "unit": "percent",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/internet/fact-sheet/internet-broadband/",
+          "note": "Pew: 'about half' when tracking began early 2000"
+        },
+        {
+          "series": "US adults using internet (Pew)",
+          "x": "2023",
+          "value": 95,
+          "unit": "percent",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/internet/fact-sheet/internet-broadband/",
+          "note": ""
+        },
+        {
+          "series": "US adults using internet (Pew)",
+          "x": "2024",
+          "value": 96,
+          "unit": "percent",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/internet/fact-sheet/internet-broadband/",
+          "note": ""
+        },
+        {
+          "series": "US adults using internet (Pew)",
+          "x": "2025",
+          "value": 96,
+          "unit": "percent",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/internet/fact-sheet/internet-broadband/",
+          "note": ""
+        },
+        {
+          "series": "US adults owning smartphone (Pew)",
+          "x": "2011",
+          "value": 35,
+          "unit": "percent",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/internet/fact-sheet/mobile/",
+          "note": ""
+        },
+        {
+          "series": "US adults owning smartphone (Pew)",
+          "x": "2013",
+          "value": 56,
+          "unit": "percent",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/internet/fact-sheet/mobile/",
+          "note": ""
+        },
+        {
+          "series": "US adults owning smartphone (Pew)",
+          "x": "2016",
+          "value": 77,
+          "unit": "percent",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/internet/fact-sheet/mobile/",
+          "note": ""
+        },
+        {
+          "series": "US adults owning smartphone (Pew)",
+          "x": "2019",
+          "value": 81,
+          "unit": "percent",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/internet/fact-sheet/mobile/",
+          "note": ""
+        },
+        {
+          "series": "US adults owning smartphone (Pew)",
+          "x": "2021",
+          "value": 85,
+          "unit": "percent",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/internet/fact-sheet/mobile/",
+          "note": ""
+        },
+        {
+          "series": "US adults owning smartphone (Pew)",
+          "x": "2025",
+          "value": 91,
+          "unit": "percent",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/internet/fact-sheet/mobile/",
+          "note": "Survey-year label varies across cached versions (2025 vs 2026)"
+        },
+        {
+          "series": "World population using internet (ITU)",
+          "x": "2005",
+          "value": 17,
+          "unit": "percent",
+          "status": "historical",
+          "source_url": "https://www.itu.int/hub/publication/d-ind-ict_mdd-2019/",
+          "note": "ITU: 'nearly 17 per cent'"
+        },
+        {
+          "series": "World population using internet (ITU)",
+          "x": "2010",
+          "value": 30,
+          "unit": "percent",
+          "status": "estimate",
+          "source_url": "https://www.Wikipedia.org/wiki/Internet_penetration",
+          "note": "Secondary table citing ITU"
+        },
+        {
+          "series": "World population using internet (ITU)",
+          "x": "2017",
+          "value": 48,
+          "unit": "percent",
+          "status": "estimate",
+          "source_url": "https://www.Wikipedia.org/wiki/Internet_penetration",
+          "note": "Secondary table citing ITU"
+        },
+        {
+          "series": "World population using internet (ITU)",
+          "x": "2019",
+          "value": 53.6,
+          "unit": "percent",
+          "status": "historical",
+          "source_url": "https://www.itu.int/hub/publication/d-ind-ict_mdd-2019/",
+          "note": ""
+        },
+        {
+          "series": "World population using internet (ITU)",
+          "x": "2021",
+          "value": 63,
+          "unit": "percent",
+          "status": "estimate",
+          "source_url": "https://www.Wikipedia.org/wiki/Internet_penetration",
+          "note": "Secondary table citing ITU"
+        },
+        {
+          "series": "World population using internet (ITU)",
+          "x": "2024",
+          "value": 71,
+          "unit": "percent",
+          "status": "historical",
+          "source_url": "https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-internet-use",
+          "note": ""
+        },
+        {
+          "series": "World population using internet (ITU)",
+          "x": "2025",
+          "value": 74,
+          "unit": "percent",
+          "status": "historical",
+          "source_url": "https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-internet-use",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "storage_cost_per_gb",
+      "title": "Hard-drive storage cost per GB (nominal USD)",
+      "description": "Approximate HDD cost per gigabyte; early-2000s retail example plus Backblaze bulk purchase averages.",
+      "rows": [
+        {
+          "series": "HDD cost per GB",
+          "x": "early 2000s",
+          "value": 6.0,
+          "unit": "USD per GB",
+          "status": "estimate",
+          "source_url": "https://engadget.com/2318027/what-data-storage-looked-like-early-2000s-vs-today/",
+          "note": "Single retail example (10GB drive); approximate"
+        },
+        {
+          "series": "HDD cost per GB",
+          "x": "2009",
+          "value": 0.11,
+          "unit": "USD per GB",
+          "status": "historical",
+          "source_url": "https://www.backblaze.com/blog/hard-drive-cost-per-gigabyte/",
+          "note": "Backblaze bulk purchase average"
+        },
+        {
+          "series": "HDD cost per GB",
+          "x": "2015",
+          "value": 0.038,
+          "unit": "USD per GB",
+          "status": "historical",
+          "source_url": "https://www.backblaze.com/blog/hard-drive-cost-per-gigabyte/",
+          "note": "Backblaze, Jan 2015"
+        },
+        {
+          "series": "HDD cost per GB",
+          "x": "2017",
+          "value": 0.028,
+          "unit": "USD per GB",
+          "status": "historical",
+          "source_url": "https://www.backblaze.com/blog/hard-drive-cost-per-gigabyte/",
+          "note": "Backblaze, Jan 2017"
+        },
+        {
+          "series": "HDD cost per GB",
+          "x": "2022",
+          "value": 0.014,
+          "unit": "USD per GB",
+          "status": "historical",
+          "source_url": "https://www.backblaze.com/blog/hard-drive-cost-per-gigabyte/",
+          "note": "Backblaze 16TB drives, nominal USD"
+        }
+      ]
+    },
+    {
+      "name": "global_datasphere_zb",
+      "title": "Global data created/replicated (IDC Global DataSphere)",
+      "description": "IDC DataSphere estimates and forecasts in zettabytes; includes StorageSphere 2020.",
+      "rows": [
+        {
+          "series": "Global DataSphere (data created/replicated)",
+          "x": "2010",
+          "value": 2,
+          "unit": "zettabytes",
+          "status": "estimate",
+          "source_url": "https://www.red-gate.com/blog/database-development/whats-the-real-story-behind-the-explosive-growth-of-data",
+          "note": "Secondary attribution to IDC"
+        },
+        {
+          "series": "Global DataSphere (data created/replicated)",
+          "x": "2018",
+          "value": 33,
+          "unit": "zettabytes",
+          "status": "estimate",
+          "source_url": "https://www.networkworld.com/article/3325397/storage/idc-expect-175-zettabytes-of-data-worldwide-by-2025.html",
+          "note": "IDC/Seagate Data Age 2025"
+        },
+        {
+          "series": "Global DataSphere (data created/replicated)",
+          "x": "2020",
+          "value": 64.2,
+          "unit": "zettabytes",
+          "status": "estimate",
+          "source_url": "https://www.businesswire.com/news/home/20210324005175/en/Data-Creation-and-Replication-Will-Grow-at-a-Faster-Rate-Than-Installed-Storage-Capacity-According-to-the-IDC-Global-DataSphere-and-StorageSphere-Forecasts",
+          "note": "IDC 2021 release"
+        },
+        {
+          "series": "Global DataSphere (data created/replicated)",
+          "x": "2024",
+          "value": 149,
+          "unit": "zettabytes",
+          "status": "estimate",
+          "source_url": "https://rivery.io/blog/big-data-statistics-how-much-data-is-there-in-the-world/",
+          "note": "Statista citing IDC, via secondary blog"
+        },
+        {
+          "series": "Global DataSphere (data created/replicated)",
+          "x": "2025",
+          "value": 181,
+          "unit": "zettabytes",
+          "status": "forecast",
+          "source_url": "https://rivery.io/blog/big-data-statistics-how-much-data-is-there-in-the-world/",
+          "note": "Statista/IDC projection"
+        },
+        {
+          "series": "IDC 2018 forecast for 2025",
+          "x": "2025",
+          "value": 175,
+          "unit": "zettabytes",
+          "status": "forecast",
+          "source_url": "https://www.networkworld.com/article/3325397/storage/idc-expect-175-zettabytes-of-data-worldwide-by-2025.html",
+          "note": "Original IDC forecast"
+        },
+        {
+          "series": "Global StorageSphere installed capacity",
+          "x": "2020",
+          "value": 6.7,
+          "unit": "zettabytes",
+          "status": "estimate",
+          "source_url": "https://www.businesswire.com/news/home/20210324005175/en/Data-Creation-and-Replication-Will-Grow-at-a-Faster-Rate-Than-Installed-Storage-Capacity-According-to-the-IDC-Global-DataSphere-and-StorageSphere-Forecasts",
+          "note": "IDC"
+        }
+      ]
+    },
+    {
+      "name": "surveillance_cameras_installed",
+      "title": "Installed surveillance camera estimates by geography",
+      "description": "Order-of-magnitude estimates from IHS Markit, PreciseSecurity, Comparitech, BSIA and Clarion; methods differ.",
+      "rows": [
+        {
+          "series": "World installed cameras",
+          "x": "2019",
+          "value": 770,
+          "unit": "million",
+          "status": "estimate",
+          "source_url": "https://securitytoday.com/articles/2019/12/09/one-billion-surveillance-cameras-expected.aspx",
+          "note": "IHS Markit"
+        },
+        {
+          "series": "World installed cameras",
+          "x": "2021",
+          "value": 1000,
+          "unit": "million",
+          "status": "forecast",
+          "source_url": "https://securitytoday.com/articles/2019/12/09/one-billion-surveillance-cameras-expected.aspx",
+          "note": "IHS Markit projection '>1 billion'"
+        },
+        {
+          "series": "China installed cameras (IHS)",
+          "x": "2015",
+          "value": 210,
+          "unit": "million",
+          "status": "estimate",
+          "source_url": "https://www.securitysales.com/news/security-camera-penetration-rate/105543/",
+          "note": ""
+        },
+        {
+          "series": "China installed cameras (IHS)",
+          "x": "2018",
+          "value": 349,
+          "unit": "million",
+          "status": "estimate",
+          "source_url": "https://www.securitysales.com/news/security-camera-penetration-rate/105543/",
+          "note": ""
+        },
+        {
+          "series": "China installed cameras (IHS)",
+          "x": "2021",
+          "value": 567,
+          "unit": "million",
+          "status": "forecast",
+          "source_url": "https://www.securitysales.com/news/security-camera-penetration-rate/105543/",
+          "note": ""
+        },
+        {
+          "series": "China installed cameras (PreciseSecurity)",
+          "x": "2019",
+          "value": 200,
+          "unit": "million",
+          "status": "estimate",
+          "source_url": "https://www.scmp.com/tech/gear/article/3040974/china-most-surveilled-nation-us-has-largest-number-cctv-cameras-capita",
+          "note": "Conflicts with IHS/Comparitech"
+        },
+        {
+          "series": "China installed cameras (Comparitech)",
+          "x": "2021",
+          "value": 700,
+          "unit": "million",
+          "status": "estimate",
+          "source_url": "https://www.comparitech.com/vpn-privacy/the-worlds-most-surveilled-cities/",
+          "note": "Skynet-era estimate"
+        },
+        {
+          "series": "US installed cameras (IHS)",
+          "x": "2021",
+          "value": 85,
+          "unit": "million",
+          "status": "forecast",
+          "source_url": "https://www.securitysales.com/news/security-camera-penetration-rate/105543/",
+          "note": ""
+        },
+        {
+          "series": "US installed cameras (PreciseSecurity)",
+          "x": "2019",
+          "value": 50,
+          "unit": "million",
+          "status": "estimate",
+          "source_url": "https://www.scmp.com/tech/gear/article/3040974/china-most-surveilled-nation-us-has-largest-number-cctv-cameras-capita",
+          "note": ""
+        },
+        {
+          "series": "UK installed cameras (BSIA)",
+          "x": "2013",
+          "value": 4.9,
+          "unit": "million",
+          "status": "estimate",
+          "source_url": "https://reason.com/?p=195966",
+          "note": "Most likely value, range ~4.1-5.9M"
+        },
+        {
+          "series": "UK installed cameras (Clarion)",
+          "x": "2022",
+          "value": 7.37,
+          "unit": "million",
+          "status": "estimate",
+          "source_url": "https://clarionuk.com/?p=6051",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "section_702_targets",
+      "title": "FISA Section 702 estimated targets (ODNI)",
+      "description": "ODNI Annual Statistical Transparency Report estimates of non-US-person targets (selector users).",
+      "rows": [
+        {
+          "series": "Section 702 estimated targets",
+          "x": "2013",
+          "value": 89138,
+          "unit": "targets",
+          "status": "historical",
+          "source_url": "https://www.dni.gov/files/icotr/ic_transparecy_report_cy2016_5_2_17.pdf",
+          "note": "Year label inferred from report order"
+        },
+        {
+          "series": "Section 702 estimated targets",
+          "x": "2014",
+          "value": 92707,
+          "unit": "targets",
+          "status": "historical",
+          "source_url": "https://www.dni.gov/files/icotr/ic_transparecy_report_cy2016_5_2_17.pdf",
+          "note": "Year label inferred from report order"
+        },
+        {
+          "series": "Section 702 estimated targets",
+          "x": "2015",
+          "value": 94368,
+          "unit": "targets",
+          "status": "historical",
+          "source_url": "https://www.dni.gov/files/icotr/ic_transparecy_report_cy2016_5_2_17.pdf",
+          "note": "Year label inferred from report order"
+        },
+        {
+          "series": "Section 702 estimated targets",
+          "x": "2016",
+          "value": 106469,
+          "unit": "targets",
+          "status": "historical",
+          "source_url": "https://www.dni.gov/files/icotr/ic_transparecy_report_cy2016_5_2_17.pdf",
+          "note": ""
+        },
+        {
+          "series": "Section 702 estimated targets",
+          "x": "2018",
+          "value": 164770,
+          "unit": "targets",
+          "status": "historical",
+          "source_url": "https://www.intel.gov/assets/documents/702-documents/statistical-transparency-report/2021_odni_annual_statistical_transparency_report_for_cy2020.pdf",
+          "note": ""
+        },
+        {
+          "series": "Section 702 estimated targets",
+          "x": "2019",
+          "value": 204968,
+          "unit": "targets",
+          "status": "historical",
+          "source_url": "https://www.intel.gov/assets/documents/702-documents/statistical-transparency-report/2021_odni_annual_statistical_transparency_report_for_cy2020.pdf",
+          "note": ""
+        },
+        {
+          "series": "Section 702 estimated targets",
+          "x": "2020",
+          "value": 202723,
+          "unit": "targets",
+          "status": "historical",
+          "source_url": "https://www.intel.gov/assets/documents/702-documents/statistical-transparency-report/2021_odni_annual_statistical_transparency_report_for_cy2020.pdf",
+          "note": ""
+        },
+        {
+          "series": "Section 702 estimated targets",
+          "x": "2021",
+          "value": 232432,
+          "unit": "targets",
+          "status": "historical",
+          "source_url": "https://archive.dni.gov/files/CLPT/documents/2023_ASTR_for_CY2022.pdf",
+          "note": ""
+        },
+        {
+          "series": "Section 702 estimated targets",
+          "x": "2023",
+          "value": 268590,
+          "unit": "targets",
+          "status": "historical",
+          "source_url": "https://www.odni.gov/wp-content/uploads/dlm_uploads/2025_ASTR_for_CY2024.pdf",
+          "note": ""
+        },
+        {
+          "series": "Section 702 estimated targets",
+          "x": "2024",
+          "value": 291824,
+          "unit": "targets",
+          "status": "historical",
+          "source_url": "https://www.odni.gov/wp-content/uploads/dlm_uploads/2025_ASTR_for_CY2024.pdf",
+          "note": ""
+        },
+        {
+          "series": "Section 702 estimated targets",
+          "x": "2025",
+          "value": 349823,
+          "unit": "targets",
+          "status": "historical",
+          "source_url": "https://www.dni.gov/files/CLPT/documents/2026_ASTR_for_CY2025.pdf",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "contradictions": [
+    "Section 702 deadline: administration claims reauthorization needed by 9 Dec 2026; Brennan Center argues certifications are grandfathered/auto-extended so the real deadline is 17 Mar 2027.",
+    "RISAA Senate passage dated variously 13 April and early 20 April 2024; 20 April is consistent with the reported deadline and post-lapse passage.",
+    "China camera counts range from 200M (PreciseSecurity) to 567M projected (IHS) to ~700M (Comparitech).",
+    "US vs China per-capita camera density: PreciseSecurity puts US slightly higher (15.3 vs 14.4 per 100); Comparitech implies China ~49 per 100.",
+    "UK camera totals: 4.9M (BSIA 2013), 5.2M (secondary), 7.37M (Clarion 2022); '7.5M BSIA' attribution appears erroneous.",
+    "Acxiom data depth reported as 3,000 segments per US consumer vs ~1,500 data points.",
+    "IDC DataSphere forecasts repeatedly revised upward (2020: 44 ZB forecast vs 64.2 ZB actual; 2025: 163 -> 175 -> ~181 ZB); CAGR for 33->175 ZB misreported as 61% (correct ~27%).",
+    "LLM price-decline rates: Epoch 9-900x/yr (median ~40x), later ~13x/yr average; Gundlach et al. ~3x/yr pure algorithmic efficiency.",
+    "Value of bulk collection: PCLOB/EFF found limited counterterrorism value for 215; IC maintains 702 is indispensable; a former NSA GC called the 2026 lapse not 'sky-is-falling'."
+  ],
+  "limitations": [
+    "WebFetch could not reach primary sources (yalelawjournal.org, reclaimthenet.org failed DNS); all figures drawn from search-result summaries.",
+    "Camera installed-base data are proprietary (Omdia/IHS); public figures are dated and methodologically inconsistent.",
+    "Post-June 2026 Section 702 status relies partly on a legislative tracker and advocacy sources; status after ~16 Dec 2026 unknown.",
+    "Storage cost series mixes retail examples and bulk averages; nominal USD, not inflation-adjusted.",
+    "DataSphere series mixes IDC releases with Statista-derived values; 2010 figure is a secondary attribution.",
+    "2025-26 AI surveillance capability figures (Clearview, Flock, Zignal) are vendor or advocacy claims without independent audit.",
+    "Legal history is US-centric; China/UK/EU coverage thinner."
+  ],
+  "unresolved": [
+    "Was Section 702 reauthorized in December 2026 year-end legislation, and with which reforms?",
+    "How much commercially available information (location, RTB) do US agencies currently hold?",
+    "Current (2025-26) global and Chinese camera installed base and share with AI analytics.",
+    "Full Bankston & Soltani foot-pursuit figures, and an AI-era update pricing interpretation per person-hour.",
+    "Systematic (non-demo) accuracy and misidentification rates for AI photo geolocation and LLM attribute inference.",
+    "Whether retrospective AI re-analysis of legacy data constitutes a new Fourth Amendment search.",
+    "Primary-source year-2000 baselines for US digital ad revenue and global data volume."
+  ]
+}

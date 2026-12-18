@@ -1,0 +1,543 @@
+{
+  "workstream": "Government and Institutional Power",
+  "prefix": "GOV",
+  "verdicts": [
+    {
+      "claim_id": "GOV-01",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.opb.org/article/2026/04/17/house-extends-surveillance-powers-for-10-days/",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. RISAA was enacted on 20 Apr 2024 with a two-year sunset, giving 20 Apr 2026. Independent search shows the House passed a 10-day stopgap on 17 Apr 2026 ahead of that deadline. The sibling ledger (HIS-04) independently confirmed this."
+    },
+    {
+      "claim_id": "GOV-02",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://rollcall.com/2026/06/11/house-vote-puts-surveillance-authority-on-path-to-lapse/",
+      "note": "Independent search (Axios, Roll Call, EPIC, Washington Examiner, Govexec, Defense One) confirms the 11 Jun 2026 House rejection of a ~three-week patch, 198-218 (15 not voting; 19 Republicans opposed), and the first lapse since 2008. The sibling ledger (HIS-01) confirms the 12 Jun lapse. Two omissions: (a) the bill was under an expedited procedure, and (b) the widely reported proximate cause was the fight over Bill Pulte's appointment as acting DNI, plus demands for reform. The cited source_url is the December CBS article, not a June source; cite Roll Call or Axios instead. The status could be raised to confirmed_fact."
+    },
+    {
+      "claim_id": "GOV-03",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.brennancenter.org/media/16516/download/bcj_one-pager_fake-december-deadline_0.pdf",
+      "note": "Consistent with the sibling verification (HIS-02, Brennan Center): FISC certifications were renewed in March 2026 and run to ~17 Mar 2027. Caveat for the report: continued collection after a statutory lapse rests on the transition clause and the 2008 Yahoo precedent. It is a legal position the administration and Brennan both accept, but no court has tested it for a long lapse. Present it as such, not as settled law. The Record page could not be fetched."
+    },
+    {
+      "claim_id": "GOV-04",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://www.latintimes.com/house-votes-fisa-section-702-extension-june-2027-602952",
+      "note": "An independent search for a December 2026 six-month extension passed 333-88 returned no matching coverage (index lag is possible). CBS, The Record and Latin Times could not be fetched. The Latin Times URL slug ('extension-june-2027') is consistent with the claim. The 01-historical verifier found Bloomberg Government describing H.R. 11245 (Dec 2026) as an extension through 31 Dec 2029, and a failed House rule on an FY2027 NDAA + 702 package (14 R + 210 D against). The dossier omits both and should reconcile them with the six-month bill. A 333-88 vote under suspension (two-thirds threshold) is internally plausible. Treat this as single-sourced and very recent. Keep 'corroborated' only if CBS and a second independent outlet are confirmed on a re-read. The Mike Lee 'vow' and the Thune quote were not checked."
+    },
+    {
+      "claim_id": "GOV-05",
+      "verdict": "corrected",
+      "corrected_claim": "On 29 April 2026 the House voted 235-191 to renew Section 702 for three years (reportedly to 30 April 2029) without a warrant requirement and with a CBDC-ban rider. The Senate did not pass it (a 5 June motion failed 47-52). Congress instead enacted a 45-day extension on 30 April (House 261-111), after which the authority lapsed on 12 June 2026.",
+      "corrected_value": 235,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://www.gpb.org/news/2026/04/29/house-extends-controversial-spy-tool-senate-path-unclear-ahead-of-deadline",
+      "note": "REFUTES the dossier's framing. Independent search (ABC/GMA 'House passes 3-year FISA reauthorization', 29 Apr 2026: 235-191, 22 R against, 42 D for) and the sibling ledger (HIS-05/06/07: NPR/GPB, Bloomberg Gov, Washington Examiner) confirm the vote. It does NOT conflict with the June lapse: the bill never became law. The Senate rejected it (CBDC 'poison pill'; the 5 Jun motion failed 47-52), and Congress instead cleared a 45-day extension on 30 Apr (House 261-111). The status 'disputed' and low confidence are wrong. The 2029 end date and the S. 1318 vehicle remain tracker-only. The dossier's 'contradictions' entry and line 256 should be removed."
+    },
+    {
+      "claim_id": "GOV-06",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://dni.gov/index.php/newsroom/press-releases/press-releases-2023/3701-dni-haines-statement-on-declassified-report-on-commercially-available-information",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. The SAG report is dated 27 Jan 2022 and was publicly released on 9 Jun 2023 under pressure from Sen. Wyden. Its findings, that CAI is acquired in large volume and can reveal sensitive and intimate information, match the report. Accurate."
+    },
+    {
+      "claim_id": "GOV-07",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://epic.org/odni-report-on-intelligence-agencies-data-purchases-underscores-urgency-of-reform/",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. The SAG report itself states that the IC cannot fully know how much CAI it acquires or how it is used. It also discusses how Carpenter is narrowly construed for purchased data. EPIC's summary is a fair characterization, but cite the SAG report directly for the first sentence."
+    },
+    {
+      "claim_id": "GOV-08",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.dni.gov/files/ODNI/documents/CAI/Commercially-Available-Information-Statement-May2024.pdf",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. The ODNI 'Policy Framework for Commercially Available Information' (May 2024) introduces 'Sensitive CAI' with heightened safeguards and does not prohibit purchases. The 'formalizes rather than prohibits' wording is a fair analytical gloss."
+    },
+    {
+      "claim_id": "GOV-09",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://carnegieendowment.org/research/2019/09/the-global-expansion-of-ai-surveillance",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. 75 of 176 countries, with facial recognition in 64, smart/safe city in 56 and smart policing in 52, matches Feldstein (Sept 2019). The sibling ledger ECO-39 agrees. The data are stale for a 2026 report."
+    },
+    {
+      "claim_id": "GOV-10",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://carnegieendowment.org/research/2019/09/the-global-expansion-of-ai-surveillance",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. Matches the AIGS 2019 text: Chinese companies in 63 countries, Huawei in at least 50, US firms in 32. Note that 'supplied' means at least one documented deployment, not market share."
+    },
+    {
+      "claim_id": "GOV-11",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://carnegieendowment.org/research/2019/09/the-global-expansion-of-ai-surveillance",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. AIGS 2019 reports that 51% of advanced democracies deploy AI surveillance systems and that the index does not distinguish legitimate from unlawful use. Accurate."
+    },
+    {
+      "claim_id": "GOV-12",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://data.mendeley.com/datasets/gjhf5y4xjp",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. The headline '97 of 179 countries' (2022 update) is consistent with the verifier's recollection. The technique breakdown (78/69/64/38) could not be checked, and the Mendeley dataset could not be fetched. Cross-year comparisons with 2019 conflate real diffusion with expanded coding effort and a larger country set. Suggest status 'corroborated' until the dataset is read."
+    },
+    {
+      "claim_id": "GOV-13",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://bbc.in/3LSa38Z",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. Matches the BBC (27 Mar 2023) interview: the CEO said US police had run nearly a million searches. 'estimate' with a self-reported caveat is the right label. observe_or_infer 'infer' is a mislabel: this is a vendor self-report and should be 'n/a' or 'observe'. Replace the bbc.in shortlink with the canonical bbc.com article URL (not resolved here)."
+    },
+    {
+      "claim_id": "GOV-14",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.engadget.com/clearview-ceo-claims-companys-database-of-scraped-images-is-now-30-billion-strong-174921576.html",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. 30 billion (Mar 2023) is a vendor claim. 20 billion was Clearview's 2022 figure (it was 10B in late 2021). The 'estimate' label fits."
+    },
+    {
+      "claim_id": "GOV-15",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://www.buzzfeednews.com/article/ryanmac/clearview-ai-fbi-ice-global-law-enforcement",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. BuzzFeed News (27 Feb 2020) reported more than 2,200 law enforcement departments, agencies and companies across 27 countries, and that Clearview disputed the list. Because this is a leaked log reported by one outlet, 'corroborated' would be a more defensible status than confirmed_fact. The URL path appears to be missing '/article/'."
+    },
+    {
+      "claim_id": "GOV-16",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://chicago.suntimes.com/the-watchdogs/2025/10/31/ice-trump-facial-recognition-clearview-police-oversight",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. Consistent with Sept 2025 reporting of an ICE HSI contract with Clearview worth up to ~$9.2M. $9.2M is a ceiling value, not money spent. The '50+ billion' figure is vendor-described, and Clearview first claimed 50B in June 2024 (see sibling HIS-27). Moderate confidence. Single-source journalism is labelled confirmed_fact; prefer the USAspending/SAM.gov award record."
+    },
+    {
+      "claim_id": "GOV-17",
+      "verdict": "corrected",
+      "corrected_claim": "In early 2026 CBP planned a one-year, ~$225K Clearview AI contract (15 licenses at the National Targeting Center) providing access to what the vendor describes as more than 60 billion publicly available images.",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://fedscoop.com/dhs-cbp-contract-biometric-facial-recognition-ai/",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. The verifier recalls early-2026 reporting (FedScoop/WIRED, ~Feb 2026) of a one-year CBP-Clearview deal of ~$225K for National Targeting Center 'tactical targeting', citing 60B+ images. The year field should be 2026, not null. 'Confirmed_fact' overstates a contract plan relayed by trade press; use 'corroborated'. The value field holds a vendor image count, not the contract value, which is confusing."
+    },
+    {
+      "claim_id": "GOV-18",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.theregister.com/2025/04/21/ice_enlists_palantir_to_develop/",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. The ~$29.8M ImmigrationOS modification (Apr 2025), including 'near real-time visibility' into self-deportation, matches 2025 reporting and the sibling ledger HIS-40. observe_or_infer 'infer' is odd for a contract fact. Strictly this was a modification of an existing Palantir ICE contract, though it is reported as sole-source."
+    },
+    {
+      "claim_id": "GOV-19",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://www.inquirer.com/politics/nation/palantir-20251204.html",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. The verifier has no record of a 25 Sept 2025 renewal bringing the total to ~$60M, and the Inquirer page could not be fetched. Because the claim rests on one source, label it 'corroborated' at most until it is checked against USAspending. The non-disclosure point is plausible."
+    },
+    {
+      "claim_id": "GOV-20",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://theintercept.com/2021/04/02/ice-database-surveillance-lexisnexis/",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. The Intercept (2 Apr 2021) reported a $16.8M ICE-LexisNexis (Accurint) contract. The data included credit history, bankruptcy records, license plate images and cellular subscriber information. Accurate."
+    },
+    {
+      "claim_id": "GOV-21",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.lawnext.com/2026/04/the-legal-tech-giants-powering-ice-part-1-how-thomson-reuters-and-lexisnexis-helped-support-americas-immigration-surveillance-machine.html",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. Could not check the LawNext figures ($51.6M total; TR LEIDS-5 $22.8M expiring 31 May 2026). The sum mixes contract ceilings across different periods. Whether the TR contract was renewed after 31 May 2026 is now knowable and should be checked, because the claim is stale as of December."
+    },
+    {
+      "claim_id": "GOV-22",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://immpolicytracking.org/policies/ice-launches-new-facial-recognition-app-to-identify-people/",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. Mobile Fortify's existence and function match 404 Media's June 2025 reporting. The '~100,000 field uses' figure comes second-hand via a tracker and could not be traced to the WIRED original. 'estimate' with low confidence is appropriate. Cite WIRED directly, or drop the number."
+    },
+    {
+      "claim_id": "GOV-23",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://www.biometricupdate.com/202606/ice-plans-to-give-local-police-facial-recognition-app-for-immigration-enforcement",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. A single trade-press report of a planning document (June 2026) could not be checked. The status 'confirmed_fact' is too strong for a reported plan from one outlet; use 'corroborated'. The dossier should also say whether the extension to 287(g) officers actually happened by December 2026."
+    },
+    {
+      "claim_id": "GOV-24",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.washingtontimes.com/news/2026/sep/8/appeals-court-rules-irs-broke-privacy-laws-turning-records-ice/",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. Underlying numbers are consistent with 2025 record: ICE requested addresses for ~1.28M people; IRS disclosed ~47,000 (47,289) in Aug 2025; district court (Judge Kollar-Kotelly, Nov 2025) enjoined the procedure in Center for Taxpayer Rights v. IRS. The 8 Sept 2026 D.C. Circuit affirmance itself post-dates verifier knowledge and could not be fetched. Dossier rightly notes 47,289 addresses != unique persons."
+    },
+    {
+      "claim_id": "GOV-25",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.congress.gov/crs-product/LSB11413",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. The 7 Apr 2025 IRS-ICE MOU signing date is correct. The May 2025 district-court denial of a PI against the MOU (Centro de Trabajadores Unidos v. Bessent) also matches the verifier's knowledge. The 24 Feb 2026 D.C. Circuit affirmance could not be checked, and the CRS page could not be fetched."
+    },
+    {
+      "claim_id": "GOV-26",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.npr.org/2025/08/26/nx-s1-5517977/social-security-doge-privacy",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. Charles Borges' 26 Aug 2025 whistleblower disclosure alleged that NUMIDENT data covering more than 300M people was copied into a cloud environment lacking independent oversight. SSA said it was unaware of any compromise. Accurate. Use the canonical URL (drop '/page/3'). Omission: in Jan 2026 a DOJ court filing reportedly acknowledged that DOGE-affiliated SSA staff had shared data improperly, including via an unapproved third-party server and an agreement with a political advocacy group. The dossier should include this because it moves the matter beyond a bare allegation (verifier recollection; not re-checked)."
+    },
+    {
+      "claim_id": "GOV-27",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.pewresearch.org/short-reads/2026/11/09/what-we-know-and-dont-know-about-flocks-license-plate-cameras/",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. The Pew short read (Nov 2026) and Flock's Aug 2026 claim post-date verifier knowledge, and pewresearch.org was unreachable. The sibling HIS-46 gives a range of 80k-120k from other sources. OSM-mapped nodes are a crowdsourced lower bound, not an inventory. 'estimate' is correct."
+    },
+    {
+      "claim_id": "GOV-28",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.npr.org/2026/02/17/nx-s1-5612825/flock-contracts-canceled-immigration-surveillance-concerns",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. Could not check NPR's 'at least 30' or the later '53 municipalities in 20 states' (TechSpot, which is secondary). Several cancellations (e.g. Austin, Evanston, Mountain View) were widely reported in 2025, so the claim is plausible. The two counts use different start dates and definitions, so do not chart them as a trend."
+    },
+    {
+      "claim_id": "GOV-29",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://jsis.washington.edu/humanrights/2025/10/21/leaving-the-door-wide-open/",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. The UW Center for Human Rights report (Oct 2025) on Washington agencies' Flock sharing with Border Patrol matches the verifier's recollection, though moderate confidence on the exact count of 8. The 'appear to have' hedging in the claim is appropriate because the findings derive from audit logs."
+    },
+    {
+      "claim_id": "GOV-30",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://fortune.com/2025/01/16/police-continue-to-use-facial-recognition-software-despite-evidence-of-racial-bias-and-false-arrests",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. The Washington Post's 'Arrested by AI' investigation (13 Jan 2025) identified at least eight people wrongfully arrested after facial recognition matches. Accurate. Cite the WaPo original (Jan 2025) directly rather than the Fortune rewrite; the WaPo URL was not fetched here. observe_or_infer 'infer' is a mislabel; this is a documented count."
+    },
+    {
+      "claim_id": "GOV-31",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://idtechwire.com/aclu-says-14-wrongful-arrests-now-tied-to-police-facial-recognition/",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. The cases named (e.g. the two Detroit cases) are well documented, but the April 2026 ACLU count of 14 could not be checked. Replace the IDTechWire secondary source with the ACLU primary page. The status 'confirmed_fact' fits a documented lower bound only if the ACLU page confirms it; until then use 'corroborated'. The sibling REG-34 reuses this claim and is not independent."
+    },
+    {
+      "claim_id": "GOV-32",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.foxnews.com/us/grandmother-sues-alleged-ai-facial-recognition-error-led-months-jail-experts-sound-alarm",
+      "note": "Not checked: the search budget was exhausted. The claim is undated, the expert's basis is unknown, and it may count non-FR 'AI' errors. It is not comparable with the WaPo and ACLU documented counts. Recommend dropping it from quantitative use and keeping only a qualitative mention."
+    },
+    {
+      "claim_id": "GOV-33",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://news.met.police.uk/news/live-facial-recognition-helping-to-make-the-capital-safer-according-to-new-report-502769",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. Could not fetch the Met page, and the sibling REG-33 just reuses GOV-33. The figure is plausible against earlier Met statements (more than 1,000 LFR arrests since early 2024, reported mid-2025). Key caveat: these are police self-reported arrests 'attributed' to LFR. They are not convictions and not independently audited, so present them as 'Met-reported'. observe_or_infer 'infer' is a mislabel."
+    },
+    {
+      "claim_id": "GOV-34",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.itv.com/news/london/2025-09-10/live-facial-recognition-has-led-to-over-700-arrests-this-year-met-boss-says",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. Not checked. The figure is plausible and internally consistent with GOV-33 (962 over Sept-Sept versus 700+ year to date by Sept 2025). It is a Commissioner's statement; ITV is reporting what he said."
+    },
+    {
+      "claim_id": "GOV-35",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.theregister.com/public-sector/2026/05/13/london-cops-hail-fixed-facial-recognition-cams-after-suspects-collared-every-35-mins/5239521",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. The Croydon fixed-camera pilot (live from autumn 2025) is real. The 173 arrests in 24 operations and 'one every 35 minutes' could not be checked. source_type is 'government', but the source_url is The Register (journalism), so fix one or the other. 'One every 35 minutes' is the Met's framing and depends on how operating minutes are counted."
+    },
+    {
+      "claim_id": "GOV-36",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.biometricupdate.com/202601/london-police-says-facial-recognition-contributed-to-murder-rate-drop",
+      "note": "Not checked; the dossier itself says attribution is uncertain. The figure combines live and retrospective FR, which makes it non-comparable with the other rows. Recommend excluding it from charts until it is traced to a Met primary source."
+    },
+    {
+      "claim_id": "GOV-37",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.theregister.com/2025/11/03/metropolitan_police_hails_facial_recognition/",
+      "note": "Prior-knowledge check (assistant cutoff June 2026); search budget exhausted after 2 searches and WebFetch blocked for all tried hosts. Not checked. The verifier recalls that the figure derives from the Met's own data on a very small number of false alerts (on the order of 8 of ~10). If so, the percentage rests on a tiny denominator and should be reported as counts, not '80%'. The dossier should give n. The 'disputed' label is appropriate."
+    },
+    {
+      "claim_id": "GOV-38",
+      "verdict": "corrected",
+      "corrected_claim": "Analytical inference: since 2020 the main US growth vector for government AI surveillance has been procurement (data brokers, Clearview, Palantir, Flock) and inter-agency data pooling (IRS/SSA to DHS), more than new statutory collection authority. RISAA 2024's expanded ECSP definition is a partial exception. As a result, procurement law and data-sharing statutes (IRC 6103, Privacy Act) have become key, though not necessarily decisive, constraints.",
+      "corrected_value": null,
+      "corrected_status": "analytical_inference",
+      "evidence_url": "https://www.congress.gov/crs-product/R48592",
+      "note": "This analytical inference is reasonable and labelled correctly, but it overstates one point. RISAA (2024) did expand statutory collection reach by broadening the definition of 'electronic communication service provider' that can be compelled under 702. The claim 'not new statutory collection authority' therefore needs qualifying. Also, 'decisive constraints' is a forecast-like judgment, not an observation."
+    }
+  ],
+  "dataset_checks": [
+    {
+      "dataset": "aigs_index_countries_by_technique",
+      "x": "2019",
+      "series": "Any AI surveillance",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "75 matches AIGS 2019 (prior knowledge; sibling ECO-39 agrees)."
+    },
+    {
+      "dataset": "aigs_index_countries_by_technique",
+      "x": "2019",
+      "series": "Facial recognition",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "64 matches AIGS 2019 (prior knowledge; sibling ECO-39 agrees)."
+    },
+    {
+      "dataset": "aigs_index_countries_by_technique",
+      "x": "2019",
+      "series": "Smart/safe city platforms",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "56 matches AIGS 2019 (prior knowledge; sibling ECO-39 agrees)."
+    },
+    {
+      "dataset": "aigs_index_countries_by_technique",
+      "x": "2019",
+      "series": "Smart policing",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "52 matches AIGS 2019 (prior knowledge; sibling ECO-39 agrees)."
+    },
+    {
+      "dataset": "aigs_index_countries_by_technique",
+      "x": "2022",
+      "series": "Any AI surveillance",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "97 of 179 is consistent with the verifier's recollection of the 2022 update. Not fetched. The country denominator changed (176 to 179), so label the chart as counts from different panels."
+    },
+    {
+      "dataset": "aigs_index_countries_by_technique",
+      "x": "2022",
+      "series": "Facial recognition",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "2022 technique breakdown not independently checked; Mendeley dataset unreachable. Methodology/coverage changes between editions mean 2019->2022 deltas are not pure diffusion."
+    },
+    {
+      "dataset": "aigs_index_countries_by_technique",
+      "x": "2022",
+      "series": "Smart/safe city platforms",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "2022 technique breakdown not independently checked; Mendeley dataset unreachable. Methodology/coverage changes between editions mean 2019->2022 deltas are not pure diffusion."
+    },
+    {
+      "dataset": "aigs_index_countries_by_technique",
+      "x": "2022",
+      "series": "Smart policing",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "2022 technique breakdown not independently checked; Mendeley dataset unreachable. Methodology/coverage changes between editions mean 2019->2022 deltas are not pure diffusion."
+    },
+    {
+      "dataset": "aigs_index_countries_by_technique",
+      "x": "2022",
+      "series": "Social media surveillance",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "2022 technique breakdown not independently checked; Mendeley dataset unreachable. Methodology/coverage changes between editions mean 2019->2022 deltas are not pure diffusion."
+    },
+    {
+      "dataset": "clearview_scale_and_us_federal_contracts",
+      "x": "2022",
+      "series": "Clearview image database (vendor claim)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "20B matches Clearview's 2022 claim (vendor claim)."
+    },
+    {
+      "dataset": "clearview_scale_and_us_federal_contracts",
+      "x": "2023",
+      "series": "Clearview image database (vendor claim)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "30B per the Mar 2023 CEO interview (vendor claim)."
+    },
+    {
+      "dataset": "clearview_scale_and_us_federal_contracts",
+      "x": "2025",
+      "series": "Clearview image database (vendor claim)",
+      "verdict": "corrected",
+      "corrected_value": 50000000000,
+      "note": "Clearview already claimed 50B in June 2024 (sibling HIS-27, Biometric Update). Re-key the x value to 2024, or the chart will imply growth was slower than claimed. The value is unchanged."
+    },
+    {
+      "dataset": "clearview_scale_and_us_federal_contracts",
+      "x": "2025-2026",
+      "series": "Clearview image database (vendor claim)",
+      "verdict": "corrected",
+      "corrected_value": 60000000000,
+      "note": "The CBP deal was reported in early 2026, so set x to '2026'. The value is unchanged."
+    },
+    {
+      "dataset": "clearview_scale_and_us_federal_contracts",
+      "x": "2023",
+      "series": "Clearview cumulative US police searches (vendor claim)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "'Nearly a million' per BBC (Mar 2023), a vendor claim."
+    },
+    {
+      "dataset": "clearview_scale_and_us_federal_contracts",
+      "x": "LexisNexis (2021)",
+      "series": "ICE contract value",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "$16.8M per The Intercept (Apr 2021)."
+    },
+    {
+      "dataset": "clearview_scale_and_us_federal_contracts",
+      "x": "Palantir ImmigrationOS initial (Apr 2025)",
+      "series": "ICE contract value",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "$29.8M reported; rounding to $30M is fine."
+    },
+    {
+      "dataset": "clearview_scale_and_us_federal_contracts",
+      "x": "Palantir ImmigrationOS cumulative (Sep 2025)",
+      "series": "ICE contract value",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "~$60M cumulative after the Sept 2025 renewal is single-sourced (Inquirer) and was not checked."
+    },
+    {
+      "dataset": "clearview_scale_and_us_federal_contracts",
+      "x": "Clearview AI, ICE HSI (Sep 2025)",
+      "series": "ICE contract value",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Consistent with Sept 2025 reporting of a ceiling of up to $9.2M. Label it as a ceiling, not spend."
+    },
+    {
+      "dataset": "clearview_scale_and_us_federal_contracts",
+      "x": "Thomson Reuters + LexisNexis flagship contracts (2026 total)",
+      "series": "ICE contract value",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "LawNext sum not checked. It aggregates three contracts with different periods and ceilings, so do not chart it alongside single-contract values."
+    },
+    {
+      "dataset": "clearview_scale_and_us_federal_contracts",
+      "x": "(dataset design)",
+      "series": "(all)",
+      "verdict": "corrected",
+      "corrected_value": null,
+      "note": "The dataset mixes vendor image counts, vendor search counts and USD contract ceilings in one table. Split it into separate charts (scale vs. contracts). Do not plot images and USD on one axis."
+    },
+    {
+      "dataset": "uk_met_lfr_arrests",
+      "x": "Sep 2024-Sep 2025",
+      "series": "Met LFR arrests (annual report)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Met primary page unreachable. Plausible, but it is a self-reported police figure, not convictions."
+    },
+    {
+      "dataset": "uk_met_lfr_arrests",
+      "x": "Jan-Sep 2025",
+      "series": "Met LFR arrests (Commissioner, YTD)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Commissioner statement relayed by ITV; not checked; consistent with the 962 row."
+    },
+    {
+      "dataset": "uk_met_lfr_arrests",
+      "x": "CY2025",
+      "series": "Met FR arrests (live + retrospective)",
+      "verdict": "remove",
+      "corrected_value": null,
+      "note": "The originating source is uncertain (per the dossier). It mixes live and retrospective FR, so it is not comparable with the other rows. Drop it from the chart unless traced to the Met."
+    },
+    {
+      "dataset": "uk_met_lfr_arrests",
+      "x": "Oct 2025-Mar 2026",
+      "series": "Croydon fixed-camera LFR pilot",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Not checked. The row is tagged 'historical', but the source is The Register relaying a Met claim; some reports say ~170."
+    },
+    {
+      "dataset": "us_fr_wrongful_arrests_documented",
+      "x": "Jan 2025",
+      "series": "Washington Post investigation",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "'At least eight' per WaPo (Jan 2025). Cite WaPo directly."
+    },
+    {
+      "dataset": "us_fr_wrongful_arrests_documented",
+      "x": "Apr 2026 (cases to Aug 2025)",
+      "series": "ACLU count",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Secondary source (IDTechWire); ACLU primary not checked."
+    },
+    {
+      "dataset": "us_fr_wrongful_arrests_documented",
+      "x": "undated",
+      "series": "Expert estimate (Fox News)",
+      "verdict": "remove",
+      "corrected_value": null,
+      "note": "Undated, with an unknown basis, and possibly includes non-FR AI errors. It does not belong in a 'documented' series; mention it in the text only."
+    }
+  ],
+  "missing_or_weak": [
+    "FISA 702 2026 narrative misreads the April 29 House 235-191 three-year renewal as a dubious tracker artifact. It is well corroborated; the Senate killed it over a CBDC-ban rider and the 5 June 47-52 vote. Also missing: the 30 April 45-day extension (House 261-111), the Pulte acting-DNI controversy behind the June failure, and the reported December H.R. 11245 (to 31 Dec 2029) and failed NDAA+702 rule. The sibling 01-historical dossier has these, and the two dossiers should be reconciled.",
+    "RISAA 2024's expansion of the 'electronic communication service provider' definition (new compelled-assistance reach) is omitted, which weakens GOV-38's 'not new statutory authority' framing.",
+    "No FBI US-person query metrics (ODNI ASTR: ~3.4M in CY2021, ~200k in CY2022, ~57k in CY2023). These are the core civil-liberties numbers behind the warrant fight.",
+    "Several 2025-2026 US federal developments are missing. (a) ICE spyware: the Paragon Graphite contract stop-work was reportedly lifted in 2025. (b) ICE social-media monitoring (Zignal Labs ~$5.7M, ShadowDragon). (c) Location-data purchases (Venntel, Fog) and FTC data-broker orders. (d) DHS/USCIS expansion of biometrics collection (proposed rule, late 2025). (e) The reported Jan 2026 DOJ filing acknowledging improper DOGE/SSA data sharing.",
+    "Thin outside the US and UK. China (IJOP, Sharp Eyes), Russia (Moscow FR use against protesters) and India receive only qualitative mention. The Australian/Five Eyes angle is absent despite the project framing: the Identity-matching Services Act 2023, the OAIC Clearview determination (2021), the OAIC Bunnings determination (2024), the Assistance and Access Act 2018 and the Identify and Disrupt Act 2021.",
+    "EU AI Act Art. 5 real-time RBI implementation, the UK LFR legal-framework consultation, and the UK-Apple ADP technical capability notice are flagged unresolved and unverified. The UK items matter because the Met numbers are presented without the legal-basis context.",
+    "Over-reliance on vendor and police self-reports (Clearview image and search counts, Met arrest attributions, Flock camera claims) with no independent audit. Several single-source journalism claims are labelled confirmed_fact (GOV-16, GOV-17, GOV-19, GOV-23, GOV-31).",
+    "Metadata errors: observe_or_infer is set to 'infer' on simple documented counts (GOV-13, 30, 31, 33). GOV-35's source_type 'government' does not match its Register URL. GOV-17 has year null. Non-canonical URLs: GOV-13 bbc.in shortlink, GOV-26 '/page/3', GOV-15 missing '/article/'.",
+    "Verification limitation: this verifier's web-search budget was exhausted after 2 searches, and WebFetch could not resolve any tried host (cbsnews, therecord, congress.gov, goodmorningamerica). Most post-mid-2026 items are therefore marked unverifiable rather than verified."
+  ],
+  "overall_assessment": "The dossier is broadly well-sourced and appropriately hedged, and no claim was refuted outright as a fabrication. The most material error is GOV-05: the 29 April 2026 House 235-191 three-year 702 renewal is real and well corroborated, and it is consistent with, not contradictory to, the June lapse, because the Senate blocked it. The dossier labels it 'disputed/low confidence' and builds a false contradiction around it, so it needs correcting along with the related narrative. The pre-2025 material checks out against the verifier's prior knowledge and sibling ledgers: Carnegie AIGS 2019, the ODNI CAI report and framework, Clearview's BBC and BuzzFeed figures, the LexisNexis contract, Palantir's April 2025 award, the WaPo wrongful-arrest count, the SSA whistleblower allegation and the IRS-ICE address numbers. The June 2026 lapse (198-218) was independently confirmed. Most H2-2026 items could not be independently checked because of tool limits: the December 333-88 extension, the D.C. Circuit 8 Sept 2026 ruling, Pew's Flock count, the ACLU count of 14 and the Met Croydon pilot. Treat them as single-pass until re-read. The 333-88 December vote in particular needs reconciling with the sibling-reported H.R. 11245 (to 2029) and the failed NDAA rule. Several status labels should be downgraded from confirmed_fact to corroborated (single-source contract and plan reports). The datasets need light fixes: re-key Clearview's 50B to 2024 and 60B to 2026, drop the Fox '16' and the CY2025 '1,135' rows, and split the Clearview/contract table. Coverage gaps: FBI query metrics, RISAA's ECSP expansion, ICE spyware and social-media monitoring, and the Australian/Five Eyes context."
+}

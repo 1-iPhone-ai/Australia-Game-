@@ -1,0 +1,596 @@
+{
+  "workstream": "Strategic Forecasting Inputs",
+  "prefix": "FOR",
+  "verdicts": [
+    {
+      "claim_id": "FOR-01",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/",
+      "note": "Search results (METR blog, arXiv 2503.14499) and the sibling AGT-24 ledger both give a ~7-month doubling over 2019-2025. 2^(12/7)=3.28x/yr is correct. Caveat: METR's later TH1.1 (Jan 2026) and the Q4 2026 update use different task suites, so the 7-month figure belongs to the original suite."
+    },
+    {
+      "claim_id": "FOR-02",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "note": "Independent search found the METR Q4 2026 post (20 Nov 2026). METR's snippet gives ~3.6-month doubling on the combined TH1.1+TH2 suite and 'up to 27 hours' on verifiable TH2 tasks. The exact 3.61 (CI 2.08-4.94) appears in secondary write-ups (FourWeekMBA) and matches a reported ~110 days (95% CI 63-149 days). Nuance the dossier omits: the verifiable-TH2 subset alone gives an even shorter doubling (~1.65 months, CI 0.79-3.99) over recent models, which METR says may reflect acceleration but has other plausible explanations. The phrase 'capabilities are getting harder to measure' was not seen verbatim. 'estimate' label is correct."
+    },
+    {
+      "claim_id": "FOR-03",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "note": "The 200 h / July 2027 naive extrapolation appears in a secondary write-up attributed to METR, and that write-up stresses it is an extrapolation, not a forecast. Not seen on METR's own page (fetch blocked). Keep 'forecast' with low confidence, and give a range rather than a month: the CI on the doubling time implies roughly early to late 2027."
+    },
+    {
+      "claim_id": "FOR-04",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://epoch.ai/data-insights/llm-inference-price-trends",
+      "note": "Matches Epoch's March 2025 data insight from the checker's knowledge: 9-900x/yr depending on threshold, ~40x/yr for GPT-4-level GPQA. Sibling ECO-01/02 confirmed via search. Not re-fetched."
+    },
+    {
+      "claim_id": "FOR-05",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+      "note": "Sibling ECO-03/04 confirmed this by independent search (Emberson & Roodman, 22 Sep 2026; ~47%/quarter ~13x/yr; 66%/quarter for new SOTA, 32%/quarter two years on). Arithmetic: (1/0.53)^4=12.7; (1/0.68)^4=4.68. Not re-searched here."
+    },
+    {
+      "claim_id": "FOR-06",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2511.23455",
+      "note": "Sibling ECO-08 confirmed by search: ~3x/yr algorithmic efficiency. Correct source_type: this is an arXiv preprint, not 'peer_reviewed'. Also v2 (Mar 2026) has a changed title, so cite the version."
+    },
+    {
+      "claim_id": "FOR-07",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://hai.stanford.edu/ai-index/2025-ai-index-report",
+      "note": "Matches AI Index 2025 top takeaways from knowledge: hardware costs down ~30%/yr, energy efficiency up ~40%/yr. The cited '10 charts' page may not carry these figures, so cite the full report instead."
+    },
+    {
+      "claim_id": "FOR-08",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://openrouter.ai/state-of-ai/2026",
+      "note": "Independent search confirms OpenRouter State of AI 2026: 3.13 quadrillion tokens (Dec 2025-Nov 2026), ~25x YoY, and blended paid price down 84% ($0.88 in early Jan 2026 to $0.14 in late Nov 2026). Search also found the Citadel Securities (Frank Flight) / Ramp figure reported by TechCrunch (9 Dec 2026), cryptobriefing and others: tokens +89% from late July to early Nov 2026, price per token -47%, spend roughly flat. Caveats: (1) the 84% is a blended average driven largely by a mix shift to open-weight models and caching, not like-for-like price cuts. (2) One analysis (explainx.ai) could not find the 89% in Citadel's primary 'Tokenomics 2.0' note, so treat 89% as reported and single-source. (3) OpenRouter is a routing marketplace skewed to developers and open models, not the whole market."
+    },
+    {
+      "claim_id": "FOR-09",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://carnegieendowment.org/research/2019/09/the-global-expansion-of-ai-surveillance",
+      "note": "2019: 75 of 176 and facial recognition in 64 match Feldstein (2019) from knowledge. 2022: 97 of 179 matches the checker's recollection of the Mendeley update. The 78 facial-recognition figure could not be checked (sibling GOV-12 also unverifiable). (97/75)^(1/3)=1.09 is correct. Caveat: the country universe changed (176 to 179) and the coding was expanded, so part of the change may be measurement, not diffusion. Data are now 4 years stale."
+    },
+    {
+      "claim_id": "FOR-10",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://carnegieendowment.org/research/2019/09/the-global-expansion-of-ai-surveillance",
+      "note": "Matches AIGS 2019 from knowledge and sibling GOV-10: Chinese companies in 63 countries, Huawei in at least 50, US firms in 32. 'Supplied' means at least one documented deployment, not market share. confirmed_fact is acceptable as a description of the index's finding."
+    },
+    {
+      "claim_id": "FOR-11",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://securitytoday.com/articles/2019/12/09/one-billion-surveillance-cameras-expected.aspx",
+      "note": "Matches IHS Markit Dec 2019 (~770M in 2019, ~54% China, >1bn projected by 2021). The claim correctly calls 1bn a projection. However, dossier key finding 5 says the installed base 'passed about 1 billion around 2021'. That turns a projection into an observation and should be reworded."
+    },
+    {
+      "claim_id": "FOR-12",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "forecast",
+      "evidence_url": "https://omdia.tech.informa.com/pr/2026/july/global-video-surveillance-market-grows-4point3percent-to-27-billion-dollars-as-ai-demand-intensifies-supply-chain-pressures",
+      "note": "Live fetch blocked (metr.org and arxiv.org failed DNS, and every other host tried was refused by the proxy); the shared WebSearch budget ran out after 4 searches. A July 2026 Omdia release is single-source, and sibling ECO-37 was also unverifiable. The ~$27bn scale is consistent with earlier Omdia/IHS market sizing. The 12.8% figure is a vendor forecast that is mostly price-driven, so do not read it as unit diffusion."
+    },
+    {
+      "claim_id": "FOR-13",
+      "verdict": "corrected",
+      "corrected_claim": "Pew: the share of US adults concerned about government use of their data rose from 64% (2019) to 71% (2023), while the share saying they have little or no control over what companies do with their data was 73% in 2023, versus 81% in 2019 under somewhat different wording. The data do not by themselves show resignation; the fall in reported lack of control may reflect wording changes or modestly higher perceived control.",
+      "corrected_value": 71,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/",
+      "note": "The numbers are right (64%->71% government concern; 81%->73% saying little/no control over company data; confirmed by sibling SOV-05/06 searches). The interpretation is wrong. A FALL in the share reporting little or no control is a rise in perceived control (or an artefact of wording), not evidence of resignation. Dossier key finding 9 compounds the error by stating 'perceived control is falling'. Pew also changed the wording between waves ('data collected about them' in 2019, 'what companies do with their data' in 2023), so the trend comparison is weak. An interpretive clause should not sit inside a confirmed_fact claim."
+    },
+    {
+      "claim_id": "FOR-14",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.pewresearch.org/science/2025/09/17/how-americans-view-ai-and-its-impact-on-people-and-society/",
+      "note": "Sibling SOV-10 confirmed by search: 50% more concerned than excited (2025, n=5,023, June 9-15), 37% in 2021. The partisan 50%/51% is plausible, but sibling SOV-12 notes it may come from a separate Pew short read. The item measures general AI concern, not privacy-specific concern."
+    },
+    {
+      "claim_id": "FOR-15",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+      "note": "Consistent with the checker's recollection of the January 2026 DLA Piper survey: ~EUR 1.2bn fines in 2025, similar to 2024. It is internally consistent with the Jan 2025 edition: EUR 5.88bn cumulative + 1.2bn = ~7.1bn, and Ireland EUR 3.5bn + TikTok EUR 530m = ~4.04bn = 57%. Not re-fetched. Note that CMS's Enforcement Tracker gives ~EUR 6.1bn cumulative by a different method."
+    },
+    {
+      "claim_id": "FOR-16",
+      "verdict": "corrected",
+      "corrected_claim": "California's DROP data-broker deletion platform (opened 1 Jan 2026) reported more than 155,000 sign-ups by 20 January and more than 242,000 by late February 2026, over 550,000 by early October 2026, and reportedly more than 600,000 by mid-December 2026 (about 1.4-1.5% of California's population).",
+      "corrected_value": 550000,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://privacy.ca.gov/2026/10/drop-faq-blog/",
+      "note": "The '>550,000 as of early October 2026' figure is confirmed (sibling COR-20 search found the FAQ text). The '~225,000 in first six weeks' figure could not be confirmed: sibling COR-17 found official counts of >155,000 by 20 Jan 2026, >176,000 by 26 Jan and >242,000 at ~8 weeks (27 Feb board meeting). A later report (17 Dec 2026, CalMatters/The Markup) cites >600,000. 550k/39.4M = 1.4% is correct. Downgrade the early data point."
+    },
+    {
+      "claim_id": "FOR-17",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "estimate",
+      "evidence_url": "https://www.pewresearch.org/short-reads/2026/11/09/what-we-know-and-dont-know-about-flocks-license-plate-cameras/",
+      "note": "Live fetch blocked (metr.org and arxiv.org failed DNS, and every other host tried was refused by the proxy); the shared WebSearch budget ran out after 4 searches. A Nov 2026 Pew short read is post-cutoff for the checker, and sibling GOV-27/28 were also unverifiable. OSM-mapped nodes are a crowdsourced lower bound, not an inventory. 'At least 30 localities' (NPR) and the later '53 municipalities' use different counting rules. 'estimate' is the right label."
+    },
+    {
+      "claim_id": "FOR-18",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "disputed",
+      "evidence_url": "https://www.cbsnews.com/news/house-fisa-section-702-reauthorization-vote-surveillance-warrant-senate/",
+      "note": "Live fetch blocked (metr.org and arxiv.org failed DNS, and every other host tried was refused by the proxy); the shared WebSearch budget ran out after 4 searches. Lapse on 12 June 2026 (first since 2008) is verified by sibling HIS-01 (NPR, NBC, EPIC). FISC certifications running to ~17 March 2027 are verified by sibling HIS-02. The 16-17 Dec 2026 House six-month extension (333-88) could NOT be confirmed: sibling GOV-04's search found no coverage. The 01-historical checker found Bloomberg Government describing H.R. 11245 (Dec 2026) as an extension through 31 Dec 2029, plus a failed House rule on an NDAA+702 package, and the dossier does not reconcile these. Separately, the dossier's contradiction entry calling the April 2026 renewal 'contested' is wrong: the House did pass a 3-year renewal 235-191 on 29 Apr 2026, but the Senate never passed it (sibling GOV-05/HIS-05). Hold the December vote count until checked against the House Clerk roll call."
+    },
+    {
+      "claim_id": "FOR-19",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://www.dni.gov/files/CLPT/documents/2026_ASTR_for_CY2025.pdf",
+      "note": "Live fetch blocked (metr.org and arxiv.org failed DNS, and every other host tried was refused by the proxy); the shared WebSearch budget ran out after 4 searches. The CY2013 figure of 89,138 is correct from knowledge, as is the trajectory (CY2023 268,590; CY2024 291,824). The CY2025 figure of 349,823 could not be confirmed, and sibling HIS-09 is also unverifiable. Arithmetic 3.92x and ~12%/yr is correct. Downgrade confirmed_fact to corroborated until the ASTR is read. 'Targets' are ODNI's estimated count of selector-users, not persons, and counting methods have changed over time."
+    },
+    {
+      "claim_id": "FOR-20",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act/",
+      "note": "Correct: Art. 5 applied from 2 Feb 2025, with a maximum fine of EUR 35M or 7% of worldwide turnover, whichever is higher. Nuance: the penalty provisions (Art. 99) applied only from 2 Aug 2025."
+    },
+    {
+      "claim_id": "FOR-21",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://techcrunch.com/2026/02/13/meta-plans-to-add-facial-recognition-to-its-smart-glasses-report-claims/",
+      "note": "I-XRAY (Oct 2024) matches widely reported coverage. The NYT Feb 2026 'Name Tag' report matches the checker's recollection and sibling AGT-19. What is confirmed is that the report exists, not that the feature launched. Omission: the NYT-reported internal memo about timing a launch for a 'dynamic political environment'. experimental_demo fits I-XRAY."
+    },
+    {
+      "claim_id": "FOR-22",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "estimate",
+      "evidence_url": "https://arxiv.org/html/2612.02638v1",
+      "note": "Live fetch blocked (metr.org and arxiv.org failed DNS, and every other host tried was refused by the proxy); the shared WebSearch budget ran out after 4 searches. A Dec 2026 preprint, post-cutoff. 284/16 = 17.75, so 17.9x is presumably a ratio of unrounded means. source_type should be preprint, not peer_reviewed. A single study with a small investigator sample should not be generalised into a 'collapse in agent-investigation cost ratios' (dossier sec. 7)."
+    },
+    {
+      "claim_id": "FOR-23",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "estimate",
+      "evidence_url": "https://www.backblaze.com/blog/ai-workloads-are-breaking-old-storage-assumptions/",
+      "note": "Live fetch blocked (metr.org and arxiv.org failed DNS, and every other host tried was refused by the proxy); the shared WebSearch budget ran out after 4 searches. HDD shortages and price rises in late 2025-2026 are plausible from 2025 industry reporting (long nearline HDD lead times). The +46% is a single vendor blog, and sibling ECO-33 reports other sources ranging from +24% to +46%, with one saying prices fell. confirmed_fact is too strong; use estimate or single-source."
+    },
+    {
+      "claim_id": "FOR-24",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": "estimate",
+      "evidence_url": "https://epoch.ai/blog/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+      "note": "Matches Epoch AI (Sevilla & Roldan, May 2024): notable/frontier training compute grows ~4-5x/yr since 2010. Checked against the checker's knowledge, not live. The label 'analytical_inference' is wrong for a published estimate. Relabel 'estimate' and drop the UNVERIFIED prefix once cited."
+    },
+    {
+      "claim_id": "FOR-25",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": "estimate",
+      "evidence_url": "https://arxiv.org/abs/2403.05812",
+      "note": "Matches Ho et al. 2024 (arXiv 2403.05812): compute to reach a fixed performance level halves ~every 8 months, 95% CI ~5-14 months. Checked from knowledge. Relabel 'estimate'."
+    },
+    {
+      "claim_id": "FOR-26",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": "estimate",
+      "evidence_url": "https://epoch.ai/blog/can-ai-scaling-continue-through-2030",
+      "note": "Matches Epoch (Aug 2024): ~2e29 FLOP runs likely feasible by 2030. Power was the tightest constraint (~2e29 median), then chip manufacturing (~9e29), then data and the latency wall. Checked from knowledge. It is a feasibility estimate, not a prediction. Relabel 'estimate'."
+    },
+    {
+      "claim_id": "FOR-27",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": "estimate",
+      "evidence_url": "https://arxiv.org/abs/2401.02843",
+      "note": "Matches Grace et al. (2,778 respondents, fielded Oct 2023): 50% HLMI by 2047, 13 years earlier than 2060 in the 2022 survey. Checked from knowledge. Relabel: this is a survey result (estimate), not the workstream's inference."
+    },
+    {
+      "claim_id": "FOR-28",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": "estimate",
+      "evidence_url": "https://arxiv.org/abs/2401.02843",
+      "note": "Matches the checker's recollection of Grace et al.: substantial/extreme concern was 86% for spread of false information/deepfakes, 79% for manipulation of public opinion and 73% for authoritarian population control. Checked from knowledge, medium confidence. Relabel 'estimate'."
+    },
+    {
+      "claim_id": "FOR-29",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://freedomhouse.org/report/freedom-net/2023/repressive-power-artificial-intelligence",
+      "note": "Matches FOTN 2023 from knowledge: 13th consecutive year of decline, 70 countries, generative AI used in at least 16 countries, and legal frameworks in at least 22 countries mandating or incentivising machine-learning removal. Note the 22 is 'mandate or incentivise', not strictly 'required'. Relabel as historical/confirmed_fact."
+    },
+    {
+      "claim_id": "FOR-30",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://freedomhouse.org/report/freedom-net",
+      "note": "FOTN 2024 (14th consecutive decline, 72 countries) matches knowledge with high confidence. FOTN 2025 reporting a 15th consecutive decline matches the checker's recollection with medium confidence. Country counts for 2025 were not checked. Relabel confirmed_fact for 2023-2024 and corroborated for 2025."
+    },
+    {
+      "claim_id": "FOR-31",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://unctad.org/page/data-protection-and-privacy-legislation-worldwide",
+      "note": "137 of 194 (71%), ~9% draft, ~15% none matches the UNCTAD tracker as the checker remembers it (there is also ~5% with no data). The snapshot most likely dates from UNCTAD's ~2021 update and was still shown later, so label the year as approximate or 2021, not 2023. Relabel historical."
+    },
+    {
+      "claim_id": "FOR-32",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4426146",
+      "note": "Greenleaf headline counts match the checker's knowledge: 120 (Jan 2017), 132 (2019), 145 (2021), 162 national laws + 20 bills (2023). (162/120)^(1/6)=1.051 and ~7 laws/yr are correct. Counts include non-UN-member jurisdictions. Relabel historical/confirmed_fact."
+    },
+    {
+      "claim_id": "FOR-33",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://iapp.org/resources/article/us-state-privacy-legislation-tracker/",
+      "note": "Correct from knowledge: 19 states by end-2024 (CA; VA, CO; UT, CT; IA, IN, TN, MT, TX, OR, DE; NJ, NH, KY, NE, MD, MN, RI). Some trackers count 20 by including Florida's narrow law. Omission: the checker recalls no new comprehensive state law enacted in 2025, which undercuts the dossier's 'S-curve in steep phase' reading. Extend the series to 2025-2026."
+    },
+    {
+      "claim_id": "FOR-34",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://www.essilorluxottica.com/en/investors/",
+      "note": "Matches knowledge: EssilorLuxottica FY2024 results (Feb 2025) said >2M Ray-Ban Meta units since Oct 2023 and a target of 10M annual capacity by end-2026; Counterpoint reported 2024 smart-glasses shipments +210% YoY. Weaknesses: the source URL is a generic investor page, so cite the specific FY2024 release and the Counterpoint note. The dataset stops in early 2025, although 2025 H1 results (Ray-Ban Meta revenue reportedly >200% growth) and the Sept 2025 Meta Ray-Ban Display launch exist. Relabel confirmed_fact (company-reported)."
+    },
+    {
+      "claim_id": "FOR-35",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://www.mattblaze.org/papers/eesproto.pdf",
+      "note": "Correct from knowledge: Clipper announced April 1993; Blaze's protocol-failure paper 1994; Clipper effectively dead by 1996; BXA export rule relaxed Jan 2000. Causal nuance: industry and civil-liberties opposition and weak market demand mattered as much as the Blaze flaw. Relabel historical."
+    },
+    {
+      "claim_id": "FOR-36",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://support.apple.com/en-us/122234",
+      "note": "Correct from knowledge: Apple stopped offering ADP to new UK users on 21 Feb 2025 after a reported IPA technical capability notice (Washington Post, 7 Feb 2025). The withdrawal is fact; the 'jurisdiction by jurisdiction' lesson is inference. Omission: follow-ups such as US officials saying in Aug 2025 the UK had dropped the demand, and later reports of a narrower UK-only notice. Relabel the factual part confirmed_fact."
+    },
+    {
+      "claim_id": "FOR-37",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://freedomhouse.org/report/freedom-world/2025/uphill-battle-to-safeguard-rights",
+      "note": "Matches knowledge: Freedom in the World 2025 reported a 19th consecutive year of decline (60 countries declined, 34 improved). Relabel confirmed_fact."
+    },
+    {
+      "claim_id": "FOR-38",
+      "verdict": "corrected",
+      "corrected_claim": "Analytical inference: legal-adoption curves are saturating (roughly 70-85% of countries have a data protection law by UNCTAD/Greenleaf counts, on different bases), while surveillance-capability curves grow multiplicatively (fixed-capability inference cost falling ~5-13x/yr; agent time horizons doubling every ~3.6-7 months). From 2027, sovereignty outcomes are more likely to be set by enforcement capacity, technical defaults and procurement rules than by the count of laws on the books.",
+      "corrected_value": null,
+      "corrected_status": "analytical_inference",
+      "evidence_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+      "note": "The inference is reasonable and correctly labelled, but one input is misstated. 'Agent time horizons doubling every 4-7 months' should read ~3.6-7 months per FOR-01/02 (or wider given the CI). The 70-85% range mixes UNCTAD (UN members, ~2021 data) with Greenleaf (includes non-UN jurisdictions, so 162/194 overstates the share)."
+    },
+    {
+      "claim_id": "FOR-39",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+      "note": "Arithmetic checks: 4.7^4=488, 13^4=28,561 (2026-2030); 4.7^9=1.1e6, 13^9=1.06e10 (to 2035). Correctly flagged as naive extrapolation. Note that Epoch's own finding is that decline slows as capability matures, so the lower bound is the more defensible central case for a fixed capability."
+    },
+    {
+      "claim_id": "FOR-40",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2401.02843",
+      "note": "Inputs are correct: the HLMI shift of 2060 to 2047; METR 7 to ~3.6 months over Mar 2025-Nov 2026 (20 months). Caveat: the METR change partly reflects a new task suite and time window (methodology), not only forecast instability. The 2022 and 2023 ESPAI surveys were fielded ~15 months apart. The conclusion (use ranges and indicators) is sound."
+    }
+  ],
+  "dataset_checks": [
+    {
+      "dataset": "countries_with_data_protection_laws_unverified",
+      "x": "2017",
+      "series": "Greenleaf: countries with data privacy laws",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "120 matches Greenleaf's published headline count for that edition (checker knowledge; not fetched). Counts are as of ~January of the year. Drop the UNVERIFIED tag only after citing each edition."
+    },
+    {
+      "dataset": "countries_with_data_protection_laws_unverified",
+      "x": "2019",
+      "series": "Greenleaf: countries with data privacy laws",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "132 matches Greenleaf's published headline count for that edition (checker knowledge; not fetched). Counts are as of ~January of the year. Drop the UNVERIFIED tag only after citing each edition."
+    },
+    {
+      "dataset": "countries_with_data_protection_laws_unverified",
+      "x": "2021",
+      "series": "Greenleaf: countries with data privacy laws",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "145 matches Greenleaf's published headline count for that edition (checker knowledge; not fetched). Counts are as of ~January of the year. Drop the UNVERIFIED tag only after citing each edition."
+    },
+    {
+      "dataset": "countries_with_data_protection_laws_unverified",
+      "x": "2023",
+      "series": "Greenleaf: countries with data privacy laws",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "162 matches Greenleaf's published headline count for that edition (checker knowledge; not fetched). Counts are as of ~January of the year. Drop the UNVERIFIED tag only after citing each edition."
+    },
+    {
+      "dataset": "countries_with_data_protection_laws_unverified",
+      "x": "2023",
+      "series": "UNCTAD: countries with data protection legislation (of 194)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "137/194 is correct, but the snapshot is most likely ~2021 data. Relabel x as 2021 (or 'as displayed 2021-2023') to avoid implying a 2023 count."
+    },
+    {
+      "dataset": "countries_with_data_protection_laws_unverified",
+      "x": "2018",
+      "series": "US states with comprehensive consumer privacy law (cumulative)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Correct by enactment year (CCPA enacted June 2018). Some trackers count Florida (2023) and reach 20. The series should be extended to 2025 (the checker recalls no new comprehensive law that year)."
+    },
+    {
+      "dataset": "countries_with_data_protection_laws_unverified",
+      "x": "2021",
+      "series": "US states with comprehensive consumer privacy law (cumulative)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Correct by enactment year (+VA, CO). Some trackers count Florida (2023) and reach 20. The series should be extended to 2025 (the checker recalls no new comprehensive law that year)."
+    },
+    {
+      "dataset": "countries_with_data_protection_laws_unverified",
+      "x": "2022",
+      "series": "US states with comprehensive consumer privacy law (cumulative)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Correct by enactment year (+UT, CT). Some trackers count Florida (2023) and reach 20. The series should be extended to 2025 (the checker recalls no new comprehensive law that year)."
+    },
+    {
+      "dataset": "countries_with_data_protection_laws_unverified",
+      "x": "2023",
+      "series": "US states with comprehensive consumer privacy law (cumulative)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Correct by enactment year (+IA, IN, TN, MT, TX, OR, DE). Some trackers count Florida (2023) and reach 20. The series should be extended to 2025 (the checker recalls no new comprehensive law that year)."
+    },
+    {
+      "dataset": "countries_with_data_protection_laws_unverified",
+      "x": "2024",
+      "series": "US states with comprehensive consumer privacy law (cumulative)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Correct by enactment year (+NJ, NH, KY, NE, MD, MN, RI). Some trackers count Florida (2023) and reach 20. The series should be extended to 2025 (the checker recalls no new comprehensive law that year)."
+    },
+    {
+      "dataset": "freedom_on_the_net_trend_unverified",
+      "x": "2023",
+      "series": "Consecutive years of global internet-freedom decline",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "FOTN 2023: 13th year, 70 countries. Correct (knowledge)."
+    },
+    {
+      "dataset": "freedom_on_the_net_trend_unverified",
+      "x": "2024",
+      "series": "Consecutive years of global internet-freedom decline",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "FOTN 2024: 14th year, 72 countries. Correct (knowledge)."
+    },
+    {
+      "dataset": "freedom_on_the_net_trend_unverified",
+      "x": "2025",
+      "series": "Consecutive years of global internet-freedom decline",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "FOTN 2025: 15th year, per the checker's recollection with medium confidence. Keep a low/medium confidence flag."
+    },
+    {
+      "dataset": "freedom_on_the_net_trend_unverified",
+      "x": "2023",
+      "series": "Countries where generative AI used to distort information (FOTN)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "'At least 16' is correct."
+    },
+    {
+      "dataset": "freedom_on_the_net_trend_unverified",
+      "x": "2023",
+      "series": "Countries requiring platforms to use automated censorship (FOTN)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "22 is correct, but FOTN wording is 'mandate or incentivise' machine-learning removal. Retitle the series accordingly."
+    },
+    {
+      "dataset": "frontier_training_compute_unverified",
+      "x": "2020 GPT-3 175B",
+      "series": "Frontier training compute",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "3.14e23 FLOP as reported in Brown et al. 2020."
+    },
+    {
+      "dataset": "frontier_training_compute_unverified",
+      "x": "2023 GPT-4",
+      "series": "Frontier training compute",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "~2.1e25 is Epoch's estimate (undisclosed by OpenAI). Correctly labelled estimate."
+    },
+    {
+      "dataset": "frontier_training_compute_unverified",
+      "x": "2023 Gemini 1.0 Ultra",
+      "series": "Frontier training compute",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "~5e25 is Epoch's estimate. Correctly labelled estimate."
+    },
+    {
+      "dataset": "frontier_training_compute_unverified",
+      "x": "2024 Llama 3.1 405B",
+      "series": "Frontier training compute",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "3.8e25 FLOP as reported by Meta (Llama 3 paper)."
+    },
+    {
+      "dataset": "frontier_training_compute_unverified",
+      "x": "2030",
+      "series": "Feasible frontier training run (Epoch)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "2e29 matches Epoch 2024. Keep it labelled as feasibility, not forecast, and plot it distinctly. The series ends in 2024, although 2025-2026 frontier runs (likely >1e26) exist; consider adding Epoch's latest notable-model estimates."
+    },
+    {
+      "dataset": "annual_growth_rates_comparison",
+      "x": "capability",
+      "series": "AI agent 50% time horizon (METR 2025, 7-mo doubling)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "2^(12/7)=3.28 correct."
+    },
+    {
+      "dataset": "annual_growth_rates_comparison",
+      "x": "capability",
+      "series": "AI agent 50% time horizon (METR Q4 2026, 3.61-mo doubling)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "2^(12/3.61)=10.0 correct; CI 5.4x-54.5x correct. The underlying 3.61 comes from secondary sources and agrees with METR's ~3.6 months."
+    },
+    {
+      "dataset": "annual_growth_rates_comparison",
+      "x": "compute",
+      "series": "Frontier training compute (Epoch, 4-5x)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Correct midpoint (verified from knowledge)."
+    },
+    {
+      "dataset": "annual_growth_rates_comparison",
+      "x": "cost",
+      "series": "Cost decline, fixed capability (Epoch 2026 avg)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "(1/0.53)^4=12.7, ~13. Sibling search-verified."
+    },
+    {
+      "dataset": "annual_growth_rates_comparison",
+      "x": "cost",
+      "series": "Cost decline, mature capability 2 yrs after SOTA (Epoch 2026)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "(1/0.68)^4=4.68. Correct."
+    },
+    {
+      "dataset": "annual_growth_rates_comparison",
+      "x": "cost",
+      "series": "Algorithmic inference efficiency only (MIT FutureTech)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "~3x/yr, sibling search-verified."
+    },
+    {
+      "dataset": "annual_growth_rates_comparison",
+      "x": "cost",
+      "series": "ML hardware cost decline (AI Index, -30%/yr)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "1/0.7=1.43 correct."
+    },
+    {
+      "dataset": "annual_growth_rates_comparison",
+      "x": "diffusion",
+      "series": "Countries using AI surveillance (AIGS 75->97, 2019-2022)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "(97/75)^(1/3)=1.0895 correct. Caveat: the denominators (176 vs 179) and coding differ between editions."
+    },
+    {
+      "dataset": "annual_growth_rates_comparison",
+      "x": "diffusion",
+      "series": "Section 702 estimated targets (2013-2025)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Arithmetic (3.92^(1/12)=1.12) is correct, but the CY2025 endpoint 349,823 is unconfirmed. Using the verified CY2024 291,824 gives (291824/89138)^(1/11)=1.114, so the result barely changes."
+    },
+    {
+      "dataset": "annual_growth_rates_comparison",
+      "x": "governance",
+      "series": "Countries with data privacy laws (Greenleaf 120->162, 2017-2023)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "(162/120)^(1/6)=1.051 correct."
+    },
+    {
+      "dataset": "annual_growth_rates_comparison",
+      "x": "governance",
+      "series": "Annual GDPR fines (2024->2025)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Flat at ~EUR 1.2bn, consistent with DLA Piper 2025/2026. One-year ratio; very noisy because single mega-fines dominate (e.g. Meta EUR 1.2bn in 2023)."
+    }
+  ],
+  "missing_or_weak": [
+    "Key finding 9 and FOR-13 misread Pew: the share reporting little/no control over company data FELL (81%->73%, with a wording change), so 'perceived control is falling' and the 'resignation' conclusion are not supported by the cited data.",
+    "Key finding 5 states the camera installed base 'passed about 1 billion around 2021'. That is an IHS Markit 2019 projection, not a measured count.",
+    "FISA 702 December 2026 status is unreconciled. The 333-88 six-month extension is unconfirmed, sibling evidence cites H.R. 11245 as an extension to 31 Dec 2029 and a failed NDAA+702 rule, and the dossier wrongly treats the 29 Apr 2026 House 235-191 renewal as contested (it passed the House and died in the Senate).",
+    "Status labels are systematically mis-assigned. Published third-party estimates (Epoch, Ho et al., Grace et al., Freedom House, Greenleaf, UNCTAD, IAPP, EssilorLuxottica) are labelled 'analytical_inference', while single-source 2026 vendor/blog figures (Backblaze +46%, ODNI CY2025 349,823) are labelled confirmed_fact. Both directions need fixing.",
+    "Several arXiv preprints (2511.23455, 2612.02638) are tagged 'peer_reviewed'.",
+    "No post-2024 data on US state privacy-law adoption. The checker recalls 2025 had no new comprehensive state law, which contradicts the 'S-curve in steep phase' reading. 2026 enactments are also not covered.",
+    "No 2025-2026 smart-glasses shipment data (Counterpoint/IDC H1 2025 growth, Meta Ray-Ban Display launch Sept 2025, EssilorLuxottica 2025 results). The wearable-camera key finding rests on early-2025 figures.",
+    "No multi-country public-opinion series (e.g. Ipsos AI Monitor, KPMG/Melbourne trust in AI 2025, Eurobarometer), so forecasting inputs are US-centric.",
+    "No forecasting-platform inputs (Metaculus, Good Judgment, or the 2025-2026 expert surveys after ESPAI 2023), despite the workstream's title.",
+    "The latest Greenleaf count (2025 edition) and the UNCTAD snapshot date are missing, so 'saturation' is asserted from 2023 data.",
+    "There is no AIGS-style update after 2022, and the dossier does not use alternative diffusion measures (e.g. Comparitech facial-recognition maps, Top10VPN/Access Now shutdown counts).",
+    "EU AI Act Digital Omnibus outcome and EU CSAM regulation status are listed as unresolved. Both are material catalysts for the scenarios.",
+    "The DROP extrapolation to 1-3 million by 2028 is an unsourced inference and should be clearly separated. The newer >600k (Dec 2026) figure is not used.",
+    "The training-compute dataset stops at 2024 and omits 2025-2026 frontier runs, so it understates the current level relative to the 2030 feasibility marker."
+  ],
+  "overall_assessment": "Verification was constrained: WebFetch could not reach any host (metr.org and arxiv.org failed DNS, and the proxy refused all others), and the shared WebSearch budget was exhausted after 4 searches. Checks therefore combine 4 independent searches (METR Q4 2026, OpenRouter 2026, Citadel/Ramp), sibling ledgers that did run searches, and the checker's knowledge to June 2026. Within those limits the dossier is careful and mostly accurate. No claim was refuted as fabricated, and every arithmetic derivation checks out. The background-recall claims (FOR-24 to FOR-37) all match the checker's knowledge of the published sources. Their main problem is mislabelling as 'analytical_inference'; they should be relabelled estimate or confirmed_fact with specific citations. The material errors are interpretive and in status: (1) Pew control data is misread as falling perceived control or resignation (FOR-13, key finding 9). (2) The 1bn camera projection is stated as fact in key finding 5. (3) The December 2026 FISA 702 vote (333-88) is unconfirmed and conflicts with sibling evidence; the April 2026 House renewal is wrongly called contested. (4) Single-source 2026 figures (Backblaze +46%, ODNI CY2025 349,823, the DROP 225k early figure) are over-labelled as confirmed_fact. (5) FOR-38 understates METR's latest doubling rate. Post-cutoff 2026 items (Omdia, Pew Flock, arXiv 2612.02638, ODNI CY2025, FISA December vote) remain unverifiable and need a primary check before publication. Coverage gaps (non-US opinion, 2025-2026 law counts, smart-glasses shipments, forecasting-platform data) weaken its use as a scenario input set."
+}

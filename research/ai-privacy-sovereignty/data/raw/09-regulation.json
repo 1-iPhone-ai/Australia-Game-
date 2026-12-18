@@ -1,0 +1,1001 @@
+{
+  "workstream": "AI Governance and Regulation",
+  "prefix": "REG",
+  "claims": [
+    {
+      "id": "REG-01",
+      "claim": "Executive Order 14365, 'Ensuring a National Policy Framework for Artificial Intelligence', was signed on 11 December 2025 and published at 90 FR 58499.",
+      "status": "corroborated",
+      "value": null,
+      "unit": null,
+      "year": 2025,
+      "source_title": "Executive Order on Ensuring a National Policy Framework for Artificial Intelligence (AGORA)",
+      "source_url": "https://agora.eto.tech/instrument/2720",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-02",
+      "claim": "Under EO 14365 the Attorney General created an AI Litigation Task Force on 9 January 2026 whose stated sole responsibility is to challenge state AI laws inconsistent with the order's policy.",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "Federal AI Preemption: DOJ Task Force vs. State AI Laws (2026 Guide)",
+      "source_url": "https://www.ailawsbystate.com/blog/federal-ai-preemption-doj-task-force-state-law-fight-2026",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-03",
+      "claim": "EO 14365 required Commerce to publish within 90 days (by 11 March 2026) an evaluation identifying 'onerous' state AI laws; public trackers report they could not find or confirm a published list as of late 2026 (absence of evidence, not confirmed absence).",
+      "status": "disputed",
+      "value": 90,
+      "unit": "days (statutory deadline)",
+      "year": 2026,
+      "source_title": "State AI Law Preemption in 2026: What Still Applies",
+      "source_url": "https://www.fruggr.io/en/state-ai-law-preemption/",
+      "source_type": "other",
+      "confidence": "low",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-04",
+      "claim": "A tracker reports the DOJ AI Litigation Task Force's only reported court action as an intervention on 24 April 2026 in xAI's lawsuit against Colorado (secondary source only).",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "Federal AI Preemption: DOJ Task Force vs. State AI Laws (2026 Guide)",
+      "source_url": "https://www.ailawsbystate.com/blog/federal-ai-preemption-doj-task-force-state-law-fight-2026",
+      "source_type": "other",
+      "confidence": "low",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-05",
+      "claim": "EO 14365 does not by itself preempt state law; commentators note only Congress or a court can do so, and no decision has held a state AI law preempted by the executive order.",
+      "status": "corroborated",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "Trump Executive Order Targets State AI Laws",
+      "source_url": "https://www.manatt.com/insights/newsletters/client-alert/trump-executive-order-targets-state-ai-laws-raising-questions-and-risks",
+      "source_type": "industry",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-06",
+      "claim": "About 20 US states had a comprehensive consumer privacy law in effect as of January 2026, per a tracker citing the IAPP US State Privacy Legislation Tracker.",
+      "status": "confirmed_fact",
+      "value": 20,
+      "unit": "states (in effect)",
+      "year": 2026,
+      "source_title": "US State Privacy Laws 2026: 20 States, Full List",
+      "source_url": "https://privacyterms.io/us-state-privacy-laws-2026",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-07",
+      "claim": "As of August 2026, 23 states had enacted comprehensive consumer privacy laws under IAPP/FPF methodology (24 if Florida's narrower law is counted); another source puts the number in force in October 2026 at 19 excluding Florida.",
+      "status": "disputed",
+      "value": 23,
+      "unit": "states (enacted)",
+      "year": 2026,
+      "source_title": "State Privacy Laws 2026: All 23 Signed Laws Tracked",
+      "source_url": "https://clauseaudit.com/data/state-privacy-laws",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-08",
+      "claim": "On 30 July 2024 Texas announced a USD 1.4 billion settlement with Meta, payable over five years, under the Capture or Use of Biometric Identifier Act (CUBI) and DTPA over Facebook's 'tag suggestions' facial recognition; Texas called it the largest settlement ever obtained by a single state.",
+      "status": "corroborated",
+      "value": 1.4,
+      "unit": "USD billion",
+      "year": 2024,
+      "source_title": "Attorney General Ken Paxton Secures $1.4 Billion Settlement with Meta",
+      "source_url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-14-billion-settlement-meta-over-its-unauthorized-capture",
+      "source_type": "government",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-09",
+      "claim": "The Texas-Meta settlement involved no admission of wrongdoing, lets Meta seek state pre-approval for future biometric projects, and did not require destruction of models or algorithms trained on Texas biometric data, which the state originally sought.",
+      "status": "corroborated",
+      "value": null,
+      "unit": null,
+      "year": 2024,
+      "source_title": "Texas Wins $1.4 Billion Biometric Settlement Against Meta",
+      "source_url": "https://www.eff.org/deeplinks/2024/07/texas-wins-14-billion-biometric-settlement-against-meta-it-would-have-happened",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-10",
+      "claim": "Illinois SB 2979, signed 2 August 2024, limits BIPA recovery to one violation per person under Sections 15(b) and 15(d) (statutory damages USD 1,000 negligent / USD 5,000 reckless or intentional) and allows electronic signatures as a written release, responding to the 2023 Cothron per-scan ruling.",
+      "status": "corroborated",
+      "value": 1000,
+      "unit": "USD per negligent violation (one per person)",
+      "year": 2024,
+      "source_title": "BIPA Update: Illinois Limits Liability and Clarifies Electronic Consent",
+      "source_url": "https://www.gtlaw.com/en/insights/2024/8/bipa-update-illinois-limits-liability-and-clarifies-electronic-consent-for-biometric-data-collection",
+      "source_type": "industry",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-11",
+      "claim": "Whether the 2024 BIPA amendment applies retroactively to pending litigation is unsettled; it lacks an explicit retroactivity provision and commentators disagree.",
+      "status": "disputed",
+      "value": null,
+      "unit": null,
+      "year": 2024,
+      "source_title": "BIPA Legislative Update: Governor Pritzker Signs Amendment",
+      "source_url": "https://seyfarth.com/news-insights/bipa-legislative-update-governor-pritzker-signs-amendment-limiting-damages-to-a-single-recovery-1.html",
+      "source_type": "industry",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-12",
+      "claim": "The Texas settlement followed Meta's earlier USD 650 million Illinois BIPA class-action settlement (figure from Texas-settlement coverage; specific outlet not isolated in snippets).",
+      "status": "confirmed_fact",
+      "value": 650,
+      "unit": "USD million",
+      "year": null,
+      "source_title": "Meta agrees to $1.4B settlement with Texas (JURIST)",
+      "source_url": "https://www.jurist.org/news/2024/08/meta-agrees-to-1-4b-settlement-with-texas-for-allegedly-violating-biometric-privacy-laws/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-13",
+      "claim": "EU AI Act Article 5 prohibitions (eight categories of AI practices) have applied since 2 February 2025.",
+      "status": "corroborated",
+      "value": 8,
+      "unit": "prohibited practice categories",
+      "year": 2025,
+      "source_title": "Prohibited AI Practices under the AI Act",
+      "source_url": "https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act/",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-14",
+      "claim": "AI Act Art. 5(1)(e) bans creating or expanding facial recognition databases via untargeted scraping of facial images from the internet or CCTV; per the Commission guidelines, face databases not used to recognise persons (e.g. training sets where people are not identified) and scraping of other biometrics such as voice fall outside the ban.",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 2025,
+      "source_title": "EU Commission issues guidelines on prohibited AI practices, Part II (CMS)",
+      "source_url": "https://cms.law/en/gbr/legal-updates/eu-commission-issues-guidelines-on-prohibited-ai-practices-part-ii",
+      "source_type": "industry",
+      "confidence": "high",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "REG-15",
+      "claim": "AI Act Art. 5(1)(f) bans emotion recognition in workplaces and educational institutions except for medical or safety reasons; the Commission reads it to cover intention inference too (examples: call-centre webcam/voice emotion tracking, emotion recognition in recruitment).",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 2025,
+      "source_title": "EU AI Act Unpacked #25 (Freshfields)",
+      "source_url": "https://www.freshfields.com/en/our-thinking/blogs/technology-quotient/eu-ai-act-unpacked-25-european-commission-releases-critical-ai-act-implementati-102kfql",
+      "source_type": "industry",
+      "confidence": "high",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "REG-16",
+      "claim": "Breaches of AI Act Article 5 can draw fines of up to EUR 35 million or 7% of worldwide annual turnover, whichever is higher.",
+      "status": "confirmed_fact",
+      "value": 35,
+      "unit": "EUR million (or 7% turnover)",
+      "year": 2025,
+      "source_title": "Prohibited AI Practices (artificialintelligenceact.eu)",
+      "source_url": "https://artificialintelligenceact.eu/prohibited-ai-practices/",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-17",
+      "claim": "Sources differ on whether the Commission's 4 February 2025 guidelines on prohibited practices are a draft or final; they are non-binding either way.",
+      "status": "disputed",
+      "value": null,
+      "unit": null,
+      "year": 2025,
+      "source_title": "EU Commission Publishes Guidelines on the Prohibited AI Practices (Orrick)",
+      "source_url": "https://www.orrick.com/en/insights/2025/04/eu-commission-publishes-guidelines-on-the-prohibited-ai-practices-under-the-ai-act",
+      "source_type": "industry",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-18",
+      "claim": "The Digital Omnibus on AI was provisionally agreed by Parliament and Council on 7 May 2026, endorsed by Parliament on 16 June 2026 and adopted by the Council on 29 June 2026.",
+      "status": "corroborated",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "AI Omnibus: provisional agreement on changes to EU AI Act (Addleshaw Goddard)",
+      "source_url": "https://www.addleshawgoddard.com/en/insights/insights-briefings/2026/technology/ai-omnibus-provisional-agreement-changes-eu-ai-act-delayed-deadlines/",
+      "source_type": "industry",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-19",
+      "claim": "The AI Omnibus defers stand-alone (Annex III) high-risk AI obligations, which cover biometrics, employment and law enforcement, from 2 August 2026 to 2 December 2027 (16 months), and product-embedded (Annex I) systems to 2 August 2028.",
+      "status": "corroborated",
+      "value": 16,
+      "unit": "months delay (Annex III)",
+      "year": 2026,
+      "source_title": "EU AI Act High-Risk Deadline Extended to December 2027",
+      "source_url": "https://secureprivacy.ai/blog/eu-ai-act-digital-omnibus-the-new-high-risk-ai-deadlines-after-council-approval",
+      "source_type": "industry",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-20",
+      "claim": "One source reports the AI Omnibus entered into force on 27 July 2026 after Official Journal publication; another gives it as Regulation (EU) 2026/1744 (not verified against EUR-Lex).",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "EU AI Act Deal: Digital Omnibus Now in Force (Usercentrics)",
+      "source_url": "https://usercentrics.com/knowledge-hub/eu-ai-act-high-risk-delay-article-50-transparency-consent/",
+      "source_type": "industry",
+      "confidence": "low",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-21",
+      "claim": "The adopted AI Omnibus text reportedly adds two new Article 5 prohibitions, covering AI generation of non-consensual intimate imagery and of CSAM (single secondary source).",
+      "status": "confirmed_fact",
+      "value": 2,
+      "unit": "new prohibitions",
+      "year": 2026,
+      "source_title": "Brussels Slows Down the AI Act — and Makes It Sharper Where It Counts",
+      "source_url": "https://www.euinsider.eu/news/eu-ai-act-digital-omnibus-deal-2026",
+      "source_type": "journalism",
+      "confidence": "low",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-22",
+      "claim": "The GDPR part of the Digital Omnibus drew 1,840 amendments in Parliament's joint ITRE/LIBE committees (published by 27 July 2026); Parliament had no position and trilogues had not begun as of late November 2026, with a committee vote unlikely before early 2027.",
+      "status": "corroborated",
+      "value": 1840,
+      "unit": "amendments",
+      "year": 2026,
+      "source_title": "EU braces for data rules battle with 1,840 amendments",
+      "source_url": "https://euperspectives.eu/2026/08/after-1840-amendemnts-the-eu-fight-over-data-will-begin/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-23",
+      "claim": "The Commission's GDPR Omnibus proposal adopts a relative concept of personal data (proposed Art. 41a criteria for when pseudonymised data stops being personal). The Council mandate (October 2026; dated 2 or 21 October by different sources) instead keeps the definition and adds an Art. 25a pseudonymisation clause.",
+      "status": "disputed",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "GDPR reform in the Digital Omnibus (EUTechReg Research)",
+      "source_url": "https://research.eutechreg.com/dossiers/gdpr-reform-digital-omnibus/",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "REG-24",
+      "claim": "The interim ePrivacy derogation permitting voluntary CSAM scanning lapsed on 3-4 April 2026 after Parliament voted 311-228 against extension (dated 26 March 2026 by one source; another reports a 11 March vote for a narrower extension).",
+      "status": "disputed",
+      "value": 311,
+      "unit": "MEP votes against extension",
+      "year": 2026,
+      "source_title": "What is Chat Control? EU CSAM regulation status in 2026",
+      "source_url": "https://continentalbrief.org/chat-control-eu-csam-regulation-explained",
+      "source_type": "journalism",
+      "confidence": "low",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-25",
+      "claim": "Voluntary scanning was reinstated as Regulation (EU) 2026/1881, applying until 3 April 2028 and excluding end-to-end encrypted services; the Council gave final approval on 23 July 2026.",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "Why is 'Chat Control' one of the EU's biggest digital rights fights? (Euronews)",
+      "source_url": "https://www.euronews.com/2026/07/28/why-is-chat-control-one-of-the-eus-biggest-digital-rights-fights",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-26",
+      "claim": "The fifth (29 June 2026) and sixth (29 September 2026) trilogues on the permanent CSA Regulation ended without agreement; a seventh was scheduled for 8 December 2026, and its outcome was not found.",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "Chat Control returns: the EU CSAM Regulation faces a pivotal trilogue",
+      "source_url": "https://ceadigilaw.org/en/blog/chat-control-returns-eu-csam-regulation-trilogue/",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-27",
+      "claim": "China's Security Management Measures for the Application of Facial Recognition Technology (CAC and MPS) took effect on 1 June 2025, requiring encryption, audits and access controls. CSET notes a loophole allowing apparently unrestricted use for R&D and AI model training.",
+      "status": "corroborated",
+      "value": null,
+      "unit": null,
+      "year": 2025,
+      "source_title": "China Facial Recognition Security Measures (CSET translation)",
+      "source_url": "https://cset.georgetown.edu/publication/china-facial-recognition-security-measures/",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "REG-28",
+      "claim": "China's Measures for Labeling AI-Generated Content (issued 14 March 2025 by the CAC and three other regulators) took effect on 1 September 2025 with mandatory standard GB 45438-2025. They require explicit and implicit (metadata) labels across four entity types, and platforms must classify content as confirmed, possible or suspected AI-generated.",
+      "status": "corroborated",
+      "value": 4,
+      "unit": "regulated entity types",
+      "year": 2025,
+      "source_title": "China's AI Labeling Measures and Mandatory National Standards Take Effect September 1 (Loeb)",
+      "source_url": "https://loeb.com/en/insights/publications/2025/03/chinas-ai-labeling-measures-and-mandatory-national-standards-take-effect-september-1",
+      "source_type": "industry",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-29",
+      "claim": "European supervisory authorities imposed about EUR 7.1 billion of GDPR fines from 25 May 2018 to 10 January 2026, about EUR 1.2 billion of it in 2025; the Irish DPC accounts for about EUR 4.04 billion (~57%). Sibling-sourced (SOV-13/14/15).",
+      "status": "confirmed_fact",
+      "value": 7.1,
+      "unit": "EUR billion (cumulative)",
+      "year": 2026,
+      "source_title": "DLA Piper GDPR Fines and Data Breach Survey, January 2026",
+      "source_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+      "source_type": "industry",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-30",
+      "claim": "The CMS Enforcement Tracker, which counts only publicly documented fines, puts cumulative GDPR fines at about EUR 6.11 billion against DLA Piper's EUR 7.1 billion. Sibling-sourced (SOV-17).",
+      "status": "disputed",
+      "value": 6.11,
+      "unit": "EUR billion (cumulative)",
+      "year": 2026,
+      "source_title": "GDPR fines statistics 2026",
+      "source_url": "https://privacyterms.io/gdpr-fines-statistics-2026",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-31",
+      "claim": "US federal privacy enforcement continued through firm-specific FTC orders. The FTC finalised the GM/OnStar order on 14 January 2026 (2-0 vote), including a five-year ban on sharing precise geolocation and driving data with consumer reporting agencies, and announced a proposed Kochava location-data settlement on 4 May 2026. Sibling-sourced (COR-33, COR-36).",
+      "status": "corroborated",
+      "value": 5,
+      "unit": "years (CRA-sharing ban)",
+      "year": 2026,
+      "source_title": "FTC Finalizes Order Settling Allegations GM and OnStar Collected and Sold Geolocation Data",
+      "source_url": "https://ftc.gov/news-events/news/press-releases/2026/01/ftc-finalizes-order-settling-allegations-gm-onstar-collected-sold-geolocation-data-without-consumers",
+      "source_type": "government",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-32",
+      "claim": "The CFPB withdrew its December 2024 proposed FCRA rule that would have treated many data brokers as consumer reporting agencies (Federal Register, 15 May 2025). Sibling-sourced (COR-01).",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 2025,
+      "source_title": "Federal Register: withdrawal of proposed rule (Regulation V)",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2025-05-15/html/2025-08644.htm",
+      "source_type": "government",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-33",
+      "claim": "London's Metropolitan Police attributed 962 arrests to live facial recognition between September 2024 and September 2025, operating under common-law powers and guidance rather than an LFR-specific statute (the legal-basis point is analytical). Sibling-sourced (GOV-33).",
+      "status": "confirmed_fact",
+      "value": 962,
+      "unit": "arrests",
+      "year": 2025,
+      "source_title": "Live facial recognition helping to make the capital safer, according to new report",
+      "source_url": "https://news.met.police.uk/news/live-facial-recognition-helping-to-make-the-capital-safer-according-to-new-report-502769",
+      "source_type": "government",
+      "confidence": "high",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "REG-34",
+      "claim": "The ACLU counted 14 publicly documented US wrongful arrests caused by police reliance on facial recognition (Feb 2019 to Aug 2025). Sibling-sourced (GOV-31).",
+      "status": "confirmed_fact",
+      "value": 14,
+      "unit": "wrongful arrests",
+      "year": 2026,
+      "source_title": "ACLU says 14 wrongful arrests now tied to police facial recognition",
+      "source_url": "https://idtechwire.com/aclu-says-14-wrongful-arrests-now-tied-to-police-facial-recognition/",
+      "source_type": "journalism",
+      "confidence": "high",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "REG-35",
+      "claim": "OpenAI banned a likely PRC-origin account cluster ('Peer Review', February 2025) that used ChatGPT to market and debug a social-media monitoring tool reportedly sending protest reports to Chinese security services. OpenAI saw no evidence the tool itself ran on its models, so model-level enforcement is post hoc and covers only the hosted channel. Sibling-sourced (HIS-39/AGT-28).",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 2025,
+      "source_title": "Disrupting malicious uses of AI: Peer Review (OpenAI)",
+      "source_url": "https://openai.com/index/disrupting-malicious-uses-of-ai-peer-review",
+      "source_type": "ai_lab",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-36",
+      "claim": "Li (2026) used widely available LLMs with web search to link 6 of 24 flagged anonymised interview transcripts (25%) to specific publications, at under USD 0.50 and about 4 minutes per attempt, bypassing safeguards by splitting the task into benign steps. Sibling-sourced (AGT-11).",
+      "status": "confirmed_fact",
+      "value": 25,
+      "unit": "percent re-linked",
+      "year": 2026,
+      "source_title": "Li (2026) arXiv 2601.05918",
+      "source_url": "https://arxiv.org/html/2601.05918v1",
+      "source_type": "peer_reviewed",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "REG-37",
+      "claim": "Analytical inference: a single US state biometric settlement (Texas v. Meta, USD 1.4 bn) exceeded all GDPR fines issued EU-wide in 2025 (~EUR 1.2 bn). Statutes with concentrated AG or private enforcement can therefore generate more deterrence per case than broad rights regimes with thin, concentrated regulator capacity.",
+      "status": "analytical_inference",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "DLA Piper GDPR Fines and Data Breach Survey, January 2026 (with Texas AG release)",
+      "source_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-38",
+      "claim": "Analytical inference: the 2025-2026 deregulatory turn (EU AI and GDPR Omnibus, US EO 14365) lowers compliance risk most for the largest data holders, while fixed compliance costs (documentation, conformity assessment) still favour incumbents. Capture appears partial, not total, because the AI Act's Article 5 prohibitions were retained and extended.",
+      "status": "analytical_inference",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "The EU's Digital and AI Omnibus is Heading in the Wrong Direction (Jacques Delors Centre)",
+      "source_url": "https://www.delorscentre.eu/en/publications/detail/publication/the-eus-digital-and-ai-omnibus",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-39",
+      "claim": "Analytical inference: because open-weight models and task decomposition evade lab refusals and account bans, rules attached to deployers and uses (AI Act Art. 5, BIPA/CUBI consent, China's facial-recognition measures) are the binding constraint on AI surveillance. Their effectiveness then depends on detection and enforcement capacity, which is currently thin.",
+      "status": "analytical_inference",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "Prohibited AI Practices under the AI Act",
+      "source_url": "https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act/",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "REG-40",
+      "claim": "The 2022 AI & Big Data Global Surveillance Index found AI or big-data public surveillance in 97 of 179 countries, including public facial recognition in 78, far exceeding the number of jurisdictions with AI-specific surveillance rules. The comparison is analytical. Sibling-sourced (GOV-12).",
+      "status": "confirmed_fact",
+      "value": 97,
+      "unit": "countries",
+      "year": 2022,
+      "source_title": "AI & Big Data Global Surveillance Index (2022 update)",
+      "source_url": "https://data.mendeley.com/datasets/gjhf5y4xjp",
+      "source_type": "peer_reviewed",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "us_states_comprehensive_privacy_laws",
+      "title": "US states with comprehensive consumer privacy laws, cumulative",
+      "description": "Cumulative count of US states with comprehensive consumer privacy laws. Pre-2026 counts are background recall of the IAPP tracker's enactment list, not verified live this session. 2026 figures come from trackers seen in search results. Enacted and in-effect counts are separate series.",
+      "rows": [
+        {
+          "series": "Enacted (cumulative, excl. Florida)",
+          "x": "2018",
+          "value": 1,
+          "unit": "states",
+          "status": "estimate",
+          "source_url": "https://iapp.org/resources/article/us-state-privacy-legislation-tracker",
+          "note": "California CCPA; background recall, unverified this session"
+        },
+        {
+          "series": "Enacted (cumulative, excl. Florida)",
+          "x": "2021",
+          "value": 3,
+          "unit": "states",
+          "status": "estimate",
+          "source_url": "https://iapp.org/resources/article/us-state-privacy-legislation-tracker",
+          "note": "+Virginia, Colorado; background recall"
+        },
+        {
+          "series": "Enacted (cumulative, excl. Florida)",
+          "x": "2022",
+          "value": 5,
+          "unit": "states",
+          "status": "estimate",
+          "source_url": "https://iapp.org/resources/article/us-state-privacy-legislation-tracker",
+          "note": "+Utah, Connecticut; background recall"
+        },
+        {
+          "series": "Enacted (cumulative, excl. Florida)",
+          "x": "2023",
+          "value": 12,
+          "unit": "states",
+          "status": "estimate",
+          "source_url": "https://iapp.org/resources/article/us-state-privacy-legislation-tracker",
+          "note": "+IA, IN, TN, MT, TX, OR, DE; background recall"
+        },
+        {
+          "series": "Enacted (cumulative, excl. Florida)",
+          "x": "2024",
+          "value": 19,
+          "unit": "states",
+          "status": "estimate",
+          "source_url": "https://iapp.org/resources/article/us-state-privacy-legislation-tracker",
+          "note": "+NH, NJ, KY, NE, MD, MN, RI; background recall"
+        },
+        {
+          "series": "Enacted (cumulative, excl. Florida)",
+          "x": "2026-08",
+          "value": 23,
+          "unit": "states",
+          "status": "historical",
+          "source_url": "https://clauseaudit.com/data/state-privacy-laws",
+          "note": "IAPP/FPF methodology; 24 incl. Florida"
+        },
+        {
+          "series": "In effect",
+          "x": "2026-01",
+          "value": 20,
+          "unit": "states",
+          "status": "historical",
+          "source_url": "https://privacyterms.io/us-state-privacy-laws-2026",
+          "note": "tracker citing IAPP"
+        }
+      ]
+    },
+    {
+      "name": "gdpr_fines_eur_bn",
+      "title": "GDPR fines: annual and cumulative (EUR billion)",
+      "description": "GDPR fines reported by European supervisory authorities. Most values come from DLA Piper's January 2026 survey via sibling workstream 07. The CMS figure uses a different method (public fines only).",
+      "rows": [
+        {
+          "series": "Annual fines issued",
+          "x": "2024",
+          "value": 1.2,
+          "unit": "EUR billion",
+          "status": "estimate",
+          "source_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+          "note": "DLA Piper: 2025 'roughly matching' 2024; approximate"
+        },
+        {
+          "series": "Annual fines issued",
+          "x": "2025",
+          "value": 1.2,
+          "unit": "EUR billion",
+          "status": "historical",
+          "source_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+          "note": ""
+        },
+        {
+          "series": "Cumulative since May 2018 (DLA Piper)",
+          "x": "2025-01",
+          "value": 5.9,
+          "unit": "EUR billion",
+          "status": "estimate",
+          "source_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+          "note": "derived: 7.1 minus 1.2"
+        },
+        {
+          "series": "Cumulative since May 2018 (DLA Piper)",
+          "x": "2026-01",
+          "value": 7.1,
+          "unit": "EUR billion",
+          "status": "historical",
+          "source_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+          "note": "as of 10 Jan 2026"
+        },
+        {
+          "series": "Cumulative (CMS Enforcement Tracker, public fines only)",
+          "x": "2026",
+          "value": 6.11,
+          "unit": "EUR billion",
+          "status": "historical",
+          "source_url": "https://privacyterms.io/gdpr-fines-statistics-2026",
+          "note": "secondary report of CMS tracker"
+        },
+        {
+          "series": "Irish DPC cumulative share",
+          "x": "2026-01",
+          "value": 4.04,
+          "unit": "EUR billion",
+          "status": "historical",
+          "source_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+          "note": "~57% of cumulative"
+        }
+      ]
+    },
+    {
+      "name": "jurisdiction_governance_matrix",
+      "title": "AI/privacy governance matrix by jurisdiction (0-3 analyst scores)",
+      "description": "Analyst-scored comparison on six dimensions. Only jurisdictions with at least some live-sourced evidence in this session are included. South Korea, Brazil, Australia, India, Japan and Canada are scored in the dossier from unverified background recall and are excluded here.",
+      "rows": [
+        {
+          "series": "US federal",
+          "x": "data_subject_rights",
+          "value": 0,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://agora.eto.tech/instrument/2720",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: No comprehensive law; EO 14365 anti-state posture; FTC case-by-case orders"
+        },
+        {
+          "series": "US federal",
+          "x": "biometric_protection",
+          "value": 0,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://agora.eto.tech/instrument/2720",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: No comprehensive law; EO 14365 anti-state posture; FTC case-by-case orders"
+        },
+        {
+          "series": "US federal",
+          "x": "government_surveillance_limits",
+          "value": 1,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://agora.eto.tech/instrument/2720",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: No comprehensive law; EO 14365 anti-state posture; FTC case-by-case orders"
+        },
+        {
+          "series": "US federal",
+          "x": "commercial_collection_limits",
+          "value": 1,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://agora.eto.tech/instrument/2720",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: No comprehensive law; EO 14365 anti-state posture; FTC case-by-case orders"
+        },
+        {
+          "series": "US federal",
+          "x": "ai_specific_rules",
+          "value": 0,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://agora.eto.tech/instrument/2720",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: No comprehensive law; EO 14365 anti-state posture; FTC case-by-case orders"
+        },
+        {
+          "series": "US federal",
+          "x": "enforcement_strength",
+          "value": 1,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://agora.eto.tech/instrument/2720",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: No comprehensive law; EO 14365 anti-state posture; FTC case-by-case orders"
+        },
+        {
+          "series": "US best-practice states (CA/IL/TX composite)",
+          "x": "data_subject_rights",
+          "value": 2,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-14-billion-settlement-meta-over-its-unauthorized-capture",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: BIPA private right of action; CUBI USD 1.4bn; ~20 states' rights laws; Colorado AI Act delayed"
+        },
+        {
+          "series": "US best-practice states (CA/IL/TX composite)",
+          "x": "biometric_protection",
+          "value": 3,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-14-billion-settlement-meta-over-its-unauthorized-capture",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: BIPA private right of action; CUBI USD 1.4bn; ~20 states' rights laws; Colorado AI Act delayed"
+        },
+        {
+          "series": "US best-practice states (CA/IL/TX composite)",
+          "x": "government_surveillance_limits",
+          "value": 1,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-14-billion-settlement-meta-over-its-unauthorized-capture",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: BIPA private right of action; CUBI USD 1.4bn; ~20 states' rights laws; Colorado AI Act delayed"
+        },
+        {
+          "series": "US best-practice states (CA/IL/TX composite)",
+          "x": "commercial_collection_limits",
+          "value": 2,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-14-billion-settlement-meta-over-its-unauthorized-capture",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: BIPA private right of action; CUBI USD 1.4bn; ~20 states' rights laws; Colorado AI Act delayed"
+        },
+        {
+          "series": "US best-practice states (CA/IL/TX composite)",
+          "x": "ai_specific_rules",
+          "value": 1,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-14-billion-settlement-meta-over-its-unauthorized-capture",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: BIPA private right of action; CUBI USD 1.4bn; ~20 states' rights laws; Colorado AI Act delayed"
+        },
+        {
+          "series": "US best-practice states (CA/IL/TX composite)",
+          "x": "enforcement_strength",
+          "value": 2,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-14-billion-settlement-meta-over-its-unauthorized-capture",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: BIPA private right of action; CUBI USD 1.4bn; ~20 states' rights laws; Colorado AI Act delayed"
+        },
+        {
+          "series": "EU",
+          "x": "data_subject_rights",
+          "value": 3,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act/",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: GDPR + AI Act Art. 5; RBI exceptions and national-security carve-out; fines concentrated in Ireland"
+        },
+        {
+          "series": "EU",
+          "x": "biometric_protection",
+          "value": 3,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act/",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: GDPR + AI Act Art. 5; RBI exceptions and national-security carve-out; fines concentrated in Ireland"
+        },
+        {
+          "series": "EU",
+          "x": "government_surveillance_limits",
+          "value": 2,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act/",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: GDPR + AI Act Art. 5; RBI exceptions and national-security carve-out; fines concentrated in Ireland"
+        },
+        {
+          "series": "EU",
+          "x": "commercial_collection_limits",
+          "value": 2,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act/",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: GDPR + AI Act Art. 5; RBI exceptions and national-security carve-out; fines concentrated in Ireland"
+        },
+        {
+          "series": "EU",
+          "x": "ai_specific_rules",
+          "value": 3,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act/",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: GDPR + AI Act Art. 5; RBI exceptions and national-security carve-out; fines concentrated in Ireland"
+        },
+        {
+          "series": "EU",
+          "x": "enforcement_strength",
+          "value": 2,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act/",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: GDPR + AI Act Art. 5; RBI exceptions and national-security carve-out; fines concentrated in Ireland"
+        },
+        {
+          "series": "China",
+          "x": "data_subject_rights",
+          "value": 2,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://cset.georgetown.edu/publication/china-facial-recognition-security-measures/",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: PIPL; FR measures with R&D loophole; labelling; no limits on state surveillance"
+        },
+        {
+          "series": "China",
+          "x": "biometric_protection",
+          "value": 2,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://cset.georgetown.edu/publication/china-facial-recognition-security-measures/",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: PIPL; FR measures with R&D loophole; labelling; no limits on state surveillance"
+        },
+        {
+          "series": "China",
+          "x": "government_surveillance_limits",
+          "value": 0,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://cset.georgetown.edu/publication/china-facial-recognition-security-measures/",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: PIPL; FR measures with R&D loophole; labelling; no limits on state surveillance"
+        },
+        {
+          "series": "China",
+          "x": "commercial_collection_limits",
+          "value": 2,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://cset.georgetown.edu/publication/china-facial-recognition-security-measures/",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: PIPL; FR measures with R&D loophole; labelling; no limits on state surveillance"
+        },
+        {
+          "series": "China",
+          "x": "ai_specific_rules",
+          "value": 3,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://cset.georgetown.edu/publication/china-facial-recognition-security-measures/",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: PIPL; FR measures with R&D loophole; labelling; no limits on state surveillance"
+        },
+        {
+          "series": "China",
+          "x": "enforcement_strength",
+          "value": 2,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://cset.georgetown.edu/publication/china-facial-recognition-security-measures/",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: PIPL; FR measures with R&D loophole; labelling; no limits on state surveillance"
+        },
+        {
+          "series": "UK",
+          "x": "data_subject_rights",
+          "value": 3,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://news.met.police.uk/news/live-facial-recognition-helping-to-make-the-capital-safer-according-to-new-report-502769",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: UK GDPR (DUAA 2025 liberalisation, background recall); LFR expanding without dedicated statute"
+        },
+        {
+          "series": "UK",
+          "x": "biometric_protection",
+          "value": 2,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://news.met.police.uk/news/live-facial-recognition-helping-to-make-the-capital-safer-according-to-new-report-502769",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: UK GDPR (DUAA 2025 liberalisation, background recall); LFR expanding without dedicated statute"
+        },
+        {
+          "series": "UK",
+          "x": "government_surveillance_limits",
+          "value": 1,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://news.met.police.uk/news/live-facial-recognition-helping-to-make-the-capital-safer-according-to-new-report-502769",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: UK GDPR (DUAA 2025 liberalisation, background recall); LFR expanding without dedicated statute"
+        },
+        {
+          "series": "UK",
+          "x": "commercial_collection_limits",
+          "value": 2,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://news.met.police.uk/news/live-facial-recognition-helping-to-make-the-capital-safer-according-to-new-report-502769",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: UK GDPR (DUAA 2025 liberalisation, background recall); LFR expanding without dedicated statute"
+        },
+        {
+          "series": "UK",
+          "x": "ai_specific_rules",
+          "value": 1,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://news.met.police.uk/news/live-facial-recognition-helping-to-make-the-capital-safer-according-to-new-report-502769",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: UK GDPR (DUAA 2025 liberalisation, background recall); LFR expanding without dedicated statute"
+        },
+        {
+          "series": "UK",
+          "x": "enforcement_strength",
+          "value": 1,
+          "unit": "score 0-3",
+          "status": "estimate",
+          "source_url": "https://news.met.police.uk/news/live-facial-recognition-helping-to-make-the-capital-safer-according-to-new-report-502769",
+          "note": "Analyst score. Rubric: 0 absent/permissive; 1 partial or sectoral, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Basis: UK GDPR (DUAA 2025 liberalisation, background recall); LFR expanding without dedicated statute"
+        }
+      ]
+    },
+    {
+      "name": "eu_ai_act_delay_months",
+      "title": "EU AI Act obligations: delay introduced by the Digital Omnibus on AI (months)",
+      "description": "Months of deferral by obligation type. Article 5 prohibitions were not deferred.",
+      "rows": [
+        {
+          "series": "Delay",
+          "x": "Art. 5 prohibitions",
+          "value": 0,
+          "unit": "months",
+          "status": "historical",
+          "source_url": "https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act/",
+          "note": "applied 2 Feb 2025; two new bans reportedly added"
+        },
+        {
+          "series": "Delay",
+          "x": "Annex III stand-alone high-risk",
+          "value": 16,
+          "unit": "months",
+          "status": "historical",
+          "source_url": "https://secureprivacy.ai/blog/eu-ai-act-digital-omnibus-the-new-high-risk-ai-deadlines-after-council-approval",
+          "note": "2 Aug 2026 -> 2 Dec 2027"
+        },
+        {
+          "series": "Delay",
+          "x": "Annex I product-embedded high-risk",
+          "value": 12,
+          "unit": "months",
+          "status": "historical",
+          "source_url": "https://secureprivacy.ai/blog/eu-ai-act-digital-omnibus-the-new-high-risk-ai-deadlines-after-council-approval",
+          "note": "-> 2 Aug 2028; original 2 Aug 2027 date is background recall"
+        }
+      ]
+    }
+  ],
+  "contradictions": [
+    "US state comprehensive privacy-law count: 19, 20, 23 or 24, depending on enacted vs in-force counting and on Florida's inclusion.",
+    "Cumulative GDPR fines: DLA Piper EUR 7.1bn vs CMS Enforcement Tracker EUR 6.11bn, from methodological differences.",
+    "Commerce 'onerous state AI laws' list under EO 14365: trackers could not find or confirm publication; existence unresolved.",
+    "Chat Control interim-derogation vote: 26 March 2026 (311-228 against) vs a reported 11 March narrower extension to August 2027.",
+    "Reports of a provisional CSAR text protecting E2EE conflict with reports that the encryption issue was unresolved after the sixth trilogue.",
+    "Council GDPR-Omnibus mandate dated 2 October vs 21 October 2026.",
+    "Commission Article 5 guidelines (4 Feb 2025) described as draft by some firms and final by others.",
+    "Texas CUBI enactment year: 2001 (EFF, Jurist) vs 2009 (Engadget, The Register).",
+    "China facial recognition measures issuance date: 13 vs 21 March 2025.",
+    "BIPA SB 2979 retroactivity disputed among commentators."
+  ],
+  "limitations": [
+    "The shared web search budget was exhausted repeatedly: only 9 of 16 attempted searches returned results.",
+    "WebFetch could not reach europarl.europa.eu, dlapiper.com, iapp.org or wikipedia.org, so all figures come from snippets or sibling workstreams.",
+    "UK (DUAA 2025, IPA 2024), India DPDP Rules, Brazil, Japan, South Korea, Australia, Canada, Colorado AI Act, CPPA ADMT, APRA, GPAI Code of Practice and lab usage-policy texts are covered only by unverified background recall ([BR]) in the dossier, with no claim IDs.",
+    "Many 2026 EU procedural details rely on compliance blogs rather than Official Journal or institutional primary sources.",
+    "The jurisdiction matrix is analyst judgement on a coarse scale and cannot capture within-jurisdiction variance.",
+    "Effectiveness is measured by outputs (fines, settlements, bans), not outcomes; no causal studies were obtained."
+  ],
+  "unresolved": [
+    "Has Commerce published the EO 14365 evaluation, and has any court ruled on a DOJ challenge to a state AI law (e.g. xAI v. Colorado)?",
+    "Did the Colorado AI Act take effect on 30 June 2026, or was it further delayed or amended?",
+    "What was the outcome of the 8 December 2026 CSA Regulation trilogue?",
+    "Will Parliament's GDPR-Omnibus position keep the absolute definition of personal data?",
+    "How many US states regulate police facial recognition by statute at end-2026?",
+    "Has the UK legislated a dedicated LFR framework?",
+    "Has the AI Office opened GPAI enforcement since August 2026, and which providers are bound by the Code of Practice?",
+    "Is there causal evidence that privacy or AI regulation reduced AI surveillance deployment rather than displacing it?",
+    "How does Article 5 apply to agentic face-to-identity chains that create no facial recognition database?"
+  ]
+}

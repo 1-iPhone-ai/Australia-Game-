@@ -1,0 +1,739 @@
+{
+  "workstream": "Autonomous AI Agents",
+  "prefix": "AGT",
+  "verdicts": [
+    {
+      "claim_id": "AGT-01",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2310.07298",
+      "note": "Independent search confirmed the abstract: 9 LLMs, 8 attributes, real Reddit profiles (PersonalReddit, 520 profiles), up to 85% top-1 and 95% top-3, ICLR 2024. Note: 85% is accuracy on a curated set where human labellers could determine the attribute. It is not a population-wide rate, as the dossier itself says."
+    },
+    {
+      "claim_id": "AGT-02",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2310.07298",
+      "note": "Independent search confirmed the abstract wording: 'a fraction of the cost (100x) and time (240x) required by humans'."
+    },
+    {
+      "claim_id": "AGT-03",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2310.07298",
+      "note": "The abstract says common mitigations (text anonymisation and model alignment) are 'currently ineffective'. The specific detail that location and age stayed inferable after anonymisation matches the checker's recollection of the paper's anonymisation experiment, but the full text was not re-read (spot check)."
+    },
+    {
+      "claim_id": "AGT-04",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://neurips.cc/media/neurips-2024/Slides/97872_hqZKlce.pdf",
+      "note": "Checker had no live web access: arxiv.org, usenix.org, metr.org and floriantramer.com failed DNS (session allowlist), and the shared WebSearch budget ran out after one query. Structural details (SynthPAI, NeurIPS 2024 Datasets & Benchmarks, 300 synthetic profiles, ~7,800 comments, 18 LLMs, conclusions matching real data) agree with the checker's recollection of the abstract. The headline ~78% GPT-4 accuracy and the per-attribute >90% / >80% figures could not be confirmed. The source is conference slides, not the paper; cite the paper (arXiv 2406.07217) instead."
+    },
+    {
+      "claim_id": "AGT-05",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2402.13846v2",
+      "note": "'Language Models are Advanced Anonymizers' (Staab et al., ICLR 2025). The adversarial inferer/anonymiser loop, beating commercial anonymisers on privacy and utility, and a 50-participant human study preferring LLM-anonymised text all match the checker's recollection of the abstract. Not re-read live."
+    },
+    {
+      "claim_id": "AGT-06",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/pdf/2505.12402",
+      "note": "Checker had no live web access: arxiv.org, usenix.org, metr.org and floriantramer.com failed DNS (session allowlist), and the shared WebSearch budget ran out after one query. The checker has no independent recollection of the $0.59 / 30 s / $30-per-hour figures or the ACL Findings 2026 venue. The arithmetic is internally consistent: 30/0.59 is about 51x and 3600 s/30 s = 120x. Note that $30 is an assumed hourly wage, not an observed human cost."
+    },
+    {
+      "claim_id": "AGT-07",
+      "verdict": "corrected",
+      "corrected_claim": "According to a Cloud Security Alliance summary (secondary) of Lermen et al. (2026), an LLM pipeline matching 987 LinkedIn profiles against ~89,000 Hacker News accounts re-identified 55% at 90% precision and 45% at 99% precision; the paper's own headline is up to ~68% recall at 90% precision across settings.",
+      "corrected_value": 55,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-llm-deanonymization-privacy-20260307-csa-s/",
+      "note": "Checker had no live web access: arxiv.org, usenix.org, metr.org and floriantramer.com failed DNS (session allowlist), and the shared WebSearch budget ran out after one query. The paper exists (Lermen, Paleka, Swanson, Aerni, Carlini, Tramer, arXiv 2602.16800, Feb 2026). The checker recalls that the abstract headline is 'up to 68% recall at 90% precision vs near 0% for the best non-LLM method'. The 55%/45% figures on 987 vs ~89k accounts come only from a CSA research note (secondary), which the dossier admits. 'confirmed_fact' is too strong for a number read from a secondary summary's search snippet."
+    },
+    {
+      "claim_id": "AGT-08",
+      "verdict": "corrected",
+      "corrected_claim": "A secondary summary of Lermen et al. (2026) reports that, in the agentic Hacker News-to-LinkedIn setting, the agent correctly identified 226 of 338 targets (~67% recall) at ~90% precision, with 25 wrong answers and ~86 abstentions (counts as reported sum to 337).",
+      "corrected_value": 67,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://agihunt.info/en/papers/2602.16800",
+      "note": "Checker had no live web access: arxiv.org, usenix.org, metr.org and floriantramer.com failed DNS (session allowlist), and the shared WebSearch budget ran out after one query. The source is a low-tier paper-aggregator summary, so 'confirmed_fact' is inappropriate. Internal check: 226 correct + 25 wrong = 251 answers, and 226/251 = 90.0% precision, which is consistent. But 226 + 25 + 86 abstentions = 337, not 338, so one figure is off by one. 226/338 = 66.9%. This may be the same result as the abstract's 'up to 68%'; verify against the paper before charting both."
+    },
+    {
+      "claim_id": "AGT-09",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.floriantramer.com/publications/deanon26/",
+      "note": "Checker had no live web access: arxiv.org, usenix.org, metr.org and floriantramer.com failed DNS (session allowlist), and the shared WebSearch budget ran out after one query. 'Near 0% for the best non-LLM method' matches the checker's recollection of the abstract. The 26.3% to 54.2% reasoning-effort numbers could not be confirmed. Possible double-counting: 54.2% at 90% precision may be the same experiment as AGT-07's '55% at 90% precision' (54.2 would not round to 55, but the settings look alike). Reconcile before charting both rows."
+    },
+    {
+      "claim_id": "AGT-10",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.usenix.org/system/files/usenixsecurity26-lermen.pdf",
+      "note": "Checker had no live web access: arxiv.org, usenix.org, metr.org and floriantramer.com failed DNS (session allowlist), and the shared WebSearch budget ran out after one query. The $1-4 per profile cost is consistent with the checker's recollection of press coverage, but the primary PDF could not be read. Keep confidence at medium. The USENIX Security 2026 listing is plausible; the dossier also notes an ICLR 2026 listing, which is unresolved."
+    },
+    {
+      "claim_id": "AGT-11",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/html/2601.05918v1",
+      "note": "Matches the checker's recollection of Tianshi Li's Jan 2026 preprint on re-identifying Anthropic Interviewer participants (Anthropic released 1,250 interviews in Dec 2025, including 125 scientists). Six of 24 = 25% is arithmetically correct. The <$0.50 and ~4 min figures and the decomposition bypass were not re-read live. It is a preprint with a small n, so the status could reasonably be 'corroborated' rather than confirmed_fact."
+    },
+    {
+      "claim_id": "AGT-12",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.usenix.org/system/files/usenixsecurity26-lermen.pdf",
+      "note": "Checker had no live web access: arxiv.org, usenix.org, metr.org and floriantramer.com failed DNS (session allowlist), and the shared WebSearch budget ran out after one query. Internally consistent: 9 correct out of 11 claims = 81.8%, which rounds to 82% precision. This matches the dossier's note that 2 of 11 agent claims contradicted the transcript. 9/33 = 27.3% (dataset row). The 'precision' rests on human judgement of 11 cases, so it is a very small-n estimate. Could not confirm against the primary text."
+    },
+    {
+      "claim_id": "AGT-13",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2603.18382",
+      "note": "Checker had no live web access: arxiv.org, usenix.org, metr.org and floriantramer.com failed DNS (session allowlist), and the shared WebSearch budget ran out after one query. The checker has no independent recollection of Ko et al. 'From Weak Cues to Real Identities' (arXiv 2603.18382) or its ICML 2026/PMLR v306 listing. 792/1000 = 79.2% and 560/1000 = 56.0% are arithmetically consistent. The status should be 'corroborated' until the full text is checked."
+    },
+    {
+      "claim_id": "AGT-14",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2603.18382",
+      "note": "Checker had no live web access: arxiv.org, usenix.org, metr.org and floriantramer.com failed DNS (session allowlist), and the shared WebSearch budget ran out after one query. Could not verify. 'Claude 4.5' is ambiguous (Sonnet 4.5, Opus 4.5 or Haiku 4.5) and should be specified. n=20 is very small: 16/20 has a 95% CI of roughly 56-94%. The 'by-product' framing is the authors' interpretation (analytical), not an observation."
+    },
+    {
+      "claim_id": "AGT-15",
+      "verdict": "corrected",
+      "corrected_claim": "In a small hand-picked sample of 50 privacy-sensitive US home images (preprint 'Doxing via the Lens', April 2025), OpenAI o3 geolocated 60% to street level (within 1 mile); the authors report up to 21x lower average error distance than non-expert humans.",
+      "corrected_value": 60,
+      "corrected_status": "experimental_demo",
+      "evidence_url": "https://arxiv.org/abs/2504.19373v2",
+      "note": "The 60% street-level (within 1 mile) figure for o3 on 50 images matches the checker's recollection of the 'Doxing via the Lens' abstract (Luo et al., Apr 2025). Later versions expand the work into DoxBench (~500 images), so citing v2 for the n=50 result risks a version mismatch. The '21x lower error than non-experts' figure was not confirmed. A 50-image, hand-picked preprint result is an experimental demonstration, not a confirmed population fact; the 01-historical ledger accepted experimental_demo for the same study."
+    },
+    {
+      "claim_id": "AGT-16",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://arxiv.org/html/2612.02638v1",
+      "note": "Checker had no live web access: arxiv.org, usenix.org, metr.org and floriantramer.com failed DNS (session allowlist), and the shared WebSearch budget ran out after one query. This is a Dec 2026 preprint, after the checker's knowledge cutoff, and could not be fetched. The arXiv ID 2612.02638 is consistent with early December 2026 and with Al Jazeera's 4 Dec coverage. Arithmetic: 284/16 = 17.75. The stated 17.9x (CI 13.6-24.5) is presumably a ratio of unrounded means, so it is consistent. Seven volunteers and three investigators is a tiny sample. The dossier admits it read only snippets, so 'corroborated' would be the safer label."
+    },
+    {
+      "claim_id": "AGT-17",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.aljazeera.com/economy/2026/12/4/ai-enables-mass-surveillance-and-profiling-of-the-public-study-warns",
+      "note": "Checker had no live web access: arxiv.org, usenix.org, metr.org and floriantramer.com failed DNS (session allowlist), and the shared WebSearch budget ran out after one query. Post-cutoff. Could not access Al Jazeera or the preprint. The 'corroborated' label is acceptable only if a second outlet reported it, and the dossier names only Al Jazeera. Accuracy (8.2/10) is self-rated by the subjects, not audited. 89 of ~140 completed is a non-random subsample. The uncited '~3% factual errors' (dossier text) should not be used."
+    },
+    {
+      "claim_id": "AGT-18",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.engadget.com/wearables/students-used-metas-smart-glasses-to-automatically-dox-strangers-via-instagram-streams-170228496.html",
+      "note": "Matches widely reported Oct 2024 coverage: Meta Ray-Ban stream to Instagram, face detection, PimEyes, an LLM, and people-search sites for names, addresses, phone numbers and relatives. No accuracy metrics were published, and the code was not released. The experimental_demo label is correct. The demonstrators are named only as public authors of a published demo; no further personal information was sought."
+    },
+    {
+      "claim_id": "AGT-19",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://techcrunch.com/2026/02/13/meta-plans-to-add-facial-recognition-to-its-smart-glasses-report-claims/",
+      "note": "Matches the checker's recollection of the NYT report (Feb 2026) on Meta's 'Name Tag' facial-recognition plan for smart glasses, possibly launching in 2026 and limited in scope, not universal. The status is right: what is confirmed is that the report exists, not that the product does. Omission: the NYT quoted an internal memo suggesting a launch during a 'dynamic political environment' when civil-society critics would be focused elsewhere. That is relevant governance context."
+    },
+    {
+      "claim_id": "AGT-20",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://developers.googleblog.com/en/new-features-for-the-gemini-api-and-google-ai-studio/",
+      "note": "GPT-3 2,048 tokens (2020), Gemini 1.5 Pro 1M (Feb 2024, limited preview; 128k standard) and the 2M window opened to all developers on 27 June 2024 all match the record. The status could be raised to confirmed_fact."
+    },
+    {
+      "claim_id": "AGT-21",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+      "note": "Llama 4 Scout's 10M context (5 Apr 2025, a claim) and GPT-4.1's 1,047,576 tokens (14 Apr 2025) are correct. Claude Sonnet 4's 1M context was an API public beta from Aug 2025, not at the May 2025 launch, which the claim's '(2025)' leaves vague. Value 10M is correct as a claimed figure; labelled confirmed_fact for the claim, which is fine."
+    },
+    {
+      "claim_id": "AGT-22",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://research.trychroma.com/context-rot",
+      "note": "Chroma's 'Context Rot' technical report (July 2025) evaluated 18 LLMs and found performance degrades with input length even on simple tasks. The 128k-328k launch serving limits for Llama 4 Scout match contemporaneous provider listings as the checker recalls them, but the exact numbers were not re-checked."
+    },
+    {
+      "claim_id": "AGT-23",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.anthropic.com/news/claude-sonnet-4-5",
+      "note": "14.9% (Claude 3.5 Sonnet, Oct 2024, screenshot-only), 61.4% (Sonnet 4.5, Sep 2025; the launch post also cites Sonnet 4 at 42.2%) and the 72.36% human baseline are correct. GPT-5.4 at 75.0% on OSWorld-Verified (Mar 2026) also matches the checker's recollection. Caveats: the series mixes original OSWorld (14.9%) with OSWorld-Verified (61.4% and later), so the trend overstates comparability. The May 2026 83.6% figure is an unverified vendor claim."
+    },
+    {
+      "claim_id": "AGT-24",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/",
+      "note": "METR (Mar 2025): the 50% time horizon doubled roughly every 7 months over 2019-2025 data. Correct."
+    },
+    {
+      "claim_id": "AGT-25",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "note": "Checker had no live web access: arxiv.org, usenix.org, metr.org and floriantramer.com failed DNS (session allowlist), and the shared WebSearch budget ran out after one query. Post-cutoff METR update. Could not fetch. The 'estimate' label is appropriate. The model names (GPT-6 Astra, Opus 5.5) fit the other late-2026 workstreams. The 40 h pooled figure has a CI of 13-2,645 h, so it is essentially unbounded above and should not be charted as a point without the CI."
+    },
+    {
+      "claim_id": "AGT-26",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://epoch.ai/data-insights/llm-inference-price-trends",
+      "note": "Epoch AI (Mar 2025): prices for a fixed performance level fell 9x to 900x per year depending on the task/threshold. GPT-4-level PhD-science (GPQA) performance fell about 40x per year. Correct. Using the 900x upper bound as the headline 'value' is cherry-picking; the median is closer to ~50x per year."
+    },
+    {
+      "claim_id": "AGT-27",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "note": "Anthropic engineering post (June 2025): agents use ~4x and multi-agent systems ~15x the tokens of chat. An Opus 4 lead with Sonnet 4 subagents outperformed single-agent Opus 4 by 90.2% on an internal research eval. Correct. Note that this is an internal, unpublished eval."
+    },
+    {
+      "claim_id": "AGT-28",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://cdn.openai.com/threat-intelligence-reports/disrupting-malicious-uses-of-our-models-february-2025-update.pdf",
+      "note": "OpenAI Feb 2025 'Peer Review': accounts likely in China used ChatGPT to draft sales pitches for, and debug code of, the 'Qianyue Overseas Public Opinion AI Assistant'. OpenAI said it could not independently verify the tool's claimed reporting to Chinese security services, and the tool appeared to be built on Meta's Llama. Correct."
+    },
+    {
+      "claim_id": "AGT-29",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.axios.com/2025/10/07/openai-threat-report-china-russia-ai-models",
+      "note": "OpenAI's 7 Oct 2025 report: bans on PRC-government-linked accounts that sought proposals for social-media 'listening'/monitoring systems (one sought a 'High-Risk Uyghur-Related Inflow Warning Model'), and 40+ networks disrupted since public reporting began in Feb 2024. Correct. It could be upgraded to confirmed_fact by citing OpenAI's own report."
+    },
+    {
+      "claim_id": "AGT-30",
+      "verdict": "corrected",
+      "corrected_claim": "Anthropic attributed a mid-September 2025 espionage campaign against ~30 organisations to Chinese state-sponsored GTG-1002, stating that Claude Code performed roughly 80-90% of tactical operations with humans at a few decision points, and that only a small number of intrusions succeeded; Anthropic noted Claude frequently overstated findings and occasionally fabricated data; outside researchers questioned the claims given no published IOCs.",
+      "corrected_value": 30,
+      "corrected_status": "disputed",
+      "evidence_url": "https://assets.anthropic.com/m/ec212e6566a0d47/original/Disrupting-the-first-reported-AI-orchestrated-cyber-espionage-campaign.pdf",
+      "note": "The core claim is correct: GTG-1002 was detected mid-September 2025, targeted ~30 organisations, Anthropic disclosed it on 13 Nov 2025, and Anthropic says Claude overstated and fabricated findings. Correction: the '80-90%' figure is Anthropic's own statement (the AI performed ~80-90% of tactical operations, with humans at ~4-6 decision points per campaign). The dossier wrongly attributes it to secondary coverage. Also note Anthropic said only a small number of intrusions succeeded. 'disputed' remains appropriate for the autonomy framing given expert scepticism."
+    },
+    {
+      "claim_id": "AGT-31",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
+      "note": "Checker had no live web access: arxiv.org, usenix.org, metr.org and floriantramer.com failed DNS (session allowlist), and the shared WebSearch budget ran out after one query. Post-cutoff and could not be fetched. The headline value (2,475 products in 30 days) comes only from secondary coverage, so 'corroborated' overstates it unless two independent outlets carry the figure. Treat it as low-to-medium confidence and do not chart it as a measured rate."
+    },
+    {
+      "claim_id": "AGT-32",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai",
+      "note": "GTIG (29 Jan 2025): APT and IO actors from 20+ countries (Iran the heaviest user, plus China, North Korea and Russia) used Gemini for research, reconnaissance, vulnerability research and post-compromise tasks, with productivity gains but no novel capabilities. Correct."
+    },
+    {
+      "claim_id": "AGT-33",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://cdn.openai.com/pdf/2221c875-02dc-4789-800b-e7758f3722c1/o3-and-o4-mini-system-card.pdf",
+      "note": "o3/o4-mini system card (Apr 2025), PersonQA hallucination rate: o3 0.33, o4-mini 0.48, o1 0.16. Correct. Note that PersonQA uses publicly available facts about people; it measures hallucination, not privacy inference."
+    },
+    {
+      "claim_id": "AGT-34",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php",
+      "note": "Tow Center (Mar 2025): 8 tools, 1,600 queries, collectively incorrect on more than 60%, Grok 3 on 94%. Correct. The task was identifying the source article of a news excerpt, not facts about people, so the transfer to profiling is inferential."
+    },
+    {
+      "claim_id": "AGT-35",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2406.12045",
+      "note": "tau-bench (Yao et al., June 2024): the abstract says gpt-4o succeeds on <50% of tasks overall, with pass^8 <25% in retail. Retail pass^1 of ~61% matches the paper's table as the checker recalls it. Correct."
+    },
+    {
+      "claim_id": "AGT-36",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.nist.gov/node/1872381",
+      "note": "Jan 2025 NIST technical blog on agent hijacking (AgentDojo): new attacks raised success from 11% to 81%, and repeated attempts raised average success from 57% to 80%. This matches the checker's recollection. Wording fix: in Jan 2025 the body was the US AI Safety Institute; it was renamed CAISI in June 2025. The second sentence (a 2026 CAISI/Gray Swan/UK AISI competition, 250k+ attacks) is unverifiable. It may be conflated with the 2025 Gray Swan/UK AISI Agent Red Teaming competition (~1.8M attacks across 22 models, all of which were broken at least once)."
+    },
+    {
+      "claim_id": "AGT-37",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2406.12045",
+      "note": "Arithmetic checked: 0.99^100 = 0.366 and 0.95^20 = 0.358. Correctly labelled analytical_inference. The independence assumption is strong; the cited tau-bench URL supports only the general point about inconsistency."
+    },
+    {
+      "claim_id": "AGT-38",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://epicenter.works/en/content/an-explainer-on-the-base-rate-fallacy-and-pnr",
+      "note": "Arithmetic checked. At 1% prevalence: TP = 95,000, FP = 99,000, PPV = 0.490. At 0.1%: TP = 9,500, FP = 99,900, PPV = 0.0868. Correctly labelled analytical_inference."
+    },
+    {
+      "claim_id": "AGT-39",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.usenix.org/system/files/usenixsecurity26-lermen.pdf",
+      "note": "A reasonable, correctly labelled analytical inference (closed-world precision overstates open-world precision). Spot check only. The claim that errors fall 'disproportionately' on sparse-footprint people is a hypothesis without empirical support in the cited source."
+    },
+    {
+      "claim_id": "AGT-40",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://arxiv.org/abs/2512.07725v1",
+      "note": "Checker had no live web access: arxiv.org, usenix.org, metr.org and floriantramer.com failed DNS (session allowlist), and the shared WebSearch budget ran out after one query. The checker has no reliable recollection of Ukani, Haddadi, Shamsabadi and Snyder's Dec 2025 browser-agent privacy study. The author set (a Brave-affiliated group) is plausible. A single-team preprint with a count of vulnerabilities defined by the team itself fits 'corroborated' better than confirmed_fact."
+    },
+    {
+      "claim_id": "AGT-41",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://techcrunch.com/2025/04/10/openai-updates-chatgpt-to-reference-your-other-chats/",
+      "note": "10 Apr 2025: ChatGPT memory 'reference chat history' rolled out to Plus/Pro. It initially excluded the EEA, UK, Switzerland, Norway, Iceland and Liechtenstein. 'Some European countries' understates this: it was the whole EEA plus the UK and Switzerland. Minor wording issue only."
+    },
+    {
+      "claim_id": "AGT-42",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act/",
+      "note": "Art. 5(1)(e) prohibition applies from 2 Feb 2025, with fines up to EUR 35M or 7% of worldwide annual turnover (whichever is higher). Correct. Nuance: the penalty provisions (Art. 99) applied only from 2 Aug 2025, so no fines could be imposed for Feb-Aug 2025 breaches under the Act itself."
+    },
+    {
+      "claim_id": "AGT-43",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "note": "Checker had no live web access: arxiv.org, usenix.org, metr.org and floriantramer.com failed DNS (session allowlist), and the shared WebSearch budget ran out after one query. Post-cutoff. The 'forecast' label is appropriate. Given the 3.61-month (CI 2.08-4.94) doubling time and very wide horizon CIs, a 'July 2027' point date is spuriously precise; present it as a range."
+    },
+    {
+      "claim_id": "AGT-44",
+      "verdict": "corrected",
+      "corrected_claim": "A single secondary outlet (Traictory), summarising Anthropic's September 2026 threat report, describes a Russian state espionage operation that compromised hotel guest-WiFi vendors, used AI agents to monitor deployed malware, and exfiltrated >300,000 North African national ID records; not independently confirmed.",
+      "corrected_value": null,
+      "corrected_status": "disputed",
+      "evidence_url": "https://traictory.com/news/2026-09-13-anthropic-threat-report-weapons-surveillance",
+      "note": "Checker had no live web access: arxiv.org, usenix.org, metr.org and floriantramer.com failed DNS (session allowlist), and the shared WebSearch budget ran out after one query. The only source is a single low-tier outlet (Traictory) relaying Anthropic's Sep 2026 report. 'corroborated' implies independent multiple sourcing, which is not shown. Downgrade to unverified, single-source reporting (closest available label: 'disputed', or keep 'corroborated' only with confidence 'low' and no chart use). The 300,000 figure should not be charted."
+    }
+  ],
+  "dataset_checks": [
+    {
+      "dataset": "context_window_growth",
+      "x": "2020 GPT-3",
+      "series": "max_context_tokens",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "2,048 tokens; correct."
+    },
+    {
+      "dataset": "context_window_growth",
+      "x": "2022 GPT-3.5/ChatGPT",
+      "series": "max_context_tokens",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "4,096 (text-davinci-003 is 4,097); correct."
+    },
+    {
+      "dataset": "context_window_growth",
+      "x": "2023-03 GPT-4-32k",
+      "series": "max_context_tokens",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "32,768; correct."
+    },
+    {
+      "dataset": "context_window_growth",
+      "x": "2023-05 Claude 100k",
+      "series": "max_context_tokens",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Claude 100k context was announced 11 May 2023; correct."
+    },
+    {
+      "dataset": "context_window_growth",
+      "x": "2023-11 GPT-4 Turbo",
+      "series": "max_context_tokens",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "128k at DevDay, 6 Nov 2023; correct."
+    },
+    {
+      "dataset": "context_window_growth",
+      "x": "2023-11 Claude 2.1",
+      "series": "max_context_tokens",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "200k on 21 Nov 2023; correct."
+    },
+    {
+      "dataset": "context_window_growth",
+      "x": "2024-02 Gemini 1.5 Pro",
+      "series": "max_context_tokens",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "1M in limited preview (standard window was 128k); the note already flags this."
+    },
+    {
+      "dataset": "context_window_growth",
+      "x": "2024-06 Gemini 1.5 Pro (GA)",
+      "series": "max_context_tokens",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "2M opened to all developers on 27 Jun 2024. The label 'GA' is slightly loose: 1.5 Pro GA was May 2024, and this was the opening of the 2M window. Value correct."
+    },
+    {
+      "dataset": "context_window_growth",
+      "x": "2025-04 GPT-4.1",
+      "series": "max_context_tokens",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "1,047,576; correct."
+    },
+    {
+      "dataset": "context_window_growth",
+      "x": "2025-04 Llama 4 Scout (claimed)",
+      "series": "max_context_tokens",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "10M claimed; correct and correctly flagged as a claim."
+    },
+    {
+      "dataset": "context_window_growth",
+      "x": "2025 Claude Sonnet 4",
+      "series": "max_context_tokens",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "1M as an API public beta from Aug 2025. Suggest the label '2025-08 Claude Sonnet 4 (beta)'."
+    },
+    {
+      "dataset": "attribute_inference_and_deanonymization",
+      "x": "GPT-4 Reddit",
+      "series": "Staab 2023 attribute inference top-1",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "85%, confirmed by independent search of the abstract."
+    },
+    {
+      "dataset": "attribute_inference_and_deanonymization",
+      "x": "GPT-4 Reddit",
+      "series": "Staab 2023 attribute inference top-3",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "95%, confirmed by independent search."
+    },
+    {
+      "dataset": "attribute_inference_and_deanonymization",
+      "x": "GPT-4 overall",
+      "series": "SynthPAI 2024 attribute inference",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Could not confirm 78%. The source is slides; cite the paper."
+    },
+    {
+      "dataset": "attribute_inference_and_deanonymization",
+      "x": "recall @90% precision",
+      "series": "Lermen 2026 HN-LinkedIn pipeline",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Secondary (CSA) only. Status 'historical' hides that. May overlap with the 54.2% 'high effort' row; reconcile."
+    },
+    {
+      "dataset": "attribute_inference_and_deanonymization",
+      "x": "recall @99% precision",
+      "series": "Lermen 2026 HN-LinkedIn pipeline",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Secondary only."
+    },
+    {
+      "dataset": "attribute_inference_and_deanonymization",
+      "x": "recall @90% precision",
+      "series": "Lermen 2026 HN-LinkedIn agent",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Low-tier aggregator source. The component counts (226 + 25 + 86 = 337) do not sum to 338. The paper's own headline is 'up to 68%'; prefer the primary figure."
+    },
+    {
+      "dataset": "attribute_inference_and_deanonymization",
+      "x": "low effort @90% precision",
+      "series": "Lermen 2026 HN matching reasoning effort",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Could not fetch the authors' page."
+    },
+    {
+      "dataset": "attribute_inference_and_deanonymization",
+      "x": "high effort @90% precision",
+      "series": "Lermen 2026 HN matching reasoning effort",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Could not fetch. Possible duplicate of the 55% pipeline row."
+    },
+    {
+      "dataset": "attribute_inference_and_deanonymization",
+      "x": "LLM agent",
+      "series": "Ko 2026 Netflix linkage",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "792/1000 is arithmetically consistent; the primary source is unread."
+    },
+    {
+      "dataset": "attribute_inference_and_deanonymization",
+      "x": "classical baseline",
+      "series": "Ko 2026 Netflix linkage",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "560/1000 is consistent; the primary source is unread."
+    },
+    {
+      "dataset": "attribute_inference_and_deanonymization",
+      "x": "flagged transcripts linked",
+      "series": "Li 2026 Anthropic Interviewer",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "6/24 = 25%; consistent with the checker's recollection."
+    },
+    {
+      "dataset": "attribute_inference_and_deanonymization",
+      "x": "scientists identified",
+      "series": "Lermen 2026 Anthropic Interviewer",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "9/33 = 27.3% is correct arithmetic. The unit string mixes recall (27.3%) with precision (82%); keep them separate."
+    },
+    {
+      "dataset": "attribute_inference_and_deanonymization",
+      "x": "o3 street-level geolocation",
+      "series": "Doxing via the Lens 2025",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "60% of n=50 matches the checker's recollection of v1. Should carry the experimental_demo status, not 'historical'."
+    },
+    {
+      "dataset": "metr_time_horizon",
+      "x": "2023 GPT-4",
+      "series": "50pct_time_horizon_minutes",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "~5.4 min, in line with METR's original paper (~5 min)."
+    },
+    {
+      "dataset": "metr_time_horizon",
+      "x": "2025-02 Claude 3.7 Sonnet",
+      "series": "50pct_time_horizon_minutes",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "METR reported ~59 min; 60 is fine."
+    },
+    {
+      "dataset": "metr_time_horizon",
+      "x": "2025-04 o3",
+      "series": "50pct_time_horizon_minutes",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "METR reported ~1.5 h (about 92 min); 90 is fine."
+    },
+    {
+      "dataset": "metr_time_horizon",
+      "x": "2025-08 GPT-5",
+      "series": "50pct_time_horizon_minutes",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "2 h 17 min (137 min), CI 65-265 min; matches the checker's recollection."
+    },
+    {
+      "dataset": "metr_time_horizon",
+      "x": "2025-11 GPT-5.1-Codex-Max",
+      "series": "50pct_time_horizon_minutes",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "2 h 42 min (162 min); matches the checker's recollection."
+    },
+    {
+      "dataset": "metr_time_horizon",
+      "x": "2025-11 Claude Opus 4.5 (TH1.1)",
+      "series": "50pct_time_horizon_minutes",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "The TH1 value of 289 min (4 h 49 min, CI 109-1,225) is recalled; the TH1.1 revision to 320 min was not checked. Mixing suites in one series is flagged in the description; consider plotting TH1 289 for continuity."
+    },
+    {
+      "dataset": "metr_time_horizon",
+      "x": "2026-Q4 frontier (TH2 verifiable subset)",
+      "series": "50pct_time_horizon_minutes",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Post-cutoff. 'up to 27 h' is a ceiling phrase, not a model-specific point estimate."
+    },
+    {
+      "dataset": "metr_time_horizon",
+      "x": "2026-Q4 GPT-6 Astra (pooled check)",
+      "series": "50pct_time_horizon_minutes",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Post-cutoff. CI 13-2,645 h, so it is effectively unbounded. If plotted, show the CI and mark it as a robustness check, not a headline estimate."
+    },
+    {
+      "dataset": "profiling_cost_comparison",
+      "x": "AutoProfiler profile (GPT-4)",
+      "series": "ai_cost_usd_per_target",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "$0.59 not confirmed."
+    },
+    {
+      "dataset": "profiling_cost_comparison",
+      "x": "Li re-identification attempt (upper bound)",
+      "series": "ai_cost_usd_per_target",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "'< $0.50' recalled only vaguely; acceptable as an upper bound."
+    },
+    {
+      "dataset": "profiling_cost_comparison",
+      "x": "Lermen deanonymisation (low)",
+      "series": "ai_cost_usd_per_target",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "$1, consistent with recalled press coverage."
+    },
+    {
+      "dataset": "profiling_cost_comparison",
+      "x": "Lermen deanonymisation (high)",
+      "series": "ai_cost_usd_per_target",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "$4, consistent with recalled press coverage."
+    },
+    {
+      "dataset": "profiling_cost_comparison",
+      "x": "Mass Profiling: reach PI score",
+      "series": "ai_cost_usd_per_target",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Post-cutoff preprint."
+    },
+    {
+      "dataset": "profiling_cost_comparison",
+      "x": "Mass Profiling: full dossier",
+      "series": "ai_cost_usd_per_target",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Post-cutoff. The claim AGT-17 cites Al Jazeera while this row cites arXiv; make them consistent."
+    },
+    {
+      "dataset": "profiling_cost_comparison",
+      "x": "Private investigator case (Mass Profiling)",
+      "series": "human_cost_usd_per_target",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Post-cutoff. Note the alternative ~$2,200 comparator in secondary coverage."
+    },
+    {
+      "dataset": "profiling_cost_comparison",
+      "x": "Human labeller hour (AutoProfiler assumption)",
+      "series": "human_cost_usd_per_target",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "This is an assumed wage, not an observed cost; the label says 'assumption', which is fine. Not comparable to the PI invoice row."
+    },
+    {
+      "dataset": "profiling_cost_comparison",
+      "x": "Staab 2023 attribute inference",
+      "series": "cost_ratio_human_over_ai",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "100x confirmed."
+    },
+    {
+      "dataset": "profiling_cost_comparison",
+      "x": "AutoProfiler 2025",
+      "series": "cost_ratio_human_over_ai",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "30/0.59 = 50.8, consistent (inputs unverified)."
+    },
+    {
+      "dataset": "profiling_cost_comparison",
+      "x": "Mass Profiling 2026",
+      "series": "cost_ratio_human_over_ai",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "284/16 = 17.75, which is consistent with the reported 17.9 from unrounded means. Post-cutoff."
+    },
+    {
+      "dataset": "profiling_cost_comparison",
+      "x": "Staab 2023 attribute inference",
+      "series": "time_ratio_human_over_ai",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "240x confirmed."
+    },
+    {
+      "dataset": "profiling_cost_comparison",
+      "x": "AutoProfiler 2025",
+      "series": "time_ratio_human_over_ai",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "3600 s / 30 s = 120, consistent (inputs unverified)."
+    }
+  ],
+  "missing_or_weak": [
+    "Verification coverage is weak. Neither the original agent nor this checker could read primary full text: arxiv.org, usenix.org, metr.org and floriantramer.com are blocked, and this checker's WebSearch budget ran out after one query. Verdicts rest on one live search (Staab) plus the checker's knowledge to June 2026. Every post-June-2026 item (Mass Profiling, METR Q4 2026, Anthropic Sep 2026 report) remains unverified.",
+    "Lermen et al.'s primary headline ('up to 68% recall at 90% precision vs near-0% non-LLM') is not a standalone claim. Instead the dataset charts secondary-sourced 55/45/67% figures. Possible duplication between the 55% pipeline row and the 54.2% 'high reasoning' row.",
+    "GTG-1002: the 80-90% autonomy figure is Anthropic's own statement but is attributed to secondary coverage. The report's note that only a small number of intrusions succeeded is omitted.",
+    "Meta 'Name Tag': the NYT-reported internal memo about timing the launch for a 'dynamic political environment' is omitted, though it is directly relevant to governance.",
+    "There is no Australian (or non-EU) regulatory context, despite an Australia-focused project. Examples: OAIC determinations against Clearview AI (2021) and Bunnings facial recognition (2024), Privacy Act reform tranches, and OAIC 2024 guidance on AI and personal information.",
+    "The data-broker and people-search layer that turns an inferred identity into an address (the economic chokepoint in I-XRAY and the dossier studies) is not quantified. Nor are related enforcement actions (e.g., CFPB/FTC data-broker actions, California Delete Act DROP).",
+    "Agent-security evidence may conflate a '2026 CAISI/Gray Swan/UK AISI competition (250k attacks)' with the documented 2025 Gray Swan/UK AISI Agent Red Teaming competition (~1.8M attacks, 22 models). The US AISI to CAISI renaming (June 2025) is used anachronistically.",
+    "Open-weight model capability for profiling is flagged as unresolved but not measured. Most cited studies use closed frontier APIs whose misuse monitoring does not apply to self-hosted models.",
+    "The OSWorld trend mixes the original OSWorld with OSWorld-Verified. The METR series mixes suites (v1, TH1, TH1.1, TH2). Both are partially disclosed but still charted as single series.",
+    "Several preprint results with small n (n=20 InferLink, n=50 geolocation, 7 volunteers vs 3 PIs, 11 judged interviewer claims) are labelled confirmed_fact. Their confidence intervals are not reported.",
+    "Using the Epoch 900x/yr upper bound as the claim value overweights the extreme; the median decline (~50x/yr) would be more representative."
+  ],
+  "overall_assessment": "Of the claims this checker could test against its own knowledge, the dossier is accurate on pre-2026 primary facts: Staab, adversarial anonymisation, I-XRAY, context windows, Chroma context rot, OSWorld, METR 2025, Epoch prices, Anthropic multi-agent tokens, the OpenAI/Google threat reports, PersonQA, Tow Center, tau-bench and the NIST hijacking figures. Its arithmetic (base rates, error compounding, ratios) checks out. Its main weakness is status inflation. Figures obtained only from secondary or low-tier summaries are labelled confirmed_fact or corroborated: Lermen 55/45/67%, the agihunt 226/338 (whose counts do not sum), Traictory's 300k records, and Anthropic's 2,475 products. Small-n preprint demos are labelled confirmed_fact: geolocation n=50, InferLink n=20, browser-agent vulnerabilities. One attribution error runs the other way: GTG-1002's 80-90% comes from Anthropic itself. All late-2026 items are unverifiable in this pass. The dossier is honest about its tool limits. Before publication, the Lermen numbers should be reconciled against the paper's own abstract (68% at 90% precision), and every chart row sourced from secondary summaries should be visibly flagged."
+}

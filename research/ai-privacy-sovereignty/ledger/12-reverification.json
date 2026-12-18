@@ -1,0 +1,375 @@
+{
+ "verdicts": [
+  {
+   "source_file": "02-multimodal",
+   "claim_id": "MMA-04",
+   "verdict": "unverifiable",
+   "corrected_claim": null,
+   "corrected_value": null,
+   "corrected_status": "experimental_demo",
+   "evidence_url": "https://x.com/alexmichael/status/2132910727107080670",
+   "note": "A targeted search turned up no coverage linking GPT-6.3 Astra to lip-reading the viral Pacers courtside clip. The clip itself is real (April 2026, widely covered by sports media), but no outlet reports the AI 'full conversation' claim. The people in the clip are private individuals, so do not name them or repeat any reconstructed 'conversation'. Keep this as an unverified anecdote and leave it out of quantitative use."
+  },
+  {
+   "source_file": "02-multimodal",
+   "claim_id": "MMA-05",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": 8.2,
+   "corrected_status": "experimental_demo",
+   "evidence_url": "https://www.kucoin.com/news/flash/gpt-6-3-astra-silent-lip-reading-videos-go-viral-independent-blind-test-accuracy-only-8-2",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). Several outlets (KuCoin News flash, TokenPost, aiparabellum, pasqualepillitteri.it) report Volkov's blind test on a 52-second clip of his own podcast: 15 of 184 words correct (8.2%) without external tools. It is a single informal test with n=1 speaker, so it stays experimental_demo."
+  },
+  {
+   "source_file": "02-multimodal",
+   "claim_id": "MMA-06",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": 71.7,
+   "corrected_status": "experimental_demo",
+   "evidence_url": "https://www.tokenpost.com/news/technology/76517",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). Multiple snippets confirm the 71.7% word accuracy when Astra orchestrated four open-source lip-reading models. The individual-model range (28.3%-60.9%) did not appear in the snippets and is unconfirmed. This is a tool pipeline result, not a native GPT-6.3 capability."
+  },
+  {
+   "source_file": "02-multimodal",
+   "claim_id": "MMA-07",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": 33,
+   "corrected_status": "experimental_demo",
+   "evidence_url": "https://x.com/petergostev/status/2132986504251338972",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). The search index shows the text of Gostev's X post: 'Can GPT-6.3-Astra lip-read? Not really - in this lip-reading test, it got only about ~1/3 correct (no audio, video understanding tool in codex). Be careful about claims without actual blind tests done.' The metric is undefined, so plot it at most as '~1/3' with a note."
+  },
+  {
+   "source_file": "02-multimodal",
+   "claim_id": "MMA-10",
+   "verdict": "unverifiable",
+   "corrected_claim": null,
+   "corrected_value": null,
+   "corrected_status": "disputed",
+   "evidence_url": "https://www.gadgetreview.com/gpt-6-3-astra-guessed-hidden-phone-pins-in-four-of-five-clips-startup-says",
+   "note": "A targeted search for the Claude Opus 5.5 refusal and the Gemini 4 Neon result in the 'Intelligence' PIN test found nothing; gadgetreview.com is blocked. The 4/5 Astra result (MMA-09) is widely reported, but the Claude refusal is not corroborated in any indexed snippet. Do not chart a refusal as a value of 0, and do not cite it as evidence of differing lab safeguards."
+  },
+  {
+   "source_file": "02-multimodal",
+   "claim_id": "MMA-12",
+   "verdict": "unverifiable",
+   "corrected_claim": null,
+   "corrected_value": null,
+   "corrected_status": "experimental_demo",
+   "evidence_url": "https://runtimewire.com/article/gpt-6-3-astra-shredded-documents",
+   "note": "A search for Astra shredded-document reassembly returned no matching coverage, only unrelated Astra stories (a microfilm-scanner test that also took 'about 20 minutes', and a Napoleonic cipher). The claim still rests only on RuntimeWire. Possible conflation of the '20 minutes' figure with the microfilm story; treat it as unverified."
+  },
+  {
+   "source_file": "02-multimodal",
+   "claim_id": "MMA-28",
+   "verdict": "corrected",
+   "corrected_claim": "Trade press (Biometric Update, Sept 2026) reports that in NIST FRTE 1:N results released 4 Sept 2026, SenseTime's submission (SenseTime-012) recorded an FNIR of about 0.06% against a 640,000-identity gallery. Separately, IDEMIA Public Security claimed (Aug 2026, company announcement) first place across mugshot scenarios, including a 12-million-identity gallery. The two figures come from different releases and are not one comparable ranking.",
+   "corrected_value": 0.06,
+   "corrected_status": "corroborated",
+   "evidence_url": "https://www.biometricupdate.com/202609/new-nist-frte-1n-results-illustrate-facial-recognition-accuracys-multidimensionality",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). The SenseTime 0.06% figure is relayed by trade press. The Idemia #1 claim is vendor self-reporting from an earlier (Aug 2026) round in which Idemia v13 and SenseTime v11 were both at a displayed 0.1% FNIR. Neither was checked on pages.nist.gov. Downgrade from confirmed_fact."
+  },
+  {
+   "source_file": "02-multimodal",
+   "claim_id": "MMA-30",
+   "verdict": "corrected",
+   "corrected_claim": "Anthropic (10 Sept 2026, 'Measuring tactical intelligence targeting and conventional weapons capabilities of AI models') reported median geolocation errors of 37.0 km (Mythos Preview) and 47.2 km (Mythos 5) across 6,000 photos, with 23.7% and 23.1% within 1 km. Opus 5 scored 181 km / 18.0%. There was no human baseline on the same photos. The proxy human figures (GeoGuessr duels, Haas et al. 2024, Street View imagery) were 151 km median for the Champion Division.",
+   "corrected_value": 23.7,
+   "corrected_status": "confirmed_fact",
+   "evidence_url": "https://anthropic.com/research/intelligence-targeting-conventional-weapons-capabilities",
+   "note": "Primary page fetched directly. All model figures match. Correction: 'beating the strongest human baseline' needs qualifying, because the human comparison is a proxy on different imagery (Street View duels), not the same 6,000 photos. This is lab self-reporting: confirmed_fact applies to what Anthropic reported, not to independent replication."
+  },
+  {
+   "source_file": "03-agents",
+   "claim_id": "AGT-07",
+   "verdict": "corrected",
+   "corrected_claim": "Lermen et al. (arXiv 2602.16800; USENIX Security '26) report headline recall that differs by paper version. v1 (Feb 2026) gives 'up to 55% recall at 90% precision'; a later version gives 'up to 68% recall at 90% precision', versus near 0% for the best non-LLM method. A later version's abstract reports recall at 99% precision rising from 0.1% (classical) to 45.1% when linking Hacker News to LinkedIn.",
+   "corrected_value": 55,
+   "corrected_status": "corroborated",
+   "evidence_url": "https://www.usenix.org/conference/usenixsecurity26/presentation/lermen",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). The two searches surfaced both '55%' and '68%' abstract wording, plus the 45.1% figure at 99% precision. Always cite the version. Recommend charting it as 'up to 55-68% recall at 90% precision (version-dependent)' rather than one number. The secondary 226/338 (~67%) agentic figure (AGT-08) is consistent with the later 68% headline."
+  },
+  {
+   "source_file": "03-agents",
+   "claim_id": "AGT-09",
+   "verdict": "unverifiable",
+   "corrected_claim": null,
+   "corrected_value": null,
+   "corrected_status": "corroborated",
+   "evidence_url": "https://arxiv.org/html/2602.16800v2",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). 'Near 0% for the best non-LLM method' is confirmed. The 26.3% to 54.2% reasoning-effort figures did not appear in any snippet. The only ablation surfaced is that the Reason step raised recall at 99% precision from 4.4% to 45.1%. Do not chart 26.3%/54.2% until they are read in the full text."
+  },
+  {
+   "source_file": "03-agents",
+   "claim_id": "AGT-10",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": 4,
+   "corrected_status": "corroborated",
+   "evidence_url": "https://www.theregister.com/2026/02/26/llms_killed_privacy_star",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). Secondary coverage (The Register, iTnews 'AI can unmask online users for just a few dollars each', BankInfoSecurity) consistently reports an estimated $1-$4 per profile and about $2,000 for the whole experiment set. A Cloud Security Alliance note gives a wider ~$1-$6. The paper's USENIX Security '26 listing is confirmed. Status should be 'corroborated' (author estimate), not confirmed_fact."
+  },
+  {
+   "source_file": "03-agents",
+   "claim_id": "AGT-12",
+   "verdict": "unverifiable",
+   "corrected_claim": null,
+   "corrected_value": null,
+   "corrected_status": "corroborated",
+   "evidence_url": "https://www.usenix.org/system/files/usenixsecurity26-lermen.pdf",
+   "note": "A targeted search did not surface the '9 of 33 Anthropic Interviewer scientists at 82% precision' figure. Only Li (2026, arXiv 2601.05918) reports 6 of 24 on the same dataset (AGT-11). Keep it unverified and do not conflate it with Li's result."
+  },
+  {
+   "source_file": "03-agents",
+   "claim_id": "AGT-13",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": 79.2,
+   "corrected_status": "confirmed_fact",
+   "evidence_url": "https://proceedings.mlr.press/v306/ko26b.html",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). Ko, Jeong, Thakur, Kim and Jia, 'From Weak Cues to Real Identities' (arXiv 2603.18382, March 2026; ICML 2026, PMLR v306). Agents reconstruct 79.2% of identities in the sparsest Netflix regime vs 56.0% for the Narayanan-Shmatikov baseline. Note: 79.2% is averaged over three resamples of 1,000 users, so '792 of 1,000' is a simplification."
+  },
+  {
+   "source_file": "03-agents",
+   "claim_id": "AGT-14",
+   "verdict": "corrected",
+   "corrected_claim": "On Ko et al.'s InferLink benchmark, agents sometimes identified the correct individual even when no re-identification was requested (e.g. 16/20 cases for 'Claude 4.5', exact variant unspecified), and success rose further with explicit re-identification prompts.",
+   "corrected_value": 80,
+   "corrected_status": "corroborated",
+   "evidence_url": "https://arxiv.org/abs/2603.18382",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). 16/20 is confirmed in snippets. The '19/20 for GPT-5 under explicit requests' figure was not seen and is unconfirmed. n=20 is small (95% CI roughly 56-94%)."
+  },
+  {
+   "source_file": "03-agents",
+   "claim_id": "AGT-16",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": 17.9,
+   "corrected_status": "corroborated",
+   "evidence_url": "https://arxiv.org/pdf/2612.02638",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). 'AI Agents Enable Mass Profiling' (Lermen et al.; ETH Zurich, Cedar Research, METR; arXiv 2612.02638, posted 1 Dec 2026, not peer reviewed). It covers 88 questions about 7 consenting volunteers, and the agent matched the investigators' final score for ~$16 vs ~$284, '~18x cheaper'. Snippets also report agent final score 78% vs 55% for investigators, and precision 80% vs 64%. The 17.9x point estimate is consistent with this, but the 95% CI (13.6-24.5) was not seen. Note the small benchmark and a critique that a fixed question sheet favours agents."
+  },
+  {
+   "source_file": "03-agents",
+   "claim_id": "AGT-17",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": 100,
+   "corrected_status": "corroborated",
+   "evidence_url": "https://simonlermen.substack.com/p/ai-agents-enable-mass-profiling",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). Confirmed in snippets (mlq.ai, chipdispatch, AGI Hunt, Al Jazeera): ~140 volunteers received dossiers, 89 reviewed them in full, mean accuracy rating 8.2/10, ~$100 per full dossier, median 30 hours of equivalent human work. NOT confirmed: ~12,800 words, 12 photos, 'three-quarters highly accurate', '80% surprising/shocking'. Keep those sub-figures out of charts. Same preprint as AGT-16; do not count it as independent."
+  },
+  {
+   "source_file": "03-agents",
+   "claim_id": "AGT-25",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": 3.61,
+   "corrected_status": "estimate",
+   "evidence_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). Multiple secondary outlets (Ground Truth, aiooze, aglena, admix) report METR's 20 Nov 2026 update: 50% time horizon on combined TH1.1+TH2 doubling every 3.61 months (95% CI 2.08-4.94). Frontier horizons are ~40 h (one source: GPT-6 Astra 40.3 h, Opus 5.5 39.0 h). The verifiable subset reportedly doubles faster (1.65 months, CI ~0.8-4). The '~27 h on TH2 subset' and the pooled CI '13-2,645 h' were not seen in snippets. metr.org was unreachable. Caveat: horizon is task difficulty in human time, not autonomous run time."
+  },
+  {
+   "source_file": "03-agents",
+   "claim_id": "AGT-43",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": 200,
+   "corrected_status": "forecast",
+   "evidence_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). Secondary coverage quotes METR: if the 3.6-month trend held, models would reach a 50% time horizon of 200 hours (the suite's longest threshold) in July 2027. It is a naive extrapolation, so it stays a forecast."
+  },
+  {
+   "source_file": "03-agents",
+   "claim_id": "AGT-31",
+   "verdict": "corrected",
+   "corrected_claim": "Anthropic's threat report 'Detecting and countering misuse of AI: September 2026' (published 10 Sept 2026) describes case GTG-14021: a cluster of accounts aligned with a PRC municipal security service used Claude for 'stability maintenance' surveillance and transnational repression, including daily 'situational awareness' briefings. In one episode, re-prompting produced suppression guidance naming 10 private PRC citizens as targets. A separate case (GTG-14020) involved dossiers on Catholic, Tibetan Buddhist, Falun Gong and Taiwanese Christian religious figures and diaspora communities.",
+   "corrected_value": null,
+   "corrected_status": "confirmed_fact",
+   "evidence_url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
+   "note": "Primary page fetched directly (all ~276k characters, in three passes). GTG-14021 and 'stability maintenance' are confirmed. The figure '2,475 dossiers/reports in 30 days' was NOT found anywhere in the primary text read; the fetch tool reported no product or dossier counts for GTG-14021 or GTG-14020. Drop 2,475 as a charted value. 'Personnel research drafts' appears tied to GTG-14020 (religious-affairs dossiers), not GTG-14021. Caveat: the page was read through a summarising fetch tool, so a figure in a table or image could have been missed."
+  },
+  {
+   "source_file": "03-agents",
+   "claim_id": "AGT-44",
+   "verdict": "verified",
+   "corrected_claim": "Anthropic's September 2026 report (case GTG-20006, a Russian espionage operation linked to Midnight Blizzard) says the actor compromised at least three hospitality vendors that operate hotel guest WiFi and exfiltrated more than 300,000 national identity records.",
+   "corrected_value": 300000,
+   "corrected_status": "confirmed_fact",
+   "evidence_url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
+   "note": "Checked on the primary Anthropic page, which says 'more than 300,000 national identity records' and 'at least three hospitality vendors that operate hotel guest WiFi'. The 'North African' attribution of the records was not confirmed in the excerpt read. Cite Anthropic directly instead of Traictory."
+  },
+  {
+   "source_file": "04-economics",
+   "claim_id": "ECO-14",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": 89,
+   "corrected_status": "estimate",
+   "evidence_url": "https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). Widely reported (TechCrunch 9 Dec 2026, Crypto Briefing, ZeroHedge, letsdatascience), with Citadel Securities' own 'Tokenomics 2.0' page indexed. Token consumption rose 89% from late July (window to roughly early November), spending stayed roughly flat, and average price per token fell 47%. Caveats: Ramp does not disclose sample size, and Ramp's public weekly index shows smaller moves (tokens +27.2%, spend +12.0% in mid-Nov). Keep it labelled as a single-analysis estimate."
+  },
+  {
+   "source_file": "04-economics",
+   "claim_id": "ECO-30",
+   "verdict": "corrected",
+   "corrected_claim": "Lermen et al. (arXiv 2602.16800, Feb 2026; listed at USENIX Security '26) built an LLM pipeline linking pseudonymous accounts to real identities at an estimated $1-$4 per profile (~$2,000 for all experiments). It reaches up to 55% recall at 90% precision (v1 abstract; a later version states up to 68%), versus near 0% for the best non-LLM baseline, in minutes per target versus hours for a human investigator.",
+   "corrected_value": 4,
+   "corrected_status": "estimate",
+   "evidence_url": "https://www.usenix.org/conference/usenixsecurity26/presentation/lermen",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). USENIX Security '26 acceptance is confirmed by the USENIX programme listing. The $1-$4 cost is corroborated by multiple outlets (CSA gives ~$1-$6). The 55% vs 68% conflict is explained by paper versions: always cite the version."
+  },
+  {
+   "source_file": "04-economics",
+   "claim_id": "ECO-33",
+   "verdict": "corrected",
+   "corrected_claim": "Tom's Hardware reported hard-drive prices up an average of ~46% since September 2025, attributed to AI data-centre demand. Backblaze raised B2 pay-as-you-go storage from $6 to $6.95 per TB-month effective 1 May 2026, removing API transaction fees at the same time. No source found has Backblaze attributing its increase to the 46% rise.",
+   "corrected_value": 6.95,
+   "corrected_status": "corroborated",
+   "evidence_url": "https://www.tomshardware.com/pc-components/hdds/hard-drive-prices-have-surged-by-an-average-of-46-percent-since-september-iconic-24tb-seagate-barracuda-now-usd500-as-ai-claims-another-victim",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). The B2 price change is confirmed by Backblaze's pricing page and blog. The 46% figure traces to Tom's Hardware, not to Backblaze in the snippets seen. The original Backblaze blog URL could not be read, so attributing the 46% to Backblaze is unconfirmed. The '12+ month lead times' figure is unconfirmed. Backblaze Q3 2026 Drive Stats mention limited drive availability."
+  },
+  {
+   "source_file": "05-government",
+   "claim_id": "GOV-04",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": 333,
+   "corrected_status": "confirmed_fact",
+   "evidence_url": "https://www.cbsnews.com/news/house-fisa-section-702-reauthorization-vote-surveillance-warrant-senate/",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). CBS News, Sinclair stations (KATU and others) and the Daily Caller report that on 16 Dec 2026 the House voted 333-88 to extend FISA Section 702 to 17 June 2027 and sent it to the Senate. This followed the collapse of a nine-month plan and a deal including declassification of a FISC opinion. Sen. Mike Lee pledged to 'use every procedural tool at my disposal' to block any extension without a warrant requirement. No Senate vote had been reported as of the search."
+  },
+  {
+   "source_file": "05-government",
+   "claim_id": "GOV-19",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": 60000000,
+   "corrected_status": "corroborated",
+   "evidence_url": "https://www.inquirer.com/politics/nation/palantir-20251204.html",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). The Washington Post (via the Inquirer and Agenzia Nova, the same underlying story) reports ICE renewed the Palantir contract on 25 Sept 2025, bringing total value to about $60M. ICE called it a modification of an existing contract. This is a single underlying source, so 'corroborated', not confirmed_fact. The April 2025 ~$30M ImmigrationOS award is well documented."
+  },
+  {
+   "source_file": "05-government",
+   "claim_id": "GOV-22",
+   "verdict": "corrected",
+   "corrected_claim": "ICE's Mobile Fortify smartphone app gives agents field facial recognition and contactless fingerprint matching against DHS (and other government) holdings. WIRED reported (5 Feb 2026) that ICE had used it in the field about 100,000 times since launch, that the app cannot reliably 'verify' identity, and that it was approved after DHS dismantled centralised privacy reviews.",
+   "corrected_value": 100000,
+   "corrected_status": "corroborated",
+   "evidence_url": "https://epic.org/wired-ice-and-cbps-face-recognition-app-cant-actually-verify-who-people-are/",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). The 100,000 figure is relayed by the Immigration Policy Tracking Project and EPIC, citing WIRED (Feb 2026). The WIRED text was not read. Correct the claim year from 2025 to 2026. Related: 404 Media reports access to 200M+ images; Bloomberg (Feb 2026) reports a 1.2-billion-image database behind DHS face scanning."
+  },
+  {
+   "source_file": "05-government",
+   "claim_id": "GOV-23",
+   "verdict": "corrected",
+   "corrected_claim": "A June 2026 ICE privacy document (reported by 404 Media, NPR and Biometric Update) describes an 'ICE Task Force Module App (TFM App)' giving 287(g) Task Force Model local police facial recognition against 250M+ government records, with photos retained 15 years. The document indicates it launched the previous September. Biometric Update believes it is Mobile Fortify; other outlets say the relationship is unclear.",
+   "corrected_value": null,
+   "corrected_status": "corroborated",
+   "evidence_url": "https://www.kpbs.org/news/national/2026/06/19/some-local-police-have-access-to-an-ice-facial-recognition-app",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). The plan is confirmed by several outlets, so it is corroborated rather than single-source. Correction: identifying the app as 'Mobile Fortify' is an inference by Biometric Update, not established fact, and NPR suggests some local police already have access, not only a future plan."
+  },
+  {
+   "source_file": "05-government",
+   "claim_id": "GOV-24",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": 47289,
+   "corrected_status": "corroborated",
+   "evidence_url": "https://tax.thomsonreuters.com/news/d-c-circuit-blocks-irs-from-sharing-taxpayer-data-with-ice/",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). Thomson Reuters Tax, Accounting Today and others report that a unanimous D.C. Circuit panel (No. 26-5006, 8 Sept 2026) affirmed the preliminary injunction, finding that the IRS address-sharing procedure 'indisputably contravenes' 26 U.S.C. 6103. ICE had made 1.28M requests under a single named official, and 47,289 records were disclosed (some outlets say ~47,000). The opinion itself was not read. Rehearing or SCOTUS review remains possible. 47,289 records is not the same as unique persons."
+  },
+  {
+   "source_file": "05-government",
+   "claim_id": "GOV-25",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": null,
+   "corrected_status": "corroborated",
+   "evidence_url": "https://cases.justia.com/federal/appellate-courts/cadc/25-5181/25-5181-2026-02-24.pdf",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). A D.C. Circuit opinion in No. 25-5181 dated 2026-02-24 is indexed on Justia, and CRS LSB11413 tracks the IRS-ICE MOU litigation. The 24 Feb 2026 date is supported, but the opinion text (affirming denial of an injunction against the MOU) was not read, so the label is 'corroborated'. The 7 April 2025 MOU date is well established."
+  },
+  {
+   "source_file": "05-government",
+   "claim_id": "GOV-27",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": 109577,
+   "corrected_status": "estimate",
+   "evidence_url": "https://www.pewresearch.org/short-reads/2026/11/09/what-we-know-and-dont-know-about-flocks-license-plate-cameras/",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). Pew counted 109,577 Flock ALPR nodes in OpenStreetMap as of 17 Sept 2026, and notes Flock claimed 120,000+ cameras in ~6,000 communities in Aug 2026. Other counts run higher: an independent mapping project ~175,000, Jalopnik 127,344, Cybernews 140,000+. OSM is volunteer-edited, and Pew found an operator for only 12% of mapped cameras. Present this as a lower-bound estimate."
+  },
+  {
+   "source_file": "05-government",
+   "claim_id": "GOV-28",
+   "verdict": "corrected",
+   "corrected_claim": "NPR (17 Feb 2026) reported at least 30 US localities had deactivated Flock cameras or cancelled contracts since the start of 2025, partly over immigration data-sharing concerns. Later advocacy tallies run higher: DeFlock via Newsweek counts at least 56 cities and towns in 2026 alone, and EFF reports 450+ Flock customers cancelled as of Oct 2026. Some localities switched to other ALPR vendors such as Axon rather than ending ALPR use.",
+   "corrected_value": 30,
+   "corrected_status": "corroborated",
+   "evidence_url": "https://www.npr.org/2026/02/17/nx-s1-5612825/flock-contracts-canceled-immigration-surveillance-concerns",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). NPR's 'at least 30' is confirmed. The '53 municipalities in 20 states' figure was not found and should be dropped or traced. The EFF '450+ customers' figure is from an advocacy source, appeared only in a snippet, and is unchecked."
+  },
+  {
+   "source_file": "05-government",
+   "claim_id": "GOV-31",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": 14,
+   "corrected_status": "confirmed_fact",
+   "evidence_url": "https://www.aclu.org/press-releases/woman-wrongly-jailed-for-months-based-on-faulty-facial-recognition-technology-demands-apology-from-maryland-police-departments",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). ACLU and ACLU of Maryland (14 April 2026, Kimberlee Williams case) say publicly documented US wrongful arrests caused by police reliance on facial recognition have reached 14, spanning Feb 2019 through Aug 2025. Cite the ACLU press release rather than idtechwire."
+  },
+  {
+   "source_file": "05-government",
+   "claim_id": "GOV-32",
+   "verdict": "corrected",
+   "corrected_claim": "Fox News (c. Sept 2026, reporting a complaint filed 15 Sept 2026) quotes an expert saying police AI mistakes have led to at least 16 wrongful arrests, and notes roughly half of the 16 publicly known facial-recognition wrongful arrests involved tainted photo arrays.",
+   "corrected_value": 16,
+   "corrected_status": "estimate",
+   "evidence_url": "https://www.foxnews.com/us/grandmother-sues-alleged-ai-facial-recognition-error-led-months-jail-experts-sound-alarm",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). The article now dates to around September 2026, so the gap from ACLU's 14 (cases to Aug 2025) to 16 plausibly reflects newer cases, for example Dillon (Jun 2026) and Killinger (Sept 2026). It is an expert quote, not an audited tally. Keep the label 'estimate'."
+  },
+  {
+   "source_file": "05-government",
+   "claim_id": "GOV-33",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": 962,
+   "corrected_status": "confirmed_fact",
+   "evidence_url": "https://news.met.police.uk/news/live-facial-recognition-helping-to-make-the-capital-safer-according-to-new-report-502769",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). Multiple outlets relaying the Met's annual LFR report (published 31 Oct 2025) give 962 arrests from LFR deployments Sept 2024 to Sept 2025, more than a quarter for violence against women and girls offences, and 200+ deployments. The figures are Met self-reported."
+  },
+  {
+   "source_file": "05-government",
+   "claim_id": "GOV-34",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": 700,
+   "corrected_status": "confirmed_fact",
+   "evidence_url": "https://www.itv.com/news/london/2025-09-10/live-facial-recognition-has-led-to-over-700-arrests-this-year-met-boss-says",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). The ITV headline (10 Sept 2025) 'Live facial recognition has led to over 700 arrests this year, Met Boss says' is indexed. The '50 registered sex offenders' detail was not seen."
+  },
+  {
+   "source_file": "05-government",
+   "claim_id": "GOV-35",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": 173,
+   "corrected_status": "confirmed_fact",
+   "evidence_url": "https://news.met.police.uk/news/met-makes-one-arrest-every-35-minutes-during-live-facial-recognition-pilot-509256",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). The Met press release ('Met makes one arrest every 35 minutes during live facial recognition pilot'), plus Computer Weekly, The Register and GB News, report 173 arrests across 24 operations, Oct 2025 to Mar 2026, using two fixed cameras on Croydon High Street. 37 arrests were for breaches of court conditions. The Met's claimed 12% local crime reduction is unverified. The figures are Met self-reported."
+  },
+  {
+   "source_file": "05-government",
+   "claim_id": "GOV-37",
+   "verdict": "verified",
+   "corrected_claim": null,
+   "corrected_value": 80,
+   "corrected_status": "disputed",
+   "evidence_url": "https://www.theregister.com/2025/11/03/metropolitan_police_hails_facial_recognition/",
+   "note": "Evidence is search-result snippets only (primary page not fetched; host blocked). Coverage of the Met's Oct 2025 report attributes to Big Brother Watch the statement that 80% of innocent people wrongly flagged by Met facial recognition were Black. The absolute number of false alerts behind the percentage was not seen. Earlier verifier recollection suggests it is very small, which would make the percentage unstable. Keep 'disputed' and present it as a critics' figure, not a measured rate."
+  }
+ ],
+ "summary": "Independent re-verification on 2026-12-18 of 37 high-stakes claims that earlier fact-checkers left unverifiable, plus a few adjacent 'corrected' items on the same topics. Outcome: 21 verified, 11 corrected, 5 still unverifiable, 0 refuted. Method: 24 WebSearch queries plus direct WebFetch of anthropic.com, the only primary host reachable; arxiv.org, metr.org, bellingcat, substack and gadgetreview were DNS-blocked. Most evidence is search-result snippets and is flagged as such in each note. Key findings: (1) The Anthropic Sept 2026 threat report confirms GTG-14021 'stability maintenance', but the widely repeated '2,475 dossiers in 30 days' figure was not found in the primary text; drop it. The GTG-20006 '300,000 national ID records' figure is confirmed on the primary page. (2) The Anthropic geolocation figures (37.0/47.2 km; 23.7%/23.1% within 1 km; 6,000 photos) are confirmed, but the human comparison is a Street View GeoGuessr proxy. (3) The Lermen et al. 55% vs 68% conflict comes from paper versions: v1 says 'up to 55%', a later version 'up to 68%' recall at 90% precision. $1-4 per profile and USENIX Security '26 acceptance are corroborated. The 26.3%->54.2% reasoning-effort figures and '9 of 33' remain unverified. (4) GPT-6.3 Astra: Volkov's 8.2% (15/184) and 71.7% tool-pipeline result and Gostev's ~1/3 are corroborated as informal experimental demos. The Pacers lip-reading claim, the shredded-document demo and the reported Claude Opus 5.5 refusal remain unverifiable. (5) METR Q4 2026 (3.61-month doubling, CI 2.08-4.94; ~40 h horizons; 200 h by July 2027) and the Dec 2026 'AI Agents Enable Mass Profiling' preprint (~$16 vs ~$284, ~18x; ~140 dossiers at ~$100; 8.2/10) are corroborated via secondary coverage, but several sub-figures are unconfirmed. (6) Government: Section 702 333-88 House vote (16 Dec 2026), D.C. Circuit IRS-ICE affirmance (8 Sept 2026; 47,289 records), Pew 109,577 Flock nodes, NPR 'at least 30' Flock cancellations, ACLU 14 wrongful arrests, Met 962 and Croydon 173 are verified or corroborated. Palantir's ~$60M (single WaPo source) and Mobile Fortify's 100,000 uses (WIRED, Feb 2026, so the year should be 2026) are corroborated secondhand. The ICE local-police app is named 'TFM App' in the ICE document, and the Mobile Fortify identification is an inference. No claim was outright refuted, but several sub-figures should be removed from charts: 2,475; 53 municipalities/20 states; 26.3/54.2; 19/20 GPT-5; 12,800 words and 80% shocking. These verdicts override earlier ledger verdicts for the same claim_id."
+}

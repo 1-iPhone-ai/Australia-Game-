@@ -1,0 +1,676 @@
+{
+  "meta": {
+    "source_md": "S3-retro-architecture-governance.md",
+    "compiled": "2026-12-18",
+    "rubrics": {
+      "retroactive_0_5": "See md section 1.2. Post-review rule: 2030 extractability = 2026 + 1 only where the binding limit is cost/scale/agent autonomy; +0 where it is information content, base rates or access. Planning cost decline 3-5x/yr (13x upper bound). Forecast, not probability.",
+      "architectures": "trl 1-9 from canonical pet_maturity_matrix (cloaks rated on efficacy); overhead = multiplier vs plaintext; adoption = canonical ordinal 0-10; enforceability technical|hybrid|institutional (md section 2.1).",
+      "governance_0_3": "0 absent/permissive; 1 sectoral/partial/hortatory, weak enforcement; 2 binding and broad with major carve-outs or uneven enforcement; 3 comprehensive, risk-specific, materially enforced. Analyst judgement, +/-1. Corrections vs canonical matrix: US federal biometric 1; UK data_subject_rights 3->2; China ai_specific_rules 3->2. retention_and_deletion and model_level_safeguards are new S3 dimensions. Australia rests on not_checked GAP claims. [BR] jurisdictions excluded."
+    },
+    "verification_note": "claim_ids include unverifiable (unv) and not_checked (all GAP-*) claims where flagged in the md; PET-* and FOR-* are remediated.",
+    "post_review": "Revised 2026-12-18 per review/R3-adjudication.md."
+  },
+  "retroactive": [
+    {
+      "data_type": "Historical photos and videos",
+      "exposure_scale_0_5": 5,
+      "ai_extractability_2026_0_5": 4,
+      "ai_extractability_2030_0_5": 4,
+      "reconstruction_reliability_0_5": 3,
+      "individual_control_0_5": 1,
+      "claim_ids": [
+        "HIS-27",
+        "GOV-16",
+        "GOV-17",
+        "MMA-25",
+        "MMA-26",
+        "MMA-27",
+        "MMA-30",
+        "AGT-15",
+        "MMA-08",
+        "MMA-42",
+        "PET-28",
+        "PET-29"
+      ],
+      "post_review_note": "2030 score reduced from 5 to 4: binding limit is not cost/scale/autonomy (R3)."
+    },
+    {
+      "data_type": "Published social posts",
+      "exposure_scale_0_5": 5,
+      "ai_extractability_2026_0_5": 4,
+      "ai_extractability_2030_0_5": 4,
+      "reconstruction_reliability_0_5": 3,
+      "individual_control_0_5": 2,
+      "claim_ids": [
+        "AGT-01",
+        "AGT-03",
+        "AGT-07",
+        "AGT-10",
+        "AGT-11",
+        "AGT-16",
+        "AGT-33",
+        "AGT-38",
+        "AGT-39",
+        "REG-14"
+      ],
+      "post_review_note": "2030 score reduced from 5 to 4: binding limit is not cost/scale/autonomy (R3)."
+    },
+    {
+      "data_type": "Archived communications",
+      "exposure_scale_0_5": 3,
+      "ai_extractability_2026_0_5": 4,
+      "ai_extractability_2030_0_5": 4,
+      "reconstruction_reliability_0_5": 4,
+      "individual_control_0_5": 2,
+      "claim_ids": [
+        "PET-13",
+        "PET-14",
+        "PET-42",
+        "HIS-02",
+        "GOV-03",
+        "HIS-09",
+        "MMA-38",
+        "MMA-39",
+        "ECO-44"
+      ],
+      "post_review_note": "2030 score reduced from 5 to 4: binding limit is not cost/scale/autonomy (R3)."
+    },
+    {
+      "data_type": "CCTV recordings (legacy)",
+      "exposure_scale_0_5": 3,
+      "ai_extractability_2026_0_5": 3,
+      "ai_extractability_2030_0_5": 3,
+      "reconstruction_reliability_0_5": 2,
+      "individual_control_0_5": 0,
+      "claim_ids": [
+        "HIS-21",
+        "HIS-29",
+        "MMA-23",
+        "MMA-18",
+        "MMA-20",
+        "MMA-05",
+        "ECO-41",
+        "ECO-42",
+        "MMA-35",
+        "GOV-31"
+      ],
+      "post_review_note": "MMA-23 four-pixel threshold treated as an empirical limit from older models, not a physical law."
+    },
+    {
+      "data_type": "Historical location data",
+      "exposure_scale_0_5": 4,
+      "ai_extractability_2026_0_5": 4,
+      "ai_extractability_2030_0_5": 4,
+      "reconstruction_reliability_0_5": 4,
+      "individual_control_0_5": 2,
+      "claim_ids": [
+        "HIS-18",
+        "HIS-17",
+        "COR-25",
+        "HIS-10",
+        "GOV-07",
+        "COR-41",
+        "COR-21",
+        "FOR-16",
+        "HIS-13"
+      ],
+      "post_review_note": "2030 score reduced from 5 to 4: binding limit is not cost/scale/autonomy (R3)."
+    },
+    {
+      "data_type": "Public records",
+      "exposure_scale_0_5": 4,
+      "ai_extractability_2026_0_5": 4,
+      "ai_extractability_2030_0_5": 5,
+      "reconstruction_reliability_0_5": 3,
+      "individual_control_0_5": 1,
+      "claim_ids": [
+        "HIS-14",
+        "HIS-15",
+        "AGT-17",
+        "AGT-16",
+        "AGT-39"
+      ],
+      "binding_limit": "Entity-resolution effort (agent autonomy)"
+    },
+    {
+      "data_type": "Close-range wearable capture (new, post-review)",
+      "exposure_scale_0_5": 2,
+      "ai_extractability_2026_0_5": 3,
+      "ai_extractability_2030_0_5": 4,
+      "reconstruction_reliability_0_5": 3,
+      "individual_control_0_5": 0,
+      "binding_limit": "Device policy and access, not pixels",
+      "claim_ids": [
+        "FOR-34",
+        "FOR-44",
+        "AGT-18",
+        "AGT-19",
+        "MMA-06"
+      ],
+      "note": "2030 increase reflects closer capture removing the pixel limit, not cost. FOR-44 unverifiable in remediation audit."
+    },
+    {
+      "data_type": "AI conversations and agent memory (new, post-review)",
+      "exposure_scale_0_5": 3,
+      "ai_extractability_2026_0_5": 5,
+      "ai_extractability_2030_0_5": 5,
+      "reconstruction_reliability_0_5": 4,
+      "individual_control_0_5": 2,
+      "binding_limit": "Custody and legal access",
+      "claim_ids": [
+        "AGT-41",
+        "AGT-40",
+        "PET-42"
+      ],
+      "note": "Outside ledger: 2025 NYT v. OpenAI preservation order covering deleted chats. AGT-40 unverifiable."
+    }
+  ],
+  "architectures": [
+    {
+      "architecture": "On-device AI (3B dense to ~20B sparse)",
+      "threat_addressed": "Provider/cloud access to personal context",
+      "trl": 9,
+      "overhead": "~1x; cost is a capability gap",
+      "adoption": 8.5,
+      "enforceability": "technical",
+      "claim_ids": [
+        "PET-01",
+        "PET-03",
+        "PET-36",
+        "PET-37"
+      ]
+    },
+    {
+      "architecture": "Default end-to-end encrypted messaging",
+      "threat_addressed": "Provider/network reading content in transit (not metadata, not provider-readable backups)",
+      "trl": 9,
+      "overhead": "~1x",
+      "adoption": 10,
+      "enforceability": "technical",
+      "claim_ids": [
+        "PET-11",
+        "PET-12",
+        "PET-13",
+        "PET-14",
+        "PET-15",
+        "PET-42"
+      ]
+    },
+    {
+      "architecture": "TEE private AI cloud (Apple PCC, Meta Private Processing, Google Private AI Compute)",
+      "threat_addressed": "Remote operator reading prompts; post-session retention; not physical/insider attack",
+      "trl": 8,
+      "overhead": "~1.07x (H100) to ~1.2x (Blackwell B300)",
+      "adoption": 8,
+      "enforceability": "hybrid",
+      "claim_ids": [
+        "PET-04",
+        "PET-05",
+        "PET-06",
+        "PET-07",
+        "PET-08",
+        "PET-09",
+        "PET-10",
+        "PET-38",
+        "PET-39",
+        "PET-40",
+        "PET-41",
+        "PET-45"
+      ]
+    },
+    {
+      "architecture": "Differential privacy (statistics/telemetry)",
+      "threat_addressed": "Re-identification from released aggregates",
+      "trl": 9,
+      "overhead": "~1x compute; accuracy cost set by epsilon",
+      "adoption": 9,
+      "enforceability": "technical",
+      "claim_ids": [
+        "PET-20",
+        "PET-21",
+        "PET-33"
+      ]
+    },
+    {
+      "architecture": "Differential privacy in LLM training",
+      "threat_addressed": "Memorisation/extraction of training data",
+      "trl": 6,
+      "overhead": "~5-10x compute (judgement) plus ~5-year utility lag",
+      "adoption": 3,
+      "enforceability": "technical",
+      "claim_ids": [
+        "PET-22"
+      ]
+    },
+    {
+      "architecture": "Federated learning with DP",
+      "threat_addressed": "Central collection of raw training data",
+      "trl": 9,
+      "overhead": "~1-10x wall-clock (judgement)",
+      "adoption": 9,
+      "enforceability": "hybrid",
+      "claim_ids": [
+        "PET-23"
+      ]
+    },
+    {
+      "architecture": "Secure multiparty computation (narrow)",
+      "threat_addressed": "Any single party seeing joint inputs",
+      "trl": 9,
+      "overhead": "~10-1,000x",
+      "adoption": 7,
+      "enforceability": "technical",
+      "claim_ids": [
+        "PET-24"
+      ]
+    },
+    {
+      "architecture": "Zero-knowledge credentials (age/attributes)",
+      "threat_addressed": "Over-disclosure in identity and age checks",
+      "trl": 8,
+      "overhead": "large relative; sub-second to seconds absolute on phones",
+      "adoption": 5,
+      "enforceability": "technical",
+      "claim_ids": [
+        "PET-25",
+        "PET-26",
+        "PET-36"
+      ]
+    },
+    {
+      "architecture": "FHE, narrow (private lookup / nearest neighbour)",
+      "threat_addressed": "Server learning the query",
+      "trl": 9,
+      "overhead": "~10^2-10^4x",
+      "adoption": 8.5,
+      "enforceability": "technical",
+      "claim_ids": [
+        "PET-19",
+        "PET-44"
+      ]
+    },
+    {
+      "architecture": "FHE, general / LLM inference",
+      "threat_addressed": "Server learning anything about inputs",
+      "trl": 4,
+      "overhead": "~10^4-10^6x",
+      "adoption": 1,
+      "enforceability": "technical",
+      "claim_ids": [
+        "PET-16",
+        "PET-17",
+        "PET-18",
+        "PET-48"
+      ]
+    },
+    {
+      "architecture": "Decentralised identity (EUDI wallet)",
+      "threat_addressed": "Central identity honeypots; over-sharing",
+      "trl": 8,
+      "overhead": "~1x",
+      "adoption": 6.5,
+      "enforceability": "hybrid",
+      "claim_ids": [
+        "PET-27",
+        "PET-46"
+      ]
+    },
+    {
+      "architecture": "Granular agent permissions (MCP OAuth 2.1 + resource indicators)",
+      "threat_addressed": "Over-broad token scope; nothing after authorisation",
+      "trl": 6,
+      "overhead": "~1x",
+      "adoption": 6,
+      "enforceability": "hybrid",
+      "claim_ids": [
+        "PET-31",
+        "AGT-36"
+      ]
+    },
+    {
+      "architecture": "Retention and deletion controls (stateless TEEs, DROP, Recall redesign)",
+      "threat_addressed": "Retroactive re-analysis of retained data",
+      "trl": 9,
+      "overhead": "~1x",
+      "adoption": 6,
+      "enforceability": "institutional",
+      "claim_ids": [
+        "PET-04",
+        "PET-32",
+        "PET-40",
+        "COR-14",
+        "COR-15",
+        "COR-16",
+        "COR-21",
+        "FOR-16"
+      ]
+    },
+    {
+      "architecture": "User-controlled storage (personal data stores)",
+      "threat_addressed": "Platform custody of personal data",
+      "trl": 6,
+      "overhead": "~1x",
+      "adoption": 2,
+      "enforceability": "hybrid",
+      "claim_ids": []
+    },
+    {
+      "architecture": "Privacy-preserving personal agents (on-device + attested cloud + scoped tools)",
+      "threat_addressed": "Provider access; partial defence against agent leakage and hijacking",
+      "trl": 5,
+      "overhead": "~1-1.2x",
+      "adoption": 3,
+      "enforceability": "hybrid",
+      "claim_ids": [
+        "PET-31",
+        "PET-32",
+        "PET-36",
+        "AGT-36",
+        "AGT-40"
+      ]
+    },
+    {
+      "architecture": "Anti-facial-recognition cloaks",
+      "threat_addressed": "Face search on published photos (defeated by later-trained models)",
+      "trl": 4,
+      "overhead": "one-off",
+      "adoption": 6,
+      "enforceability": "technical",
+      "claim_ids": [
+        "PET-28",
+        "PET-29",
+        "PET-30"
+      ]
+    }
+  ],
+  "governance": [
+    {
+      "jurisdiction": "US federal",
+      "dimension": "data_subject_rights",
+      "score_0_3": 0,
+      "basis": "No comprehensive federal privacy law; EO 14365 anti-state posture [REG-01, REG-02, REG-05]"
+    },
+    {
+      "jurisdiction": "US federal",
+      "dimension": "government_surveillance_limits",
+      "score_0_3": 1,
+      "basis": "702 lapsed 12 Jun 2026 but collection continues to Mar 2027; 6-month House extension stalled; CAI purchases formalised not prohibited [HIS-01, HIS-02, GOV-04, GOV-08, GOV-38]"
+    },
+    {
+      "jurisdiction": "US federal",
+      "dimension": "commercial_collection_limits",
+      "score_0_3": 1,
+      "basis": "FTC case-by-case orders (GM/OnStar); CFPB data-broker rule withdrawn [COR-36, REG-31, REG-32, COR-43]"
+    },
+    {
+      "jurisdiction": "US federal",
+      "dimension": "biometric_protection",
+      "score_0_3": 1,
+      "basis": "Corrected 0->1 per verifier: FTC biometric orders exist; no statute [canonical matrix verifier note]"
+    },
+    {
+      "jurisdiction": "US federal",
+      "dimension": "ai_specific_rules",
+      "score_0_3": 0,
+      "basis": "No federal AI statute; DOJ task force against state AI laws [REG-02, REG-04, REG-05]"
+    },
+    {
+      "jurisdiction": "US federal",
+      "dimension": "enforcement_strength",
+      "score_0_3": 1,
+      "basis": "Order-by-order FTC enforcement; 14 documented FR wrongful arrests [COR-36, GOV-31]"
+    },
+    {
+      "jurisdiction": "US federal",
+      "dimension": "retention_and_deletion",
+      "score_0_3": 1,
+      "basis": "No general storage limitation; sectoral and order-specific only; ICE 15-year photo retention [GOV-23, COR-36]"
+    },
+    {
+      "jurisdiction": "US federal",
+      "dimension": "model_level_safeguards",
+      "score_0_3": 1,
+      "basis": "Voluntary lab usage policies only; refusals easily reframed (GAP-48, GAP-55 not checked) [MMA-08, REG-36, REG-35]"
+    },
+    {
+      "jurisdiction": "US best-practice states (CA/IL/TX composite)",
+      "dimension": "data_subject_rights",
+      "score_0_3": 2,
+      "basis": "19-24 state comprehensive laws depending on definition [REG-06, REG-07 unv, FOR-42]"
+    },
+    {
+      "jurisdiction": "US best-practice states (CA/IL/TX composite)",
+      "dimension": "government_surveillance_limits",
+      "score_0_3": 1,
+      "basis": "IRS-ICE address sharing enjoined federally; state sanctuary limits partly bypassed via Flock sharing [GOV-24, GOV-29]"
+    },
+    {
+      "jurisdiction": "US best-practice states (CA/IL/TX composite)",
+      "dimension": "commercial_collection_limits",
+      "score_0_3": 2,
+      "basis": "DROP deletion platform; broker registries [COR-11, COR-14, COR-15, COR-16]"
+    },
+    {
+      "jurisdiction": "US best-practice states (CA/IL/TX composite)",
+      "dimension": "biometric_protection",
+      "score_0_3": 3,
+      "basis": "BIPA private right of action; Texas CUBI USD 1.4bn; few states have biometric statutes [REG-08, REG-10, REG-37]"
+    },
+    {
+      "jurisdiction": "US best-practice states (CA/IL/TX composite)",
+      "dimension": "ai_specific_rules",
+      "score_0_3": 1,
+      "basis": "Colorado AI Act narrowed to ADMT disclosure; CPPA ADMT rules (GAP-23, GAP-24, GAP-30 not checked) [REG-04]"
+    },
+    {
+      "jurisdiction": "US best-practice states (CA/IL/TX composite)",
+      "dimension": "enforcement_strength",
+      "score_0_3": 2,
+      "basis": "AG and private enforcement; BIPA per-person cap makes collection priceable [REG-08, REG-10, REG-11]"
+    },
+    {
+      "jurisdiction": "US best-practice states (CA/IL/TX composite)",
+      "dimension": "retention_and_deletion",
+      "score_0_3": 2,
+      "basis": "DROP: 45-day processing, USD 200/day penalty; 99% of early users had deletions [COR-15, COR-16, COR-21]"
+    },
+    {
+      "jurisdiction": "US best-practice states (CA/IL/TX composite)",
+      "dimension": "model_level_safeguards",
+      "score_0_3": 1,
+      "basis": "SB 53 / RAISE frontier transparency, not privacy duties (GAP-23, GAP-28 not checked)"
+    },
+    {
+      "jurisdiction": "EU",
+      "dimension": "data_subject_rights",
+      "score_0_3": 3,
+      "basis": "GDPR; GDPR Omnibus relative personal-data concept pending [REG-23, REG-22 unv]"
+    },
+    {
+      "jurisdiction": "EU",
+      "dimension": "government_surveillance_limits",
+      "score_0_3": 2,
+      "basis": "AI Act RBI ban with law-enforcement exceptions and national-security carve-out [REG-13, HIS-43]"
+    },
+    {
+      "jurisdiction": "EU",
+      "dimension": "commercial_collection_limits",
+      "score_0_3": 2,
+      "basis": "GDPR fines EUR 7.1bn cumulative, 57% via Irish DPC [REG-29, SOV-31]"
+    },
+    {
+      "jurisdiction": "EU",
+      "dimension": "biometric_protection",
+      "score_0_3": 3,
+      "basis": "AI Act Art 5(1)(e) face-scraping ban; fines up to EUR 35m/7% [REG-14, REG-16]"
+    },
+    {
+      "jurisdiction": "EU",
+      "dimension": "ai_specific_rules",
+      "score_0_3": 3,
+      "basis": "AI Act Art 5 prohibitions in force; Annex III high-risk deferred 16 months [REG-13, REG-15, REG-19]"
+    },
+    {
+      "jurisdiction": "EU",
+      "dimension": "enforcement_strength",
+      "score_0_3": 2,
+      "basis": "Fines concentrated in one regulator; ~EUR 1.2bn/yr [REG-29, SOV-31]"
+    },
+    {
+      "jurisdiction": "EU",
+      "dimension": "retention_and_deletion",
+      "score_0_3": 2,
+      "basis": "GDPR storage limitation and erasure right (legal text, background); enforcement uneven [REG-29]"
+    },
+    {
+      "jurisdiction": "EU",
+      "dimension": "model_level_safeguards",
+      "score_0_3": 2,
+      "basis": "Use bans attach to deployers; GPAI duties (background); deregulatory Omnibus [REG-38, REG-39, REG-19]"
+    },
+    {
+      "jurisdiction": "China",
+      "dimension": "data_subject_rights",
+      "score_0_3": 2,
+      "basis": "PIPL (background); no limits vis-a-vis the state [REG-27]"
+    },
+    {
+      "jurisdiction": "China",
+      "dimension": "government_surveillance_limits",
+      "score_0_3": 0,
+      "basis": "No meaningful limits on state surveillance [REG-27, AGT-31]"
+    },
+    {
+      "jurisdiction": "China",
+      "dimension": "commercial_collection_limits",
+      "score_0_3": 2,
+      "basis": "FR measures require encryption, audits, access controls [REG-27]"
+    },
+    {
+      "jurisdiction": "China",
+      "dimension": "biometric_protection",
+      "score_0_3": 2,
+      "basis": "FR measures effective 1 Jun 2025 with R&D/training loophole [REG-27]"
+    },
+    {
+      "jurisdiction": "China",
+      "dimension": "ai_specific_rules",
+      "score_0_3": 2,
+      "basis": "Corrected 3->2: labelling rules binding but public enforcement data thin [REG-28; canonical verifier note]"
+    },
+    {
+      "jurisdiction": "China",
+      "dimension": "enforcement_strength",
+      "score_0_3": 2,
+      "basis": "Vigorous against private firms, absent against the state [REG-27]"
+    },
+    {
+      "jurisdiction": "China",
+      "dimension": "retention_and_deletion",
+      "score_0_3": 2,
+      "basis": "PIPL storage limitation (background, unverified); state holdings unconstrained"
+    },
+    {
+      "jurisdiction": "China",
+      "dimension": "model_level_safeguards",
+      "score_0_3": 2,
+      "basis": "Mandatory AI-content labelling standard GB 45438-2025 [REG-28]"
+    },
+    {
+      "jurisdiction": "UK",
+      "dimension": "data_subject_rights",
+      "score_0_3": 2,
+      "basis": "Corrected 3->2 per verifier: DUAA 2025 liberalised ADM and legitimate interests (background)"
+    },
+    {
+      "jurisdiction": "UK",
+      "dimension": "government_surveillance_limits",
+      "score_0_3": 1,
+      "basis": "LFR under common law, 962 arrests; IPA technical capability notice forced ADP withdrawal [REG-33, PET-42, PET-43]"
+    },
+    {
+      "jurisdiction": "UK",
+      "dimension": "commercial_collection_limits",
+      "score_0_3": 2,
+      "basis": "UK GDPR (background)"
+    },
+    {
+      "jurisdiction": "UK",
+      "dimension": "biometric_protection",
+      "score_0_3": 2,
+      "basis": "Clearview penalty GBP 7.55m still in litigation (GAP-43 not checked); LFR without statute [REG-33]"
+    },
+    {
+      "jurisdiction": "UK",
+      "dimension": "ai_specific_rules",
+      "score_0_3": 1,
+      "basis": "No AI statute (background)"
+    },
+    {
+      "jurisdiction": "UK",
+      "dimension": "enforcement_strength",
+      "score_0_3": 1,
+      "basis": "Clearview penalty unresolved after 4+ years (GAP-43 not checked)"
+    },
+    {
+      "jurisdiction": "UK",
+      "dimension": "retention_and_deletion",
+      "score_0_3": 2,
+      "basis": "UK GDPR storage limitation (background); bulk-dataset easing for agencies (background)"
+    },
+    {
+      "jurisdiction": "UK",
+      "dimension": "model_level_safeguards",
+      "score_0_3": 1,
+      "basis": "Testing institute only; no binding model duties (background) [AGT-36]"
+    },
+    {
+      "jurisdiction": "Australia",
+      "dimension": "data_subject_rights",
+      "score_0_3": 2,
+      "basis": "Privacy Act APPs; statutory privacy tort from 10 Jun 2025 (GAP-01, GAP-02 not checked)"
+    },
+    {
+      "jurisdiction": "Australia",
+      "dimension": "government_surveillance_limits",
+      "score_0_3": 1,
+      "basis": "TOLA TAR/TAN/TCN regime bounded by untested systemic-weakness bar (GAP-56 not checked)"
+    },
+    {
+      "jurisdiction": "Australia",
+      "dimension": "commercial_collection_limits",
+      "score_0_3": 1,
+      "basis": "Privacy Act with small-business exemption (background); tranche 2 pending (GAP-21 not checked)"
+    },
+    {
+      "jurisdiction": "Australia",
+      "dimension": "biometric_protection",
+      "score_0_3": 1,
+      "basis": "Clearview/Bunnings/Kmart findings, no penalties; ART set aside Bunnings APP 3 consent breach (GAP-04 to GAP-11 not checked)"
+    },
+    {
+      "jurisdiction": "Australia",
+      "dimension": "ai_specific_rules",
+      "score_0_3": 1,
+      "basis": "ADM transparency duty from 10-11 Dec 2026; mandatory guardrails set aside (GAP-03, GAP-21 not checked)"
+    },
+    {
+      "jurisdiction": "Australia",
+      "dimension": "enforcement_strength",
+      "score_0_3": 1,
+      "basis": "No monetary penalties in FR cases; under-16 law penalties up to A$49.5m (GAP-05, GAP-09, GAP-12 not checked)"
+    },
+    {
+      "jurisdiction": "Australia",
+      "dimension": "retention_and_deletion",
+      "score_0_3": 2,
+      "basis": "APP 11.2 destroy/de-identify (background); Clearview destruction order (GAP-04 not checked)"
+    },
+    {
+      "jurisdiction": "Australia",
+      "dimension": "model_level_safeguards",
+      "score_0_3": 1,
+      "basis": "AI Safety Institute (A$29.9m) monitoring only (GAP-21 not checked)"
+    }
+  ]
+}

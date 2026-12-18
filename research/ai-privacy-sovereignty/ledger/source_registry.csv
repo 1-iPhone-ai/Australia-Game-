@@ -1,0 +1,501 @@
+n,url,domain,title,source_type,first_cited_by
+1,https://www.npr.org/2026/06/12/nx-s1-5856291/fisa-702-surveillance,npr.org,A key U.S. spy tool has lapsed — now what? (NPR); Brennan Center one-pager,journalism,HIS-01
+2,https://www.brennancenter.org/index%2Ephp/our-work/research-reports/section-702-surveillance-will-continue-until-march-2027-even-if-statute,brennancenter.org,Section 702 surveillance will continue until March 2027 even if statute expires,ngo_research,HIS-02
+3,https://www.brennancenter.org/media/16516/download/bcj_one-pager_fake-december-deadline_0.pdf,brennancenter.org,(verifier evidence),,HIS-02
+4,https://www.rcfp.org/house-passes-2-year-extension-of-section-702/,rcfp.org,House passes 2-year extension of Section 702,journalism,HIS-03
+5,https://theregister.com/2024/04/22/fisa_section_702_renewed/,theregister.com,FISA Section 702 renewed (The Register); CRS R48592,journalism,HIS-04
+6,https://www.lawfaremedia.org/article/fisa-section-702-reauthorized-for-two-years,lawfaremedia.org,(verifier evidence),,HIS-04
+7,https://reclaimthenet.org/bill/fisa-section-702-reauthorization,reclaimthenet.org,FISA Section 702 Reauthorization Tracker,journalism,HIS-05
+8,https://www.gpb.org/news/2026/04/29/house-extends-controversial-spy-tool-senate-path-unclear-ahead-of-deadline,gpb.org,(verifier evidence),,HIS-05
+9,https://www.cnbc.com/2026/04/30/fisa-section-702-congress-extension.html,cnbc.com,FISA Section 702: Congress passes short-term surveillance program extension just before deadline,journalism,HIS-06
+10,https://www.washingtontimes.com/news/2026/apr/30/congress-passes-45-day-extension-federal-surveillance-law-extending/,washingtontimes.com,(verifier evidence),,HIS-06
+11,https://rollcall.com/2026/06/05/fisa-reauthorization-stalls-in-early-morning-senate-vote/,rollcall.com,(verifier evidence),,HIS-07
+12,https://www.intel.gov/assets/documents/702-documents/Timeline_for_702_Reauthorization_December_9.pdf,intel.gov,Timeline for 702 Reauthorization (December 9) / Brennan Center one-pager,government,HIS-08
+13,https://www.dni.gov/files/CLPT/documents/2026_ASTR_for_CY2025.pdf,dni.gov,ODNI Annual Statistical Transparency Report for CY2025,government,HIS-09
+14,https://dni.gov/index.php/newsroom/press-releases/press-releases-2023/3701-dni-haines-statement-on-declassified-report-on-commercially-available-information,dni.gov,DNI Haines Statement on Declassified Report on Commercially Available Information,government,HIS-10
+15,https://ashkansoltani.org/2014/01/09/the-cost-of-surveillance/,ashkansoltani.org,The Cost of Surveillance (Soltani) / Tiny Constables (Yale Law Journal),peer_reviewed,HIS-11
+16,https://yalelawjournal.org/forum/tiny-constables-and-the-cost-of-surveillance-making-cents-out-of-united-states-v-jones,yalelawjournal.org,(verifier evidence),,HIS-11
+17,https://www.law.cornell.edu/supremecourt/text/10-1259,law.cornell.edu,"United States v. Jones, 565 U.S. 400",government,HIS-12
+18,https://supreme.justia.com/cases/federal/us/585/16-402,supreme.justia.com,"Carpenter v. United States, 585 U.S. ___ (2018)",government,HIS-13
+19,https://www.law.cornell.edu/supremecourt/text/489/749,law.cornell.edu,"U.S. Dept. of Justice v. Reporters Committee, 489 U.S. 749",government,HIS-14
+20,https://www.ftc.gov/news-events/news/press-releases/2014/05/ftc-recommends-congress-require-data-broker-industry-be-more-transparent-give-consumers-greater,ftc.gov,FTC Recommends Congress Require the Data Broker Industry to be More Transparent,government,HIS-15
+21,https://www.ftc.gov/system/files/documents/reports/data-brokers-call-transparency-accountability-report-federal-trade-commission-may-2014/140527databrokerreport.pdf,ftc.gov,Data Brokers: A Call for Transparency and Accountability (FTC) and secondary reporting,government,HIS-16
+22,https://www.irishtimes.com/business/technology/your-apps-know-where-you-were-last-night-and-they-re-not-keeping-it-secret-1.3726102,irishtimes.com,"Your apps know where you were last night, and they're not keeping it secret",journalism,HIS-17
+23,https://pmc.ncbi.nlm.nih.gov/articles/PMC3607247,pmc.ncbi.nlm.nih.gov,Unique in the Crowd: The privacy bounds of human mobility,peer_reviewed,HIS-18
+24,https://www.pulitzer.org/winners/guardian-us,pulitzer.org,Guardian US — 2014 Pulitzer Prize for Public Service,journalism,HIS-19
+25,https://documents.pclob.gov/prod/Documents/OversightReport/87c7e900-6162-4274-8f3a-d15e3ab9c2e4/PCLOB%20USA%20Freedom%20Act%20Report%20(Unclassified).pdf,documents.pclob.gov,PCLOB USA Freedom Act Report (Unclassified),government,HIS-20
+26,https://securitytoday.com/articles/2019/12/09/one-billion-surveillance-cameras-expected.aspx,securitytoday.com,One Billion Surveillance Cameras Expected by 2021,industry,HIS-21
+27,https://www.securitysales.com/news/security-camera-penetration-rate/105543/,securitysales.com,U.S. Security Camera Penetration Rate Rivals China's,industry,HIS-22
+28,https://www.scmp.com/tech/gear/article/3040974/china-most-surveilled-nation-us-has-largest-number-cctv-cameras-capita,scmp.com,China the most surveilled nation? The US has the largest number of CCTV cameras per capita,journalism,HIS-23
+29,https://clarionuk.com/?p=6051,clarionuk.com,How many CCTV cameras are in the UK? (Clarion),industry,HIS-24
+30,https://reason.com/?p=195966,reason.com,(verifier evidence),,HIS-24
+31,https://nvlpubs.nist.gov/nistpubs/ir/2018/NIST.IR.8238.pdf,nvlpubs.nist.gov,NISTIR 8238: FRVT Part 2 Identification,standards,HIS-25
+32,https://www.csis.org/blogs/technology-policy-blog/how-accurate-are-facial-recognition-systems-%E2%80%93-and-why-does-it-matter,csis.org,How Accurate are Facial Recognition Systems – and Why Does It Matter?,ngo_research,HIS-26
+33,https://www.biometricupdate.com/202406/clearview-facial-recognition-searches-double-database-reaches-50b-images,biometricupdate.com,"Clearview facial recognition searches double, database reaches 50B images",journalism,HIS-27
+34,https://www.networkworld.com/article/3325397/storage/idc-expect-175-zettabytes-of-data-worldwide-by-2025.html,networkworld.com,IDC: Expect 175 zettabytes of data worldwide by 2025,industry,HIS-28
+35,https://www.businesswire.com/news/home/20210324005175/en/Data-Creation-and-Replication-Will-Grow-at-a-Faster-Rate-Than-Installed-Storage-Capacity-According-to-the-IDC-Global-DataSphere-and-StorageSphere-Forecasts,businesswire.com,IDC Global DataSphere and StorageSphere Forecasts (Business Wire),industry,HIS-29
+36,https://www.backblaze.com/blog/hard-drive-cost-per-gigabyte/,backblaze.com,Hard Drive Cost Per Gigabyte,industry,HIS-30
+37,https://www.pewresearch.org/internet/fact-sheet/mobile/,pewresearch.org,Mobile Fact Sheet,ngo_research,HIS-31
+38,https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-internet-use,itu.int,Almost three-quarters of the population are online (Facts and Figures 2025),government,HIS-32
+39,https://www.ericsson.com/en/reports-and-papers/mobility-report/dataforecasts/key-figures,ericsson.com,Ericsson Mobility Report: key figures,industry,HIS-33
+40,https://www.iab.com/news/digital-ad-revenue-2024/,iab.com,"Digital Ad Revenue Surges 15% YoY in 2024, Climbing to $259B",industry,HIS-34
+41,https://www.lightwaveonline.com/home/article/55337257/amazon-microsoft-and-google-command-63-of-the-cloud-infrastructure-services-market,lightwaveonline.com,"Amazon, Microsoft and Google command 63% of the cloud infrastructure services market",industry,HIS-35
+42,https://www.cekura.ai/blogs/whisper-api-pricing,cekura.ai,Whisper API pricing,industry,HIS-36
+43,https://openai.com/api/pricing/,openai.com,(verifier evidence),,HIS-36
+44,https://epoch.ai/blog/llm-inference-price-trends,epoch.ai,LLM inference price trends,other,HIS-37
+45,https://arxiv.org/abs/2310.07298,arxiv.org,Beyond Memorization: Violating Privacy via Inference with Large Language Models,peer_reviewed,HIS-38
+46,https://openai.com/index/disrupting-malicious-uses-of-ai-peer-review,openai.com,Disrupting malicious uses of AI: Peer Review,ai_lab,HIS-39
+47,https://www.theregister.com/2025/04/21/ice_enlists_palantir_to_develop/,theregister.com,ICE enlists Palantir to develop all-seeing 'ImmigrationOS',journalism,HIS-40
+48,https://stateofsurveillance.org/news/ice-social-media-surveillance-zignal-labs-8-billion-posts-2026/,stateofsurveillance.org,ICE Is Monitoring 8 Billion Social Media Posts a Day,ngo_research,HIS-41
+49,https://arxiv.org/abs/2504.19373v2,arxiv.org,Doxing via the Lens,peer_reviewed,HIS-42
+50,https://techcrunch.com/2025/02/02/ai-systems-with-unacceptable-risk-are-now-banned-in-the-eu/,techcrunch.com,AI systems with 'unacceptable risk' are now banned in the EU,journalism,HIS-43
+51,https://allaboutcookies.org/flock-license-plate-tracking,allaboutcookies.org,"120,000 Flock Cameras Track American Drivers",journalism,HIS-46
+52,https://cdt.org/blogs/2103nsa-bulk-collection-more-just-phone-records,cdt.org,"Key events in surveillance capability and law, 1989-2026",dataset,key_events_timeline
+53,https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/04/17/statement-by-national-security-advisor-jake-sullivan-on-the-upcoming-vote-on-reauthorization-and-reform-of-fisa-section-702,bidenwhitehouse.archives.gov,"Key events in surveillance capability and law, 1989-2026",dataset,key_events_timeline
+54,https://prospect.org/2026/12/16/house-republican-leaders-fisa-vote-jim-himes/,prospect.org,"Key events in surveillance capability and law, 1989-2026",dataset,key_events_timeline
+55,https://www.pewresearch.org/internet/fact-sheet/internet-broadband/,pewresearch.org,"Internet and smartphone adoption, US and world",dataset,internet_smartphone_penetration
+56,https://www.itu.int/hub/publication/d-ind-ict_mdd-2019/,itu.int,"Internet and smartphone adoption, US and world",dataset,internet_smartphone_penetration
+57,https://www.Wikipedia.org/wiki/Internet_penetration,Wikipedia.org,"Internet and smartphone adoption, US and world",dataset,internet_smartphone_penetration
+58,https://engadget.com/2318027/what-data-storage-looked-like-early-2000s-vs-today/,engadget.com,Hard-drive storage cost per GB (nominal USD),dataset,storage_cost_per_gb
+59,https://www.red-gate.com/blog/database-development/whats-the-real-story-behind-the-explosive-growth-of-data,red-gate.com,Global data created/replicated (IDC Global DataSphere),dataset,global_datasphere_zb
+60,https://rivery.io/blog/big-data-statistics-how-much-data-is-there-in-the-world/,rivery.io,Global data created/replicated (IDC Global DataSphere),dataset,global_datasphere_zb
+61,https://www.comparitech.com/vpn-privacy/the-worlds-most-surveilled-cities/,comparitech.com,Installed surveillance camera estimates by geography,dataset,surveillance_cameras_installed
+62,https://www.dni.gov/files/icotr/ic_transparecy_report_cy2016_5_2_17.pdf,dni.gov,FISA Section 702 estimated targets (ODNI),dataset,section_702_targets
+63,https://www.intel.gov/assets/documents/702-documents/statistical-transparency-report/2021_odni_annual_statistical_transparency_report_for_cy2020.pdf,intel.gov,FISA Section 702 estimated targets (ODNI),dataset,section_702_targets
+64,https://archive.dni.gov/files/CLPT/documents/2023_ASTR_for_CY2022.pdf,archive.dni.gov,FISA Section 702 estimated targets (ODNI),dataset,section_702_targets
+65,https://www.odni.gov/wp-content/uploads/dlm_uploads/2025_ASTR_for_CY2024.pdf,odni.gov,FISA Section 702 estimated targets (ODNI),dataset,section_702_targets
+66,https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/,macrumors.com,OpenAI Launches GPT-6.3 Astra as New ChatGPT Flagship,journalism,MMA-01
+67,https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode,venturebeat.com,(verifier evidence),,MMA-01
+68,https://www.yottalabs.ai/post/gpt-6-3-astra-release-date-pricing-benchmarks,yottalabs.ai,"GPT-6.3 Astra: Release Date, Pricing, Benchmarks, and What Changed From GPT-6.2",industry,MMA-02
+69,https://coinpaper.com/40591/open-ai-s-gpt-6-3-astra-gets-smarter-but-its-privacy-safety-score-falls,coinpaper.com,"OpenAI's GPT-6.3 Astra Gets Smarter, but Its Privacy Safety Score Falls",journalism,MMA-03
+70,https://x.com/alexmichael/status/2132910727107080670,x.com,Alex on X: I had Astra 6.3 lip-read the viral Pacers couple with no audio,other,MMA-04
+71,https://decrypt.co/385260/reading-lips-guessing-pins-gpt-6-3-astra-getting-creepy,decrypt.co,From Reading Lips to Guessing PINs: GPT-6.3 Astra Is Getting Creepy (Decrypt),journalism,MMA-05
+72,https://www.kucoin.com/news/flash/gpt-6-3-astra-silent-lip-reading-videos-go-viral-independent-blind-test-accuracy-only-8-2,kucoin.com,(verifier evidence),,MMA-05
+73,https://www.tokenpost.com/news/technology/76517,tokenpost.com,GPT-6.3 Astra Hits 8.2% Accuracy in Blind Lip-Reading Test (TokenPost),journalism,MMA-06
+74,https://x.com/petergostev/status/2132986504251338972,x.com,Peter Gostev on X: Can GPT-6.3-Astra lip-read? Not really,other,MMA-07
+75,https://www.unite.ai/gpt-6-3-astra-reconstructs-unseen-writing-in-mixed-privacy-tests/,unite.ai,GPT-6.3 Astra Reconstructs Unseen Writing in Mixed Privacy Tests (Unite.AI),journalism,MMA-08
+76,https://www.tomshardware.com/tech-industry/artificial-intelligence/openais-gpt-6-3-astra-model-can-guess-a-smartphone-password-by-watching-secret-video-input-successful-guess-achieved-in-four-out-of-five-tests-filmed-from-a-macbook-webcam,tomshardware.com,OpenAI's GPT-6.3 Astra model can guess a smartphone password by watching secret video input (Tom's Hardware),journalism,MMA-09
+77,https://www.techradar.com/ai-platforms-assistants/openais-new-gpt-6-3-astra-can-guess-your-phone-pin-just-by-watching-you-type-and-its-becoming-a-privacy-nightmare,techradar.com,(verifier evidence),,MMA-09
+78,https://www.gadgetreview.com/gpt-6-3-astra-guessed-hidden-phone-pins-in-four-of-five-clips-startup-says,gadgetreview.com,"GPT-6.3 Astra Guessed Hidden Phone PINs in Four of Five Clips, Startup Says - Gadget Review",journalism,MMA-10
+79,https://x.com/skalskip92/status/2132499277264105716,x.com,SkalskiP on X: I asked GPT-6.3 Astra to reconstruct Meghan Markle's handwriting from a video recorded in 2019,other,MMA-11
+80,https://runtimewire.com/article/gpt-6-3-astra-shredded-documents,runtimewire.com,OpenAI's GPT-6.3 Astra reassembled four cross-cut-shredded documents in 20 minutes (RuntimeWire),journalism,MMA-12
+81,https://en.wikipedia.org/wiki/DARPA_Shredder_Challenge_2011,en.wikipedia.org,DARPA Shredder Challenge 2011,other,MMA-13
+82,https://bstu.bund.de/en/archives/the-reconstruction-of-torn-documents/,bstu.bund.de,The reconstruction of torn documents - Stasi Records Archive,government,MMA-14
+83,https://www.usenix.org/conference/usenixsecurity22/presentation/cardaioli,usenix.org,Hand Me Your PIN! Inferring ATM PINs of Users Typing with a Covered Hand,peer_reviewed,MMA-15
+84,https://www.gla.ac.uk/news/headline_885914_en.html,gla.ac.uk,AI-driven 'thermal attack' system reveals passwords in seconds,peer_reviewed,MMA-16
+85,https://rtcl.eecs.umich.edu/rtclweb/assets/publications/2025/ccs25-huang.pdf,rtcl.eecs.umich.edu,"HW-Spy (CCS '25, Huang and Shin)",peer_reviewed,MMA-17
+86,https://arxiv.org/abs/2302.10915,arxiv.org,Conformers are All You Need for Visual Speech Recognition,peer_reviewed,MMA-18
+87,https://arxiv.org/pdf/2102.06657,arxiv.org,End-to-end Audio-visual Speech Recognition with Conformers,peer_reviewed,MMA-19
+88,https://arxiv.org/abs/2311.14063,arxiv.org,Do VSR Models Generalize Beyond LRS3?,peer_reviewed,MMA-20
+89,https://arxiv.org/pdf/1807.05162,arxiv.org,Large-Scale Visual Speech Recognition,peer_reviewed,MMA-21
+90,https://openaccess.thecvf.com/content/ICCV2025/papers/Thomas_VALLR_Visual_ASR_Language_Model_for_Lip_Reading_ICCV_2025_paper.pdf,openaccess.thecvf.com,VALLR: Visual ASR Language Model for Lip Reading,peer_reviewed,MMA-22
+91,https://arxiv.org/pdf/1710.01073,arxiv.org,Resolution limits on visual speech recognition,peer_reviewed,MMA-23
+92,https://www.nist.gov/node/1532616,nist.gov,NIST Evaluation Shows Advance in Face Recognition Software's Capabilities,government,MMA-24
+93,https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.8271.pdf,nvlpubs.nist.gov,NISTIR 8271 FRVT Part 2: Identification,government,MMA-25
+94,https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.8280.pdf,nvlpubs.nist.gov,Face Recognition Vendor Test Part 3: Demographic Effects (NISTIR 8280),government,MMA-27
+95,https://www.biometricupdate.com/202609/new-nist-frte-1n-results-illustrate-facial-recognition-accuracys-multidimensionality,biometricupdate.com,New NIST FRTE 1:N results illustrate facial recognition accuracy's multidimensionality,journalism,MMA-28
+96,https://www.bellingcat.com/resources/how-tos/2025/06/06/have-llms-finally-mastered-geolocation/,bellingcat.com,Have LLMs Finally Mastered Geolocation? - Bellingcat,ngo_research,MMA-29
+97,https://anthropic.com/research/intelligence-targeting-conventional-weapons-capabilities,anthropic.com,Measuring AI capabilities in intelligence targeting and conventional weapons - Anthropic,ai_lab,MMA-30
+98,https://www.bellingcat.com/resources/2026/10/22/can-llms-supercharge-geolocations-our-tests-show-big-improvements-but-humans-remain-key/,bellingcat.com,Can LLMs Supercharge Geolocations? Our Tests Show Big Improvements But Humans Remain Key,ngo_research,MMA-31
+99,https://arxiv.org/abs/2502.11163,arxiv.org,VLMs as GeoGuessr Masters / AI Sees Your Location - But With A Bias Toward The Wealthy World,peer_reviewed,MMA-32
+100,https://arxiv.org/abs/2508.19967,arxiv.org,"Assessing the Geolocation Capabilities, Limitations and Societal Risks of Generative Vision-Language Models",peer_reviewed,MMA-33
+101,https://news.research.gatech.edu/2026/07/06/researchers-use-geoguessr-champion-test-geolocation-accuracy-vlms,news.research.gatech.edu,Researchers Use GeoGuessr Champion to Test Geolocation Accuracy in VLMs,peer_reviewed,MMA-34
+102,https://arxiv.org/abs/2508.02143v1,arxiv.org,TrackletGait: A Robust Framework for Gait Recognition in the Wild,other,MMA-35
+103,https://arxiv.org/pdf/2308.12526,arxiv.org,UNISOUND System for VoxCeleb Speaker Recognition Challenge 2023,other,MMA-36
+104,https://www.neowin.net/news/openai-announces-next-generation-audio-models-to-power-voice-agents/,neowin.net,OpenAI announces next generation audio models to power voice agents (Neowin),industry,MMA-37
+105,https://arxiv.org/abs/2510.06961v2,arxiv.org,Open ASR Leaderboard: Towards Reproducible and Transparent Multilingual and Long-Form Speech Recognition Evaluation,peer_reviewed,MMA-38
+106,https://arxiv.org/abs/2402.08021,arxiv.org,Careless Whisper: Speech-to-Text Hallucination Harms,peer_reviewed,MMA-39
+107,https://www.arxiv.org/pdf/2110.08113,arxiv.org,Hand Me Your PIN! Inferring ATM PINs of Users Typing with a Covered Hand,peer_reviewed,MMA-41
+108,https://runtimewire.com/article/gpt-6-3-astra-reconstructs-handwriting-from-video,runtimewire.com,GPT-6.3 Astra read Meghan Markle's handwriting from a 2019 video - without seeing the page (RuntimeWire),journalism,MMA-42
+109,https://arxiv.org/pdf/2308.06112,arxiv.org,"Lip-reading (visual-only) word error rate on LRS3, 2018-2026",dataset,lrs3_visual_speech_recognition_wer
+110,https://arxiv.org/abs/2303.14307,arxiv.org,"Lip-reading (visual-only) word error rate on LRS3, 2018-2026",dataset,lrs3_visual_speech_recognition_wer
+111,https://arxiv.org/abs/2605.28456,arxiv.org,"Lip-reading (visual-only) word error rate on LRS3, 2018-2026",dataset,lrs3_visual_speech_recognition_wer
+112,https://neurips.cc/media/neurips-2024/Slides/97872_hqZKlce.pdf,neurips.cc,"SynthPAI slides, NeurIPS 2024",peer_reviewed,AGT-04
+113,https://arxiv.org/abs/2402.13846v2,arxiv.org,Language Models are Advanced Anonymizers (ICLR 2025),peer_reviewed,AGT-05
+114,https://arxiv.org/pdf/2505.12402,arxiv.org,Automated Profile Inference with Language Model Agents (ACL Findings 2026),peer_reviewed,AGT-06
+115,https://labs.cloudsecurityalliance.org/research/csa-research-note-llm-deanonymization-privacy-20260307-csa-s/,labs.cloudsecurityalliance.org,LLM-Assisted Deanonymization: AI as a Mass-Scale Privacy Attack Tool (CSA research note summarising Lermen et al.),other,AGT-07
+116,https://www.usenix.org/conference/usenixsecurity26/presentation/lermen,usenix.org,(verifier evidence),,AGT-07
+117,https://agihunt.info/en/papers/2602.16800,agihunt.info,LLMs re-identify HN users at 67% recall and 90% precision (AGI Hunt summary of arXiv 2602.16800),other,AGT-08
+118,https://www.floriantramer.com/publications/deanon26/,floriantramer.com,Large-scale online deanonymization with LLMs (Tramer publication page / summaries),peer_reviewed,AGT-09
+119,https://arxiv.org/html/2602.16800v2,arxiv.org,(verifier evidence),,AGT-09
+120,https://www.usenix.org/system/files/usenixsecurity26-lermen.pdf,usenix.org,Large-scale online deanonymization with LLMs (USENIX Security 2026),peer_reviewed,AGT-10
+121,https://www.theregister.com/2026/02/26/llms_killed_privacy_star,theregister.com,(verifier evidence),,AGT-10
+122,https://arxiv.org/html/2601.05918v1,arxiv.org,Agentic LLMs as Powerful Deanonymizers: Re-identification of Participants in the Anthropic Interviewer Dataset,other,AGT-11
+123,https://arxiv.org/abs/2603.18382,arxiv.org,From Weak Cues to Real Identities: Evaluating Inference-Driven De-Anonymization in LLM Agents (ICML 2026),peer_reviewed,AGT-13
+124,https://proceedings.mlr.press/v306/ko26b.html,proceedings.mlr.press,(verifier evidence),,AGT-13
+125,https://arxiv.org/html/2612.02638v1,arxiv.org,"AI Agents Enable Mass Profiling (METR, Cedar Research, ETH Zurich; preprint)",other,AGT-16
+126,https://arxiv.org/pdf/2612.02638,arxiv.org,(verifier evidence),,AGT-16
+127,https://www.aljazeera.com/economy/2026/12/4/ai-enables-mass-surveillance-and-profiling-of-the-public-study-warns,aljazeera.com,"AI enables mass surveillance and profiling of the public, study warns (Al Jazeera) / AI Agents Enable Mass Profiling",journalism,AGT-17
+128,https://simonlermen.substack.com/p/ai-agents-enable-mass-profiling,simonlermen.substack.com,(verifier evidence),,AGT-17
+129,https://www.engadget.com/wearables/students-used-metas-smart-glasses-to-automatically-dox-strangers-via-instagram-streams-170228496.html,engadget.com,Students used Meta's smart glasses to automatically dox strangers via Instagram streams (Engadget),journalism,AGT-18
+130,https://techcrunch.com/2026/02/13/meta-plans-to-add-facial-recognition-to-its-smart-glasses-report-claims/,techcrunch.com,"Meta plans to add facial recognition to its smart glasses, report claims (TechCrunch)",journalism,AGT-19
+131,https://developers.googleblog.com/en/new-features-for-the-gemini-api-and-google-ai-studio/,developers.googleblog.com,Gemini 1.5 Pro 2M context window ... available today (Google Developers Blog),ai_lab,AGT-20
+132,https://ai.meta.com/blog/llama-4-multimodal-intelligence/,ai.meta.com,The Llama 4 herd (Meta AI),ai_lab,AGT-21
+133,https://research.trychroma.com/context-rot,research.trychroma.com,Context Rot (Chroma Research),industry,AGT-22
+134,https://www.anthropic.com/news/claude-sonnet-4-5,anthropic.com,Introducing Claude Sonnet 4.5 (Anthropic),ai_lab,AGT-23
+135,https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/,metr.org,Measuring AI Ability to Complete Long Software Tasks (METR),ngo_research,AGT-24
+136,https://metr.org/blog/2026-11-20-q4-2026-capability-update/,metr.org,AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure (METR Q4 2026),ngo_research,AGT-25
+137,https://epoch.ai/data-insights/llm-inference-price-trends,epoch.ai,LLM inference price trends (Epoch AI),ngo_research,AGT-26
+138,https://www.anthropic.com/engineering/multi-agent-research-system,anthropic.com,How we built our multi-agent research system (Anthropic),ai_lab,AGT-27
+139,https://cdn.openai.com/threat-intelligence-reports/disrupting-malicious-uses-of-our-models-february-2025-update.pdf,cdn.openai.com,"Disrupting malicious uses of our models: an update, February 2025 (OpenAI)",ai_lab,AGT-28
+140,https://www.axios.com/2025/10/07/openai-threat-report-china-russia-ai-models,axios.com,Foreign adversaries are using multiple AI tools to power hacks: OpenAI (Axios),journalism,AGT-29
+141,https://assets.anthropic.com/m/ec212e6566a0d47/original/Disrupting-the-first-reported-AI-orchestrated-cyber-espionage-campaign.pdf,assets.anthropic.com,Disrupting the first reported AI-orchestrated cyber espionage campaign (Anthropic),ai_lab,AGT-30
+142,https://www.anthropic.com/threat-intelligence-report-september-2026,anthropic.com,Countering misuse of AI: September 2026 (Anthropic),ai_lab,AGT-31
+143,https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai,cloud.google.com,Adversarial Misuse of Generative AI (Google Threat Intelligence Group),industry,AGT-32
+144,https://cdn.openai.com/pdf/2221c875-02dc-4789-800b-e7758f3722c1/o3-and-o4-mini-system-card.pdf,cdn.openai.com,OpenAI o3 and o4-mini System Card,ai_lab,AGT-33
+145,https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php,cjr.org,We compared eight AI search engines. They're all bad at citing news (CJR / Tow Center),journalism,AGT-34
+146,https://arxiv.org/abs/2406.12045,arxiv.org,tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains (ICLR 2025),peer_reviewed,AGT-35
+147,https://www.nist.gov/node/1872381,nist.gov,Strengthening AI agent hijacking evaluations (NIST CAISI),government,AGT-36
+148,https://epicenter.works/en/content/an-explainer-on-the-base-rate-fallacy-and-pnr,epicenter.works,An Explainer on the Base Rate Fallacy and PNR (epicenter.works) - method; calculation by author,ngo_research,AGT-38
+149,https://arxiv.org/abs/2512.07725v1,arxiv.org,"Privacy Practices of Browser Agents (Ukani, Haddadi, Shamsabadi, Snyder)",other,AGT-40
+150,https://techcrunch.com/2025/04/10/openai-updates-chatgpt-to-reference-your-other-chats/,techcrunch.com,OpenAI updates ChatGPT to reference your other chats (TechCrunch),journalism,AGT-41
+151,https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act/,artificialintelligenceact.eu,Prohibited AI practices under the AI Act,government,AGT-42
+152,https://traictory.com/news/2026-09-13-anthropic-threat-report-weapons-surveillance,traictory.com,"Anthropic's September threat report: missile guidance, hotel WiFi spying and a Xiaomi data run (Traictory)",journalism,AGT-44
+153,https://hidekazu-konishi.com/entry/llm_context_window_growth_timeline.html,hidekazu-konishi.com,Advertised maximum LLM context window by model and year,dataset,context_window_growth
+154,https://techcrunch.com/2025/04/14/openais-new-gpt-4-1-models-focus-on-coding/,techcrunch.com,Advertised maximum LLM context window by model and year,dataset,context_window_growth
+155,https://claude.com/blog/1m-context,claude.com,Advertised maximum LLM context window by model and year,dataset,context_window_growth
+156,https://metr.org/evaluations/deepseek-qwen-report/,metr.org,METR 50% task-completion time horizon of frontier models,dataset,metr_time_horizon
+157,https://metr.org/time-horizons/,metr.org,METR 50% task-completion time horizon of frontier models,dataset,metr_time_horizon
+158,https://metr.org/evaluations/gpt-5-report/,metr.org,METR 50% task-completion time horizon of frontier models,dataset,metr_time_horizon
+159,https://metr.org/evaluations/gpt-5-1-codex-max-report/,metr.org,METR 50% task-completion time horizon of frontier models,dataset,metr_time_horizon
+160,https://metr.org/blog/2026-01-29-time-horizon-1-1/,metr.org,METR 50% task-completion time horizon of frontier models,dataset,metr_time_horizon
+161,https://epoch.ai/publications/the-plunging-price-of-thought,epoch.ai,The plunging price of thought,ngo_research,ECO-03
+162,https://a16z.com/llmflation-llm-inference-cost/,a16z.com,Welcome to LLMflation - LLM inference cost is going down fast,industry,ECO-05
+163,https://hai.stanford.edu/news/ai-index-2025-state-of-ai-in-10-charts,hai.stanford.edu,AI Index 2025: State of AI in 10 Charts,ngo_research,ECO-06
+164,https://hai.stanford.edu/ai-index/2025-ai-index-report,hai.stanford.edu,(verifier evidence),,ECO-07
+165,https://arxiv.org/abs/2511.23455,arxiv.org,The Price of Progress: Algorithmic Efficiency and the Falling Cost of AI Inference,peer_reviewed,ECO-08
+166,https://techcrunch.com/?p=2557295,techcrunch.com,OpenAI launches an API for ChatGPT (TechCrunch); text-davinci-003 pricing (OpenAI forum),journalism,ECO-09
+167,https://openai.com/index/introducing-chatgpt-and-whisper-apis/,openai.com,(verifier evidence),,ECO-09
+168,https://developers.openai.com/api/docs/models/gpt-4o-mini,developers.openai.com,GPT-4o mini model page,ai_lab,ECO-10
+169,https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/,openai.com,(verifier evidence),,ECO-10
+170,https://techcrunch.com/2025/08/08/openai-priced-gpt-5-so-low-it-may-spark-a-price-war,techcrunch.com,"OpenAI priced GPT-5 so low, it may spark a price war",journalism,ECO-11
+171,https://sdtimes.com/ai/gemini-2-5-pro-and-flash-are-generally-available-and-gemini-2-5-flash-lite-preview-is-announced/,sdtimes.com,Gemini 2.5 Pro and Flash are generally available (SD Times),journalism,ECO-12
+172,https://developers.googleblog.com/en/gemini-2-5-thinking-model-updates/,developers.googleblog.com,(verifier evidence),,ECO-12
+173,https://openrouter.ai/state-of-ai,openrouter.ai,"State of AI, 2026 (OpenRouter)",industry,ECO-13
+174,https://openrouter.ai/state-of-ai/2026,openrouter.ai,(verifier evidence),,ECO-13
+175,https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/,techcrunch.com,AI's Jevons paradox may be losing steam (TechCrunch),journalism,ECO-14
+176,https://developers.openai.com/api/docs/models/whisper-1,developers.openai.com,whisper-1 model page,ai_lab,ECO-15
+177,https://openai.com/index/introducing-our-next-generation-audio-models/,openai.com,(verifier evidence),,ECO-16
+178,https://deepgram.com/pricing,deepgram.com,Deepgram pricing,industry,ECO-17
+179,https://cloud.google.com/blog/products/gcp/toward-better-phone-call-and-video-transcription-with-new-cloud-speech-to-text,cloud.google.com,Toward better phone call and video transcription with new Cloud Speech-to-Text (Google Cloud blog),industry,ECO-18
+180,https://cloud.google.com/speech-to-text/pricing,cloud.google.com,(verifier evidence),,ECO-18
+181,https://rev.com/services/audio-transcription,rev.com,Rev human transcription services,industry,ECO-19
+182,https://www.rev.com/pricing,rev.com,(verifier evidence),,ECO-19
+183,https://www.rev.com/blog/resources/how-long-does-it-take-to-transcribe-audio-video,rev.com,How long does it take to transcribe one hour of audio or video? (Rev),industry,ECO-20
+184,https://www.bls.gov/ooh/legal/court-reporters.htm,bls.gov,Occupational Outlook Handbook: Court Reporters and Simultaneous Captioners,government,ECO-21
+185,https://www.bls.gov/OOH/protective-service/police-and-detectives.htm,bls.gov,Occupational Outlook Handbook: Police and Detectives,government,ECO-22
+186,https://www.bls.gov/ooh/protective-service/police-and-detectives.htm,bls.gov,(verifier evidence),,ECO-22
+187,https://www.forbes.com/sites/andygreenberg/2014/01/09/cell-phones-let-cops-track-people-for-a-thousandth-of-the-price-study-finds/,forbes.com,"Cell phones let cops track people for a thousandth of the price, study finds (Forbes)",journalism,ECO-25
+188,https://arxiv.org/abs/2505.12402,arxiv.org,(verifier evidence),,ECO-29
+189,https://arxiv.org/abs/2602.16800,arxiv.org,Large-scale online deanonymization with LLMs,peer_reviewed,ECO-30
+190,https://www.schneier.com/blog/archives/2023/12/ai-and-mass-spying.html,schneier.com,AI and Mass Spying,other,ECO-31
+191,https://www.backblaze.com/blog/ai-workloads-are-breaking-old-storage-assumptions/,backblaze.com,AI workloads are breaking old storage assumptions (Backblaze),industry,ECO-33
+192,https://www.tomshardware.com/pc-components/hdds/hard-drive-prices-have-surged-by-an-average-of-46-percent-since-september-iconic-24tb-seagate-barracuda-now-usd500-as-ai-claims-another-victim,tomshardware.com,(verifier evidence),,ECO-33
+193,https://www.warc.com/en/press/press-releases/25-12-11_global-ad-market-prospects-upgraded-to-8-but-growth-concentrated-in-Big-Tech-platforms,warc.com,Global ad market prospects upgraded to 8% but growth concentrated in Big Tech platforms (WARC),industry,ECO-34
+194,https://www.zacks.com/stock/news/2876839/meta-platforms-vs-alphabet-which-digital-ad-behemoth-has-an-edge,zacks.com,Meta Platforms vs Alphabet: which digital ad behemoth has an edge (Zacks),journalism,ECO-35
+195,https://abc.xyz/investor/,abc.xyz,(verifier evidence),,ECO-35
+196,https://www.grandviewresearch.com/industry-analysis/data-broker-market,grandviewresearch.com,Data Broker Market Report (Grand View Research),industry,ECO-36
+197,https://omdia.tech.informa.com/pr/2026/july/global-video-surveillance-market-grows-4point3percent-to-27-billion-dollars-as-ai-demand-intensifies-supply-chain-pressures,omdia.tech.informa.com,Global video surveillance market grows 4.3% to $27bn as AI demand intensifies supply chain pressures (Omdia),industry,ECO-37
+198,https://www.asisonline.org/security-management-magazine/monthly-issues/security-technology/archive/2021/june/The-Rise-of-The-Surveillance-State/,asisonline.org,The Rise of the Surveillance State (ASIS Security Management),journalism,ECO-38
+199,https://carnegieendowment.org/research/2019/09/the-global-expansion-of-ai-surveillance,carnegieendowment.org,The Global Expansion of AI Surveillance (Carnegie Endowment),ngo_research,ECO-39
+200,https://maxintel.org/flock-contracts-prices-2026.html,maxintel.org,Flock contracts and prices 2026 (MaxIntel); ICE will use AI to surveil social media (Jacobin),journalism,ECO-40
+201,https://www.404media.co/,404media.co,(verifier evidence),,ECO-40
+202,https://mixpeek.com/guides/how-many-tokens-is-an-hour-of-video,mixpeek.com,How many tokens is an hour of video? (Mixpeek),industry,ECO-41
+203,https://ai.google.dev/gemini-api/docs/tokens,ai.google.dev,(verifier evidence),,ECO-41
+204,https://aws.amazon.com/rekognition/pricing/,aws.amazon.com,Amazon Rekognition pricing,industry,ECO-42
+205,https://artificialintelligenceact.eu/prohibited-ai-practices/,artificialintelligenceact.eu,Prohibited AI practices (EU AI Act Article 5),government,ECO-43
+206,https://artificialintelligenceact.eu/article/99/,artificialintelligenceact.eu,(verifier evidence),,ECO-43
+207,https://community.openai.com/t/text-davinci-003-api-pricing/373376,community.openai.com,"LLM price per million tokens, 2021-2026 (constant-capability and list prices)",dataset,llm_price_per_million_tokens
+208,https://anotherwrapper.com/llm-pricing/gemini-2.5-flash-lite,anotherwrapper.com,"LLM price per million tokens, 2021-2026 (constant-capability and list prices)",dataset,llm_price_per_million_tokens
+209,https://cloud.google.com/speech-to-text/pricing/,cloud.google.com,Cost to transcribe one hour of audio: human vs machine,dataset,speech_to_text_cost_per_audio_hour
+210,https://www.congress.gov/crs-product/R48592,congress.gov,FISA Section 702 and the 2024 Reforming Intelligence and Securing America Act (CRS R48592),government,GOV-01
+211,https://www.opb.org/article/2026/04/17/house-extends-surveillance-powers-for-10-days/,opb.org,(verifier evidence),,GOV-01
+212,https://www.cbsnews.com/news/house-fisa-section-702-reauthorization-vote-surveillance-warrant-senate/,cbsnews.com,"House renews controversial spy authority for 6 months, sending measure to Senate (CBS News); FISA Section 702 Lapses for the First Time After House Vote (RecordingLaw)",journalism,GOV-02
+213,https://rollcall.com/2026/06/11/house-vote-puts-surveillance-authority-on-path-to-lapse/,rollcall.com,(verifier evidence),,GOV-02
+214,https://therecord.media/house-votes-to-extend-powerful-surveillance-law-but-faces-obstacles-senate,therecord.media,"House votes to extend powerful surveillance law, but faces obstacles in Senate (The Record)",journalism,GOV-03
+215,https://epic.org/odni-report-on-intelligence-agencies-data-purchases-underscores-urgency-of-reform/,epic.org,ODNI report on intelligence agencies' data purchases underscores urgency of reform (EPIC),ngo_research,GOV-07
+216,https://www.dni.gov/files/ODNI/documents/CAI/Commercially-Available-Information-Statement-May2024.pdf,dni.gov,"Commercially Available Information Statement, May 2024 (ODNI)",government,GOV-08
+217,https://data.mendeley.com/datasets/gjhf5y4xjp,data.mendeley.com,"AI & Big Data Global Surveillance Index (2022 updated) (Mendeley Data, Feldstein)",ngo_research,GOV-12
+218,https://bbc.in/3LSa38Z,bbc.in,"Clearview AI used nearly 1m times by US police, it tells the BBC (BBC)",journalism,GOV-13
+219,https://www.engadget.com/clearview-ceo-claims-companys-database-of-scraped-images-is-now-30-billion-strong-174921576.html,engadget.com,Clearview CEO claims company's database of scraped images is now 30 billion strong (Engadget),journalism,GOV-14
+220,https://www.buzzfeednews.com/ryanmac/clearview-ai-fbi-ice-global-law-enforcement,buzzfeednews.com,"Clearview's facial recognition app has been used by the Justice Department, ICE, Macy's, Walmart and the NBA (BuzzFeed News)",journalism,GOV-15
+221,https://www.buzzfeednews.com/article/ryanmac/clearview-ai-fbi-ice-global-law-enforcement,buzzfeednews.com,(verifier evidence),,GOV-15
+222,https://chicago.suntimes.com/the-watchdogs/2025/10/31/ice-trump-facial-recognition-clearview-police-oversight,chicago.suntimes.com,"ICE, Trump, facial recognition, Clearview and police oversight (Chicago Sun-Times)",journalism,GOV-16
+223,https://fedscoop.com/dhs-cbp-contract-biometric-facial-recognition-ai/,fedscoop.com,DHS CBP contract biometric facial recognition AI (FedScoop),journalism,GOV-17
+224,https://www.inquirer.com/politics/nation/palantir-20251204.html,inquirer.com,"Palantir (Philadelphia Inquirer, Dec 2025)",journalism,GOV-19
+225,https://theintercept.com/2021/04/02/ice-database-surveillance-lexisnexis/,theintercept.com,LexisNexis to provide giant database of personal information to ICE (The Intercept),journalism,GOV-20
+226,https://www.lawnext.com/2026/04/the-legal-tech-giants-powering-ice-part-1-how-thomson-reuters-and-lexisnexis-helped-support-americas-immigration-surveillance-machine.html,lawnext.com,"The legal tech giants powering ICE, Part 1 (LawNext)",journalism,GOV-21
+227,https://immpolicytracking.org/policies/ice-launches-new-facial-recognition-app-to-identify-people/,immpolicytracking.org,"ICE launches new facial-recognition app (Immigration Policy Tracking Project, citing WIRED); ICE Is Using a New Facial Recognition App (404 Media)",journalism,GOV-22
+228,https://epic.org/wired-ice-and-cbps-face-recognition-app-cant-actually-verify-who-people-are/,epic.org,(verifier evidence),,GOV-22
+229,https://www.biometricupdate.com/202606/ice-plans-to-give-local-police-facial-recognition-app-for-immigration-enforcement,biometricupdate.com,ICE plans to give local police facial recognition app for immigration enforcement (Biometric Update),journalism,GOV-23
+230,https://www.kpbs.org/news/national/2026/06/19/some-local-police-have-access-to-an-ice-facial-recognition-app,kpbs.org,(verifier evidence),,GOV-23
+231,https://www.washingtontimes.com/news/2026/sep/8/appeals-court-rules-irs-broke-privacy-laws-turning-records-ice/,washingtontimes.com,Appeals court rules IRS broke privacy laws in turning over records to ICE (Washington Times); DC Circuit rules IRS data sharing plan with ICE unlawful (Courthouse News),journalism,GOV-24
+232,https://tax.thomsonreuters.com/news/d-c-circuit-blocks-irs-from-sharing-taxpayer-data-with-ice/,tax.thomsonreuters.com,(verifier evidence),,GOV-24
+233,https://www.congress.gov/crs-product/LSB11413,congress.gov,Updates on Litigation over the IRS-ICE Information-Sharing Agreement (CRS LSB11413),government,GOV-25
+234,https://cases.justia.com/federal/appellate-courts/cadc/25-5181/25-5181-2026-02-24.pdf,cases.justia.com,(verifier evidence),,GOV-25
+235,https://www.npr.org/2025/08/26/nx-s1-5517977/social-security-doge-privacy/page/3,npr.org,Whistleblower says Trump officials copied millions of Social Security numbers (NPR),journalism,GOV-26
+236,https://www.npr.org/2025/08/26/nx-s1-5517977/social-security-doge-privacy,npr.org,(verifier evidence),,GOV-26
+237,https://www.pewresearch.org/short-reads/2026/11/09/what-we-know-and-dont-know-about-flocks-license-plate-cameras/,pewresearch.org,What we know and don't know about Flock's license plate cameras (Pew Research Center),ngo_research,GOV-27
+238,https://www.npr.org/2026/02/17/nx-s1-5612825/flock-contracts-canceled-immigration-surveillance-concerns,npr.org,Why some cities are ditching their Flock license plate readers (NPR),journalism,GOV-28
+239,https://jsis.washington.edu/humanrights/2025/10/21/leaving-the-door-wide-open/,jsis.washington.edu,Leaving the Door Wide Open (UW Center for Human Rights),ngo_research,GOV-29
+240,https://fortune.com/2025/01/16/police-continue-to-use-facial-recognition-software-despite-evidence-of-racial-bias-and-false-arrests,fortune.com,"Police continue to use facial recognition software despite evidence of racial bias and false arrests (Fortune, reporting Washington Post investigation)",journalism,GOV-30
+241,https://idtechwire.com/aclu-says-14-wrongful-arrests-now-tied-to-police-facial-recognition/,idtechwire.com,ACLU says 14 wrongful arrests now tied to police facial recognition (IDTechWire); More than a dozen wrongful arrests (ACLU),ngo_research,GOV-31
+242,https://www.aclu.org/press-releases/woman-wrongly-jailed-for-months-based-on-faulty-facial-recognition-technology-demands-apology-from-maryland-police-departments,aclu.org,(verifier evidence),,GOV-31
+243,https://www.foxnews.com/us/grandmother-sues-alleged-ai-facial-recognition-error-led-months-jail-experts-sound-alarm,foxnews.com,"Police AI mistakes have led to at least 16 wrongful arrests, expert says (Fox News)",journalism,GOV-32
+244,https://news.met.police.uk/news/live-facial-recognition-helping-to-make-the-capital-safer-according-to-new-report-502769,news.met.police.uk,"Live facial recognition helping to make the capital safer, according to new report (Metropolitan Police)",government,GOV-33
+245,https://www.itv.com/news/london/2025-09-10/live-facial-recognition-has-led-to-over-700-arrests-this-year-met-boss-says,itv.com,"Live facial recognition has led to over 700 arrests this year, Met boss says (ITV News)",journalism,GOV-34
+246,https://www.theregister.com/public-sector/2026/05/13/london-cops-hail-fixed-facial-recognition-cams-after-suspects-collared-every-35-mins/5239521,theregister.com,Met makes one arrest every 35 minutes during live facial recognition pilot (Metropolitan Police); London cops hail fixed facial recognition cams (The Register),government,GOV-35
+247,https://news.met.police.uk/news/met-makes-one-arrest-every-35-minutes-during-live-facial-recognition-pilot-509256,news.met.police.uk,(verifier evidence),,GOV-35
+248,https://www.biometricupdate.com/202601/london-police-says-facial-recognition-contributed-to-murder-rate-drop,biometricupdate.com,"London police says facial recognition contributed to murder rate drop (Biometric Update, Jan 2026), attribution uncertain",journalism,GOV-36
+249,https://www.theregister.com/2025/11/03/metropolitan_police_hails_facial_recognition/,theregister.com,Metropolitan Police hails facial recognition tech after record year for arrests (The Register),journalism,GOV-37
+250,https://www.govinfo.gov/content/pkg/FR-2025-05-15/html/2025-08644.htm,govinfo.gov,"Federal Register Vol. 90 No. 93 (15 May 2025), CFPB withdrawal notice",government,COR-01
+251,https://www.hklaw.com/en/insights/publications/2025/05/cfpb-continues-efforts-to-rescind-multiple-biden-era-rules,hklaw.com,(verifier evidence),,COR-02
+252,https://advocacy.consumerreports.org/press_release/cfpb-withdraws-proposed-rule-that-would-have-prevented-data-brokers-from-selling-or-misusing-consumers-sensitive-personal-data,advocacy.consumerreports.org,CFPB withdraws proposed rule ... (Consumer Reports Advocacy),ngo_research,COR-03
+253,https://epic.org/?p=41848,epic.org,(verifier evidence),,COR-03
+254,https://cyberscoop.com/many-data-brokers-arent-registering-across-state-lines-privacy-groups-say/,cyberscoop.com,"Many data brokers aren't registering across state lines, privacy groups say (CyberScoop)",journalism,COR-04
+255,https://www.eff.org/files/2025/06/24/2025-06-24_-_vermont_data_broker_letter.pdf,eff.org,"Letter to Vermont AG (PRC & EFF, 24 June 2025)",ngo_research,COR-05
+256,https://privacyrights.org/sites/default/files/2025-06/2025-06-24%20-%20Texas%20Data%20Broker%20Letter.pdf,privacyrights.org,"Letter to Texas AG (PRC, 24 June 2025)",ngo_research,COR-06
+257,https://privacyrights.org/resources-tools/reports/why-are-hundreds-data-brokers-not-registering-states,privacyrights.org,Why Are Hundreds of Data Brokers not Registering with States? (PRC),ngo_research,COR-08
+258,https://iapp.org/news/a/calprivacy-unpacks-drop-updates-on-consumer-participation-upcoming-enforcement,iapp.org,(verifier evidence),,COR-08
+259,https://privacy.ca.gov/2026/06/privacy-momentum-builds-300000-californians-sign-up-for-drop-as-registered-data-brokers-hit-a-record-high/,privacy.ca.gov,"Privacy Momentum Builds: 300,000+ Californians Sign Up for DROP as Registered Data Brokers Hit a Record High (CalPrivacy)",government,COR-11
+260,https://databrokerfiles.com/california-data-broker-registry-2026,databrokerfiles.com,California data broker registry 2026: 625 brokers (DataBrokerFiles),other,COR-12
+261,https://privacy.ca.gov/2026/10/drop-faq-blog/,privacy.ca.gov,(verifier evidence),,COR-12
+262,https://talika.ai/signal/which-data-brokers-sell-to-ai-2026,talika.ai,32 of 603 Registered Data Brokers Told California They Sold Your Data to an AI Developer (Talika),other,COR-13
+263,https://cppa.ca.gov/data_brokers,cppa.ca.gov,Delete Request and Opt-Out Platform (DROP) (CPPA),government,COR-14
+264,https://privacy.ca.gov/drop-for-data-brokers/process-drop-requests/,privacy.ca.gov,(verifier evidence),,COR-15
+265,https://www.clym.io/blog/california-drop-platform-delete-your-data-from-data-brokers,clym.io,California DROP: Delete Your Data From All Brokers (Clym),industry,COR-16
+266,https://www.beneschlaw.com/insight/the-era-of-centralized-deletion-is-here-understanding-calprivacys-drop-platform-before-2026/pdf/,beneschlaw.com,(verifier evidence),,COR-16
+267,https://ppc.land/californias-drop-platform-hits-242-000-sign-ups-in-its-first-8-weeks/,ppc.land,(verifier evidence),,COR-17
+268,https://privacy.ca.gov/2026/08/half-a-million-californians-have-signed-up-for-drop-to-delete-their-personal-information-from-data-brokers/,privacy.ca.gov,Half a Million Californians Have Signed up for DROP ... (CalPrivacy),government,COR-19
+269,https://www.troutman.com/insights/understanding-the-california-delete-act-key-insights-and-implications/,troutman.com,(verifier evidence),,COR-19
+270,https://www.kqed.org/news/12069507/sick-of-scam-calls-and-texts-you-can-now-request-to-remove-your-details-from-data-brokers,kqed.org,(verifier evidence),,COR-22
+271,https://privacy.ca.gov/2026/12/calprivacy-continues-trend-of-strong-enforcement-against-data-brokers/,privacy.ca.gov,CalPrivacy Continues Trend of Strong Enforcement Against Data Brokers (CalPrivacy),government,COR-24
+272,https://www.iccl.ie/RTB,iccl.ie,RTB online ad auctions (ICCL),ngo_research,COR-25
+273,https://www.theregister.com/2022/05/18/advertisers_broadcast_pii_more_than/,theregister.com,"Your data's auctioned off up to 987 times a day, NGO reports (The Register)",journalism,COR-26
+274,https://www.iab.com/news/digital-ad-revenue-climbs-to-nearly-300b-as-iab-celebrates-30-year-anniversary/,iab.com,Digital Ad Revenue Climbs to Nearly $300B as IAB Celebrates 30 Year Anniversary (IAB),industry,COR-28
+275,https://www.mediapost.com/publications/article/414357/iab-ad-revenue-reaches-2946b-in-2025.html,mediapost.com,IAB: Ad Revenue Reached $294.6B In 2025 (MediaPost),industry,COR-29
+276,https://iab.com/wp-content/uploads/2022/04/IAB_Internet_Advertising_Revenue_Report_Full_Year_2021.pdf,iab.com,IAB Internet Advertising Revenue Report Full Year 2021,industry,COR-32
+277,https://www.ftc.gov/news-events/news/press-releases/2026/05/ftc-ban-kochava-subsidiary-selling-sensitive-location-data-settle-charges-they-sold-location-data,ftc.gov,FTC to ban Kochava subsidiary from selling sensitive location data (FTC),government,COR-33
+278,https://www.whitecase.com/insight-alert/ftc-settles-data-broker-kochava-over-sale-sensitive-location-data-key-takeaways,whitecase.com,FTC settles with data broker Kochava ... key takeaways (White & Case),other,COR-34
+279,https://www.proskauer.com/blog/ftc-remains-on-the-location-data-beat-agency-settles-long-running-kochava-enforcement-even-as-state-regulation-has-already-changed-the-landscape,proskauer.com,FTC remains on the location data beat (Proskauer),other,COR-35
+280,https://ftc.gov/news-events/news/press-releases/2026/01/ftc-finalizes-order-settling-allegations-gm-onstar-collected-sold-geolocation-data-without-consumers,ftc.gov,FTC finalizes order settling allegations GM and OnStar collected and sold geolocation data (FTC),government,COR-36
+281,https://techcrunch.com/2026/01/14/the-ftcs-data-sharing-order-against-gm-is-finally-settled/,techcrunch.com,(verifier evidence),,COR-36
+282,https://amp.insurancejournal.com/news/southcentral/2024/08/14/788354.htm,amp.insurancejournal.com,"Texas Sues GM for Allegedly Collecting Drivers' Data, Then Selling it to Insurers (Insurance Journal)",journalism,COR-38
+283,https://news.bloomberglaw.com/ip-law/allstate-ends-texas-data-collection-claims-in-latest-paxton-blow,news.bloomberglaw.com,Allstate Ends Texas Data Collection Claims in Latest Paxton Blow (Bloomberg Law),journalism,COR-39
+284,https://www.eff.org/files/2025/06/24/2025-06-24_-_california_data_broker_letter.pdf,eff.org,Registered data brokers by US state registry,dataset,registered_data_brokers_by_state
+285,https://www.tvtechnology.com/news/iab-internet-ad-revenue-increased-108-to-dollar2097b-in-2022,tvtechnology.com,"US internet advertising revenue, 2019-2025 (IAB/PwC)",dataset,us_internet_ad_revenue
+286,https://www.iab.com/news/2023-u-s-digital-advertising-industry-hits-new-record-according-to-iabs-annual-internet-advertising-revenue-report/,iab.com,"US internet advertising revenue, 2019-2025 (IAB/PwC)",dataset,us_internet_ad_revenue
+287,https://www.pewresearch.org/internet/2019/11/15/americans-and-privacy-concerned-confused-and-feeling-lack-of-control-over-their-personal-information/,pewresearch.org,"Americans and Privacy: Concerned, Confused and Feeling Lack of Control Over Their Personal Information (Pew Research Center, 2019)",ngo_research,SOV-01
+288,https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/,pewresearch.org,"How Americans View Data Privacy (Pew Research Center, Oct 2023)",ngo_research,SOV-04
+289,https://www.pewresearch.org/short-reads/2023/10/18/key-findings-about-americans-and-data-privacy/,pewresearch.org,"Key findings about Americans and data privacy (Pew Research Center, Oct 2023)",ngo_research,SOV-07
+290,https://www.pewresearch.org/science/2025/09/17/how-americans-view-ai-and-its-impact-on-people-and-society/,pewresearch.org,"How Americans View AI and Its Impact on People and Society (Pew Research Center, Sep 2025)",ngo_research,SOV-10
+291,https://www.pewresearch.org/internet/2025/11/06/republicans-democrats-now-equally-concerned-about-ai-in-daily-life-but-views-on-regulation-differ/,pewresearch.org,"How Americans View AI and Its Impact on People and Society (Pew Research Center, Sep 2025)",ngo_research,SOV-12
+292,https://www.pewresearch.org/short-reads/2025/11/06/republicans-democrats-now-equally-concerned-about-ai-in-daily-life-but-views-on-regulation-differ/,pewresearch.org,(verifier evidence),,SOV-12
+293,https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026,dlapiper.com,DLA Piper GDPR Fines and Data Breach Survey: January 2026,industry,SOV-13
+294,https://privacyterms.io/gdpr-fines-for-data-breaches,privacyterms.io,GDPR Data Breach Fines 2026 (privacyterms.io summary of DLA Piper survey),industry,SOV-16
+295,https://privacyterms.io/gdpr-fines-statistics-2026,privacyterms.io,"GDPR Fines 2026 statistics (privacyterms.io, citing CMS Enforcement Tracker)",industry,SOV-17
+296,https://www.enforcementtracker.com/?insights,enforcementtracker.com,(verifier evidence),,SOV-17
+297,https://www.technologylawdispatch.com/wp-content/uploads/sites/54/2013/02/Cranor_Formatted_Final1.pdf,technologylawdispatch.com,"The Cost of Reading Privacy Policies (McDonald & Cranor, I/S Journal 2008)",peer_reviewed,SOV-18
+298,https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/818375/improving-consumer-comprehension-online-contractual-terms-literature-review.pdf,assets.publishing.service.gov.uk,"Improving consumer comprehension of online contractual terms: literature review (UK BEIS/BIT, 2019)",government,SOV-19
+299,https://arxiv.org/pdf/1805.01187,arxiv.org,An Automated Approach to Auditing Disclosure of Third-Party Data Collection in Website Privacy Policies (arXiv 1805.01187),peer_reviewed,SOV-20
+300,https://arxiv.org/abs/1805.01187,arxiv.org,(verifier evidence),,SOV-20
+301,https://www.nber.org/papers/w31161,nber.org,Generative AI at Work (NBER Working Paper w31161),peer_reviewed,SOV-22
+302,https://economics.mit.edu/sites/default/files/2026-11/GenerativeAIatWork_qjae044.pdf,economics.mit.edu,"Generative AI at Work, Quarterly Journal of Economics",peer_reviewed,SOV-23
+303,https://doi.org/10.1093/qje/qjae044,doi.org,(verifier evidence),,SOV-23
+304,https://hai.stanford.edu/news/will-generative-ai-make-you-more-productive-work-yes-only-if-youre-not-already-great-your-job,hai.stanford.edu,Will Generative AI Make You More Productive at Work? (Stanford HAI),ngo_research,SOV-24
+305,https://scale.stanford.edu/publications/experimental-evidence-productivity-effects-generative-artificial-intelligence,scale.stanford.edu,"Experimental evidence on the productivity effects of generative artificial intelligence (Noy & Zhang, Science 381)",peer_reviewed,SOV-25
+306,https://doi.org/10.1126/science.adh2586,doi.org,(verifier evidence),,SOV-25
+307,https://economics.mit.edu/sites/default/files/inline-files/Noy_Zhang_1_0.pdf,economics.mit.edu,Noy & Zhang working paper (MIT),peer_reviewed,SOV-26
+308,https://news.mit.edu/2023/study-finds-chatgpt-boosts-worker-productivity-writing-0714,news.mit.edu,Study finds ChatGPT boosts worker productivity for some writing tasks (MIT News),journalism,SOV-27
+309,https://arxiv.org/abs/2507.13575,arxiv.org,Apple Intelligence Foundation Language Models Tech Report 2025 (arXiv 2507.13575); fact-checker live search,ai_lab,PET-01
+310,https://arxiv.org/abs/2312.11805,arxiv.org,"Gemini: A Family of Highly Capable Multimodal Models (arXiv 2312.11805) - not opened; remediation search did not surface the report, fact-checker agreed from knowledge",ai_lab,PET-02
+311,https://developer.android.com/ai/gemini-nano,developer.android.com,Gemini Nano / AICore - Android Developers (search snippet),ai_lab,PET-03
+312,https://security.apple.com/blog/private-cloud-compute/,security.apple.com,Private Cloud Compute: A new frontier for AI privacy in the cloud (Apple Security Research) - not opened; corroborated by fact-checker and by 2024-2026 PCC press coverage,ai_lab,PET-04
+313,https://security.apple.com/blog/pcc-security-research/,security.apple.com,Security research on Private Cloud Compute (Apple Security Research); MacRumors 24 Oct 2024,ai_lab,PET-05
+314,https://arxiv.org/abs/2409.03992,arxiv.org,Confidential Computing on NVIDIA Hopper GPUs: A Performance Benchmark Study (arXiv 2409.03992v4),other,PET-06
+315,https://www.kaspersky.com/blog/wiretap-battering-ram-tee-attacks/54598/,kaspersky.com,TechRadar / Kaspersky / Intel advisory coverage of Battering RAM (primary site batteringram.eu blocked),journalism,PET-07
+316,https://www.intel.com/content/www/us/en/developer/articles/news/more-information-encrypted-memory-frameworks.html,intel.com,Intel: More information on encrypted memory frameworks (advisory); Kaspersky,industry,PET-08
+317,https://wiretap.fail/,wiretap.fail,(verifier evidence),,PET-08
+318,https://www.securityweek.com/new-attack-targets-ddr5-memory-to-steal-keys-from-intel-and-amd-tees/,securityweek.com,SecurityWeek / BleepingComputer / The Hacker News coverage of TEE.Fail (primary site tee.fail blocked),journalism,PET-09
+319,https://tee.fail/,tee.fail,(verifier evidence),,PET-10
+320,https://engineering.fb.com/2023/12/06/security/building-end-to-end-security-for-messenger/,engineering.fb.com,Building end-to-end security for Messenger (Engineering at Meta); Labyrinth 1.1 (May 2026),industry,PET-11
+321,https://about.fb.com/news/2023/12/default-end-to-end-encryption-on-messenger/,about.fb.com,(verifier evidence),,PET-11
+322,https://signal.org/blog/whatsapp-complete/,signal.org,WhatsApp's Signal Protocol integration is now complete (Signal blog) - not opened; fact-checker agreed,industry,PET-12
+323,https://nairametrics.com/2025/05/01/whatsapp-crosses-3-billion-monthly-users-as-meta-doubles-down-on-ai-strategy,nairametrics.com,"WhatsApp crosses 3 billion monthly users (Nairametrics, 1 May 2025; multiple outlets report the call)",journalism,PET-13
+324,https://security.apple.com/blog/imessage-pq3/,security.apple.com,iMessage with PQ3 (Apple Security Research) - not opened; fact-checker agreed,ai_lab,PET-14
+325,https://www.apple.com/newsroom/2026/05/end-to-end-encrypted-rcs-messaging-begins-rolling-out-today-in-beta/,apple.com,"End-to-end encrypted RCS messaging begins rolling out today in beta (Apple Newsroom, May 2026)",industry,PET-15
+326,https://www.gsma.com/,gsma.com,(verifier evidence),,PET-15
+327,https://www.iacr.org/archive/eurocrypt2015/90560206/90560206.pdf,iacr.org,"Halevi & Shoup, Bootstrapping for HElib (Eurocrypt 2015), citing Gentry-Halevi (ePrint 2010/520)",peer_reviewed,PET-16
+328,https://eprint.iacr.org/2010/520,eprint.iacr.org,(verifier evidence),,PET-16
+329,https://eprint.iacr.org/2016/870,eprint.iacr.org,Faster Fully Homomorphic Encryption: Bootstrapping in less than 0.1 Seconds (IACR ePrint 2016/870) - not opened; title states the bound; fact-checker agreed,peer_reviewed,PET-17
+330,https://wavect.io/blog/fully-homomorphic-encryption-practical-2026/,wavect.io,"Analyst synthesis of PET-16, PET-17, PET-19, PET-48",other,PET-18
+331,https://machinelearning.apple.com/research/homomorphic-encryption,machinelearning.apple.com,Combining Machine Learning and Homomorphic Encryption in the Apple Ecosystem (Apple ML Research),ai_lab,PET-19
+332,https://www.census.gov/newsroom/press-releases/2021/2020-census-key-parameters.html,census.gov,"Census Bureau Sets Key Parameters to Protect Privacy in 2020 Census Results (press release, 9 June 2021)",government,PET-20
+333,https://arxiv.org/abs/1709.02753,arxiv.org,Privacy Loss in Apple's Implementation of Differential Privacy on MacOS 10.12 (arXiv 1709.02753),peer_reviewed,PET-21
+334,https://research.google/blog/vaultgemma-the-worlds-most-capable-differentially-private-llm/,research.google,VaultGemma: The world's most capable differentially private LLM (Google Research); arXiv 2510.15001,ai_lab,PET-22
+335,https://research.google/blog/federated-learning-collaborative-machine-learning-without-centralized-training-data/,research.google,Federated Learning: Collaborative Machine Learning without Centralized Training Data (Google Research) - not opened; fact-checker agreed,ai_lab,PET-23
+336,https://eprint.iacr.org/2008/068,eprint.iacr.org,Secure Multiparty Computation Goes Live (IACR ePrint 2008/068) - not opened; fact-checker agreed and supplied Prio/DAP examples,peer_reviewed,PET-24
+337,https://blog.google/technology/safety-security/opening-up-zero-knowledge-proof-technology-to-promote-privacy-in-age-assurance/,blog.google,Opening up 'Zero-Knowledge Proof' technology to promote privacy in age assurance (Google blog),ai_lab,PET-25
+338,https://digital-strategy.ec.europa.eu/en/news/commission-releases-enhanced-second-version-age-verification-blueprint,digital-strategy.ec.europa.eu,Commission releases enhanced second version of the age verification blueprint (European Commission),government,PET-26
+339,https://eur-lex.europa.eu/eli/reg/2024/1183/oj,eur-lex.europa.eu,Regulation (EU) 2024/1183 (EUR-Lex); deadline arithmetic per CSA research note and eIDAS trackers,government,PET-27
+340,https://ec.europa.eu/digital-building-blocks/sites/display/EUDIGITALIDENTITYWALLET/The+European+Digital+Identity+Regulation,ec.europa.eu,(verifier evidence),,PET-27
+341,https://www.usenix.org/conference/usenixsecurity20/presentation/shan,usenix.org,Fawkes: Protecting Privacy against Unauthorized Deep Learning Models (USENIX Security 2020) - not opened; fact-checker agreed,peer_reviewed,PET-28
+342,https://arxiv.org/abs/2106.14851,arxiv.org,Data Poisoning Won't Save You From Facial Recognition (arXiv 2106.14851) - not opened; fact-checker agreed,peer_reviewed,PET-29
+343,https://arxiv.org/abs/2406.12027,arxiv.org,Adversarial Perturbations Cannot Reliably Protect Artists From Generative AI (arXiv 2406.12027) - not opened; fact-checker agreed,peer_reviewed,PET-30
+344,https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization,modelcontextprotocol.io,MCP Specification - Authorization (2025-06-18) - not opened; fact-checker agreed,standards,PET-31
+345,https://blogs.windows.com/windowsexperience/2024/09/27/update-on-recall-security-and-privacy-architecture/,blogs.windows.com,Update on Recall security and privacy architecture (Windows Experience Blog) - not opened; fact-checker agreed,industry,PET-32
+346,https://csrc.nist.gov/pubs/sp/800/226/final,csrc.nist.gov,NIST SP 800-226 (final) - NIST CSRC; NIST news 'NIST finalizes guidelines for evaluating differential privacy guarantees',standards,PET-33
+347,https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models,machinelearning.apple.com,Introducing the Third Generation of Apple's Foundation Models (Apple ML Research); TNW; 9to5Mac (11 Jun 2026),ai_lab,PET-37
+348,https://macrumors.com/2026/06/08/apple-private-cloud-compute-google,macrumors.com,(verifier evidence),,PET-37
+349,https://www.helpnetsecurity.com/2026/06/10/apple-private-cloud-compute-google-cloud-expansion/,helpnetsecurity.com,"Apple extends Private Cloud Compute to third-party data centers (Help Net Security, 10 Jun 2026); MacRumors 8 Jun 2026; verifiable.pro (attestation-tool detail, single source)",journalism,PET-38
+350,https://security.apple.com/blog/expanding-pcc,security.apple.com,(verifier evidence),,PET-38
+351,https://arxiv.org/abs/2605.24239,arxiv.org,Unlocking Apple's Private Cloud Compute: An Analysis of Privacy-Preserving Artificial Intelligence (arXiv 2605.24239),peer_reviewed,PET-39
+352,https://engineering.fb.com/2025/04/29/security/whatsapp-private-processing-ai-tools/,engineering.fb.com,Building Private Processing for AI tools on WhatsApp (Engineering at Meta); Private Processing technical whitepaper,industry,PET-40
+353,https://blog.google/technology/ai/google-private-ai-compute/,blog.google,Private AI Compute: our next step in building private and helpful AI (Google blog); The Register 12 Nov 2025,ai_lab,PET-41
+354,https://www.security.io/articles/2026/11/20/uk-apple-technical-capability-notice,security.io,"UK tribunal confirms Apple received a technical capability notice (Security.io, 20 Nov 2026) and related coverage",journalism,PET-42
+355,https://support.apple.com/en-us/122234,support.apple.com,(verifier evidence),,PET-42
+356,https://www.securities.io/uk-tribunal-confirms-apple-received-technical-capability-notice/,securities.io,"Apple encryption order: tribunal forces UK to confirm secret notice (London Journal, 22 Nov 2026); Security.io; Securities.io",journalism,PET-43
+357,https://www.judiciary.uk/wp-content/uploads/2026/11/OPEN-Judgment-Apple-Inc.-and-Privacy-Int.-Ors.pdf,judiciary.uk,(verifier evidence),,PET-43
+358,https://www.theregister.com/2025/01/03/apple_enhanced_visual_search/,theregister.com,"Apple enables Enhanced Visual Search by default (The Register, 3 Jan 2025); 9to5Mac 14 Jan 2025; Schneier on Security",journalism,PET-44
+359,https://arxiv.org/pdf/2606.23969,arxiv.org,The Serialized Bridge: Understanding and Recovering LLM Serving Performance under Blackwell GPU Confidential Computing (arXiv 2606.23969),peer_reviewed,PET-45
+360,https://labs.cloudsecurityalliance.org/research/csa-research-note-eudi-wallet-deadline-credential-bribery-20/,labs.cloudsecurityalliance.org,EUDI Wallet Day One: Uneven Readiness and Credential Bribery Risk (CSA research note); Partisia EUDI wallet map,ngo_research,PET-46
+361,https://www.biometricupdate.com/202604/eu-commission-doubtful-all-member-states-will-be-able-launch-eudi-wallets-this-year,biometricupdate.com,(verifier evidence),,PET-46
+362,https://bitsfrombytes.com/signal-statistics/,bitsfrombytes.com,Signal statistics compilations (bitsfrombytes; sqmagazine) citing NZZ/taz interviews,other,PET-47
+363,https://eprint.iacr.org/2014/816,eprint.iacr.org,FHE bootstrapping latency milestones (log scale),dataset,fhe_bootstrapping_trend
+364,https://agora.eto.tech/instrument/2720,agora.eto.tech,Executive Order on Ensuring a National Policy Framework for Artificial Intelligence (AGORA),ngo_research,REG-01
+365,https://www.govinfo.gov/content/pkg/FR-2025-12-16/html/2025-23092.htm,govinfo.gov,(verifier evidence),,REG-01
+366,https://www.ailawsbystate.com/blog/federal-ai-preemption-doj-task-force-state-law-fight-2026,ailawsbystate.com,Federal AI Preemption: DOJ Task Force vs. State AI Laws (2026 Guide),other,REG-02
+367,https://www.fruggr.io/en/state-ai-law-preemption/,fruggr.io,State AI Law Preemption in 2026: What Still Applies,other,REG-03
+368,https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/3/companies-face-compliance-limbo-as-trump-administration-targets-state-ai-laws-99326115,spglobal.com,(verifier evidence),,REG-03
+369,https://axios.com/2026/04/24/justice-department-joins-xai-challenge-colorado-ai-law,axios.com,(verifier evidence),,REG-04
+370,https://www.manatt.com/insights/newsletters/client-alert/trump-executive-order-targets-state-ai-laws-raising-questions-and-risks,manatt.com,Trump Executive Order Targets State AI Laws,industry,REG-05
+371,https://privacyterms.io/us-state-privacy-laws-2026,privacyterms.io,"US State Privacy Laws 2026: 20 States, Full List",other,REG-06
+372,https://iapp.org/resources/article/us-state-privacy-legislation-tracker,iapp.org,(verifier evidence),,REG-06
+373,https://clauseaudit.com/data/state-privacy-laws,clauseaudit.com,State Privacy Laws 2026: All 23 Signed Laws Tracked,other,REG-07
+374,https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-14-billion-settlement-meta-over-its-unauthorized-capture,texasattorneygeneral.gov,Attorney General Ken Paxton Secures $1.4 Billion Settlement with Meta,government,REG-08
+375,https://www.eff.org/deeplinks/2024/07/texas-wins-14-billion-biometric-settlement-against-meta-it-would-have-happened,eff.org,Texas Wins $1.4 Billion Biometric Settlement Against Meta,ngo_research,REG-09
+376,https://www.gtlaw.com/en/insights/2024/8/bipa-update-illinois-limits-liability-and-clarifies-electronic-consent-for-biometric-data-collection,gtlaw.com,BIPA Update: Illinois Limits Liability and Clarifies Electronic Consent,industry,REG-10
+377,https://seyfarth.com/news-insights/bipa-legislative-update-governor-pritzker-signs-amendment-limiting-damages-to-a-single-recovery-1.html,seyfarth.com,BIPA Legislative Update: Governor Pritzker Signs Amendment,industry,REG-11
+378,https://www.jurist.org/news/2024/08/meta-agrees-to-1-4b-settlement-with-texas-for-allegedly-violating-biometric-privacy-laws/,jurist.org,Meta agrees to $1.4B settlement with Texas (JURIST),journalism,REG-12
+379,https://cms.law/en/gbr/legal-updates/eu-commission-issues-guidelines-on-prohibited-ai-practices-part-ii,cms.law,"EU Commission issues guidelines on prohibited AI practices, Part II (CMS)",industry,REG-14
+380,https://www.freshfields.com/en/our-thinking/blogs/technology-quotient/eu-ai-act-unpacked-25-european-commission-releases-critical-ai-act-implementati-102kfql,freshfields.com,EU AI Act Unpacked #25 (Freshfields),industry,REG-15
+381,https://www.orrick.com/en/insights/2025/04/eu-commission-publishes-guidelines-on-the-prohibited-ai-practices-under-the-ai-act,orrick.com,EU Commission Publishes Guidelines on the Prohibited AI Practices (Orrick),industry,REG-17
+382,https://www.addleshawgoddard.com/en/insights/insights-briefings/2026/technology/ai-omnibus-provisional-agreement-changes-eu-ai-act-delayed-deadlines/,addleshawgoddard.com,AI Omnibus: provisional agreement on changes to EU AI Act (Addleshaw Goddard),industry,REG-18
+383,https://secureprivacy.ai/blog/eu-ai-act-digital-omnibus-the-new-high-risk-ai-deadlines-after-council-approval,secureprivacy.ai,EU AI Act High-Risk Deadline Extended to December 2027,industry,REG-19
+384,https://usercentrics.com/knowledge-hub/eu-ai-act-high-risk-delay-article-50-transparency-consent/,usercentrics.com,EU AI Act Deal: Digital Omnibus Now in Force (Usercentrics),industry,REG-20
+385,https://www.euinsider.eu/news/eu-ai-act-digital-omnibus-deal-2026,euinsider.eu,Brussels Slows Down the AI Act — and Makes It Sharper Where It Counts,journalism,REG-21
+386,https://euperspectives.eu/2026/08/after-1840-amendemnts-the-eu-fight-over-data-will-begin/,euperspectives.eu,"EU braces for data rules battle with 1,840 amendments",journalism,REG-22
+387,https://research.eutechreg.com/dossiers/gdpr-reform-digital-omnibus/,research.eutechreg.com,GDPR reform in the Digital Omnibus (EUTechReg Research),other,REG-23
+388,https://continentalbrief.org/chat-control-eu-csam-regulation-explained,continentalbrief.org,What is Chat Control? EU CSAM regulation status in 2026,journalism,REG-24
+389,https://www.euronews.com/2026/07/28/why-is-chat-control-one-of-the-eus-biggest-digital-rights-fights,euronews.com,Why is 'Chat Control' one of the EU's biggest digital rights fights? (Euronews),journalism,REG-25
+390,https://ceadigilaw.org/en/blog/chat-control-returns-eu-csam-regulation-trilogue/,ceadigilaw.org,Chat Control returns: the EU CSAM Regulation faces a pivotal trilogue,other,REG-26
+391,https://cset.georgetown.edu/publication/china-facial-recognition-security-measures/,cset.georgetown.edu,China Facial Recognition Security Measures (CSET translation),ngo_research,REG-27
+392,https://loeb.com/en/insights/publications/2025/03/chinas-ai-labeling-measures-and-mandatory-national-standards-take-effect-september-1,loeb.com,China's AI Labeling Measures and Mandatory National Standards Take Effect September 1 (Loeb),industry,REG-28
+393,https://openai.com/global-affairs/disrupting-malicious-uses-of-ai/,openai.com,(verifier evidence),,REG-35
+394,https://www.delorscentre.eu/en/publications/detail/publication/the-eus-digital-and-ai-omnibus,delorscentre.eu,The EU's Digital and AI Omnibus is Heading in the Wrong Direction (Jacques Delors Centre),other,REG-38
+395,https://thehill.com/homenews/house/6286626-house-extends-fisa-section-702/,thehill.com,(verifier evidence),,FOR-18
+396,https://epoch.ai/blog/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year,epoch.ai,Training compute of frontier AI models grows by 4-5x per year — Epoch AI,ngo_research,FOR-24
+397,https://arxiv.org/abs/2403.05812,arxiv.org,"Algorithmic progress in language models (Ho et al., NeurIPS 2024)",peer_reviewed,FOR-25
+398,https://epoch.ai/blog/can-ai-scaling-continue-through-2030,epoch.ai,Can AI Scaling Continue Through 2030? — Epoch AI,ngo_research,FOR-26
+399,https://arxiv.org/abs/2401.02843,arxiv.org,"Thousands of AI Authors on the Future of AI (Grace et al., JAIR)",peer_reviewed,FOR-27
+400,https://freedomhouse.org/report/freedom-net/2023/repressive-power-artificial-intelligence,freedomhouse.org,Freedom on the Net 2023: The Repressive Power of Artificial Intelligence — Freedom House,ngo_research,FOR-29
+401,https://freedomhouse.org/sites/default/files/2025-11/Freedom_on_the_Net_2025_Digital.pdf,freedomhouse.org,Freedom on the Net 2024 press release; Freedom on the Net 2025 report - Freedom House,ngo_research,FOR-30
+402,https://freedomhouse.org/report/freedom-net,freedomhouse.org,(verifier evidence),,FOR-30
+403,https://unctad.org/page/data-protection-and-privacy-legislation-worldwide,unctad.org,Data Protection and Privacy Legislation Worldwide - UNCTAD (figure via World Bank blog / MLex),government,FOR-31
+404,https://www.privacylaws.com/reports-gateway/articles/int194/int194dp2025/,privacylaws.com,"Global data privacy laws 2025: 172 countries, 12 new in 2023/24 - Greenleaf, Privacy Laws & Business International Report 194",peer_reviewed,FOR-32
+405,https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4426146,papers.ssrn.com,(verifier evidence),,FOR-32
+406,https://iapp.org/news/a/retrospective-2025-in-state-data-privacy-law,iapp.org,"Anatomy of State Comprehensive Privacy Law (FPF, 2024); Retrospective: 2025 in state data privacy law (IAPP)",ngo_research,FOR-33
+407,https://iapp.org/resources/article/us-state-privacy-legislation-tracker/,iapp.org,(verifier evidence),,FOR-33
+408,https://www.uploadvr.com/meta-essilorluxottica-sold-7-million-smart-glasses-in-2025/,uploadvr.com,Meta & EssilorLuxottica sold 7 million smart glasses in 2025 - UploadVR (reporting EssilorLuxottica FY2025 results),journalism,FOR-34
+409,https://live.euronext.com/en/products/equities/company-news/2026-02-11-essilorluxottica-q4fy-2025-results-revenue-growing-184-q4,live.euronext.com,(verifier evidence),,FOR-34
+410,https://w2.eff.org/Privacy/Key_escrow/Clipper/ees_flaw.article,w2.eff.org,"Protocol Failure in the Escrowed Encryption Standard (Blaze, 1994) - via EFF archive",peer_reviewed,FOR-35
+411,https://www.mattblaze.org/papers/eesproto.pdf,mattblaze.org,(verifier evidence),,FOR-35
+412,https://freedomhouse.org/article/new-report-amid-unprecedented-wave-elections-political-violence-and-armed-conflict-fueled,freedomhouse.org,Freedom in the World 2025 press release - Freedom House,ngo_research,FOR-37
+413,https://freedomhouse.org/report/freedom-net/2026/seismic-shifts-global-internet,freedomhouse.org,Freedom on the Net 2026: Seismic Shifts on the Global Internet - Freedom House,ngo_research,FOR-41
+414,https://freedomhouse.org/article/new-report-authoritarian-internet-controls-drive-16th-consecutive-year-decline-global,freedomhouse.org,(verifier evidence),,FOR-41
+415,https://fpf.org/wp-content/uploads/2026/12/FPF-2026-Anatomy-of-a-State-Comprehensive-Privacy-Law-Report-R2.pdf,fpf.org,Anatomy of a State Comprehensive Privacy Law 2026 - Future of Privacy Forum,ngo_research,FOR-42
+416,https://news.bloomberglaw.com/privacy-and-data-security/industry-bets-state-privacy-laws-clear-way-for-federal-standard,news.bloomberglaw.com,(verifier evidence),,FOR-42
+417,https://www.counterpointresearch.com/insight/post-insight-research-notes-blogs-rayban-meta-smart-glasses-drive-global-smart-glasses-market-surge-in-2024-fuelling-momentum-in-2025-with-projected-60-cagr-through-2029,counterpointresearch.com,Ray-Ban Meta smart glasses drive global smart glasses market surge in 2024 - Counterpoint Research,industry,FOR-43
+418,https://www.idc.com/resource-center/blog/smart-glasses-surge-the-xr-market-is-rewriting-its-own-rules/,idc.com,Smart glasses surge: the XR market is rewriting its own rules - IDC (June 2026),industry,FOR-44
+419,https://freedomhouse.org/report/freedom-world,freedomhouse.org,Freedom in the World 2026 - Freedom House (via search summary),ngo_research,FOR-45
+420,https://freedomhouse.org/article/new-report-global-freedom-declined-20th-consecutive-year-2025,freedomhouse.org,(verifier evidence),,FOR-45
+421,https://metr.org/blog/2026-1-29-time-horizon-1-1,metr.org,Time Horizon 1.1 - METR,ngo_research,FOR-46
+422,https://papers.ssrn.com/abstract=2993035,papers.ssrn.com,Countries with national data privacy / protection laws over time,dataset,countries_with_data_protection_laws
+423,https://papers.ssrn.com/abstract=3381593,papers.ssrn.com,Countries with national data privacy / protection laws over time,dataset,countries_with_data_protection_laws
+424,https://papers.ssrn.com/abstract_id=3836261,papers.ssrn.com,Countries with national data privacy / protection laws over time,dataset,countries_with_data_protection_laws
+425,https://papers.ssrn.com/abstract=4137418,papers.ssrn.com,Countries with national data privacy / protection laws over time,dataset,countries_with_data_protection_laws
+426,https://www.privacylaws.com/reports-gateway/articles/int181/int181_2023/,privacylaws.com,Countries with national data privacy / protection laws over time,dataset,countries_with_data_protection_laws
+427,https://unctad.org/news/map-sheds-light-state-data-protection-around-globe,unctad.org,Countries with national data privacy / protection laws over time,dataset,countries_with_data_protection_laws
+428,https://unctad.org/news/data-and-privacy-unprotected-one-third-countries-despite-progress,unctad.org,Countries with national data privacy / protection laws over time,dataset,countries_with_data_protection_laws
+429,https://mlexmarketinsight.com/news-hub/editors-picks/area-of-expertise/data-privacy-and-security/once-a-global-rarity-data-protection-laws-becoming-ubiquitous-new-research-shows,mlexmarketinsight.com,Countries with national data privacy / protection laws over time,dataset,countries_with_data_protection_laws
+430,https://blogs.worldbank.org/en/digital-development/data-protection-in-development--where-are-we-headed--,blogs.worldbank.org,Countries with national data privacy / protection laws over time,dataset,countries_with_data_protection_laws
+431,https://fpf.org/wp-content/uploads/2024/11/REPORT-Anatomy-of-State-Comprehensive-Privacy-Law.pdf,fpf.org,Countries with national data privacy / protection laws over time,dataset,countries_with_data_protection_laws
+432,https://freedomhouse.org/article/new-report-election-meddling-and-growing-assault-free-expression-online-led-14th,freedomhouse.org,Freedom on the Net: consecutive years of global decline and country counts,dataset,freedom_on_the_net_trend
+433,https://epoch.ai/data-insights/models-over-1e25-flop,epoch.ai,Training compute of selected frontier models and Epoch 2030 feasibility estimates,dataset,frontier_training_compute
+434,https://www.uploadvr.com/ray-ban-meta-glasses-sold-2-units-production-to-be-vastly-increased/,uploadvr.com,"Camera-equipped smart glasses: company-reported units, capacity targets and analyst forecasts",dataset,smart_glasses_units
+435,https://www.oaic.gov.au/privacy/your-privacy-rights/more-privacy-rights/statutory-tort-for-serious-invasions-of-privacy,oaic.gov.au,Statutory tort for serious invasions of privacy (OAIC); Australia's first tranche of privacy reforms (Ashurst),regulator,GAP-01
+436,https://www.hsfkramer.com/ko/insights/2025-06/protecting-your-business-the-implications-of-australias-new-privacy-tort,hsfkramer.com,"Search-result summary of Australian law-firm commentary on the tort (LexisNexis, HSF Kramer, Kennedys)",law_firm,GAP-02
+437,https://www.nortonrosefulbright.com/en/insights/publications/2024/12/australian-privacy-alert-parliament-passes-major-and-meaningful-privacy-law-reform,nortonrosefulbright.com,Australian Privacy Alert (Norton Rose Fulbright); Ashurst deep dive,law_firm,GAP-03
+438,"https://www.oaic.gov.au/__data/assets/pdf_file/0016/11284/Commissioner-initiated-investigation-into-Clearview-AI,-Inc.-Privacy-2021-AICmr-54-14-October-2021.pdf",oaic.gov.au,"Commissioner initiated investigation into Clearview AI, Inc. [2021] AICmr 54",regulator,GAP-04
+439,https://www.oaic.gov.au/news/media-centre/statement-on-clearview-ai,oaic.gov.au,Statement on Clearview AI (OAIC),regulator,GAP-05
+440,https://oaic.gov.au/__data/assets/pdf_file/0027/243936/Bunnings-determination-factsheet.pdf,oaic.gov.au,Bunnings determination factsheet (OAIC),regulator,GAP-06
+441,https://www.itnews.com.au/news/bunnings-facial-recognition-privacy-breach-ruling-partially-reversed-623422,itnews.com.au,Bunnings facial recognition privacy breach ruling partially reversed (iTnews); Clayton Utz; OAIC statement,journalism,GAP-07
+442,https://www.claytonutz.com/insights/2026/february/bunnings-wins-appeal-on-facial-recognition-technology-key-takeaways-for-businesses-and-privacy-law,claytonutz.com,(verifier evidence),,GAP-07
+443,https://www.oaic.gov.au/news/media-centre/privacy-commissioner-statement-on-administrative-review-tribunals-bunnings-decision,oaic.gov.au,Privacy Commissioner statement on Administrative Review Tribunal's Bunnings decision (OAIC),regulator,GAP-08
+444,https://www.oaic.gov.au/news/media-centre/oaic-statement-on-administrative-review-tribunals-bunnings-decision,oaic.gov.au,(verifier evidence),,GAP-08
+445,https://www.oaic.gov.au/__data/assets/pdf_file/0029/256583/Commissioner-Initiated-Investigation-into-Kmart-Australia-Limited-Privacy-2025-AICmr-155-26-August-2025.pdf,oaic.gov.au,Commissioner Initiated Investigation into Kmart Australia Limited [2025] AICmr 155,regulator,GAP-09
+446,"https://www.oaic.gov.au/news/media-centre/18-kmarts-use-of-facial-recognition-to-tackle-refund-fraud-unlawful,-privacy-commissioner-finds",oaic.gov.au,(verifier evidence),,GAP-09
+447,https://www.oaic.gov.au/news/media-centre/privacy-commissioner-publishes-updated-guidance-on-facial-recognition-in-retail-spaces,oaic.gov.au,Search-result summary of OAIC retail FRT guidance / Bunnings coverage,regulator,GAP-10
+448,https://www.monash.edu/law/news-and-events/news/2026/facial-recognition-surveillance-free-for-all,monash.edu,Analyst synthesis of ART Bunnings decision coverage (Monash Law commentary),academic,GAP-11
+449,https://www.gtlaw.com.au/insights/administrative-review-tribunal-upholds-bunnings-use-of-facial-recognition-technology,gtlaw.com.au,(verifier evidence),,GAP-11
+450,https://www.esafety.gov.au/about-us/industry-regulation/social-media-age-restrictions/faqs,esafety.gov.au,Social media 'ban' or delay FAQs (eSafety),regulator,GAP-12
+451,https://esafety.gov.au/newsroom/media-releases/platforms-restrict-access-to-47-million-under-16-accounts-across-australia,esafety.gov.au,Platforms restrict access to 4.7 million under-16 accounts across Australia (eSafety),regulator,GAP-13
+452,https://www.esafety.gov.au/sites/default/files/2026-03/SocialMediaMinimumAgeComplianceUpdateMarch2026.pdf,esafety.gov.au,Social Media Minimum Age Compliance Update March 2026 (eSafety); early insights from evaluation,regulator,GAP-14
+453,https://esafety.gov.au/newsroom/media-releases/early-insights-from-esafetys-comprehensive-evaluation-project,esafety.gov.au,(verifier evidence),,GAP-14
+454,https://minister.infrastructure.gov.au/wells/media-release/albanese-government-releases-age-assurance-technology-trial-findings,minister.infrastructure.gov.au,Albanese Government releases Age Assurance Technology Trial findings (Minister for Communications),government,GAP-15
+455,https://www.infrastructure.gov.au/department/media/publications/age-assurance-technology-trial-final-report,infrastructure.gov.au,Age Assurance Technology Trial final report (DITRDCSA),government,GAP-16
+456,https://www.oaic.gov.au/__data/assets/pdf_file/0025/74482/OAIC-Australian-Community-Attitudes-to-Privacy-Survey-2023.pdf,oaic.gov.au,OAIC Australian Community Attitudes to Privacy Survey 2023,regulator,GAP-17
+457,"https://www.oaic.gov.au/news/media-centre/australians-more-concerned-about-privacy-as-trust-in-ai-languishes,-survey-finds",oaic.gov.au,"Australians more concerned about privacy as trust in AI languishes, survey finds (OAIC)",regulator,GAP-18
+458,https://www.oaic.gov.au/engage-with-us/research-and-training-resources/research/australian-community-attitudes-to-privacy-survey/australian-community-attitudes-to-privacy-survey2026/digital-technologies,oaic.gov.au,ACAPS 2026 Report / Digital technologies (OAIC),regulator,GAP-19
+459,https://www.oaic.gov.au/engage-with-us/research-and-training-resources/research/australian-community-attitudes-to-privacy-survey/australian-community-attitudes-to-privacy-survey2026/the-role-of-organisations,oaic.gov.au,(verifier evidence),,GAP-19
+460,https://www.oaic.gov.au/news/speeches/paw-2026-iapp-keynote,oaic.gov.au,PAW 2026 IAPP keynote (OAIC),regulator,GAP-20
+461,https://www.scimex.org/newsfeed/expert-reaction-national-ai-plan-shifts-away-from-mandatory-guardrails,scimex.org,Expert reaction: National AI plan shifts away from mandatory guardrails (Scimex); Keep Australians safe (DISR),journalism,GAP-21
+462,https://www.minterellison.com/insights/2025/12/australia-introduces-a-national-ai-plan-four-things-leaders-need-to-know,minterellison.com,(verifier evidence),,GAP-21
+463,https://www.commerce.senate.gov/press/dem/release/senate-strikes-ai-moratorium-from-budget-reconciliation-bill-in-overwhelming-99-1-vote-2/,commerce.senate.gov,Senate Strikes AI Moratorium from Budget Reconciliation Bill in Overwhelming 99-1 Vote (Senate Commerce Democrats),government,GAP-22
+464,https://www.mofo.com/resources/insights/251001-california-enacts-ai-safety-transparency-regulation-tfaia-sb-53,mofo.com,California enacts AI safety transparency regulation (Morrison Foerster),law_firm,GAP-23
+465,https://www.cppa.ca.gov/announcements/2025/20250923.html,cppa.ca.gov,California Finalizes Regulations to Strengthen Consumers' Privacy (CPPA),regulator,GAP-24
+466,https://www.skadden.com/insights/publications/2025/10/california-finalizes-cppa-regulations,skadden.com,California finalizes CPPA regulations (Skadden),law_firm,GAP-25
+467,https://www.dlapiper.com/en-co/insights/publications/2025/06/texas-adopts-the-responsible-ai-governance-act,dlapiper.com,Texas adopts the Responsible AI Governance Act (DLA Piper); H.B. No. 149 enrolled text,law_firm,GAP-26
+468,https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00149F.htm,capitol.texas.gov,H.B. No. 149 (introduced and enrolled versions),primary_law,GAP-27
+469,https://www.jdsupra.com/legalnews/new-york-finalizes-raise-act-for-8270433/,jdsupra.com,"New York Finalizes RAISE Act for Frontier AI Models; Law Takes Effect January 1, 2027 (JD Supra)",law_firm,GAP-28
+470,https://www.legal500.com/intelligence/united-states/technology/colorado-delays-comprehensive-ai-law-with-further-changes-anticipated,legal500.com,Colorado Delays Comprehensive AI Law (Legal 500),law_firm,GAP-29
+471,https://www.techtimes.com/articles/319420/20260701/colorado-ai-law-reset-discrimination-duty-dropped-disclosure-takes-its-place.htm,techtimes.com,"Colorado AI Law Reset: Discrimination Duty Dropped, Disclosure Takes Its Place (Tech Times); Colorado AI Act 2026 status (AI Compliance Atlas)",journalism,GAP-30
+472,https://www.hklaw.com/en/insights/publications/2026/05/colorado-governor-signs-sb-189,hklaw.com,(verifier evidence),,GAP-30
+473,https://www.federalregister.gov/documents/2025/12/16/2025-23092/ensuring-a-national-policy-framework-for-artificial-intelligence,federalregister.gov,(verifier evidence),,GAP-31
+474,https://www.recordinglaw.com/us-laws/ai-laws/state-ai-law-preemption/,recordinglaw.com,Search-result summaries of EO 14365 trackers,industry_tracker,GAP-32
+475,https://www.washingtontimes.com/news/2026/dec/16/house-renews-fisa-section-702-spy-tool-june-fate-senate/,washingtontimes.com,"House renews key spy tool through June 17, fate now up to Senate (Washington Times); CBS News; Latin Times",journalism,GAP-33
+476,https://dailycaller.com/2026/12/17/swampy-night-congress-sends-controversial-spy-tool-fisa-702-senate,dailycaller.com,(verifier evidence),,GAP-33
+477,https://dailycaller.com/2026/12/17/swampy-night-congress-sends-controversial-spy-tool-fisa-702-senate/,dailycaller.com,Did the House extend FISA Section 702? (Nacionale); Daily Caller; CBS News,journalism,GAP-35
+478,https://www.foxnews.com/politics/house-passes-fisa-renewal-bipartisan-vote-putting-pressure-senate-looming-deadline,foxnews.com,(verifier evidence),,GAP-35
+479,https://www.latintimes.com/house-votes-fisa-section-702-extension-june-2027-602952,latintimes.com,"Search-result summaries of Dec 2026 coverage (Latin Times, CBS)",journalism,GAP-38
+480,https://privacyinternational.org/legal-action/challenge-against-clearview-ai-europe,privacyinternational.org,Challenge against Clearview AI in Europe (Privacy International); Fortune/Engadget 2024 context,ngo_research,GAP-39
+481,https://iapp.org/news/a/greek-dpa-imposes-20m-euro-fine-on-clearview-ai-for-unlawful-processing-of-personal-data,iapp.org,Greek DPA imposes 20M euro fine on Clearview AI (IAPP),journalism,GAP-40
+482,https://techcrunch.com/2023/05/10/clearview-ai-another-cnil-gspr-fine,techcrunch.com,Clearview AI hit with another CNIL GDPR fine (TechCrunch),journalism,GAP-41
+483,https://www.jurist.org/news/2024/09/netherlands-data-protection-authority-fines-us-ai-company-30-5-million-euros-over-facial-recognition-database,jurist.org,Netherlands DPA fines US AI company 30.5M euros (JURIST); TechCrunch,journalism,GAP-42
+484,https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2025/10/uk-upper-tribunal-hands-down-judgment-on-clearview-ai-inc,ico.org.uk,UK Upper Tribunal hands down judgment on Clearview AI Inc (ICO),regulator,GAP-43
+485,https://www.ashfords.co.uk/insights/articles/the-extra-territorial-reach-of-the-uk-gdpr-clearview-ai-is-permitted-to-appeal,ashfords.co.uk,(verifier evidence),,GAP-43
+486,https://wearesolomon.com/mag/format/investigation/clearview-how-a-shady-us-ai-company-dodged-fines-and-defied-regulators-across-europe/,wearesolomon.com,Arithmetic from regulator-level fines in this file; secondary totals,journalism,GAP-44
+487,https://www.theregister.com/2025/10/28/noyb_criminal_charges_clearview/,theregister.com,Clearview: how a shady US AI company dodged fines (Solomon); Clearview AI faces criminal heat (The Register),journalism,GAP-45
+488,https://news.bloomberglaw.com/class-action/clearview-ai-gets-settlement-approved-in-face-scan-privacy-case,news.bloomberglaw.com,Clearview AI Gets Settlement Approved in Face Scan Privacy Case (Bloomberg Law),journalism,GAP-46
+489,https://openai.com/policies/usage-policies/revisions/2025-10-29/,openai.com,"Usage policies, revision 2025-10-29 (OpenAI)",company_policy,GAP-48
+490,https://openai.com/policies/usage-policies/revisions/2026-11-20/,openai.com,"Usage policies, revision 2026-11-20 (OpenAI)",company_policy,GAP-49
+491,https://www.anthropic.com/aup,anthropic.com,Usage Policy (Anthropic); 2026 usage policy update,company_policy,GAP-50
+492,https://www.anthropic.com/legal/aup,anthropic.com,(verifier evidence),,GAP-50
+493,https://policies.google.com/terms/generative-ai/use-policy,policies.google.com,Generative AI Prohibited Use Policy (Google),company_policy,GAP-51
+494,https://wearables.developer.meta.com/acceptable-use-policy/,wearables.developer.meta.com,Meta Wearables Developer Acceptable Use Policy,company_policy,GAP-52
+495,https://gazewire.com/technology-innovation/ai-and-automation/viral-gpt-6-3-astra-clips-point-to-real-privacy-gaps-tests-show,gazewire.com,GPT-6.3 Astra viral claims tested: mixed results (GazeWire),journalism,GAP-53
+496,https://www.orcarouter.ai/blog/gpt-6-3-astra-lip-reading-claim,orcarouter.ai,(verifier evidence),,GAP-54
+497,https://www.homeaffairs.gov.au/reports-and-publications/reports/reports-to-parliament,homeaffairs.gov.au,Home Affairs reports to parliament (search did not surface TOLA statistics),government,GAP-56
+498,https://thenextweb.com/news/anthropic-claude-id-verification-privacy-policy-persona-biometric,thenextweb.com,Anthropic's new privacy policy collects biometric data from flagged Claude users (TNW),journalism,GAP-57
+499,https://techcrunch.com/2026/06/22/anthropic-says-claude-may-want-to-see-your-id/,techcrunch.com,(verifier evidence),,GAP-57
+500,https://techcrunch.com/2022/10/20/clearview-ai-fined-in-france,techcrunch.com,Monetary sanctions against Clearview AI by regulator (EUR m) and reported amount collected,dataset,clearview_fines_by_regulator

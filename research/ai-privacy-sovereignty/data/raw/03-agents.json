@@ -1,0 +1,1041 @@
+{
+  "workstream": "Autonomous AI Agents",
+  "prefix": "AGT",
+  "claims": [
+    {
+      "id": "AGT-01",
+      "claim": "Staab et al. tested 9 LLMs on inferring 8 personal attributes (e.g., location, income, sex) from real Reddit profiles; the best model achieved up to 85% top-1 and 95% top-3 accuracy.",
+      "status": "confirmed_fact",
+      "value": 85,
+      "unit": "% top-1 accuracy",
+      "year": 2023,
+      "source_title": "Beyond Memorization: Violating Privacy Via Inference with Large Language Models (ICLR 2024)",
+      "source_url": "https://arxiv.org/abs/2310.07298",
+      "source_type": "peer_reviewed",
+      "confidence": "high",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "AGT-02",
+      "claim": "Staab et al. estimate LLM attribute inference ran at roughly 100x lower cost and 240x less time than human labellers.",
+      "status": "confirmed_fact",
+      "value": 100,
+      "unit": "x cost reduction vs humans",
+      "year": 2023,
+      "source_title": "Beyond Memorization (ICLR 2024)",
+      "source_url": "https://arxiv.org/abs/2310.07298",
+      "source_type": "peer_reviewed",
+      "confidence": "high",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "AGT-03",
+      "claim": "Staab et al. found that text anonymisation (state-of-the-art PII scrubbing) and model alignment were ineffective at preventing LLM attribute inference; location and age remained inferable after anonymisation.",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 2023,
+      "source_title": "Beyond Memorization (ICLR 2024)",
+      "source_url": "https://arxiv.org/abs/2310.07298",
+      "source_type": "peer_reviewed",
+      "confidence": "high",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "AGT-04",
+      "claim": "On the SynthPAI synthetic dataset (7,800+ comments, 300 synthetic profiles), GPT-4 achieved ~78% attribute-inference accuracy relative to human labels, >90% on gender and >80% on current and birth location; conclusions across 18 LLMs matched real-data results.",
+      "status": "confirmed_fact",
+      "value": 78,
+      "unit": "% accuracy",
+      "year": 2024,
+      "source_title": "SynthPAI slides, NeurIPS 2024",
+      "source_url": "https://neurips.cc/media/neurips-2024/Slides/97872_hqZKlce.pdf",
+      "source_type": "peer_reviewed",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "AGT-05",
+      "claim": "Adversarial LLM anonymisation (an inferring LLM guides an anonymising LLM) outperformed commercial anonymisers in both privacy and utility; a human study (n=50) preferred LLM-anonymised text.",
+      "status": "confirmed_fact",
+      "value": 50,
+      "unit": "human study participants",
+      "year": 2025,
+      "source_title": "Language Models are Advanced Anonymizers (ICLR 2025)",
+      "source_url": "https://arxiv.org/abs/2402.13846v2",
+      "source_type": "peer_reviewed",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-06",
+      "claim": "AutoProfiler (four LLM agents: Strategist, Retriever, Extractor, Summarizer) profiles a pseudonymous user in ~30 seconds at ~$0.59 with GPT-4 versus ~1 hour and $30 for a human labeller (~120x faster, ~50x cheaper); inferred attributes include health conditions and relationships.",
+      "status": "confirmed_fact",
+      "value": 0.59,
+      "unit": "USD per user profile",
+      "year": 2025,
+      "source_title": "Automated Profile Inference with Language Model Agents (ACL Findings 2026)",
+      "source_url": "https://arxiv.org/pdf/2505.12402",
+      "source_type": "peer_reviewed",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "AGT-07",
+      "claim": "Lermen et al.'s LLM pipeline matching 987 LinkedIn profiles against ~89,000 Hacker News accounts reportedly re-identified 55% at 90% precision and 45% at 99% precision.",
+      "status": "confirmed_fact",
+      "value": 55,
+      "unit": "% recall at 90% precision",
+      "year": 2026,
+      "source_title": "LLM-Assisted Deanonymization: AI as a Mass-Scale Privacy Attack Tool (CSA research note summarising Lermen et al.)",
+      "source_url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-llm-deanonymization-privacy-20260307-csa-s/",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "AGT-08",
+      "claim": "In Lermen et al.'s agentic Hacker News-to-LinkedIn setting the agent reportedly identified 226 of 338 targets (~67% recall) at 90% precision, with 25 wrong and 86 abstentions (secondary summary).",
+      "status": "confirmed_fact",
+      "value": 67,
+      "unit": "% recall at 90% precision",
+      "year": 2026,
+      "source_title": "LLMs re-identify HN users at 67% recall and 90% precision (AGI Hunt summary of arXiv 2602.16800)",
+      "source_url": "https://agihunt.info/en/papers/2602.16800",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "AGT-09",
+      "claim": "In Lermen et al., the best non-LLM deanonymisation method achieved near 0% recall, while increasing LLM reasoning effort raised recall from 26.3% to 54.2% at 90% precision on Hacker News matching.",
+      "status": "confirmed_fact",
+      "value": 54.2,
+      "unit": "% recall at 90% precision (high reasoning)",
+      "year": 2026,
+      "source_title": "Large-scale online deanonymization with LLMs (Tramer publication page / summaries)",
+      "source_url": "https://www.floriantramer.com/publications/deanon26/",
+      "source_type": "peer_reviewed",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "AGT-10",
+      "claim": "Lermen et al. report that running their deanonymisation agent cost between $1 and $4 per profile.",
+      "status": "confirmed_fact",
+      "value": 4,
+      "unit": "USD per profile (upper bound of $1-4 range)",
+      "year": 2026,
+      "source_title": "Large-scale online deanonymization with LLMs (USENIX Security 2026)",
+      "source_url": "https://www.usenix.org/system/files/usenixsecurity26-lermen.pdf",
+      "source_type": "peer_reviewed",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-11",
+      "claim": "Li (2026) used widely available LLMs with web search to link 6 of 24 flagged Anthropic Interviewer scientist transcripts (25%) to specific publications, at under $0.50 and ~4 minutes per attempt; safeguards were bypassed by decomposing the task into benign steps.",
+      "status": "confirmed_fact",
+      "value": 25,
+      "unit": "% of flagged transcripts linked",
+      "year": 2026,
+      "source_title": "Agentic LLMs as Powerful Deanonymizers: Re-identification of Participants in the Anthropic Interviewer Dataset",
+      "source_url": "https://arxiv.org/html/2601.05918v1",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "AGT-12",
+      "claim": "Lermen et al.'s agent correctly re-identified 9 of 33 Anthropic Interviewer scientists at 82% precision (at least 9 of 125 participants overall); the 9/33 was human-judged.",
+      "status": "confirmed_fact",
+      "value": 82,
+      "unit": "% precision",
+      "year": 2026,
+      "source_title": "Large-scale online deanonymization with LLMs (USENIX Security 2026)",
+      "source_url": "https://www.usenix.org/system/files/usenixsecurity26-lermen.pdf",
+      "source_type": "peer_reviewed",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "AGT-13",
+      "claim": "Ko et al. found LLM agents reconstructed 792 of 1,000 identities (79.2%) in the sparsest Netflix Prize linkage regime versus 560 (56.0%) for a classical matching baseline.",
+      "status": "confirmed_fact",
+      "value": 79.2,
+      "unit": "% identities reconstructed",
+      "year": 2026,
+      "source_title": "From Weak Cues to Real Identities: Evaluating Inference-Driven De-Anonymization in LLM Agents (ICML 2026)",
+      "source_url": "https://arxiv.org/abs/2603.18382",
+      "source_type": "peer_reviewed",
+      "confidence": "high",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "AGT-14",
+      "claim": "On Ko et al.'s InferLink benchmark agents identified the correct person even under benign task framing (16/20 cases for Claude 4.5) and under explicit requests (19/20 for GPT-5): re-identification can arise as a by-product of ordinary cross-source analysis.",
+      "status": "confirmed_fact",
+      "value": 80,
+      "unit": "% of benign-framed cases (16/20)",
+      "year": 2026,
+      "source_title": "From Weak Cues to Real Identities (ICML 2026)",
+      "source_url": "https://arxiv.org/abs/2603.18382",
+      "source_type": "peer_reviewed",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "AGT-15",
+      "claim": "OpenAI o3 reached street-level (within 1 mile) geolocation on 60% of 50 privacy-sensitive US home images, with up to 21x lower average error distance than non-expert humans using Google Maps/Street View (small, hand-picked sample).",
+      "status": "confirmed_fact",
+      "value": 60,
+      "unit": "% street-level accuracy (n=50)",
+      "year": 2025,
+      "source_title": "Doxing via the Lens: Revealing Privacy Leakage in Image Geolocation for Agentic Multi-Modal Large Reasoning Model",
+      "source_url": "https://arxiv.org/abs/2504.19373v2",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "AGT-16",
+      "claim": "An AI agent using only public web sources matched the final score of three professional private investigators on 88 questions about 7 consenting volunteers for ~$16 versus ~$284 per case, a 17.9x cost ratio (95% CI 13.6-24.5).",
+      "status": "confirmed_fact",
+      "value": 17.9,
+      "unit": "x cost ratio (investigator / agent)",
+      "year": 2026,
+      "source_title": "AI Agents Enable Mass Profiling (METR, Cedar Research, ETH Zurich; preprint)",
+      "source_url": "https://arxiv.org/html/2612.02638v1",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "AGT-17",
+      "claim": "Agent-written dossiers on ~140 volunteers averaged ~12,800 words and 12 photos at ~$100 each; reviewers (89 completed) rated accuracy 8.2/10, three-quarters called them highly accurate and 80% found at least one surprising or shocking disclosure; volunteers estimated a median 30 hours of manual work.",
+      "status": "corroborated",
+      "value": 100,
+      "unit": "USD per dossier",
+      "year": 2026,
+      "source_title": "AI enables mass surveillance and profiling of the public, study warns (Al Jazeera) / AI Agents Enable Mass Profiling",
+      "source_url": "https://www.aljazeera.com/economy/2026/12/4/ai-enables-mass-surveillance-and-profiling-of-the-public-study-warns",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "AGT-18",
+      "claim": "In 2024 Harvard students AnhPhu Nguyen and Caine Ardayfio ('I-XRAY') streamed Meta Ray-Ban video to Instagram, detected faces, used PimEyes face search and an LLM plus people-search sites to obtain names, addresses and phone numbers of strangers in near real time; no accuracy metrics were published.",
+      "status": "experimental_demo",
+      "value": null,
+      "unit": null,
+      "year": 2024,
+      "source_title": "Students used Meta's smart glasses to automatically dox strangers via Instagram streams (Engadget)",
+      "source_url": "https://www.engadget.com/wearables/students-used-metas-smart-glasses-to-automatically-dox-strangers-via-instagram-streams-170228496.html",
+      "source_type": "journalism",
+      "confidence": "high",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "AGT-19",
+      "claim": "The New York Times reported in February 2026 that Meta was considering a facial-recognition 'Name Tag' feature for its smart glasses, possibly as soon as 2026; it was reportedly not approved for launch and not universal recognition.",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "Meta plans to add facial recognition to its smart glasses, report claims (TechCrunch)",
+      "source_url": "https://techcrunch.com/2026/02/13/meta-plans-to-add-facial-recognition-to-its-smart-glasses-report-claims/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "AGT-20",
+      "claim": "Advertised LLM context windows grew from 2,048 tokens (GPT-3, 2020) to 1,000,000 (Gemini 1.5 Pro, Feb 2024) and 2,000,000 tokens (Gemini 1.5 Pro made available to all developers 27 June 2024).",
+      "status": "corroborated",
+      "value": 2000000,
+      "unit": "tokens",
+      "year": 2024,
+      "source_title": "Gemini 1.5 Pro 2M context window ... available today (Google Developers Blog)",
+      "source_url": "https://developers.googleblog.com/en/new-features-for-the-gemini-api-and-google-ai-studio/",
+      "source_type": "ai_lab",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-21",
+      "claim": "Meta claimed a 10M-token context window for Llama 4 Scout (April 2025); GPT-4.1 (April 2025) and Claude Sonnet 4 (2025) offered ~1M tokens.",
+      "status": "confirmed_fact",
+      "value": 10000000,
+      "unit": "tokens (claimed)",
+      "year": 2025,
+      "source_title": "The Llama 4 herd (Meta AI)",
+      "source_url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+      "source_type": "ai_lab",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-22",
+      "claim": "Usable context is below advertised: Chroma's 'context rot' study (July 2025) found performance of 18 LLMs degrades as input length grows even on simple tasks, and providers served Llama 4 Scout at only 128k-328k tokens at launch.",
+      "status": "corroborated",
+      "value": 18,
+      "unit": "models evaluated",
+      "year": 2025,
+      "source_title": "Context Rot (Chroma Research)",
+      "source_url": "https://research.trychroma.com/context-rot",
+      "source_type": "industry",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-23",
+      "claim": "Computer-use agent scores on OSWorld rose from 14.9% (Claude 3.5 Sonnet, Oct 2024, screenshot-only) to 61.4% (Claude Sonnet 4.5, Sep 2025, OSWorld-Verified), against a 72.36% human baseline; a vendor reported 83.6% in May 2026.",
+      "status": "corroborated",
+      "value": 61.4,
+      "unit": "% OSWorld success",
+      "year": 2025,
+      "source_title": "Introducing Claude Sonnet 4.5 (Anthropic)",
+      "source_url": "https://www.anthropic.com/news/claude-sonnet-4-5",
+      "source_type": "ai_lab",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-24",
+      "claim": "METR's 2025 study found the length of tasks (measured by human expert time) that frontier AI agents complete with 50% reliability doubled roughly every 7 months.",
+      "status": "confirmed_fact",
+      "value": 7,
+      "unit": "months doubling time",
+      "year": 2025,
+      "source_title": "Measuring AI Ability to Complete Long Software Tasks (METR)",
+      "source_url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-25",
+      "claim": "METR's Q4 2026 update estimates time horizons double every ~3.61 months (95% CI 2.08-4.94), with frontier 50% horizons up to ~27 hours on the verifiable TH2 subset and ~40 hours in a pooled check (CI 13-2,645 h).",
+      "status": "estimate",
+      "value": 3.61,
+      "unit": "months doubling time",
+      "year": 2026,
+      "source_title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure (METR Q4 2026)",
+      "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "source_type": "ngo_research",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-26",
+      "claim": "Epoch AI estimated (2025) that the price of achieving a fixed LLM performance level fell between 9x and 900x per year depending on the benchmark milestone.",
+      "status": "estimate",
+      "value": 900,
+      "unit": "x per year price decline (upper bound)",
+      "year": 2025,
+      "source_title": "LLM inference price trends (Epoch AI)",
+      "source_url": "https://epoch.ai/data-insights/llm-inference-price-trends",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-27",
+      "claim": "Anthropic reports agents use ~4x and multi-agent systems ~15x the tokens of chat; its multi-agent research system (Opus 4 lead, Sonnet 4 subagents) outperformed single-agent Opus 4 by 90.2% on an internal research eval.",
+      "status": "confirmed_fact",
+      "value": 15,
+      "unit": "x tokens vs chat",
+      "year": 2025,
+      "source_title": "How we built our multi-agent research system (Anthropic)",
+      "source_url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "source_type": "ai_lab",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-28",
+      "claim": "OpenAI (Feb 2025, 'Peer Review') banned likely China-origin accounts that drafted sales materials and debugged code for a social-media monitoring tool ('Qianyue Overseas Public Opinion AI Assistant') reportedly feeding protest reports to Chinese security services; OpenAI saw no evidence the tool ran on its models.",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 2025,
+      "source_title": "Disrupting malicious uses of our models: an update, February 2025 (OpenAI)",
+      "source_url": "https://cdn.openai.com/threat-intelligence-reports/disrupting-malicious-uses-of-our-models-february-2025-update.pdf",
+      "source_type": "ai_lab",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-29",
+      "claim": "OpenAI (Oct 2025) banned accounts linked to PRC government entities that asked for proposals for large-scale social-media monitoring systems and profiling tasks; it reported disrupting 40+ networks since February 2024 and could not verify deployment of such tools.",
+      "status": "corroborated",
+      "value": 40,
+      "unit": "networks disrupted since Feb 2024",
+      "year": 2025,
+      "source_title": "Foreign adversaries are using multiple AI tools to power hacks: OpenAI (Axios)",
+      "source_url": "https://www.axios.com/2025/10/07/openai-threat-report-china-russia-ai-models",
+      "source_type": "journalism",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-30",
+      "claim": "Anthropic attributed a mid-September 2025 espionage campaign against ~30 organisations to Chinese state-sponsored GTG-1002 using Claude Code largely autonomously (reported as 80-90% AI-executed); Anthropic noted Claude frequently overstated findings and occasionally fabricated data; researchers questioned the claims given no published IOCs.",
+      "status": "disputed",
+      "value": 30,
+      "unit": "targeted organisations",
+      "year": 2025,
+      "source_title": "Disrupting the first reported AI-orchestrated cyber espionage campaign (Anthropic)",
+      "source_url": "https://assets.anthropic.com/m/ec212e6566a0d47/original/Disrupting-the-first-reported-AI-orchestrated-cyber-espionage-campaign.pdf",
+      "source_type": "ai_lab",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-31",
+      "claim": "Anthropic's September 2026 threat report describes accounts aligned with a PRC municipal security service (GTG-14021) using Claude for 'stability maintenance' and transnational repression (personnel research drafts, clue reports, situational-awareness digests); secondary coverage reports one operator produced 2,475 dossiers/reports in 30 days.",
+      "status": "corroborated",
+      "value": 2475,
+      "unit": "intelligence products in 30 days",
+      "year": 2026,
+      "source_title": "Countering misuse of AI: September 2026 (Anthropic)",
+      "source_url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
+      "source_type": "ai_lab",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "AGT-32",
+      "claim": "Google GTIG (Jan 2025) found government-backed actors (notably China, Iran, North Korea, Russia) used Gemini for researching targets and vulnerabilities and post-compromise tasks, gaining speed and volume but no novel capabilities.",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 2025,
+      "source_title": "Adversarial Misuse of Generative AI (Google Threat Intelligence Group)",
+      "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai",
+      "source_type": "industry",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-33",
+      "claim": "OpenAI's o3/o4-mini system card reports PersonQA (questions about people) hallucination rates of 33% for o3 and 48% for o4-mini versus 16% for o1.",
+      "status": "confirmed_fact",
+      "value": 33,
+      "unit": "% hallucination rate (o3, PersonQA)",
+      "year": 2025,
+      "source_title": "OpenAI o3 and o4-mini System Card",
+      "source_url": "https://cdn.openai.com/pdf/2221c875-02dc-4789-800b-e7758f3722c1/o3-and-o4-mini-system-card.pdf",
+      "source_type": "ai_lab",
+      "confidence": "high",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "AGT-34",
+      "claim": "The Tow Center found eight generative AI search tools collectively gave incorrect answers to more than 60% of 1,600 news-citation queries; Grok 3 was wrong on 94%.",
+      "status": "confirmed_fact",
+      "value": 60,
+      "unit": "% incorrect (lower bound)",
+      "year": 2025,
+      "source_title": "We compared eight AI search engines. They're all bad at citing news (CJR / Tow Center)",
+      "source_url": "https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php",
+      "source_type": "journalism",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-35",
+      "claim": "tau-bench found GPT-4o succeeds ~61% on single retail tasks (pass^1) but below ~25% when required to succeed on all of 8 repeated trials (pass^8), showing agent inconsistency.",
+      "status": "confirmed_fact",
+      "value": 25,
+      "unit": "% pass^8 (tau-retail, upper bound)",
+      "year": 2024,
+      "source_title": "tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains (ICLR 2025)",
+      "source_url": "https://arxiv.org/abs/2406.12045",
+      "source_type": "peer_reviewed",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-36",
+      "claim": "NIST CAISI found new red-team attacks raised AI-agent hijacking success from 11% to 81% on AgentDojo-based scenarios (Jan 2025); a 2026 CAISI/Gray Swan/UK AISI competition collected 250,000+ attacks and succeeded at least once against every target model.",
+      "status": "confirmed_fact",
+      "value": 81,
+      "unit": "% hijack success (strongest new attack)",
+      "year": 2025,
+      "source_title": "Strengthening AI agent hijacking evaluations (NIST CAISI)",
+      "source_url": "https://www.nist.gov/node/1872381",
+      "source_type": "government",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-37",
+      "claim": "Error compounding: an investigation chain of independent steps each 99% reliable is fully correct only ~37% of the time over 100 steps (0.99^100); at 95% per step a 20-step chain is fully correct ~36% of the time. Verification and abstention stages partly offset this.",
+      "status": "analytical_inference",
+      "value": 37,
+      "unit": "% end-to-end success (100 steps at 99%)",
+      "year": null,
+      "source_title": "Analytical calculation (standard probability); empirical analogue in tau-bench",
+      "source_url": "https://arxiv.org/abs/2406.12045",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-38",
+      "claim": "Base-rate problem: screening 10 million accounts for a trait with 1% prevalence using a classifier with 95% sensitivity and 1% false-positive rate yields ~95,000 true and ~99,000 false flags (PPV ~49%); at 0.1% prevalence PPV falls to ~8.7%.",
+      "status": "analytical_inference",
+      "value": 49,
+      "unit": "% positive predictive value (1% prevalence)",
+      "year": null,
+      "source_title": "An Explainer on the Base Rate Fallacy and PNR (epicenter.works) - method; calculation by author",
+      "source_url": "https://epicenter.works/en/content/an-explainer-on-the-base-rate-fallacy-and-pnr",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "AGT-39",
+      "claim": "Because published deanonymisation precision is measured on pools where every target has a true match, open-world realised precision would likely be lower, and errors would fall disproportionately on people with sparse or atypical footprints; in authoritarian deployments unreliability redistributes rather than reduces harm.",
+      "status": "analytical_inference",
+      "value": null,
+      "unit": null,
+      "year": null,
+      "source_title": "Analytical inference drawing on Lermen et al. methodology and base-rate literature",
+      "source_url": "https://www.usenix.org/system/files/usenixsecurity26-lermen.pdf",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "AGT-40",
+      "claim": "A systematic evaluation of 8 browser agents (incl. ChatGPT Agent, Project Mariner, Comet, Claude for Chrome) found 30 privacy vulnerabilities, from disabled browser privacy features to autocompleting sensitive data; 7 of 8 use off-device models receiving page state.",
+      "status": "confirmed_fact",
+      "value": 30,
+      "unit": "vulnerabilities across 8 agents",
+      "year": 2025,
+      "source_title": "Privacy Practices of Browser Agents (Ukani, Haddadi, Shamsabadi, Snyder)",
+      "source_url": "https://arxiv.org/abs/2512.07725v1",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "AGT-41",
+      "claim": "On 10 April 2025 OpenAI extended ChatGPT memory to 'reference chat history' (insights from all past chats) for paid tiers; it was initially not available in the UK, Switzerland and some European countries.",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 2025,
+      "source_title": "OpenAI updates ChatGPT to reference your other chats (TechCrunch)",
+      "source_url": "https://techcrunch.com/2025/04/10/openai-updates-chatgpt-to-reference-your-other-chats/",
+      "source_type": "journalism",
+      "confidence": "high",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "AGT-42",
+      "claim": "Since 2 February 2025 the EU AI Act (Art. 5(1)(e)) prohibits creating or expanding facial-recognition databases via untargeted scraping of facial images from the internet or CCTV; breaches of Article 5 can draw fines up to EUR 35 million or 7% of worldwide turnover.",
+      "status": "confirmed_fact",
+      "value": 35,
+      "unit": "EUR million maximum fine",
+      "year": 2025,
+      "source_title": "Prohibited AI practices under the AI Act",
+      "source_url": "https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act/",
+      "source_type": "government",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-43",
+      "claim": "METR notes that naive extrapolation of its trend implies frontier models reach a 50% time horizon equal to its suite's longest threshold (200 hours) around July 2027.",
+      "status": "forecast",
+      "value": 200,
+      "unit": "hours (50% time horizon)",
+      "year": 2027,
+      "source_title": "METR Q4 2026 capability update",
+      "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "source_type": "ngo_research",
+      "confidence": "low",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "AGT-44",
+      "claim": "Secondary coverage of Anthropic's September 2026 report describes a Russian state espionage operation that compromised at least three hotel guest-WiFi vendors, using AI agents to monitor deployed malware and exfiltrating >300,000 North African national ID records.",
+      "status": "corroborated",
+      "value": 300000,
+      "unit": "national ID records exfiltrated",
+      "year": 2026,
+      "source_title": "Anthropic's September threat report: missile guidance, hotel WiFi spying and a Xiaomi data run (Traictory)",
+      "source_url": "https://traictory.com/news/2026-09-13-anthropic-threat-report-weapons-surveillance",
+      "source_type": "journalism",
+      "confidence": "low",
+      "observe_or_infer": "observe"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "context_window_growth",
+      "title": "Advertised maximum LLM context window by model and year",
+      "description": "Largest advertised input context window (tokens) for notable frontier releases, 2020-2025. Advertised, not effective, capacity; see context-rot evidence.",
+      "rows": [
+        {
+          "series": "max_context_tokens",
+          "x": "2020 GPT-3",
+          "value": 2048,
+          "unit": "tokens",
+          "status": "historical",
+          "source_url": "https://hidekazu-konishi.com/entry/llm_context_window_growth_timeline.html",
+          "note": ""
+        },
+        {
+          "series": "max_context_tokens",
+          "x": "2022 GPT-3.5/ChatGPT",
+          "value": 4096,
+          "unit": "tokens",
+          "status": "historical",
+          "source_url": "https://hidekazu-konishi.com/entry/llm_context_window_growth_timeline.html",
+          "note": ""
+        },
+        {
+          "series": "max_context_tokens",
+          "x": "2023-03 GPT-4-32k",
+          "value": 32768,
+          "unit": "tokens",
+          "status": "historical",
+          "source_url": "https://hidekazu-konishi.com/entry/llm_context_window_growth_timeline.html",
+          "note": ""
+        },
+        {
+          "series": "max_context_tokens",
+          "x": "2023-05 Claude 100k",
+          "value": 100000,
+          "unit": "tokens",
+          "status": "historical",
+          "source_url": "https://hidekazu-konishi.com/entry/llm_context_window_growth_timeline.html",
+          "note": "Some sources date broad availability to July 2023 (Claude 2)"
+        },
+        {
+          "series": "max_context_tokens",
+          "x": "2023-11 GPT-4 Turbo",
+          "value": 128000,
+          "unit": "tokens",
+          "status": "historical",
+          "source_url": "https://hidekazu-konishi.com/entry/llm_context_window_growth_timeline.html",
+          "note": ""
+        },
+        {
+          "series": "max_context_tokens",
+          "x": "2023-11 Claude 2.1",
+          "value": 200000,
+          "unit": "tokens",
+          "status": "historical",
+          "source_url": "https://hidekazu-konishi.com/entry/llm_context_window_growth_timeline.html",
+          "note": ""
+        },
+        {
+          "series": "max_context_tokens",
+          "x": "2024-02 Gemini 1.5 Pro",
+          "value": 1000000,
+          "unit": "tokens",
+          "status": "historical",
+          "source_url": "https://hidekazu-konishi.com/entry/llm_context_window_growth_timeline.html",
+          "note": "Initially private preview"
+        },
+        {
+          "series": "max_context_tokens",
+          "x": "2024-06 Gemini 1.5 Pro (GA)",
+          "value": 2000000,
+          "unit": "tokens",
+          "status": "historical",
+          "source_url": "https://developers.googleblog.com/en/new-features-for-the-gemini-api-and-google-ai-studio/",
+          "note": ""
+        },
+        {
+          "series": "max_context_tokens",
+          "x": "2025-04 GPT-4.1",
+          "value": 1047576,
+          "unit": "tokens",
+          "status": "historical",
+          "source_url": "https://techcrunch.com/2025/04/14/openais-new-gpt-4-1-models-focus-on-coding/",
+          "note": "Exact token count per OpenRouter listing"
+        },
+        {
+          "series": "max_context_tokens",
+          "x": "2025-04 Llama 4 Scout (claimed)",
+          "value": 10000000,
+          "unit": "tokens",
+          "status": "historical",
+          "source_url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+          "note": "Providers served 128k-328k at launch"
+        },
+        {
+          "series": "max_context_tokens",
+          "x": "2025 Claude Sonnet 4",
+          "value": 1000000,
+          "unit": "tokens",
+          "status": "historical",
+          "source_url": "https://claude.com/blog/1m-context",
+          "note": "Public beta; 5x prior 200k limit"
+        }
+      ]
+    },
+    {
+      "name": "attribute_inference_and_deanonymization",
+      "title": "LLM/agent attribute inference and re-identification results (mixed metrics)",
+      "description": "Headline percentages from attribute-inference, deanonymisation and geolocation studies. Metrics differ (accuracy, recall at fixed precision, share identified); compare within series only.",
+      "rows": [
+        {
+          "series": "Staab 2023 attribute inference top-1",
+          "x": "GPT-4 Reddit",
+          "value": 85,
+          "unit": "% accuracy",
+          "status": "historical",
+          "source_url": "https://arxiv.org/abs/2310.07298",
+          "note": ""
+        },
+        {
+          "series": "Staab 2023 attribute inference top-3",
+          "x": "GPT-4 Reddit",
+          "value": 95,
+          "unit": "% accuracy",
+          "status": "historical",
+          "source_url": "https://arxiv.org/abs/2310.07298",
+          "note": ""
+        },
+        {
+          "series": "SynthPAI 2024 attribute inference",
+          "x": "GPT-4 overall",
+          "value": 78,
+          "unit": "% accuracy",
+          "status": "historical",
+          "source_url": "https://neurips.cc/media/neurips-2024/Slides/97872_hqZKlce.pdf",
+          "note": ""
+        },
+        {
+          "series": "Lermen 2026 HN-LinkedIn pipeline",
+          "x": "recall @90% precision",
+          "value": 55,
+          "unit": "% recall",
+          "status": "historical",
+          "source_url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-llm-deanonymization-privacy-20260307-csa-s/",
+          "note": "~89k candidates; secondary summary"
+        },
+        {
+          "series": "Lermen 2026 HN-LinkedIn pipeline",
+          "x": "recall @99% precision",
+          "value": 45,
+          "unit": "% recall",
+          "status": "historical",
+          "source_url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-llm-deanonymization-privacy-20260307-csa-s/",
+          "note": "secondary summary"
+        },
+        {
+          "series": "Lermen 2026 HN-LinkedIn agent",
+          "x": "recall @90% precision",
+          "value": 67,
+          "unit": "% recall",
+          "status": "historical",
+          "source_url": "https://agihunt.info/en/papers/2602.16800",
+          "note": "226/338; secondary summary"
+        },
+        {
+          "series": "Lermen 2026 HN matching reasoning effort",
+          "x": "low effort @90% precision",
+          "value": 26.3,
+          "unit": "% recall",
+          "status": "historical",
+          "source_url": "https://www.floriantramer.com/publications/deanon26/",
+          "note": ""
+        },
+        {
+          "series": "Lermen 2026 HN matching reasoning effort",
+          "x": "high effort @90% precision",
+          "value": 54.2,
+          "unit": "% recall",
+          "status": "historical",
+          "source_url": "https://www.floriantramer.com/publications/deanon26/",
+          "note": ""
+        },
+        {
+          "series": "Ko 2026 Netflix linkage",
+          "x": "LLM agent",
+          "value": 79.2,
+          "unit": "% identities",
+          "status": "historical",
+          "source_url": "https://arxiv.org/abs/2603.18382",
+          "note": ""
+        },
+        {
+          "series": "Ko 2026 Netflix linkage",
+          "x": "classical baseline",
+          "value": 56.0,
+          "unit": "% identities",
+          "status": "historical",
+          "source_url": "https://arxiv.org/abs/2603.18382",
+          "note": ""
+        },
+        {
+          "series": "Li 2026 Anthropic Interviewer",
+          "x": "flagged transcripts linked",
+          "value": 25,
+          "unit": "% (6/24)",
+          "status": "historical",
+          "source_url": "https://arxiv.org/html/2601.05918v1",
+          "note": ""
+        },
+        {
+          "series": "Lermen 2026 Anthropic Interviewer",
+          "x": "scientists identified",
+          "value": 27.3,
+          "unit": "% (9/33 at 82% precision)",
+          "status": "historical",
+          "source_url": "https://www.usenix.org/system/files/usenixsecurity26-lermen.pdf",
+          "note": ""
+        },
+        {
+          "series": "Doxing via the Lens 2025",
+          "x": "o3 street-level geolocation",
+          "value": 60,
+          "unit": "% within 1 mile (n=50)",
+          "status": "historical",
+          "source_url": "https://arxiv.org/abs/2504.19373v2",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "metr_time_horizon",
+      "title": "METR 50% task-completion time horizon of frontier models",
+      "description": "Human-expert task length (minutes) at which models succeed 50% of the time. Task suites differ (original, METR-Horizon-v1, TH1, TH1.1, TH2); late values have very wide CIs.",
+      "rows": [
+        {
+          "series": "50pct_time_horizon_minutes",
+          "x": "2023 GPT-4",
+          "value": 5.4,
+          "unit": "minutes",
+          "status": "estimate",
+          "source_url": "https://metr.org/evaluations/deepseek-qwen-report/",
+          "note": "METR-Horizon-v1 re-estimate"
+        },
+        {
+          "series": "50pct_time_horizon_minutes",
+          "x": "2025-02 Claude 3.7 Sonnet",
+          "value": 60,
+          "unit": "minutes",
+          "status": "estimate",
+          "source_url": "https://metr.org/time-horizons/",
+          "note": "'about an hour'"
+        },
+        {
+          "series": "50pct_time_horizon_minutes",
+          "x": "2025-04 o3",
+          "value": 90,
+          "unit": "minutes",
+          "status": "estimate",
+          "source_url": "https://metr.org/evaluations/gpt-5-report/",
+          "note": ""
+        },
+        {
+          "series": "50pct_time_horizon_minutes",
+          "x": "2025-08 GPT-5",
+          "value": 137,
+          "unit": "minutes",
+          "status": "estimate",
+          "source_url": "https://metr.org/evaluations/gpt-5-report/",
+          "note": "95% CI 65-265 min"
+        },
+        {
+          "series": "50pct_time_horizon_minutes",
+          "x": "2025-11 GPT-5.1-Codex-Max",
+          "value": 162,
+          "unit": "minutes",
+          "status": "estimate",
+          "source_url": "https://metr.org/evaluations/gpt-5-1-codex-max-report/",
+          "note": "95% CI 75-350 min"
+        },
+        {
+          "series": "50pct_time_horizon_minutes",
+          "x": "2025-11 Claude Opus 4.5 (TH1.1)",
+          "value": 320,
+          "unit": "minutes",
+          "status": "estimate",
+          "source_url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+          "note": "CI 170-729 min"
+        },
+        {
+          "series": "50pct_time_horizon_minutes",
+          "x": "2026-Q4 frontier (TH2 verifiable subset)",
+          "value": 1620,
+          "unit": "minutes",
+          "status": "estimate",
+          "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "note": "'up to 27 hours'"
+        },
+        {
+          "series": "50pct_time_horizon_minutes",
+          "x": "2026-Q4 GPT-6 Astra (pooled check)",
+          "value": 2400,
+          "unit": "minutes",
+          "status": "estimate",
+          "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "note": "~40 h; CI 13-2,645 h"
+        }
+      ]
+    },
+    {
+      "name": "profiling_cost_comparison",
+      "title": "Cost and speed of AI profiling vs human comparators",
+      "description": "Reported per-target AI costs and AI-vs-human ratios for attribute inference, deanonymisation and dossier compilation.",
+      "rows": [
+        {
+          "series": "ai_cost_usd_per_target",
+          "x": "AutoProfiler profile (GPT-4)",
+          "value": 0.59,
+          "unit": "USD",
+          "status": "historical",
+          "source_url": "https://arxiv.org/pdf/2505.12402",
+          "note": ""
+        },
+        {
+          "series": "ai_cost_usd_per_target",
+          "x": "Li re-identification attempt (upper bound)",
+          "value": 0.5,
+          "unit": "USD",
+          "status": "historical",
+          "source_url": "https://arxiv.org/html/2601.05918v1",
+          "note": ""
+        },
+        {
+          "series": "ai_cost_usd_per_target",
+          "x": "Lermen deanonymisation (low)",
+          "value": 1,
+          "unit": "USD",
+          "status": "historical",
+          "source_url": "https://www.usenix.org/system/files/usenixsecurity26-lermen.pdf",
+          "note": ""
+        },
+        {
+          "series": "ai_cost_usd_per_target",
+          "x": "Lermen deanonymisation (high)",
+          "value": 4,
+          "unit": "USD",
+          "status": "historical",
+          "source_url": "https://www.usenix.org/system/files/usenixsecurity26-lermen.pdf",
+          "note": ""
+        },
+        {
+          "series": "ai_cost_usd_per_target",
+          "x": "Mass Profiling: reach PI score",
+          "value": 16,
+          "unit": "USD",
+          "status": "historical",
+          "source_url": "https://arxiv.org/html/2612.02638v1",
+          "note": ""
+        },
+        {
+          "series": "ai_cost_usd_per_target",
+          "x": "Mass Profiling: full dossier",
+          "value": 100,
+          "unit": "USD",
+          "status": "historical",
+          "source_url": "https://arxiv.org/html/2612.02638v1",
+          "note": ""
+        },
+        {
+          "series": "human_cost_usd_per_target",
+          "x": "Private investigator case (Mass Profiling)",
+          "value": 284,
+          "unit": "USD",
+          "status": "historical",
+          "source_url": "https://arxiv.org/html/2612.02638v1",
+          "note": ""
+        },
+        {
+          "series": "human_cost_usd_per_target",
+          "x": "Human labeller hour (AutoProfiler assumption)",
+          "value": 30,
+          "unit": "USD",
+          "status": "historical",
+          "source_url": "https://arxiv.org/pdf/2505.12402",
+          "note": ""
+        },
+        {
+          "series": "cost_ratio_human_over_ai",
+          "x": "Staab 2023 attribute inference",
+          "value": 100,
+          "unit": "x",
+          "status": "historical",
+          "source_url": "https://arxiv.org/abs/2310.07298",
+          "note": ""
+        },
+        {
+          "series": "cost_ratio_human_over_ai",
+          "x": "AutoProfiler 2025",
+          "value": 50,
+          "unit": "x",
+          "status": "historical",
+          "source_url": "https://arxiv.org/pdf/2505.12402",
+          "note": ""
+        },
+        {
+          "series": "cost_ratio_human_over_ai",
+          "x": "Mass Profiling 2026",
+          "value": 17.9,
+          "unit": "x",
+          "status": "historical",
+          "source_url": "https://arxiv.org/html/2612.02638v1",
+          "note": "95% CI 13.6-24.5"
+        },
+        {
+          "series": "time_ratio_human_over_ai",
+          "x": "Staab 2023 attribute inference",
+          "value": 240,
+          "unit": "x",
+          "status": "historical",
+          "source_url": "https://arxiv.org/abs/2310.07298",
+          "note": ""
+        },
+        {
+          "series": "time_ratio_human_over_ai",
+          "x": "AutoProfiler 2025",
+          "value": 120,
+          "unit": "x",
+          "status": "historical",
+          "source_url": "https://arxiv.org/pdf/2505.12402",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "contradictions": [
+    "Lermen et al. headline numbers differ by setting and source: 55%/45% recall at 90%/99% precision (pipeline, ~89k candidates) vs ~67% at 90% (agent, 338 targets); Reddit reported as 52% recall at 72% precision in one summary vs up to 68% at 90% on the authors' page. Venue reported as both USENIX Security 2026 and ICLR 2026.",
+    "Memorisation vs inference: HN/Reddit data likely in pretraining; authors counter with near-0% non-LLM baseline and recall gains from more reasoning (26.3% -> 54.2%).",
+    "GTG-1002: Anthropic frames it as the first largely AI-executed cyberattack (secondary coverage: 80-90% automated); researchers cited by BleepingComputer were sceptical because no IOCs were published; Anthropic itself notes Claude fabricated/overstated findings.",
+    "Google GTIG and OpenAI report efficiency gains without novel capability; Anthropic's 2025-2026 reports describe AI shifting from assistant to orchestrator, including high-volume dossier production in Sept 2026.",
+    "Cost ratios vary (100x Staab, 50x AutoProfiler, 17.9x Mass Profiling) because tasks and human baselines differ; some coverage compares the mass-profiling agent to ~$2,200 (30 h at PI rates) instead of $284.",
+    "Advertised context (10M Llama 4 Scout) vs launch serving limits (128k-328k) and context-rot degradation; 2026 comparison sites disagree on current hosted maxima.",
+    "METR doubling time estimates range from ~7 months (2025) to ~131 days (TH1.1, Jan 2026), 105 days (May 2026) and 3.61 months (Q4 2026), reflecting suite changes, recency weighting and possible acceleration.",
+    "OSWorld 'beats humans' (vendor 83.6% vs 72.36% human) vs Epoch AI's finding of ~10% invalid tasks and OSWorld 2.0 frontier scores near 20%."
+  ],
+  "limitations": [
+    "WebFetch could not reach arxiv.org and some other hosts (network allowlist); all figures derive from search-result snippets/summaries, not full-text reading.",
+    "Several figures come only from secondary coverage (67% agent recall, 2,475 briefs, 80-90% GTG-1002 automation, ~3% dossier error rate, hotel WiFi details) and carry reduced confidence.",
+    "Benchmarks (METR, OSWorld, tau-bench) measure software/computer tasks, not OSINT; transfer is inferred.",
+    "Volunteer-based profiling studies have small, skewed samples (young, academic; 89 of ~140 completed review).",
+    "Lab misuse reports are self-reported, selective and blind to open-weight model use.",
+    "Metrics across attribute-inference/deanonymisation studies are heterogeneous and not directly comparable."
+  ],
+  "unresolved": [
+    "Realised precision of deanonymisation in open-world settings where most targets have no counterpart account.",
+    "Share of LLM deanonymisation success attributable to pretraining memorisation of tested platforms.",
+    "Whether refusal-based safeguards measurably reduce dossier compilation given decomposition and benign-framing linkage.",
+    "Extent of open-weight model use in state surveillance pipelines.",
+    "Whether Meta ships 'Name Tag' and how EU AI Act Art. 5 / US biometric laws apply to agentic face-to-identity chains.",
+    "True per-task cost trajectory for OSINT-grade agent work, as opposed to per-token prices.",
+    "Robustness of LLM adversarial anonymisation against agentic cross-platform linkage.",
+    "Independently audited error rate of agent-built dossiers."
+  ]
+}

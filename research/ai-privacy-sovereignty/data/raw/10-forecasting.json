@@ -1,0 +1,1141 @@
+{
+  "workstream": "Strategic Forecasting Inputs",
+  "prefix": "FOR",
+  "claims": [
+    {
+      "id": "FOR-01",
+      "claim": "Cross-reference from sibling workstream (AGT-24; source seen in that workstream's searches, not re-fetched here): METR's March 2025 study found the length of tasks (in human-expert time) that frontier AI agents complete with 50% reliability doubled roughly every 7 months (about 3.3x per year).",
+      "status": "confirmed_fact",
+      "value": 7,
+      "unit": "months (doubling time)",
+      "year": 2025,
+      "source_title": "Measuring AI Ability to Complete Long Tasks — METR",
+      "source_url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-02",
+      "claim": "Cross-reference from sibling workstream (AGT-25; source seen in that workstream's searches, not re-fetched here): METR's Q4 2026 update estimates the time-horizon doubling time has shortened to about 3.61 months (95% CI 2.08-4.94), with frontier 50% horizons of up to ~27 hours on its verifiable TH2 subset; METR says capabilities are getting harder to measure.",
+      "status": "estimate",
+      "value": 3.61,
+      "unit": "months (doubling time)",
+      "year": 2026,
+      "source_title": "METR Q4 2026 capability update",
+      "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "source_type": "ngo_research",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-03",
+      "claim": "Cross-reference from sibling workstream (AGT-43; source seen in that workstream's searches, not re-fetched here): METR notes that naive extrapolation implies frontier 50% time horizons reach its suite's ceiling (200 hours) around July 2027 (METR calls this its own naive extrapolation, not a forecast; the doubling-time CI implies roughly early-to-late 2027), after which its current benchmark can no longer track the trend.",
+      "status": "forecast",
+      "value": 200,
+      "unit": "hours (50% time horizon)",
+      "year": 2027,
+      "source_title": "METR Q4 2026 capability update",
+      "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "source_type": "ngo_research",
+      "confidence": "low",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-04",
+      "claim": "Cross-reference from sibling workstream (ECO-01/ECO-02; source seen in that workstream's searches, not re-fetched here): Epoch AI (March 2025) found the price of reaching a fixed LLM performance level fell between 9x and 900x per year depending on the milestone, about 40x per year for GPT-4-level PhD-science (GPQA) performance.",
+      "status": "estimate",
+      "value": 40,
+      "unit": "x per year price decline (GPQA milestone)",
+      "year": 2025,
+      "source_title": "LLM inference price trends — Epoch AI",
+      "source_url": "https://epoch.ai/data-insights/llm-inference-price-trends",
+      "source_type": "ngo_research",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-05",
+      "claim": "Cross-reference from sibling workstream (ECO-03/ECO-04; source seen in that workstream's searches, not re-fetched here): Epoch AI's September 2026 'The plunging price of thought' estimates the cost of a fixed level of AI performance fell about 47% per quarter since 2023 (~13x per year), fastest for newly state-of-the-art capability (~66% per quarter) and slowing to ~32% per quarter two years later.",
+      "status": "estimate",
+      "value": 13,
+      "unit": "x per year cost decline",
+      "year": 2026,
+      "source_title": "The plunging price of thought — Epoch AI (Emberson & Roodman)",
+      "source_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+      "source_type": "ngo_research",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-06",
+      "claim": "Cross-reference from sibling workstream (ECO-08; source seen in that workstream's searches, not re-fetched here): MIT FutureTech ('The Price of Progress', arXiv 2511.23455) estimates pure algorithmic efficiency gains in inference at roughly 3x per year once hardware price declines and open-model competition are removed, i.e. much of the headline price collapse is not algorithmic.",
+      "status": "estimate",
+      "value": 3,
+      "unit": "x per year (algorithmic only)",
+      "year": 2025,
+      "source_title": "The Price of Progress - MIT FutureTech (arXiv preprint 2511.23455)",
+      "source_url": "https://arxiv.org/abs/2511.23455",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-07",
+      "claim": "Cross-reference from sibling workstream (ECO-07; source seen in that workstream's searches, not re-fetched here): Stanford AI Index 2025 reports ML hardware costs declining about 30% per year and energy efficiency improving about 40% per year.",
+      "status": "estimate",
+      "value": 30,
+      "unit": "% annual hardware cost decline",
+      "year": 2025,
+      "source_title": "AI Index Report 2025 - Stanford HAI",
+      "source_url": "https://hai.stanford.edu/ai-index/2025-ai-index-report",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-08",
+      "claim": "Cross-reference from sibling workstream (ECO-13/ECO-14; source seen in that workstream's searches, not re-fetched here): Demand is outrunning price declines: OpenRouter reports ~3.13 quadrillion tokens processed in the year to November 2026, ~25x the prior year, while average price paid per million tokens fell 84%; Citadel/Ramp data show token consumption up 89% since July 2026 with flat total spend.",
+      "status": "estimate",
+      "value": 25,
+      "unit": "x year-on-year token volume",
+      "year": 2026,
+      "source_title": "State of AI 2026 — OpenRouter",
+      "source_url": "https://openrouter.ai/state-of-ai",
+      "source_type": "industry",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-09",
+      "claim": "Cross-reference from sibling workstream (GOV-09/GOV-12; source seen in that workstream's searches, not re-fetched here): Carnegie's AI Global Surveillance Index found AI surveillance in at least 75 of 176 countries in 2019; the 2022 update (Feldstein, Mendeley Data) found 97 of 179, with public facial recognition rising from 64 to 78 countries (~9% compound growth per year in adopting countries).",
+      "status": "corroborated",
+      "value": 97,
+      "unit": "countries using AI surveillance",
+      "year": 2022,
+      "source_title": "AI & Big Data Global Surveillance Index (2022 update)",
+      "source_url": "https://data.mendeley.com/datasets/gjhf5y4xjp",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-10",
+      "claim": "Cross-reference from sibling workstream (GOV-10; source seen in that workstream's searches, not re-fetched here): In 2019 Chinese-linked companies (Huawei, Hikvision, Dahua, ZTE) supplied AI surveillance technology in 63 countries (Huawei alone in at least 50) versus US firms in 32 countries.",
+      "status": "confirmed_fact",
+      "value": 63,
+      "unit": "countries supplied by Chinese-linked firms",
+      "year": 2019,
+      "source_title": "The Global Expansion of AI Surveillance — Carnegie Endowment",
+      "source_url": "https://carnegieendowment.org/research/2019/09/the-global-expansion-of-ai-surveillance",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-11",
+      "claim": "Cross-reference from sibling workstream (HIS-21/ECO-38; source seen in that workstream's searches, not re-fetched here): IHS Markit estimated ~770 million surveillance cameras installed worldwide in 2019 (about 54% in China) and projected more than 1 billion by 2021.",
+      "status": "estimate",
+      "value": 770,
+      "unit": "million cameras",
+      "year": 2019,
+      "source_title": "One billion surveillance cameras expected — Security Today (IHS Markit)",
+      "source_url": "https://securitytoday.com/articles/2019/12/09/one-billion-surveillance-cameras-expected.aspx",
+      "source_type": "industry",
+      "confidence": "medium",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "FOR-12",
+      "claim": "Cross-reference from sibling workstream (ECO-37; source seen in that workstream's searches, not re-fetched here): Omdia (July 2026): the global video surveillance market grew 4.3% to $27 billion in 2025 (China -2.0%) and is forecast to grow 12.8% in 2026, largely from component price increases driven by AI data-centre demand rather than unit growth.",
+      "status": "forecast",
+      "value": 12.8,
+      "unit": "% market growth forecast 2026",
+      "year": 2026,
+      "source_title": "Global video surveillance market grows 4.3% to $27 billion — Omdia",
+      "source_url": "https://omdia.tech.informa.com/pr/2026/july/global-video-surveillance-market-grows-4point3percent-to-27-billion-dollars-as-ai-demand-intensifies-supply-chain-pressures",
+      "source_type": "industry",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-13",
+      "claim": "Cross-reference from sibling workstream (SOV-04/05/06; corrected per verifier): Pew: the share of US adults concerned about government use of their data rose from 64% (2019) to 71% (2023), while the share saying they have little or no control over what companies do with their data was 73% in 2023 versus 81% in 2019 under somewhat different question wording. The data do not by themselves show resignation; the fall in reported lack of control may reflect the wording change or modestly higher perceived control.",
+      "status": "confirmed_fact",
+      "value": 71,
+      "unit": "% of US adults concerned about government data use",
+      "year": 2023,
+      "source_title": "How Americans View Data Privacy — Pew Research Center",
+      "source_url": "https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-14",
+      "claim": "Cross-reference from sibling workstream (SOV-10/SOV-12; source seen in that workstream's searches, not re-fetched here): Pew: the share of US adults more concerned than excited about AI in daily life rose from 37% (2021) to 50% (June 2025), with Republicans (50%) and Democrats (51%) nearly identical.",
+      "status": "confirmed_fact",
+      "value": 50,
+      "unit": "% of US adults more concerned than excited",
+      "year": 2025,
+      "source_title": "How Americans View AI and Its Impact — Pew Research Center",
+      "source_url": "https://www.pewresearch.org/science/2025/09/17/how-americans-view-ai-and-its-impact-on-people-and-society/",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-15",
+      "claim": "Cross-reference from sibling workstream (SOV-13/SOV-14; source seen in that workstream's searches, not re-fetched here): Cumulative GDPR fines reached about EUR 7.1 billion by January 2026, with annual fines flat at about EUR 1.2 billion in both 2024 and 2025; ~57% came through the Irish DPC.",
+      "status": "confirmed_fact",
+      "value": 7.1,
+      "unit": "EUR billion cumulative",
+      "year": 2026,
+      "source_title": "DLA Piper GDPR Fines and Data Breach Survey, January 2026",
+      "source_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+      "source_type": "industry",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-16",
+      "claim": "Cross-reference from sibling workstream (COR-17..COR-20; corrected per verifier): California's DROP data-broker deletion platform (opened 1 January 2026) reported more than 155,000 sign-ups by 20 January and more than 242,000 by late February 2026, over 550,000 by early October 2026, and reportedly more than 600,000 by mid-December 2026 (about 1.4-1.5% of California's population). An earlier '~225,000 in six weeks' figure could not be confirmed and has been removed.",
+      "status": "corroborated",
+      "value": 550000,
+      "unit": "consumers signed up",
+      "year": 2026,
+      "source_title": "DROP FAQ blog — California Privacy Protection Agency",
+      "source_url": "https://privacy.ca.gov/2026/10/drop-faq-blog/",
+      "source_type": "government",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-17",
+      "claim": "Cross-reference from sibling workstream (GOV-27/GOV-28; source seen in that workstream's searches, not re-fetched here): Pew counted ~109,577 Flock licence-plate-reader nodes mapped in OpenStreetMap (Sept 2026; Flock claims 120,000+ cameras), while at least 30 US localities deactivated Flock cameras or cancelled contracts since 2025 - simultaneous diffusion and local backlash.",
+      "status": "estimate",
+      "value": 109577,
+      "unit": "mapped ALPR cameras",
+      "year": 2026,
+      "source_title": "What we know and don't know about Flock's license plate cameras — Pew Research Center",
+      "source_url": "https://www.pewresearch.org/short-reads/2026/11/09/what-we-know-and-dont-know-about-flocks-license-plate-cameras/",
+      "source_type": "ngo_research",
+      "confidence": "medium",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "FOR-18",
+      "claim": "Cross-reference from sibling workstream (GOV-02/GOV-04; source seen in that workstream's searches, not re-fetched here): FISA Section 702's statutory authority lapsed on 12 June 2026 (first lapse since 2008) while collection continued under FISC certifications to ~March 2027; on 16-17 December 2026 the House passed a six-month extension (333-88), pending in the Senate as of 18 December 2026. DISPUTED: the 333-88 December 2026 vote could not be confirmed by sibling searches, and the 01-historical checker found Bloomberg Government describing H.R. 11245 (Dec 2026) as an extension through 31 Dec 2029 plus a failed House rule on an NDAA+702 package; the 29 April 2026 House renewal (235-191) passed the House and died in the Senate.",
+      "status": "disputed",
+      "value": 333,
+      "unit": "House votes for 6-month extension",
+      "year": 2026,
+      "source_title": "House FISA Section 702 reauthorization vote — CBS News",
+      "source_url": "https://www.cbsnews.com/news/house-fisa-section-702-reauthorization-vote-surveillance-warrant-senate/",
+      "source_type": "journalism",
+      "confidence": "low",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-19",
+      "claim": "Cross-reference from sibling workstream (HIS-09; source seen in that workstream's searches, not re-fetched here): Estimated Section 702 targets rose from 89,138 (CY2013) to 349,823 (CY2025), ~3.9x in 12 years (~12% per year) - a base rate for surveillance-volume growth inside a legally constrained democratic regime.",
+      "status": "corroborated",
+      "value": 349823,
+      "unit": "estimated targets",
+      "year": 2025,
+      "source_title": "Annual Statistical Transparency Report CY2025 — ODNI",
+      "source_url": "https://www.dni.gov/files/CLPT/documents/2026_ASTR_for_CY2025.pdf",
+      "source_type": "government",
+      "confidence": "medium",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "FOR-20",
+      "claim": "Cross-reference from sibling workstream (HIS-43/AGT-42; source seen in that workstream's searches, not re-fetched here): EU AI Act Article 5 prohibitions applied from 2 February 2025, including untargeted scraping of facial images for recognition databases and (with exceptions) real-time remote biometric identification for law enforcement; maximum fines EUR 35 million or 7% of turnover.",
+      "status": "confirmed_fact",
+      "value": 35,
+      "unit": "EUR million maximum fine",
+      "year": 2025,
+      "source_title": "Prohibited AI practices under the AI Act",
+      "source_url": "https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act/",
+      "source_type": "other",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-21",
+      "claim": "Cross-reference from sibling workstream (AGT-18/AGT-19; source seen in that workstream's searches, not re-fetched here): The 2024 Harvard 'I-XRAY' demo chained Meta Ray-Ban video, PimEyes face search and an LLM to name strangers in real time; in February 2026 the NYT reported Meta was considering a facial-recognition 'Name Tag' feature for its glasses.",
+      "status": "experimental_demo",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "Meta plans to add facial recognition to its smart glasses, report claims — TechCrunch",
+      "source_url": "https://techcrunch.com/2026/02/13/meta-plans-to-add-facial-recognition-to-its-smart-glasses-report-claims/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "FOR-22",
+      "claim": "Cross-reference from sibling workstream (AGT-16; source seen in that workstream's searches, not re-fetched here): An AI agent using only public web sources matched three professional investigators' profiling scores at ~USD 16 versus ~USD 284 per case (17.9x cheaper).",
+      "status": "estimate",
+      "value": 17.9,
+      "unit": "x cost ratio (investigator/agent)",
+      "year": 2026,
+      "source_title": "AI agent vs private investigators profiling study (arXiv preprint 2612.02638)",
+      "source_url": "https://arxiv.org/html/2612.02638v1",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "infer"
+    },
+    {
+      "id": "FOR-23",
+      "claim": "Cross-reference from sibling workstream (ECO-33; source seen in that workstream's searches, not re-fetched here): Backblaze reports hard-drive prices up ~46% since late 2025 as AI data centres absorb production - the decades-long storage-cost decline that underpinned 'collect everything' surveillance is not guaranteed to continue monotonically.",
+      "status": "estimate",
+      "value": 46,
+      "unit": "% HDD price increase since late 2025",
+      "year": 2026,
+      "source_title": "AI workloads are breaking old storage assumptions — Backblaze",
+      "source_url": "https://www.backblaze.com/blog/ai-workloads-are-breaking-old-storage-assumptions/",
+      "source_type": "industry",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-24",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. Epoch AI (Sevilla & Roldan, May 2024) concluded that training compute of notable/frontier AI models is best described as growing 4-5x per year (frontier trend 5.3x/yr, 90% CI 4.9-5.7x, 2010-May 2024; notable language models up to ~9x/yr June 2017-May 2024, slowing to ~5x/yr after mid-2020). Epoch's trends dashboard (updated Nov 2026) still gives ~5x/yr for frontier language models since 2020.",
+      "status": "estimate",
+      "value": 4.5,
+      "unit": "x per year (midpoint of 4-5x)",
+      "year": 2024,
+      "source_title": "Training compute of frontier AI models grows by 4-5x per year — Epoch AI",
+      "source_url": "https://epoch.ai/blog/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-25",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. Ho et al. ('Algorithmic progress in language models', arXiv 2403.05812, NeurIPS 2024) estimated that the compute required to reach a set language-model performance threshold halved roughly every 8 months (95% CI about 5-14 months in the preprint; the NeurIPS abstract appears to report a 90% CI - interval level unconfirmed).",
+      "status": "estimate",
+      "value": 8,
+      "unit": "months (compute-halving time)",
+      "year": 2024,
+      "source_title": "Algorithmic progress in language models (Ho et al., NeurIPS 2024)",
+      "source_url": "https://arxiv.org/abs/2403.05812",
+      "source_type": "peer_reviewed",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-26",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. Epoch AI's 'Can AI Scaling Continue Through 2030?' (Aug 2024) concluded training runs of about 2e29 FLOP will likely be feasible by 2030. Power is the constraint likely to bind first (1-5 GW campuses; a distributed 2-45 GW network supporting 2e28-2e30 FLOP), followed by chip manufacturing (~100M H100-equivalents, enough for ~9e29 FLOP; range 1e29-5e30). Feasibility is not a prediction: it depends on willingness to invest hundreds of billions of dollars.",
+      "status": "estimate",
+      "value": 2e+29,
+      "unit": "FLOP (feasible training run by 2030)",
+      "year": 2030,
+      "source_title": "Can AI Scaling Continue Through 2030? — Epoch AI",
+      "source_url": "https://epoch.ai/blog/can-ai-scaling-continue-through-2030",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-27",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. The AI Impacts 2023 Expert Survey on Progress in AI (Grace et al., 'Thousands of AI Authors on the Future of AI'; 2,778 respondents who had published in top AI venues, fielded 5-24 October 2023; published in JAIR) gave an aggregate 50% chance of high-level machine intelligence by 2047, 13 years earlier than the 2022 survey's 2060.",
+      "status": "estimate",
+      "value": 2047,
+      "unit": "year (50% HLMI forecast)",
+      "year": 2023,
+      "source_title": "Thousands of AI Authors on the Future of AI (Grace et al., JAIR)",
+      "source_url": "https://arxiv.org/abs/2401.02843",
+      "source_type": "peer_reviewed",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-28",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. In the same AI Impacts 2023 survey, 73% of respondents said substantial or extreme concern is warranted about authoritarian rulers using AI to control their populations, and 79% about AI manipulating large-scale public opinion; more than half saw substantial/extreme concern as warranted for six scenarios. (An earlier draft's '86% for misinformation/deepfakes' could not be confirmed and has been removed.)",
+      "status": "estimate",
+      "value": 73,
+      "unit": "% substantial/extreme concern (authoritarian control)",
+      "year": 2023,
+      "source_title": "Thousands of AI Authors on the Future of AI (Grace et al.)",
+      "source_url": "https://arxiv.org/abs/2401.02843",
+      "source_type": "peer_reviewed",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-29",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. Freedom House's Freedom on the Net 2023 ('The Repressive Power of Artificial Intelligence') reported the 13th consecutive year of decline in global internet freedom across 70 countries (29 declined, 20 improved); generative AI was used in at least 16 countries to sow doubt, smear opponents or influence public debate; and laws in 22 countries required or rewarded platforms for using machine learning to remove objectionable content (one Freedom House passage gives 'at least 21'); at least 47 governments deployed commentators to manipulate online discussion.",
+      "status": "confirmed_fact",
+      "value": 13,
+      "unit": "consecutive years of decline",
+      "year": 2023,
+      "source_title": "Freedom on the Net 2023: The Repressive Power of Artificial Intelligence — Freedom House",
+      "source_url": "https://freedomhouse.org/report/freedom-net/2023/repressive-power-artificial-intelligence",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-30",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. Freedom on the Net 2024 (coverage June 2023-May 2024) reported a 14th consecutive year of decline across 72 countries: 27 declined, 18 improved; Kyrgyzstan had the largest decline, Zambia the largest gain; users were physically attacked or killed for online activity in a record 43 countries. Freedom on the Net 2025 (June 2024-May 2025) reported a 15th consecutive year across 72 countries: 28 declined (the press release says 27), 17 improved; Kenya had the largest decline, Bangladesh the largest gain. FOTN 2025 lists AI-generated content among information-manipulation tactics and has a section on 'The Perils and Promises of AI Sovereignty' (text not retrieved).",
+      "status": "confirmed_fact",
+      "value": 15,
+      "unit": "consecutive years of decline",
+      "year": 2025,
+      "source_title": "Freedom on the Net 2024 press release; Freedom on the Net 2025 report - Freedom House",
+      "source_url": "https://freedomhouse.org/sites/default/files/2025-11/Freedom_on_the_Net_2025_Digital.pdf",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-31",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. UNCTAD's Global Cyberlaw Tracker figure of 137 of 194 countries (~71%) with data protection and privacy legislation, plus ~9% with draft legislation, is reported by secondary sources (World Bank blog: 'UNCTAD reported in 2021 that 137 nations had some form of data protection legislation'; MLex) but could not be read on UNCTAD's own dynamically loaded page. UNCTAD's own releases give 58% (2019) and 66% (2020). The '15% with no legislation' figure could not be confirmed and has been removed.",
+      "status": "corroborated",
+      "value": 137,
+      "unit": "countries with data protection legislation",
+      "year": 2021,
+      "source_title": "Data Protection and Privacy Legislation Worldwide - UNCTAD (figure via World Bank blog / MLex)",
+      "source_url": "https://unctad.org/page/data-protection-and-privacy-legislation-worldwide",
+      "source_type": "government",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-32",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. Graham Greenleaf's global tables count countries with national data privacy laws at 120 (2017, 5th ed.), 132 (2019), 145 (Jan 2021), 157 (2022), 162 plus 20 bills (early 2023) and 172 (as at 15 March 2025; 12 new laws in 2023/24). Greenleaf gives an average of 3.3 new countries a year since 1973 and 5.4 a year since 2020; 120->172 over 2017-2025 is ~4.6% compound annual growth. Counts include non-UN-member jurisdictions.",
+      "status": "confirmed_fact",
+      "value": 172,
+      "unit": "countries with data privacy laws",
+      "year": 2025,
+      "source_title": "Global data privacy laws 2025: 172 countries, 12 new in 2023/24 - Greenleaf, Privacy Laws & Business International Report 194",
+      "source_url": "https://www.privacylaws.com/reports-gateway/articles/int194/int194dp2025/",
+      "source_type": "peer_reviewed",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-33",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. Nineteen US states passed comprehensive consumer privacy laws between 2018 and 2024 (FPF, Nov 2024), and none were enacted in 2025 - the first year since 2020 with no new state comprehensive privacy law (IAPP retrospective). There is still no federal comprehensive law.",
+      "status": "confirmed_fact",
+      "value": 19,
+      "unit": "US states with comprehensive privacy laws",
+      "year": 2024,
+      "source_title": "Anatomy of State Comprehensive Privacy Law (FPF, 2024); Retrospective: 2025 in state data privacy law (IAPP)",
+      "source_url": "https://iapp.org/news/a/retrospective-2025-in-state-data-privacy-law",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-34",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. EssilorLuxottica said on its Q4 2024 call (Feb 2025) that Ray-Ban Meta glasses had sold 2 million units since the October 2023 launch and targeted 10 million units of annual production capacity by end-2026 (later said it would come earlier). Its FY2025 results (11 Feb 2026) reported more than 7 million Meta AI glasses (Ray-Ban and Oakley) sold in 2025 alone. Bloomberg (anonymous sources) reported talks on raising capacity to 20 million+ by end-2026. In H1 2026 the company reported AI-glasses revenue nearly doubling year on year in Q2 but disclosed no unit figures.",
+      "status": "confirmed_fact",
+      "value": 7000000,
+      "unit": "units sold in 2025 (Meta AI glasses, company-reported)",
+      "year": 2025,
+      "source_title": "Meta & EssilorLuxottica sold 7 million smart glasses in 2025 - UploadVR (reporting EssilorLuxottica FY2025 results)",
+      "source_url": "https://www.uploadvr.com/meta-essilorluxottica-sold-7-million-smart-glasses-in-2025/",
+      "source_type": "journalism",
+      "confidence": "high",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "FOR-35",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. Historical analogy (crypto wars): Matt Blaze's 1994 paper 'Protocol Failure in the Escrowed Encryption Standard' showed the Clipper Chip's key-escrow mechanism could be bypassed; contemporaneous and later accounts say Clipper 'seemed rather quickly to die' after its publication, with cost of the hardware approach also a factor. The specific dates often cited for Clipper's abandonment (1996) and the relaxation of US encryption export controls (January 2000) were not confirmed in-session.",
+      "status": "corroborated",
+      "value": null,
+      "unit": null,
+      "year": 2000,
+      "source_title": "Protocol Failure in the Escrowed Encryption Standard (Blaze, 1994) - via EFF archive",
+      "source_url": "https://w2.eff.org/Privacy/Key_escrow/Clipper/ees_flaw.article",
+      "source_type": "peer_reviewed",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-36",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. Apple stopped offering Advanced Data Protection (end-to-end encrypted iCloud) to new UK users on 21 February 2025 ('Apple can no longer offer Advanced Data Protection in the United Kingdom to new users'), after a reported UK Investigatory Powers Act technical capability notice whose terms neither Apple nor the Home Office confirmed. The 'jurisdiction by jurisdiction' reading is this workstream's inference.",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 2025,
+      "source_title": "Apple statement on Advanced Data Protection in the UK",
+      "source_url": "https://support.apple.com/en-us/122234",
+      "source_type": "industry",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-37",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. Freedom House's Freedom in the World 2025 (covering 2024) reported the 19th consecutive year of decline in global freedom: 60 countries deteriorated and 34 improved.",
+      "status": "confirmed_fact",
+      "value": 19,
+      "unit": "consecutive years of decline (Freedom in the World)",
+      "year": 2025,
+      "source_title": "Freedom in the World 2025 press release - Freedom House",
+      "source_url": "https://freedomhouse.org/article/new-report-amid-unprecedented-wave-elections-political-violence-and-armed-conflict-fueled",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-38",
+      "claim": "Analytical inference: legal-adoption curves are saturating (roughly 70-89% of countries have a data protection law by UNCTAD/Greenleaf counts, on different bases: UNCTAD ~137 of 194 in 2021; Greenleaf 172 national laws by March 2025), while surveillance-capability curves grow multiplicatively (fixed-capability inference cost falling ~5-13x/yr; agent time horizons doubling every ~3.6-7 months). From 2027, sovereignty outcomes are more likely to be set by enforcement capacity, technical defaults and procurement rules than by the count of laws on the books.",
+      "status": "analytical_inference",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "Derived from FOR-01, FOR-02, FOR-05, FOR-31, FOR-32",
+      "source_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-39",
+      "claim": "Forecast (analytical, naive extrapolation): if fixed-capability inference prices keep falling 4.7-13x per year (Epoch range for mature vs. average capability), the compute cost of AI analysis of a given text/audio corpus falls a further ~500x to ~29,000x between 2026 and 2030 and ~10^6x to ~10^10x by 2035 (sustaining such rates for nine years is itself implausible, which is the point); physical, legal and data-access constraints, not compute, become the binding cost of surveillance.",
+      "status": "forecast",
+      "value": null,
+      "unit": null,
+      "year": 2030,
+      "source_title": "Derived from Epoch AI 'The plunging price of thought' (via ECO-03/04)",
+      "source_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+      "source_type": "other",
+      "confidence": "low",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-40",
+      "claim": "Analytical inference (reliability base rate): expert long-range AI timing forecasts are unstable - the AI Impacts aggregate 50% HLMI date moved 13 years between surveys one year apart (2022 to 2023), and METR's own doubling-time estimate roughly halved (7 to ~3.6 months) within 20 months. Scenario work for 2030-2040 should treat point forecasts as low reliability and use ranges and leading indicators instead.",
+      "status": "analytical_inference",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "Derived from FOR-01, FOR-02, FOR-27",
+      "source_url": "https://arxiv.org/abs/2401.02843",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-41",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. Freedom on the Net 2026 ('Seismic Shifts on the Global Internet', coverage June 2025-May 2026) reported a 16th consecutive year of decline in global internet freedom. After funding losses, coverage was cut from 72 to 38 countries: 16 declined, 8 improved. Iran had the largest decline, with a ~88-day nationwide shutdown, the longest Freedom on the Net has recorded; 10 of 38 countries had proposed, passed or implemented age-assurance laws. Because the country sample changed, 2026 counts are not comparable with 2024-2025.",
+      "status": "corroborated",
+      "value": 16,
+      "unit": "consecutive years of decline",
+      "year": 2026,
+      "source_title": "Freedom on the Net 2026: Seismic Shifts on the Global Internet - Freedom House",
+      "source_url": "https://freedomhouse.org/report/freedom-net/2026/seismic-shifts-global-internet",
+      "source_type": "ngo_research",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-42",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. Four US states (Alabama, Louisiana, Oklahoma, Vermont, per IAB) enacted comprehensive consumer privacy laws in 2026. Totals differ by definition: FPF (Dec 2026) counts 23 states passing such laws 2018-2026 and treats Florida as an edge case; MultiState (Oct 2026) reports 24.",
+      "status": "corroborated",
+      "value": 23,
+      "unit": "US states with comprehensive privacy laws (FPF definition)",
+      "year": 2026,
+      "source_title": "Anatomy of a State Comprehensive Privacy Law 2026 - Future of Privacy Forum",
+      "source_url": "https://fpf.org/wp-content/uploads/2026/12/FPF-2026-Anatomy-of-a-State-Comprehensive-Privacy-Law-Report-R2.pdf",
+      "source_type": "ngo_research",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-43",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. Counterpoint Research: global smart-glasses shipments grew 210% year on year in 2024 (after +156% in 2023), driven by Ray-Ban Meta, with Meta holding over 60% share and the market passing 2 million units for the first time (one secondary write-up says 3 million); Counterpoint projected ~60% CAGR through 2029. Secondary coverage of Counterpoint reports market shipments +110% YoY in H1 2025.",
+      "status": "estimate",
+      "value": 210,
+      "unit": "% YoY shipment growth 2024",
+      "year": 2024,
+      "source_title": "Ray-Ban Meta smart glasses drive global smart glasses market surge in 2024 - Counterpoint Research",
+      "source_url": "https://www.counterpointresearch.com/insight/post-insight-research-notes-blogs-rayban-meta-smart-glasses-drive-global-smart-glasses-market-surge-in-2024-fuelling-momentum-in-2025-with-projected-60-cagr-through-2029",
+      "source_type": "industry",
+      "confidence": "medium",
+      "observe_or_infer": "observe"
+    },
+    {
+      "id": "FOR-44",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. IDC forecasts for smart glasses vary with scope and vintage: a June 2026 IDC analysis projects ~13.6 million units in 2026 rising to ~27.3 million by 2030 (18.9% CAGR), while a September 2025 IDC release projected 43.1 million units by 2029 for a broader category. IDC also reports Meta held 72.2% of the global XR market in 2025. Treat as indicative ranges, not point forecasts.",
+      "status": "forecast",
+      "value": 27.3,
+      "unit": "million smart-glasses units (2030, IDC June 2026)",
+      "year": 2030,
+      "source_title": "Smart glasses surge: the XR market is rewriting its own rules - IDC (June 2026)",
+      "source_url": "https://www.idc.com/resource-center/blog/smart-glasses-surge-the-xr-market-is-rewriting-its-own-rules/",
+      "source_type": "industry",
+      "confidence": "low",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-45",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. Freedom in the World 2026 (covering 2025) reported a 20th consecutive year of decline in global freedom, with 54 countries deteriorating and 35 improving (figures seen only in a search summary).",
+      "status": "corroborated",
+      "value": 20,
+      "unit": "consecutive years of decline (Freedom in the World)",
+      "year": 2026,
+      "source_title": "Freedom in the World 2026 - Freedom House (via search summary)",
+      "source_url": "https://freedomhouse.org/report/freedom-world",
+      "source_type": "ngo_research",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "FOR-46",
+      "claim": "Verified in remediation pass (Dec 2026) via WebSearch result snippets; primary host not fetchable from sandbox. METR's Time Horizon 1.1 update (29 Jan 2026) expanded its suite from 170 to 228 tasks; the full 2019-2025 doubling time stayed about 196 days (~6.4 months), but the post-2023 doubling time is 131 days under TH1.1 versus 165 days under TH1. Doubling-time estimates depend on task suite and time window, which matters when comparing FOR-01 (7 months) and FOR-02 (3.61 months).",
+      "status": "estimate",
+      "value": 131,
+      "unit": "days (post-2023 doubling time, TH1.1)",
+      "year": 2026,
+      "source_title": "Time Horizon 1.1 - METR",
+      "source_url": "https://metr.org/blog/2026-1-29-time-horizon-1-1",
+      "source_type": "ngo_research",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "countries_with_data_protection_laws",
+      "title": "Countries with national data privacy / protection laws over time",
+      "description": "Greenleaf global tables (national data privacy laws, incl. non-UN jurisdictions), UNCTAD Global Cyberlaw Tracker shares/counts (UN member states), and US states with comprehensive consumer privacy laws. Verified in the Dec 2026 remediation pass via search-result snippets (privacylaws.com, unctad.org not fetchable). Rows that could not be sourced in-session (US-state counts for 2018-2023) were deleted. Series use different definitions; do not mix on one axis without a note.",
+      "rows": [
+        {
+          "series": "Greenleaf: countries with data privacy laws",
+          "x": "2017",
+          "value": 120,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://papers.ssrn.com/abstract=2993035",
+          "note": "Greenleaf 2017 (5th ed. tables): 120 national laws; verified via search snippet"
+        },
+        {
+          "series": "Greenleaf: countries with data privacy laws",
+          "x": "2019",
+          "value": 132,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://papers.ssrn.com/abstract=3381593",
+          "note": "'Global Data Privacy Laws 2019: 132 National Laws'; verified via search snippet"
+        },
+        {
+          "series": "Greenleaf: countries with data privacy laws",
+          "x": "2021",
+          "value": 145,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://papers.ssrn.com/abstract_id=3836261",
+          "note": "7th ed. tables, Jan 2021; 145 also reported by MLex; verified via search snippet"
+        },
+        {
+          "series": "Greenleaf: countries with data privacy laws",
+          "x": "2022",
+          "value": 157,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://papers.ssrn.com/abstract=4137418",
+          "note": "'Now 157 Countries: Twelve Data Privacy Laws in 2021/22'; verified via search snippet"
+        },
+        {
+          "series": "Greenleaf: countries with data privacy laws",
+          "x": "2023",
+          "value": 162,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://www.privacylaws.com/reports-gateway/articles/int181/int181_2023/",
+          "note": "'Global data privacy laws 2023: 162 national laws and 20 Bills' (PL&B Feb 2023); verified via search snippet"
+        },
+        {
+          "series": "Greenleaf: countries with data privacy laws",
+          "x": "2025",
+          "value": 172,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://www.privacylaws.com/reports-gateway/articles/int194/int194dp2025/",
+          "note": "As at 15 March 2025; 12 new in 2023/24; verified via search snippet"
+        },
+        {
+          "series": "UNCTAD: share of countries with data protection legislation",
+          "x": "2019",
+          "value": 58,
+          "unit": "% of countries",
+          "status": "historical",
+          "source_url": "https://unctad.org/news/map-sheds-light-state-data-protection-around-globe",
+          "note": "UNCTAD 2019 map; +10% with drafts; via search snippet"
+        },
+        {
+          "series": "UNCTAD: share of countries with data protection legislation",
+          "x": "2020",
+          "value": 66,
+          "unit": "% of countries",
+          "status": "historical",
+          "source_url": "https://unctad.org/news/data-and-privacy-unprotected-one-third-countries-despite-progress",
+          "note": "UNCTAD April 2020 release; ~10% with drafts; via search snippet"
+        },
+        {
+          "series": "UNCTAD: share of countries with data protection legislation",
+          "x": "2021",
+          "value": 71,
+          "unit": "% of countries",
+          "status": "historical",
+          "source_url": "https://mlexmarketinsight.com/news-hub/editors-picks/area-of-expertise/data-privacy-and-security/once-a-global-rarity-data-protection-laws-becoming-ubiquitous-new-research-shows",
+          "note": "137 of 194; reported by MLex and World Bank blog (UNCTAD, 2021); not read on UNCTAD's own page"
+        },
+        {
+          "series": "UNCTAD: countries with data protection legislation (of 194)",
+          "x": "2021",
+          "value": 137,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://blogs.worldbank.org/en/digital-development/data-protection-in-development--where-are-we-headed--",
+          "note": "World Bank blog: 'UNCTAD reported in 2021 that 137 nations...'; corroborated, secondary"
+        },
+        {
+          "series": "US states with comprehensive consumer privacy law (cumulative)",
+          "x": "2024",
+          "value": 19,
+          "unit": "states",
+          "status": "historical",
+          "source_url": "https://fpf.org/wp-content/uploads/2024/11/REPORT-Anatomy-of-State-Comprehensive-Privacy-Law.pdf",
+          "note": "FPF Nov 2024: 19 states passed laws 2018-2024; via search snippet"
+        },
+        {
+          "series": "US states with comprehensive consumer privacy law (cumulative)",
+          "x": "2025",
+          "value": 19,
+          "unit": "states",
+          "status": "historical",
+          "source_url": "https://iapp.org/news/a/retrospective-2025-in-state-data-privacy-law",
+          "note": "No new comprehensive state law in 2025 (IAPP retrospective); via search snippet"
+        },
+        {
+          "series": "US states with comprehensive consumer privacy law (cumulative)",
+          "x": "2026",
+          "value": 23,
+          "unit": "states",
+          "status": "historical",
+          "source_url": "https://fpf.org/wp-content/uploads/2026/12/FPF-2026-Anatomy-of-a-State-Comprehensive-Privacy-Law-Report-R2.pdf",
+          "note": "FPF Dec 2026 count (Florida treated as edge case); MultiState reports 24; 2026 enactments AL, LA, OK, VT per IAB; corroborated via search snippet"
+        }
+      ]
+    },
+    {
+      "name": "freedom_on_the_net_trend",
+      "title": "Freedom on the Net: consecutive years of global decline and country counts",
+      "description": "Freedom House headline counters per edition (edition year = publication year; coverage runs June of prior year to May). Freedom House does not publish a single global average score. 2026 coverage was cut from 72 to 38 countries after funding losses, so 2026 country counts are not comparable with earlier years. Verified in the Dec 2026 remediation pass via search-result snippets (freedomhouse.org not fetchable).",
+      "rows": [
+        {
+          "series": "Consecutive years of global internet-freedom decline",
+          "x": "2023",
+          "value": 13,
+          "unit": "years",
+          "status": "historical",
+          "source_url": "https://freedomhouse.org/report/freedom-net/2023/repressive-power-artificial-intelligence",
+          "note": "FOTN 2023; confirmed via search snippet"
+        },
+        {
+          "series": "Consecutive years of global internet-freedom decline",
+          "x": "2024",
+          "value": 14,
+          "unit": "years",
+          "status": "historical",
+          "source_url": "https://freedomhouse.org/article/new-report-election-meddling-and-growing-assault-free-expression-online-led-14th",
+          "note": "FOTN 2024; confirmed via search snippet"
+        },
+        {
+          "series": "Consecutive years of global internet-freedom decline",
+          "x": "2025",
+          "value": 15,
+          "unit": "years",
+          "status": "historical",
+          "source_url": "https://freedomhouse.org/sites/default/files/2025-11/Freedom_on_the_Net_2025_Digital.pdf",
+          "note": "FOTN 2025; confirmed via search snippet"
+        },
+        {
+          "series": "Consecutive years of global internet-freedom decline",
+          "x": "2026",
+          "value": 16,
+          "unit": "years",
+          "status": "historical",
+          "source_url": "https://freedomhouse.org/report/freedom-net/2026/seismic-shifts-global-internet",
+          "note": "FOTN 2026 (published Oct 2026); corroborated via search snippets incl. Freedom House page/X post"
+        },
+        {
+          "series": "Countries assessed (FOTN)",
+          "x": "2023",
+          "value": 70,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://freedomhouse.org/report/freedom-net/2023/repressive-power-artificial-intelligence",
+          "note": "confirmed via search snippet"
+        },
+        {
+          "series": "Countries assessed (FOTN)",
+          "x": "2024",
+          "value": 72,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://freedomhouse.org/article/new-report-election-meddling-and-growing-assault-free-expression-online-led-14th",
+          "note": "confirmed via search snippet"
+        },
+        {
+          "series": "Countries assessed (FOTN)",
+          "x": "2025",
+          "value": 72,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://freedomhouse.org/sites/default/files/2025-11/Freedom_on_the_Net_2025_Digital.pdf",
+          "note": "confirmed via search snippet"
+        },
+        {
+          "series": "Countries assessed (FOTN)",
+          "x": "2026",
+          "value": 38,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://freedomhouse.org/report/freedom-net/2026/seismic-shifts-global-internet",
+          "note": "coverage cut after funding losses; corroborated"
+        },
+        {
+          "series": "Countries with net decline (FOTN)",
+          "x": "2023",
+          "value": 29,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://freedomhouse.org/report/freedom-net/2023/repressive-power-artificial-intelligence",
+          "note": "confirmed via search snippet"
+        },
+        {
+          "series": "Countries with net decline (FOTN)",
+          "x": "2024",
+          "value": 27,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://freedomhouse.org/article/new-report-election-meddling-and-growing-assault-free-expression-online-led-14th",
+          "note": "confirmed via search snippet"
+        },
+        {
+          "series": "Countries with net decline (FOTN)",
+          "x": "2025",
+          "value": 28,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://freedomhouse.org/sites/default/files/2025-11/Freedom_on_the_Net_2025_Digital.pdf",
+          "note": "main report 28; press release 27"
+        },
+        {
+          "series": "Countries with net decline (FOTN)",
+          "x": "2026",
+          "value": 16,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://freedomhouse.org/report/freedom-net/2026/seismic-shifts-global-internet",
+          "note": "of 38 assessed; not comparable; corroborated"
+        },
+        {
+          "series": "Countries with net improvement (FOTN)",
+          "x": "2023",
+          "value": 20,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://freedomhouse.org/report/freedom-net/2023/repressive-power-artificial-intelligence",
+          "note": "confirmed via search snippet"
+        },
+        {
+          "series": "Countries with net improvement (FOTN)",
+          "x": "2024",
+          "value": 18,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://freedomhouse.org/article/new-report-election-meddling-and-growing-assault-free-expression-online-led-14th",
+          "note": "confirmed via search snippet"
+        },
+        {
+          "series": "Countries with net improvement (FOTN)",
+          "x": "2025",
+          "value": 17,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://freedomhouse.org/sites/default/files/2025-11/Freedom_on_the_Net_2025_Digital.pdf",
+          "note": "confirmed via search snippet"
+        },
+        {
+          "series": "Countries with net improvement (FOTN)",
+          "x": "2026",
+          "value": 8,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://freedomhouse.org/report/freedom-net/2026/seismic-shifts-global-internet",
+          "note": "of 38 assessed; not comparable; corroborated"
+        },
+        {
+          "series": "Countries where generative AI used to distort information (FOTN)",
+          "x": "2023",
+          "value": 16,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://freedomhouse.org/report/freedom-net/2023/repressive-power-artificial-intelligence",
+          "note": "'at least 16'; confirmed via search snippet"
+        },
+        {
+          "series": "Countries whose laws require or reward ML-based content removal (FOTN)",
+          "x": "2023",
+          "value": 22,
+          "unit": "countries",
+          "status": "historical",
+          "source_url": "https://freedomhouse.org/report/freedom-net/2023/repressive-power-artificial-intelligence",
+          "note": "'require or reward' (not strictly 'require'); one Freedom House passage says at least 21"
+        }
+      ]
+    },
+    {
+      "name": "frontier_training_compute",
+      "title": "Training compute of selected frontier models and Epoch 2030 feasibility estimates",
+      "description": "Total training compute in FLOP; plot on log scale. Model values are Epoch AI database entries (GPT-4 and Gemini 1.0 Ultra low-precision estimates; Llama 3.1 405B high-precision, 6 x 405B params x 15.6T tokens). 2030 values are Epoch feasibility estimates, not predictions. Verified via search-result snippets (epoch.ai not fetchable). GPT-3 row deleted: not re-sourced in-session. Dataset stops at 2024 models; 2025-2026 frontier runs not sourced.",
+      "rows": [
+        {
+          "series": "Frontier training compute",
+          "x": "2023 GPT-4",
+          "value": 2.1e+25,
+          "unit": "FLOP",
+          "status": "estimate",
+          "source_url": "https://epoch.ai/data-insights/models-over-1e25-flop",
+          "note": "Epoch AI estimate (low precision, from hardware and duration); not disclosed by OpenAI"
+        },
+        {
+          "series": "Frontier training compute",
+          "x": "2023 Gemini 1.0 Ultra",
+          "value": 5e+25,
+          "unit": "FLOP",
+          "status": "estimate",
+          "source_url": "https://epoch.ai/data-insights/models-over-1e25-flop",
+          "note": "Epoch AI estimate (lower confidence; benchmark imputation + hardware)"
+        },
+        {
+          "series": "Frontier training compute",
+          "x": "2024 Llama 3.1 405B",
+          "value": 3.8e+25,
+          "unit": "FLOP",
+          "status": "historical",
+          "source_url": "https://epoch.ai/data-insights/models-over-1e25-flop",
+          "note": "Epoch AI high-precision (params x tokens); consistent with developer reporting"
+        },
+        {
+          "series": "Feasible frontier training run, power-constrained (Epoch)",
+          "x": "2030",
+          "value": 2e+29,
+          "unit": "FLOP",
+          "status": "forecast",
+          "source_url": "https://epoch.ai/blog/can-ai-scaling-continue-through-2030",
+          "note": "Feasibility estimate; power binds first"
+        },
+        {
+          "series": "Feasible training run, chip-manufacturing-constrained (Epoch)",
+          "x": "2030",
+          "value": 9e+29,
+          "unit": "FLOP",
+          "status": "forecast",
+          "source_url": "https://epoch.ai/blog/can-ai-scaling-continue-through-2030",
+          "note": "~100M H100-equivalents; range 1e29-5e30"
+        }
+      ]
+    },
+    {
+      "name": "annual_growth_rates_comparison",
+      "title": "Annualised growth multipliers: capability and cost curves vs governance curves",
+      "description": "Converts reported trend rates into a common 'x per year' multiplier for scenario modelling. Derived values are this workstream's arithmetic on the cited rates (e.g., 7-month doubling = 2^(12/7) = 3.28x/yr). All items verified (directly or via sibling workstreams) as of the Dec 2026 remediation pass.",
+      "rows": [
+        {
+          "series": "AI agent 50% time horizon (METR 2025, 7-mo doubling)",
+          "x": "capability",
+          "value": 3.28,
+          "unit": "x per year",
+          "status": "estimate",
+          "source_url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/",
+          "note": "derived 2^(12/7); via AGT-24"
+        },
+        {
+          "series": "AI agent 50% time horizon (METR Q4 2026, 3.61-mo doubling)",
+          "x": "capability",
+          "value": 10.0,
+          "unit": "x per year",
+          "status": "estimate",
+          "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "note": "derived 2^(12/3.61); CI 2.08-4.94 mo implies ~5.4x-54x/yr; via AGT-25"
+        },
+        {
+          "series": "Frontier training compute (Epoch, 4-5x)",
+          "x": "compute",
+          "value": 4.5,
+          "unit": "x per year",
+          "status": "estimate",
+          "source_url": "https://epoch.ai/blog/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+          "note": "Epoch 4-5x/yr (2024; frontier 5.3x, 90% CI 4.9-5.7); Epoch trends page Nov 2026 ~5x/yr since 2020; midpoint; via FOR-24"
+        },
+        {
+          "series": "Cost decline, fixed capability (Epoch 2026 avg)",
+          "x": "cost",
+          "value": 13,
+          "unit": "x per year",
+          "status": "estimate",
+          "source_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+          "note": "via ECO-03"
+        },
+        {
+          "series": "Cost decline, mature capability 2 yrs after SOTA (Epoch 2026)",
+          "x": "cost",
+          "value": 4.7,
+          "unit": "x per year",
+          "status": "estimate",
+          "source_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+          "note": "via ECO-04"
+        },
+        {
+          "series": "Algorithmic inference efficiency only (MIT FutureTech)",
+          "x": "cost",
+          "value": 3,
+          "unit": "x per year",
+          "status": "estimate",
+          "source_url": "https://arxiv.org/abs/2511.23455",
+          "note": "via ECO-08"
+        },
+        {
+          "series": "ML hardware cost decline (AI Index, -30%/yr)",
+          "x": "cost",
+          "value": 1.43,
+          "unit": "x per year",
+          "status": "estimate",
+          "source_url": "https://hai.stanford.edu/news/ai-index-2025-state-of-ai-in-10-charts",
+          "note": "derived 1/0.7; via ECO-07"
+        },
+        {
+          "series": "Countries using AI surveillance (AIGS 75->97, 2019-2022)",
+          "x": "diffusion",
+          "value": 1.09,
+          "unit": "x per year",
+          "status": "estimate",
+          "source_url": "https://data.mendeley.com/datasets/gjhf5y4xjp",
+          "note": "derived (97/75)^(1/3); via GOV-09/GOV-12"
+        },
+        {
+          "series": "Section 702 estimated targets (2013-2025)",
+          "x": "diffusion",
+          "value": 1.12,
+          "unit": "x per year",
+          "status": "estimate",
+          "source_url": "https://www.dni.gov/files/CLPT/documents/2026_ASTR_for_CY2025.pdf",
+          "note": "derived (349823/89138)^(1/12); via HIS-09"
+        },
+        {
+          "series": "Countries with data privacy laws (Greenleaf 120->172, 2017-2025)",
+          "x": "governance",
+          "value": 1.046,
+          "unit": "x per year",
+          "status": "estimate",
+          "source_url": "https://www.privacylaws.com/reports-gateway/articles/int194/int194dp2025/",
+          "note": "derived (172/120)^(1/8); via FOR-32 (verified)"
+        },
+        {
+          "series": "Annual GDPR fines (2024->2025)",
+          "x": "governance",
+          "value": 1.0,
+          "unit": "x per year",
+          "status": "estimate",
+          "source_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+          "note": "flat at ~EUR 1.2bn; via SOV-14"
+        }
+      ]
+    },
+    {
+      "name": "smart_glasses_units",
+      "title": "Camera-equipped smart glasses: company-reported units, capacity targets and analyst forecasts",
+      "description": "Mixed series - do not plot on one line. Company figures from EssilorLuxottica (via UploadVR); forecast from IDC (scope: smart glasses, June 2026 vintage). Verified via search-result snippets.",
+      "rows": [
+        {
+          "series": "Ray-Ban Meta cumulative units since Oct 2023 launch",
+          "x": "2025-02",
+          "value": 2000000,
+          "unit": "units",
+          "status": "historical",
+          "source_url": "https://www.uploadvr.com/ray-ban-meta-glasses-sold-2-units-production-to-be-vastly-increased/",
+          "note": "EssilorLuxottica Q4 2024 call"
+        },
+        {
+          "series": "Meta AI glasses (Ray-Ban + Oakley) sold in calendar year",
+          "x": "2025",
+          "value": 7000000,
+          "unit": "units",
+          "status": "historical",
+          "source_url": "https://www.uploadvr.com/meta-essilorluxottica-sold-7-million-smart-glasses-in-2025/",
+          "note": "EssilorLuxottica FY2025 results, 11 Feb 2026; 'more than 7 million'"
+        },
+        {
+          "series": "EssilorLuxottica annual production capacity target",
+          "x": "2026",
+          "value": 10000000,
+          "unit": "units per year",
+          "status": "forecast",
+          "source_url": "https://www.uploadvr.com/ray-ban-meta-glasses-sold-2-units-production-to-be-vastly-increased/",
+          "note": "Target by end-2026; Bloomberg (anonymous sources) reported talks of 20M+"
+        },
+        {
+          "series": "IDC smart-glasses shipment forecast",
+          "x": "2026",
+          "value": 13600000,
+          "unit": "units",
+          "status": "forecast",
+          "source_url": "https://www.idc.com/resource-center/blog/smart-glasses-surge-the-xr-market-is-rewriting-its-own-rules/",
+          "note": "IDC June 2026; scope-dependent; other IDC releases differ"
+        },
+        {
+          "series": "IDC smart-glasses shipment forecast",
+          "x": "2030",
+          "value": 27300000,
+          "unit": "units",
+          "status": "forecast",
+          "source_url": "https://www.idc.com/resource-center/blog/smart-glasses-surge-the-xr-market-is-rewriting-its-own-rules/",
+          "note": "IDC June 2026; 18.9% CAGR"
+        }
+      ]
+    }
+  ],
+  "contradictions": [
+    "Inference cost decline rates differ by an order of magnitude: Epoch 2025 (9-900x/yr, ~40x for GPQA), Epoch 2026 (~13x/yr average, 4.7x for mature capability), a16z (~10x/yr) and MIT FutureTech (~3x/yr algorithmic-only). The spread reflects what is held constant (benchmark, hardware, competition), not error; scenario models should carry a range.",
+    "METR's time-horizon doubling estimate shortened from ~7 months (March 2025) to ~3.61 months (Q4 2026, CI 2.08-4.94), and late horizon estimates have extremely wide CIs (e.g., 13-2,645 hours); METR itself says capabilities are getting harder to measure. Acceleration may be real or partly a benchmark artefact. METR's own TH1.1 update (Jan 2026) shows the post-2023 doubling time differs by suite (131 vs 165 days), so part of the shift is methodological [FOR-46].",
+    "Counts of countries with privacy laws differ by source and date: UNCTAD ~137 of 194 (~71%, a 2021 figure reported via secondary sources) vs Greenleaf 172 national laws (March 2025). Greenleaf includes non-UN-member jurisdictions and updates more often; UNCTAD's own releases moved 58% (2019) -> 66% (2020) -> ~71% (2021). Both are now verified via search snippets.",
+    "Legal diffusion (privacy laws in ~3/4 or more of countries; EU AI Act prohibitions in force) coexists with 16 consecutive years of declining internet freedom (Freedom House, 2011-2026 editions) and rising AI-surveillance adoption (AIGS 75->97 countries). Law count is a poor proxy for realised privacy.",
+    "Camera installed-base estimates conflict sharply (China 200M vs ~567-700M around 2019-2021), and Omdia's 2026 market growth forecast is driven by component price inflation rather than unit growth, so dollar market size overstates diffusion. The 'more than 1 billion cameras by 2021' figure is an IHS Markit 2019 projection, not a measured count.",
+    "Pew: concern about government data use rose (64%->71%) while the share reporting little/no control over company data fell (81%->73%, with a wording change). The fall in reported lack of control is not evidence of resignation; it may reflect wording or slightly higher perceived control.",
+    "Section 702 status is disputed: the December 2026 333-88 six-month extension (FOR-18) is unconfirmed and conflicts with a report of H.R. 11245 as an extension to 31 Dec 2029; the April 2026 House renewal passed the House and died in the Senate.",
+    "Smart-glasses volumes conflict across trackers: Counterpoint says the 2024 market passed 2 million units (one write-up says 3 million), EssilorLuxottica alone reported 7 million+ Meta glasses sold in 2025, and IDC figures range from ~13.6M (2026, June 2026 vintage) to 43.1M (2029, broader scope, Sept 2025 vintage). Definitions (display vs display-less, XR scope) drive the gaps.",
+    "Freedom on the Net 2026 covered only 38 countries (down from 72), so its 16-declined / 8-improved split cannot be compared with earlier editions; the 'consecutive years of decline' counter is the only continuous series."
+  ],
+  "limitations": [
+    "Remediation pass (18 Dec 2026): 25 WebSearch calls were used to verify FOR-24..FOR-37 and the three formerly UNVERIFIED datasets. WebFetch to freedomhouse.org, unctad.org and privacylaws.com failed DNS resolution, so verification relies on search-result snippets and secondary reports; these are labelled in each claim.",
+    "Claims FOR-01 to FOR-23 are cross-referenced from sibling workstreams (01, 03, 04, 05, 06, 07) and were not independently re-fetched here, except that verifier corrections were applied (FOR-03, 06, 07, 13, 16, 18, 19, 22, 23, 38).",
+    "UNCTAD's 137/194 figure was found only in secondary sources (World Bank blog, MLex); UNCTAD's own page loads data dynamically and could not be read.",
+    "Clipper abandonment (1996) and US export-control relaxation (Jan 2000) dates were not confirmed in-session and were removed from FOR-35.",
+    "The 86% (misinformation) figure from the AI Impacts survey could not be confirmed and was removed; 73% (authoritarian control) and 79% (public-opinion manipulation) were confirmed via snippets.",
+    "Freedom on the Net 2026, Freedom in the World 2026, FPF/MultiState 2026 state counts, IDC 2026 forecasts and METR's Q4 2026 figures are post-June-2026 items seen only in search snippets or secondary coverage; labelled corroborated/forecast accordingly.",
+    "No Metaculus or other forecasting-platform data were gathered.",
+    "Freedom House does not publish a single global average internet-freedom score, so the 'global score trend' is represented by the consecutive-years-of-decline counter.",
+    "The training-compute dataset stops at 2024 models; 2025-2026 frontier runs were not sourced."
+  ],
+  "unresolved": [
+    "Freedom on the Net 2025 and 2026 AI-specific findings in detail (e.g., the 2025 'Perils and Promises of AI Sovereignty' section) - only summaries were seen.",
+    "UNCTAD's current (2025-2026) tracker count read directly from the source.",
+    "EssilorLuxottica 2026 unit volumes (no unit figures disclosed in H1 2026) and whether Meta launched face recognition ('Name Tag') on glasses.",
+    "Whether the EU AI Act high-risk obligations were delayed (Digital Omnibus proposal) and the final outcome of the EU CSAM ('chat control') regulation.",
+    "Whether METR's accelerated doubling time persists on new benchmarks after its suite saturates (~2027).",
+    "Actual December 2026 status of Section 702 legislation (333-88 six-month extension vs H.R. 11245 to 2029).",
+    "Metaculus/aggregated forecaster probabilities on AI-enabled surveillance, comprehensive US federal privacy law, and E2EE mandates.",
+    "Updated (post-2022) AIGS-style count of countries using AI surveillance and of Chinese vs US vendor footprints."
+  ]
+}

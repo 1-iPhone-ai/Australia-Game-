@@ -1,0 +1,328 @@
+{
+  "meta": {
+    "source_md": "S1-economics.md",
+    "prepared": "2026-12-18",
+    "cost_note": "human_cost_usd and ai_cost_usd are central point estimates in USD per unit; ranges in ratio_range and in the md table. null = no comparable figure. Ratio = human/AI.",
+    "score_rubric": "-2 strong well-evidenced deterioration; -1 moderate or partly offset deterioration; 0 no clear net effect; +1 moderate improvement; +2 strong well-evidenced improvement. Net effect of AI (end-2026) on the actor's position along the dimension. Analyst judgement (analytical_inference), not measurement.",
+    "post_review": "Revised 2026-12-18 per review/R3-adjudication.md: row 0 range, row 7 and 9 labels, governments Value Retention +2, criminals harmonised, Capture Gap downgraded (net gap undetermined), Amdahl bound added.",
+    "criminals": "Not scored numerically: unknown; mechanism strongly positive; evidence censored."
+  },
+  "cost_ladder": [
+    {
+      "task": "Pre-AI anchor: location tracking per target-hour (physical pursuit vs carrier tracking, 2014 USD)",
+      "human_cost_usd": 275,
+      "ai_cost_usd": null,
+      "unit": "target-hour",
+      "ratio": null,
+      "ratio_range": "~60x-6,900x (250/4.17 = 60; 275/0.04 = 6,875; pursuit vs carrier tracking; not AI). Corrected post-review from ~66x.",
+      "status": "historical estimate",
+      "claim_ids": [
+        "ECO-23",
+        "ECO-25"
+      ]
+    },
+    {
+      "task": "Transcribe 1 hour of speech",
+      "human_cost_usd": 119.4,
+      "ai_cost_usd": 0.36,
+      "unit": "audio hour",
+      "ratio": 332,
+      "ratio_range": "67x-719x",
+      "status": "demonstrated (verified list prices); observation",
+      "claim_ids": [
+        "ECO-15",
+        "ECO-16",
+        "ECO-18",
+        "ECO-19",
+        "ECO-20",
+        "ECO-21",
+        "ECO-44"
+      ]
+    },
+    {
+      "task": "Analyse a 1-hour transcript into a profile",
+      "human_cost_usd": 55.73,
+      "ai_cost_usd": 0.035,
+      "unit": "transcript hour",
+      "ratio": 1592,
+      "ratio_range": "~400x-37,500x",
+      "status": "estimate (verified unit prices; task-size and analyst-hour assumptions unsourced)",
+      "claim_ids": [
+        "ECO-45",
+        "ECO-11",
+        "ECO-12",
+        "ECO-22"
+      ]
+    },
+    {
+      "task": "Review 1 hour of video (observation layer)",
+      "human_cost_usd": 55.73,
+      "ai_cost_usd": 0.39,
+      "unit": "video hour",
+      "ratio": 143,
+      "ratio_range": "~7x (GPT-6.3 Astra input, derived 8.32) - 293x (Gemini Flash low-res 0.19); Rekognition ~6 gives ~9x",
+      "status": "estimate; identification adds error",
+      "claim_ids": [
+        "ECO-22",
+        "ECO-41",
+        "ECO-42",
+        "MMA-02"
+      ]
+    },
+    {
+      "task": "Infer attributes from 1,000 social posts",
+      "human_cost_usd": 37.15,
+      "ai_cost_usd": 0.0825,
+      "unit": "profile (1,000 posts)",
+      "ratio": 450,
+      "ratio_range": "~360x-6,400x",
+      "status": "estimate (inference task)",
+      "claim_ids": [
+        "ECO-46"
+      ]
+    },
+    {
+      "task": "Attribute inference from real Reddit profiles (measured, Staab et al.)",
+      "human_cost_usd": null,
+      "ai_cost_usd": null,
+      "unit": "profile",
+      "ratio": 100,
+      "ratio_range": "100x cost, 240x time",
+      "status": "demonstrated (peer-reviewed, ICLR 2024)",
+      "claim_ids": [
+        "ECO-27",
+        "ECO-28"
+      ]
+    },
+    {
+      "task": "Agentic profile of a pseudonymous user (AutoProfiler)",
+      "human_cost_usd": 30,
+      "ai_cost_usd": 0.59,
+      "unit": "profile",
+      "ratio": 51,
+      "ratio_range": "~50x cost, ~120x time",
+      "status": "demonstrated in paper; ledger unverifiable",
+      "claim_ids": [
+        "AGT-06",
+        "ECO-29"
+      ]
+    },
+    {
+      "task": "Deanonymise a pseudonymous account (Lermen et al.)",
+      "human_cost_usd": 125,
+      "ai_cost_usd": 2.5,
+      "unit": "target profile",
+      "ratio": 50,
+      "ratio_range": "12.5x-200x (human 50-200 assumed; AI 1-4)",
+      "status": "accepted paper (USENIX Sec 26), snippet-verified AI cost; closed-world pools; human baseline assumed",
+      "claim_ids": [
+        "ECO-30",
+        "AGT-10",
+        "AGT-07"
+      ]
+    },
+    {
+      "task": "Link an interview transcript to a named scientist",
+      "human_cost_usd": null,
+      "ai_cost_usd": 0.5,
+      "unit": "attempt (upper bound; 25% success)",
+      "ratio": null,
+      "ratio_range": "no human comparator",
+      "status": "demonstrated (single study)",
+      "claim_ids": [
+        "AGT-11"
+      ]
+    },
+    {
+      "task": "Investigator-grade case vs professional private investigators",
+      "human_cost_usd": 284,
+      "ai_cost_usd": 16,
+      "unit": "case",
+      "ratio": 17.75,
+      "ratio_range": "17.9x on unrounded means (95% CI 13.6-24.5)",
+      "status": "preprint demo (snippet-verified, unreplicated; n=3 investigators, 7 volunteers)",
+      "claim_ids": [
+        "AGT-16",
+        "PET-34"
+      ]
+    },
+    {
+      "task": "Full agent-written dossier (~12,800 words, 12 photos)",
+      "human_cost_usd": 1114.5,
+      "ai_cost_usd": 100,
+      "unit": "dossier",
+      "ratio": 11.1,
+      "ratio_range": "human = 30 h median volunteer estimate x 37.15",
+      "status": "AI cost demonstrated; human baseline is estimate",
+      "claim_ids": [
+        "AGT-17",
+        "ECO-22"
+      ]
+    },
+    {
+      "task": "Reassemble shredded documents",
+      "human_cost_usd": null,
+      "ai_cost_usd": null,
+      "unit": "document set",
+      "ratio": null,
+      "ratio_range": "not like-for-like (DARPA 2011 ~600 person-hours for 5 puzzles vs ~20 min model + 1.5 h manual for 4 P-4 docs)",
+      "status": "demo; ledger unverifiable",
+      "claim_ids": [
+        "MMA-12",
+        "MMA-13"
+      ]
+    },
+    {
+      "task": "Lip-reading / covered-hand PIN inference",
+      "human_cost_usd": null,
+      "ai_cost_usd": null,
+      "unit": "n/a",
+      "ratio": null,
+      "ratio_range": "capability substitution, not cost: human lip-reader WER 86-93%; Astra alone 8.2% words correct, pipeline 71.7%; PIN model 30% vs human 7.92% within 3 tries",
+      "status": "demo (lip-reading, contested); demonstrated (PIN, USENIX 2022)",
+      "claim_ids": [
+        "MMA-05",
+        "MMA-06",
+        "MMA-15",
+        "MMA-21",
+        "MMA-40"
+      ]
+    },
+    {
+      "task": "Transcribe and summarise 1 h/day of speech for 1 million people for one year",
+      "human_cost_usd": 63875000000,
+      "ai_cost_usd": 135050000,
+      "unit": "population-year (1m people)",
+      "ratio": 473,
+      "ratio_range": "AI 0.37/h x 1e6 x 365; human 175/h x 1e6 x 365; marginal analysis cost only",
+      "status": "theoretical (worked inference at list prices)",
+      "claim_ids": [
+        "ECO-15",
+        "ECO-45"
+      ]
+    }
+  ],
+  "framework": [
+    {
+      "dimension": "Value Creation",
+      "individuals_score": 1,
+      "corporations_score": 2,
+      "governments_score": 1,
+      "rationale": "Individuals gain measured task productivity (+14-15% support, -40% writing time) but as employer-side output. Firms gain the most because AI raises the inferential yield of data already held, against a growing ad base. Governments gain investigative throughput (962 LFR arrests in 12 months) offset by documented wrongful-arrest error costs. Criminals: unknown; mechanism strongly positive; evidence censored (harmonised with S2 post-review). Productivity and surveillance channels interact (call-centre gains vs EU workplace emotion-recognition ban; inference-based insurance pricing).",
+      "claim_ids": [
+        "SOV-22",
+        "SOV-23",
+        "SOV-25",
+        "SOV-28",
+        "SOV-09",
+        "ECO-27",
+        "COR-31",
+        "COR-32",
+        "COR-28",
+        "GOV-33",
+        "GOV-35",
+        "GOV-31",
+        "GOV-37",
+        "AGT-18",
+        "AGT-11",
+        "AGT-31",
+        "REG-15",
+        "COR-37",
+        "COR-41"
+      ]
+    },
+    {
+      "dimension": "Value Capture",
+      "individuals_score": -1,
+      "corporations_score": 2,
+      "governments_score": 1,
+      "rationale": "Direct monetary flows go to platforms (Google ~$294.7bn, Meta ~$196bn ad revenue 2025), brokers and surveillance vendors. Individuals' direct share stays near zero while AI raises value extracted per datum, so their relative position worsens (-1, not -2, because the pre-AI baseline was already ~0). Governments capture capability, not revenue, and pay vendors for it.",
+      "claim_ids": [
+        "ECO-35",
+        "ECO-36",
+        "GOV-16",
+        "GOV-19",
+        "GOV-20",
+        "ECO-40",
+        "SOV-14",
+        "GAP-45"
+      ]
+    },
+    {
+      "dimension": "Value Retention",
+      "individuals_score": -2,
+      "corporations_score": 1,
+      "governments_score": 2,
+      "rationale": "AI makes old archives newly valuable via retrospective re-analysis (Clearview image store ~1.8x/yr). Deletion tools (DROP, 550k+ sign-ups, ~1.4-1.5% of Californians) act on records, not inferences. Firms' retention costs rise (HDD +46%, deletion penalties); governments retain through long authorities and procurement, with some court limits. Post-review (R3): governments raised from +1 to +2. Constraint arrived only ex post (IRS-ICE injunction after disclosures), the Section 702 lapse had no operational effect, 287(g) police match against 250M+ records with 15-year retention, and the IC buys commercial data without knowing its holdings.",
+      "claim_ids": [
+        "HIS-45",
+        "HIS-27",
+        "GOV-17",
+        "COR-20",
+        "FOR-16",
+        "COR-21",
+        "COR-42",
+        "ECO-33",
+        "ECO-32",
+        "COR-16",
+        "HIS-02",
+        "GOV-23",
+        "GOV-24",
+        "GOV-03",
+        "HIS-10",
+        "GOV-07",
+        "COR-23"
+      ]
+    },
+    {
+      "dimension": "Ownership",
+      "individuals_score": -1,
+      "corporations_score": 1,
+      "governments_score": 0,
+      "rationale": "Infrastructure is concentrated (3 firms hold 63% of cloud spend) but the model layer is commoditising via open-weight models, capping corporate gains. Individuals have weak formal ownership; on-device models offer a partial path. Governments increasingly rent capability from vendors through procurement.",
+      "claim_ids": [
+        "HIS-35",
+        "ECO-13",
+        "REG-39",
+        "PET-36",
+        "PET-37",
+        "GAP-46",
+        "GOV-38"
+      ]
+    },
+    {
+      "dimension": "Scalability",
+      "individuals_score": -2,
+      "corporations_score": 2,
+      "governments_score": 2,
+      "rationale": "Marginal cost per extra target is $1-4 (deanonymisation) to ~$100 (dossier); population-scale content analysis is ~473x cheaper than human labour. Deployed scale: 109,577 Flock nodes; vendor-claimed 8bn posts/day. Individual defences (2FA, passwords, E2EE) do not scale against inference from public traces.",
+      "claim_ids": [
+        "ECO-30",
+        "AGT-17",
+        "GOV-19",
+        "GOV-27",
+        "ECO-40",
+        "HIS-41",
+        "PET-34"
+      ]
+    },
+    {
+      "dimension": "Time Sovereignty",
+      "individuals_score": -1,
+      "corporations_score": 1,
+      "governments_score": 2,
+      "rationale": "Surveillers gain speed (30 s vs 1 h per profile; 240x less time; real-time field facial recognition used ~100,000 times). Individuals face an unchanged ~201 h/yr consent-reading burden ($781bn/yr opportunity cost, 2008); AI privacy agents are unevaluated. Partly offset by AI work-time savings for individuals.",
+      "claim_ids": [
+        "AGT-06",
+        "ECO-28",
+        "ECO-30",
+        "GOV-22",
+        "SOV-19",
+        "SOV-18",
+        "SOV-32",
+        "SOV-25"
+      ]
+    }
+  ],
+  "capture_gap_assessment": "Monetary capture ratio R/M is small (<2% on every observable proxy) and probably falling; fines are enforcement intensity, not R. Net gap including consumer surplus is undetermined."
+}

@@ -1,0 +1,604 @@
+{
+  "workstream": "Corporate Surveillance",
+  "prefix": "COR",
+  "verdicts": [
+    {
+      "claim_id": "COR-01",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.govinfo.gov/content/pkg/FR-2025-05-15/html/2025-08644.htm",
+      "note": "Independent search confirms the notice (FR Vol. 90 No. 93, 15 May 2025). It withdraws 'Protecting Americans From Harmful Data Broker Practices (Regulation V)', which was published 13 Dec 2024. Orrick, ICBA, American Banker and Holland & Knight report the same thing. Note: govinfo.gov could not be fetched (host blocked), so the primary text was not read."
+    },
+    {
+      "claim_id": "COR-02",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.hklaw.com/en/insights/publications/2025/05/cfpb-continues-efforts-to-rescind-multiple-biden-era-rules",
+      "note": "Holland & Knight and search summaries confirm two points: the rule was 'not aligned with the Bureau's current interpretation of the FCRA', and a commenter's plain-text / statutory-authority objection was cited. The search summary could not confirm the exact quote 'not necessary or appropriate at this time' (ICBA paraphrases it), and the primary text was not read. Treat the quote as likely but not proven verbatim. The notice also leaves a future rule open."
+    },
+    {
+      "claim_id": "COR-03",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://epic.org/?p=41848",
+      "note": "Search returned both the Consumer Reports Advocacy press release and the EPIC press release condemning the withdrawal. Low-stakes; spot-checked by search listing only."
+    },
+    {
+      "claim_id": "COR-04",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://cyberscoop.com/many-data-brokers-arent-registering-across-state-lines-privacy-groups-say/",
+      "note": "The ~750 unique-entity figure could not be re-sourced independently: the search budget was exhausted and privacyrights.org/eff.org could not be fetched. The 'estimate' label is reasonable, but the number is a deduplicated count, not a model estimate. Confidence medium-low until the PRC report is read."
+    },
+    {
+      "claim_id": "COR-05",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.eff.org/files/2025/06/24/2025-06-24_-_vermont_data_broker_letter.pdf",
+      "note": "Not independently re-sourced; the primary PDF was not reachable. The figure includes expired registrations, so it is not comparable with current-only counts in other states."
+    },
+    {
+      "claim_id": "COR-06",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://privacyrights.org/sites/default/files/2025-06/2025-06-24%20-%20Texas%20Data%20Broker%20Letter.pdf",
+      "note": "Not independently re-sourced; the primary PDF was not reachable."
+    },
+    {
+      "claim_id": "COR-07",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://cyberscoop.com/many-data-brokers-arent-registering-across-state-lines-privacy-groups-say/",
+      "note": "Not independently re-sourced. It rests on a single journalism secondary source."
+    },
+    {
+      "claim_id": "COR-08",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://iapp.org/news/a/calprivacy-unpacks-drop-updates-on-consumer-participation-upcoming-enforcement",
+      "note": "The discrepancy is real as described. Independent evidence favours 459: IAPP reports California's registry rose 'from 459 entities in June 2025 to more than 575 in February 2026'. The report should use 459 as the mid-2025 CPPA count and treat 522 as an unexplained PRC figure (possibly including lapsed or duplicate entries). The 'disputed' label is acceptable. The headline value of 522 should not be charted as if it were authoritative."
+    },
+    {
+      "claim_id": "COR-09",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://privacyrights.org/sites/default/files/2025-06/2025-06-24%20-%20Texas%20Data%20Broker%20Letter.pdf",
+      "note": "Not independently re-sourced. The caveat about exemptions is appropriate."
+    },
+    {
+      "claim_id": "COR-10",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.eff.org/files/2025/06/24/2025-06-24_-_vermont_data_broker_letter.pdf",
+      "note": "Not independently re-sourced."
+    },
+    {
+      "claim_id": "COR-11",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://privacy.ca.gov/2026/06/privacy-momentum-builds-300000-californians-sign-up-for-drop-as-registered-data-brokers-hit-a-record-high/",
+      "note": "Independent search confirms CalPrivacy's 2 June 2026 release: 581 registered data brokers, 'the highest number of registrants since the registry was established in 2020'."
+    },
+    {
+      "claim_id": "COR-12",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://privacy.ca.gov/2026/10/drop-faq-blog/",
+      "note": "The divergence is real. Two of the four numbers are weak: 603 and 625 come from low-quality third-party aggregator sites (databrokerfiles.com, talika.ai) and should not be in a headline chart. Additional official datum: a CalPrivacy rulemaking notice dated 13 Nov 2026 reports 680 data brokers with active DROP accounts as of 1 Nov 2026. Registry counts and DROP-account counts are different measures; the report should say so rather than calling them contradictory. 'Over 650' could not be seen in the FAQ snippet retrieved."
+    },
+    {
+      "claim_id": "COR-13",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "estimate",
+      "evidence_url": "https://talika.ai/signal/which-data-brokers-sell-to-ai-2026",
+      "note": "Single unvetted third-party source; method unknown. The registry did add a disclosure field on sharing with generative-AI developers (SB 361, 2025), so the claim is plausible. But '32 of 603' rests on one non-authoritative site. Keep as estimate, low confidence. Do not feature in key findings without checking the CPPA registry file directly. The dossier's key finding 4 overstates it as a 'measurable direct pipeline'."
+    },
+    {
+      "claim_id": "COR-14",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://cppa.ca.gov/data_brokers",
+      "note": "Confirmed by multiple results (CalPrivacy, CDT, Senator Becker's office release of 9 Jan 2026, DeleteMe): DROP opened 1 Jan 2026 under SB 362 (Delete Act, 2023)."
+    },
+    {
+      "claim_id": "COR-15",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://privacy.ca.gov/drop-for-data-brokers/process-drop-requests/",
+      "note": "Confirmed: starting 1 Aug 2026, brokers must access DROP at least once every 45 calendar days. The dossier separately mentions a 30-day cycle from 2027 under AB 883; that remains unverified."
+    },
+    {
+      "claim_id": "COR-16",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.beneschlaw.com/insight/the-era-of-centralized-deletion-is-here-understanding-calprivacys-drop-platform-before-2026/pdf/",
+      "note": "The $200 per deletion request per day matches the Delete Act text (Civ. Code 1798.99.82) as amended by SB 362, and Benesch/Troutman. The dossier cites an industry blog (Clym); cite the statute or CalPrivacy instead."
+    },
+    {
+      "claim_id": "COR-17",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "estimate",
+      "evidence_url": "https://ppc.land/californias-drop-platform-hits-242-000-sign-ups-in-its-first-8-weeks/",
+      "note": "No independent source for '225,000 in less than six weeks' was found. Official adjacent counts: >155,000 by 20 Jan 2026 (HKS Carr-Ryan commentary), >176,000 by 26 Jan (CalPrivacy newsletter), >242,000 at about 8 weeks (27 Feb 2026 board meeting, per PPC Land/IAPP). 225k by mid-Feb is consistent with that trajectory but unconfirmed. Downgrade from confirmed_fact; better to use the board-reported 242,000 at the end of Feb 2026."
+    },
+    {
+      "claim_id": "COR-18",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://privacy.ca.gov/2026/06/privacy-momentum-builds-300000-californians-sign-up-for-drop-as-registered-data-brokers-hit-a-record-high/",
+      "note": "The 300,000+ figure is confirmed by the June 2026 CalPrivacy release headline; the body text was not retrieved."
+    },
+    {
+      "claim_id": "COR-19",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.troutman.com/insights/understanding-the-california-delete-act-key-insights-and-implications/",
+      "note": "Confirmed: CalPrivacy reported more than 500,000 registrants as of 25 Aug 2026 (Troutman, Privacy Daily, KQED, Action News Now)."
+    },
+    {
+      "claim_id": "COR-20",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://privacy.ca.gov/2026/10/drop-faq-blog/",
+      "note": "Search surfaced the FAQ text: 'Over 550,000 Californians have signed up for DROP as of the beginning of October 2026.' Later figures exist: a CalMatters/Markup-based report of 17 Dec 2026 cites more than 600,000 sign-ups, and should be added."
+    },
+    {
+      "claim_id": "COR-21",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://privacy.ca.gov/2026/10/drop-faq-blog/",
+      "note": "Search surfaced the FAQ text verbatim: '99% of consumers had their information deleted by at least 1 data broker; 70% ... by 100+ data brokers' in the first three months of processing. Keep the 'agency self-reported, unaudited' caveat. 'Deleted' includes broker-reported matches. A Dec 2026 CalMatters/The Markup investigation found dozens of brokers failed to honour deletion requests on time, which undercuts reading these figures as compliance. Better status: agency-reported statistic rather than independent confirmed fact."
+    },
+    {
+      "claim_id": "COR-22",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.kqed.org/news/12069507/sick-of-scam-calls-and-texts-you-can-now-request-to-remove-your-details-from-data-brokers",
+      "note": "Coverage of the August announcement quotes: 'According to CalPrivacy, 654 data brokers are now part of the system.' Note that 680 brokers had active DROP accounts by 1 Nov 2026."
+    },
+    {
+      "claim_id": "COR-23",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "estimate",
+      "evidence_url": "https://privacy.ca.gov/2026/08/half-a-million-californians-have-signed-up-for-drop-to-delete-their-personal-information-from-data-brokers/",
+      "note": "Could not be re-checked: the search budget was exhausted and privacy.ca.gov is blocked from fetch. The 99.9% and ~25% figures look internally odd, and the dossier itself rates them low confidence. A 'confirmed_fact' label with low confidence is self-contradictory: downgrade to estimate/agency-reported until the release is read."
+    },
+    {
+      "claim_id": "COR-24",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://privacy.ca.gov/2026/12/calprivacy-continues-trend-of-strong-enforcement-against-data-brokers/",
+      "note": "Not re-checked: budget exhausted. Plausible given the enforcement advisories and fines found in search (e.g., Sept 2026 advisory on incorrect registry information; reported fines on WINR Data, Clarivate, Decision Resources). The dossier gives no fine amounts or action counts, so it has little evidential value as written. Should be paired with the 17 Dec 2026 CalMatters/Markup finding of DROP non-compliance."
+    },
+    {
+      "claim_id": "COR-25",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.iccl.ie/RTB",
+      "note": "Matches ICCL's May 2022 report 'The Biggest Data Breach' (US 747 exposures/person/day; Europe 376). Checked from known report content, not a fresh fetch. The 'estimate' label is correct. The data is 2022 vintage, derived from industry-supplied data, and should not be presented as current."
+    },
+    {
+      "claim_id": "COR-26",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.iccl.ie/RTB",
+      "note": "Consistent with ICCL's annual totals: US ~107 trillion/yr, about 293-294 bn/day; Europe ~71.7 trillion/yr, about 196-197 bn/day; combined 178 trillion/yr. Checked from known report figures and arithmetic, not a fresh fetch."
+    },
+    {
+      "claim_id": "COR-27",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.theregister.com/2022/05/18/advertisers_broadcast_pii_more_than/",
+      "note": "Low-stakes framing claim, not re-checked (theregister.com not fetched, budget exhausted). That the 'breach' label is contested is uncontroversial; IAB Tech Lab and others dispute it. The specific attribution of the argument to The Register is unconfirmed."
+    },
+    {
+      "claim_id": "COR-28",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.iab.com/news/digital-ad-revenue-climbs-to-nearly-300b-as-iab-celebrates-30-year-anniversary/",
+      "note": "Not independently re-sourced: budget exhausted. Internally consistent: $258.6bn x 1.139 = $294.5bn. Plausible; keep as industry-reported (IAB/PwC), not confirmed_fact."
+    },
+    {
+      "claim_id": "COR-29",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.mediapost.com/publications/article/414357/iab-ad-revenue-reaches-2946b-in-2025.html",
+      "note": "Not re-sourced. Arithmetically consistent: 162.4 - 27.6 = 134.8, and 27.6/134.8 = 20.5%. Note that 'programmatic' in IAB reports overlaps display, video and social, and is not equivalent to open-exchange RTB. The dossier's gloss 'the channel RTB serves' overstates the link."
+    },
+    {
+      "claim_id": "COR-30",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.mediapost.com/publications/article/414357/iab-ad-revenue-reaches-2946b-in-2025.html",
+      "note": "Not re-sourced. Consistent with IAB's FY2024 social figure of about $88.8bn: 117.7 - 88.8 = 28.9, about +32.5%. The dossier's own contradiction note matters here. Digital video at $78.0bn against an FY2024 base of about $62.1bn implies about +25.6%, so the claimed +32.6% for video is probably a summarisation error, and the social figure is the more likely correct one."
+    },
+    {
+      "claim_id": "COR-31",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.iab.com/news/digital-ad-revenue-2024/",
+      "note": "Matches the IAB/PwC FY2024 report (April 2025): $258.6bn, +14.9%. Checked from known report content."
+    },
+    {
+      "claim_id": "COR-32",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://iab.com/wp-content/uploads/2022/04/IAB_Internet_Advertising_Revenue_Report_Full_Year_2021.pdf",
+      "note": "Matches IAB FY2019 ($124.6bn). The ratio 294.6/124.6 = 2.36x, which rounds to ~2.4x. These are nominal dollars, not inflation-adjusted; say so."
+    },
+    {
+      "claim_id": "COR-33",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.ftc.gov/news-events/news/press-releases/2026/05/ftc-ban-kochava-subsidiary-selling-sensitive-location-data-settle-charges-they-sold-location-data",
+      "note": "Not re-checked: budget exhausted, and this is after my reliable knowledge. The URL slug and the Proskauer/White & Case follow-ups cited in the dossier make it plausible. The 'confirmed_fact' label rests on the dossier's snippet only. Also check whether the order binds Kochava itself or mainly its subsidiary CDS; the URL slug says 'Kochava subsidiary'."
+    },
+    {
+      "claim_id": "COR-34",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.whitecase.com/insight-alert/ftc-settles-data-broker-kochava-over-sale-sensitive-location-data-key-takeaways",
+      "note": "Consistent with the record. Judge Winmill (D. Idaho) granted Kochava's motion to dismiss on 4 May 2023 with leave to amend, finding the FTC had not adequately alleged substantial consumer injury. The FTC amended in June 2023, and the motion to dismiss the amended complaint was denied in Feb 2024. Checked from known case history."
+    },
+    {
+      "claim_id": "COR-35",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.proskauer.com/blog/ftc-remains-on-the-location-data-beat-agency-settles-long-running-kochava-enforcement-even-as-state-regulation-has-already-changed-the-landscape",
+      "note": "The 2024 template is confirmed: X-Mode/Outlogic (Jan 2024), InMarket (Jan 2024), and Gravy Analytics/Venntel and Mobilewalla (proposed Dec 2024, finalised Jan 2025). The comparison with Kochava's 'longer term' was not independently checked."
+    },
+    {
+      "claim_id": "COR-36",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://techcrunch.com/2026/01/14/the-ftcs-data-sharing-order-against-gm-is-finally-settled/",
+      "note": "The terms match the January 2025 proposed order: a 5-year ban on disclosing geolocation/driver-behaviour data to consumer reporting agencies, a 20-year order, and affirmative express consent. Finalisation on 14 Jan 2026 is consistent with the TechCrunch URL date. The 2-0 vote was not independently confirmed."
+    },
+    {
+      "claim_id": "COR-37",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://techcrunch.com/2026/01/14/the-ftcs-data-sharing-order-against-gm-is-finally-settled/",
+      "note": "Well established (NYT reporting from March 2024 onward; FTC complaint): data went to LexisNexis Risk Solutions and Verisk, and GM ended Smart Driver and the broker relationships in April 2024. Checked from known record."
+    },
+    {
+      "claim_id": "COR-38",
+      "verdict": "corrected",
+      "corrected_claim": "Texas sued GM in August 2024 alleging it collected and sold driving data to insurers. The petition and coverage give figures at different scopes: about 1.5-1.8 million Texans or Texas 'driving scores', and about 14-16 million vehicles or customers nationwide. These are allegations, not adjudicated findings.",
+      "corrected_value": null,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://amp.insurancejournal.com/news/southcentral/2024/08/14/788354.htm",
+      "note": "Texas v. GM (filed 13 Aug 2024) is correct. The 'disputed' label is misapplied: the figures measure different populations. 14M+ is vehicles nationally; 16M is customers nationally; 1.5M-1.8M is Texans or Texas driving scores. These are scope differences, not contradictions. The 'infer' tag is also wrong: these are allegations in a petition, not inferences. The individual numbers were not re-checked (budget exhausted)."
+    },
+    {
+      "claim_id": "COR-39",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://news.bloomberglaw.com/ip-law/allstate-ends-texas-data-collection-claims-in-latest-paxton-blow",
+      "note": "Lawsuit verified: Texas v. Allstate and Arity, filed 13 Jan 2025, alleges data on over 45 million Americans via an SDK in third-party apps; the first enforcement action under the Texas Data Privacy and Security Act. The April 2025 jurisdictional ruling relies only on the Bloomberg Law headline cited and could not be re-checked. Treat that half as unconfirmed, and confirm whether Texas appealed or refiled."
+    },
+    {
+      "claim_id": "COR-40",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.proskauer.com/blog/ftc-remains-on-the-location-data-beat-agency-settles-long-running-kochava-enforcement-even-as-state-regulation-has-already-changed-the-landscape",
+      "note": "Not re-checked. Rests on a single law-firm blog; the date and the 'privacy block' term are unconfirmed."
+    },
+    {
+      "claim_id": "COR-41",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://ftc.gov/news-events/news/press-releases/2026/01/ftc-finalizes-order-settling-allegations-gm-onstar-collected-sold-geolocation-data-without-consumers",
+      "note": "Correctly labelled analytical inference and reasonable: the GM order targets disclosure of collected data, not scoring models. Note that FCRA already governs CRA scores, so 'rather than the scoring models' slightly overstates the gap. Spot-check only."
+    },
+    {
+      "claim_id": "COR-42",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.iccl.ie/RTB",
+      "note": "Correctly labelled inference and reasonable: OpenRTB bid requests carry device, geo and URL/app fields plus user.data segments. Spot-check only."
+    },
+    {
+      "claim_id": "COR-43",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.govinfo.gov/content/pkg/FR-2025-05-15/html/2025-08644.htm",
+      "note": "Correctly labelled inference and broadly reasonable. It omits continued FTC activity (Kochava 2026, GM 2026) and other state moves (e.g., Vermont's H.211 broker bill in 2026, Texas TDPSA suits), which supports 'uneven' but weakens 'shifted away' from federal action. Spot-check only."
+    }
+  ],
+  "dataset_checks": [
+    {
+      "dataset": "registered_data_brokers_by_state",
+      "x": "Vermont",
+      "series": "Vermont (Apr 2025)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Not re-sourced. Includes expired registrations; not like-for-like with other states."
+    },
+    {
+      "dataset": "registered_data_brokers_by_state",
+      "x": "Oregon",
+      "series": "Oregon (Apr 2025)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Not re-sourced; single journalism source."
+    },
+    {
+      "dataset": "registered_data_brokers_by_state",
+      "x": "Texas",
+      "series": "Texas (Apr 2025)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Not re-sourced."
+    },
+    {
+      "dataset": "registered_data_brokers_by_state",
+      "x": "California",
+      "series": "California (Apr 2025)",
+      "verdict": "remove",
+      "corrected_value": null,
+      "note": "522 conflicts with the CPPA count of 459 (June 2025). IAPP independently corroborates 459. Keep 459 and drop 522, or footnote it."
+    },
+    {
+      "dataset": "registered_data_brokers_by_state",
+      "x": "California",
+      "series": "California (Jun 2025 letter)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "459 corroborated by IAPP ('459 entities in June 2025')."
+    },
+    {
+      "dataset": "registered_data_brokers_by_state",
+      "x": "All four states",
+      "series": "Four-state unique total (Apr 2025)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Not re-sourced; deduplicated total from PRC/EFF."
+    },
+    {
+      "dataset": "registered_data_brokers_by_state",
+      "x": "California",
+      "series": "California (Jun 2026)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "CalPrivacy 2 June 2026 release: 581, record high. Consider adding Feb 2026 '>575' (IAPP) as an intermediate point."
+    },
+    {
+      "dataset": "registered_data_brokers_by_state",
+      "x": "California",
+      "series": "California (Jul 2026 file)",
+      "verdict": "remove",
+      "corrected_value": null,
+      "note": "Third-party aggregator count (talika.ai); unvetted. Do not mix with official counts."
+    },
+    {
+      "dataset": "registered_data_brokers_by_state",
+      "x": "California",
+      "series": "California DROP participants (Aug 2026)",
+      "verdict": "corrected",
+      "corrected_value": null,
+      "note": "654 is verified, but it measures DROP participation, not registry registrations. Mixing it into a registry series is apples-to-oranges. Move it to a separate series, and add 680 brokers with active DROP accounts as of 1 Nov 2026 (CalPrivacy rulemaking notice, 13 Nov 2026)."
+    },
+    {
+      "dataset": "us_internet_ad_revenue",
+      "x": "2019",
+      "series": "US internet ad revenue",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Matches IAB FY2019. Checked against known report values (nominal USD)."
+    },
+    {
+      "dataset": "us_internet_ad_revenue",
+      "x": "2020",
+      "series": "US internet ad revenue",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Matches IAB FY2020 (+12.2%). Checked against known report values (nominal USD)."
+    },
+    {
+      "dataset": "us_internet_ad_revenue",
+      "x": "2021",
+      "series": "US internet ad revenue",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Matches IAB FY2021 (+35.4%). Checked against known report values (nominal USD)."
+    },
+    {
+      "dataset": "us_internet_ad_revenue",
+      "x": "2022",
+      "series": "US internet ad revenue",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Matches IAB FY2022 (+10.8%). Checked against known report values (nominal USD)."
+    },
+    {
+      "dataset": "us_internet_ad_revenue",
+      "x": "2023",
+      "series": "US internet ad revenue",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Matches IAB FY2023 (+7.3%). Checked against known report values (nominal USD)."
+    },
+    {
+      "dataset": "us_internet_ad_revenue",
+      "x": "2024",
+      "series": "US internet ad revenue",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Matches IAB FY2024 (+14.9%). Checked against known report values (nominal USD)."
+    },
+    {
+      "dataset": "us_internet_ad_revenue",
+      "x": "2025",
+      "series": "US internet ad revenue",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Not re-sourced (budget exhausted). Arithmetic is consistent with +13.9% on 258.6."
+    },
+    {
+      "dataset": "us_internet_ad_revenue",
+      "x": "2025",
+      "series": "Programmatic",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Arithmetic is consistent (+$27.6bn = +20.5%). Overlaps other categories; not equal to RTB."
+    },
+    {
+      "dataset": "us_internet_ad_revenue",
+      "x": "2025",
+      "series": "Social media",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Consistent with an FY2024 base of about $88.8bn (+32.5%)."
+    },
+    {
+      "dataset": "us_internet_ad_revenue",
+      "x": "2025",
+      "series": "Search",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Not re-sourced. FY2024 search was about $102.9bn, implying about +11%: plausible."
+    },
+    {
+      "dataset": "us_internet_ad_revenue",
+      "x": "2025",
+      "series": "Display",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Not re-sourced."
+    },
+    {
+      "dataset": "us_internet_ad_revenue",
+      "x": "2025",
+      "series": "Digital video",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Not re-sourced. Against an FY2024 base of about $62.1bn, $78.0bn implies about +25.6%, not the +32.6% mentioned in the dossier's contradictions. Check the source."
+    },
+    {
+      "dataset": "us_internet_ad_revenue",
+      "x": "2025",
+      "series": "Commerce media",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Not re-sourced."
+    },
+    {
+      "dataset": "california_drop_signups",
+      "x": "2026-02",
+      "series": "DROP sign-ups",
+      "verdict": "corrected",
+      "corrected_value": 242000,
+      "note": "225,000 could not be found in any independent source. Board-reported figure: >242,000 at about 8 weeks (27 Feb 2026 board meeting, via PPC Land/IAPP). Also >176,000 by 26 Jan 2026 (CalPrivacy newsletter)."
+    },
+    {
+      "dataset": "california_drop_signups",
+      "x": "2026-06",
+      "series": "DROP sign-ups",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "CalPrivacy June 2026 release headline: 300,000+."
+    },
+    {
+      "dataset": "california_drop_signups",
+      "x": "2026-08",
+      "series": "DROP sign-ups",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "500,000+ as of 25 Aug 2026 (Troutman, KQED, Privacy Daily)."
+    },
+    {
+      "dataset": "california_drop_signups",
+      "x": "2026-10",
+      "series": "DROP sign-ups",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Over 550,000 as of early Oct 2026 (CalPrivacy FAQ). Consider adding Dec 2026 '600,000+' (CalMatters/Markup-based report, 17 Dec 2026), and noting that 'more than half a million submitted requests' was reported as of 1 Nov."
+    },
+    {
+      "dataset": "rtb_broadcast_estimates",
+      "x": "United States",
+      "series": "RTB exposures per person per day",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Matches ICCL 2022."
+    },
+    {
+      "dataset": "rtb_broadcast_estimates",
+      "x": "Europe",
+      "series": "RTB exposures per person per day",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Matches ICCL 2022."
+    },
+    {
+      "dataset": "rtb_broadcast_estimates",
+      "x": "United States",
+      "series": "Total RTB broadcasts per day",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "About 107 trillion/yr divided by 365 gives about 293-294 bn/day; consistent."
+    },
+    {
+      "dataset": "rtb_broadcast_estimates",
+      "x": "Europe",
+      "series": "Total RTB broadcasts per day",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "About 71.7 trillion/yr divided by 365 gives about 196-197 bn/day; consistent."
+    }
+  ],
+  "missing_or_weak": [
+    "There is no Australian corporate-surveillance content, even though the project is Australia-focused. Missing items include the Privacy and Other Legislation Amendment Act 2024 (statutory privacy tort in force June 2025; automated-decision transparency from Dec 2026), OAIC actions (e.g., Bunnings and Kmart facial recognition determinations), ACCC Digital Platform Services Inquiry findings on data brokers, and Medibank/Optus breach litigation.",
+    "No information on DROP compliance failures. A 17 Dec 2026 CalMatters/The Markup investigation reportedly found dozens of data brokers failed to honour DROP deletion requests on time; this directly qualifies COR-21 and COR-23. Other missing official DROP data points: 680 brokers with active DROP accounts and 'almost three million identifiers' as of 1 Nov 2026.",
+    "Half the brief is unsourced: workplace monitoring/bossware, emotion AI, the FTC surveillance-pricing 6(b) study (initial staff findings released Jan 2025), chatbot data retention (NYT v. OpenAI preservation order of May 2025 and its later narrowing), ChatGPT advertising, Meta AI glasses, Ring/Flock, the National Public Data breach, and the Rite Aid facial-recognition order (Dec 2023). These have no verified claims.",
+    "Data broker sales to government (e.g., Airlines Reporting Corporation travel data sold to ICE/CBP, reported 2025) and the Gravy Analytics location-data hack (Jan 2025) are omitted. Both are central to the broker-to-state pipeline.",
+    "Many numbers rest on search snippets only; WebFetch was blocked in both the original and the verification session. The PRC/EFF state counts (COR-04 to COR-10), IAB 2025 category figures, the Kochava 2026 settlement and Murphy v. Kochava could not be independently confirmed.",
+    "Status labels are inconsistent. Several 'confirmed_fact' claims carry medium or low confidence or are agency self-reports (COR-17, COR-21, COR-23). Third-party aggregator counts (COR-12, COR-13) are given prominence in the key findings.",
+    "IAB 'programmatic' revenue is conflated with RTB, and the ad revenue figures are nominal and US-only; no global or Australian ad-market figure is given.",
+    "RTB evidence is 2022-vintage and comes from a single NGO; there is no 2024-26 update (e.g., post-Privacy Sandbox reversal, Google ad-tech remedies trial 2025)."
+  ],
+  "overall_assessment": "The dossier is careful and transparent about its limits. Where independent checks were possible, the core claims hold: the CFPB withdrawal, California's 581-broker record, the 45-day DROP cycle, the $200 per-request penalty, the 300k/500k/550k sign-up milestones, the 99%/70% FAQ outcomes, the ICCL 747/376 per-day and 294/197 bn/day figures, the IAB 2019-2024 revenue series, Kochava's 2023 dismissal, and the GM order terms. No claim was refuted. The main corrections are: (1) the 225,000 six-week sign-up figure is unconfirmed, and the official board-reported figure is 242,000 at about 8 weeks; (2) the California 2025 count of 522 should yield to the corroborated 459; (3) DROP participation counts (654, later 680) should not be charted as registry counts, and third-party aggregator counts (603, 625, 32-of-603 AI sales) should be demoted; (4) the Texas v. GM 'dispute' reflects different scopes, not conflicting facts; (5) several agency self-reported statistics are over-labelled as confirmed_fact. About a third of claims could not be independently re-verified: the shared search budget ran out after 6 queries and primary hosts (govinfo.gov, privacy.ca.gov) were blocked from fetch. Several 'verified' verdicts on older items (IAB history, ICCL, Kochava/GM case history) rely on known published figures and arithmetic rather than a fresh fetch. The biggest substantive gaps are the absence of Australian content, the Dec 2026 DROP non-compliance findings, and the unsourced half of the brief."
+}

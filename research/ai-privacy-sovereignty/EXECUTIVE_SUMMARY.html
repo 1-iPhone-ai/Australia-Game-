@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>AI and the Future of Privacy — Executive Summary</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; }
+html { font-size: 10.2pt; }
+body { font-family: "Source Serif 4", "Georgia", "DejaVu Serif", serif; color: #1d1d1f; line-height: 1.5;
+max-width: 178mm; margin: 0 auto; -webkit-print-color-adjust: exact; }
+h1, h2, h3, h4, #TOC, table, figcaption, .callout, header { font-family: "Helvetica Neue", "Inter", "DejaVu Sans", Arial, sans-serif; }
+header#title-block-header { display: none; }
+h1 { font-size: 21pt; color: #0e3d7e; margin: 0 0 6pt; letter-spacing: -0.3px; break-before: page; border-bottom: 2px solid #257de0; padding-bottom: 4pt; }
+h1:first-of-type { break-before: auto; }
+h2 { font-size: 14pt; color: #0e3d7e; margin: 18pt 0 6pt; break-after: avoid; }
+h3 { font-size: 11.5pt; color: #1757ac; margin: 14pt 0 4pt; break-after: avoid; }
+h4 { font-size: 10.5pt; color: #333; margin: 10pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 7pt; text-align: justify; hyphens: auto; orphans: 3; widows: 3; }
+a { color: #1757ac; text-decoration: none; }
+code { font-size: 8.5pt; background: #f3f5f8; padding: 0 2px; border-radius: 2px; }
+blockquote { margin: 8pt 0; padding: 6pt 12pt; border-left: 3px solid #257de0; background: #f4f8fd; color: #333; }
+ul, ol { margin: 0 0 8pt 16pt; padding: 0; }
+li { margin-bottom: 2pt; }
+table { border-collapse: collapse; width: 100%; font-size: 8pt; margin: 8pt 0 12pt; break-inside: auto; line-height: 1.3; }
+thead th { background: #0e3d7e; color: #fff; text-align: left; padding: 4pt 5pt; font-weight: 600; }
+tbody td { padding: 3.5pt 5pt; border-bottom: 0.5pt solid #dde3ea; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f7f9fc; }
+tr { break-inside: avoid; }
+figure { margin: 10pt 0 14pt; break-inside: avoid; text-align: center; }
+figure img, p > img { max-width: 100%; max-height: 215mm; }
+figcaption { font-size: 8pt; color: #555; margin-top: 4pt; text-align: left; }
+#TOC { break-after: page; font-size: 9.5pt; }
+#TOC::before { content: "Contents"; display: block; font-size: 18pt; color: #0e3d7e; font-weight: 700; margin-bottom: 8pt; border-bottom: 2px solid #257de0; padding-bottom: 4pt; }
+#TOC ul { list-style: none; margin-left: 0; }
+#TOC ul ul { margin-left: 14pt; font-size: 8.8pt; color: #444; }
+#TOC li { margin: 2pt 0; }
+.cover { break-after: page; height: 245mm; display: flex; flex-direction: column; justify-content: space-between;
+font-family: "Helvetica Neue", "DejaVu Sans", Arial, sans-serif; }
+.cover .band { background: linear-gradient(135deg, #0e3d7e 0%, #257de0 100%); color: #fff; padding: 28mm 14mm 18mm; border-radius: 3px; }
+.cover .kicker { font-size: 9pt; letter-spacing: 2px; text-transform: uppercase; opacity: .85; }
+.cover .title { font-size: 28pt; font-weight: 800; line-height: 1.1; margin: 8pt 0; }
+.cover .subtitle { font-size: 13pt; opacity: .95; }
+.cover .meta { font-size: 9pt; color: #444; line-height: 1.6; }
+.callout { border: 1px solid #cce3fd; background: #f4f8fd; border-radius: 3px; padding: 8pt 11pt; margin: 10pt 0; font-size: 9.2pt; break-inside: avoid; }
+.callout.warn { border-color: #f9d38a; background: #fffaf0; }
+.callout strong:first-child { color: #0e3d7e; }
+.keybox { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; margin: 8pt 0 12pt; }
+.keybox div { border-top: 3px solid #257de0; background: #f7f9fc; padding: 6pt 8pt; font-family: "Helvetica Neue", "DejaVu Sans", sans-serif; font-size: 8.6pt; break-inside: avoid; }
+.keybox b { display: block; font-size: 13pt; color: #0e3d7e; }
+.small { font-size: 8pt; color: #555; }
+.footnotes { font-size: 8pt; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">AI and the Future of Privacy — Executive Summary</h1>
+</header>
+<p><em>AI and the Future of Privacy: The Economics of Information
+Sovereignty — standalone executive summary (18 Dec 2026). Claim IDs
+refer to <code>ledger/claim_verification_ledger.csv</code>; full report:
+<code>REPORT.pdf</code> / <code>REPORT.md</code>.</em></p>
+<section id="executive-summary" class="level1">
+<h1>Executive Summary</h1>
+<div class="keybox">
+<div>
+<b>~330x</b>cheaper to transcribe an hour of speech by machine (USD
+0.36) than by a human service (USD 119.40) [ECO-44]
+</div>
+<div>
+<b>USD 1–4</b>per pseudonymous profile for an LLM agent to link an
+account to a real identity, in closed-world tests [AGT-10]
+</div>
+<div>
+<b>~USD 100</b>for an agent-written dossier on a volunteer (reported at
+about 12,800 words, unconfirmed) [AGT-17]
+</div>
+<div>
+<b>3.61 months</b>estimated doubling time (95% CI 2.1–4.9) of the task
+length frontier AI agents complete at 50% reliability [AGT-25]
+</div>
+<div>
+<b>~EUR 1.2bn</b>GDPR fines issued in 2025, flat on 2024 while
+capability compounds [SOV-14]
+</div>
+<div>
+<b>54%</b>central probability of Uneven Sovereignty in 2035 for a
+typical jurisdiction (80% range 40–65%; scenario model)
+</div>
+</div>
+<section id="the-question" class="level2">
+<h2>The question</h2>
+<p>This report asks whether artificial intelligence is destroying
+privacy itself, or destroying an older assumption: that information is
+private because it is hard to reach, compile and interpret. It treats
+surveillance as a production process with inputs and costs. It then asks
+how falling interpretation costs shift control over information between
+individuals, firms and states, from 2000 to 2026 and in scenarios to
+2040. The immediate prompt was Max Fisher’s December 2026 video, <em>AI
+Probably Just Killed Privacy Forever</em>. The evidence base is 484
+registered claims from eleven research workstreams. Each claim was
+independently fact-checked, and the synthesis was then challenged by two
+opposed red teams and adjudicated. Evidence cutoff is 18 December
+2026.</p>
+</section>
+<section id="the-answer" class="level2">
+<h2>The answer</h2>
+<div class="callout">
+<strong>Bottom line.</strong> AI is not abolishing privacy as a right.
+It is abolishing <em>privacy by friction</em>, the protection people
+enjoyed because compiling and interpreting information about them was
+expensive. The measured change is in interpretation, and its gains flow
+to whoever already holds data, sensors and legal authority. The most
+probable trajectory through 2035 is Uneven Sovereignty: real protection
+in some jurisdictions and channels, little in others. Whether 2040 looks
+more like Uneven or like Surveillance Dominance cannot be resolved on
+current evidence. Humanity can have AI-driven empowerment without
+surrendering sovereignty, because privacy-preserving designs cost little
+capability. It will not happen by default.
+</div>
+</section>
+<section id="key-findings" class="level2">
+<h2>Key findings</h2>
+<p>Each finding carries an evidence grade. <strong>Strong</strong> means
+several verified claims, measured in real settings.
+<strong>Moderate</strong> means verified evidence that is lab-based,
+small-sample or analyst-scored. <strong>Limited</strong> means a
+forecast, or reliance on claims the ledger could not verify.</p>
+<ol type="1">
+<li><p><strong>The cost of interpretation has collapsed.</strong>
+Machine transcription costs about 330x less than a human service (119.40
+/ 0.36) [ECO-15; ECO-19; ECO-44]. Measured end to end, machine
+investigation is about 11x to 100x cheaper than human labour [AGT-17;
+AGT-16; ECO-28]. Compute is no longer the binding cost of surveillance
+programmes. Access, law and retention are. <em>Grade:
+Strong.</em></p></li>
+<li><p><strong>Most collection friction was gone before generative AI.
+What AI adds is linkage and reading at scale.</strong> Four location
+points single out 95% of people in a 1.5-million-user dataset [HIS-18].
+Face-search failure fell twentyfold between 2014 and 2018 [HIS-25].
+Brokers held data on nearly every US consumer by 2014 [HIS-15]. LLMs
+added pseudonym-to-identity linkage, from near 0% to 55–68% recall at
+90% precision [AGT-07]. <em>Grade: Strong.</em></p></li>
+<li><p><strong>AI observes well and infers conditionally.</strong>
+Clean-audio transcription errors are about 5–6% [MMA-38]. Inference
+figures hold only under their test conditions: 85% attribute accuracy on
+a curated set [AGT-01], deanonymisation in closed pools [AGT-39], and
+face search on good-quality portraits [MMA-26]. At 0.1% prevalence,
+about 91% of a strong classifier’s flags are false [AGT-38]. <em>Grade:
+Moderate.</em></p></li>
+<li><p><strong>Documented harm in democracies still runs through
+collection, sale and classical face recognition.</strong> Examples are
+14 documented wrongful arrests, a floor because police rarely disclose
+use [GOV-31; GOV-30]; driving data sold to brokers [COR-37]; and IRS
+addresses shared with immigration enforcement [GOV-24]. Operational LLM
+surveillance is documented only for authoritarian actors [AGT-31].
+LLM-inference harm in democracies is therefore a forecast. <em>Grade:
+Strong for the record; Limited for the forecast.</em></p></li>
+<li><p><strong>Fisher’s video gets the direction right and the specifics
+wrong.</strong> Lip-reading recovered 8.2% of words unaided in a blind
+test [MMA-05]. The passcode demo had no protocol [MMA-09]. Handwriting
+from pen motion was reproduced [MMA-08]. The video omits the most mature
+threats: USD 1–4 deanonymisation [AGT-10], agentic dossiers [AGT-17],
+and agents that re-identified people unprompted in 16 of 20 benchmark
+cases [AGT-14]. <em>Grade: Strong.</em></p></li>
+<li><p><strong>AI decentralises intelligence and concentrates the
+returns to data.</strong> The largest gainers combine data with coercive
+authority or frontier compute: authoritarian states, democratic
+governments as buyers, and AI labs (each +2 on analyst scores). In the
+US, we infer, growth came mainly through procurement rather than new
+statute [GOV-38; GOV-19], and Section 702 collection continued after the
+statute lapsed [GOV-03]. <em>Grade: Moderate.</em></p></li>
+<li><p><strong>Privacy technologies protect custody, not
+inference.</strong> Default encryption covers more than 3bn WhatsApp
+users [PET-13], and all three large consumer-AI providers run attested
+private clouds [PET-36]. No privacy technology reaches inference from
+public data [PET-35], and states can switch protections off [PET-42].
+<em>Grade: Strong.</em></p></li>
+<li><p><strong>Historical exposure is growing, and AI chat archives are
+a new store.</strong> Clearview claims 50bn scraped images (unaudited)
+[HIS-27]. ICE retains field face photos for 15 years [GOV-23]. ChatGPT
+memory draws on all past chats [AGT-41]. Low-resolution legacy footage
+remains largely protected [MMA-23]. <em>Grade: Moderate.</em></p></li>
+<li><p><strong>Governance is saturating on paper and flat in
+enforcement.</strong> National privacy laws numbered 172 by March 2025
+[FOR-32], but GDPR fines are flat [SOV-14]. The US has no federal
+privacy law [FOR-33]. Clearview reportedly paid none of its European
+fines [GAP-45]. <em>Grade: Strong.</em></p></li>
+</ol>
+</section>
+<section id="scenario-outlook" class="level2">
+<h2>Scenario outlook</h2>
+<p>The structured-judgement scenario model gives these probabilities for
+a typical jurisdiction, after adversarial review:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>2030 central (80% range)</th>
+<th>2035 central (range)</th>
+<th>2040 central (range)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sovereignty Expansion</td>
+<td>13.6% (5–25)</td>
+<td>16.3% (10–25)</td>
+<td>18.1% (10–30)</td>
+</tr>
+<tr class="even">
+<td>Uneven Sovereignty</td>
+<td>60.4% (45–75)</td>
+<td>54.0% (40–65)</td>
+<td>50.5% (35–60)</td>
+</tr>
+<tr class="odd">
+<td>Surveillance Dominance</td>
+<td>26.0% (15–40)</td>
+<td>29.7% (20–45)</td>
+<td>31.4% (20–45)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Ranges are marginal, exclude discrete regime change, and do not
+sum to 100%.</em></p>
+<p>Uneven is modal in every model variant through 2035. In 2040 the
+drivers alone put Uneven and Dominance within 3 points of each other
+(42.5% against 39.8%), so the ordering is not robust. Weighted by
+population, the picture is darker. The central Dominance probability is
+about 50–55% across the 2.3bn people of the four modelled regions and
+roughly 34–37% for humanity as a whole; the population figures come from
+outside the ledger. A US security emergency of the kind modelled would
+lift US Dominance in 2035 from 29.4% to 51.5%.</p>
+</section>
+<section id="top-recommendations" class="level2">
+<h2>Top recommendations</h2>
+<p>The principle is to rebuild friction where AI removed it, at the
+points of access, retention and use, without taxing capability.
+Restrictions on capability are porous [REG-39] and tend to consolidate
+markets.</p>
+<ol type="1">
+<li><strong>Legislators: make inference a regulated act.</strong>
+Deriving sensitive attributes or identity from lawfully held data should
+count as new collection, enforced with per-person damages or
+turnover-based fines [REG-08].</li>
+<li><strong>Legislators: put a warrant requirement on the state as
+buyer.</strong> Agencies should not buy data, face search or analytics
+they could not lawfully compel [GOV-38].</li>
+<li><strong>Regulators: limit retention by archive holders</strong>,
+including AI chat and agent-memory stores, and audit delegated deletion
+[COR-21].</li>
+<li><strong>AI labs: suppress incidental identity resolution by
+default</strong>, log it when it occurs, and keep memory on-device or in
+attested, stateless compute [AGT-14; PET-36].</li>
+<li><strong>Standards bodies: build purpose-binding for agent
+permissions</strong>, zero-knowledge credentials for identity checks,
+and an open-world deanonymisation benchmark [PET-31; PET-25;
+AGT-39].</li>
+<li><strong>Individuals:</strong> use hardware keys or passkeys held
+apart from the phone, encrypted backups and broker deletion, and keep
+pseudonymous writing separate from real-name writing [PET-42; COR-14;
+AGT-07]. These steps are necessary but not sufficient, so support
+collective remedies too.</li>
+</ol>
+<p>Fisher’s remedies (two-factor authentication, unique passwords,
+hardware keys) are sound for revocable secrets but do nothing against
+irrevocable identifiers such as faces, voices and writing style. His
+“three companies” and “Congress” framing is too narrow: open-weight
+models and state buyers sit outside it [ECO-13; GOV-04].</p>
+</section>
+<section id="confidence" class="level2">
+<h2>Confidence</h2>
+<p>Confidence in the <em>direction</em> of the findings is high. Both
+red teams accepted that AI chiefly destroys practical obscurity and that
+returns concentrate with holders of data and authority. Confidence in
+magnitudes that depend on LLM inference in the wild is low to medium,
+because several 2026 figures come from small-sample preprints [AGT-16;
+AGT-17]. Confidence in the 2040 ordering is low. The scenarios are
+structured judgement, not calibrated prediction. There is no backtest,
+and long-range AI forecasts have proved unstable [FOR-40].</p>
+</section>
+<section id="what-would-change-our-mind" class="level2">
+<h2>What would change our mind</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Indicator</th>
+<th>Reading at December 2026</th>
+<th>Would shift the outlook toward</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Section 702 reauthorisation</td>
+<td>Statute lapsed with no operational effect; House passed a six-month
+extension [GOV-03; GOV-04]</td>
+<td>Expansion if a statutory warrant requirement passes; Dominance if
+reauthorised without one</td>
+</tr>
+<tr class="even">
+<td>GDPR fine trend</td>
+<td>About EUR 1.2bn a year, flat [SOV-14]</td>
+<td>Expansion if fines grow more than 20% a year for three consecutive
+years</td>
+</tr>
+<tr class="odd">
+<td>Delegated deletion uptake</td>
+<td>About 1.4–1.5% of Californians [FOR-16]</td>
+<td>Expansion above 5% of the covered population</td>
+</tr>
+<tr class="even">
+<td>Native face ID on mass-market glasses</td>
+<td>Considered by Meta, not launched; more than 7m glasses sold in 2025
+[AGT-19; FOR-34]</td>
+<td>Dominance on launch, or above 20m units a year</td>
+</tr>
+<tr class="odd">
+<td>Agent investigation cost</td>
+<td>17.9x cheaper than investigators in one small preprint [AGT-16]</td>
+<td>Dominance if a replicated study shows more than 100x with accuracy
+parity</td>
+</tr>
+<tr class="even">
+<td>Documented LLM-inference harm in a democracy</td>
+<td>None in the ledger</td>
+<td>Dominance; it would convert the central forecast into an
+observation</td>
+</tr>
+<tr class="odd">
+<td>Encryption carve-outs</td>
+<td>UK withdrawal of encrypted backups [PET-42]</td>
+<td>Uneven with two more jurisdictions; Dominance if client-side
+scanning is mandated</td>
+</tr>
+<tr class="even">
+<td>Certified EU identity wallets</td>
+<td>Reportedly none by October 2026 (unverified) [PET-46]</td>
+<td>Expansion if more than 15 member states certify selective-disclosure
+wallets by 2028</td>
+</tr>
+</tbody>
+</table>
+<p>The first scheduled checkpoints are the expiry of the current Section
+702 certifications on 17 March 2027 [GAP-36] and the application of EU
+high-risk AI obligations on 2 December 2027 [REG-19]. The scenario model
+should be re-scored as each indicator crosses its threshold.</p>
+</section>
+</section>
+</body>
+</html>

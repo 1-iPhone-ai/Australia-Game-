@@ -1,0 +1,720 @@
+{
+  "workstream": "Individual Information Sovereignty",
+  "prefix": "SOV",
+  "claims": [
+    {
+      "id": "SOV-01",
+      "claim": "In 2019, 79% of U.S. adults said they were very/somewhat concerned about how companies use the data they collect about them (n=4,272, fielded June 3-17, 2019).",
+      "status": "confirmed_fact",
+      "value": 79,
+      "unit": "% of U.S. adults",
+      "year": 2019,
+      "source_title": "Americans and Privacy: Concerned, Confused and Feeling Lack of Control Over Their Personal Information (Pew Research Center, 2019)",
+      "source_url": "https://www.pewresearch.org/internet/2019/11/15/americans-and-privacy-concerned-confused-and-feeling-lack-of-control-over-their-personal-information/",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-02",
+      "claim": "In 2019, 81% of U.S. adults said they have very little or no control over the data companies collect about them, and 84% said the same about government collection.",
+      "status": "confirmed_fact",
+      "value": 81,
+      "unit": "% of U.S. adults",
+      "year": 2019,
+      "source_title": "Americans and Privacy: Concerned, Confused and Feeling Lack of Control Over Their Personal Information (Pew Research Center, 2019)",
+      "source_url": "https://www.pewresearch.org/internet/2019/11/15/americans-and-privacy-concerned-confused-and-feeling-lack-of-control-over-their-personal-information/",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-03",
+      "claim": "In 2019, 81% said the potential risks of company data collection outweigh the benefits; 66% said the same of government data collection.",
+      "status": "confirmed_fact",
+      "value": 81,
+      "unit": "% of U.S. adults",
+      "year": 2019,
+      "source_title": "Americans and Privacy: Concerned, Confused and Feeling Lack of Control Over Their Personal Information (Pew Research Center, 2019)",
+      "source_url": "https://www.pewresearch.org/internet/2019/11/15/americans-and-privacy-concerned-confused-and-feeling-lack-of-control-over-their-personal-information/",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-04",
+      "claim": "In 2023, 81% of U.S. adults said they were very/somewhat concerned about how companies use the data they collect about them (n=5,101, fielded May 15-21, 2023).",
+      "status": "confirmed_fact",
+      "value": 81,
+      "unit": "% of U.S. adults",
+      "year": 2023,
+      "source_title": "How Americans View Data Privacy (Pew Research Center, Oct 2023)",
+      "source_url": "https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-05",
+      "claim": "In 2023, 71% of U.S. adults were concerned about how the government uses data it collects about them, up from 64% in 2019.",
+      "status": "confirmed_fact",
+      "value": 71,
+      "unit": "% of U.S. adults",
+      "year": 2023,
+      "source_title": "How Americans View Data Privacy (Pew Research Center, Oct 2023)",
+      "source_url": "https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-06",
+      "claim": "In 2023, 73% said they have little or no control over data collected by companies and 79% over data collected by the government; Pew notes these shares ticked down from 2019 (81% and 84%).",
+      "status": "confirmed_fact",
+      "value": 73,
+      "unit": "% of U.S. adults",
+      "year": 2023,
+      "source_title": "How Americans View Data Privacy (Pew Research Center, Oct 2023)",
+      "source_url": "https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-07",
+      "claim": "In 2023, 72% of Americans said they have little to no understanding of the laws and regulations that protect their data privacy, up from 63% in 2019.",
+      "status": "confirmed_fact",
+      "value": 72,
+      "unit": "% of U.S. adults",
+      "year": 2023,
+      "source_title": "Key findings about Americans and data privacy (Pew Research Center, Oct 2023)",
+      "source_url": "https://www.pewresearch.org/short-reads/2023/10/18/key-findings-about-americans-and-data-privacy/",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-08",
+      "claim": "Among Americans who had heard of AI (2023), 70% had little to no trust in companies to make responsible decisions about how they use AI in their products.",
+      "status": "confirmed_fact",
+      "value": 70,
+      "unit": "% of AI-aware U.S. adults",
+      "year": 2023,
+      "source_title": "Key findings about Americans and data privacy (Pew Research Center, Oct 2023)",
+      "source_url": "https://www.pewresearch.org/short-reads/2023/10/18/key-findings-about-americans-and-data-privacy/",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-09",
+      "claim": "Among AI-aware Americans (2023), 81% expect company AI use will lead to personal information being used in ways they won't be comfortable with and 80% in ways not originally intended; yet 62% expect it will make life easier.",
+      "status": "confirmed_fact",
+      "value": 81,
+      "unit": "% of AI-aware U.S. adults",
+      "year": 2023,
+      "source_title": "Key findings about Americans and data privacy (Pew Research Center, Oct 2023)",
+      "source_url": "https://www.pewresearch.org/short-reads/2023/10/18/key-findings-about-americans-and-data-privacy/",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-10",
+      "claim": "In June 2025, 50% of U.S. adults were more concerned than excited about increased AI use in daily life (10% more excited, 38% equally), up from 37% concerned in 2021; n=5,023.",
+      "status": "confirmed_fact",
+      "value": 50,
+      "unit": "% of U.S. adults",
+      "year": 2025,
+      "source_title": "How Americans View AI and Its Impact on People and Society (Pew Research Center, Sep 2025)",
+      "source_url": "https://www.pewresearch.org/science/2025/09/17/how-americans-view-ai-and-its-impact-on-people-and-society/",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-11",
+      "claim": "Pew (2025) reports a majority of Americans want more control over how AI is used in their lives; about half or more say they have little or no control over it (exact question wording not verified in this session).",
+      "status": "corroborated",
+      "value": null,
+      "unit": null,
+      "year": 2025,
+      "source_title": "How Americans View AI and Its Impact on People and Society (Pew Research Center, Sep 2025)",
+      "source_url": "https://www.pewresearch.org/science/2025/09/17/how-americans-view-ai-and-its-impact-on-people-and-society/",
+      "source_type": "ngo_research",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-12",
+      "claim": "Republicans (50%) and Democrats (51%) were nearly identical in being more concerned than excited about AI in 2025, i.e. AI-privacy concern is not strongly partisan in the US.",
+      "status": "confirmed_fact",
+      "value": 50,
+      "unit": "% of Republicans",
+      "year": 2025,
+      "source_title": "How Americans View AI and Its Impact on People and Society (Pew Research Center, Sep 2025)",
+      "source_url": "https://www.pewresearch.org/internet/2025/11/06/republicans-democrats-now-equally-concerned-about-ai-in-daily-life-but-views-on-regulation-differ/",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-13",
+      "claim": "Cumulative GDPR fines reported by European supervisory authorities from 25 May 2018 to 10 January 2026 total about EUR 7.1 billion.",
+      "status": "confirmed_fact",
+      "value": 7.1,
+      "unit": "EUR billion",
+      "year": 2026,
+      "source_title": "DLA Piper GDPR Fines and Data Breach Survey: January 2026",
+      "source_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+      "source_type": "industry",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-14",
+      "claim": "European supervisory authorities issued about EUR 1.2 billion of GDPR fines in calendar 2025, roughly matching 2024.",
+      "status": "confirmed_fact",
+      "value": 1.2,
+      "unit": "EUR billion",
+      "year": 2025,
+      "source_title": "DLA Piper GDPR Fines and Data Breach Survey: January 2026",
+      "source_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+      "source_type": "industry",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-15",
+      "claim": "The Irish Data Protection Commission accounts for about EUR 4.04 billion of cumulative GDPR fines (~57% of the DLA Piper total), reflecting Big Tech EU headquarters in Ireland.",
+      "status": "confirmed_fact",
+      "value": 4.04,
+      "unit": "EUR billion",
+      "year": 2026,
+      "source_title": "DLA Piper GDPR Fines and Data Breach Survey: January 2026",
+      "source_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+      "source_type": "industry",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-16",
+      "claim": "Regulators logged on average 443 personal-data breach notifications per day (28 Jan 2025-27 Jan 2026), up 22% from 363 per day in the prior year (figure from secondary summaries of the DLA Piper survey).",
+      "status": "estimate",
+      "value": 443,
+      "unit": "breach notifications per day",
+      "year": 2026,
+      "source_title": "GDPR Data Breach Fines 2026 (privacyterms.io summary of DLA Piper survey)",
+      "source_url": "https://privacyterms.io/gdpr-fines-for-data-breaches",
+      "source_type": "industry",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-17",
+      "claim": "The CMS Enforcement Tracker, counting only publicly documented fines, puts cumulative GDPR fines at about EUR 6.11 billion versus DLA Piper's EUR 7.1 billion, a methodological gap of ~EUR 1 billion.",
+      "status": "disputed",
+      "value": 6.11,
+      "unit": "EUR billion",
+      "year": 2026,
+      "source_title": "GDPR Fines 2026 statistics (privacyterms.io, citing CMS Enforcement Tracker)",
+      "source_url": "https://privacyterms.io/gdpr-fines-statistics-2026",
+      "source_type": "industry",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-18",
+      "claim": "McDonald & Cranor (2008) estimated the U.S. national opportunity cost of reading online privacy policies at about USD 781 billion per year.",
+      "status": "confirmed_fact",
+      "value": 781,
+      "unit": "USD billion per year",
+      "year": 2008,
+      "source_title": "The Cost of Reading Privacy Policies (McDonald & Cranor, I/S Journal 2008)",
+      "source_url": "https://www.technologylawdispatch.com/wp-content/uploads/sites/54/2013/02/Cranor_Formatted_Final1.pdf",
+      "source_type": "peer_reviewed",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-19",
+      "claim": "Reading every privacy policy encountered would take a typical US internet user roughly 200 hours per year (reported range 200-250 hours), with ~10 minutes per policy at 250 words per minute.",
+      "status": "corroborated",
+      "value": 200,
+      "unit": "hours per person per year",
+      "year": 2008,
+      "source_title": "Improving consumer comprehension of online contractual terms: literature review (UK BEIS/BIT, 2019)",
+      "source_url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/818375/improving-consumer-comprehension-online-contractual-terms-literature-review.pdf",
+      "source_type": "government",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-20",
+      "claim": "A 2018 automated analysis of ~207,000 website privacy policies found an average reading time of 5.6 minutes per policy (vs 10 minutes in McDonald & Cranor) but argued total burden is far larger once third-party policies are counted.",
+      "status": "confirmed_fact",
+      "value": 5.6,
+      "unit": "minutes per policy",
+      "year": 2018,
+      "source_title": "An Automated Approach to Auditing Disclosure of Third-Party Data Collection in Website Privacy Policies (arXiv 1805.01187)",
+      "source_url": "https://arxiv.org/pdf/1805.01187",
+      "source_type": "peer_reviewed",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-21",
+      "claim": "Notice-and-consent cannot function as meaningful individual control at internet scale: the reading burden (hundreds of hours per year) exceeds any plausible attention budget, so 'consent' is largely a legal fiction. Combined with Pew's finding that 72% lack understanding of privacy law (2023), the Time and Information dimensions of sovereignty are already weak before AI.",
+      "status": "analytical_inference",
+      "value": null,
+      "unit": null,
+      "year": null,
+      "source_title": "Synthesis of McDonald & Cranor 2008 and Pew 2023",
+      "source_url": "https://www.technologylawdispatch.com/wp-content/uploads/sites/54/2013/02/Cranor_Formatted_Final1.pdf",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-22",
+      "claim": "Brynjolfsson, Li & Raymond's working paper found a generative AI assistant raised customer-support productivity (issues resolved per hour) by 14% on average across 5,179 agents, with a 34% gain for novice/low-skilled workers and minimal effect on the most experienced.",
+      "status": "confirmed_fact",
+      "value": 14,
+      "unit": "% productivity uplift",
+      "year": 2023,
+      "source_title": "Generative AI at Work (NBER Working Paper w31161)",
+      "source_url": "https://www.nber.org/papers/w31161",
+      "source_type": "peer_reviewed",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-23",
+      "claim": "The published QJE version (vol. 140(2), pp. 889-942, 2025) reports a 15% average increase in issues resolved per hour across 5,172 agents; the 34% novice figure could not be confirmed in the published text in this session.",
+      "status": "disputed",
+      "value": 15,
+      "unit": "% productivity uplift",
+      "year": 2025,
+      "source_title": "Generative AI at Work, Quarterly Journal of Economics",
+      "source_url": "https://economics.mit.edu/sites/default/files/2026-11/GenerativeAIatWork_qjae044.pdf",
+      "source_type": "peer_reviewed",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-24",
+      "claim": "With AI assistance, customer-support agents with two months of tenure performed about as well as agents with six months of tenure who lacked access.",
+      "status": "confirmed_fact",
+      "value": null,
+      "unit": null,
+      "year": 2023,
+      "source_title": "Will Generative AI Make You More Productive at Work? (Stanford HAI)",
+      "source_url": "https://hai.stanford.edu/news/will-generative-ai-make-you-more-productive-work-yes-only-if-youre-not-already-great-your-job",
+      "source_type": "ngo_research",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-25",
+      "claim": "Noy & Zhang's preregistered experiment (Science, 2023) found ChatGPT reduced time on mid-level professional writing tasks by about 40% and raised output quality by about 18%, while reducing inequality between workers.",
+      "status": "corroborated",
+      "value": 40,
+      "unit": "% time reduction",
+      "year": 2023,
+      "source_title": "Experimental evidence on the productivity effects of generative artificial intelligence (Noy & Zhang, Science 381)",
+      "source_url": "https://scale.stanford.edu/publications/experimental-evidence-productivity-effects-generative-artificial-intelligence",
+      "source_type": "peer_reviewed",
+      "confidence": "high",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-26",
+      "claim": "Noy & Zhang participant counts differ across versions (444 in working paper vs 453 in MIT News/EurekAlert), and authors caution real-world speed gains are smaller because of fact-checking and prompting time.",
+      "status": "confirmed_fact",
+      "value": 444,
+      "unit": "participants",
+      "year": 2023,
+      "source_title": "Noy & Zhang working paper (MIT)",
+      "source_url": "https://economics.mit.edu/sites/default/files/inline-files/Noy_Zhang_1_0.pdf",
+      "source_type": "peer_reviewed",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-27",
+      "claim": "Workers exposed to ChatGPT in the Noy & Zhang experiment were 2x as likely to use it in their real jobs two weeks later and 1.6x as likely two months later.",
+      "status": "confirmed_fact",
+      "value": 2,
+      "unit": "relative likelihood (x)",
+      "year": 2023,
+      "source_title": "Study finds ChatGPT boosts worker productivity for some writing tasks (MIT News)",
+      "source_url": "https://news.mit.edu/2023/study-finds-chatgpt-boosts-worker-productivity-writing-0714",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-28",
+      "claim": "Experimental productivity evidence supports AI strengthening the Economic dimension of individual sovereignty mainly for less-experienced workers on well-specified tasks; the gains are measured as employer-side output, not as worker income or independence, so a link to individual economic autonomy is not established.",
+      "status": "analytical_inference",
+      "value": null,
+      "unit": null,
+      "year": null,
+      "source_title": "Synthesis of Brynjolfsson et al. and Noy & Zhang",
+      "source_url": "https://www.nber.org/papers/w31161",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-29",
+      "claim": "Consumer attitudes show a persistent 'privacy paradox' signature: large majorities are concerned (81%) and feel little control (73%), yet 62% of AI-aware adults expect AI use of their data to make life easier, consistent with resignation rather than indifference.",
+      "status": "analytical_inference",
+      "value": null,
+      "unit": null,
+      "year": 2023,
+      "source_title": "Key findings about Americans and data privacy (Pew Research Center, Oct 2023)",
+      "source_url": "https://www.pewresearch.org/short-reads/2023/10/18/key-findings-about-americans-and-data-privacy/",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-30",
+      "claim": "The decline in perceived lack of control (2019 81% -> 2023 73% for companies) coinciding with rising concern about government use and declining legal understanding suggests habituation/resignation rather than genuinely restored control; no causal evidence was located.",
+      "status": "analytical_inference",
+      "value": null,
+      "unit": null,
+      "year": 2023,
+      "source_title": "How Americans View Data Privacy (Pew Research Center, Oct 2023)",
+      "source_url": "https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/",
+      "source_type": "other",
+      "confidence": "low",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-31",
+      "claim": "GDPR enforcement is heavily concentrated: roughly EUR 1.2 billion per year in 2024-2025 is small relative to the revenues of the largest platform firms, and ~57% of all fines come through a single regulator (Ireland). Fines therefore signal deterrence for Big Tech more than they deliver individual remedies.",
+      "status": "analytical_inference",
+      "value": null,
+      "unit": null,
+      "year": 2026,
+      "source_title": "DLA Piper GDPR Fines and Data Breach Survey: January 2026",
+      "source_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+      "source_type": "other",
+      "confidence": "medium",
+      "observe_or_infer": "n/a"
+    },
+    {
+      "id": "SOV-32",
+      "claim": "AI assistants that can summarise privacy policies or automate rights requests could in principle reduce the ~200-hour reading burden, strengthening the Time and Information dimensions; no systematic evaluation of such tools was located in this session.",
+      "status": "forecast",
+      "value": null,
+      "unit": null,
+      "year": null,
+      "source_title": "Inference from McDonald & Cranor 2008",
+      "source_url": "https://www.technologylawdispatch.com/wp-content/uploads/sites/54/2013/02/Cranor_Formatted_Final1.pdf",
+      "source_type": "other",
+      "confidence": "low",
+      "observe_or_infer": "n/a"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "pew_privacy_attitudes",
+      "title": "U.S. privacy and AI attitudes, Pew Research Center (2019, 2021, 2023, 2025)",
+      "description": "Share of U.S. adults reporting concern, lack of control and lack of understanding about personal data, plus AI concern. 2019 n=4,272; 2023 n=5,101; 2025 n=5,023.",
+      "rows": [
+        {
+          "series": "Concerned about how companies use their data",
+          "x": "2019",
+          "value": 79,
+          "unit": "% of U.S. adults",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/internet/2019/11/15/americans-and-privacy-concerned-confused-and-feeling-lack-of-control-over-their-personal-information/",
+          "note": "very or somewhat concerned"
+        },
+        {
+          "series": "Concerned about how companies use their data",
+          "x": "2023",
+          "value": 81,
+          "unit": "% of U.S. adults",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/",
+          "note": "very or somewhat concerned"
+        },
+        {
+          "series": "Concerned about how government uses their data",
+          "x": "2019",
+          "value": 64,
+          "unit": "% of U.S. adults",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/",
+          "note": "2019 baseline as reported in 2023 report"
+        },
+        {
+          "series": "Concerned about how government uses their data",
+          "x": "2023",
+          "value": 71,
+          "unit": "% of U.S. adults",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/",
+          "note": ""
+        },
+        {
+          "series": "Little/no control over data companies collect",
+          "x": "2019",
+          "value": 81,
+          "unit": "% of U.S. adults",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/internet/2019/11/15/americans-and-privacy-concerned-confused-and-feeling-lack-of-control-over-their-personal-information/",
+          "note": ""
+        },
+        {
+          "series": "Little/no control over data companies collect",
+          "x": "2023",
+          "value": 73,
+          "unit": "% of U.S. adults",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/",
+          "note": "Pew: ticked down vs 2019"
+        },
+        {
+          "series": "Little/no control over data government collects",
+          "x": "2019",
+          "value": 84,
+          "unit": "% of U.S. adults",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/internet/2019/11/15/americans-and-privacy-concerned-confused-and-feeling-lack-of-control-over-their-personal-information/",
+          "note": ""
+        },
+        {
+          "series": "Little/no control over data government collects",
+          "x": "2023",
+          "value": 79,
+          "unit": "% of U.S. adults",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/",
+          "note": ""
+        },
+        {
+          "series": "Little/no understanding of privacy laws",
+          "x": "2019",
+          "value": 63,
+          "unit": "% of U.S. adults",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/short-reads/2023/10/18/key-findings-about-americans-and-data-privacy/",
+          "note": "2019 baseline as reported in 2023"
+        },
+        {
+          "series": "Little/no understanding of privacy laws",
+          "x": "2023",
+          "value": 72,
+          "unit": "% of U.S. adults",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/short-reads/2023/10/18/key-findings-about-americans-and-data-privacy/",
+          "note": ""
+        },
+        {
+          "series": "More concerned than excited about AI in daily life",
+          "x": "2021",
+          "value": 37,
+          "unit": "% of U.S. adults",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/science/2025/09/17/how-americans-view-ai-and-its-impact-on-people-and-society/",
+          "note": "2021 baseline as reported in 2025 report"
+        },
+        {
+          "series": "More concerned than excited about AI in daily life",
+          "x": "2025",
+          "value": 50,
+          "unit": "% of U.S. adults",
+          "status": "historical",
+          "source_url": "https://www.pewresearch.org/science/2025/09/17/how-americans-view-ai-and-its-impact-on-people-and-society/",
+          "note": "June 2025 survey"
+        }
+      ]
+    },
+    {
+      "name": "gdpr_fines_cumulative",
+      "title": "GDPR fines: cumulative and annual totals (EUR billion)",
+      "description": "DLA Piper survey of European supervisory authorities; CMS Enforcement Tracker shown for methodological comparison.",
+      "rows": [
+        {
+          "series": "DLA Piper cumulative fines since 25 May 2018",
+          "x": "2025-01",
+          "value": 5.9,
+          "unit": "EUR billion",
+          "status": "estimate",
+          "source_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+          "note": "Derived: EUR 7.1bn (Jan 2026) minus EUR 1.2bn issued in 2025; approximate, not a directly reported figure in sources seen"
+        },
+        {
+          "series": "DLA Piper cumulative fines since 25 May 2018",
+          "x": "2026-01",
+          "value": 7.1,
+          "unit": "EUR billion",
+          "status": "historical",
+          "source_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+          "note": "as of 10 Jan 2026"
+        },
+        {
+          "series": "Annual fines issued",
+          "x": "2024",
+          "value": 1.2,
+          "unit": "EUR billion",
+          "status": "estimate",
+          "source_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+          "note": "DLA Piper says 2025 'roughly matching' 2024; value approximate"
+        },
+        {
+          "series": "Annual fines issued",
+          "x": "2025",
+          "value": 1.2,
+          "unit": "EUR billion",
+          "status": "historical",
+          "source_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+          "note": ""
+        },
+        {
+          "series": "Irish DPC cumulative fines",
+          "x": "2026-01",
+          "value": 4.04,
+          "unit": "EUR billion",
+          "status": "historical",
+          "source_url": "https://www.dlapiper.com/en/insights/publications/2026/01/dla-piper-gdpr-fines-and-data-breach-survey-january-2026",
+          "note": "~57% of cumulative total"
+        },
+        {
+          "series": "CMS Enforcement Tracker cumulative (public fines only)",
+          "x": "2026",
+          "value": 6.11,
+          "unit": "EUR billion",
+          "status": "historical",
+          "source_url": "https://privacyterms.io/gdpr-fines-statistics-2026",
+          "note": "secondary report of CMS tracker; different method"
+        }
+      ]
+    },
+    {
+      "name": "genai_productivity_uplift",
+      "title": "Experimental/quasi-experimental generative-AI productivity estimates",
+      "description": "Headline effect sizes from two widely cited studies; measures differ and are not directly comparable.",
+      "rows": [
+        {
+          "series": "Brynjolfsson, Li & Raymond: issues resolved/hour, all agents (NBER WP)",
+          "x": "2023",
+          "value": 14,
+          "unit": "% uplift",
+          "status": "historical",
+          "source_url": "https://www.nber.org/papers/w31161",
+          "note": "5,179 agents"
+        },
+        {
+          "series": "Brynjolfsson, Li & Raymond: issues resolved/hour, all agents (QJE)",
+          "x": "2025",
+          "value": 15,
+          "unit": "% uplift",
+          "status": "historical",
+          "source_url": "https://economics.mit.edu/sites/default/files/2026-11/GenerativeAIatWork_qjae044.pdf",
+          "note": "5,172 agents; published version"
+        },
+        {
+          "series": "Brynjolfsson, Li & Raymond: novice/low-skilled agents (NBER WP)",
+          "x": "2023",
+          "value": 34,
+          "unit": "% uplift",
+          "status": "historical",
+          "source_url": "https://www.nber.org/papers/w31161",
+          "note": "not confirmed in published version in this session"
+        },
+        {
+          "series": "Noy & Zhang: time on writing tasks",
+          "x": "2023",
+          "value": 40,
+          "unit": "% reduction",
+          "status": "historical",
+          "source_url": "https://scale.stanford.edu/publications/experimental-evidence-productivity-effects-generative-artificial-intelligence",
+          "note": "Science 381; ~444-453 participants"
+        },
+        {
+          "series": "Noy & Zhang: output quality",
+          "x": "2023",
+          "value": 18,
+          "unit": "% increase",
+          "status": "historical",
+          "source_url": "https://scale.stanford.edu/publications/experimental-evidence-productivity-effects-generative-artificial-intelligence",
+          "note": "blind graders"
+        }
+      ]
+    },
+    {
+      "name": "privacy_policy_reading_burden",
+      "title": "Estimated burden of reading privacy policies",
+      "description": "Time per policy and aggregate burden estimates.",
+      "rows": [
+        {
+          "series": "Minutes per policy",
+          "x": "McDonald & Cranor 2008",
+          "value": 10,
+          "unit": "minutes",
+          "status": "estimate",
+          "source_url": "https://arxiv.org/pdf/1805.01187",
+          "note": "as cited in 2018 arXiv paper"
+        },
+        {
+          "series": "Minutes per policy",
+          "x": "Automated analysis 2018 (~207k sites)",
+          "value": 5.6,
+          "unit": "minutes",
+          "status": "estimate",
+          "source_url": "https://arxiv.org/pdf/1805.01187",
+          "note": "first-party policies only"
+        },
+        {
+          "series": "Hours per person per year",
+          "x": "McDonald & Cranor 2008",
+          "value": 200,
+          "unit": "hours",
+          "status": "estimate",
+          "source_url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/818375/improving-consumer-comprehension-online-contractual-terms-literature-review.pdf",
+          "note": "approx.; range 200-250 reported"
+        },
+        {
+          "series": "National opportunity cost (US)",
+          "x": "McDonald & Cranor 2008",
+          "value": 781,
+          "unit": "USD billion/year",
+          "status": "estimate",
+          "source_url": "https://www.technologylawdispatch.com/wp-content/uploads/sites/54/2013/02/Cranor_Formatted_Final1.pdf",
+          "note": "2008 dollars"
+        }
+      ]
+    }
+  ],
+  "contradictions": [
+    "Brynjolfsson, Li & Raymond: NBER working paper reports 14% average uplift (5,179 agents); published QJE version reports 15% (5,172 agents). The widely quoted 34% novice figure is from the working paper and was not confirmed in the published version in this session.",
+    "Cumulative GDPR fines: DLA Piper (survey of regulators) reports ~EUR 7.1bn to Jan 2026; CMS Enforcement Tracker (publicly documented fines only) reports ~EUR 6.11bn. Neither is 'wrong'; they measure different things, and DLA Piper totals include fines still under appeal (analytical caveat).",
+    "Privacy-policy reading time: McDonald & Cranor (2008) ~10 min/policy vs 2018 automated analysis 5.6 min/policy; the latter argues aggregate burden is larger once third-party policies are counted, so lower per-policy time does not mean a lower total burden.",
+    "Noy & Zhang participant count: 444 (working paper) vs 453 (MIT News, EurekAlert).",
+    "Pew 2019->2023: concern about company data use rose slightly (79%->81%) and concern about government use rose (64%->71%), yet perceived lack of control fell (81%->73% companies; 84%->79% government). Competing explanations: genuine gains from new state laws/tools vs habituation/resignation; no causal evidence found.",
+    "Privacy paradox: high stated concern coexists with continued disclosure and expectations of benefit (62% of AI-aware adults expect AI use of data to make life easier). Literature disputes whether this is irrational behaviour, rational trade-off, or resignation under structural constraint (not re-verified in this session)."
+  ],
+  "limitations": [
+    "Web search budget for the session was exhausted after ~11 searches; key items (Penney 2016 Wikipedia chilling-effects study, Stoycheff 2016, Posner & Weyl data-as-labor, Solid pods adoption, data cooperatives, Zuboff critiques, Nissenbaum contextual integrity, Dell'Acqua et al. 'jagged frontier', 2025-2026 solo-entrepreneur data, open-weight model pricing) could not be verified and are discussed only qualitatively, without statistics.",
+    "WebFetch could not reach pewresearch.org or nber.org (hosts outside the session's allowed network domains); all figures come from search-result snippets rather than full-text reading.",
+    "GDPR data-subject-rights (DSAR) usage statistics were not located; the dossier therefore lacks evidence on how often individuals actually exercise access/portability/erasure rights.",
+    "Pew data are U.S.-only; Australian and EU attitude data were not gathered in this workstream.",
+    "Productivity studies measure task-level output inside firms, not individual income, bargaining power or self-employment, so their bearing on 'economic sovereignty' is indirect.",
+    "The 2024 annual GDPR fine figure and Jan-2025 cumulative value in the dataset are approximations derived from DLA Piper's 'roughly matching' statement, labelled as estimates."
+  ],
+  "unresolved": [
+    "What share of EU/UK residents have ever filed a data subject access, portability or erasure request, and how has volume changed since generative AI (including requests to AI labs about training data)?",
+    "Does the 2019->2023 drop in perceived lack of control reflect real improvement (state laws, OS-level tracking controls) or resignation?",
+    "Do AI productivity gains translate into higher individual earnings or more solo/independent work, or are they captured by employers and platform providers?",
+    "How large is the cost and capability gap between open-weight models individuals can run locally and frontier closed models in late 2026, and does that gap determine intellectual sovereignty?",
+    "Can AI agents acting as personal privacy fiduciaries (reading policies, negotiating consent, filing rights requests) restore meaningful consent, or will they be outpaced by AI-driven inference that never needs consent?",
+    "How should law handle inferences about people who never shared data (group/networked privacy), which consent-based regimes structurally cannot reach?",
+    "Have data cooperatives, data trusts or data-dividend proposals produced any measurable income or bargaining gains for individuals at scale?"
+  ]
+}

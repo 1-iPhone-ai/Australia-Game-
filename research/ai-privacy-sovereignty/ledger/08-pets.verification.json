@@ -1,0 +1,728 @@
+{
+  "workstream": "Privacy-Preserving Technology",
+  "prefix": "PET",
+  "verdicts": [
+    {
+      "claim_id": "PET-01",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://arxiv.org/abs/2507.13575",
+      "note": "Live WebSearch confirms all three points: Apple's 2025 tech report and updates page describe a ~3B on-device model with KV-cache sharing and 2-bit quantization-aware training, and a Parallel-Track Mixture-of-Experts (PT-MoE) server model on Private Cloud Compute. The claim is a sourced fact, so 'analytical_inference' is the wrong label; it should be confirmed_fact. Material update the dossier misses: at WWDC in June 2026 Apple announced a third generation (AFM 3). It has a 3B dense AFM 3 Core plus a ~20B sparse on-device AFM 3 Core Advanced that activates ~1-4B parameters. Apple says the family was 'custom-built in collaboration with Google', and press (TNW, 9to5Mac) reports some cloud models run on Nvidia GPUs in Google's cloud. Sources: machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models; thenextweb.com/news/apple-third-generation-foundation-models-afm."
+    },
+    {
+      "claim_id": "PET-02",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2312.11805",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. This matches the Gemini 1.0 report: Nano-1 1.8B and Nano-2 3.25B, distilled from larger Gemini models and 4-bit quantized. The arXiv ID is correct. Once the primary is checked, upgrade to confirmed_fact; it is a historical fact, not an inference."
+    },
+    {
+      "claim_id": "PET-03",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://developer.android.com/ai/gemini-nano",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. Gemini Nano runs through the Android AICore system service, which developers reach via the ML Kit GenAI APIs (2025), and inference happens on the device. Caveats: only on supported flagship devices, and on-device inference does not rule out telemetry, or apps sending the outputs elsewhere."
+    },
+    {
+      "claim_id": "PET-04",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://security.apple.com/blog/private-cloud-compute/",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. PCC was announced 10 June 2024. Apple lists five core requirements: stateless computation on personal user data, ENFORCEABLE GUARANTEES, no privileged runtime access, non-targetability, and verifiable transparency. The claim leaves out 'enforceable guarantees'. Attested release measurements in a public transparency log are correctly described. Also relevant (see PET-01): AFM 3 (2026) reportedly runs some cloud models on Nvidia hardware in Google's cloud. If so, the Apple-silicon PCC attestation chain may not cover all Apple Intelligence cloud inference, and this needs checking."
+    },
+    {
+      "claim_id": "PET-05",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://security.apple.com/blog/pcc-security-research/",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. On 24 Oct 2024 Apple published the PCC Security Guide, a Virtual Research Environment and source code for selected PCC components. It added PCC to Apple Security Bounty, paying up to USD 1,000,000 for remote attacks on request data (arbitrary code execution with arbitrary entitlements)."
+    },
+    {
+      "claim_id": "PET-06",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2409.03992",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. This matches the abstract of Zhu et al. (2024): overhead stays below ~7% for most typical LLM queries, comes mainly from encrypted PCIe transfers, and approaches zero for larger models and longer sequences. Fix the metadata: source_type is 'peer_reviewed' but this is an arXiv preprint by an industry-affiliated (Phala Network) team. It measures H100 only, not Blackwell."
+    },
+    {
+      "claim_id": "PET-07",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://batteringram.eu/",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. Battering RAM was disclosed Oct 2025 by KU Leuven and University of Birmingham (to appear at IEEE S&P 2026). A custom DDR4 interposer costing under USD 50 uses dynamic aliasing to break Intel Scalable SGX and AMD SEV-SNP (including attestation). Intel and AMD said physical attacks are outside their threat model."
+    },
+    {
+      "claim_id": "PET-08",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://wiretap.fail/",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. WireTap (Georgia Tech and Purdue, 2025) used a passive DDR4 interposer under ~USD 1,000. It exploited deterministic AES-XTS memory encryption to extract the SGX Quoting Enclave ECDSA attestation key, which allows forged attestation."
+    },
+    {
+      "claim_id": "PET-09",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://tee.fail/",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. TEE.Fail was disclosed late Oct 2025 by Georgia Tech, Purdue and Synkhronix. It used a DDR5 interposer under ~USD 1,000 to extract keys, including attestation keys, from Intel TDX and AMD SEV-SNP with Ciphertext Hiding. The authors also showed that NVIDIA GPU confidential-computing attestation can be undermined through the compromised CPU TEE. As stated, the claim is accurate."
+    },
+    {
+      "claim_id": "PET-10",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://tee.fail/",
+      "note": "Analytical inference, correctly labelled and well supported by PET-07..09. One nuance: the attacks need physical access plus DDR bus interposition, and in TEE.Fail's case deterministic encryption, so mitigations such as integrity protection or randomized encryption could change this. The dossier's own 'unresolved' list flags that."
+    },
+    {
+      "claim_id": "PET-11",
+      "verdict": "corrected",
+      "corrected_claim": "Meta began rolling out default end-to-end encryption for personal Messenger chats and calls on 6 December 2023. Messages use the Signal Protocol, and Meta's own Labyrinth protocol provides encrypted server-side message storage.",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://about.fb.com/news/2023/12/default-end-to-end-encryption-on-messenger/",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. The date (rollout began 6 Dec 2023) and scope (personal chats and calls) are right. Labyrinth is described wrongly: it is Meta's own protocol for encrypted message STORAGE and multi-device sync, published as a Meta whitepaper, and is not derived from the Signal Protocol. Message transport uses the Signal Protocol."
+    },
+    {
+      "claim_id": "PET-12",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://signal.org/blog/whatsapp-complete/",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. Signal's blog announced completion on 5 April 2016."
+    },
+    {
+      "claim_id": "PET-13",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://investor.atmeta.com/",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. Zuckerberg said on Meta's Q1 2025 earnings call (30 Apr 2025) that WhatsApp has more than 3 billion monthly actives. 'Largest default-E2EE system' is a reasonable inference. This is a sourced company statement, so upgrade to confirmed_fact (company self-report) once the transcript is checked."
+    },
+    {
+      "claim_id": "PET-14",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://security.apple.com/blog/imessage-pq3/",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. PQ3 was announced 21 Feb 2024 and shipped in iOS 17.4 (March 2024), and iMessage has been E2EE since its Oct 2011 launch. Nuance: Messages in iCloud is itself E2EE, but its key is stored in standard iCloud Backup, so Apple can access it unless Advanced Data Protection is on. ADP is no longer available to new UK users since Feb 2025 (sibling FOR-36), which this claim should mention."
+    },
+    {
+      "claim_id": "PET-15",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.gsma.com/",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. GSMA announced RCS Universal Profile 3.0 with MLS-based E2EE in March 2025, and Apple said it would add support in future iOS, iPadOS, macOS and watchOS updates. The checker recalls reports that iOS 26.4 betas (early 2026) tested E2EE RCS, but could not confirm whether it shipped generally by Dec 2026. Keep the 'unverified' caveat. The source URL is only the GSMA homepage and should be replaced with the specific UP 3.0 announcement."
+    },
+    {
+      "claim_id": "PET-16",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://eprint.iacr.org/2010/520",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. Gentry-Halevi (ePrint 2010/520, Eurocrypt 2011) reported recrypt times from about 30 s (small) to about 30 min (large parameters). FHEW (ePrint 2014/816) reported under 1 s (~0.5-0.7 s), and TFHE (ePrint 2016/870) under 0.1 s (~52 ms). The values are upper bounds and fine for a log chart. The units differ: Gentry-Halevi refreshes a whole ciphertext while FHEW/TFHE bootstrap a single gate, so the chart should note that this is not like-for-like."
+    },
+    {
+      "claim_id": "PET-17",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://eprint.iacr.org/2016/870",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. The title and result match (Asiacrypt 2016), with ~52 ms per gate bootstrap reported."
+    },
+    {
+      "claim_id": "PET-18",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://eprint.iacr.org/2016/870",
+      "note": "Analytical inference, correctly labelled. The 10^3-10^6 slowdown range is the commonly cited span and is reasonable, but no source is given. The central 'value': 4 is an arbitrary midpoint, so do not chart it as a measurement. It omits 2025-26 GPU/ASIC acceleration (e.g., DARPA DPRIVE, Zama GPU TFHE, Niobium/Cornami/Optalysys accelerators), which may narrow the gap. Spot check only."
+    },
+    {
+      "claim_id": "PET-19",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://machinelearning.apple.com/research/homomorphic-encryption",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. Apple ML Research (Oct 2024) describes BFV-based PIR and private nearest-neighbour search for Enhanced Visual Search (landmarks) and Live Caller ID Lookup, plus the open-source swift-homomorphic-encryption library (July 2024). Missing context: Enhanced Visual Search was enabled by default in iOS 18 and drew public criticism in Dec 2024-Jan 2025 for running without opt-in. That is a useful example of a PET deployed without consent."
+    },
+    {
+      "claim_id": "PET-20",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.census.gov/programs-surveys/decennial-census/decade/2020/planning-management/process/disclosure-avoidance/differential-privacy.html",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. The June 2021 production settings give a total of 19.61 (17.14 persons, 2.47 housing units). Technically these are epsilon equivalents of a zCDP budget (rho = 2.63 total), not pure-DP epsilons, and the claim should say so. Alabama v. Department of Commerce (2021): a three-judge panel denied a preliminary injunction in June 2021, and Alabama later dropped the case."
+    },
+    {
+      "claim_id": "PET-21",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/1709.02753",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. POSSIBLE NUMBER ERROR. The checker recalls the Tang et al. abstract as saying overall privacy loss is 'as high as 16 per day for the four collection modules studied', not 14. Press coverage (Wired, Sep 2017) cited about 14 per day for macOS and 43 for iOS 10. Per-datum epsilon of 1-2 is consistent. Check the abstract before charting; the likely correction is 16."
+    },
+    {
+      "claim_id": "PET-22",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://research.google/blog/vaultgemma-the-worlds-most-capable-differentially-private-llm/",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. VaultGemma (Sept 2025) is a 1B model trained from scratch with DP-SGD, with a sequence-level guarantee of about epsilon <= 2.0 and delta ~1.1e-10 over 1024-token sequences. Google compared its utility to non-private models from about five years earlier (GPT-2 1.5B class)."
+    },
+    {
+      "claim_id": "PET-23",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://research.google/blog/federated-learning-collaborative-machine-learning-without-centralized-training-data/",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. Google's April 2017 blog introduced FL for Gboard. A 2022 blog and later papers (2023-24) report Gboard LMs trained with FL and formal DP guarantees."
+    },
+    {
+      "claim_id": "PET-24",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://eprint.iacr.org/2008/068",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. Bogetoft et al., FC 2009 (ePrint 2008/068): the Danish sugar-beet auction ran in January 2008. The examples given (Boston wage-gap study, Google Private Join and Compute ad measurement, threshold custody) are accurate. It omits Prio/DAP split-trust aggregation (Exposure Notification analytics, Firefox telemetry), which is the largest consumer-scale MPC-style deployment. See the dataset correction."
+    },
+    {
+      "claim_id": "PET-25",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://github.com/google/longfellow-zk",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. Google announced ZKP-based age assurance for Google Wallet in Apr-May 2025 and open-sourced Longfellow ZK around July 2025."
+    },
+    {
+      "claim_id": "PET-26",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://digital-strategy.ec.europa.eu/en/policies/eu-age-verification",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. The Commission published the blueprint on 14 July 2025 for piloting in Denmark, Greece, Spain, France and Italy. The checker recalls that more states (e.g., Cyprus, Ireland) joined later in 2025, so '5' refers to the initial pilot only."
+    },
+    {
+      "claim_id": "PET-27",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://eur-lex.europa.eu/eli/reg/2024/1183/oj",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. The regulation entered into force 20 May 2024. Wallets are due 24 months after the first implementing acts enter into force; those were adopted 28 Nov 2024 and took effect around late Dec 2024, giving a deadline of about end-2026. The regulation's text requires selective disclosure, and unlinkability is required in specific contexts. Whether member states met the deadline by Dec 2026 is unverified."
+    },
+    {
+      "claim_id": "PET-28",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.usenix.org/conference/usenixsecurity20/presentation/shan",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. Fawkes reported protection of 95%+ (and 100% in some settings) against Azure Face, Amazon Rekognition and Face++ at the time."
+    },
+    {
+      "claim_id": "PET-29",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2106.14851",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. The authors, venue (ICLR 2022) and finding (adaptive and future models defeat Fawkes and LowKey) are correct."
+    },
+    {
+      "claim_id": "PET-30",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2406.12027",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. The authors and findings are correct: noisy upscaling and similar low-effort methods bypass Glaze, Mist and Anti-DreamBooth. Note that it was published at ICLR 2025."
+    },
+    {
+      "claim_id": "PET-31",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. The 2025-06-18 revision classifies MCP servers as OAuth resource servers and requires RFC 8707 resource indicators; OAuth 2.1 is the base. The later 2025-11-25 revision (e.g., client ID metadata documents, enterprise auth work) is not mentioned. The claim that it does not constrain post-authorization data use is a correct inference."
+    },
+    {
+      "claim_id": "PET-32",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://blogs.windows.com/windowsexperience/2024/09/27/update-on-recall-security-and-privacy-architecture/",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. The 27 Sept 2024 blog confirms opt-in, VBS enclave processing, encrypted snapshots and Windows Hello ESS gating. Recall reached general availability on Copilot+ PCs in April 2025, and third parties (e.g., Signal and Brave in mid-2025) added blocking of Recall snapshots. That context is worth adding."
+    },
+    {
+      "claim_id": "PET-33",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://csrc.nist.gov/pubs/sp/800/226/final",
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. NIST SP 800-226 was finalized in March 2025 and includes the 'differential privacy pyramid'."
+    },
+    {
+      "claim_id": "PET-34",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/html/2612.02638v1",
+      "note": "This is a Dec 2026 preprint, after the checker's knowledge cutoff, and arxiv.org is blocked in this session. The sibling ledger (03-agents, AGT-16) also rated it unverifiable. Arithmetic: 284/16 = 17.75. The stated 17.9x is consistent only as a ratio of unrounded means, and the sample was tiny (three investigators). The dossier's headline 'about 18x cheaper' should carry the n=3 caveat. 'estimate' with medium confidence is acceptable. The inference that E2EE, TEEs and FHE do not protect against inference from public data is sound."
+    },
+    {
+      "claim_id": "PET-35",
+      "verdict": "corrected",
+      "corrected_claim": "Content-protecting PETs (E2EE, TEEs, FHE/MPC, DP) enforce privacy only over the data flow they wrap. Metadata needs separate, less widely deployed PETs (OHTTP relays, sealed sender, mixnets). No PET covers endpoint compromise, inference from public data, or what an authorized recipient (including the user's AI agent) does later. Enforceable guarantees therefore hold per channel, not system-wide.",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://security.apple.com/blog/private-cloud-compute/",
+      "note": "This analytical inference is mostly sound, but 'PETs cannot enforce privacy over metadata' overstates it. A class of PETs targets metadata specifically: OHTTP relays (used by PCC for non-targetability and by Apple Enhanced Visual Search), Signal sealed sender, mixnets, Tor, and iCloud Private Relay. The accurate version is that content-protecting PETs (E2EE, TEE, FHE, DP) do not protect metadata unless paired with metadata-protecting PETs, which are less widely deployed."
+    },
+    {
+      "claim_id": "PET-36",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2409.03992",
+      "note": "This analytical inference is reasonable and supported by the 2025 trend toward TEE-based cloud AI privacy: Apple PCC, Meta WhatsApp Private Processing (Apr 2025), Google Private AI Compute (Nov 2025), none of which the dossier mentions. Two caveats. 'ZK carries 2-6 orders of magnitude overhead' is true relative to the computation proven, but absolute latency for credential proofs is sub-second to seconds on phones, so it is not a practical barrier for age proofs. The '3B-class on-device model' is now outdated, because Apple's AFM 3 (June 2026) runs a ~20B sparse model on-device."
+    }
+  ],
+  "dataset_checks": [
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "TRL",
+      "series": "On-device AI (3B-class LLM)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Deployed at scale. Series name is outdated: Apple AFM 3 (2026) adds a ~20B sparse on-device model."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "overhead_log10",
+      "series": "On-device AI (3B-class LLM)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Defined as overhead vs local plaintext, so 0 by construction. Analyst estimate."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "adoption_log10_users",
+      "series": "On-device AI (3B-class LLM)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Plausible order of magnitude (~3x10^8), but there is no sourced device count. Apple Intelligence-eligible devices plus Gemini Nano Android devices may exceed 10^8.5."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "TRL",
+      "series": "Apple Private Cloud Compute",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Analyst estimate; plausible."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "overhead_log10",
+      "series": "Apple Private Cloud Compute",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Analyst estimate; plausible relative to non-attested cloud."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "adoption_log10_users",
+      "series": "Apple Private Cloud Compute",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "No sourced figure. AFM 3 reportedly runs some cloud models on Nvidia GPUs in Google's cloud, so it is unclear what share of Apple Intelligence cloud traffic stays on PCC."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "TRL",
+      "series": "CPU TEE (SEV-SNP / TDX)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Generally available on all major clouds. Note that the 2025 interposer attacks reduce assurance but not TRL."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "overhead_log10",
+      "series": "CPU TEE (SEV-SNP / TDX)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "~12% (10^0.05) is within the commonly reported low single to low double digit range."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "adoption_log10_users",
+      "series": "CPU TEE (SEV-SNP / TDX)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "'People reached' is ill-defined for server TEEs, and there is no source."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "TRL",
+      "series": "GPU confidential computing (H100/Blackwell)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Analyst estimate; H100 CC is GA on Azure/GCP."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "overhead_log10",
+      "series": "GPU confidential computing (H100/Blackwell)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "10^0.03 = ~7%, consistent with PET-06's upper typical bound for H100. Blackwell is unmeasured."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "adoption_log10_users",
+      "series": "GPU confidential computing (H100/Blackwell)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "No source."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "TRL",
+      "series": "E2EE messaging (default)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Deployed at billions scale."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "overhead_log10",
+      "series": "E2EE messaging (default)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Negligible."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "adoption_log10_users",
+      "series": "E2EE messaging (default)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "WhatsApp alone has >3bn monthly users (10^9.48); 9.5 is a fair floor for all default-E2EE services."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "TRL",
+      "series": "Differential privacy (statistics/telemetry)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Census 2020, Apple/Google telemetry."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "overhead_log10",
+      "series": "Differential privacy (statistics/telemetry)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Compute overhead is ~0, but the accuracy cost is the real overhead. The chart should note this."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "adoption_log10_users",
+      "series": "Differential privacy (statistics/telemetry)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Billions of devices via OS telemetry; plausible."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "TRL",
+      "series": "Differential privacy (LLM training)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "For >=1B-parameter LLMs, VaultGemma is research or an open release, so TRL 6 is fair. Small production LMs (Gboard) are already DP-trained, so define the row carefully."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "overhead_log10",
+      "series": "Differential privacy (LLM training)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "A 5x compute overhead is plausible (larger batches for DP-SGD), but there is no source, and the main cost is utility, not compute."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "adoption_log10_users",
+      "series": "Differential privacy (LLM training)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Inconsistent with the Federated learning row. Gboard production LMs are trained with FL+DP and reach ~10^9 users, and Apple uses DP to generate synthetic data for Apple Intelligence (2025). The value 4.0 holds only if the row is restricted to >=1B-parameter DP LLMs; otherwise it is ~9."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "TRL",
+      "series": "Federated learning",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Production since 2017."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "overhead_log10",
+      "series": "Federated learning",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Analyst estimate; plausible."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "adoption_log10_users",
+      "series": "Federated learning",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Gboard and Apple keyboard: ~10^9."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "TRL",
+      "series": "Secure multiparty computation",
+      "verdict": "corrected",
+      "corrected_value": 9,
+      "note": "MPC has run in production since 2008 (sugar-beet auction), and is used in threshold-key custody, Google Private Join and Compute, and Prio/DAP aggregation for Exposure Notification and Firefox telemetry. That is TRL 9 for narrow workloads, consistent with how the 'FHE (narrow)' row is treated."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "overhead_log10",
+      "series": "Secure multiparty computation",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Workload-dependent; 10^2 is a fair central value."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "adoption_log10_users",
+      "series": "Secure multiparty computation",
+      "verdict": "corrected",
+      "corrected_value": 7.0,
+      "note": "Too low. Prio-based Exposure Notification analytics (2020-22) and Firefox DAP telemetry reached tens of millions of devices, so ~10^7 is a better order of magnitude (low confidence; checker estimate)."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "TRL",
+      "series": "Zero-knowledge proofs (age/credential)",
+      "verdict": "corrected",
+      "corrected_value": 8,
+      "note": "Google Wallet ZK age proofs are live in production (2025), so TRL 8-9 rather than 7. ZK proofs in general have been production-grade since Zcash (2016)."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "overhead_log10",
+      "series": "Zero-knowledge proofs (age/credential)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Prover overhead relative to the statement is large, but absolute latency is sub-second to seconds. Note this."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "adoption_log10_users",
+      "series": "Zero-knowledge proofs (age/credential)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "No source for Wallet ZK usage."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "TRL",
+      "series": "FHE (narrow: PIR / nearest-neighbour)",
+      "verdict": "corrected",
+      "corrected_value": 9,
+      "note": "Apple Enhanced Visual Search and Live Caller ID Lookup run HE in production on iOS 18+ (EVS on by default), which meets the TRL 9 definition (proven in operational environment). Rating it below E2EE/DP is inconsistent."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "overhead_log10",
+      "series": "FHE (narrow: PIR / nearest-neighbour)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Analyst estimate; plausible."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "adoption_log10_users",
+      "series": "FHE (narrow: PIR / nearest-neighbour)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Default-on EVS on iOS 18+ implies hundreds of millions of devices; 8.5 is plausible."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "TRL",
+      "series": "FHE (general / LLM inference)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Research prototypes."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "overhead_log10",
+      "series": "FHE (general / LLM inference)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Within the commonly cited 10^3-10^6 range; unsourced."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "adoption_log10_users",
+      "series": "FHE (general / LLM inference)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Effectively negligible; illustrative value."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "TRL",
+      "series": "EUDI wallet / decentralized identity",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Depends on the Dec 2026 rollout status, which was not verified."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "overhead_log10",
+      "series": "EUDI wallet / decentralized identity",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Negligible compute overhead."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "adoption_log10_users",
+      "series": "EUDI wallet / decentralized identity",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "No source. National wallets (e.g., Italy's IT-Wallet) may already exceed 10^6.5; check."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "TRL",
+      "series": "Anti-facial-recognition cloaking",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Tools are released software (high TRL as software), but efficacy is low. TRL here conflates maturity with efficacy, and the chart note should say so."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "overhead_log10",
+      "series": "Anti-facial-recognition cloaking",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "No runtime overhead for the protected party (one-off processing)."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "adoption_log10_users",
+      "series": "Anti-facial-recognition cloaking",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Glaze, Nightshade and Fawkes reportedly had combined downloads in the low millions (~10^6+), so 5.5 may be low. Unsourced."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "TRL",
+      "series": "Agent permission controls (MCP OAuth)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Spec exists and is implemented in major clients; plausible."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "overhead_log10",
+      "series": "Agent permission controls (MCP OAuth)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Negligible."
+    },
+    {
+      "dataset": "pet_maturity_matrix",
+      "x": "adoption_log10_users",
+      "series": "Agent permission controls (MCP OAuth)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "No source."
+    },
+    {
+      "dataset": "fhe_bootstrapping_trend_unverified",
+      "x": "2011",
+      "series": "Gentry-Halevi (largest params)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. ~30 min at largest parameters; matches ePrint 2010/520 (Eurocrypt 2011). Unit differs: whole-ciphertext recrypt, not a gate bootstrap."
+    },
+    {
+      "dataset": "fhe_bootstrapping_trend_unverified",
+      "x": "2014",
+      "series": "FHEW gate bootstrap",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. The 'less than a second' upper bound matches the ePrint 2014/816 title; measured ~0.5-0.7 s."
+    },
+    {
+      "dataset": "fhe_bootstrapping_trend_unverified",
+      "x": "2016",
+      "series": "TFHE gate bootstrap",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. The '<0.1 s' upper bound matches the ePrint 2016/870 title; measured ~52 ms."
+    },
+    {
+      "dataset": "e2ee_milestones_unverified",
+      "x": "2011",
+      "series": "iMessage (default E2EE at launch)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. iMessage launched with iOS 5 in Oct 2011, E2EE by default."
+    },
+    {
+      "dataset": "e2ee_milestones_unverified",
+      "x": "2016",
+      "series": "WhatsApp (Signal Protocol complete)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. Completed 5 Apr 2016."
+    },
+    {
+      "dataset": "e2ee_milestones_unverified",
+      "x": "2023",
+      "series": "Messenger (default 1:1 E2EE rollout)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. Rollout began 6 Dec 2023."
+    },
+    {
+      "dataset": "e2ee_milestones_unverified",
+      "x": "2025",
+      "series": "WhatsApp monthly users",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Checked against the checker's background knowledge (cutoff Jun 2026). Not live-fetched: WebSearch budget ran out and WebFetch hosts were blocked. Meta's Q1 2025 call (30 Apr 2025) said >3bn monthly actives. Mixing a user count into a 'default E2EE flag' dataset is a unit mismatch; split it into its own series."
+    }
+  ],
+  "missing_or_weak": [
+    "No live sourcing at all. The original agent labelled every checkable historical fact 'analytical_inference'. That is a mislabel: most of these claims (PET-02..09, 11-17, 19-33) are verifiable facts that should become confirmed_fact or historical once primaries are fetched, not inferences.",
+    "Apple's third-generation foundation models (WWDC, June 2026) are missing. They add a ~20B sparse on-device model (AFM 3 Core Advanced) and are described as built 'in collaboration with Google', with press reports that some cloud models run on Nvidia GPUs in Google's cloud. This bears directly on whether Apple Intelligence cloud inference remains inside the PCC attestation model.",
+    "Competing TEE-based cloud-AI privacy architectures are missing: Meta's WhatsApp Private Processing (Apr 2025) and Google's Private AI Compute (Nov 2025). Both are central evidence for PET-36's claim that the economics push providers toward TEEs.",
+    "Australia-specific context is absent, although the repository targets Australia. Gaps: the Age Assurance Technology Trial (2025) and the social media minimum-age law (in force 10 Dec 2025), a real-world test of privacy-preserving age assurance; the Telecommunications (Assistance and Access) Act 2018 (TOLA) technical assistance/capability notices against E2EE; and the Privacy Act reform tranches (2024).",
+    "Encryption-access pressure is only cross-referenced. Gaps: Apple's withdrawal of ADP for new UK users (Feb 2025; sibling FOR-36), EU CSAM regulation ('Chat Control') status in 2025-26, and the effect of these on PET-14's iCloud backup point.",
+    "Metadata-protecting PETs (OHTTP relays, sealed sender, mixnets, iCloud Private Relay) are omitted. This leads PET-35 to overstate the point that PETs cannot address metadata.",
+    "The Apple Enhanced Visual Search default-on controversy (Dec 2024-Jan 2025) is missing. It is a key example that deploying PETs does not equal consent.",
+    "FHE/MPC hardware acceleration in 2025-26 (DARPA DPRIVE outcomes, GPU TFHE, commercial FHE accelerators) is not covered, so the FHE overhead estimates may be stale.",
+    "The maturity matrix TRL ratings are internally inconsistent. MPC and FHE (narrow) are in production yet rated below E2EE/DP, and DP-LLM adoption contradicts the FL+DP Gboard deployment. TRL also conflates maturity with efficacy (anti-FR cloaking).",
+    "There is no measured overhead or attack evidence for Blackwell/TEE-I/O, and no vendor mitigation status for DDR5 interposer attacks by late 2026.",
+    "PET-34's 'about 18x cheaper' headline rests on n=3 investigators in an unverified Dec 2026 preprint, yet is used in the bottom line without a sample-size caveat."
+  ],
+  "overall_assessment": "The dossier is technically careful and candid that nothing was fetched. Within the checker's limits (one live WebSearch confirming PET-01; WebFetch blocked for machinelearning.apple.com and arxiv.org; shared search budget then exhausted), its recalled facts are largely accurate. Most numeric claims match the checker's independent knowledge: Census 19.61, the <USD 50 / <USD 1,000 interposers, the PCC USD 1M bounty, the H100 <7% overhead, the FHE bootstrap milestones, VaultGemma at 1B and eps<=2, and WhatsApp >3bn. There are three substantive errors or overstatements. First, PET-11 misdescribes Labyrinth as Signal-derived. Second, PET-21's 14/day may be 16/day per the paper abstract. Third, PET-35 overstates that PETs cannot touch metadata. The biggest weaknesses are omissions: Apple's June 2026 AFM 3 (20B on-device, Google collaboration, reported non-PCC hosting), Meta Private Processing and Google Private AI Compute, and all Australia-specific PET policy (age-assurance trial, TOLA). The maturity matrix contains inconsistent TRL ratings (MPC, ZK and FHE-narrow are underrated) and unsourced adoption figures. It should be presented strictly as illustrative analyst judgement. Status labels need a systematic fix: verified facts should not be labelled analytical_inference, and the 'verified' verdicts here rest mostly on checker knowledge, not live primaries."
+}

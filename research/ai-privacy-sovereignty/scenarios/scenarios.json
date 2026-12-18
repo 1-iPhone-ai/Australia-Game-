@@ -1,0 +1,3061 @@
+{
+  "method": "Structured expert judgement, not a statistical model. Eight drivers were defined and weighted (weights sum to 1). For each driver the current evidence (ledger claim IDs) was read and expressed as an allocation of 100 points across the three scenarios for 2030 and for 2040 ('scores' = 2030 allocation, 'scores_2040' = 2040; 2035 is the linear midpoint). Scenario probabilities = weighted linear pool of driver allocations, then blended with (a) a residual-weighted ignorance prior (25/50/25, post-review; was uniform) with weight lambda = 0.10/0.20/0.30 for 2030/2035/2040 to reflect decaying forecast reliability [FOR-40], and (b) a status-quo (Uneven; Dominance for China) component with weight mu = 0.25/0.15/0.10 (post-review; was 0.25/0.10/0.00) to reflect institutional inertia. Uncertainty: 20,000-draw Monte Carlo (10,000 per region) perturbing weights (Dirichlet, concentration 40), allocations (independent N(0,7) points per driver plus a correlated N(0,6) systematic shock), lambda (+/-50%), mu (0 to 2x) and the prior (mixture of uniform and residual). Published ranges = Monte Carlo 10th-90th percentile widened by 5 percentage points each side for structural (model-form) uncertainty and rounded to the nearest 5. Ranges for the three scenarios are marginal and need not sum to 1. Scenarios are defined for the condition faced by most people in the jurisdiction; globally they can coexist by region. POST-REVIEW (R3, 18 Dec 2026): ranges are conditional on no discrete regime change (see regime_shock_illustration). The 2040 ordering of Uneven and Dominance is NOT robust: in the driver pool alone it is 42.5 vs 39.8, inside allocation noise, and the margin in the central blend comes mainly from the inertia and prior parameters.",
+  "as_of": "2026-12-18",
+  "scenario_definitions": {
+    "expansion": "In jurisdictions covering most of the relevant population, use- and inference-based limits are enforced, privacy-preserving defaults (on-device, E2EE incl. backups, attested private compute) are the mass-market norm, delegated rights tools are widely used, and state access to commercial data requires warrants; AI access remains broad.",
+    "uneven": "Protections are real but vary sharply by jurisdiction, income and technical literacy; law counts rise while enforcement stays flat; privacy is a premium or postcode good; carve-outs proliferate. Classified as the 2026 status quo for the US, EU and UK/Australia.",
+    "dominance": "Population-scale interpretation of observed data by states and/or platforms is routine and practically unconstrained; identification in public is ambient; legal rights are formal rather than remedial; privacy is available mainly through non-participation. Classified as the 2026 status quo for state surveillance in China."
+  },
+  "drivers": [
+    {
+      "id": "D1",
+      "driver": "Interpretation-cost collapse and capability growth",
+      "weight": 0.15,
+      "current_reading": "Fixed-capability inference price falling ~4.7x/yr (mature) to ~13x/yr (average) [ECO-03, ECO-04]; METR 50% time horizon doubling ~3.61 months (95% CI 2.08-4.94) [AGT-25]; machine transcription ~70-700x cheaper than human [ECO-44]; agent matched investigators at 17.9x lower cost [AGT-16]. Post-review (R3): allocation moved toward neutral (15/40/45 in both years, from 10/40/50 and 10/35/55). Capability growth is assumed in every scenario, and compute is no longer the binding programme cost (Amdahl bound, R1), so the driver is only weakly diagnostic. Planning rate for mature workloads is 3-5x/yr [ECO-04, ECO-08]; 13x/yr is an upper sensitivity. AGT-16 is a single small-n preprint (n=3 investigators, 7 volunteers).",
+      "evidence_ids": [
+        "ECO-03",
+        "ECO-04",
+        "AGT-25",
+        "ECO-44",
+        "AGT-16",
+        "ECO-45"
+      ],
+      "evidence_verification": {
+        "ECO-03": "verified",
+        "ECO-04": "verified",
+        "AGT-25": "verified",
+        "ECO-44": "corrected",
+        "AGT-16": "verified",
+        "ECO-45": "verified"
+      },
+      "scores": {
+        "expansion": 0.15,
+        "uneven": 0.4,
+        "dominance": 0.45
+      },
+      "scores_2040": {
+        "expansion": 0.15,
+        "uneven": 0.4,
+        "dominance": 0.45
+      }
+    },
+    {
+      "id": "D2",
+      "driver": "Sensor and data-surface expansion, gated by data access",
+      "weight": 0.1,
+      "current_reading": ">7M Meta AI glasses sold in 2025 [FOR-34]; 109,577 mapped Flock ALPR nodes [GOV-27]; ~770M cameras worldwide in 2019 [HIS-21]; US RTB exposure ~747/person/day (2022) [COR-25]; Clearview claims 50-60bn face images [HIS-27, GOV-17]. Post-review (R3): re-read as sensor and data-surface expansion GATED BY DATA ACCESS. Legacy CCTV, doorbell and ATM footage is siloed and short-retention, and face ID degrades in the wild [MMA-26], so 2030 is 10/45/45 (from 10/40/50). Person-linked archives are deliberately retained and growing [HIS-27, GOV-17, GOV-23] and close-range wearable capture is scaling [FOR-34; FOR-44 audit: unverifiable], so 2040 is 10/40/50 (from 10/35/55).",
+      "evidence_ids": [
+        "FOR-34",
+        "GOV-27",
+        "HIS-21",
+        "COR-25",
+        "HIS-27",
+        "GOV-17",
+        "AGT-18"
+      ],
+      "evidence_verification": {
+        "FOR-34": "remediated",
+        "GOV-27": "verified",
+        "HIS-21": "verified",
+        "COR-25": "verified",
+        "HIS-27": "verified",
+        "GOV-17": "corrected",
+        "AGT-18": "verified"
+      },
+      "scores": {
+        "expansion": 0.1,
+        "uneven": 0.45,
+        "dominance": 0.45
+      },
+      "scores_2040": {
+        "expansion": 0.1,
+        "uneven": 0.4,
+        "dominance": 0.5
+      }
+    },
+    {
+      "id": "D3",
+      "driver": "Regulatory and enforcement effectiveness",
+      "weight": 0.15,
+      "current_reading": "Annual GDPR fines flat at ~EUR 1.2bn (2024-25), ~57% via one regulator [SOV-14, SOV-15]; 172 national privacy laws, +4.6%/yr [FOR-32]; 23 US state laws, no federal law [FOR-42, FOR-33]; AI Act Annex III obligations deferred 16 months [REG-19]; CFPB broker rule withdrawn [COR-01]; Art. 5 bans in force [REG-13].",
+      "evidence_ids": [
+        "SOV-14",
+        "SOV-15",
+        "FOR-32",
+        "FOR-42",
+        "FOR-33",
+        "REG-19",
+        "COR-01",
+        "REG-13",
+        "GAP-45"
+      ],
+      "evidence_verification": {
+        "SOV-14": "verified",
+        "SOV-15": "verified",
+        "FOR-32": "remediated",
+        "FOR-42": "remediated",
+        "FOR-33": "remediated",
+        "REG-19": "verified",
+        "COR-01": "verified",
+        "REG-13": "verified",
+        "GAP-45": "not_checked"
+      },
+      "scores": {
+        "expansion": 0.15,
+        "uneven": 0.6,
+        "dominance": 0.25
+      },
+      "scores_2040": {
+        "expansion": 0.15,
+        "uneven": 0.55,
+        "dominance": 0.3
+      }
+    },
+    {
+      "id": "D4",
+      "driver": "Institutional power concentration and state demand",
+      "weight": 0.15,
+      "current_reading": "ICE-Palantir ImmigrationOS ~$60M [GOV-19]; ICE-Clearview up to $9.2M [GOV-16]; Mobile Fortify ~100,000 field uses [GOV-22]; 3 firms hold 63% of cloud [HIS-35]; PRC security-service use of frontier models [AGT-31]. Counter-signals: IRS-ICE address procedure enjoined [GOV-24]; >=30 localities dropped Flock [GOV-28]. The Section 702 statutory lapse [GOV-02] is not a counter-signal: collection continued [GOV-03]. Post-review (R3): the Section 702 statutory lapse is removed as a counter-signal, because collection continued [GOV-03, HIS-02] and the deadline is disputed [HIS-08]; it is recast as evidence that legislative failure had no operational effect. Constraint in the ICE stack arrived ex post [GOV-24, GOV-29, GOV-22]. Allocation 10/40/50 (2030) and 10/35/55 (2040), from 10/45/45 and 10/40/50.",
+      "evidence_ids": [
+        "GOV-19",
+        "GOV-16",
+        "GOV-22",
+        "HIS-35",
+        "AGT-31",
+        "GOV-02",
+        "GOV-24",
+        "GOV-28",
+        "GOV-38"
+      ],
+      "evidence_verification": {
+        "GOV-19": "verified",
+        "GOV-16": "verified",
+        "GOV-22": "corrected",
+        "HIS-35": "verified",
+        "AGT-31": "corrected",
+        "GOV-02": "verified",
+        "GOV-24": "verified",
+        "GOV-28": "corrected",
+        "GOV-38": "corrected"
+      },
+      "scores": {
+        "expansion": 0.1,
+        "uneven": 0.4,
+        "dominance": 0.5
+      },
+      "scores_2040": {
+        "expansion": 0.1,
+        "uneven": 0.35,
+        "dominance": 0.55
+      }
+    },
+    {
+      "id": "D5",
+      "driver": "Privacy-preserving technology deployment",
+      "weight": 0.12,
+      "current_reading": "Default E2EE for >3bn WhatsApp users [PET-13]; TEE private-cloud AI at Apple, Meta, Google [PET-36]; ~20B-parameter on-device model [PET-37]; cross-platform E2EE RCS in beta [PET-15]. Counter: UK ADP withdrawal [PET-42]; <$1,000 TEE interposer attacks [PET-09]; metadata largely unprotected [PET-35]; face cloaks defeated [PET-29].",
+      "evidence_ids": [
+        "PET-13",
+        "PET-36",
+        "PET-37",
+        "PET-15",
+        "PET-42",
+        "PET-09",
+        "PET-35",
+        "PET-29"
+      ],
+      "evidence_verification": {
+        "PET-13": "remediated",
+        "PET-36": "remediated",
+        "PET-37": "remediated",
+        "PET-15": "remediated",
+        "PET-42": "remediated",
+        "PET-09": "remediated",
+        "PET-35": "remediated",
+        "PET-29": "remediated"
+      },
+      "scores": {
+        "expansion": 0.35,
+        "uneven": 0.45,
+        "dominance": 0.2
+      },
+      "scores_2040": {
+        "expansion": 0.4,
+        "uneven": 0.4,
+        "dominance": 0.2
+      }
+    },
+    {
+      "id": "D6",
+      "driver": "AI accessibility and open-weight diffusion",
+      "weight": 0.08,
+      "current_reading": "Average price paid per million tokens fell ~84% to $0.14 in 2026, driven by open-weight models [ECO-13]; token volume ~25x YoY [ECO-13]; frontier API at $1.25-8 per million input tokens [ECO-11, MMA-02]. Open weights evade lab refusals and monitoring [REG-39]. Post-review (R3): open weights are dual-use. They are a hedge for the individual's own data (local inference) and an unmonitored capability for inference about others; the one surveillance tool with an identified model reportedly appeared to be built on Meta's Llama (REG-35 verifier note, note-level detail). Allocation 20/50/30 (2030) and 20/45/35 (2040), from 30/50/20 and 30/45/25. R2's fuller re-reading (10/45/45; 10/40/50) is published as a sensitivity case.",
+      "evidence_ids": [
+        "ECO-13",
+        "ECO-11",
+        "MMA-02",
+        "REG-39",
+        "SOV-23"
+      ],
+      "evidence_verification": {
+        "ECO-13": "corrected",
+        "ECO-11": "verified",
+        "MMA-02": "verified",
+        "REG-39": "verified",
+        "SOV-23": "corrected"
+      },
+      "scores": {
+        "expansion": 0.2,
+        "uneven": 0.5,
+        "dominance": 0.3
+      },
+      "scores_2040": {
+        "expansion": 0.2,
+        "uneven": 0.45,
+        "dominance": 0.35
+      }
+    },
+    {
+      "id": "D7",
+      "driver": "Public demand and political salience",
+      "weight": 0.12,
+      "current_reading": "81% of US adults concerned about company data use, 71% about government [SOV-04, SOV-05]; 50% more concerned than excited about AI, equal across parties [SOV-10, SOV-12]; 61% want more control [SOV-11]; CA DROP >550k sign-ups [COR-20]; Australia: 69% see AI as privacy risk [GAP-18, not_checked]. No new federal US law [FOR-33]. Post-review (R3): R2's re-reading toward Dominance was not adopted. The FOR-13 verifier states that the fall in the no-control share (81% to 73%) is a rise in perceived control or a wording artefact, not evidence of resignation; SOV-30's resignation reading is contested. Allocation unchanged; published as a sensitivity case.",
+      "evidence_ids": [
+        "SOV-04",
+        "SOV-05",
+        "SOV-10",
+        "SOV-11",
+        "SOV-12",
+        "COR-20",
+        "GAP-18",
+        "GAP-22"
+      ],
+      "evidence_verification": {
+        "SOV-04": "verified",
+        "SOV-05": "verified",
+        "SOV-10": "verified",
+        "SOV-11": "corrected",
+        "SOV-12": "corrected",
+        "COR-20": "verified",
+        "GAP-18": "not_checked",
+        "GAP-22": "not_checked"
+      },
+      "scores": {
+        "expansion": 0.3,
+        "uneven": 0.5,
+        "dominance": 0.2
+      },
+      "scores_2040": {
+        "expansion": 0.3,
+        "uneven": 0.45,
+        "dominance": 0.25
+      }
+    },
+    {
+      "id": "D8",
+      "driver": "Geopolitical and security pressure; authoritarian diffusion",
+      "weight": 0.13,
+      "current_reading": "Freedom on the Net: 16th consecutive year of decline [FOR-41]; Freedom in the World: 20th [FOR-45]; Chinese-linked vendors supplied AI surveillance to 63 countries (2019) [GOV-10]; AI surveillance in 97 of 179 countries (2022) [GOV-12, unverifiable]; UK capability notice against Apple [PET-42, PET-43]; 73% of AI researchers see substantial concern about authoritarian AI control [FOR-28]. Post-review (R3): FOR-41's 2026 Freedom on the Net sample fell from 72 to 38 countries, so the 16-year streak is not comparable with earlier editions. Allocation unchanged.",
+      "evidence_ids": [
+        "FOR-41",
+        "FOR-45",
+        "GOV-10",
+        "GOV-12",
+        "PET-42",
+        "PET-43",
+        "FOR-28"
+      ],
+      "evidence_verification": {
+        "FOR-41": "remediated",
+        "FOR-45": "remediated",
+        "GOV-10": "verified",
+        "GOV-12": "unverifiable",
+        "PET-42": "remediated",
+        "PET-43": "remediated",
+        "FOR-28": "remediated"
+      },
+      "scores": {
+        "expansion": 0.05,
+        "uneven": 0.45,
+        "dominance": 0.5
+      },
+      "scores_2040": {
+        "expansion": 0.05,
+        "uneven": 0.4,
+        "dominance": 0.55
+      }
+    }
+  ],
+  "parameters": {
+    "lambda_uniform": {
+      "2030": 0.1,
+      "2035": 0.2,
+      "2040": 0.3
+    },
+    "mu_status_quo": {
+      "2030": 0.25,
+      "2035": 0.15,
+      "2040": 0.1
+    },
+    "mc_draws": 20000,
+    "dirichlet_concentration": 40,
+    "alloc_noise_sd_points": 7,
+    "systematic_shock_sd_points": 6,
+    "structural_widening_pp": 5,
+    "ignorance_prior": {
+      "expansion": 0.25,
+      "uneven": 0.5,
+      "dominance": 0.25,
+      "note": "Residual-weighted ignorance prior (post-review). Expansion (four joint conditions) and Dominance (three joint conditions) are conjunctive; Uneven is the residual category. Replaces the uniform 1/3 prior. Key name lambda_uniform retained for backward compatibility; lambda is now the weight on this prior."
+    },
+    "mc_parameter_uncertainty": "lambda x U(0.5,1.5); mu x U(0,2) (so mu=0 is inside the sampled range); prior = t*uniform + (1-t)*residual with t~U(0,1); allocations independent N(0,7) pts per cell plus correlated N(0,6) shock added to Dominance and taken equally from Expansion and Uneven; weights Dirichlet(40w). Ranges exclude discrete regime change."
+  },
+  "probabilities": {
+    "2030": {
+      "expansion": [
+        0.05,
+        0.25
+      ],
+      "uneven": [
+        0.45,
+        0.75
+      ],
+      "dominance": [
+        0.15,
+        0.4
+      ]
+    },
+    "2035": {
+      "expansion": [
+        0.1,
+        0.25
+      ],
+      "uneven": [
+        0.4,
+        0.65
+      ],
+      "dominance": [
+        0.2,
+        0.45
+      ]
+    },
+    "2040": {
+      "expansion": [
+        0.1,
+        0.3
+      ],
+      "uneven": [
+        0.35,
+        0.6
+      ],
+      "dominance": [
+        0.2,
+        0.45
+      ]
+    }
+  },
+  "model_central": {
+    "2030": {
+      "expansion": 0.136,
+      "uneven": 0.604,
+      "dominance": 0.26
+    },
+    "2035": {
+      "expansion": 0.163,
+      "uneven": 0.54,
+      "dominance": 0.297
+    },
+    "2040": {
+      "expansion": 0.181,
+      "uneven": 0.505,
+      "dominance": 0.314
+    }
+  },
+  "model_p10_p90": {
+    "2030": {
+      "expansion": [
+        0.096,
+        0.19
+      ],
+      "uneven": [
+        0.485,
+        0.704
+      ],
+      "dominance": [
+        0.18,
+        0.358
+      ]
+    },
+    "2035": {
+      "expansion": [
+        0.132,
+        0.212
+      ],
+      "uneven": [
+        0.449,
+        0.596
+      ],
+      "dominance": [
+        0.237,
+        0.379
+      ]
+    },
+    "2040": {
+      "expansion": [
+        0.157,
+        0.231
+      ],
+      "uneven": [
+        0.422,
+        0.537
+      ],
+      "dominance": [
+        0.266,
+        0.389
+      ]
+    }
+  },
+  "sensitivity_2035_pp": {
+    "weight_x0.5_x1.5_and_20pt_swing": [
+      {
+        "driver": "D1",
+        "x0.5": [
+          0.1,
+          0.2,
+          -0.4
+        ],
+        "x1.5": [
+          -0.1,
+          -0.2,
+          0.3
+        ],
+        "swing20_D_to_E": [
+          2.0,
+          0.0,
+          -1.9
+        ]
+      },
+      {
+        "driver": "D2",
+        "x0.5": [
+          0.3,
+          0.1,
+          -0.3
+        ],
+        "x1.5": [
+          -0.2,
+          -0.1,
+          0.3
+        ],
+        "swing20_D_to_E": [
+          1.3,
+          0.0,
+          -1.3
+        ]
+      },
+      {
+        "driver": "D3",
+        "x0.5": [
+          0.1,
+          -0.7,
+          0.6
+        ],
+        "x1.5": [
+          -0.1,
+          0.6,
+          -0.5
+        ],
+        "swing20_D_to_E": [
+          1.9,
+          0.0,
+          -1.9
+        ]
+      },
+      {
+        "driver": "D4",
+        "x0.5": [
+          0.4,
+          0.4,
+          -0.8
+        ],
+        "x1.5": [
+          -0.3,
+          -0.3,
+          0.7
+        ],
+        "swing20_D_to_E": [
+          2.0,
+          0.0,
+          -1.9
+        ]
+      },
+      {
+        "driver": "D5",
+        "x0.5": [
+          -0.8,
+          0.1,
+          0.7
+        ],
+        "x1.5": [
+          0.7,
+          -0.1,
+          -0.7
+        ],
+        "swing20_D_to_E": [
+          1.6,
+          0.0,
+          -1.6
+        ]
+      },
+      {
+        "driver": "D6",
+        "x0.5": [
+          -0.1,
+          -0.1,
+          0.1
+        ],
+        "x1.5": [
+          0.1,
+          0.1,
+          -0.1
+        ],
+        "swing20_D_to_E": [
+          1.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "driver": "D7",
+        "x0.5": [
+          -0.5,
+          -0.1,
+          0.6
+        ],
+        "x1.5": [
+          0.5,
+          0.1,
+          -0.6
+        ],
+        "swing20_D_to_E": [
+          1.6,
+          0.0,
+          -1.6
+        ]
+      },
+      {
+        "driver": "D8",
+        "x0.5": [
+          0.6,
+          0.1,
+          -0.7
+        ],
+        "x1.5": [
+          -0.5,
+          -0.1,
+          0.6
+        ],
+        "swing20_D_to_E": [
+          1.7,
+          0.0,
+          -1.7
+        ]
+      }
+    ],
+    "scenario_shift_tests": {
+      "enforcement_breakthrough (D3,D7: 20pts U->E)": {
+        "2030": [
+          3.5,
+          -3.5,
+          0.0
+        ],
+        "2035": [
+          3.5,
+          -3.5,
+          0.0
+        ],
+        "2040": [
+          3.2,
+          -3.2,
+          0.0
+        ]
+      },
+      "security_shock (D4,D8: 20pts U->D)": {
+        "2030": [
+          0.0,
+          -3.6,
+          3.6
+        ],
+        "2035": [
+          0.0,
+          -3.6,
+          3.6
+        ],
+        "2040": [
+          0.0,
+          -3.4,
+          3.4
+        ]
+      },
+      "privacy_default_win (D5,D6: 20pts D->E)": {
+        "2030": [
+          2.6,
+          0.0,
+          -2.6
+        ],
+        "2035": [
+          2.6,
+          0.0,
+          -2.6
+        ],
+        "2040": [
+          2.4,
+          0.0,
+          -2.4
+        ]
+      },
+      "capability_stall (D1,D2: 20pts D->U)": {
+        "2030": [
+          0.0,
+          3.3,
+          -3.3
+        ],
+        "2035": [
+          0.0,
+          3.3,
+          -3.2
+        ],
+        "2040": [
+          0.0,
+          3.0,
+          -3.0
+        ]
+      }
+    },
+    "parameter_tests": {
+      "lambda_x0.5": {
+        "2030": [
+          13.2,
+          60.2,
+          26.6
+        ],
+        "2035": [
+          15.5,
+          53.5,
+          31.0
+        ],
+        "2040": [
+          17.0,
+          49.4,
+          33.6
+        ]
+      },
+      "lambda_x1.5": {
+        "2030": [
+          14.0,
+          60.5,
+          25.5
+        ],
+        "2035": [
+          17.0,
+          54.5,
+          28.4
+        ],
+        "2040": [
+          19.2,
+          51.6,
+          29.2
+        ]
+      },
+      "mu_0": {
+        "2030": [
+          17.8,
+          47.1,
+          35.1
+        ],
+        "2035": [
+          18.9,
+          45.7,
+          35.4
+        ],
+        "2040": [
+          19.9,
+          44.8,
+          35.4
+        ]
+      },
+      "mu_x2": {
+        "2030": [
+          9.3,
+          73.7,
+          17.0
+        ],
+        "2035": [
+          13.7,
+          62.3,
+          24.0
+        ],
+        "2040": [
+          16.3,
+          56.2,
+          27.4
+        ]
+      },
+      "uniform_prior": {
+        "2030": [
+          14.4,
+          58.7,
+          26.9
+        ],
+        "2035": [
+          17.9,
+          50.7,
+          31.4
+        ],
+        "2040": [
+          20.6,
+          45.5,
+          33.9
+        ]
+      },
+      "original_parameters (uniform prior; mu .25/.10/0)": {
+        "2030": [
+          14.4,
+          58.7,
+          26.9
+        ],
+        "2035": [
+          18.8,
+          47.9,
+          33.3
+        ],
+        "2040": [
+          22.4,
+          39.8,
+          37.9
+        ]
+      },
+      "driver_pool_only (lambda=mu=0)": {
+        "2030": [
+          17.0,
+          46.8,
+          36.2
+        ],
+        "2035": [
+          17.3,
+          44.6,
+          38.0
+        ],
+        "2040": [
+          17.6,
+          42.5,
+          39.8
+        ]
+      },
+      "_note": "central values, percent, order expansion/uneven/dominance; all years shown"
+    },
+    "review_rereadings": {
+      "R2_D6_D7_reread_revised_params": {
+        "2030": [
+          11.9,
+          60.5,
+          27.6
+        ],
+        "2035": [
+          14.6,
+          54.1,
+          31.3
+        ],
+        "2040": [
+          16.5,
+          50.6,
+          32.8
+        ]
+      },
+      "R2_D6_D7_reread_original_params": {
+        "2030": [
+          12.7,
+          58.9,
+          28.4
+        ],
+        "2035": [
+          17.0,
+          48.0,
+          35.0
+        ],
+        "2040": [
+          20.5,
+          39.9,
+          39.6
+        ]
+      },
+      "R1_D1_D2_neutral_revised_params": {
+        "2030": [
+          16.9,
+          59.0,
+          24.1
+        ],
+        "2035": [
+          19.6,
+          52.8,
+          27.7
+        ],
+        "2040": [
+          21.1,
+          49.5,
+          29.4
+        ]
+      },
+      "R1_D1_D2_neutral_original_params": {
+        "2030": [
+          17.7,
+          57.3,
+          25.0
+        ],
+        "2035": [
+          22.4,
+          46.6,
+          31.1
+        ],
+        "2040": [
+          25.9,
+          38.6,
+          35.5
+        ]
+      },
+      "original_model": {
+        "2030": [
+          14.4,
+          58.9,
+          26.7
+        ],
+        "2035": [
+          18.8,
+          47.8,
+          33.3
+        ],
+        "2040": [
+          22.4,
+          39.4,
+          38.2
+        ]
+      },
+      "_note": "central values, percent, E/U/D. R2 = D6 10/45/45->10/40/50 and D7 15/55/30->15/50/35; R1 = D1 and D2 neutral 33/33/33."
+    }
+  },
+  "regional": {
+    "US": {
+      "probabilities": {
+        "2030": {
+          "expansion": [
+            0.05,
+            0.25
+          ],
+          "uneven": [
+            0.45,
+            0.75
+          ],
+          "dominance": [
+            0.15,
+            0.4
+          ]
+        },
+        "2035": {
+          "expansion": [
+            0.1,
+            0.25
+          ],
+          "uneven": [
+            0.4,
+            0.65
+          ],
+          "dominance": [
+            0.2,
+            0.4
+          ]
+        },
+        "2040": {
+          "expansion": [
+            0.1,
+            0.3
+          ],
+          "uneven": [
+            0.4,
+            0.6
+          ],
+          "dominance": [
+            0.2,
+            0.45
+          ]
+        }
+      },
+      "model_central": {
+        "2030": {
+          "expansion": 0.131,
+          "uneven": 0.612,
+          "dominance": 0.257
+        },
+        "2035": {
+          "expansion": 0.158,
+          "uneven": 0.548,
+          "dominance": 0.294
+        },
+        "2040": {
+          "expansion": 0.176,
+          "uneven": 0.512,
+          "dominance": 0.311
+        }
+      },
+      "status_quo_scenario": "uneven",
+      "driver_overrides_2030_2040": {
+        "D3": {
+          "2030": [
+            0.1,
+            0.6,
+            0.3
+          ],
+          "2040": [
+            0.1,
+            0.55,
+            0.35
+          ]
+        },
+        "D7": {
+          "2030": [
+            0.3,
+            0.55,
+            0.15
+          ],
+          "2040": [
+            0.3,
+            0.5,
+            0.2
+          ]
+        },
+        "D8": {
+          "2030": [
+            0.05,
+            0.5,
+            0.45
+          ],
+          "2040": [
+            0.05,
+            0.45,
+            0.5
+          ]
+        }
+      }
+    },
+    "EU": {
+      "probabilities": {
+        "2030": {
+          "expansion": [
+            0.1,
+            0.3
+          ],
+          "uneven": [
+            0.45,
+            0.75
+          ],
+          "dominance": [
+            0.1,
+            0.35
+          ]
+        },
+        "2035": {
+          "expansion": [
+            0.1,
+            0.3
+          ],
+          "uneven": [
+            0.45,
+            0.65
+          ],
+          "dominance": [
+            0.1,
+            0.35
+          ]
+        },
+        "2040": {
+          "expansion": [
+            0.15,
+            0.3
+          ],
+          "uneven": [
+            0.4,
+            0.6
+          ],
+          "dominance": [
+            0.15,
+            0.35
+          ]
+        }
+      },
+      "model_central": {
+        "2030": {
+          "expansion": 0.185,
+          "uneven": 0.622,
+          "dominance": 0.193
+        },
+        "2035": {
+          "expansion": 0.209,
+          "uneven": 0.563,
+          "dominance": 0.228
+        },
+        "2040": {
+          "expansion": 0.221,
+          "uneven": 0.53,
+          "dominance": 0.249
+        }
+      },
+      "status_quo_scenario": "uneven",
+      "driver_overrides_2030_2040": {
+        "D2": {
+          "2030": [
+            0.15,
+            0.45,
+            0.4
+          ],
+          "2040": [
+            0.15,
+            0.4,
+            0.45
+          ]
+        },
+        "D3": {
+          "2030": [
+            0.3,
+            0.55,
+            0.15
+          ],
+          "2040": [
+            0.3,
+            0.5,
+            0.2
+          ]
+        },
+        "D4": {
+          "2030": [
+            0.25,
+            0.55,
+            0.2
+          ],
+          "2040": [
+            0.2,
+            0.55,
+            0.25
+          ]
+        },
+        "D5": {
+          "2030": [
+            0.4,
+            0.45,
+            0.15
+          ],
+          "2040": [
+            0.45,
+            0.4,
+            0.15
+          ]
+        },
+        "D7": {
+          "2030": [
+            0.35,
+            0.5,
+            0.15
+          ],
+          "2040": [
+            0.35,
+            0.5,
+            0.15
+          ]
+        },
+        "D8": {
+          "2030": [
+            0.15,
+            0.55,
+            0.3
+          ],
+          "2040": [
+            0.15,
+            0.5,
+            0.35
+          ]
+        }
+      }
+    },
+    "China": {
+      "probabilities": {
+        "2030": {
+          "expansion": [
+            0,
+            0.15
+          ],
+          "uneven": [
+            0.1,
+            0.3
+          ],
+          "dominance": [
+            0.65,
+            0.85
+          ]
+        },
+        "2035": {
+          "expansion": [
+            0,
+            0.15
+          ],
+          "uneven": [
+            0.1,
+            0.3
+          ],
+          "dominance": [
+            0.55,
+            0.8
+          ]
+        },
+        "2040": {
+          "expansion": [
+            0.05,
+            0.2
+          ],
+          "uneven": [
+            0.15,
+            0.35
+          ],
+          "dominance": [
+            0.5,
+            0.75
+          ]
+        }
+      },
+      "model_central": {
+        "2030": {
+          "expansion": 0.046,
+          "uneven": 0.195,
+          "dominance": 0.759
+        },
+        "2035": {
+          "expansion": 0.071,
+          "uneven": 0.238,
+          "dominance": 0.691
+        },
+        "2040": {
+          "expansion": 0.095,
+          "uneven": 0.271,
+          "dominance": 0.634
+        }
+      },
+      "status_quo_scenario": "dominance",
+      "driver_overrides_2030_2040": {
+        "D1": {
+          "2030": [
+            0.05,
+            0.2,
+            0.75
+          ],
+          "2040": [
+            0.05,
+            0.2,
+            0.75
+          ]
+        },
+        "D2": {
+          "2030": [
+            0.05,
+            0.2,
+            0.75
+          ],
+          "2040": [
+            0.05,
+            0.15,
+            0.8
+          ]
+        },
+        "D3": {
+          "2030": [
+            0.0,
+            0.3,
+            0.7
+          ],
+          "2040": [
+            0.0,
+            0.25,
+            0.75
+          ]
+        },
+        "D4": {
+          "2030": [
+            0.0,
+            0.15,
+            0.85
+          ],
+          "2040": [
+            0.0,
+            0.1,
+            0.9
+          ]
+        },
+        "D5": {
+          "2030": [
+            0.05,
+            0.25,
+            0.7
+          ],
+          "2040": [
+            0.05,
+            0.25,
+            0.7
+          ]
+        },
+        "D6": {
+          "2030": [
+            0.1,
+            0.4,
+            0.5
+          ],
+          "2040": [
+            0.1,
+            0.4,
+            0.5
+          ]
+        },
+        "D7": {
+          "2030": [
+            0.05,
+            0.25,
+            0.7
+          ],
+          "2040": [
+            0.05,
+            0.25,
+            0.7
+          ]
+        },
+        "D8": {
+          "2030": [
+            0.0,
+            0.1,
+            0.9
+          ],
+          "2040": [
+            0.0,
+            0.1,
+            0.9
+          ]
+        }
+      }
+    },
+    "UK_Australia": {
+      "probabilities": {
+        "2030": {
+          "expansion": [
+            0.05,
+            0.25
+          ],
+          "uneven": [
+            0.45,
+            0.75
+          ],
+          "dominance": [
+            0.1,
+            0.4
+          ]
+        },
+        "2035": {
+          "expansion": [
+            0.1,
+            0.25
+          ],
+          "uneven": [
+            0.45,
+            0.65
+          ],
+          "dominance": [
+            0.15,
+            0.4
+          ]
+        },
+        "2040": {
+          "expansion": [
+            0.1,
+            0.25
+          ],
+          "uneven": [
+            0.4,
+            0.6
+          ],
+          "dominance": [
+            0.2,
+            0.4
+          ]
+        }
+      },
+      "model_central": {
+        "2030": {
+          "expansion": 0.132,
+          "uneven": 0.626,
+          "dominance": 0.242
+        },
+        "2035": {
+          "expansion": 0.157,
+          "uneven": 0.564,
+          "dominance": 0.279
+        },
+        "2040": {
+          "expansion": 0.174,
+          "uneven": 0.529,
+          "dominance": 0.297
+        }
+      },
+      "status_quo_scenario": "uneven",
+      "driver_overrides_2030_2040": {
+        "D3": {
+          "2030": [
+            0.15,
+            0.6,
+            0.25
+          ],
+          "2040": [
+            0.15,
+            0.55,
+            0.3
+          ]
+        },
+        "D4": {
+          "2030": [
+            0.1,
+            0.5,
+            0.4
+          ],
+          "2040": [
+            0.1,
+            0.45,
+            0.45
+          ]
+        },
+        "D5": {
+          "2030": [
+            0.25,
+            0.5,
+            0.25
+          ],
+          "2040": [
+            0.25,
+            0.45,
+            0.3
+          ]
+        },
+        "D7": {
+          "2030": [
+            0.3,
+            0.55,
+            0.15
+          ],
+          "2040": [
+            0.3,
+            0.55,
+            0.15
+          ]
+        },
+        "D8": {
+          "2030": [
+            0.1,
+            0.5,
+            0.4
+          ],
+          "2040": [
+            0.1,
+            0.45,
+            0.45
+          ]
+        }
+      }
+    }
+  },
+  "projections": [
+    {
+      "scenario": "expansion",
+      "year": 2030,
+      "dimension": "technology",
+      "description": "Capability keeps compounding, but default consumer AI on personal data runs on-device or in attested private compute; E2EE reaches cloud backups in most large markets.",
+      "indicator_value": "Majority of personal-data assistant requests on the two main phone platforms processed on-device/attested (architecture exists at Apple, Meta, Google [PET-36]; share unmeasured in 2026)"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2030,
+      "dimension": "economic_incentives",
+      "description": "Liability attaches to inference as well as collection, raising the expected cost of person-level profiling; ad-tech shifts toward contextual and on-device targeting.",
+      "indicator_value": "US RTB exposures per person per day falling from ~747 (2022) [COR-25]"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2030,
+      "dimension": "power_concentration",
+      "description": "Cloud concentration persists (top-3 share ~63% [HIS-35]) but procurement rules bar agencies from buying what they could not lawfully compel.",
+      "indicator_value": "Warrant or ban on government purchase of commercially available location data (ODNI framework only formalises purchases today [GOV-08])"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2030,
+      "dimension": "economic_independence",
+      "description": "Measured productivity gains (~15% average, larger for novices [SOV-23]) increasingly realised through worker-controlled local tools.",
+      "indicator_value": "Open/on-device models within one generation of frontier on personal-assistant tasks"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2030,
+      "dimension": "privacy_ownership",
+      "description": "Delegated deletion and opt-out (DROP-type) become routine in leading jurisdictions.",
+      "indicator_value": ">5% of covered population enrolled in DROP-type tools (California ~1.4% in Oct 2026 [FOR-16]); >90% of registered brokers processing (~25% in Aug 2026 [COR-23, unverifiable])"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2030,
+      "dimension": "regulatory_effectiveness",
+      "description": "Use- and inference-based limits enforced; enforcement grows faster than the law count.",
+      "indicator_value": "Annual GDPR fines growing >20%/yr for 3 years (flat at ~EUR 1.2bn in 2024-25 [SOV-14]); Irish share <40% (~57% [SOV-15])"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2030,
+      "dimension": "ai_accessibility",
+      "description": "Broad, cheap access preserved; open weights stay lawful with restrictions attached to uses and deployers, not models.",
+      "indicator_value": "Average price paid <= ~$0.14 per million tokens [ECO-13]"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2030,
+      "dimension": "societal_consequences",
+      "description": "AI-enabled doxxing and stalking become visibly prosecuted; trust in AI firms recovers from a very low base.",
+      "indicator_value": "Australian trust in AI companies above 4% [GAP-19, not_checked]; US \"little/no control\" below 73% [SOV-06]"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2035,
+      "dimension": "technology",
+      "description": "Personal agents act as privacy fiduciaries: they file rights requests, audit inference exposure and negotiate data terms.",
+      "indicator_value": "Automated rights requests shipped as an OS-level feature on two or more major platforms"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2035,
+      "dimension": "economic_incentives",
+      "description": "Verified-privacy compute is the default commercial tier, not a premium; surveillance-dependent business models lose margin.",
+      "indicator_value": "Confidential-computing overhead stays low (<7% H100; 13-22% decode on B300 [PET-06, PET-45]) and physical-attack hardening ships"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2035,
+      "dimension": "power_concentration",
+      "description": "Inter-agency data pooling subject to statutory purpose limits and audit; scraped-face vendors excluded from public procurement in leading democracies.",
+      "indicator_value": "No federal agency licences a scraped-face database (ICE and CBP did in 2025-26 [GOV-16, GOV-17])"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2035,
+      "dimension": "economic_independence",
+      "description": "Data and agent memory portable between providers; switching costs fall and individuals gain bargaining power over AI intermediaries.",
+      "indicator_value": "Statutory portability of assistant memory in two or more major jurisdictions"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2035,
+      "dimension": "privacy_ownership",
+      "description": "Selective-disclosure credentials replace document upload for most identity and age checks in the EU, UK and Australia.",
+      "indicator_value": ">15 EU member states with certified EUDI wallets (0 certified in Oct 2026 [PET-46])"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2035,
+      "dimension": "regulatory_effectiveness",
+      "description": "Cross-border enforcement against offshore face-search firms yields collected penalties and deletion.",
+      "indicator_value": "Cash collected on Clearview-type fines > 0 (none reported [GAP-45, GAP-47, not_checked])"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2035,
+      "dimension": "ai_accessibility",
+      "description": "Frontier-adjacent capability on consumer hardware; access broad and not conditioned on identity disclosure.",
+      "indicator_value": "On-device models >= ~20B-parameter class standard on mid-range devices (flagship in 2026 [PET-37])"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2035,
+      "dimension": "societal_consequences",
+      "description": "Internet-freedom decline reverses in most democracies; public concern falls as protections become tangible.",
+      "indicator_value": "Freedom on the Net reports net improvement (16-year decline streak in 2026 [FOR-41])"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2040,
+      "dimension": "technology",
+      "description": "Observation stays technically possible everywhere; protection is institutional and architectural, with sensitive inference confined to user-controlled hardware.",
+      "indicator_value": "Sensitive-category inference outside user devices requires a logged legal basis"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2040,
+      "dimension": "economic_incentives",
+      "description": "Personal-data value captured mainly through consented, licensed channels; behavioural surveillance advertising is a minority business.",
+      "indicator_value": "Programmatic share of US internet ad revenue falling (~52% in 2024: $134.8bn of $258.6bn [HIS-34])"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2040,
+      "dimension": "power_concentration",
+      "description": "Intelligence widely distributed; power over people constrained by law plus architecture rather than by friction.",
+      "indicator_value": "Actor-score gap individuals vs platforms on data/legal authority narrowed from ~4 points (S2 rubric)"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2040,
+      "dimension": "economic_independence",
+      "description": "Individual AI capacity translates into income and bargaining power, not only employer output.",
+      "indicator_value": "Worker-side share of measured AI productivity gains documented (currently unmeasured [SOV-28])"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2040,
+      "dimension": "privacy_ownership",
+      "description": "\"Practical obscurity\" re-created in law: inference from lawfully held data treated as a new collection requiring a basis.",
+      "indicator_value": "Inference-as-collection doctrine adopted by a top court or statute in US and EU"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2040,
+      "dimension": "regulatory_effectiveness",
+      "description": "Use-based regimes interoperate across the EU, UK, Australia and major US states, with mutual enforcement.",
+      "indicator_value": "Mutual-recognition enforcement agreements covering AI inference"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2040,
+      "dimension": "ai_accessibility",
+      "description": "Acceleration continues; privacy guarantees are a feature of the stack rather than a brake on it.",
+      "indicator_value": "No measurable slowdown in capability adoption attributable to privacy rules"
+    },
+    {
+      "scenario": "expansion",
+      "year": 2040,
+      "dimension": "societal_consequences",
+      "description": "High-trust adoption; AI accelerates without a privacy backlash.",
+      "indicator_value": "Majority of adults report adequate control (implied ~21-27% today, as 73-79% report little or no control [SOV-06])"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2030,
+      "dimension": "technology",
+      "description": "Agent horizons pass METR's 200-hour suite ceiling (naive extrapolation ~mid-2027 [AGT-43]); privacy architecture exists but its availability depends on jurisdiction and price.",
+      "indicator_value": "Further E2EE/ADP carve-outs in >=2 jurisdictions after the UK precedent [PET-42]"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2030,
+      "dimension": "economic_incentives",
+      "description": "Surveillance advertising and brokerage keep growing (US internet ad revenue ~15.7%/yr 2019-24 [COR-31, COR-32]); compliance costs favour incumbents [REG-38].",
+      "indicator_value": "Fines/ad-revenue ratio keeps falling (EUR 1.2bn fines vs $258.6bn US internet ads in 2024 ~0.46%)"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2030,
+      "dimension": "power_concentration",
+      "description": "State capability grows mainly by procurement and data pooling [GOV-38]; courts check specific programmes [GOV-24] but not the pattern.",
+      "indicator_value": "ICE/DHS analytics contract value keeps rising (Palantir ~$60M [GOV-19])"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2030,
+      "dimension": "economic_independence",
+      "description": "Productivity gains for novices coexist with employer capture of output; independence gains concentrated among the skilled and well-resourced.",
+      "indicator_value": "No measure of worker-side capture exists [SOV-28]"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2030,
+      "dimension": "privacy_ownership",
+      "description": "Privacy becomes a premium and a postcode: delegated deletion where a state provides it, almost nothing elsewhere; inference from public data unconstrained.",
+      "indicator_value": "DROP-type tools in <=3 US states"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2030,
+      "dimension": "regulatory_effectiveness",
+      "description": "Law count saturates (Greenleaf ~189-199 by 2030 on linear extrapolation) while enforcement stays flat.",
+      "indicator_value": "Annual GDPR fines within EUR 1.0-1.5bn"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2030,
+      "dimension": "ai_accessibility",
+      "description": "Access broad and cheap, but personal-data features withheld or delayed in some jurisdictions (as ChatGPT memory initially was [AGT-41]).",
+      "indicator_value": "Feature-availability gaps across EU/UK/US persist"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2030,
+      "dimension": "societal_consequences",
+      "description": "High concern, low trust and habituation; harms fall unevenly on people with sparse or atypical data [AGT-39].",
+      "indicator_value": "Pew company-data concern stays ~80% [SOV-04]; documented FR wrongful arrests rise from 14 [GOV-31]"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2035,
+      "dimension": "technology",
+      "description": "Camera glasses mainstream (IDC ~27M units/yr by 2030 [FOR-44]); face identification available through third-party stacks even where platforms abstain.",
+      "indicator_value": "I-XRAY-type pipelines [AGT-18] available as consumer apps in permissive jurisdictions"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2035,
+      "dimension": "economic_incentives",
+      "description": "Two-tier market: paid \"sovereign\" tiers with private compute, ad-funded tiers with inference.",
+      "indicator_value": "Price premium for private-compute tiers persists"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2035,
+      "dimension": "power_concentration",
+      "description": "Concentration in cloud and frontier compute persists; regional \"AI sovereignty\" blocs form.",
+      "indicator_value": "Top-3 cloud share stays >60% [HIS-35]"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2035,
+      "dimension": "economic_independence",
+      "description": "Income and technical literacy determine who is protected and who is profiled.",
+      "indicator_value": "Privacy-tool uptake skewed by income/education (unmeasured today)"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2035,
+      "dimension": "privacy_ownership",
+      "description": "Rights depend on residence: EU, California and Illinois residents hold enforceable claims; others rely on vendor policy.",
+      "indicator_value": "Comprehensive US state laws ~30 with no federal law (23 in 2026 [FOR-42])"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2035,
+      "dimension": "regulatory_effectiveness",
+      "description": "US federal-state conflict unresolved; EU high-risk obligations apply from Dec 2027 [REG-19] with light enforcement.",
+      "indicator_value": "No state AI law preempted, but no federal floor either [GAP-31, not_checked]"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2035,
+      "dimension": "ai_accessibility",
+      "description": "Open weights keep capability diffuse; monitored hosted channel and unmonitored open channel coexist [REG-39].",
+      "indicator_value": "Average price paid per token keeps falling [ECO-13]"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2035,
+      "dimension": "societal_consequences",
+      "description": "Trust stratified by jurisdiction; periodic scandals produce local fixes rather than systemic change.",
+      "indicator_value": "Local Flock-type cancellations continue (>=30 localities by Feb 2026 [GOV-28])"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2040,
+      "dimension": "technology",
+      "description": "Interpretation is effectively free; what differs is who may act on it, where.",
+      "indicator_value": "Analysis compute cost ~10^6x below 2026 on mature-capability trend (forecast)"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2040,
+      "dimension": "economic_incentives",
+      "description": "Inference markets regulated in some blocs, booming in others; regulatory arbitrage by brokers.",
+      "indicator_value": "Broker registration growth continues (581->~650 CA, 2026 [COR-11, COR-22])"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2040,
+      "dimension": "power_concentration",
+      "description": "Durable divergence: protective blocs coexist with surveillance blocs and with platforms spanning both.",
+      "indicator_value": "Divergent encryption regimes across Five Eyes/EU"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2040,
+      "dimension": "economic_independence",
+      "description": "Individual sovereignty is a function of citizenship and wealth.",
+      "indicator_value": "Cross-jurisdiction gap in delegated-rights coverage"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2040,
+      "dimension": "privacy_ownership",
+      "description": "Practical obscurity survives only where law re-creates it.",
+      "indicator_value": "Inference-limits law in some but not most major jurisdictions"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2040,
+      "dimension": "regulatory_effectiveness",
+      "description": "Law near-universal on paper; enforcement concentrated in a handful of regulators.",
+      "indicator_value": "Single-regulator share of fines stays >50% [SOV-15]"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2040,
+      "dimension": "ai_accessibility",
+      "description": "Access broad; quality of privacy protection varies with the access tier.",
+      "indicator_value": "Tiered access persists"
+    },
+    {
+      "scenario": "uneven",
+      "year": 2040,
+      "dimension": "societal_consequences",
+      "description": "Chronic low trust and selective chilling effects among minorities, migrants and dissidents.",
+      "indicator_value": "Concern about government data use stays >=70% [SOV-05]"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2030,
+      "dimension": "technology",
+      "description": "Population-scale re-analysis of existing archives (retrospective extraction [HIS-45, unverifiable inference]); real-time face ID on glasses and fixed cameras commonplace. Identification and linkage, not exotic side channels, do most of the work.",
+      "indicator_value": "Native face recognition shipped on a mass-market glasses product (Meta \"Name Tag\" considered in 2026 [AGT-19])"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2030,
+      "dimension": "economic_incentives",
+      "description": "Per-profile deanonymisation falls from $1-4 [AGT-10] to cents; brokers sell to AI developers at scale.",
+      "indicator_value": "Share of CA brokers disclosing sales to AI developers rising from 32/603 [COR-13, unverifiable]"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2030,
+      "dimension": "power_concentration",
+      "description": "State-platform fusion: inter-agency pooling normalised; Section 702-type authorities renewed without warrant requirements.",
+      "indicator_value": "702 reauthorised without warrant for US-person queries; CAI purchases unrestricted"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2030,
+      "dimension": "economic_independence",
+      "description": "Inferred-trait scoring spreads into insurance, employment and credit; people are priced by inference [COR-41].",
+      "indicator_value": "New telematics-style scoring programmes despite the GM order [COR-36]"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2030,
+      "dimension": "privacy_ownership",
+      "description": "Practical obscurity gone; privacy available mainly through non-participation.",
+      "indicator_value": "Agent dossier cost <$10 (~$100 in 2026 [AGT-17]); agent/investigator cost ratio >100x (17.9x [AGT-16])"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2030,
+      "dimension": "regulatory_effectiveness",
+      "description": "Laws remain on the books; enforcement nominal; emergency and security carve-outs expand.",
+      "indicator_value": "EU CSAM scanning extended to E2EE services (current derogation excludes them [REG-25, unverifiable])"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2030,
+      "dimension": "ai_accessibility",
+      "description": "Frontier capability licensed or identity-gated for the public while internal state/platform models lead.",
+      "indicator_value": "Public-internal capability gap widens beyond the small measured lead (37.0 vs 47.2 km geolocation error [MMA-30])"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2030,
+      "dimension": "societal_consequences",
+      "description": "Chilling effects and self-censorship; transnational repression scales [AGT-31].",
+      "indicator_value": "Freedom on the Net decline continues past 2027 [FOR-41]"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2035,
+      "dimension": "technology",
+      "description": "Continuous multi-sensor identification (face, gait, voice) fused with online identity; agents run standing investigations of whole populations.",
+      "indicator_value": "AIGS-type count >150 countries (97 of 179 in 2022 [GOV-12, unverifiable])"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2035,
+      "dimension": "economic_incentives",
+      "description": "Inference is the business model; prediction of individual behaviour sold as a utility.",
+      "indicator_value": "Global surveillance-video market growth sustained above 10%/yr (forecast 12.8% for 2026 [ECO-37, unverifiable])"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2035,
+      "dimension": "power_concentration",
+      "description": "A handful of states and platforms hold population-scale behavioural models; counter-power weak.",
+      "indicator_value": "Concentration of frontier compute and sensor networks in <5 actors per bloc"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2035,
+      "dimension": "economic_independence",
+      "description": "Economic opportunity conditional on behavioural scores; exit options shrink.",
+      "indicator_value": "Score-gated access to work and credit"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2035,
+      "dimension": "privacy_ownership",
+      "description": "Information about a person is owned by whoever can infer it.",
+      "indicator_value": "No effective inference limits in any large jurisdiction"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2035,
+      "dimension": "regulatory_effectiveness",
+      "description": "Regulators captured or bypassed; privacy law used selectively.",
+      "indicator_value": "Enforcement against state actors near zero"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2035,
+      "dimension": "ai_accessibility",
+      "description": "Open weights restricted under security rationales; access identity-verified.",
+      "indicator_value": "Mandatory identity verification for model access"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2035,
+      "dimension": "societal_consequences",
+      "description": "Low-trust equilibrium; dissent and minority communities most exposed.",
+      "indicator_value": "Freedom in the World decline streak >25 years (20 in 2026 [FOR-45])"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2040,
+      "dimension": "technology",
+      "description": "Observation and inference are ambient; PETs persist only as niche tools.",
+      "indicator_value": "PET adoption confined to specialist users"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2040,
+      "dimension": "economic_incentives",
+      "description": "Data monopolies entrenched by sensor ownership.",
+      "indicator_value": "Sensor-network ownership concentrated"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2040,
+      "dimension": "power_concentration",
+      "description": "Durable asymmetry between institutions and individuals.",
+      "indicator_value": "No functioning external check on population-scale inference"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2040,
+      "dimension": "economic_independence",
+      "description": "Individual economic independence contingent on compliance with behavioural norms.",
+      "indicator_value": "Behavioural scoring embedded in core services"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2040,
+      "dimension": "privacy_ownership",
+      "description": "Privacy survives only as a privilege of the powerful.",
+      "indicator_value": "\u2014"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2040,
+      "dimension": "regulatory_effectiveness",
+      "description": "Formal rights, no remedies.",
+      "indicator_value": "\u2014"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2040,
+      "dimension": "ai_accessibility",
+      "description": "Capability abundant for institutions, rationed for individuals.",
+      "indicator_value": "\u2014"
+    },
+    {
+      "scenario": "dominance",
+      "year": 2040,
+      "dimension": "societal_consequences",
+      "description": "Normalised surveillance; reduced political pluralism.",
+      "indicator_value": "\u2014"
+    }
+  ],
+  "leading_indicators": [
+    {
+      "indicator": "Fixed-capability inference price decline",
+      "current_reading": "~4.7x/yr (mature) to ~13x/yr (average) [2026]",
+      "source_id": "ECO-03; ECO-04",
+      "source_verification": {
+        "ECO-03": "verified",
+        "ECO-04": "verified"
+      },
+      "toward": "dominance",
+      "threshold": "Sustained >=5x/yr through 2030 with no inference-use limits enacted -> dominance pressure; <3x/yr (algorithmic-only floor, ECO-08) -> slower erosion"
+    },
+    {
+      "indicator": "METR 50% agent time horizon doubling time",
+      "current_reading": "~3.61 months (95% CI 2.08-4.94); frontier horizon up to ~27 h (TH2)",
+      "source_id": "AGT-25",
+      "source_verification": {
+        "AGT-25": "verified"
+      },
+      "toward": "dominance",
+      "threshold": "Doubling time stays <6 months through 2028"
+    },
+    {
+      "indicator": "Agent vs professional investigator cost ratio",
+      "current_reading": "17.9x (95% CI 13.6-24.5), single preprint, n=7 volunteers Status: verified at snippet level in re-verification (12-reverification); the PET-34 note citing an earlier unverifiable rating is superseded. Single unreplicated small-n preprint.",
+      "source_id": "AGT-16",
+      "source_verification": {
+        "AGT-16": "verified"
+      },
+      "toward": "dominance",
+      "threshold": ">100x with accuracy parity in a replicated study"
+    },
+    {
+      "indicator": "LLM deanonymisation recall at 90% precision",
+      "current_reading": "55-68% (paper versions differ); $1-4 per profile",
+      "source_id": "AGT-07; AGT-10",
+      "source_verification": {
+        "AGT-07": "corrected",
+        "AGT-10": "verified"
+      },
+      "toward": "dominance",
+      "threshold": ">80% recall in open-world (not closed-pool) evaluations"
+    },
+    {
+      "indicator": "Annual GDPR fines",
+      "current_reading": "~EUR 1.2bn in 2024 and 2025 (flat)",
+      "source_id": "SOV-14",
+      "source_verification": {
+        "SOV-14": "verified"
+      },
+      "toward": "expansion",
+      "threshold": ">20%/yr growth for three consecutive years; flat -> uneven"
+    },
+    {
+      "indicator": "Share of GDPR fines via a single regulator (Ireland)",
+      "current_reading": "~57% of cumulative EUR 7.1bn",
+      "source_id": "SOV-15",
+      "source_verification": {
+        "SOV-15": "verified"
+      },
+      "toward": "uneven",
+      "threshold": "<40% -> expansion; >50% -> uneven"
+    },
+    {
+      "indicator": "US comprehensive privacy law coverage",
+      "current_reading": "23 states (FPF, Dec 2026); no federal law",
+      "source_id": "FOR-42; FOR-33",
+      "source_verification": {
+        "FOR-42": "remediated",
+        "FOR-33": "remediated"
+      },
+      "toward": "uneven",
+      "threshold": "Federal law with inference/use limits -> expansion; >30 states without federal floor -> uneven"
+    },
+    {
+      "indicator": "California DROP enrolment",
+      "current_reading": ">550,000 (early Oct 2026), ~1.4% of population",
+      "source_id": "COR-20; FOR-16",
+      "source_verification": {
+        "COR-20": "verified",
+        "FOR-16": "remediated"
+      },
+      "toward": "expansion",
+      "threshold": ">5% of covered population (linear projection: ~Aug 2028 to late 2029)"
+    },
+    {
+      "indicator": "Brokers processing DROP deletions",
+      "current_reading": "~25% reported processing (Aug 2026)",
+      "source_id": "COR-23",
+      "source_verification": {
+        "COR-23": "unverifiable"
+      },
+      "toward": "expansion",
+      "threshold": ">90% processing with audited compliance"
+    },
+    {
+      "indicator": "Section 702 status",
+      "current_reading": "Statute lapsed 12 Jun 2026; collection continues under certifications to 17 Mar 2027; House passed 6-month extension 333-88",
+      "source_id": "GOV-02; GOV-03; GOV-04",
+      "source_verification": {
+        "GOV-02": "verified",
+        "GOV-03": "verified",
+        "GOV-04": "verified"
+      },
+      "toward": "dominance",
+      "threshold": "Reauthorised without warrant requirement -> dominance pressure; warrant for US-person queries -> expansion",
+      "note": "Post-review: the 2026 statutory lapse had no operational effect (collection continued [GOV-03]); only a statutory warrant requirement or a reauthorisation without one is diagnostic."
+    },
+    {
+      "indicator": "Camera-glasses sales and native face ID",
+      "current_reading": ">7M Meta AI glasses sold in 2025; Name Tag considered, not launched",
+      "source_id": "FOR-34; AGT-19",
+      "source_verification": {
+        "FOR-34": "remediated",
+        "AGT-19": "verified"
+      },
+      "toward": "dominance",
+      "threshold": "Native face ID on a mass-market product; or >20M units/yr"
+    },
+    {
+      "indicator": "Flock ALPR network vs cancellations",
+      "current_reading": "109,577 mapped nodes (Sept 2026) vs >=30 localities cancelled (Feb 2026)",
+      "source_id": "GOV-27; GOV-28",
+      "source_verification": {
+        "GOV-27": "verified",
+        "GOV-28": "corrected"
+      },
+      "toward": "dominance",
+      "threshold": ">200,000 nodes with routine federal sharing -> dominance; net removals -> expansion"
+    },
+    {
+      "indicator": "Countries using AI surveillance (AIGS-type)",
+      "current_reading": "97 of 179 (2022 update)",
+      "source_id": "GOV-12",
+      "source_verification": {
+        "GOV-12": "unverifiable"
+      },
+      "toward": "dominance",
+      "threshold": ">150 countries (logistic trend reaches ~144 by 2030)"
+    },
+    {
+      "indicator": "Freedom on the Net decline streak",
+      "current_reading": "16 consecutive years (2026 edition, 38-country sample)",
+      "source_id": "FOR-41",
+      "source_verification": {
+        "FOR-41": "remediated"
+      },
+      "toward": "dominance",
+      "threshold": "Redefined post-review: share of a fixed comparable country panel (the 38 countries covered in 2026) with net improvement. Net improvement in a majority of the panel for two editions -> expansion; continued net decline past 2028 -> dominance. The 16-year streak itself is not comparable across editions because coverage fell from 72 to 38 countries [FOR-41]."
+    },
+    {
+      "indicator": "Jurisdictional E2EE carve-outs",
+      "current_reading": "UK ADP withdrawn for new users (Feb 2025); IPT ruled TCN fact cannot stay secret (Nov 2026)",
+      "source_id": "PET-42; PET-43",
+      "source_verification": {
+        "PET-42": "remediated",
+        "PET-43": "remediated"
+      },
+      "toward": "uneven",
+      "threshold": ">=2 further jurisdictions -> uneven; reversal in UK -> expansion; mandated client-side scanning of E2EE -> dominance"
+    },
+    {
+      "indicator": "Certified EU Digital Identity Wallets",
+      "current_reading": "0 certified (Oct 2026); DK and IT in production",
+      "source_id": "PET-46",
+      "source_verification": {
+        "PET-46": "remediated"
+      },
+      "toward": "expansion",
+      "threshold": ">15 member states with certified selective-disclosure wallets by 2028"
+    },
+    {
+      "indicator": "On-device model scale",
+      "current_reading": "~20B-parameter sparse on-device model (Apple AFM 3, 2026)",
+      "source_id": "PET-37",
+      "source_verification": {
+        "PET-37": "remediated"
+      },
+      "toward": "expansion",
+      "threshold": "Default on-device processing of personal-data queries on mid-range devices"
+    },
+    {
+      "indicator": "Lab safe-completion on personal-data video requests",
+      "current_reading": "79.2% (GPT-6.3 Astra, down 3.2 pts)",
+      "source_id": "MMA-03",
+      "source_verification": {
+        "MMA-03": "corrected"
+      },
+      "toward": "dominance",
+      "threshold": "Falling safe-completion scores across successive frontier releases"
+    },
+    {
+      "indicator": "Public concern about AI",
+      "current_reading": "50% more concerned than excited (2025), bipartisan; 61% want more control",
+      "source_id": "SOV-10; SOV-11",
+      "source_verification": {
+        "SOV-10": "verified",
+        "SOV-11": "corrected"
+      },
+      "toward": "expansion",
+      "threshold": ">60% concerned AND privacy salient in a national election -> expansion; falling concern with falling control perception -> dominance (resignation)"
+    },
+    {
+      "indicator": "Data brokers selling to AI developers",
+      "current_reading": "32 of 603 CA brokers (Jul 2026)",
+      "source_id": "COR-13",
+      "source_verification": {
+        "COR-13": "unverifiable"
+      },
+      "toward": "dominance",
+      "threshold": "Rising share year on year"
+    },
+    {
+      "indicator": "Documented FR wrongful arrests (US)",
+      "current_reading": "14 (ACLU, Feb 2019-Aug 2025); >=16 by Sept 2026 reporting",
+      "source_id": "GOV-31; GOV-32",
+      "source_verification": {
+        "GOV-31": "verified",
+        "GOV-32": "corrected"
+      },
+      "toward": "uneven",
+      "threshold": "Accountability indicator: disclosure mandates -> expansion; counts unknowable -> dominance"
+    },
+    {
+      "indicator": "Clearview-type fines collected",
+      "current_reading": "EUR ~95.7m imposed, 0 collected (reported)",
+      "source_id": "GAP-44; GAP-45",
+      "source_verification": {
+        "GAP-44": "not_checked",
+        "GAP-45": "not_checked"
+      },
+      "toward": "expansion",
+      "threshold": "Any cross-border collection -> expansion"
+    }
+  ],
+  "trend_extrapolations": [
+    {
+      "series": "Fixed-capability AI analysis cost",
+      "basis": "4.7-13x/yr [ECO-03, ECO-04]; 3x/yr algorithmic floor [ECO-08]",
+      "arithmetic": "2026->2030: 4.7^4=488, 13^4=28,561, 3^4=81; 2026->2035: 4.7^9=1.1e6, 13^9=1.1e10, 3^9=19,683",
+      "label": "forecast (naive extrapolation). Post-review: planning range 3-5x/yr (central 4.7x, mature capability) [ECO-04, ECO-48]; 13x/yr is an upper sensitivity only. Compute is a minor share of programme cost (Amdahl bound), so these factors do not translate into proportional surveillance volume."
+    },
+    {
+      "series": "Agentic deanonymisation cost per 1M profiles",
+      "basis": "$1-4 per profile [AGT-10]",
+      "arithmetic": "$1-4M today [AGT-10]. Post-review: token-price declines are NOT applied to agentic per-task cost, because frontier per-task costs rose 3-18x/yr [ECO-08] and per-task evidence is missing (04-economics Q7). Illustrative only: if per-task cost at fixed capability fell at the 3x/yr algorithmic rate, /81 = $12k-49k by 2030.",
+      "label": "illustrative; unmeasured"
+    },
+    {
+      "series": "METR 50% time horizon",
+      "basis": "~27 h, doubling 3.61 mo (CI 2.08-4.94) [AGT-25]; 7 mo [AGT-24]",
+      "arithmetic": "to 200 h: log2(200/27)=2.89 doublings = 10.4 mo (6.0-14.3 mo CI) or 20.2 mo at 7-mo doubling -> late 2027 to mid-2028; 36 months at 7-mo doubling = x35 -> ~950 h. Post-review: at the current 3.61-month doubling, 12 months = 2^(12/3.61) = 2^3.32 = ~10x (27 h -> ~270 h); 36 months = 2^9.97 = ~1,000x (~27,000 h), far beyond any measured suite. The 7-month rate is kept for the 2030 narrative as a conservative lower bound because beyond-ceiling extrapolation is unmeasurable [AGT-43] and estimates move with the suite [FOR-46].",
+      "label": "forecast; beyond benchmark ceiling, 50% reliability only [AGT-37]"
+    },
+    {
+      "series": "Countries using AI surveillance",
+      "basis": "75/176 (2019) -> 97/179 (2022) [GOV-09, GOV-12 unverifiable]",
+      "arithmetic": "logit(0.426)=-0.298, logit(0.542)=0.168, slope 0.155/yr; 2030: 80% = 144 of 179; 2035: 90% = 161; 2040: 95% = 170. Compound 9%/yr hits 179 in ~7.1 yrs (2029); linear 7.33/yr gives 156 in 2030",
+      "label": "forecast"
+    },
+    {
+      "series": "Countries with privacy laws",
+      "basis": "Greenleaf 172 (2025), +3.3/yr long-run, +5.4/yr since 2020 [FOR-32]",
+      "arithmetic": "2030: 172+5x3.3=188.5 to 172+5x5.4=199 vs 194 UN members [FOR-31] -> saturation ~2030",
+      "label": "forecast"
+    },
+    {
+      "series": "California DROP enrolment",
+      "basis": "242k (Feb) -> 550k (early Oct 2026) [COR-20]; 550k ~1.4% of population [FOR-16]",
+      "arithmetic": "implied base 550k/0.014=39.3M; 5% = 1.96M; gap 1.41M; at 62.5k/mo (Jun-Oct) = 22.6 mo (~Aug 2028); at 38.5k/mo (Feb-Oct) = 36.7 mo (~late 2029)",
+      "label": "forecast"
+    },
+    {
+      "series": "Smart-glasses shipments",
+      "basis": "IDC 13.6M (2026) -> 27.3M (2030), 18.9% CAGR [FOR-44]",
+      "arithmetic": "2028: 13.6x1.189^2=19.2M; 2029: 22.9M; 2030: 27.3M; three-year installed base 2028-30 ~69M (assumes 3-yr device life)",
+      "label": "forecast (analyst forecast, scope-dependent); FOR-44 rated unverifiable in the 13-remediation audit (mixed-vintage IDC figures)"
+    },
+    {
+      "series": "Section 702 estimated targets",
+      "basis": "89,138 (2013) -> 349,823 (2025; unverifiable) ~12%/yr [HIS-09, FOR-19]; FOR-19 rated unverifiable in the 13-remediation audit",
+      "arithmetic": "(349823/89138)^(1/12)=1.121; 2030: 349,823x1.12^5=617k if authority continues",
+      "label": "forecast, conditional on statute"
+    }
+  ],
+  "model_driver_pool": {
+    "2030": {
+      "expansion": 0.17,
+      "uneven": 0.467,
+      "dominance": 0.362
+    },
+    "2035": {
+      "expansion": 0.173,
+      "uneven": 0.446,
+      "dominance": 0.38
+    },
+    "2040": {
+      "expansion": 0.176,
+      "uneven": 0.425,
+      "dominance": 0.398
+    }
+  },
+  "decomposition_2030_to_2040_pp": {
+    "revised": {
+      "dominance": {
+        "total": 5.4,
+        "prior": "+5.0 = (0.30-0.10) x 25",
+        "pool_weight_change": "-1.8 = (0.60-0.65) x 36.2",
+        "driver_readings": "+2.2 = 0.60 x (39.8-36.2)"
+      },
+      "expansion": {
+        "total": 4.5,
+        "prior": "+5.0",
+        "pool_weight_change": "-0.85 = -0.05 x 17.0",
+        "driver_readings": "+0.4 = 0.60 x (17.6-17.0)"
+      }
+    },
+    "original": {
+      "dominance": {
+        "total": 11.5,
+        "prior": "+6.7 = (0.30-0.10) x 33.3",
+        "mu_release": "+1.8 = 0.05 x 35.9",
+        "driver_readings": "+3.1 = 0.70 x (40.3-35.9)"
+      },
+      "note": "R1 decomposition, verified by R3"
+    }
+  },
+  "population_weighted_central": {
+    "method": "Crude, post-review (R2 challenge). Weights: China 1.41bn, EU 0.45bn, US 0.34bn, UK+Australia 0.096bn (approximate 2025 populations, outside ledger, general demographic knowledge), world 8.2bn, rest of world (RoW) 5.90bn. Series A uses the four modelled regions only (2.30bn people, 28% of humanity). Series B assigns RoW the global central value, which is a placeholder: RoW is not modelled, and Chinese-linked vendors supplied AI surveillance in 63 countries [GOV-10]. Not a per-person probability in any rigorous sense; it shows that the global figure understates the share of people living under Dominance conditions.",
+    "series_A_modelled_regions": {
+      "2030": {
+        "expansion": 0.089,
+        "uneven": 0.358,
+        "dominance": 0.552
+      },
+      "2035": {
+        "expansion": 0.115,
+        "uneven": 0.361,
+        "dominance": 0.524
+      },
+      "2040": {
+        "expansion": 0.135,
+        "uneven": 0.369,
+        "dominance": 0.497
+      }
+    },
+    "series_B_world_RoW_at_global": {
+      "2030": {
+        "expansion": 0.123,
+        "uneven": 0.535,
+        "dominance": 0.342
+      },
+      "2035": {
+        "expansion": 0.149,
+        "uneven": 0.49,
+        "dominance": 0.361
+      },
+      "2040": {
+        "expansion": 0.168,
+        "uneven": 0.467,
+        "dominance": 0.365
+      }
+    }
+  },
+  "regime_shock_illustration": {
+    "description": "US, with status quo reclassified to Dominance and D3, D4, D7, D8 each moved 20 points from Uneven to Dominance (e.g. emergency powers after a security shock). Shows that a discrete regime change flips the modal scenario, which the Gaussian noise model cannot represent.",
+    "US_base_central": {
+      "2030": [
+        13.1,
+        61.2,
+        25.7
+      ],
+      "2035": [
+        15.8,
+        54.8,
+        29.4
+      ],
+      "2040": [
+        17.6,
+        51.2,
+        31.1
+      ]
+    },
+    "US_regime_shock_central": {
+      "2030": [
+        13.1,
+        29.1,
+        57.9
+      ],
+      "2035": [
+        15.8,
+        32.7,
+        51.5
+      ],
+      "2040": [
+        17.6,
+        34.7,
+        47.7
+      ]
+    },
+    "_note": "percent, E/U/D"
+  },
+  "post_review_revisions": {
+    "date": "2026-12-18",
+    "source": "review/R3-adjudication.md",
+    "original_values": {
+      "parameters": {
+        "lambda_uniform": {
+          "2030": 0.1,
+          "2035": 0.2,
+          "2040": 0.3
+        },
+        "mu_status_quo": {
+          "2030": 0.25,
+          "2035": 0.1,
+          "2040": 0.0
+        },
+        "mc_draws": 20000,
+        "dirichlet_concentration": 40,
+        "alloc_noise_sd_points": 7,
+        "systematic_shock_sd_points": 6,
+        "structural_widening_pp": 5
+      },
+      "probabilities": {
+        "2030": {
+          "expansion": [
+            0.05,
+            0.25
+          ],
+          "uneven": [
+            0.45,
+            0.7
+          ],
+          "dominance": [
+            0.15,
+            0.4
+          ]
+        },
+        "2035": {
+          "expansion": [
+            0.1,
+            0.3
+          ],
+          "uneven": [
+            0.4,
+            0.55
+          ],
+          "dominance": [
+            0.25,
+            0.4
+          ]
+        },
+        "2040": {
+          "expansion": [
+            0.1,
+            0.35
+          ],
+          "uneven": [
+            0.3,
+            0.5
+          ],
+          "dominance": [
+            0.3,
+            0.5
+          ]
+        }
+      },
+      "model_central": {
+        "2030": {
+          "expansion": 0.144,
+          "uneven": 0.589,
+          "dominance": 0.267
+        },
+        "2035": {
+          "expansion": 0.188,
+          "uneven": 0.478,
+          "dominance": 0.333
+        },
+        "2040": {
+          "expansion": 0.224,
+          "uneven": 0.394,
+          "dominance": 0.382
+        }
+      },
+      "model_p10_p90": {
+        "2030": {
+          "expansion": [
+            0.099,
+            0.195
+          ],
+          "uneven": [
+            0.518,
+            0.657
+          ],
+          "dominance": [
+            0.207,
+            0.325
+          ]
+        },
+        "2035": {
+          "expansion": [
+            0.153,
+            0.23
+          ],
+          "uneven": [
+            0.435,
+            0.519
+          ],
+          "dominance": [
+            0.29,
+            0.373
+          ]
+        },
+        "2040": {
+          "expansion": [
+            0.173,
+            0.277
+          ],
+          "uneven": [
+            0.343,
+            0.444
+          ],
+          "dominance": [
+            0.329,
+            0.434
+          ]
+        }
+      },
+      "sensitivity_2035_pp": {
+        "weight_x0.5_x1.5_and_20pt_swing": [
+          {
+            "driver": "D1",
+            "x0.5": [
+              0.4,
+              0.4,
+              -0.8
+            ],
+            "x1.5": [
+              -0.4,
+              -0.3,
+              0.7
+            ],
+            "swing20_D_to_E": [
+              2.1,
+              0.0,
+              -2.1
+            ]
+          },
+          {
+            "driver": "D2",
+            "x0.5": [
+              0.3,
+              0.3,
+              -0.5
+            ],
+            "x1.5": [
+              -0.2,
+              -0.2,
+              0.5
+            ],
+            "swing20_D_to_E": [
+              1.4,
+              0.0,
+              -1.4
+            ]
+          },
+          {
+            "driver": "D3",
+            "x0.5": [
+              0.1,
+              -0.7,
+              0.6
+            ],
+            "x1.5": [
+              -0.1,
+              0.6,
+              -0.5
+            ],
+            "swing20_D_to_E": [
+              2.1,
+              0.0,
+              -2.1
+            ]
+          },
+          {
+            "driver": "D4",
+            "x0.5": [
+              0.4,
+              0.1,
+              -0.5
+            ],
+            "x1.5": [
+              -0.4,
+              -0.1,
+              0.5
+            ],
+            "swing20_D_to_E": [
+              2.1,
+              0.0,
+              -2.1
+            ]
+          },
+          {
+            "driver": "D5",
+            "x0.5": [
+              -0.9,
+              0.1,
+              0.8
+            ],
+            "x1.5": [
+              0.8,
+              -0.1,
+              -0.7
+            ],
+            "swing20_D_to_E": [
+              1.7,
+              0.0,
+              -1.7
+            ]
+          },
+          {
+            "driver": "D6",
+            "x0.5": [
+              -0.4,
+              -0.1,
+              0.5
+            ],
+            "x1.5": [
+              0.3,
+              0.1,
+              -0.4
+            ],
+            "swing20_D_to_E": [
+              1.1,
+              0.0,
+              -1.1
+            ]
+          },
+          {
+            "driver": "D7",
+            "x0.5": [
+              -0.6,
+              -0.1,
+              0.7
+            ],
+            "x1.5": [
+              0.5,
+              0.1,
+              -0.6
+            ],
+            "swing20_D_to_E": [
+              1.7,
+              0.0,
+              -1.7
+            ]
+          },
+          {
+            "driver": "D8",
+            "x0.5": [
+              0.6,
+              0.1,
+              -0.7
+            ],
+            "x1.5": [
+              -0.5,
+              -0.1,
+              0.6
+            ],
+            "swing20_D_to_E": [
+              1.8,
+              0.0,
+              -1.8
+            ]
+          }
+        ],
+        "scenario_shift_tests": {
+          "enforcement_breakthrough (D3,D7: 20pts U->E)": {
+            "2030": [
+              3.5,
+              -3.5,
+              0.0
+            ],
+            "2035": [
+              3.8,
+              -3.8,
+              0.0
+            ],
+            "2040": [
+              3.8,
+              -3.8,
+              0.0
+            ]
+          },
+          "security_shock (D4,D8: 20pts U->D)": {
+            "2030": [
+              0.0,
+              -3.6,
+              3.6
+            ],
+            "2035": [
+              0.0,
+              -3.9,
+              3.9
+            ],
+            "2040": [
+              0.0,
+              -3.9,
+              3.9
+            ]
+          },
+          "privacy_default_win (D5,D6: 20pts D->E)": {
+            "2030": [
+              2.6,
+              0.0,
+              -2.6
+            ],
+            "2035": [
+              2.8,
+              0.0,
+              -2.8
+            ],
+            "2040": [
+              2.8,
+              0.0,
+              -2.8
+            ]
+          },
+          "capability_stall (D1,D2: 20pts D->U)": {
+            "2030": [
+              0.0,
+              3.2,
+              -3.3
+            ],
+            "2035": [
+              0.0,
+              3.5,
+              -3.5
+            ],
+            "2040": [
+              0.0,
+              3.5,
+              -3.5
+            ]
+          }
+        },
+        "parameter_tests": {
+          "lambda_x0.5": {
+            "2030": [
+              13.6,
+              59.6,
+              26.8
+            ],
+            "2035": [
+              17.3,
+              48.9,
+              33.8
+            ],
+            "2040": [
+              20.0,
+              40.7,
+              39.3
+            ]
+          },
+          "lambda_x1.5": {
+            "2030": [
+              15.3,
+              58.2,
+              26.5
+            ],
+            "2035": [
+              20.4,
+              46.7,
+              32.9
+            ],
+            "2040": [
+              24.7,
+              38.1,
+              37.2
+            ]
+          },
+          "mu_0": {
+            "2030": [
+              18.7,
+              45.6,
+              35.6
+            ],
+            "2035": [
+              20.6,
+              42.3,
+              37.1
+            ],
+            "2040": [
+              22.4,
+              39.4,
+              38.2
+            ]
+          },
+          "mu_x2": {
+            "2030": [
+              10.2,
+              72.1,
+              17.7
+            ],
+            "2035": [
+              17.1,
+              53.4,
+              29.5
+            ],
+            "2040": [
+              22.4,
+              39.4,
+              38.2
+            ]
+          },
+          "_note": "central values, percent, order expansion/uneven/dominance"
+        }
+      },
+      "regional": {
+        "US": {
+          "probabilities": {
+            "2030": {
+              "expansion": [
+                0.05,
+                0.25
+              ],
+              "uneven": [
+                0.5,
+                0.7
+              ],
+              "dominance": [
+                0.15,
+                0.35
+              ]
+            },
+            "2035": {
+              "expansion": [
+                0.1,
+                0.25
+              ],
+              "uneven": [
+                0.4,
+                0.6
+              ],
+              "dominance": [
+                0.25,
+                0.4
+              ]
+            },
+            "2040": {
+              "expansion": [
+                0.1,
+                0.3
+              ],
+              "uneven": [
+                0.3,
+                0.5
+              ],
+              "dominance": [
+                0.3,
+                0.5
+              ]
+            }
+          },
+          "model_central": {
+            "2030": {
+              "expansion": 0.14,
+              "uneven": 0.597,
+              "dominance": 0.263
+            },
+            "2035": {
+              "expansion": 0.183,
+              "uneven": 0.487,
+              "dominance": 0.33
+            },
+            "2040": {
+              "expansion": 0.219,
+              "uneven": 0.403,
+              "dominance": 0.379
+            }
+          }
+        },
+        "EU": {
+          "probabilities": {
+            "2030": {
+              "expansion": [
+                0.1,
+                0.3
+              ],
+              "uneven": [
+                0.5,
+                0.7
+              ],
+              "dominance": [
+                0.1,
+                0.3
+              ]
+            },
+            "2035": {
+              "expansion": [
+                0.15,
+                0.35
+              ],
+              "uneven": [
+                0.4,
+                0.6
+              ],
+              "dominance": [
+                0.15,
+                0.35
+              ]
+            },
+            "2040": {
+              "expansion": [
+                0.15,
+                0.35
+              ],
+              "uneven": [
+                0.3,
+                0.55
+              ],
+              "dominance": [
+                0.2,
+                0.4
+              ]
+            }
+          },
+          "model_central": {
+            "2030": {
+              "expansion": 0.193,
+              "uneven": 0.605,
+              "dominance": 0.201
+            },
+            "2035": {
+              "expansion": 0.238,
+              "uneven": 0.501,
+              "dominance": 0.261
+            },
+            "2040": {
+              "expansion": 0.271,
+              "uneven": 0.421,
+              "dominance": 0.308
+            }
+          }
+        },
+        "China": {
+          "probabilities": {
+            "2030": {
+              "expansion": [
+                0.0,
+                0.15
+              ],
+              "uneven": [
+                0.05,
+                0.25
+              ],
+              "dominance": [
+                0.65,
+                0.85
+              ]
+            },
+            "2035": {
+              "expansion": [
+                0.0,
+                0.2
+              ],
+              "uneven": [
+                0.15,
+                0.3
+              ],
+              "dominance": [
+                0.6,
+                0.8
+              ]
+            },
+            "2040": {
+              "expansion": [
+                0.05,
+                0.25
+              ],
+              "uneven": [
+                0.15,
+                0.35
+              ],
+              "dominance": [
+                0.5,
+                0.75
+              ]
+            }
+          },
+          "model_central": {
+            "2030": {
+              "expansion": 0.054,
+              "uneven": 0.178,
+              "dominance": 0.768
+            },
+            "2035": {
+              "expansion": 0.089,
+              "uneven": 0.215,
+              "dominance": 0.695
+            },
+            "2040": {
+              "expansion": 0.123,
+              "uneven": 0.242,
+              "dominance": 0.635
+            }
+          }
+        },
+        "UK_Australia": {
+          "probabilities": {
+            "2030": {
+              "expansion": [
+                0.05,
+                0.25
+              ],
+              "uneven": [
+                0.5,
+                0.7
+              ],
+              "dominance": [
+                0.15,
+                0.35
+              ]
+            },
+            "2035": {
+              "expansion": [
+                0.1,
+                0.25
+              ],
+              "uneven": [
+                0.4,
+                0.6
+              ],
+              "dominance": [
+                0.25,
+                0.4
+              ]
+            },
+            "2040": {
+              "expansion": [
+                0.1,
+                0.3
+              ],
+              "uneven": [
+                0.3,
+                0.5
+              ],
+              "dominance": [
+                0.25,
+                0.45
+              ]
+            }
+          },
+          "model_central": {
+            "2030": {
+              "expansion": 0.141,
+              "uneven": 0.606,
+              "dominance": 0.253
+            },
+            "2035": {
+              "expansion": 0.183,
+              "uneven": 0.498,
+              "dominance": 0.319
+            },
+            "2040": {
+              "expansion": 0.216,
+              "uneven": 0.416,
+              "dominance": 0.368
+            }
+          }
+        }
+      },
+      "driver_allocations": {
+        "D1": {
+          "2030": {
+            "expansion": 0.1,
+            "uneven": 0.4,
+            "dominance": 0.5
+          },
+          "2040": {
+            "expansion": 0.1,
+            "uneven": 0.35,
+            "dominance": 0.55
+          }
+        },
+        "D2": {
+          "2030": {
+            "expansion": 0.1,
+            "uneven": 0.4,
+            "dominance": 0.5
+          },
+          "2040": {
+            "expansion": 0.1,
+            "uneven": 0.35,
+            "dominance": 0.55
+          }
+        },
+        "D3": {
+          "2030": {
+            "expansion": 0.15,
+            "uneven": 0.6,
+            "dominance": 0.25
+          },
+          "2040": {
+            "expansion": 0.15,
+            "uneven": 0.55,
+            "dominance": 0.3
+          }
+        },
+        "D4": {
+          "2030": {
+            "expansion": 0.1,
+            "uneven": 0.45,
+            "dominance": 0.45
+          },
+          "2040": {
+            "expansion": 0.1,
+            "uneven": 0.4,
+            "dominance": 0.5
+          }
+        },
+        "D5": {
+          "2030": {
+            "expansion": 0.35,
+            "uneven": 0.45,
+            "dominance": 0.2
+          },
+          "2040": {
+            "expansion": 0.4,
+            "uneven": 0.4,
+            "dominance": 0.2
+          }
+        },
+        "D6": {
+          "2030": {
+            "expansion": 0.3,
+            "uneven": 0.5,
+            "dominance": 0.2
+          },
+          "2040": {
+            "expansion": 0.3,
+            "uneven": 0.45,
+            "dominance": 0.25
+          }
+        },
+        "D7": {
+          "2030": {
+            "expansion": 0.3,
+            "uneven": 0.5,
+            "dominance": 0.2
+          },
+          "2040": {
+            "expansion": 0.3,
+            "uneven": 0.45,
+            "dominance": 0.25
+          }
+        },
+        "D8": {
+          "2030": {
+            "expansion": 0.05,
+            "uneven": 0.45,
+            "dominance": 0.5
+          },
+          "2040": {
+            "expansion": 0.05,
+            "uneven": 0.4,
+            "dominance": 0.55
+          }
+        }
+      }
+    },
+    "changes": [
+      "Driver allocations revised for D1, D2, D4, D6 (see driver current_reading notes).",
+      "Ignorance prior changed from uniform to residual-weighted 25/50/25; mu path changed from 0.25/0.10/0 to 0.25/0.15/0.10; Monte Carlo now samples mu from 0 to 2x and the prior as a uniform-residual mixture.",
+      "Global and regional probabilities, centrals, percentiles and sensitivity tests recomputed.",
+      "Added model_driver_pool, decomposition_2030_to_2040_pp, population_weighted_central, regime_shock_illustration and review_rereadings.",
+      "Trend rows: planning cost rate 3-5x/yr; no token-price deflation applied to agentic tasks; METR recomputed at 3.61 months.",
+      "Leading indicators: FOR-41 indicator redefined on a comparable panel; AGT-16 flagged; 702 lapse recast."
+    ]
+  }
+}

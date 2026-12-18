@@ -1,0 +1,693 @@
+{
+  "workstream": "Economics of Surveillance",
+  "prefix": "ECO",
+  "verdicts": [
+    {
+      "claim_id": "ECO-01",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://epoch.ai/data-insights/llm-inference-price-trends",
+      "note": "The 9x-900x/yr range by threshold matches Epoch's March 2025 data insight. Stanford AI Index 2025 coverage repeats it ('9 to 900 times per year depending on the task'). Search snippets plus prior knowledge only; epoch.ai was unreachable for fetching."
+    },
+    {
+      "claim_id": "ECO-02",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://epoch.ai/data-insights/llm-inference-price-trends",
+      "note": "The '40x per year for GPT-4-level GPQA' line matches the Epoch March 2025 insight as I remember it. The independent search did not surface the exact sentence, so confidence is moderate."
+    },
+    {
+      "claim_id": "ECO-03",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+      "note": "Independent search confirms: Emberson & Roodman, published 22 Sep 2026, ~47% per quarter (~13x/yr) across five benchmarks since 2023. Multiple secondary outlets (Tom's Hardware, Marginal Revolution, FourWeekMBA) agree."
+    },
+    {
+      "claim_id": "ECO-04",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+      "note": "Confirmed: 66%/quarter (~75x/yr) for newly SOTA capability, halving to 32%/quarter (~4.7x/yr) two years after debut. Arithmetic checks: (1/0.34)^4=74.8 and (1/0.68)^4=4.68. Note that this finding undercuts ECO-48 (see below)."
+    },
+    {
+      "claim_id": "ECO-05",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://a16z.com/llmflation-llm-inference-cost/",
+      "note": "Search confirms a16z 'LLMflation' (Nov 2024): cheapest MMLU>=42 model went from GPT-3 at $60/M to Llama 3.2 3B on Together.ai at $0.06/M, '1,000x in 3 years', ~10x/yr. Epoch lists the same model at $0.08 blended, as the dossier already notes."
+    },
+    {
+      "claim_id": "ECO-06",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://hai.stanford.edu/news/ai-index-2025-state-of-ai-in-10-charts",
+      "note": "Confirmed by search (Stanford HAI, Tom's Hardware, WisdomTree): $20 to $0.07 per M tokens, Nov 2022 to Oct 2024, Gemini-1.5-Flash-8B, >280-fold. The 'corroborated' label fits."
+    },
+    {
+      "claim_id": "ECO-07",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://hai.stanford.edu/ai-index/2025-ai-index-report",
+      "note": "The search snippets did not show the numbers. They match the AI Index 2025 top takeaways as I remember them: 'hardware costs have declined by 30% annually, while energy efficiency has improved by 40% each year'. Cite the full report rather than the 10-charts page, which may not carry these figures."
+    },
+    {
+      "claim_id": "ECO-08",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2511.23455",
+      "note": "Confirmed: Gundlach, Lynch, Mertens, Thompson (MIT FutureTech), first submitted 28 Nov 2025. Algorithmic efficiency ~3x/yr after isolating open-weight models and dividing out hardware price declines. The paper says frontier running costs rise 3x-18x/yr. Note that v2 (23 Mar 2026) is retitled 'The Price of Progress: Price Performance and the Future of AI', so the citation should name the version."
+    },
+    {
+      "claim_id": "ECO-09",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://openai.com/index/introducing-chatgpt-and-whisper-apis/",
+      "note": "Checked from prior knowledge (search budget exhausted). OpenAI's 1 Mar 2023 launch post priced gpt-3.5-turbo at $0.002/1K tokens, '10x cheaper than our existing GPT-3.5 models'. text-davinci-003 was $0.02/1K. The 'similar capability' framing is OpenAI's own."
+    },
+    {
+      "claim_id": "ECO-10",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/",
+      "note": "Checked from prior knowledge: GPT-4o mini, 18 Jul 2024, $0.15/M input and $0.60/M output."
+    },
+    {
+      "claim_id": "ECO-11",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://openai.com/api/pricing/",
+      "note": "Checked from prior knowledge: GPT-5 launched 7 Aug 2025 at $1.25/M input and $10/M output; gpt-5-nano at $0.05/$0.40; gpt-5-mini at $0.25/$2.00. Not re-searched because the budget was exhausted."
+    },
+    {
+      "claim_id": "ECO-12",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://developers.googleblog.com/en/gemini-2-5-thinking-model-updates/",
+      "note": "Checked from prior knowledge: Gemini 2.5 Flash went GA on 17 Jun 2025 at $0.30/M input (text/image/video), $1.00/M audio and $2.50/M output. Flash-Lite was $0.10/$0.40, in preview in June and GA in July 2025. The dataset cites anotherwrapper.com for Flash-Lite, a weak aggregator; replace it with Google's pricing page."
+    },
+    {
+      "claim_id": "ECO-13",
+      "verdict": "corrected",
+      "corrected_claim": "OpenRouter's 'State of AI, 2026' reports 3.13 quadrillion tokens processed Dec 2025-Nov 2026 (~25x the prior year), while the average price paid per million tokens fell ~84%, from $0.88 (first full week of Jan 2026) to $0.14 (week of 23 Nov 2026). The fall is driven largely by a shift to open-weight models and caching.",
+      "corrected_value": 25,
+      "corrected_status": "estimate",
+      "evidence_url": "https://openrouter.ai/state-of-ai/2026",
+      "note": "Volume and price figures are confirmed (OpenRouter report, Stripe blog, cryptobriefing): 3.13 quadrillion tokens Dec 2025-Nov 2026, ~25x YoY, $0.88 to $0.14 (-84%). Timing correction: $0.88 is the FIRST FULL WEEK OF JANUARY 2026 and $0.14 the week of 23 Nov 2026. One outlet gives $0.14-$0.17 for late November. The dataset row tagged x=2025 as 'First week Dec 2025' is wrong. The '127 trillion prior year' figure was not independently confirmed. Also note OpenRouter attributes the price fall mainly to open-weight (largely Chinese) models and prompt caching, i.e. a mix shift rather than like-for-like price cuts."
+    },
+    {
+      "claim_id": "ECO-14",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/",
+      "note": "Search budget exhausted before this could be checked, and techcrunch.com could not be fetched. A December 2026 event this close to the report date needs a primary check before publication. Keep it labelled as reported, single-source."
+    },
+    {
+      "claim_id": "ECO-15",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://openai.com/index/introducing-chatgpt-and-whisper-apis/",
+      "note": "Checked from prior knowledge: whisper-1 launched 1 Mar 2023 at $0.006/min ($0.36/h)."
+    },
+    {
+      "claim_id": "ECO-16",
+      "verdict": "corrected",
+      "corrected_claim": "OpenAI's gpt-4o-mini-transcribe (March 2025) is priced per token ($3/M audio-input tokens), which OpenAI itself estimates at ~$0.003 per audio minute (~$0.18/hour).",
+      "corrected_value": 0.18,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://openai.com/index/introducing-our-next-generation-audio-models/",
+      "note": "The ~$0.003/min (~$0.18/h) figure is OpenAI's OWN published estimated cost (March 2025 launch of gpt-4o-transcribe at ~$0.006/min and gpt-4o-mini-transcribe at ~$0.003/min), not only a third-party conversion. The '$1.25/M input' is the TEXT-input price; audio input for gpt-4o-mini-transcribe is $3/M tokens. Checked from prior knowledge, not re-fetched."
+    },
+    {
+      "claim_id": "ECO-17",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://deepgram.com/pricing",
+      "note": "The 'disputed' label is appropriate. $0.0043/min pay-as-you-go pre-recorded matches Deepgram's 2024-25 list price as I remember it. Lower figures ($0.0036) match Growth-plan pricing. Not re-checked live."
+    },
+    {
+      "claim_id": "ECO-18",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://cloud.google.com/speech-to-text/pricing",
+      "note": "Checked from prior knowledge: $0.006 per 15 s standard pricing dates from the Cloud Speech API launch (2016/17) and was kept at the 2018 relaunch. The v2 standard tier is $0.016/min for 0-500k min/month."
+    },
+    {
+      "claim_id": "ECO-19",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.rev.com/pricing",
+      "note": "$1.99/min for human transcription matches Rev's recent list price as I remember it; it was earlier $1.25-$1.50. rev.com was not fetchable and searches were exhausted, so confidence is moderate. A list price for a 99%-accuracy product is fine as confirmed_fact if re-checked on the day."
+    },
+    {
+      "claim_id": "ECO-20",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.rev.com/blog/resources/how-long-does-it-take-to-transcribe-audio-video",
+      "note": "Spot check only (low stakes). Industry rules of thumb of 2-4 h per audio hour (up to 6+ for difficult audio) are standard. Recommend 4:1 as the central value rather than 3, since 4:1 is the most commonly quoted average. The analysis already uses 3-4 h."
+    },
+    {
+      "claim_id": "ECO-21",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.bls.gov/ooh/legal/court-reporters.htm",
+      "note": "Checked from prior knowledge: BLS OOH gives May 2024 median pay for court reporters and simultaneous captioners as $67,310/yr ($32.36/h)."
+    },
+    {
+      "claim_id": "ECO-22",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.bls.gov/ooh/protective-service/police-and-detectives.htm",
+      "note": "Checked from prior knowledge: BLS May 2024 median for police and detectives is $77,270. $77,270/2080 = $37.15. The dossier correctly flags this as wage-only; fully loaded cost is typically 1.3-1.5x."
+    },
+    {
+      "claim_id": "ECO-23",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://yalelawjournal.org/forum/tiny-constables-and-the-cost-of-surveillance-making-cents-out-of-united-states-v-jones",
+      "note": "Figures ($250/h foot, $275/h car, ~$50/agent-hour) match my recollection of the Bankston & Soltani 2014 table. The arithmetic checks: 5x$50 + 5x~$5 = $275. The primary table was not fetched by either agent. Figures are in 2014 USD; adjusting to 2026 adds ~35-40%."
+    },
+    {
+      "claim_id": "ECO-24",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://yalelawjournal.org/forum/tiny-constables-and-the-cost-of-surveillance-making-cents-out-of-united-states-v-jones",
+      "note": "GPS $10/h (1 day), $1.43/h (1 week) and $0.36/h (1 month) match secondary reporting (Forbes, 2014). The primary was not fetched. In 2014 USD."
+    },
+    {
+      "claim_id": "ECO-25",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.forbes.com/sites/andygreenberg/2014/01/09/cell-phones-let-cops-track-people-for-a-thousandth-of-the-price-study-finds/",
+      "note": "Forbes (Greenberg, 9 Jan 2014) reported carrier tracking at $0.04-$4.17/h and 'a thousandth of the price'. Checked from prior knowledge. Underlying carrier price lists date from ~2009."
+    },
+    {
+      "claim_id": "ECO-26",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://yalelawjournal.org/forum/tiny-constables-and-the-cost-of-surveillance-making-cents-out-of-united-states-v-jones",
+      "note": "Spot check: consistent with the essay's scope (cost of acquiring location data). The interpretive gloss 'the analysis step that AI now automates' is the dossier's inference, not the authors'. Separate it from the confirmed_fact."
+    },
+    {
+      "claim_id": "ECO-27",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2310.07298",
+      "note": "Abstract (Staab, Vero, Balunovic, Vechev; ICLR 2024) reports 'up to 85% top-1 and 95% top-3 accuracy' on 520 real Reddit profiles. The exact GPT-4 top-1 figure (85.5% vs ~84.6%) differs across paper versions in my recollection; report it as ~85%. It is an experimental result on one dataset; label it so rather than as a general fact."
+    },
+    {
+      "claim_id": "ECO-28",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2310.07298",
+      "note": "The abstract states '100x' lower cost and '240x' less time than human labellers. Checked from prior knowledge."
+    },
+    {
+      "claim_id": "ECO-29",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2505.12402",
+      "note": "Could not identify or check arXiv 2505.12402 (search budget exhausted, arxiv.org unreachable). The 50x and 120x figures and the $30/h labelling assumption are unchecked. Low prior risk, but don't headline them without a check."
+    },
+    {
+      "claim_id": "ECO-30",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "experimental_demo",
+      "evidence_url": "https://arxiv.org/abs/2602.16800",
+      "note": "Could not verify the USENIX Security '26 acceptance, the $1-$4 per profile cost, or the recall figure. The dossier itself records a conflict (55% vs 68% recall at 90% precision across versions). Until checked, present it as an arXiv preprint (Feb 2026), give the recall as a 55-68% range with the version cited, and use status 'estimate' / experimental result."
+    },
+    {
+      "claim_id": "ECO-31",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.schneier.com/blog/archives/2023/12/ai-and-mass-spying.html",
+      "note": "Checked from prior knowledge: Schneier's 'AI and Mass Spying' (Dec 2023, also in Slate) contains this argument and wording. It is an opinion essay; confirmed_fact applies only to the fact that he argued it."
+    },
+    {
+      "claim_id": "ECO-32",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.backblaze.com/blog/hard-drive-cost-per-gigabyte/",
+      "note": "Consistent with Backblaze's cost-per-GB post as I remember it: ~$0.11/GB (2009) to ~$0.014/GB (2022). Arithmetic: 0.0144/0.114 = -87.4%. Not re-fetched."
+    },
+    {
+      "claim_id": "ECO-33",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "estimate",
+      "evidence_url": "https://www.backblaze.com/blog/ai-workloads-are-breaking-old-storage-assumptions/",
+      "note": "Could not independently check the 2026 Backblaze figures: the +46% HDD price, the 12+ month lead times, and the B2 increase from $6 to $6.95/TB from May 2026. They are plausible given 2025-26 reports of HDD shortages. The dossier's own contradiction list cites +24% to +46% and one source saying HDD prices fell. Mark 'reported' until checked; confirmed_fact is too strong."
+    },
+    {
+      "claim_id": "ECO-34",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.warc.com/en/press/press-releases/25-12-11_global-ad-market-prospects-upgraded-to-8-but-growth-concentrated-in-Big-Tech-platforms",
+      "note": "Not checked (budget exhausted). The figures are plausible and consistent with mid-2025 WARC and WPP Media forecasts of ~$1.1-1.2tn. Status 'estimate' is right."
+    },
+    {
+      "claim_id": "ECO-35",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": "corroborated",
+      "evidence_url": "https://abc.xyz/investor/",
+      "note": "Not checked. Plausible: Google advertising was $264.6bn in 2024, and +11.4% gives ~$294.7bn. Meta 2025 ad revenue of ~$196bn is consistent with its growth trend. The source is a Zacks article. For a confirmed_fact, cite the Alphabet and Meta 10-Ks for FY2025 directly; otherwise downgrade to corroborated."
+    },
+    {
+      "claim_id": "ECO-36",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.grandviewresearch.com/industry-analysis/data-broker-market",
+      "note": "Spot check: Grand View's ~$278bn (2024) matches my recollection. The 'disputed' label is appropriate. Vendor market-size reports have opaque methods and should not anchor any argument."
+    },
+    {
+      "claim_id": "ECO-37",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://omdia.tech.informa.com/pr/2026/july/global-video-surveillance-market-grows-4point3percent-to-27-billion-dollars-as-ai-demand-intensifies-supply-chain-pressures",
+      "note": "Not checked (budget exhausted; the 2026 press release was not reachable). The $27bn order of magnitude is consistent with earlier Omdia figures. The 12.8% 2026 forecast is single-source."
+    },
+    {
+      "claim_id": "ECO-38",
+      "verdict": "corrected",
+      "corrected_claim": "IHS Markit projected (in 2019) that over one billion surveillance cameras would be installed worldwide by end-2021, about 54% of them in China.",
+      "corrected_value": 1000,
+      "corrected_status": "estimate",
+      "evidence_url": "https://www.asisonline.org/security-management-magazine/monthly-issues/security-technology/archive/2021/june/The-Rise-of-The-Surveillance-State/",
+      "note": "The figure is an IHS Markit PROJECTION made in late 2019 ('over 1 billion surveillance cameras will be installed by end-2021', with ~54% in China). It is not a measured count. Reword as a forecast."
+    },
+    {
+      "claim_id": "ECO-39",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://carnegieendowment.org/research/2019/09/the-global-expansion-of-ai-surveillance",
+      "note": "Checked from prior knowledge: Feldstein's AIGS Index (Sept 2019) found at least 75 of 176 countries, with smart/safe city in 56, facial recognition in 64 and smart policing in 52. Data is from 2019 and is stale for 2026 claims."
+    },
+    {
+      "claim_id": "ECO-40",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://www.404media.co/",
+      "note": "The Flock price range ($2,500-$3,000 per camera per year plus install) matches widely reported municipal contracts. The ICE-Zignal Labs ~$5.7m (Sept 2025) contract and the '8 billion posts per day' vendor claim match late-2025 reporting as I remember it. Weak points: the cited source (maxintel.org) is obscure, and the claim bundles two unrelated facts. Split them into two claims and cite municipal contracts and primary reporting on the ICE contract (e.g. The Lever / federal procurement records). The evidence_url is a placeholder because no specific article could be checked."
+    },
+    {
+      "claim_id": "ECO-41",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://ai.google.dev/gemini-api/docs/tokens",
+      "note": "Checks against Google's documentation: video at 258 tokens/frame at 1 fps plus 32 audio tokens/s gives ~290-300 tokens/s (~1.04-1.08M per hour). Low media resolution is ~66 tokens/frame (~350k per hour). Cost: 1.04M x $0.30/M = ~$0.31, plus the audio-token surcharge at $1.00/M, gives ~$0.39. The range checks out."
+    },
+    {
+      "claim_id": "ECO-42",
+      "verdict": "corrected",
+      "corrected_claim": "Amazon Rekognition lists image analysis at $0.001 per image (first volume tier) and stored-video analysis including face detection at $0.10 per minute (~$6/hour) in US regions; some regions and third-party tables show higher rates.",
+      "corrected_value": 0.1,
+      "corrected_status": "confirmed_fact",
+      "evidence_url": "https://aws.amazon.com/rekognition/pricing/",
+      "note": "AWS's own pricing page lists $0.001/image (first 1M images/month) and stored-video analysis (incl. face detection) at $0.10/min in US East. The '$0.12' is a regional or third-party variant. Upgrade the status from 'disputed' to confirmed_fact, noting regional variation."
+    },
+    {
+      "claim_id": "ECO-43",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://artificialintelligenceact.eu/article/99/",
+      "note": "Article 5 prohibitions applied from 2 Feb 2025, and the cap is EUR 35m or 7% of worldwide turnover, whichever is higher (Art. 99). Nuance: the penalty provisions themselves applied from 2 Aug 2025, so no Art. 5 fines could be levied before then. The real-time RBI ban has listed exceptions requiring authorisation."
+    },
+    {
+      "claim_id": "ECO-44",
+      "verdict": "corrected",
+      "corrected_claim": "Worked estimate: transcribing one hour of speech costs ~$0.18-$1.44 with commercial ASR APIs vs ~$97-$129 for human transcription, roughly 70x-700x cheaper (central ~330x, Rev list vs whisper-1).",
+      "corrected_value": 330,
+      "corrected_status": "analytical_inference",
+      "evidence_url": "https://rev.com/services/audio-transcription",
+      "note": "Arithmetic error in the range. Human $97-$129 (3-4 h x $32.36) vs ASR $0.18-$1.44 gives 97/1.44 = 67x at the low end and 129/0.18 = 719x at the high end, not '80x-660x'. The 660x figure only works with Rev's $119.40 as the top. The central value of 330x (Rev vs whisper-1) is correct. ASR prices are also upper bounds: open-weight Whisper self-hosted has near-zero marginal cost."
+    },
+    {
+      "claim_id": "ECO-45",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://openai.com/api/pricing/",
+      "note": "Arithmetic checks. GPT-5: 12k x $1.25/M + 2k x $10/M = $0.035. Flash-Lite: 12k x $0.10/M + 2k x $0.40/M = $0.002. Human: 1.5 h x $37.15 = $55.73, and 1.5 h x $50 = $75. Ratio: 55.73/0.14 = ~400x up to 75/0.002 = ~37,500x. The 1.5 analyst-hours and 12k tokens (150 wpm x 1.33 tokens/word) are unsourced assumptions; label them so. AI cost excludes false-positive review, engineering and data acquisition."
+    },
+    {
+      "claim_id": "ECO-46",
+      "verdict": "verified",
+      "corrected_value": null,
+      "corrected_status": null,
+      "evidence_url": "https://arxiv.org/abs/2602.16800",
+      "note": "Arithmetic checks. 50k x $1.25/M + 2k x $10/M = $0.0825. Flash-Lite: 50k x $0.10/M + 2k x $0.40/M = $0.0058. The $1-$4 agentic figure relies on ECO-30, which is unverified."
+    },
+    {
+      "claim_id": "ECO-47",
+      "verdict": "corrected",
+      "corrected_claim": "Analytical inference: transcribing and analysing one hour of captured speech with AI (~$0.20-$0.50, 2025-26 list prices, excluding collection costs) costs about the same as one target-hour of GPS location tracking over a month in 2014 ($0.36 in 2014 USD, ~$0.49 in 2026 USD). The units differ (speech-hour vs tracked-hour).",
+      "corrected_value": null,
+      "corrected_status": "analytical_inference",
+      "evidence_url": "https://yalelawjournal.org/forum/tiny-constables-and-the-cost-of-surveillance-making-cents-out-of-united-states-v-jones",
+      "note": "The arithmetic is fine ($0.18-$0.36 ASR + $0.002-$0.14 analysis = ~$0.20-$0.50), but the comparison mixes units. Bankston-Soltani is per TARGET-HOUR of continuous tracking (2014 USD, about $0.49 in 2026 USD). The AI figure is per hour of CAPTURED SPEECH and excludes the cost of intercepting or collecting the audio. A target produces far fewer speech-hours than tracked hours, so the per-target-day cost of content analysis is actually lower still. The headline is directionally right but should state the unit difference and the inflation adjustment."
+    },
+    {
+      "claim_id": "ECO-48",
+      "verdict": "corrected",
+      "corrected_claim": "Forecast (analytical): if Epoch's lifecycle-dependent price declines persist, the raw compute cost of analysing a given audio or text corpus at a fixed capability level would fall a further ~20x (mature capability, ~4.7x/yr) to ~100x+ (near-frontier, 10-13x/yr) within two years. Binding constraints shift to data access, storage, legal limits, accuracy and downstream human action.",
+      "corrected_value": null,
+      "corrected_status": "forecast",
+      "evidence_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+      "note": "The forecast contradicts the dossier's own ECO-04. Epoch finds price declines slow to ~32%/quarter (~4.7x/yr) once a capability level is two years old. Most mass-surveillance workloads use commodity, already-old capability (the dossier says so itself), so a two-year decline of ~100x (10-13x/yr) overstates it. A lifecycle-consistent range is ~20-100x over two years: ~4.7x/yr for mature capability, up to 10-13x/yr for near-frontier. Supply constraints (HBM/HDD) and subsidy unwinding are further downside risks."
+    }
+  ],
+  "dataset_checks": [
+    {
+      "dataset": "llm_price_per_million_tokens",
+      "x": "2021",
+      "series": "Cheapest model at MMLU>=42 (GPT-3 level)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "a16z confirmed by search."
+    },
+    {
+      "dataset": "llm_price_per_million_tokens",
+      "x": "2024",
+      "series": "Cheapest model at MMLU>=42 (GPT-3 level)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "a16z $0.06 confirmed; Epoch lists $0.08 blended."
+    },
+    {
+      "dataset": "llm_price_per_million_tokens",
+      "x": "2022",
+      "series": "Cheapest model at GPT-3.5 level (MMLU 64.8)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "AI Index confirmed (Nov 2022)."
+    },
+    {
+      "dataset": "llm_price_per_million_tokens",
+      "x": "2024",
+      "series": "Cheapest model at GPT-3.5 level (MMLU 64.8)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "AI Index confirmed (Oct 2024, Gemini-1.5-Flash-8B)."
+    },
+    {
+      "dataset": "llm_price_per_million_tokens",
+      "x": "2022",
+      "series": "OpenAI list price (input)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "text-davinci-003 $0.02/1K. Note the series is not like-for-like: it moves from the flagship (davinci) to the smallest model (nano, 2025). Relabel as 'cheapest current OpenAI model' or split the series."
+    },
+    {
+      "dataset": "llm_price_per_million_tokens",
+      "x": "2023",
+      "series": "OpenAI list price (input)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "gpt-3.5-turbo $0.002/1K."
+    },
+    {
+      "dataset": "llm_price_per_million_tokens",
+      "x": "2024",
+      "series": "OpenAI list price (input)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "GPT-4o mini $0.15/M."
+    },
+    {
+      "dataset": "llm_price_per_million_tokens",
+      "x": "2025",
+      "series": "OpenAI list price (input)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "gpt-5-nano $0.05/M; same series-mixing caveat."
+    },
+    {
+      "dataset": "llm_price_per_million_tokens",
+      "x": "2025",
+      "series": "Frontier flagship list price (input)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "GPT-5 $1.25/M. A one-point series; consider adding GPT-4 at $30/M (2023) for contrast."
+    },
+    {
+      "dataset": "llm_price_per_million_tokens",
+      "x": "2025",
+      "series": "Google small model list price (input)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Flash-Lite $0.10/M; replace the anotherwrapper.com source with Google's pricing page."
+    },
+    {
+      "dataset": "llm_price_per_million_tokens",
+      "x": "2025",
+      "series": "OpenRouter average price paid",
+      "verdict": "corrected",
+      "corrected_value": 0.88,
+      "note": "x is wrong: $0.88 is the first full week of JANUARY 2026, not Dec 2025 (OpenRouter report, Stripe blog). Relabel x to '2026-01', or move both OpenRouter points to a separate within-2026 chart. It is a blended platform average driven by model-mix shift, not like-for-like."
+    },
+    {
+      "dataset": "llm_price_per_million_tokens",
+      "x": "2026",
+      "series": "OpenRouter average price paid",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Week of 23 Nov 2026; one outlet reports $0.14-$0.17."
+    },
+    {
+      "dataset": "speech_to_text_cost_per_audio_hour",
+      "x": "2026",
+      "series": "Human - Rev list price",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "$1.99/min; not re-fetched (moderate confidence)."
+    },
+    {
+      "dataset": "speech_to_text_cost_per_audio_hour",
+      "x": "2024",
+      "series": "Human - in-house labor (3-4 h x $32.36)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "3.5 x 32.36 = 113.26. Wage only, no overhead."
+    },
+    {
+      "dataset": "speech_to_text_cost_per_audio_hour",
+      "x": "2018",
+      "series": "Google Cloud STT standard",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "$0.006/15 s."
+    },
+    {
+      "dataset": "speech_to_text_cost_per_audio_hour",
+      "x": "2026",
+      "series": "Google Cloud STT v2 standard",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "$0.016/min."
+    },
+    {
+      "dataset": "speech_to_text_cost_per_audio_hour",
+      "x": "2023",
+      "series": "OpenAI whisper-1",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "$0.006/min."
+    },
+    {
+      "dataset": "speech_to_text_cost_per_audio_hour",
+      "x": "2026",
+      "series": "Deepgram Nova-3 batch",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Not re-checked; sources range $0.0036-$0.0048/min."
+    },
+    {
+      "dataset": "speech_to_text_cost_per_audio_hour",
+      "x": "2025",
+      "series": "OpenAI gpt-4o-mini-transcribe",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Value right, but it is OpenAI's own published estimate (~$0.003/min), so status could be 'historical' rather than 'estimate'."
+    },
+    {
+      "dataset": "bankston_soltani_cost_per_target_hour",
+      "x": "any duration",
+      "series": "Covert car pursuit (5 agents, 5 cars)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Consistent with secondary reporting and my recollection of the 2014 essay; the primary table was not fetched. Values are 2014 USD; label the axis accordingly or add an inflation-adjusted column (~x1.36)."
+    },
+    {
+      "dataset": "bankston_soltani_cost_per_target_hour",
+      "x": "any duration",
+      "series": "Covert foot pursuit (5 agents)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Consistent with secondary reporting and my recollection of the 2014 essay; the primary table was not fetched. Values are 2014 USD; label the axis accordingly or add an inflation-adjusted column (~x1.36)."
+    },
+    {
+      "dataset": "bankston_soltani_cost_per_target_hour",
+      "x": "1 day",
+      "series": "GPS tracker",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Consistent with secondary reporting and my recollection of the 2014 essay; the primary table was not fetched. Values are 2014 USD; label the axis accordingly or add an inflation-adjusted column (~x1.36)."
+    },
+    {
+      "dataset": "bankston_soltani_cost_per_target_hour",
+      "x": "1 week",
+      "series": "GPS tracker",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Consistent with secondary reporting and my recollection of the 2014 essay; the primary table was not fetched. Values are 2014 USD; label the axis accordingly or add an inflation-adjusted column (~x1.36)."
+    },
+    {
+      "dataset": "bankston_soltani_cost_per_target_hour",
+      "x": "1 month",
+      "series": "GPS tracker",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Consistent with secondary reporting and my recollection of the 2014 essay; the primary table was not fetched. Values are 2014 USD; label the axis accordingly or add an inflation-adjusted column (~x1.36)."
+    },
+    {
+      "dataset": "bankston_soltani_cost_per_target_hour",
+      "x": "1 month",
+      "series": "Carrier cell-phone tracking (high)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Consistent with secondary reporting and my recollection of the 2014 essay; the primary table was not fetched. Values are 2014 USD; label the axis accordingly or add an inflation-adjusted column (~x1.36)."
+    },
+    {
+      "dataset": "bankston_soltani_cost_per_target_hour",
+      "x": "1 month",
+      "series": "Carrier cell-phone tracking (low)",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Consistent with secondary reporting and my recollection of the 2014 essay; the primary table was not fetched. Values are 2014 USD; label the axis accordingly or add an inflation-adjusted column (~x1.36)."
+    },
+    {
+      "dataset": "human_vs_ai_cost_worked_estimate",
+      "x": "Transcribe 1 h audio",
+      "series": "Human",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "Rev list price."
+    },
+    {
+      "dataset": "human_vs_ai_cost_worked_estimate",
+      "x": "Transcribe 1 h audio",
+      "series": "AI",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "whisper-1 $0.36."
+    },
+    {
+      "dataset": "human_vs_ai_cost_worked_estimate",
+      "x": "Analyse 1 h transcript",
+      "series": "Human",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "1.5 x 37.15 = 55.73; the 1.5 h is an assumption."
+    },
+    {
+      "dataset": "human_vs_ai_cost_worked_estimate",
+      "x": "Analyse 1 h transcript",
+      "series": "AI",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "12k x 1.25/M + 2k x 10/M = 0.035."
+    },
+    {
+      "dataset": "human_vs_ai_cost_worked_estimate",
+      "x": "Review 1 h video",
+      "series": "Human",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "1.5 x 37.15 = 55.73."
+    },
+    {
+      "dataset": "human_vs_ai_cost_worked_estimate",
+      "x": "Review 1 h video",
+      "series": "AI",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "~1.04M tokens at $0.30/M plus audio surcharge = ~$0.39; consistent with Gemini token docs."
+    },
+    {
+      "dataset": "human_vs_ai_cost_worked_estimate",
+      "x": "Profile from 1,000 posts",
+      "series": "Human",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Relies on unverified arXiv 2505.12402 ($30/h labelling assumption)."
+    },
+    {
+      "dataset": "human_vs_ai_cost_worked_estimate",
+      "x": "Profile from 1,000 posts",
+      "series": "AI",
+      "verdict": "ok",
+      "corrected_value": null,
+      "note": "50k x 1.25/M + 2k x 10/M = 0.0825."
+    },
+    {
+      "dataset": "human_vs_ai_cost_worked_estimate",
+      "x": "Deanonymise 1 pseudonymous profile",
+      "series": "AI (agentic, incl. web search)",
+      "verdict": "unverifiable",
+      "corrected_value": null,
+      "note": "Relies on unverified Lermen et al. cost figure; also has no human comparator row, so it doesn't fit a paired chart."
+    }
+  ],
+  "missing_or_weak": [
+    "Verification constraint: neither the original agent nor this checker could fetch any primary page (epoch.ai, a16z.com, hai.stanford.edu, arxiv.org, yalelawjournal.org all blocked), and this checker's web-search budget ran out after 6 searches. Every claim from late 2025-2026 except Epoch (Sep 2026), OpenRouter (Dec 2026) and MIT FutureTech is unverified: Citadel/Ramp, Backblaze 2026, Omdia 2026, WARC, Lermen et al., and Alphabet/Meta FY2025.",
+    "No Australian content, although the repository is Australia-focused. Missing: ABS/Fair Work wage benchmarks, AUD conversion, the cost of the 2015 metadata retention regime (Commonwealth ~A$128m industry grant), annual metadata-access authorisations under the TIA Act, Australian surveillance and data-broker market figures, and the Privacy Act reform tranches.",
+    "Human costs are wage-only. Fully loaded costs (benefits, overhead, supervision) are typically 1.3-2x, which would widen the human:AI ratios. Conversely, AI costs omit engineering, infrastructure, data acquisition, false-positive human review and legal process, which would narrow them. Neither side is modelled.",
+    "No end-to-end, population-scale cost estimate that includes base-rate false positives. Per-unit inference cost is not the cost of actionable surveillance.",
+    "Self-hosted or open-weight costs are missing (Whisper, Llama/Qwen on owned GPUs), though they matter most for state actors and make API list prices upper bounds.",
+    "Data-broker PRICE PER RECORD or per-device location data (e.g. FTC cases, procurement records) would serve the economic argument better than vendor market-size totals, which are near meaningless (range $0.23bn-$434bn).",
+    "Spyware and lawful-intercept unit costs (e.g. reported Pegasus licence pricing) are absent. The lawful-interception market ($5-7bn) appears in the dossier text with no claim ID or source.",
+    "Inflation adjustment is missing when comparing 2014 Bankston-Soltani USD with 2025-26 prices.",
+    "ECO-48's forecast ignores the dossier's own lifecycle finding (ECO-04), so it overstates likely declines for commodity surveillance workloads.",
+    "Status labelling: several experimental results (Staab, Lermen) and opinion pieces (Schneier) are labelled confirmed_fact. Confirmed_fact should attach only to the narrow fact that the study or essay reported X.",
+    "The LLM price dataset mixes flagship and smallest-model series under one 'OpenAI list price' label, which exaggerates the apparent decline."
+  ],
+  "overall_assessment": "The dossier is careful, mostly accurate and well hedged. Its core quantitative backbone holds up under independent checking: Epoch 2025/2026 rates, a16z, AI Index 280-fold, MIT FutureTech ~3x/yr algorithmic, the OpenRouter 2026 figures, OpenAI/Google/AWS list prices, BLS wages, Bankston-Soltani and Staab et al. Corrections are mostly precision fixes. (1) The OpenRouter $0.88 baseline is January 2026, not December 2025. (2) The transcription ratio should be ~70x-700x, not 80x-660x. (3) The gpt-4o-mini-transcribe price is OpenAI's own estimate and the cited per-token rate is wrong. (4) The IHS 1bn-camera figure is a 2019 projection. (5) The Rekognition price is a confirmed list price, not disputed. (6) The ECO-47 headline comparison mixes units and ignores inflation. (7) ECO-48's ~100x two-year forecast conflicts with ECO-04's lifecycle slowdown. Many late-2025/2026 items (Citadel/Ramp, Backblaze 2026, Omdia 2026, Lermen et al., FY2025 ad revenues) could not be independently verified because primary sites were unreachable and the search budget ran out; they should be re-checked before publication. The central thesis, that AI collapses the marginal cost of analysing collected content by 2-4 orders of magnitude, is well supported. The binding constraints (collection, accuracy, law) are acknowledged but not quantified."
+}

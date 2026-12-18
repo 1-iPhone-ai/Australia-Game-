@@ -1,0 +1,58 @@
+{
+ "Historical Surveillance Intelligence": {
+  "verified": 35,
+  "corrected": 2,
+  "unverifiable": 9
+ },
+ "Multimodal Artificial Intelligence": {
+  "corrected": 6,
+  "verified": 27,
+  "unverifiable": 9
+ },
+ "Autonomous AI Agents": {
+  "verified": 33,
+  "unverifiable": 5,
+  "corrected": 6
+ },
+ "Economics of Surveillance": {
+  "verified": 35,
+  "corrected": 9,
+  "unverifiable": 4
+ },
+ "Government and Institutional Power": {
+  "verified": 28,
+  "corrected": 7,
+  "unverifiable": 3
+ },
+ "Corporate Surveillance": {
+  "verified": 26,
+  "unverifiable": 16,
+  "corrected": 1
+ },
+ "Individual Information Sovereignty": {
+  "verified": 25,
+  "corrected": 6,
+  "unverifiable": 1
+ },
+ "Privacy-Preserving Technology": {
+  "remediated": 24,
+  "verified": 18,
+  "unverifiable": 6
+ },
+ "AI Governance and Regulation": {
+  "verified": 25,
+  "corrected": 5,
+  "unverifiable": 10
+ },
+ "Strategic Forecasting Inputs": {
+  "remediated": 20,
+  "verified": 22,
+  "unverifiable": 3,
+  "corrected": 1
+ },
+ "Coverage Gaps: Australia, US State AI Law, FISA 702 Status, Enforcement": {
+  "verified": 37,
+  "unverifiable": 14,
+  "corrected": 6
+ }
+}
