@@ -1,0 +1,752 @@
+{
+ "base_params": {
+  "sale_price": 75000.0,
+  "gross_margin": 0.72,
+  "third_party_capex": 45000.0,
+  "sw_price_per_year": 4500.0,
+  "sw_attach": 0.15,
+  "sw_realization": 0.6,
+  "sw_margin": 0.9,
+  "rate_y1": 8.0,
+  "price_decline": 0.18,
+  "utilization": 0.85,
+  "life_years": 5,
+  "residual_pct": 0.05,
+  "power_kw": 1.9,
+  "pue": 1.2,
+  "power_price": 0.09,
+  "colo_per_kw_month": 170.0,
+  "ops_pct_rev": 0.1,
+  "maint_pct_A": 0.02,
+  "compliance_per_year": 1500.0,
+  "loss_hazard": 0.01,
+  "defection": 0.0,
+  "tier1": 5.0,
+  "tier2": 3.0,
+  "share_above": 0.5,
+  "cloud_min_margin": 0.5,
+  "discount_rate": 0.12,
+  "tax_rate": 0.15
+ },
+ "favourable_params": {
+  "sale_price": 75000.0,
+  "gross_margin": 0.72,
+  "third_party_capex": 45000.0,
+  "sw_price_per_year": 4500.0,
+  "sw_attach": 0.15,
+  "sw_realization": 0.6,
+  "sw_margin": 0.9,
+  "rate_y1": 8.5,
+  "price_decline": 0.15,
+  "utilization": 0.85,
+  "life_years": 5,
+  "residual_pct": 0.1,
+  "power_kw": 1.9,
+  "pue": 1.2,
+  "power_price": 0.09,
+  "colo_per_kw_month": 170.0,
+  "ops_pct_rev": 0.1,
+  "maint_pct_A": 0.02,
+  "compliance_per_year": 500.0,
+  "loss_hazard": 0.0,
+  "defection": 0.0,
+  "tier1": 5.0,
+  "tier2": 3.0,
+  "share_above": 0.5,
+  "cloud_min_margin": 0.5,
+  "discount_rate": 0.09,
+  "tax_rate": 0.15
+ },
+ "unit_cases": {
+  "low": {
+   "M1": {
+    "npv": 54000.0,
+    "lifetime_revenue": 75000.0,
+    "lifetime_net_cash": 54000.0
+   },
+   "M2": {
+    "npv": 55115.96165940707,
+    "lifetime_revenue": 76620.0,
+    "lifetime_net_cash": 55458.0
+   },
+   "M3": {
+    "npv": -40570.30927456451,
+    "lifetime_revenue": 89418.99534064908,
+    "lifetime_net_cash": -27223.494489853307,
+    "incremental_npv": -94570.30927456451,
+    "opportunity_cost_irr": -0.5843281061373471,
+    "payback_vs_sale_years": null,
+    "value_capture_multiple": -0.7513020236030465,
+    "cash_cost_irr": -0.3559245262244367,
+    "avg_roic_cash_basis": -0.5216393404704218,
+    "after_tax_incremental": -82707.24544296149
+   },
+   "M4": {
+    "npv": -24683.958483553666,
+    "lifetime_revenue": 81007.08589213503,
+    "lifetime_net_cash": -5328.140564629918,
+    "incremental_npv": -78683.95848355367,
+    "opportunity_cost_irr": -0.3456312697147458,
+    "payback_vs_sale_years": null,
+    "value_capture_multiple": -0.4571103422880309,
+    "cash_cost_irr": -0.05241823208062596,
+    "avg_roic_cash_basis": -0.25762443995257633,
+    "after_tax_incremental": -69203.84727060226
+   },
+   "M4c": {
+    "npv": -48819.81760676793,
+    "lifetime_revenue": 48390.5486849839,
+    "lifetime_net_cash": -37944.67777178105,
+    "incremental_npv": -102819.81760676793,
+    "opportunity_cost_irr": null,
+    "payback_vs_sale_years": null,
+    "value_capture_multiple": -0.9040706964216283,
+    "cash_cost_irr": null,
+    "avg_roic_cash_basis": -0.6345364230229262,
+    "after_tax_incremental": -89719.32752533437
+   },
+   "buyer_view_12pct": {
+    "npv": -74825.9646012063,
+    "irr": -0.4137783956606832
+   },
+   "buyer_view_12pct_with_frictions": {
+    "npv": -85561.93004747873,
+    "irr": -0.5677158640567952
+   },
+   "cloud_view_M4": {
+    "annual": [
+     -821.0520004182922,
+     -7895.230824006753,
+     -6938.1302296768245,
+     -6240.9408711215165
+    ],
+    "npv": -16525.493633216345
+   },
+   "cloud_view_M4c": {
+    "annual": [
+     2803.9698161713477,
+     2719.850721686211,
+     2638.255200035623,
+     2559.107544034556
+    ],
+    "npv": 8514.133508051153
+   },
+   "params": {
+    "sale_price": 75000.0,
+    "gross_margin": 0.72,
+    "third_party_capex": 45000.0,
+    "sw_price_per_year": 4500.0,
+    "sw_attach": 0.15,
+    "sw_realization": 0.6,
+    "sw_margin": 0.9,
+    "rate_y1": 6.5,
+    "price_decline": 0.3,
+    "utilization": 0.65,
+    "life_years": 4,
+    "residual_pct": 0.0,
+    "power_kw": 1.9,
+    "pue": 1.2,
+    "power_price": 0.09,
+    "colo_per_kw_month": 170.0,
+    "ops_pct_rev": 0.1,
+    "maint_pct_A": 0.02,
+    "compliance_per_year": 3000,
+    "loss_hazard": 0.03,
+    "defection": 0.15,
+    "tier1": 5.0,
+    "tier2": 3.0,
+    "share_above": 0.5,
+    "cloud_min_margin": 0.5,
+    "discount_rate": 0.15,
+    "tax_rate": 0.15
+   },
+   "own_capex": 66000.0,
+   "nvidia_cogs": 21000.000000000004,
+   "all_in": 120000.0,
+   "price_path": [
+    6.5,
+    4.55,
+    3.1849999999999996,
+    2.2294999999999994
+   ]
+  },
+  "base": {
+   "M1": {
+    "npv": 54000.0,
+    "lifetime_revenue": 75000.0,
+    "lifetime_net_cash": 54000.0
+   },
+   "M2": {
+    "npv": 55390.54437079083,
+    "lifetime_revenue": 77025.0,
+    "lifetime_net_cash": 55822.5
+   },
+   "M3": {
+    "npv": 48060.9264946328,
+    "lifetime_revenue": 203893.73536758212,
+    "lifetime_net_cash": 76525.56065323355,
+    "incremental_npv": -5939.0735053672,
+    "opportunity_cost_irr": 0.09018561410244874,
+    "payback_vs_sale_years": 3.854737257386155,
+    "value_capture_multiple": 0.8900171573080148,
+    "cash_cost_irr": 0.5767358819277628,
+    "avg_roic_cash_basis": 0.31311006708659395,
+    "after_tax_incremental": -7595.671133428048
+   },
+   "M4": {
+    "npv": 52769.51427624278,
+    "lifetime_revenue": 167472.28243063058,
+    "lifetime_net_cash": 88160.15171936888,
+    "incremental_npv": -1230.4857237572178,
+    "opportunity_cost_irr": 0.11474774964981249,
+    "payback_vs_sale_years": 3.7695104144152625,
+    "value_capture_multiple": 0.9772132273378292,
+    "cash_cost_irr": 0.5146922338498976,
+    "avg_roic_cash_basis": 0.48535006109934586,
+    "after_tax_incremental": -3593.3715190595613
+   },
+   "M4c": {
+    "npv": 27610.754109781716,
+    "lifetime_revenue": 130733.11117939788,
+    "lifetime_net_cash": 51420.980468136164,
+    "incremental_npv": -26389.245890218284,
+    "opportunity_cost_irr": -0.010187948146281933,
+    "payback_vs_sale_years": null,
+    "value_capture_multiple": 0.511310261292254,
+    "cash_cost_irr": 0.35647051247797934,
+    "avg_roic_cash_basis": 0.17692085113567663,
+    "after_tax_incremental": -24978.317660551475
+   },
+   "buyer_view_12pct": {
+    "npv": 1941.7281361247724,
+    "irr": 0.1295758763012157
+   },
+   "buyer_view_12pct_with_frictions": {
+    "npv": -5939.0735053672015,
+    "irr": 0.09018561410244874
+   },
+   "cloud_view_M4": {
+    "annual": [
+     10653.975240959826,
+     1041.8072475511324,
+     -6685.279830967443,
+     -8648.312498984003,
+     -7996.781224694822
+    ],
+    "npv": -4287.72692028373
+   },
+   "cloud_view_M4c": {
+    "annual": [
+     10653.975240959826,
+     3667.294846064463,
+     3630.6218976038194,
+     3594.315678627781,
+     3558.3725218415047
+    ],
+    "npv": 20146.60603633063
+   },
+   "params": {
+    "sale_price": 75000.0,
+    "gross_margin": 0.72,
+    "third_party_capex": 45000.0,
+    "sw_price_per_year": 4500.0,
+    "sw_attach": 0.15,
+    "sw_realization": 0.6,
+    "sw_margin": 0.9,
+    "rate_y1": 8.0,
+    "price_decline": 0.18,
+    "utilization": 0.85,
+    "life_years": 5,
+    "residual_pct": 0.05,
+    "power_kw": 1.9,
+    "pue": 1.2,
+    "power_price": 0.09,
+    "colo_per_kw_month": 170.0,
+    "ops_pct_rev": 0.1,
+    "maint_pct_A": 0.02,
+    "compliance_per_year": 1500.0,
+    "loss_hazard": 0.01,
+    "defection": 0.0,
+    "tier1": 5.0,
+    "tier2": 3.0,
+    "share_above": 0.5,
+    "cloud_min_margin": 0.5,
+    "discount_rate": 0.12,
+    "tax_rate": 0.15
+   },
+   "own_capex": 66000.0,
+   "nvidia_cogs": 21000.000000000004,
+   "all_in": 120000.0,
+   "price_path": [
+    8.0,
+    6.5600000000000005,
+    5.379200000000001,
+    4.410944000000001,
+    3.616974080000001
+   ]
+  },
+  "favourable": {
+   "M1": {
+    "npv": 54000.0,
+    "lifetime_revenue": 75000.0,
+    "lifetime_net_cash": 54000.0
+   },
+   "M2": {
+    "npv": 55480.20356860884,
+    "lifetime_revenue": 77025.0,
+    "lifetime_net_cash": 55822.5
+   },
+   "M3": {
+    "npv": 83316.61839684393,
+    "lifetime_revenue": 234722.98044374998,
+    "lifetime_net_cash": 114382.92239937498,
+    "incremental_npv": 29316.618396843936,
+    "opportunity_cost_irr": 0.2170060947819631,
+    "payback_vs_sale_years": 2.9750216003088203,
+    "value_capture_multiple": 1.542900340682295,
+    "cash_cost_irr": 0.7766134473761455,
+    "avg_roic_cash_basis": 0.4948560875952065,
+    "after_tax_incremental": 22767.684659804785
+   },
+   "M4": {
+    "npv": 80149.11451947657,
+    "lifetime_revenue": 183819.79756875,
+    "lifetime_net_cash": 115319.79756874999,
+    "incremental_npv": 26149.114519476578,
+    "opportunity_cost_irr": 0.18698209161702717,
+    "payback_vs_sale_years": 3.4412612875036412,
+    "value_capture_multiple": 1.4842428614717884,
+    "cash_cost_irr": 0.6066700317947873,
+    "avg_roic_cash_basis": 0.5849051481374181,
+    "after_tax_incremental": 20075.306364042524
+   },
+   "M4c": {
+    "npv": 58507.47879506734,
+    "lifetime_revenue": 154003.01139937498,
+    "lifetime_net_cash": 85503.011399375,
+    "incremental_npv": 4507.47879506734,
+    "opportunity_cost_irr": 0.10873286715811636,
+    "payback_vs_sale_years": 3.908967173394394,
+    "value_capture_multiple": 1.0834718295382841,
+    "cash_cost_irr": 0.5152807637102732,
+    "avg_roic_cash_basis": 0.3667711842799082,
+    "after_tax_incremental": 1679.9159982946876
+   },
+   "buyer_view_12pct": {
+    "npv": 23066.023331339355,
+    "irr": 0.2256105848620945
+   },
+   "buyer_view_12pct_with_frictions": {
+    "npv": 21158.555058649603,
+    "irr": 0.2170060947819631
+   },
+   "cloud_view_M4": {
+    "annual": [
+     12196.848,
+     5514.062999999998,
+     -1748.5792500000043,
+     -7921.825162500005,
+     -8977.381756874998
+    ],
+    "npv": 4431.676894393482
+   },
+   "cloud_view_M4c": {
+    "annual": [
+     12196.848,
+     5514.062999999998,
+     3722.9999999999964,
+     3722.9999999999973,
+     3722.9999999999973
+    ],
+    "npv": 23382.385046539694
+   },
+   "params": {
+    "sale_price": 75000.0,
+    "gross_margin": 0.72,
+    "third_party_capex": 45000.0,
+    "sw_price_per_year": 4500.0,
+    "sw_attach": 0.15,
+    "sw_realization": 0.6,
+    "sw_margin": 0.9,
+    "rate_y1": 8.5,
+    "price_decline": 0.15,
+    "utilization": 0.85,
+    "life_years": 5,
+    "residual_pct": 0.1,
+    "power_kw": 1.9,
+    "pue": 1.2,
+    "power_price": 0.09,
+    "colo_per_kw_month": 170.0,
+    "ops_pct_rev": 0.1,
+    "maint_pct_A": 0.02,
+    "compliance_per_year": 500.0,
+    "loss_hazard": 0.0,
+    "defection": 0.0,
+    "tier1": 5.0,
+    "tier2": 3.0,
+    "share_above": 0.5,
+    "cloud_min_margin": 0.5,
+    "discount_rate": 0.09,
+    "tax_rate": 0.15
+   },
+   "own_capex": 66000.0,
+   "nvidia_cogs": 21000.000000000004,
+   "all_in": 120000.0,
+   "price_path": [
+    8.5,
+    7.225,
+    6.141249999999999,
+    5.220062499999999,
+    4.437053124999999
+   ]
+  },
+  "high": {
+   "M1": {
+    "npv": 54000.0,
+    "lifetime_revenue": 75000.0,
+    "lifetime_net_cash": 54000.0
+   },
+   "M2": {
+    "npv": 55707.11260629232,
+    "lifetime_revenue": 77430.0,
+    "lifetime_net_cash": 56187.0
+   },
+   "M3": {
+    "npv": 198250.53000390952,
+    "lifetime_revenue": 409489.2098519041,
+    "lifetime_net_cash": 269098.97686671367,
+    "incremental_npv": 144250.53000390952,
+    "opportunity_cost_irr": 0.5867562534144228,
+    "payback_vs_sale_years": 1.8896607287389267,
+    "value_capture_multiple": 3.6713061111835095,
+    "cash_cost_irr": 1.4916085744331595,
+    "avg_roic_cash_basis": 0.9566580783411153,
+    "after_tax_incremental": 119942.99609262068
+   },
+   "M4": {
+    "npv": 139943.89365744384,
+    "lifetime_revenue": 264905.904,
+    "lifetime_net_cash": 199505.904,
+    "incremental_npv": 85943.89365744383,
+    "opportunity_cost_irr": 0.357893879835551,
+    "payback_vs_sale_years": 2.7200859512669857,
+    "value_capture_multiple": 2.59155358624896,
+    "cash_cost_irr": 0.9073909539086091,
+    "avg_roic_cash_basis": 0.7406379986318407,
+    "after_tax_incremental": 70382.35519812482
+   },
+   "M4c": {
+    "npv": 138648.63581633553,
+    "lifetime_revenue": 262825.23992463364,
+    "lifetime_net_cash": 197425.2399246336,
+    "incremental_npv": 84648.63581633553,
+    "opportunity_cost_irr": 0.35583294636969043,
+    "payback_vs_sale_years": 2.7200859512669857,
+    "value_capture_multiple": 2.5675673299321393,
+    "cash_cost_irr": 0.906149438646785,
+    "avg_roic_cash_basis": 0.7272397829950116,
+    "after_tax_incremental": 69281.38603318276
+   },
+   "buyer_view_12pct": {
+    "npv": 128563.70870245181,
+    "irr": 0.5947717087313638
+   },
+   "buyer_view_12pct_with_frictions": {
+    "npv": 126388.15643914587,
+    "irr": 0.5867562534144228
+   },
+   "cloud_view_M4": {
+    "annual": [
+     19292.448,
+     16629.408000000003,
+     14179.411200000002,
+     11038.621823999998,
+     6372.84791808001,
+     2080.3359246336104
+    ],
+    "npv": 54374.913339648876
+   },
+   "cloud_view_M4c": {
+    "annual": [
+     19292.448,
+     16629.408000000003,
+     14179.411200000002,
+     11038.621823999998,
+     6372.84791808001,
+     4161.000000000003
+    ],
+    "npv": 55437.27045146699
+   },
+   "params": {
+    "sale_price": 75000.0,
+    "gross_margin": 0.72,
+    "third_party_capex": 45000.0,
+    "sw_price_per_year": 4500.0,
+    "sw_attach": 0.15,
+    "sw_realization": 0.6,
+    "sw_margin": 0.9,
+    "rate_y1": 10.0,
+    "price_decline": 0.08,
+    "utilization": 0.95,
+    "life_years": 6,
+    "residual_pct": 0.15,
+    "power_kw": 1.9,
+    "pue": 1.2,
+    "power_price": 0.09,
+    "colo_per_kw_month": 170.0,
+    "ops_pct_rev": 0.1,
+    "maint_pct_A": 0.02,
+    "compliance_per_year": 500,
+    "loss_hazard": 0.0,
+    "defection": 0.0,
+    "tier1": 5.0,
+    "tier2": 3.0,
+    "share_above": 0.5,
+    "cloud_min_margin": 0.5,
+    "discount_rate": 0.09,
+    "tax_rate": 0.15
+   },
+   "own_capex": 66000.0,
+   "nvidia_cogs": 21000.000000000004,
+   "all_in": 120000.0,
+   "price_path": [
+    10.0,
+    9.200000000000001,
+    8.464,
+    7.78688,
+    7.163929600000001,
+    6.5908152320000015
+   ]
+  }
+ },
+ "breakevens": {
+  "M3": {
+   "rate_y1": 8.324265306060795,
+   "utilization": 0.8844531887689595,
+   "price_decline": 0.1565387982721576,
+   "discount_rate": 0.09018561410244874,
+   "sale_price": 69330.7858017144,
+   "tier1": null,
+   "life_years_min": 7
+  },
+  "M4": {
+   "rate_y1": 8.151944285721004,
+   "utilization": 0.8580408297207514,
+   "price_decline": 0.17207584688299787,
+   "discount_rate": 0.11474774964981249,
+   "sale_price": 73825.42502132562,
+   "tier1": 5.065948611845769,
+   "life_years_min": 6
+  },
+  "M4c": {
+   "rate_y1": 10.122970976788896,
+   "utilization": null,
+   "price_decline": 0.07505400974925175,
+   "discount_rate": null,
+   "sale_price": 49809.827265536485,
+   "tier1": null,
+   "life_years_min": null
+  }
+ },
+ "breakevens_favourable": {
+  "M3": {
+   "rate_y1": 7.086821684207006,
+   "utilization": 0.7086821684207005,
+   "price_decline": 0.25360802926414083,
+   "discount_rate": 0.2170060947819631,
+   "sale_price": 103848.54600176986,
+   "tier1": null,
+   "life_years_min": 4
+  },
+  "M4": {
+   "rate_y1": 5.548212181213879,
+   "utilization": 0.7019466333281663,
+   "price_decline": 0.28790404656982915,
+   "discount_rate": 0.18698209161702717,
+   "sale_price": 100731.61484415535,
+   "tier1": 3.8693207967816834,
+   "life_years_min": 4
+  },
+  "M4c": {
+   "rate_y1": 8.16011462101006,
+   "utilization": 0.8228474594072352,
+   "price_decline": 0.1674172422713492,
+   "discount_rate": 0.10873286715811636,
+   "sale_price": 79435.5118865108,
+   "tier1": 4.554115963992045,
+   "life_years_min": 5
+  }
+ },
+ "monte_carlo": {
+  "M4_corr_9-15": {
+   "n": 20000,
+   "model": "M4",
+   "correlated": true,
+   "rate_range": [
+    0.09,
+    0.12,
+    0.15
+   ],
+   "p_ownership_beats_sale": 0.20805,
+   "mean": -21538.4342036869,
+   "p5": -63928.3316090083,
+   "p25": -39785.63233285656,
+   "p50": -21653.21080117681,
+   "p75": -3653.1627175190033,
+   "p95": 21679.428690484463
+  },
+  "M4_indep_9-15": {
+   "n": 20000,
+   "model": "M4",
+   "correlated": false,
+   "rate_range": [
+    0.09,
+    0.12,
+    0.15
+   ],
+   "p_ownership_beats_sale": 0.153,
+   "mean": -21887.71901742496,
+   "p5": -56024.02607666259,
+   "p25": -36509.01935895981,
+   "p50": -22183.44199852395,
+   "p75": -7560.289556504869,
+   "p95": 13895.648963566082
+  },
+  "M4_corr_7-12": {
+   "n": 20000,
+   "model": "M4",
+   "correlated": true,
+   "rate_range": [
+    0.07,
+    0.09,
+    0.12
+   ],
+   "p_ownership_beats_sale": 0.2793,
+   "mean": -16389.23512983983,
+   "p5": -61120.9530679455,
+   "p25": -35824.194928670375,
+   "p50": -16572.354873313663,
+   "p75": 2495.932243838168,
+   "p95": 29587.200885909162
+  },
+  "M4c_corr_9-15": {
+   "n": 20000,
+   "model": "M4c",
+   "correlated": true,
+   "rate_range": [
+    0.09,
+    0.12,
+    0.15
+   ],
+   "p_ownership_beats_sale": 0.09405,
+   "mean": -42792.00441515201,
+   "p5": -91771.59009759617,
+   "p25": -65697.09258244348,
+   "p50": -44161.66839658753,
+   "p75": -20969.799373730002,
+   "p95": 10716.303385254156
+  },
+  "M3_corr_9-15": {
+   "n": 20000,
+   "model": "M3",
+   "correlated": true,
+   "rate_range": [
+    0.09,
+    0.12,
+    0.15
+   ],
+   "p_ownership_beats_sale": 0.2675,
+   "mean": -23039.691995411034,
+   "p5": -81758.08158029574,
+   "p25": -51500.67364320304,
+   "p50": -26130.663474568537,
+   "p75": 2510.771397215227,
+   "p95": 46447.711126234484
+  }
+ },
+ "cumulative_cash_paths": {
+  "M1": [
+   54000.0,
+   54000.0,
+   54000.0,
+   54000.0,
+   54000.0,
+   54000.0
+  ],
+  "M2": [
+   54364.5,
+   54729.0,
+   55093.5,
+   55458.0,
+   55822.5,
+   55822.5
+  ],
+  "M3": [
+   -22183.093480276533,
+   11690.015733250599,
+   37507.72484859939,
+   56802.86497368894,
+   70819.62035383354,
+   76525.56065323354
+  ],
+  "M4": [
+   -32837.068721236355,
+   -5.766755260345235,
+   32497.222191055902,
+   60440.67481512945,
+   82454.21141996888,
+   88160.15171936888
+  ],
+  "M4c": [
+   -32837.068721236355,
+   -2631.254353773682,
+   19555.8328639713,
+   35256.65731043307,
+   45715.04016873617,
+   51420.980468136164
+  ]
+ },
+ "cumulative_cash_paths_favourable": {
+  "M1": [
+   54000.0,
+   54000.0,
+   54000.0,
+   54000.0,
+   54000.0,
+   54000.0
+  ],
+  "M2": [
+   54364.5,
+   54729.0,
+   55093.5,
+   55458.0,
+   55822.5,
+   55822.5
+  ],
+  "M3": [
+   -17611.652000000002,
+   22232.410999999993,
+   54813.83174999999,
+   81222.00658749999,
+   102382.92239937498,
+   114382.92239937498
+  ],
+  "M4": [
+   -29808.5,
+   4521.5,
+   38851.5,
+   73181.5,
+   103319.79756874999,
+   115319.79756874999
+  ],
+  "M4c": [
+   -29808.5,
+   4521.5,
+   33379.92075,
+   56065.09558749999,
+   73503.01139937498,
+   85503.01139937498
+  ]
+ },
+ "cloud_floor_price": 1.4021774554570685
+}

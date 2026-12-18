@@ -1,0 +1,534 @@
+Chapter 1: Today on the show
+0:022 secondsIt is Thursday, December 17th. Welcome to Dear Traa Live presented by Silicon Data. Tech stocks surging. The NASDAQ
+0:099 seconds100 up big as the AI trade [music] picks up steam again. Micron is set to report any moment. Memory demand providing another foothold for the AI [music]
+0:1717 secondstrade as well. We've got a big show ahead. The CEO of Perplexity is here.
+0:2020 secondsCognition joins us. Cisco's G2 Patel stops by as well. So, let's get [music] started. Well, Wall Street retired today. Nvidia up more than 11%.
+Chapter 2: Is the AI trade back?
+0:2929 secondsCoreweave and Oracle surging anthropic hitting fresh highs. Many will be asking if the AI trade is back. But the truth
+0:3636 secondsis the part Wall Street worried about most demand that never actually broke.
+0:4141 secondsWhat did break was the financing. And over the last week, Wall Street started working through that piece of this. Now, starting with Anthropic, it's in talks
+Chapter 3: The financing thaw
+0:4848 secondswith Goldman Sachs, Apollo, and Blackstone for a $17 billion debt package to buy Nvidia chips with Nvidia backstopping up to 25% and shifting the
+0:5858 secondsrest of the risk onto Wall Street. Now, this reassures investors that the Bank of Nvidia doesn't have to backs stop the entire buildout alone. Although, just
+Chapter 4: Nvidia's new rental model overseas
+1:071 minute, 7 secondsout today, too, Nvidia is reportedly now pitching overseas clouds on a model where it owns the servers and shares the rental revenue. This is pitched as an
+1:161 minute, 16 secondsanti-muggling measure, but it does mean more hardware on Nvidia's books. Oracle, meanwhile, said it is now fully funded for its buildout after its cloud
+Chapter 5: Oracle and CoreWeave find funding
+1:241 minute, 24 secondsinfrastructure business surged 146%. And this matters because Oracle, carrying roughly 135 billion in debt, sitting one
+1:321 minute, 32 secondsnotch above junk, has been one of Wall Street's biggest balance sheet worries.
+1:371 minute, 37 secondsnow showing a clear path to funding its data centers and getting back eventually to generating cash takes the fear out of
+1:441 minute, 44 secondsendless expensive borrowing. Takes that off the table. Now, there's also Core Weeve, right? The poster child for the financing panic. It closed a $4.3
+1:521 minute, 52 secondsbillion investment grade loan. Just weeks ago, Wall Street really doubted that Cororeweave could even raise affordable debt. Its bonds were yielding
+2:002 minutesclose to 11%. Landing an investment grade loan that proves that the debt market has not slammed shut on the
+2:072 minutes, 7 secondsneoclouds. Now, of course, this is not an allclear. The Fed could continue to raise rates. Borrowing, it's not cheap, and investors, they will keep demanding
+Chapter 6: Why it's not an all-clear
+2:152 minutes, 15 secondsproof that all of this compute turns into real revenue. But for the first time in months, Wall Street is seeing real ways to pay for this buildout
+2:232 minutes, 23 secondsinstead of just questioning whether it can be funded at all and when the returns are going to come in and justify all the spending. To break down the financing thaw and if it sticks, let's
+Chapter 7: Creative Strategies' Ben Bajarin
+2:312 minutes, 31 secondsbring in my first guest. Ben Behar is CEO and principal analyst at Creative Strategies. Ben, it is great to have you on the show. Thanks for joining.
+2:402 minutes, 40 secondsYeah, it's great to be here. Thanks for having me. [snorts] So, I mean, what do you make of not just today, but the last few weeks where I've been hearing more and more that it's capital that has
+2:482 minutes, 48 secondsinvestors worried and capital has been the bottleneck at actually getting a lot of this compute online. Um, do you agree as I sort of laid it out that a lot of
+Chapter 8: Has AI's financing problem been solved?
+2:572 minutes, 57 secondsthat has been resolved over the last few days?
+3:013 minutes, 1 secondYeah, I I don't know if it's as much been resolved as more that there's just a focus for that on some of the more call it investment grade types of clouds. I mean there as you guys know
+3:093 minutes, 9 secondsthere's you know hundreds of these now you hear about those just trying to broker GPU deals and we talk to people who who procure these those are not
+3:183 minutes, 18 secondsnecessarily the type of clouds where you know a named enterprise is going to type of run and so I think those that are more you know solid bets both on their
+3:253 minutes, 25 secondsinfrastructure their ability to get more customers can still get that credit but I think it's more the longer sort of outside skirts of that where sure
+3:333 minutes, 33 secondscertainly people should be skeptical about where they'll invest and are they investment grade clouds to begin That's actually such a great point. So,
+3:403 minutes, 40 secondswe're seeing sort of the bigger players find financing solutions or at least like it starts to look that way, but there is there's so many NeoClouds and
+3:493 minutes, 49 secondscollocations and different ways of trying to build data centers. Do you think you're just seeing right now separating the winners from the losers?
+Chapter 9: Is a neocloud shakeout coming?
+3:563 minutes, 56 secondsAnd then I guess too once you start seeing a potential shakeout, does that get the markets worried again?
+4:024 minutes, 2 secondsYeah, I mean I think there will be no doubt that you know power land power shell as you know so people analyze it is going to retain its value. You still got to secure land have power to that
+4:114 minutes, 11 secondsand have a building in order to to host and then power compute. Um I think the the the challenge is what's the margin above that in software and I think
+4:204 minutes, 20 secondsthat's where this is really being shaken out is that there are places that just don't have the ability to manage a workload or secure an enterprise
+4:274 minutes, 27 secondsworkload and that will shake out. That doesn't mean that the land power shell is not valuable, just that their attempts to put margin on top of that with software will be challenged, which
+4:354 minutes, 35 secondsagain puts them into, you know, somebody's still going to buy that power whether they acquire them and they acquire them at pennies on the dollar, which would be good for some NeoClouds
+4:434 minutes, 43 secondsand hyperscalers. Um, but the value of that part, right, doesn't change in this equation, right? In that scenario, sort of the
+Chapter 10: Micron's earnings
+4:504 minutes, 50 secondsincumbents, the incumbents win and they can pick up stuff on the cheap. Micron earnings are out. I'm seeing um first quarter adjusted revenue 63.6 billion.
+5:005 minutesThat's above the 62.1 that was estimated EPS um at adjusted EPS 393 versus 3838.
+5:105 minutes, 10 secondsI'm checking the stock price now, but instead of like I'm not going to ask you to break down these numbers precisely.
+5:155 minutes, 15 secondsIt's down almost 3%. How important was this report to the AI trade itself? Look at it was up 7% today but now down in the after hours.
+5:265 minutes, 26 secondsYeah. I mean I think we still want strong signals of demand longevity for memory right this is the debate that everybody gets into which is what's the
+5:335 minutes, 33 secondslength of this cycle. You know we know that their margins you know aren't going to stay elevated forever. It's super rare right to make 80 plus margins in
+5:415 minutes, 41 secondsany form of compute let alone memory. Um but that doesn't mean that they go to you know sub 20% or or where they were.
+5:485 minutes, 48 secondsSo we don't know where that lands in the middle, but people want to know that demand is strong and demand is dur durable. That still remains the open question past at least 27 into 28 where
+5:575 minutes, 57 secondsmost demand signals are now that that's going to remain strong. After that is where I think there's just a lot of unease.
+6:046 minutes, 4 secondsWhat do you make of the whole like super cycle argument? We talked to Micron's president about a month ago, maybe a little bit more, and he talked about all
+6:116 minutes, 11 secondsthe reasons why you could see this continue. And I know too, you've been writing about GPU prices. Similar story there. Everyone expected them to
+Chapter 11: Is memory in a supercycle?
+6:196 minutes, 19 secondsdepreciate, and that just hasn't happened.
+6:226 minutes, 22 secondsYeah. Yeah. And I think the part that everybody's got to remember is the industry itself has gotten bigger, right? There's more CPUs, more GPUs,
+6:296 minutes, 29 secondsthere's more memory, and that doesn't go away, right? So we we've established a new four. So even if this moves past some degree of a peak shipment year and
+6:386 minutes, 38 secondsmoves into a a refresh cycle, you're still trying to refresh a much larger base, like magnitudes larger of a base than we've ever had before. And so I
+6:466 minutes, 46 secondsthink that's the opportunity for volumes to stay high to, you know, prices to stay somewhat normalized and also margins to stay well. But again, it's
+6:556 minutes, 55 secondsnot going to go, you know, up and to the right forever. We want to see, you know, it normalize at some point, but I think the unease of what does normalization
+7:027 minutes, 2 secondslook like in prices or margins. It it's just too much of a variable to predict.
+7:077 minutes, 7 secondsYeah. And so, everyone always points to insatiable demand and it looks like it's going to remain that way. You have, you know, now agents this year, you have
+Chapter 12: What would slow AI demand?
+7:157 minutes, 15 secondsproducts like skydive that use a ton of compute. When what leads to that normalization?
+7:217 minutes, 21 secondsI mean, I think it's going to have to be some degree of a compute to serving right balance, right? We we still need to onboard more people, more
+7:297 minutes, 29 secondsenterprises. We're still in the early stages of this adoption cycle and so we don't really know how much compute that requires or what does it take to serve,
+7:377 minutes, 37 secondsyou know, the global population of internet users and enterprises AI on a regular basis. At some point in time, right, we'll reach a form of balance in
+7:467 minutes, 46 secondsboth how much power is needed, how much infrastructure is needed and and that we can then serve every person, right? what they need with some degree of your a
+7:547 minutes, 54 secondsgood enough, right, acceptable performance. And that's the broader question is when does that happen?
+7:597 minutes, 59 secondsAgain, we don't we don't know, but you know, it it can't keep going forever.
+8:028 minutes, 2 secondsLike there's not endless gigawatts, right, on the planet to serve people.
+8:078 minutes, 7 secondsYou talk to people here, it feels like they think it's going to go on forever.
+8:118 minutes, 11 secondsSo I don't know maybe you're more on the Wall Street side and it certainly it feels a little different. Um but yes, you're right. It cannot keep going
+Chapter 13: Lutnick's testimony and Nvidia
+8:188 minutes, 18 secondsforever. Um let me ask you Ben about you know Nvidia's place in this ecosystem right now. We had Howard Lutnik testifying today. I wonder how you think
+8:278 minutes, 27 secondsum he performed. certainly a lot feistier than Jensen Hong and what he
+8:338 minutes, 33 secondsdid for policy for the Nvidia story for Jensen Hong's ability to remain at the head of this company.
+8:428 minutes, 42 secondsYeah, I mean I think the big thing is right from a national security standpoint there needed to be some um you know calming down of that this was
+8:508 minutes, 50 secondsjust an absolute violation of of national security right I don't think anybody really believed at least those right who studied this industry that
+8:578 minutes, 57 secondsJensen or those in the United States government were were were willingfully getting GPUs to China right China's creative they can get these things by
+9:069 minutes, 6 secondsdisassembling them outside of country and reassembling them in country like they're just very good at these things So that that happened. I think everybody acknowledged that it happened. But the
+9:149 minutes, 14 secondsdegree that there was willing participants to that I think was part of the question. Now it just comes down to compliance. How can we make sure that we
+9:219 minutes, 21 secondssolve this going forward and we keep leading edge compute out of in this case a sovereign nation that we want to compete with in in in this regard. And
+9:299 minutes, 29 secondsthose will be the things that get now worked out as to how is this how is this held compliance-wise? How do we make sure that they're not accessing our
+9:379 minutes, 37 secondscompute remotely? again things that are not easy to do, but that's kind of the next leg of this is just making sure this doesn't happen again,
+9:459 minutes, 45 secondsright? But there's a distinction there, right? Because it was never the point to give them our most advanced chips, but it was policy with Biden, even in the
+9:539 minutes, 53 secondsObama administration, to let China build on less advanced chips. And the conversation today seemed like we were going to close that loophole as well.
+Chapter 14: Keeping chips away from China
+10:0210 minutes, 2 secondsNot sell advanced chips, nor less advanced chips. You know, obviously we've closed some of the loopholes about Chinese companies renting in places like
+10:1110 minutes, 11 secondsMalaysia and Singapore. Um, is that like a done deal now? Is that the new American policy is keep all chips um away from China?
+10:1910 minutes, 19 secondsWell, it's not all chips cuz again we do sell CPUs there and we do sell leading edge networking all both things required for this. I think you know people people
+10:2810 minutes, 28 secondsmiss that GPUs are great but there's a lot in that infrastructure that's tied to making GPUs efficient. if they don't have those things. Um, you know, even
+10:3610 minutes, 36 secondseven co-made accelerators, right, from from from China, need CPUs, need leading edge networking. You know, we could shut
+10:4310 minutes, 43 secondsall of that off, but that seems unlikely because again, you don't want a full trade war with China. We do need rare earths from them. If they lock that up,
+10:5110 minutes, 51 secondsit's very bad for our ecosystem. So, there's sort of that, you know, back and forth. Um but yeah, I mean I think the the way that you do this so that it does
+10:5910 minutes, 59 secondsnot ignite a trade war, but you do keep at least a component of this which is leading edge GPUs as far away from them
+11:0611 minutes, 6 secondsas possible is the effort. But again, my concern is like how much time is that going to take? How many compliance people are going to have to be diverted
+11:1311 minutes, 13 secondsto this? And then more importantly, like it's very hard to find who's using your GPUs. You know, China can put shell organizations all over the world. And so
+11:2011 minutes, 20 secondsI I worry that some of it's just a we keep cha a dog chasing tail scenario.
+11:2511 minutes, 25 secondsSure it needs to happen. It's good intention, but again sometimes right policy leads to unintended circumstances and we hope that that's not you know a
+11:3311 minutes, 33 secondsnet negative right and as Jensen Hong and Howard Lutnik both said the supply chains I think you're getting at this Ben are
+11:4111 minutes, 41 secondsextremely complicated to actually be able to monitor everything is is a challenge. I guess you bring up a good point. There's GPUs which China, you
+11:4911 minutes, 49 secondsknow, hasn't come really close to reaching American capability, but on things like CPUs and memory, right, they're kind of getting there. And even
+11:5811 minutes, 58 secondsan Apple, you know, has kind of expressed a desire in, you know, a supply shortage to want to use them.
+12:0412 minutes, 4 secondsWhat did you make of the Apple Micron deal?
+12:0812 minutes, 8 secondsYeah, I mean, there's two parts to that, right? There's that we still want American companies, and you're seeing more do this, right. AMD has done this. Nvidia has talked about that with TSMC.
+Chapter 15: The Apple-Micron deal
+12:1612 minutes, 16 secondsWe expect again Intel to come into this at some point in time where you do want a good portion of your capacity or chips to be in the United States. And to be
+12:2512 minutes, 25 secondshonest with you, we think there's going to be continued demand for domestically produced silicon, right? That a government agency, maybe a regulated
+12:3312 minutes, 33 secondsindustry or or sovereigns might demand that that their, you know, supply chain be made in the United States. So those deals happen on the back of those sort
+12:4012 minutes, 40 secondsof just needs of domestic facility. And it's also obviously good. It's an investing in America story. And I think nobody would disagree. The more we can
+12:4812 minutes, 48 secondsdo here, the better, but we're not going to be able to do it all here. Like that's like we don't make substrates. We don't make a whole slew of Exactly. So it's kind of like great, let's do the
+12:5612 minutes, 56 secondscore parts. That's good for the ecosystem. And yeah, that the most important parts of your supply chain are made here for critical workloads. But again, you know, it's not going to be
+13:0513 minutes, 5 secondsthe entirety of the semiconductor chain will be onshored in the United States, right? Um but certainly things have moved very quickly, right? Over over the
+13:1313 minutes, 13 secondslast few years, they become a a national security issue. So you see more of it moving back, more urgency. Ben, thanks so much for joining us. Hope you'll come back again soon.
+13:2213 minutes, 22 secondsAbsolutely. Anytime. Thanks for having me.
+13:2413 minutes, 24 secondsBen Vharin. Well, happy almost Doomsday to everyone who celebrates. Our producer Cheyenne was excited to see Meta's
+13:3213 minutes, 32 secondsAlexander Wang announced the latest Muse Video 2 with an AI generated video of himself riding a muse sandworm across sand dunes like an AI Paul at treaties.
+13:4213 minutes, 42 secondsMuse video 2 can turn images, footage, or prompts into video with sound. And like Paul talking on the imperial throne and overthrowing the crown, Meta has
+Chapter 16: Meta's Muse Video 2
+13:5113 minutes, 51 secondscome up quickly from being an AI underdog to dominating the consumer agent space with Muse today. They've also announced that you can use Muse with your Meta Glasses and opened up Muse realtime voice to developers.
+14:0114 minutes, 1 secondThey're moving so quickly on this front.
+14:0314 minutes, 3 secondsMeta's focus on AI for consumer. It really shines this bright spotlight on Apple's lack of movement in the space.
+14:0914 minutes, 9 secondsApple has been slowly rolling out upgrades to its intelligence, but nothing yet that's really impressed. I feel like we're saying that now almost
+14:1614 minutes, 16 secondson a daily basis. Um, Zuck and Wang of course are are moving quickly and fearlessly because fear is the mind killer. Fear is the little death that
+14:2514 minutes, 25 secondsbrings total obliteration. I think I understood about half of what I just said. This was all Cheyenne. Um, are you are you a Dune fan?
+14:3314 minutes, 33 secondsI am. Not really. Not really.
+14:3414 minutes, 34 secondsOkay, I'm gonna ask you more. I know. So that you're Okay, we're both going to have to see that. Um, time now for the number presented by Silicon Data. new data reiterating something we've talked
+Chapter 17: Today's Number: AI users switch models freely
+14:4314 minutes, 43 secondsabout at length here that there isn't only there isn't a ton of loyalty when it comes to model adoption and as things get cheaper across the board silicon
+14:5014 minutes, 50 secondsdata shows users have no problem covering the near-term margins in order to try out what might be the next big thing like amuse okay let's bring
+14:5814 minutes, 58 secondssomeone who is in the business of both buying and building AI Jeff Wang president of new enterprise at cognition Jeff great to have you in studio
+Chapter 18: Cognition's Jeff Wang
+15:0715 minutes, 7 secondsthank you for having me I'm glad we could finally I know we've been talking about this for a long time and you had to sit through that Dune primer. Have you seen the first two?
+15:1415 minutes, 14 secondsI have seen the first two and I'm actually worried about the reviews on Doomsday. Uh so we set up an office party to go see Doom. Maybe we made the wrong decision. I don't know
+15:2115 minutes, 21 secondscuz because it's not supposed to be good. I think I saw the reviews for Doom and Three are good though.
+15:2415 minutes, 24 secondsI will say I' I've seen like the first and second one too, but I'm not a super fan. So even though I've seen them, I I I didn't catch a lot of those.
+15:3015 minutes, 30 secondsYeah, there's like so much backstory that I'm not really aware of, but it's it's entertaining at least.
+15:3415 minutes, 34 secondsYes. Um anyways, thank you for coming over. I know it's just a few blocks away from your office, um which our studio is. I wonder if we could pick up where we were talking about with um Ben. I
+15:4315 minutes, 43 secondsknow you heard a little bit of that conversation, but just talking about what's going on in terms of like massive shortages of memory, of course, GPUs,
+15:5015 minutes, 50 secondsand now CPUs, which are sort of the thing that gives the agents arms to go off and do stuff. Um that's obviously cognition's business. How are you guys confronting that?
+Chapter 19: Chip shortages and new agent use cases
+16:0016 minutesYeah, in terms of shortages, I think there's there's definitely a lot of use cases that are starting to emerge that people didn't think were there was any demand for and then all of a sudden
+16:0716 minutes, 7 secondsthere's demand. So, as an example, over the weekend, um, GPT63 Astra came out.
+16:1216 minutes, 12 secondsIt's really good at video games and 3D and rendering. And a lot of the team, we were just using Devon all weekend, just building uh not just video games but
+16:1916 minutes, 19 secondslike new experiences to uh interact with data even across the company. Um for example I built a video game where it's a sidescroller shooter but then it's
+16:2616 minutes, 26 secondsgiving company updates and news updates so people can actually keep up to date while they're playing the video game.
+16:3116 minutes, 31 secondsYeah. But I' I've converted it to like a podcast now. So every day there's a podcast in the company now that I that I've set out. Um my producer Dan would like a link to that game.
+16:3916 minutes, 39 secondsI would love I would love to show it. Um but the other aspect is there's things like skydive where you're you're doing like real-time voice uh like action and
+16:4616 minutes, 46 secondscomputer use. Um so as models get cheaper it actually unlocks other use cases and the one we're seeing huge demand for is Devon but bots. Uh Devon
+16:5416 minutes, 54 secondsbots is a persistent agent but people are going crazy on it and we actually have to hold it back. We actually don't tell our enterprises to go and use it.
+17:0017 minutesWe want to like scope out the use cases that have high ROI. Um, so basically as there's more compute and the cost comes down, then there's more use cases
+17:0817 minutes, 8 secondsunlocked and more uh even non-engineering use cases that you can use for.
+17:1117 minutes, 11 secondsI remember talking to Scott your CEO like I think a few months ago earlier this year and there is this big focus on ROI and I wonder is that because you
+17:1917 minutes, 19 secondswant companies to obviously see it and keep using it or are we also like at a point where companies we're back to like
+Chapter 20: Why agents need to show ROI
+17:2617 minutes, 26 secondstokconomics or token maxing like we were at the beginning of the year with agents, right? you can just easily burn through so many.
+17:3317 minutes, 33 secondsI think every CIO has probably made the mistake of rolling out tools to everybody. It's like here everybody, here's AI, go use it. And then they realize they made a big mistake.
+17:4217 minutes, 42 secondsThat was like at the beginning of this year just basically with like the coding tools, but now we're in the age of agents. So it feels like that must just be magnified.
+17:4917 minutes, 49 secondsAnd I'm guessing a lot of that is being subsidized cuz um yeah, these other persistent agents, um Muse, Instinct, uh Grockpot, they're all they're all trying
+17:5617 minutes, 56 secondsto get rolled out to everybody. But I think I'm hearing there are shortages now because of this uh this way to figure out ROI for these use cases.
+18:0418 minutes, 4 secondsRight? So for us uh we don't want to make that mistake. Um we want to go to our customers. They've already made the mistake of rolling out everything and then spending a lot of money and not
+18:1318 minutes, 13 secondsseeing the ROI. So for us we actually scope out exactly what the agents should be used for. And then over time we build this trust and best practices on how to
+18:2118 minutes, 21 secondsuse uh AI. And over time, they'll they'll see the ROI and they'll keep again as we add new features, they'll they'll keep using them.
+18:2718 minutes, 27 secondsNow, I'm curious if you can kind of explain to me sort of the business model because I know you Devon is your big coding agent that enterprises are starting to adopt. Um what is the break?
+Chapter 21: Cognition's compute bill
+18:3718 minutes, 37 secondsYou guys just raised a massive round. What's the new valuation? 78 billion.
+18:4018 minutes, 40 seconds78 billion. That's um how much do you guys pay for compute?
+18:4518 minutes, 45 secondsI know you guys are model agnostic, use a bunch of them. How much do you guys need to pay and what does that look like? Are the costs coming down?
+18:5118 minutes, 51 secondsYeah, actually over time the cost is coming down. We are passing that cost to our users. But like I said with Devon bots now you have persistent agents. Now they're using it for other things as
+18:5918 minutes, 59 secondswell like monitoring uh different endpoints like making sure there's your vulnerability free or you're bug free or actually we have bots like pinging
+19:0619 minutes, 6 secondspeople to like merge their PR. So these like bots are always on and again using tokens to do these tasks. But as long as
+19:1319 minutes, 13 secondsthey're high ROI, it's all good as we're spending more on compute from all the providers. Uh and we're very good partners with all the Frontier Labs. Um basically as those costs come down,
+19:2219 minutes, 22 secondswe'll find more use cases that are high ROI.
+19:2419 minutes, 24 secondsAre we getting to a point where there's too many bots, too many agents?
+19:2719 minutes, 27 secondsUh internally, [clears throat] yes. Uh I will say internally at Cognition, we we actually want to see the behavior of our team using these bots. Like people may chief of staff bots. Uh I have one
+Chapter 22: Too many bots?
+19:3619 minutes, 36 secondsthat's actually managing my calendar and prioritizing who different uh who should be assigned to different events or uh customers. Uh and basically probably not
+19:4419 minutes, 44 secondsevery CFO is going to want that, you know, right? Uh every CFO is probably going to be so early but you're an indication of where this could go.
+19:4919 minutes, 49 secondsExactly. And by the way, we have a lot of startups now um using uh cognition and Devon Devon bots like Harvey, Decagon, Exa, Modal like they're all
+19:5719 minutes, 57 secondslike going all in here and we are again seeing the behavior then trying to translate that for our enterprise like very large enterprise users, right? Um well I wanted to ask you too
+20:0620 minutes, 6 secondsbefore you went because um you lived through one of the wildest stretches in AI at Windsurf um leaked to open AI talks for those that may not remember
+20:1420 minutes, 14 secondsthis anthropic cutting off your cloud access with two days notice Google sweeping in with this massive aqua hire left you running the company overnight.
+Chapter 23: Looking back at the Windsurf saga
+20:2220 minutes, 22 secondsHow long ago was that? Just less than two years. It's about a year and a half ago. Year and a not even two years.
+20:2720 minutes, 27 secondsUm what do you looking back at that chaos like what does it tell us about the power dynamic of AI today? It feels
+20:3420 minutes, 34 secondslike you know now there's a mix of open models and closed frontier models. Um do you think that those worries are still as persistent? Do you ever worry about access being cut off overnight?
+20:4420 minutes, 44 secondsI think there's a couple things we could talk about here. One is like the acquisition in general. Um I think most acquisitions you separate between maybe
+20:5120 minutes, 51 secondsIP and data uh the talent and maybe distribution as a third category and kind of IP and data is like a depreciating asset right um in that case
+20:5920 minutes, 59 secondseven like if we were to buy uh wind surf back then today it would be completely different product right um so basically uh it was like basically talent and a
+21:0621 minutes, 6 secondsdistribution play and now if you look at all our acquisitions and probably any acquisition cognition's acquisition yes cognition it's it is about the
+21:1421 minutes, 14 secondstalent and do they fit within the company and obviously distribution would be Okay. But obviously if you have distribution then you have a larger larger valuation. Um but that that's
+21:2221 minutes, 22 secondslike the state of acquisitions today and we're we're actually constantly acquiring companies if you read the news as well.
+21:2721 minutes, 27 secondsThat's what everyone's doing even legacy companies if you live long enough to be acquired or or yeah go I guess. Yeah. Um so for the uh second question about like kind of different models closing open source.
+Chapter 24: Open vs. closed models
+21:3721 minutes, 37 secondsUm we are actually seeing the closed source like open AAI releasing cheap models. So for like for example a GPT Luna is actually better than a GLM. So
+21:4421 minutes, 44 secondsfor us there is actually not a a real reason to serve some of these open source models over that and a lot of our large enterprise uh customers especially
+21:5221 minutes, 52 secondsthe highly regulated ones uh really don't want to use the open source models either right but then you own your data you so this is an interesting point so there are I am seeing a trend of some
+22:0022 minutescompanies trying to move a portion of the spend to open source just because they think it's cheaper um I think that's like a temporary solution because over time the models will get better and
+22:0922 minutes, 9 secondsyou you will want to use better models that won't fit on that cluster anymore and then you also want to defend yourself with the frontier models also.
+22:1522 minutes, 15 secondsSo if you completely cut out closed labs, you won't have the power of like mythos uh to go and scan for the most complex vulnerabilities.
+22:2222 minutes, 22 secondsBut you don't want only the power of methos either is exactly. So you for us we have a thing called devon fusion and actually uses a combination of the frontier models and
+22:3022 minutes, 30 secondsour own models and uh even the cheap models like I mentioned with Luna and that is really to get you frontier intelligence at a a third or twothirds of the cost. Um but also there's this
+Chapter 25: Patching at scale
+22:3922 minutes, 39 secondswhole concept of patching at scale. So you probably saw the um like encryption warning a couple weeks ago. Uh and also security vulnerabilities are being announced almost every day now of these
+22:4722 minutes, 47 secondsCVEs. Um, we are able to like spin up Devon sessions like pretty much on demand and you can spin up thousands of agents to go and patch a very large
+22:5522 minutes, 55 secondscodebase. Uh, so a lot of our customers have like tens of thousands if not millions of like a backlog that they need to address. But now you can handle it by just spinning up the infrastructure here.
+23:0323 minutes, 3 secondsWe have to come back. We're out of time, but we'll talk postquantum encryption and what you guys are doing in the cyber security space. Jeeoff, thank you so much for coming in. Appreciate. Yeah, no problem. Thanks for having me.
+23:1123 minutes, 11 secondsAnd stay with us. We'll be right back after this break.
+23:2023 minutes, 20 seconds[music]
+23:2523 minutes, 25 secondsHey, hey, hey.
+23:5123 minutes, 51 seconds[music]
+23:5723 minutes, 57 secondsHeat. Heat.
+24:0024 minutes[music]
+24:0624 minutes, 6 seconds[music]
+24:1124 minutes, 11 seconds[music]
+24:2124 minutes, 21 secondsHeat. Heat.
+24:2424 minutes, 24 seconds[music]
+24:3224 minutes, 32 seconds[music]
+24:3724 minutes, 37 secondsHeat. Heat. [music]
+24:4324 minutes, 43 seconds[music]
+24:5424 minutes, 54 seconds[music]
+25:0025 minutesHeat. Heat. Heat. Heat. N.
+25:1325 minutes, 13 seconds[music]
+25:1825 minutes, 18 secondsHeat.
+25:2825 minutes, 28 seconds[music]
+25:4125 minutes, 41 secondsHeat. Heat. Heat.
+25:4825 minutes, 48 seconds[music]
+25:5325 minutes, 53 seconds[music]
+25:5925 minutes, 59 seconds[music]
+26:0826 minutes, 8 seconds[music]
+26:1326 minutes, 13 seconds[music]
+26:2126 minutes, 21 secondsHeat. Heat.
+26:2726 minutes, 27 seconds[music]
+26:2826 minutes, 28 secondsHeat. Heat.
+26:3526 minutes, 35 seconds[music]
+26:4026 minutes, 40 seconds[music]
+26:5026 minutes, 50 secondsHeat.
+26:5926 minutes, 59 seconds[music]
+27:0127 minutes, 1 secondHeat.
+27:1027 minutes, 10 seconds[music]
+27:2127 minutes, 21 seconds[music]
+27:2827 minutes, 28 seconds[music]
+27:2927 minutes, 29 secondsHeat. Heat. Heat. Heat.
+27:3727 minutes, 37 seconds[music]
+27:4327 minutes, 43 seconds[music]
+27:4827 minutes, 48 seconds[music]
+27:5527 minutes, 55 seconds[music]
+28:0828 minutes, 8 seconds[music]
+Chapter 26: Perplexity CEO Aravind Srinivas
+28:2328 minutes, 23 secondsOnce an AI darling for its consumer chatbot, perplexity announcing today it's now making a big move into coding.
+28:2928 minutes, 29 secondsAnd that's not the only move they're thinking about. Could a public debut be coming sooner than we expected? Here's my exclusive sit down with Perplexity CEO Arvin Vvin Serina.
+28:3928 minutes, 39 secondsLet me tell you what really happen really is happening in Perplexity. Um Perplexity is already being used as work agent in several different companies. Um
+Chapter 27: Perplexity's move into coding
+28:4928 minutes, 49 secondsexample RAM, data bricks, Nvidia, Walmart. Uh Perplexity is being used as a work agent in all these companies where people are using it just like a co-orker delegating a lot of tasks.
+28:5928 minutes, 59 secondsfinance teams, marketing teams, legal teams, um research teams, go to market, recruiting, uh we're seeing adoption in
+29:0729 minutes, 7 secondsall these different teams. And then um there's one part of each each of these companies that siloed from Perplexity um
+29:1429 minutes, 14 secondswhich is software engineering. And um and then we asked ourselves why is that?
+29:1829 minutes, 18 secondsAnd that's ended up being true internally at Proplexity itself. Our own engineers were just writing code with cloud code and codeex. The rest of the
+29:2629 minutes, 26 secondscompany was all on perplexity and perplexity computer. So we asked ourselves why is this divide uh even
+29:3329 minutes, 33 secondsexisting. So what we built was this really good orchestration where the agent loop from the cloud can run across any machine. It can it can execute that agent commands on your local machine.
+29:4429 minutes, 44 secondsYou can execute it on a developer machine on the cloud. And that orchestration to uh use any model across
+29:5129 minutes, 51 secondsall your tools and run it on any machine is what we ended up building for ourselves. And using that we we built
+29:5929 minutes, 59 secondsincredibly great software projects internally like for example we got off AWS Dynamo DB for all our database uh saving like tens of millions of dollars
+30:0730 minutes, 7 secondsannually for us and that was built with two by two engineers with perplexity for uh coding and so uh we thought why why
+30:1530 minutes, 15 secondscan't we just migrate all our engineers off cloud code and codeex and have them all have the whole company build on one unified harness and and
+30:2230 minutes, 22 secondsbenefit from that flywheel and uh that's that that's that basically ended up being um our product for coding.
+Chapter 28: Selling to the enterprise
+30:2830 minutes, 28 secondsUm how has sort of the last few years helped prepare you to sell into the enterprise and how is this different
+30:3530 minutes, 35 secondsthan what say cognition or factory is doing?
+30:3930 minutes, 39 secondsUm first of all we had five reps earlier this year and uh we had an enterprise product.
+30:4830 minutes, 48 secondsYes. Five reps and $100 million of uh revenue across them um in enterprise. So
+30:5630 minutes, 56 secondsit's um obviously like there's you know I I I made a big deal out of it in one one of my podcasts or talks and somebody
+31:0331 minutes, 3 secondsreplied to me there saying hey like this is not something to be proud about you you know if you if you have [laughter] these few reps you better hire more reps
+31:1131 minutes, 11 secondsand they were absolutely right. Um we we are ramping up our sales team u customer success team, customer support team,
+31:1931 minutes, 19 secondsforward deployed engineers um and uh solution architects like we we're going to have like a lot of these people who are typically considered as like you
+31:2931 minutes, 29 secondsknow traditional enterprise roles except like unlike other companies we're going to be a lot more efficient. We're going to have them all be using teammates uh
+31:3731 minutes, 37 secondsperplexity teammates and our our own agents to do their work far more effectively. one forward deployed engineer is working across like 10 different companies. Um and so that and
+31:4731 minutes, 47 secondswe're also building teammates that can be forward deployed on their own. Like for example, there are perplexity teammates that'll be established and join Slack channels. Um and and and
+31:5631 minutes, 56 secondsthose can actually take care of customer uh tickets faster than a human can.
+32:0132 minutes, 1 secondCustomer support can be reimagined. You don't have to build everything or rely on some other provider, third party provider for customer support solutions.
+32:0932 minutes, 9 secondsyou can just build um customer support on top of your own harness. So you can have this flywheel uh from all internal
+32:1632 minutes, 16 secondsusage and internal token consumption or token consumption when our companies working with our customer companies all
+32:2432 minutes, 24 secondsthat is going to contribute to making the product better and better and better all the time. So it'll feel like perplexity is deeply embedded in your enterprise and uh you know you get to
+32:3332 minutes, 33 secondscontribute to it as a customer we get to contribute to it obviously as a product builder and like we all benefit from the flywheel. That's that that's the different model that we're taking.
+32:4232 minutes, 42 secondsOkay. Talk a little bit. I do want to ask you about your latest fundra. Um you confirmed it on X, a $35 billion round.
+32:4932 minutes, 49 secondsUm Nvidia was a backer. Um talk a little bit about your partnership with Nvidia and sort of what they get out of this.
+Chapter 29: Perplexity's new round and Nvidia
+32:5832 minutes, 58 secondsSo we've been working with Nvidia for more than three years now. uh I think they first became an investor in early 2024 but we've been working with them
+33:0533 minutes, 5 secondseven before that. Uh our inference team has worked with them on many um tensor RT and like um Dynamob libraries uh
+33:1433 minutes, 14 secondscontributed kernels together. Uh our post- training teams have jointly collaborated on Neatron 35 post trains.
+33:2033 minutes, 20 secondsUm we've been helping them on Neatron 4 as well both on the mid-raining and post- training. Um we open sourced our
+33:2733 minutes, 27 secondssandbox uh platform space and they did open source there. It's called open shell and there's a lot of cross-pollination of ideas there as well
+33:3433 minutes, 34 secondsand we're integrating their sandboxes in perplexity computer for enterprise deployment. Uh and we're also contributing some ideas from our model
+33:4233 minutes, 42 secondsrouting to their switchyard router. So there's like a lot of collaboration between the two companies to the extent that I almost treat treat treat them as
+33:4933 minutes, 49 secondslike a company that we you [snorts] know we would we we would be very happy to partner and work together for like decades. So uh that that's that's
+33:5833 minutes, 58 secondsbasically the uh result of the invest investment is essentially a consequence of that deep partnership. Um and uh we're going to continue contributing to
+34:0634 minutes, 6 secondsNeatron. We're going to continue contributing to open security standards, open sandboxes, um, and open standards on model routing. And, uh, we really
+34:1534 minutes, 15 secondswant a great American open weights model to be the reference model for every enterprise to deploy something that they can custom fine-tune their own
+34:2334 minutes, 23 secondscheckpoint and deploy it on their own like uh, compute cluster. So, we really want there to be a one great model for the American enterprises and um, Nvidia
+34:3034 minutes, 30 secondsis perfectly positioned for that and perfect perplexity is perfectly positioned to help Nvidia to do that. Um Arvin, over the years you and I have
+34:3734 minutes, 37 secondstalked a lot about the policies that Jensen has advocated for in Washington.
+34:4334 minutes, 43 secondsExport controls. I mean, you've been a big part shaping sort of how I think about these things as well. We talked shortly after Deep Seek. Um, you've talked a lot to me about the importance
+Chapter 30: Washington and open models
+34:5134 minutes, 51 secondsof open models, building on the American stack abroad. What's going through your mind now when you see Washington moving away from those principles that has kept
+35:0035 minutesAmerican technology dominant globally for so long?
+35:0435 minutes, 4 secondsmy my uh I haven't been very closely following every single bill just to be really honest with you. So I don't have a comment on every single bill that's
+35:1135 minutes, 11 secondsbeing drafted. All I'll say is that it's it's in our interest to make American open weights really good. Mhm.
+35:1835 minutes, 18 secondsAnd uh it's in our interest to make sure that open weights thrives open open ecosystem thrives because um only then
+35:2635 minutes, 26 secondscan AI truly diffuse to whole of America. um serving costs needs to be affordable for most small businesses,
+35:3535 minutes, 35 secondsentrepreneurs. America is largely like a servicesdriven economy. So we really need um um all these different mom and
+35:4335 minutes, 43 secondspop shops and small businesses and entrepreneurs to be able to own their own AIS and be able to like build um whatever products and whatever like
+35:5135 minutes, 51 secondsautomations they want to do uh using AI and u affordability is going to be a big part of that and um open ecosystem
+35:5835 minutes, 58 secondsreally helps with that. So um and of course we should own the whole stack ourselves and uh we should learn from what others do the rest of the open
+36:0636 minutes, 6 secondssource ecosystem too. Um whether it's from [clears throat] China or Europe doesn't matter and uh we should really keep pushing the frontier forward in in a very open manner.
+36:1536 minutes, 15 secondsWhere are Chinese open models right now?
+36:1836 minutes, 18 secondsUm I I've heard the gap few months ago was 3 to six months behind American Frontier models. Deepseek just made an
+Chapter 31: How far behind are Chinese models?
+36:2636 minutes, 26 secondsupdate to its latest flash model. Where are they now? Are they catching up fast or are they falling behind?
+36:3436 minutes, 34 secondsIt really depends on what the gap is calibrated against, right? Uh do they have a GPD sol model? I think so. Right.
+36:4336 minutes, 43 secondsI I like sonnet or solid level models.
+36:4536 minutes, 45 secondsAbsolutely. Do they have an opus or astro level model? Probably not. Uh it's going to take them at least 6 to 12
+36:5436 minutes, 54 secondsmonths to get there. Uh are they anywhere near fable? Um I don't think so. Like that's that's probably 12 to 18 months. And I think a lot of this is
+37:0237 minutes, 2 secondsdictated by the pre-training. Uh so my my my understanding again I'm going by ex rumors. I have no no internal
+37:1037 minutes, 10 secondsknowledge here. Uh my my uh my understanding is that uh Fable is like a 10 or 20 trillion parameter model and uh
+37:1737 minutes, 17 secondsum um maybe it's smaller. Sam Mcandish from Anthropic says it's it's it's not as big uh but but it's gotten a lot of
+37:2537 minutes, 25 secondscompute put towards like mythos and gotten distilled from there to a smaller versions and so uh a lot of like like intelligence is just at at at some point
+37:3337 minutes, 33 secondsbottleneck by really good pre-training and and the art of uh really good distillation from a extremely smart um
+37:4137 minutes, 41 secondsexpensive teacher to a really good student that's like more workhorse and like easy to use and fast to do inference on right so um I I really
+37:4837 minutes, 48 secondsthink that the labs are quite far ahead there at least 12 to 18 months uh lead and once vero rubin clusters start
+37:5537 minutes, 55 secondscoming online um in 2027 I feel like that lead is probably going to extend to 2 years so do you think that um like where are
+38:0438 minutes, 4 secondswe at in terms of policy if you see lawmakers talking about clamping down on sort of loopholes making sure that we're not selling maybe any American chips in
+38:1238 minutes, 12 secondsChina and I also wonder what you think of anthropics you know place in the ecosystem right now we haven't talked since the company went public and it
+38:2038 minutes, 20 secondsfeels like you know Daru Amade time person of the year the IPO doing very very well um some of his policies that
+38:2838 minutes, 28 secondshe's pushing really gaining an audience in Washington what do you make of sort of the elephant the whale that anthropic has become
+38:3538 minutes, 35 secondsanthropic is is is um one of one of the greatest success stories for American startups like um can you imagine like
+38:4338 minutes, 43 secondssomebody tells you um you can you can start a company and in 5 years it can be more valuable than uh Meta.
+38:5138 minutes, 51 secondsIt's it's you would be like no no no way I'm not not wild and it's true it's happened right um and and it's a public
+38:5838 minutes, 58 secondscompany and it's trading and even today like despite shares getting opened up for being sales like company's doing pretty well so um
+39:0639 minutes, 6 secondslock up I I think they they deserve a lot of credit for being focused they were not the lead in the lead even even early
+39:1439 minutes, 14 secondspart of 2025 open AI was still very much the number one and and everyone was just talking about even end of last here everyone was just talking about how
+39:2239 minutes, 22 secondsopeni issued a code red against Google uh for gemini 3 um and uh no everyone ignored opus 45 clock code and you know
+39:3139 minutes, 31 secondsnow it's completely different right so I think I think they've shown that um what focus does to a company uh where you
+39:3839 minutes, 38 secondsignore the competitors um you have a certain vision uh and you execute on it with like ruthless uh prioritization
+39:4639 minutes, 46 secondsum and I think I think they've really shown what what that leads to in terms of uh great success story like this. So my hope my hope is that a lot more
+39:5439 minutes, 54 secondsAmerican startups are able to uh follow in their footsteps um even if not as fast as them like at least show the
+40:0140 minutes, 1 secondworld that you can actually build new companies that can be pretty valuable be public um and can be pretty successful independently. Most of the times in in
+40:1040 minutes, 10 secondsin in startups people just keep talking about like oh like this company will get sold to that company oh that big tech company will buy this startup like because that's what's you know they all
+40:1940 minutes, 19 secondsassume that the purpose of startups is to get bought no anthropic has shown that like you can actually be an independent company and I actually want
+40:2640 minutes, 26 secondslike more such companies to uh do the same thing and like show uh you know that's the only way the GDP grows in a
+40:3340 minutes, 33 secondstruly good way like you can't just have market caps be added to like the seven or eight um you know, I guess
+40:4040 minutes, 40 secondsmagnificent tense. So, you you want like more companies to become trillion dollar companies.
+40:4440 minutes, 44 secondsYou said it's it's inspiring to see a company um get built so quickly and then go public, right? Which is a really important point. I also love to see more
+40:5240 minutes, 52 secondscompanies, especially from Silicon Valley, uh go public. Does it change the way that you think about your timing and
+40:5940 minutes, 59 secondsgoing public, especially on off the you know, a big round just now? So, our mental model was 2028.
+41:0841 minutes, 8 secondsUm we just started in 22. So, um so our mental model is 28. Um, our business is growing better than I thought. And I'm
+Chapter 32: Could Perplexity go public in 2027?
+41:1741 minutes, 17 secondsnot like exaggerating here. I really thought we we wouldn't we would we would be like at least h like essentially whatever projections I had, we doubled
+41:2641 minutes, 26 secondsthat uh for for 2026. So it's it's it's growing further than I thought. Margins are expanding further because we've been
+41:3441 minutes, 34 secondspostraining our own models for all the default version of Perplexity. Uh that saved us like several tens of millions a year. We've improved our compute
+41:4241 minutes, 42 secondsutilization using coding agents. So u that's also helped contribute tens of millions of dollars of savings. Uh we're doing model routing much better than we
+41:5141 minutes, 51 secondsused to a few years ago. So that's that's added to another tens of millions of savings. So all this compounded our margins have expanded and uh our burn
+41:5941 minutes, 59 secondshas come down significantly. Uh we've we've stayed pretty flat as a company in terms of headcount. We we've been growing recently more on the marketing and sales but engineering has stayed
+42:0742 minutes, 7 secondspretty disciplined. So because of all this, we feel like we could accelerate the timeline. We might choose to file
+42:1342 minutes, 13 secondsearlier in 2027, but uh but um our original mental model was 28, but our business progress and margin expansion and efficiency uh the fact that we could
+42:2242 minutes, 22 secondsget to this revenue at five times lower burn than Anthropic um make me believe that an earlier filing in 27 is completely possible.
+42:3142 minutes, 31 secondsRight. And you know, Anthropic has obviously been wellreceived. Does that look like potentially even the first half of 27?
+42:3842 minutes, 38 secondsum anything could happen. Uh we're going to look at how our business grows if the acceleration continues and you know I have high expectations obviously for the
+42:4642 minutes, 46 secondscompany but if um the outcomes exceed my expectations like anything could happen.
+42:5242 minutes, 52 secondsWhere is Apple? I've always thought Apple could be sort of this dark horse in the AI race and you know they even had an agreement with Open AI. It's
+Chapter 33: Can Apple still compete in AI?
+42:5942 minutes, 59 secondsturned kind of sour. Um what does it mean that sort of chat GBT did this first? Do you expect the rest of the field to be able to catch up? Can Apple still sort of be a player in this race?
+43:1043 minutes, 10 secondsAbsolutely. Um first of all um the reason people uh trust Apple, you know, I'll give you one example. There are a lot of voice dictation tools out there.
+43:2043 minutes, 20 secondsUm, I don't actually use anything on my iPhone. Um, I still use Apple's um, uh, dictation. It's buggy. A lot of people
+43:2843 minutes, 28 secondsare complaining about it. A lot of people are directly tweeting at John Turners to fix it. I would love for them to fix it, but I would still use their
+43:3443 minutes, 34 secondsstuff until they fix it because I trust them to keep my data uh, private.
+43:4043 minutes, 40 secondsAnd um, the same thing with with with the Mac. Um um I have a lot like I'm not I'm not interested in a frontier model looking at my uh uh personal photos, my
+43:4943 minutes, 49 secondstax returns, uh my legal documents, um you know with with with various different contracts. Um I I I would I
+43:5643 minutes, 56 secondswould I would trust Apple and so um I'm I'm happy waiting for them to do things.
+44:0144 minutes, 1 secondum and and and um trust is not something that uh uh uh you get with every company out there and and u you know there's
+44:0844 minutes, 8 secondsalready incidents that labs have been able to take user data uh to scoop people who are trying to do some work uh and competing with them. So I you know
+44:1644 minutes, 16 secondsmy my opinion is that u people should people should really care about their privacy too. Mhm. Yeah. And that's what Apple does.
+Chapter 34: Apple, local models and privacy
+44:2344 minutes, 23 secondsDo you know John Turnis the new CEO?
+44:2644 minutes, 26 secondsI've had a chance to meet him. He's he's he's he's he's been fantastic and uh um he's a big believer of local models and and so we we got a chance to show uh
+44:3544 minutes, 35 secondswe're the only AI app uh desktop app where you can actually use local models.
+44:4044 minutes, 40 secondsUh you can use it in a hybrid mode where the orchestrator lives on the cloud but the sub agents run locally and it'll automatically do that when you upload uh
+44:4944 minutes, 49 secondssensitive data or you can use a fully local version where everything runs locally. So, it work even even without Wi-Fi. And um we got a chance to show
+44:5744 minutes, 57 secondsthem that at Apple and demo it to their their customers there. And he was very excited about that because he's going to build more and more powerful Mac studios
+45:0545 minutes, 5 secondsand Mac minis. And a lot of inference is going to like move away from the cloud to local. And when that happens, you're now no longer going to have to trust one
+45:1245 minutes, 12 secondscompany or another company because the inference is all running on hardware you own and there's no uh data that's flowing to the cloud.
+45:2045 minutes, 20 secondsSounds like your values are very aligned. Would you would you sell to Apple? We're very interested in going public.
+Chapter 35: Google's Gemini Titanium
+45:2845 minutes, 28 secondsHad to ask that last question. Uh, moving on. Google unveiling its latest AI model, Gemini Titanium, specifically designed to find and fix security
+45:3645 minutes, 36 secondsvulnerabilities. And like OpenAI and Anthropic, Google is restricting access to the model because of the risks these capabilities pose in the wrong hands.
+45:4445 minutes, 44 secondsLet's get some perspective um from one of the biggest players in enterprise security. Joining us now is G2 Patel, president of Cisco. G2, welcome. Thanks
+Chapter 36: Cisco President Jeetu Patel
+45:5345 minutes, 53 secondsfor being here in IRL.
+45:5545 minutes, 55 secondsI know. You're great. You rushed over here to join us. Um, okay. Put not just titanium into perspective. What I thought was interesting is how expensive
+46:0346 minutes, 3 secondsthis model is too. And at a time when a lot of the industry is trying to look for efficiency and move to this mixture of frontier and open source models, you
+46:1146 minutes, 11 secondscannot skimp on cyber security and these are typically more expensive models that you have to spend on. Yeah, I think look, I think the the frontier class
+46:1846 minutes, 18 secondsmodels tend to be compute intensive and so there's a there's a cost to them, but I think they're very very important to have because you want to make sure that
+46:2746 minutes, 27 secondsyou're finding the most amount of vulnerabilities um that can be found so you can patch them and fix them as quickly as possible. I think there's a whole different topic around patching
+46:3546 minutes, 35 secondsthat you and I should talk about at some point in time because the current pace of patching is actually not it's not tenable um and sustainable for the long term. Slow.
+46:4446 minutes, 44 secondsNo, it's too fast. Like I think like this the need to patch is too quickly.
+46:4846 minutes, 48 secondsThe need to patch so quickly does not give organizations enough time to test the patches out. And so what you need to that's why we introduced Sherudo so that
+46:5746 minutes, 57 secondsyou can actually have a shield which is a compensating control to give the defenders some time to go out and patch. But that's leading that aside.
+47:0447 minutes, 4 secondsTitanium's great model. I think it's very important that we continue to have advancements at the frontier. Um and we need to keep pushing the paro frontier
+Chapter 37: Is security bigger than coding?
+47:1347 minutes, 13 secondson security. I personally feel like security is going to be a larger market than coding in AI and it's you know learning was the first
+47:2147 minutes, 21 secondsuse case. I think coding was a second big canonical use case that really took the demand signals super high and I think security is the third one and once
+47:2947 minutes, 29 secondsyou have these things um effectively sorted out then AI has unlimited potential so I do feel like it's very
+47:3747 minutes, 37 secondsimportant to crack security right we had an MA early anthropic investor on the show yesterday it was so interesting he was talking about you know the
+47:4447 minutes, 44 secondsdisconnect between Wall Street seeing um AI is really stayed within coding and some CEOs are trying to figure out how that diffuses across the rest of the
+47:5347 minutes, 53 secondscompany and that's why maybe you see public markets being a little shaky but he said that cyber security essentially is a lagging indicator right because
+48:0148 minutes, 1 secondwhen you have to spend you spend and maybe that's not showing up yet so like talk a little bit about the costs of
+48:0848 minutes, 8 secondsdefense of patching of these models where if you need frontier and that's going to be more expensive like what does that look like I think we have to take a step back and
+Chapter 38: Why cyberattacks are getting harder to stop
+48:1648 minutes, 16 secondssaying and say what's happening in cyber number one um the vulnerabilities are being found at a pace that is unprecedented right now. And it's not just the vulnerabilities that are new.
+48:2548 minutes, 25 secondsThere's some new vulnerabilities, but what's happening is the chaining of those vulnerabilities creates different kind of exposure points that you didn't have before. So that's number one.
+48:3348 minutes, 33 secondsNumber two, adversaries are using these models um through agent swarms in a very very aggressive way. So the attacks are
+48:4148 minutes, 41 secondsnot only higher in volume, but they're also more sophisticated. So the only way that you can defend against those attacks is you have to get agentic. You
+48:4948 minutes, 49 secondscan't be only at human scale. And so now what you have is this tremendous pressure for every organization to make
+48:5648 minutes, 56 secondssure that they have a defense swarm for of agents because you're going to have an attack swarm of agents. Now, the thing that people haven't put two and
+49:0449 minutes, 4 secondstwo together on just yet completely is the easiest way to bring down a company is actually exhaust their token supply because if you have to be agentic in
+Chapter 39: Running a company out of tokens
+49:1149 minutes, 11 secondsyour defense and if you're inefficient in the use of tokens, at some point in time, if you've exhausted your tokens, you don't have ammunition to go out and fight the fight.
+49:2049 minutes, 20 secondsWow.
+49:2149 minutes, 21 secondsRight. And so you you're going to have to figure out so the the ability for an organization or a country to effectively and efficiently use tokens is directly
+49:3049 minutes, 30 secondsproportionate to their security posture and economic prosperity and competitive advantage.
+49:3449 minutes, 34 secondsSo it's the idea that you can force a company or a country to burn through so many tokens that does that eventually
+49:4249 minutes, 42 secondslike bankrupt them either it leaves them defenseless or it could so so burn through all the burn once you don't have the ammunition.
+49:5049 minutes, 50 secondsHow are you going to fight the war?
+49:5149 minutes, 51 secondsRight? And it is a war against the adversaries. And so you have to fight the war through efficient use of tokens.
+49:5649 minutes, 56 secondsSo what you have to do is you have to build a muscle in every company. One, you have to make sure that you're procuring compute. You have to have a token factory or access to some kind of
+50:0450 minutes, 4 secondstoken factory. And two, it's not just the raw tokens. You have to figure out a way to be the most efficient with the use of those tokens so that you can make
+50:1350 minutes, 13 secondssure that you have the right level of defenses for the attacks that'll continue to keep compounding. What does that mean though like a non- tech
+50:2050 minutes, 20 secondscompany to have a token factory? I mean, everyone's going to need to have access to compute because there's there's like a subscription to, you know,
+50:2950 minutes, 29 secondsfrontier models, have their own inter they can either procure them through a hyperscaler, they can procure them through a neo cloud, they can go out and build their own data centers, but you're going to need to have companies are going to have to do that.
+50:3850 minutes, 38 secondsNon- tech companies, non- tech companies might not go out and build their own data center, but everyone's going to need to have some mechanism to get access to GPU cycles,
+50:4850 minutes, 48 secondsright? That that's amazing. Um, okay. I wanted to ask you as well um we talked about this at the start of the show but Nvidia is now pitching overseas clouds
+50:5550 minutes, 55 secondson a model where it owns the servers and shares the rental revenue. Um, you know, this is supposed to be an anti-muggling measure, but it also means more hardware
+51:0451 minutes, 4 secondson Nvidia's books and also recurring revenue model. Chips go SAS. Chips go SAS, which is kind of amazing.
+Chapter 40: Nvidia's chips go SaaS
+51:1251 minutes, 12 secondsLike, explain what that means. What that means for the business model.
+51:1551 minutes, 15 secondsI I actually think it's a very smart, you know, kind of model at first glance.
+51:2051 minutes, 20 secondsum because what they've done is one they'll have I think they are starting this for the international um data
+51:2851 minutes, 28 secondscenter companies first with Vera Rubin um but if you get the first I think they the way I read it is they had the first
+51:3551 minutes, 35 seconds$5 of per GPU hour that goes to them and then the next $3 go to um the the the hyperscaler
+51:4351 minutes, 43 secondshyperscaler provider whoever the cloud provider is. But the nice part about that is uh cost of capital tends to be very expensive for these data centers to
+51:5251 minutes, 52 secondsget built out. They do have a very healthy balance sheet. So they are able to go out and say if I can actually deploy my balance sheet effectively,
+52:0052 minutesgive people my GPUs but make sure that I can recoup that cost effectively for the GPUs with the first $5 on of GPU hours.
+52:0852 minutes, 8 secondsAnd then um you you get a subscription model that's built in some some way for going out and providing tokens. That's that's a very good thing. And because
+52:1752 minutes, 17 secondsthey've taken the first $5, um you don't tend to depress the price of compute artificially too quickly because you
+52:2552 minutes, 25 secondskeep the price at a at a point that they want to keep it. So I think it's a very well orchestrated thing so far from what I've seen. I'm not an expert in it. I
+52:3252 minutes, 32 secondshaven't dug into the details, but it seemed like wow, this is chips going SAS.
+52:3652 minutes, 36 secondsSo if financing is the thing that public markets are worried about right now, this actually kind of helps ease those a little bit. This helps ease them for
+52:4452 minutes, 44 secondsespecially the the companies that are um that have harder time the cost of capital might be too high for the companies right like a lot of and the neoclouds right
+52:5252 minutes, 52 secondsthat have to buy in advance that's right um and have this longer cone of uncertainty other than raising the money to buy the GPUs I get the GPUs and I give the first
+53:0053 minutes$5 and then I get the other piece if I have a good dro if I have a mechanism to go out and drum up demand, which by the
+53:0853 minutes, 8 secondsway, we're not in a demand constrained world at all right now, and I don't think for the foreseeable future we will be. I think this is this is a good
+53:1553 minutes, 15 secondsalternative. It's not the only way it'll go, but it's a nice option to have. It's a good tool to have in your toolbox.
+53:2053 minutes, 20 secondsNow, Nvidia is already arguably, you know, the most important company potentially in the world in the middle of the AI ecosystem. Does that make its
+53:2953 minutes, 29 secondsrole even more critical? Um, does it concentrate I guess we see this in the stock market concentrate a lot of the AI trade further into Nvidia?
+Chapter 41: Is Nvidia becoming too central?
+53:3953 minutes, 39 secondsI actually right now like you know like a lot of people say that and I find like every company has a multi-trillion
+53:4753 minutes, 47 secondsdollar opportunity and every company has an existential crisis. Yeah.
+53:5153 minutes, 51 secondsAnd like I don't really think of it like oh my goodness like there's Yes. They they do have a tremendous amount of like
+54:0054 minuteswhat is happening in the market right now is a combination of engineering roadmap supply chain and capital
+54:0854 minutes, 8 secondsallocation and balance sheet deployment together is actually creating a huge amount of um um you know momentum in the
+54:1654 minutes, 16 secondsmarket and I think there's going to be different models that are tried out. I think Nvidia will try a few some of them will work some of them will not work. I think AMD is doing a great job and you see you see the competition
+54:2454 minutes, 24 secondscoming down the pike even to Nvidia who's so dominant.
+54:2654 minutes, 26 secondsI don't think there's a company devoid of competition right now like this is one of the most stressful times from a competition perspective for everyone.
+Chapter 42: See you after the holidays
+54:3354 minutes, 33 secondsWell, you'll come back to help us break it down, right? I would love to.
+54:3654 minutes, 36 secondsG2, thanks for being with us. Thank you everyone for watching. We will actually be back the week after next. We're taking a little break for the holidays.
+54:4454 minutes, 44 seconds[music] So, merry Christmas. Happy holidays to everyone. We'll see you in about a week.
+54:5454 minutes, 54 seconds[music]
+55:0555 minutes, 5 secondsHeat. Heat.
+55:1355 minutes, 13 seconds[music]
+55:1655 minutes, 16 secondsHeat. Heat.
+55:2655 minutes, 26 secondsHeat.
+55:2855 minutes, 28 seconds[music]
+55:3455 minutes, 34 seconds[music]
+55:4155 minutes, 41 secondsHeat. [music]
+55:4955 minutes, 49 seconds[music]
+55:5855 minutes, 58 seconds[music]
+56:1256 minutes, 12 secondsHeat. Heat.
+56:1556 minutes, 15 secondsHeat. [music]
+56:2056 minutes, 20 seconds[music]
+56:2956 minutes, 29 secondsHeat.
+56:3356 minutes, 33 seconds[music]
+56:3756 minutes, 37 secondsHeat. Heat. Heat.
+56:3856 minutes, 38 seconds[music]
+56:4556 minutes, 45 seconds[music]
+56:4956 minutes, 49 seconds[music]
+56:5456 minutes, 54 secondsHeat.
+57:0457 minutes, 4 seconds[music]
+57:0757 minutes, 7 secondsHeat. Heat.
+57:1257 minutes, 12 seconds[music]
+57:2057 minutes, 20 seconds[music]
+57:2657 minutes, 26 seconds[music]
+57:3157 minutes, 31 secondsHeat. Heat.
+57:3657 minutes, 36 seconds[music]
+57:4457 minutes, 44 seconds[music]
+57:4857 minutes, 48 seconds[music]
+57:5157 minutes, 51 secondsHeat. Heat.
+58:0858 minutes, 8 seconds[music]
+58:1558 minutes, 15 seconds[music]
+58:2158 minutes, 21 seconds[music]
+58:2458 minutes, 24 secondsHeat. Heat.
+58:2858 minutes, 28 seconds[music]
+58:3358 minutes, 33 secondsHeat.
+58:3858 minutes, 38 seconds[music]
+58:4458 minutes, 44 seconds[music]
+58:5058 minutes, 50 seconds[music] Heat.
+58:5758 minutes, 57 seconds[music]
+59:0459 minutes, 4 seconds[music]
+59:0559 minutes, 5 secondsHeat.
+59:0859 minutes, 8 seconds[music]
+59:1059 minutes, 10 secondsHeat. Heat.
+59:1559 minutes, 15 seconds[music]
+59:2059 minutes, 20 seconds[music]
+59:2659 minutes, 26 seconds[music]
+59:3159 minutes, 31 seconds[music]
+59:4059 minutes, 40 seconds[music]
+59:4859 minutes, 48 seconds[music]
+

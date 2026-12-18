@@ -1,0 +1,260 @@
+{
+ "_note": "All values HYPOTHETICAL scenario inputs (v2). $B for company-level values; unit_params in $ per Rubin GPU package. Year keys are calendar years (CY ~ Nvidia FY-1). Sources: work/ws-longterm.md s.2 & 5, work/ws-valuecapture.md s.10, work/redteam-strategic.md (bottom-up retained shares), work/redteam-econ.md (unit calibration).",
+ "common": {
+  "base_year_values": {
+   "dc_revenue": 393.0,
+   "other_revenue": 30.7,
+   "software_services_revenue": 4.0,
+   "corporate_invested_capital": 26.0,
+   "base_year_total_revenue": 423.7
+  },
+  "other_growth": 0.07,
+  "other_gross_margin": 0.6,
+  "software_gross_margin": 0.88,
+  "tax_rate": 0.16,
+  "corp_capex_pct": 0.015,
+  "corp_ic_dep": 0.15,
+  "nwc_pct_rev": 0.1,
+  "ownership_mix_model": "M4c"
+ },
+ "scenarios": {
+  "conservative": {
+   "dc_growth": [
+    0.75573,
+    -0.24928,
+    -0.05019,
+    0.07927,
+    0.07076,
+    0.07076,
+    0.07076,
+    0.07076,
+    0.04238,
+    0.04238,
+    0.04238,
+    0.04238,
+    0.04238,
+    0.04238
+   ],
+   "retained_share": {
+    "2027": 0.02,
+    "2028": 0.03,
+    "2030": 0.02,
+    "2035": 0.01,
+    "2040": 0.01
+   },
+   "hw_gross_margin": {
+    "2027": 0.71,
+    "2029": 0.62,
+    "2035": 0.58,
+    "2040": 0.58
+   },
+   "rental_price_decline": 0.3,
+   "software_growth": {
+    "2027": 0.15,
+    "2032": 0.07,
+    "2040": 0.04
+   },
+   "opex_pct_revenue": {
+    "2027": 0.08,
+    "2029": 0.11,
+    "2040": 0.11
+   },
+   "impairment_share": {
+    "2027": 0,
+    "2028": 0,
+    "2029": 0.25,
+    "2030": 0,
+    "2040": 0
+   },
+   "guarantee_losses": {
+    "2029": 20.0
+   },
+   "unit_params": {
+    "rate_y1": 6.5,
+    "price_decline": 0.3,
+    "utilization": 0.7,
+    "life_years": 4,
+    "residual_pct": 0.0,
+    "compliance_per_year": 3000.0,
+    "loss_hazard": 0.03,
+    "sale_price": 75000,
+    "third_party_capex": 45000
+   },
+   "displacement": 1.0,
+   "defection": 0.25
+  },
+  "base": {
+   "dc_growth": [
+    0.75573,
+    0.24638,
+    0.18605,
+    0.08824,
+    0.08863,
+    0.08863,
+    0.08863,
+    0.08863,
+    0.05505,
+    0.05505,
+    0.05505,
+    0.05505,
+    0.05505,
+    0.05505
+   ],
+   "retained_share": {
+    "2027": 0.03,
+    "2028": 0.04,
+    "2030": 0.06,
+    "2035": 0.08,
+    "2040": 0.08
+   },
+   "hw_gross_margin": {
+    "2027": 0.72,
+    "2030": 0.7,
+    "2040": 0.67
+   },
+   "rental_price_decline": 0.18,
+   "software_growth": {
+    "2027": 0.3,
+    "2032": 0.15,
+    "2040": 0.07
+   },
+   "opex_pct_revenue": {
+    "2027": 0.08,
+    "2030": 0.085,
+    "2040": 0.09
+   },
+   "impairment_share": 0,
+   "guarantee_losses": {},
+   "unit_params": {
+    "rate_y1": 8.0,
+    "utilization": 0.85,
+    "life_years": 5,
+    "residual_pct": 0.05,
+    "compliance_per_year": 1500.0,
+    "loss_hazard": 0.01,
+    "sale_price": 75000,
+    "third_party_capex": 45000
+   },
+   "displacement": 0.75,
+   "defection": 0.1
+  },
+  "accelerated": {
+   "dc_growth": [
+    0.83206,
+    0.38889,
+    0.3,
+    0.19231,
+    0.12491,
+    0.12491,
+    0.12491,
+    0.12491,
+    0.07995,
+    0.07995,
+    0.07995,
+    0.07995,
+    0.07995,
+    0.07995
+   ],
+   "retained_share": {
+    "2027": 0.04,
+    "2028": 0.06,
+    "2030": 0.15,
+    "2035": 0.25,
+    "2040": 0.3
+   },
+   "hw_gross_margin": {
+    "2027": 0.73,
+    "2030": 0.72,
+    "2040": 0.7
+   },
+   "rental_price_decline": 0.12,
+   "software_growth": {
+    "2027": 0.4,
+    "2032": 0.2,
+    "2040": 0.1
+   },
+   "opex_pct_revenue": {
+    "2027": 0.075,
+    "2040": 0.08
+   },
+   "impairment_share": 0,
+   "guarantee_losses": {},
+   "unit_params": {
+    "rate_y1": 9.0,
+    "utilization": 0.88,
+    "life_years": 6,
+    "residual_pct": 0.12,
+    "compliance_per_year": 1000.0,
+    "loss_hazard": 0.005,
+    "sale_price": 75000,
+    "third_party_capex": 45000
+   },
+   "displacement": 0.5,
+   "defection": 0.0,
+   "ownership_mix_model": "M4",
+   "_condition": "Requires an extension event: ownership extended beyond export-controlled markets (e.g. US/allied neoclouds) and sustained 3+ years."
+  },
+  "overreach_stress": {
+   "dc_growth": [
+    0.75573,
+    0.24638,
+    0.18605,
+    0.08824,
+    0.08863,
+    0.08863,
+    0.08863,
+    0.08863,
+    0.05505,
+    0.05505,
+    0.05505,
+    0.05505,
+    0.05505,
+    0.05505
+   ],
+   "retained_share": {
+    "2027": 0.04,
+    "2028": 0.08,
+    "2030": 0.15,
+    "2035": 0.2,
+    "2040": 0.2
+   },
+   "hw_gross_margin": {
+    "2027": 0.72,
+    "2030": 0.7,
+    "2040": 0.67
+   },
+   "rental_price_decline": 0.3,
+   "software_growth": {
+    "2027": 0.3,
+    "2032": 0.15,
+    "2040": 0.07
+   },
+   "opex_pct_revenue": {
+    "2027": 0.08,
+    "2030": 0.085,
+    "2040": 0.09
+   },
+   "impairment_share": {
+    "2027": 0,
+    "2029": 0,
+    "2030": 0.3,
+    "2031": 0,
+    "2040": 0
+   },
+   "guarantee_losses": {},
+   "unit_params": {
+    "rate_y1": 6.5,
+    "utilization": 0.7,
+    "life_years": 4,
+    "residual_pct": 0.0,
+    "compliance_per_year": 3000.0,
+    "loss_hazard": 0.03,
+    "sale_price": 75000,
+    "third_party_capex": 45000
+   },
+   "displacement": 1.0,
+   "defection": 0.25,
+   "_condition": "Stress: Nvidia retains at accelerated scale but meets conservative unit economics and a 2030 GPU-rental price bust."
+  }
+ }
+}
