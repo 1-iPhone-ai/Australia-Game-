@@ -85,7 +85,7 @@ test('the Co-Pilot\'s last action is known as the last one; a match from before 
   const pilot = { ...g.createDefaultCoPilotSettings(), coPilotEnabled: true, authorityMode: 'full_co_pilot' };
   const judge = async (used, older) => {
     await t.act(l => { l.updateActorState('player', p => ({ ...p, actionsUsedThisTurn: used })); if (older) l.dispatchGameState({ type: 'LOAD_STATE', payload: { rulesVersion: 1010 } }); });
-    const l = t.L(); g.clearGuardianEvaluationCache();
+    const l = t.L(); g.GUARDIAN_EVALUATION_CACHE.clear();
     return g.validateCoPilotActionPermissions(pilot, { type: 'travel', actorId: 'player', data: { targetRegion: 'NSW', cost: 220 }, cost: 220 }, { ...l.gameState, player: l.player, gameSettings: l.gameSettings });
   };
   assert.equal((await judge(0)).allowed, true, 'three actions left');

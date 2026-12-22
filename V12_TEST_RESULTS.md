@@ -23,8 +23,8 @@ Game file `(V11.1) australia-game-with-ai.tsx`, new matches stamped 1110.
 | Action types | `node tools/check-action-types.mjs` | every type sent is handled; an unknown one does not compile (V11.0: 23 mismatches) |
 | Production build | `npm run build` | succeeds |
 | Page in Chromium | built page at 1360 and 390 px in Explorer, Nation and Full | no page error, no sideways scrolling, layout intact after the removals |
-| Mounted repair tests | `node --test --test-concurrency=3 tests/live/` | 93 of 93 passed in `r01` to `r17` |
-| The same tests against V11.0 | `GAME_FILE="$PWD/(V11.0) australia-game-with-ai.tsx"` | 85 fail, 2 pass (one part of row 4, and the guard that the Lab still opens the three developer tools); `r14` fails as well |
+| Mounted repair tests | `npm run test:live` | 93 of 93 passed in `r01` to `r17` |
+| The same tests against V11.0 | `GAME_FILE="$PWD/(V11.0) australia-game-with-ai.tsx"` | 84 fail, 2 pass (one part of row 4, and the guard that the Lab still opens the three developer tools) and one test of `r16` does not finish; `r14` fails as well |
 
 **The 1,000-action check.** Random but legal presses in the mounted game. After each press every message is read as a claim about cash, goods, place and wins and is compared with the state before and after.
 
@@ -65,3 +65,29 @@ The same check on V11.0 (Full, 150 actions) finds 6 disagreements and 2 unclassi
 **Region alarm (row 6)** on 240 states with a real End Turn after each: V11.0 warned 549 times, 44 of them right and none missed; V11.1 warned 31 times, all right, and missed 13. The plan's "239 of 240 right" for the simple rule was too optimistic: it was exactly right in 227 states, because a rival can also earn or travel and still claim in the same turn.
 
 **Test harness.** `boot()` now runs the game on a clock that waits for it, so a busy computer cannot change what a test sees. `LIVE_CLOCK=real` uses the computer's own clock.
+
+## V11.2
+
+The modules in `src/`, joined. Nothing that happens in a match may differ from V11.1.
+
+| Check | Command | Result |
+|---|---|---|
+| Import blocks | `npm test -- --only imports` | 193 files up to date |
+| Type check, strict, all modules and self-tests | `npm run typecheck` | 0 errors (73 s) |
+| Self-tests and release check | `npm run test:self` | 3,216 of 3,216 and 158 of 158, READY_WITH_WARNINGS (83 s) |
+| Mounted tests with the 1,000-action check | `npm run test:live` | 97 of 97 (235 s). Four failed in the first run because of the tests themselves: three expected a file name in `GAME_FILE`, one used a helper that had moved to the self-tests |
+| Golden matches against V11.1 | `npm run test:golden` | 14 of 14 identical in every state key, message, price and die, day by day (139 s) |
+| Release build | `npm run release -- --check` | the same source gives the same two files, byte for byte |
+| One-page build | `release/australia-game.html` from disk with the network switched off | first button after 0.7 to 1.2 s, no error, no request, styled |
+| Development server | `npm run dev` | works; the first page appears after 3.7 s (28.8 s while Babel still read the joined file) |
+| Atlas pictures | `tools/atlas/compare.cjs` | 38 of 38 within their limits |
+| Known weaknesses in the tools | `npm audit` | 0 (two before: Vite 7.3.7, critical, for a development server that others can reach; semver) |
+
+| Size | V11.0 | V11.2 |
+|---|---:|---:|
+| The delivered `.tsx` | 18.76 MB | 14.78 MB, styles included |
+| Everything that runs, as one page | not possible: the styles came from the network | 8.00 MB |
+
+The delivered file is 21% smaller. The plan expected about 23% from moving the self-tests out, before the styles were built in.
+
+`npm run test:self` still runs every one of the 3,216 self-tests, now from `tests/selftest`, on the joined game.

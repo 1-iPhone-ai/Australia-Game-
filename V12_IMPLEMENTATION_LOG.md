@@ -54,6 +54,11 @@ Newest milestone last. Each entry says what changed, where, and how it was check
 - Guardian assumes 5 % or 8 % loan interest; the game charges 25 %. The nightly interest has no message.
 - The adviser and the strategy stop saving after 12 automatic changes in one turn.
 - INTELLIGENCE still shows version labels and raw project ids in Nation and Full.
+- Guardian uses an invented return fare (1.5 times) for Tasmania and the Northern Territory, and writes activity records while the screen is being drawn. A player who silenced the End Turn question gets no Guardian line at all.
+- The Command Center (off by default) sees $0 cash and a fixed three actions.
+- With an active strategy, "How far is Tasmania?" is answered with "no open cash target". Household advice matches on letters, so "Port Arthur" counts as transport relief. Three of about 105 other strategy sentences still fail: "do not take Tasmania before Victoria" loses Tasmania, two store nothing.
+- The Launch button disappears once any expedition is listed. Any relic fits any slot. The decision card's "Ask" link gives general advice.
+- With challenge approaches on, a bad reputation makes the events that cut fares cheaper. The Co-Pilot's own way of completing a contract skips the standing it should bring.
 - From the V12.0 audit, still open: the Contracts button that opens a "switched off" card, six accessibility settings without effect, team-only zeros in the Live Control Center, toasts that cannot be clicked, end-game cards that only announce a start, `showStats`.
 
 **Differences between the two sides' rules in today's code.** Found while writing the shared rulebook. They stay in matches stamped 1110 or older and end with V11.3.
@@ -65,3 +70,20 @@ Newest milestone last. Each entry says what changed, where, and how it was check
 - An extra action is priced by the player's cash but by the rival's net worth.
 - The rival may stake money in any region from afar.
 
+## V11.2, Architecture
+
+**The source is modular.** `tools/build/once/split.mjs` cut the V11.1 file at its section headings into 104 modules under `src/game`, moved 48,600 lines of self-tests to `tests/selftest`, and put code that nothing uses into `src/attic` (46 files, kept until the retire list of V12.1 is settled). `tools/build/join.mjs` puts the modules behind each other again. Dev server, build, self-tests, golden matches and mounted tests all run that same joined text. `docs/ARCHITECTURE.md` explains how to work with it.
+
+**Fifteen edits before the cut** (`tools/build/once/precut.edits.mjs`): the version number, the stylesheet from inside, and a door to the self-tests, so the game never names a test. In the delivered game the developer screens say that the self-tests are not part of it.
+
+**One release command.** `npm run release` writes the single `.tsx` and a single page that opens from disk. It builds twice and refuses to write when the two results differ.
+
+**Styles are built in.** Until now the page loaded a style compiler from the network at every start, so the game without a network had no layout. The 9,000 class names in the source are now compiled during the build.
+
+**A person's name** that stood in 25 comments and test fixtures was replaced by a neutral one. The rules, texts and saves of the game were not touched by this.
+
+**Checks.** `npm test` runs all of them and keeps the full output of each in `.build/checks`. `tools/build/style-census.mjs` counts button styles (964), text sizes (13) and fixed colours (7,504), and fails when one of them grows. P15 brings these numbers down as the Atlas replaces the old screens.
+
+**Development tools.** Vite 7.3.7 had a critical weakness when its development server can be reached by others, and this project's server listens on every address. It is now 7.3.8. Tailwind, PostCSS and esbuild are development dependencies with exact versions; the game itself still depends only on React.
+
+**Left for later, on purpose.** The main component is still one module of 4.2 MB. Its handlers are replaced step by step from V11.3 on, by calls into the shared rulebook and the Atlas, instead of being moved as they are.

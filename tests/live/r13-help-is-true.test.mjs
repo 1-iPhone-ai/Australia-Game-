@@ -4,9 +4,10 @@
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { currentGameFile } from '../../tools/current-file.mjs';
 import { boot } from '../../tools/live/boot.mjs';
 
-const FILE = process.env.GAME_FILE;
+const FILE = process.env.GAME_FILE || currentGameFile();
 const t = await boot({ file: FILE }); const { g } = t;
 after(() => setTimeout(() => process.exit(process.exitCode ?? 0), 50));
 

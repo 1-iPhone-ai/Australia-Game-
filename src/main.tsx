@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import AustraliaGame from "./current-game";
+import AustraliaGame from "australia-game";
 
 const root = document.getElementById("root");
 if (!root) {

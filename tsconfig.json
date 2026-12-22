@@ -10,7 +10,9 @@
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "isolatedModules": true,
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "incremental": true,
+    "tsBuildInfoFile": "./.build/types.tsbuildinfo"
   },
-  "include": ["src"]
+  "include": ["src/main.tsx", "src/australia-game.d.ts", "src/atlas", "src/game", "tests/selftest"]
 }

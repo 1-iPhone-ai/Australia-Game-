@@ -5,10 +5,10 @@ Read this first after any interruption. It says where the work stands and what t
 | | |
 |---|---|
 | Branch | `claude/blissful-archimedes-oy4g94` (commit and push here only; no pull request, no merge into main, no force push) |
-| Current milestone | V11.2, Architecture |
-| Current game file | named in one place, `src/current-game.ts`; `node tools/current-file.mjs` prints it |
-| Last verified game | V11.1 (`(V11.1) australia-game-with-ai.tsx`); V11.0 is kept unchanged (md5 `55c3c595f7ef114d64f6f92e09aab65b`) |
-| Last verified commit | the commit "V11.1: every message and button does what it says" (find it with `git log --oneline`) |
+| Current milestone | V11.3, One rulebook |
+| Source of the game | `src/`, joined in the order of `src/order.json` (see `docs/ARCHITECTURE.md`); `node tools/current-file.mjs` prints the joined file and its version |
+| Last verified game | V11.2 (`(V11.2) australia-game-with-ai.tsx` and `release/australia-game.html`); V11.0 is kept unchanged (md5 `55c3c595f7ef114d64f6f92e09aab65b`) |
+| Last verified commit | the commit "V11.2: the same game from modular source, lighter and offline" (find it with `git log --oneline`) |
 
 ## The brief in short
 
@@ -19,8 +19,8 @@ Carry out the whole Transformational roadmap of `V12.0_MASTER_PLAN.md` (section 
 | # | Milestone | State |
 |---|---|---|
 | 1 | V11.1 Correctness | done, all checks passed (see `V12_TEST_RESULTS.md`) |
-| 2 | V11.2 Architecture | tools finished and tried in `drafts/build` and `drafts/overlay`; not applied yet |
-| 3 | V11.3 One rulebook | the rulebook, journal and sentences are finished in `drafts/kernel`; not connected to the game yet |
+| 2 | V11.2 Architecture | done, all checks passed |
+| 3 | V11.3 One rulebook | the rulebook, journal and sentences are finished in `drafts/kernel`; being connected to the game |
 | 4 | V11.4 Foresight | not started |
 | 5 | V11.5 Contested Australia | rules drafted and pre-tuned in `drafts/kernel` |
 | 6 | V12.0 beta 1, Rival | not started |
@@ -30,7 +30,7 @@ Carry out the whole Transformational roadmap of `V12.0_MASTER_PLAN.md` (section 
 
 ## Exact next step
 
-V11.2: split `(V11.1) australia-game-with-ai.tsx` with `drafts/build/once/split.mjs` (after the small edits in `drafts/build/precut.edits.mjs`), move `drafts/build` to `tools/build` and `drafts/overlay` to the root, install the style compiler as a development dependency, then repeat every check on the joined text. The game must play exactly as V11.1.
+V11.3: move `drafts/kernel/src` (arithmetic, tables, state, play, night, dice, live, journal, story) to `src/kernel` and into `src/order.json`, before the main component. New one-player matches get the stamp 1130 and play every move of both sides through it; older and team matches keep the old code. Then the replay, the autosave switched on, and the first Atlas on current rules.
 
 ## Open defects
 
@@ -42,11 +42,11 @@ They are listed under "Seen and left alone" in `V12_IMPLEMENTATION_LOG.md`.
 npm ci
 ```
 ```bash
-npx tsc -p tsconfig.json --noEmit
+npm test
 ```
 ```bash
-node tools/selftest/parallel.mjs
+npm run release
 ```
 ```bash
-npm run build
+npm run dev
 ```

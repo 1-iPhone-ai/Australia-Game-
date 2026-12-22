@@ -7,10 +7,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { checkActionTypes } from '../../tools/check-action-types.mjs';
+import { currentGameFile } from '../../tools/current-file.mjs';
 import { boot } from '../../tools/live/boot.mjs';
 
 const ts = createRequire(import.meta.url)('typescript');
-const FILE = process.env.GAME_FILE;
+const FILE = process.env.GAME_FILE || currentGameFile();
 const t = await boot({ file: FILE }); const L = t.L;
 after(() => setTimeout(() => process.exit(process.exitCode ?? 0), 50));
 

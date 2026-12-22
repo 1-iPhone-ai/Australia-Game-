@@ -51,7 +51,7 @@ if (args[0] === '--worker') {
 }
 
 const started = Date.now();
-const file = path.resolve(opt('file', currentGameFile()));
+const file = path.resolve(opt('file', currentGameFile({ tests: true })));
 const jobs = Math.max(1, Number(opt('jobs', Math.min(4, os.cpus().length))));
 const only = opt('suites', '');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'aussie-par-'));

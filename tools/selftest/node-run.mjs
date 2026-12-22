@@ -11,7 +11,7 @@ import { pathToFileURL } from 'node:url';
 const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf(`--${name}`); return i >= 0 && args[i + 1] ? args[i + 1] : dflt; };
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
-const gameFile = path.resolve(opt('file', currentGameFile()));
+const gameFile = path.resolve(opt('file', currentGameFile({ tests: true })));
 const wanted = opt('suites', 'all');
 const outFile = opt('out', '');
 const withExtras = args.includes('--extras');

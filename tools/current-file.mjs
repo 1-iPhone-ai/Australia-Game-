@@ -1,22 +1,20 @@
-// Which game file is current? Read from src/current-game.ts, so the tools can never test a different version than the one that ships.
+// The game that the tools test. It is always joined from the source files in src/ first, so no tool can test an older version by mistake.
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-export function currentGameFile() {
-  const text = fs.readFileSync(path.join(ROOT, 'src', 'current-game.ts'), 'utf8');
-  const found = /export \{ default \} from "([^"]+)"/.exec(text);
-  if (!found) throw new Error('src/current-game.ts names no game file');
-  const file = path.resolve(ROOT, 'src', found[1]);
-  if (!fs.existsSync(file)) throw new Error(`src/current-game.ts names a missing file: ${file}`);
-  return file;
+/** The joined game: as it is delivered, or with the self-tests. */
+export function currentGameFile({ tests = false } = {}) {
+  const run = spawnSync(process.execPath, [path.join(ROOT, 'tools', 'build', 'join.mjs'), ...(tests ? [] : ['--no-tests'])], { encoding: 'utf8' });
+  if (run.status !== 0) throw new Error(`the source files could not be joined:\n${run.stderr}`);
+  return run.stdout.trim().split('\n').at(-1);
 }
 
 // `node tools/current-file.mjs` prints the file and the version it reports, so anyone can check what dev, build and tests load.
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const file = currentGameFile();
-  const version = /GAME_VERSION:\s*["']([^"']+)["']/.exec(fs.readFileSync(file, 'utf8'));
-  console.log(`${path.basename(file)}  GAME_VERSION ${version ? version[1] : 'unknown'}`);
+  console.log(`${path.relative(ROOT, file)}  GAME_VERSION ${/GAME_VERSION:\s*["']([^"']+)["']/.exec(fs.readFileSync(file, 'utf8'))?.[1] ?? 'unknown'}`);
 }
