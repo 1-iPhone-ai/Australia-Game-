@@ -5,7 +5,7 @@ import { v99StampGrandTourWin } from '../advice/trustworthy-advice';
 import { isKernelMatch } from '../data/foundations-v113';
 import { kernelRecord } from '../../kernel/tables';
 import { kernelCopy, kernelRead, type KernelSeat, type KernelSource, type KernelState } from '../../kernel/state';
-import { type KernelDice, kernelEndTurn, type KernelOutcome, kernelPlay } from '../../kernel/play';
+import { kernelActionsLeft, type KernelDice, kernelEndTurn, type KernelMove, type KernelOutcome, kernelPlay } from '../../kernel/play';
 import { kernelNight } from '../../kernel/night';
 import { KernelFutureDice, kernelMix } from '../../kernel/dice';
 import { kernelMatchPatch, kernelSidePatch } from '../../kernel/live';
@@ -44,6 +44,55 @@ function kernelTrialDice(s: KernelState, seat: KernelSeat): KernelDice {
   return dice.roll;
 }
 
+/** What an order of the older engine says about its move, under the names the rulebook looks for. */
+const kernelOrder = (given: Readonly<Record<string, unknown>>, action: { readonly targetRegion?: unknown; readonly item?: unknown; readonly price?: unknown; readonly investmentAmount?: unknown }): Record<string, unknown> => ({
+  ...given, region: action.targetRegion || given.region, resource: given.resource || given.item || action.item, wager: given.wager ?? action.price,
+  amount: action.investmentAmount ?? given.amount ?? action.price, recipeId: given.recipeId || action.item
+});
+
+/** Plays moves on `s` with trial dice, up to the first one that is refused, and returns the last one played. An outcome that was `decided` outside is taken as it is. */
+function kernelTryMoves(s: KernelState, seat: KernelSeat, moves: readonly KernelMove[], decided: boolean | null, gained: number[] = []): KernelOutcome | null {
+  const rolled = kernelTrialDice(s, seat), dice: KernelDice = decided === null ? rolled : (roll, side) => (roll === 'attempt' ? (decided ? 0 : 0.999999) : roll === 'free' ? 0.999999 : rolled(roll, side));
+  let played: KernelOutcome | null = null;
+  for (const move of moves) {
+    const out = kernelPlay(s, seat, move, dice);
+    if (!out.ok) break;
+    played = out;
+    gained.push(...(out.gained ?? []));
+  }
+  return played;
+}
+
+/** What one side has, in the words the older advisers compare. */
+export interface KernelGlance {
+  readonly cash: number; readonly actions: number; readonly region: string; readonly carried: number;
+  readonly goods: Readonly<Record<string, number>>; readonly stakes: Readonly<Record<string, number>>;
+}
+function kernelGlance(s: KernelState, seat: KernelSeat): KernelGlance {
+  const t = s.rules.tables, side = s.sides[seat], named = (names: readonly string[], count: (i: number) => number): Record<string, number> => Object.fromEntries(names.map((name, i) => [name, count(i)] as const).filter(([, n]) => n !== 0));
+  return { cash: side.cash, actions: kernelActionsLeft(s, seat), region: t.regions[side.region] ?? '', carried: side.held, goods: named(t.goods, i => side.goods[i]), stakes: named(t.regions, i => s.stakes[seat * t.regions.length + i]) };
+}
+
+export interface KernelTrial { readonly actionType: string; readonly parameters?: Readonly<Record<string, unknown>>; readonly targetId?: string; readonly costEstimate?: number }
+/**
+ * What moves would do, one after the other, tried on the rulebook's own small copy: nothing of the match is copied or
+ * touched. The same answer as reduceGameAction gives, without its work. Null = not for the rulebook (an older match, a team
+ * match, an optional system): the older engine has to try it.
+ */
+export function kernelTry(live: KernelSource, actorId: string, steps: readonly KernelTrial[], decided: boolean | null): { readonly before: KernelGlance; readonly after: KernelGlance } | null {
+  if (!isKernelMatch(live.gameState)) return null;
+  const seat = kernelSeatOf(actorId, kernelRecord(live.player), kernelRecord(live.ai));
+  if (seat === null) return null;
+  const s = kernelRead(live), before = kernelGlance(s, seat);
+  for (const { actionType, parameters: given = {}, targetId, costEstimate } of steps) {
+    const cost = given.cost || costEstimate, to = given.region || given.targetRegion || given.destinationRegion || given.destination || targetId;
+    const moves = kernelMovesFor(s, seat, actionType, kernelOrder(given, { targetRegion: to, item: given.item || given.resource || targetId, price: given.price || cost, investmentAmount: given.investmentAmount || cost }));
+    if (!moves) return null;
+    kernelTryMoves(s, seat, moves, decided);
+  }
+  return { before, after: kernelGlance(s, seat) };
+}
+
 /**
  * Plays an action on `next`, the engine's own copy, which is changed in place. True = played, false = refused, null = not
  * for the rulebook (an older match, a team match, an optional system): the engine's own case goes on.
@@ -54,23 +103,9 @@ export function kernelReduce(next: CanonicalGameState, startedFrom: unknown, act
   const mine = kernelRecord(next.player), theirs = kernelRecord(next.aiPlayer), seat = kernelSeatOf(actorId, mine, theirs), me = kernelRecord(actor);
   if (seat === null) return null;
   const live: KernelSource = { gameState: world, player: seat === 0 ? me : mine, ai: seat === 1 ? me : theirs, settings }, before = kernelRead(live), given = kernelRecord(action.parameters);
-  const moves = kernelMovesFor(before, seat, String(action.type), {
-    ...given, region: action.targetRegion || given.region, resource: given.resource || given.item || action.item, wager: given.wager ?? action.price,
-    amount: action.investmentAmount ?? given.amount ?? action.price, recipeId: given.recipeId || action.item
-  });
+  const moves = kernelMovesFor(before, seat, String(action.type), kernelOrder(given, action));
   if (!moves) return null;
-  // An outcome that was decided outside (a simulation with dice of its own) is taken as it is.
-  const decided = typeof given.isWin === 'boolean' && given.resolveRoll !== true ? given.isWin : null;
-  const rolled = kernelTrialDice(before, seat);
-  const dice: KernelDice = decided === null ? rolled : (roll, side) => (roll === 'attempt' ? (decided ? 0 : 0.999999) : roll === 'free' ? 0.999999 : rolled(roll, side));
-  const after = kernelCopy(before), gained: number[] = [];
-  let played: KernelOutcome | null = null;
-  for (const move of moves) {
-    const out = kernelPlay(after, seat, move, dice);
-    if (!out.ok) break;
-    played = out;
-    gained.push(...(out.gained ?? []));
-  }
+  const after = kernelCopy(before), gained: number[] = [], played = kernelTryMoves(after, seat, moves, typeof given.isWin === 'boolean' && given.resolveRoll !== true ? given.isWin : null, gained);
   if (!played) return false;
   const t = after.rules.tables, other: KernelSeat = seat === 0 ? 1 : 0;
   kernelWriteActor(next, seat, me.id, kernelSidePatch(me, before.sides[seat], after.sides[seat], t, gained), actor);

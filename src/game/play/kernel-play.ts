@@ -246,7 +246,7 @@ export class KernelPlay {
   }
 
   /** The same forecast for another position of this match (a move that was only imagined), or for another way to go on. */
-  foresee(s: KernelState, style?: MindStyle): MindForecast { this.past(); return mindForecast(s, this.level, this.habits, style); }
+  foresee(s: KernelState, style?: MindStyle, anew?: boolean): MindForecast { this.past(); return mindForecast(s, this.level, this.habits, style, anew); }
 
   /** How strong the rival plays, as the player chose it. */
   get level(): MindLevel { return mindLevel(kernelRecord(this.hands().live().gameState).aiDifficulty); }

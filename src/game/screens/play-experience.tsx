@@ -976,6 +976,7 @@ export type GameIntelligenceButtonKind =
   | 'resume_copilot'
   | 'ask'
   | 'deeplink'
+  | 'play'
   | 'end_turn';
 
 export interface GameIntelligenceButton {
@@ -987,6 +988,8 @@ export interface GameIntelligenceButton {
   mode?: PlayerControlMode;
   query?: string;
   deepLink?: any;
+  /** V11.4: a move of the shared rulebook, and what it was when the answer was given. */
+  play?: { readonly key: string; readonly deal: string };
   tone?: 'primary' | 'secondary' | 'danger';
 }
 

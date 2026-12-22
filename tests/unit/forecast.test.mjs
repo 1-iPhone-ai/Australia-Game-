@@ -1,0 +1,84 @@
+// The forecast: worked out without dice, honest on matches it has never seen, and not worried by a move that went well.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { generator, lab, mean, PEOPLE } from '../../tools/lab/match.mjs';
+
+const { g, rules, player, play } = await lab();
+const LEVELS = ['easy', 'medium', 'hard', 'expert'], PLAYERS = ['adviser', 'fast', 'step', 'casual'], GOALS = ['money', 'netWorth', 'challenges'];
+
+/** One match against V11.0's rival, with the forecast the game would show: on every morning, and before and after every move of the player if wanted. */
+function watched({ seed, goal, level, name, moves = false }, look) {
+  const rnd = generator(seed), pick = () => PEOPLE[Math.floor(rnd() * 4)], who = [pick(), pick()], habits = new g.MindHabits(), mine = player(name, { seed }), say = s => g.mindForecast(s, level, habits);
+  let begun = false;
+  const dawn = s => { if (!s.over) look({ when: 'morning', s, said: say(s), habits, level }); };
+  const luck = (s, move, out) => (move.t !== 'challenge' || !out.ok ? 0 : goal === 'challenges' ? ((out.won ? 1 : 0) - out.chance) * s.rules.tables.sites[move.site].points : out.cash - out.expected);
+  let before = null;
+  const end = play({ seed, who, rules: rules({ goal, mercy: true }), players: [s => { if (!begun) { begun = true; habits.start(s); dawn(s); } return mine(s, 0); }, player(`old:${level}`, { seed })], watch: {
+    before: (s, seat) => { if (moves && seat === 0) before = say(s); return null; },
+    move: (s, seat, move, out) => { if (moves && seat === 0 && out.ok) look({ when: 'move', s, move, out, before, said: say(s) }); if (out.ok) habits.read({ state: s, outcome: out }, luck(s, move, out)); },
+    night: s => { habits.read({ state: s, night: {} }, 0); dawn(s); }
+  } });
+  return end;
+}
+
+test('its chance comes true as often as it says, on matches nobody has tuned it on', t => {
+  const rows = [];
+  for (let i = 0; i < 48; i++) {
+    const goal = GOALS[i % 3], mine = [];
+    const end = watched({ seed: 510000 + i, goal, level: LEVELS[(i >> 1) % 4], name: PLAYERS[(i >> 2) % 4] }, ({ s, said }) => {
+      const money = goal !== 'challenges', numbers = [said.chance, ...said.now, ...said.end, ...said.sides.flat(), ...said.ahead.flat()];
+      assert.ok(numbers.every(Number.isFinite), 'every number is one'); assert.ok(said.chance >= 0 && said.chance <= 1); assert.match(g.atlasChance(said.chance), /^[1-9]\d?%$/, 'the screen never says 0% or 100%');
+      assert.deepEqual([...said.now], [0, 1].map(seat => g.kernelGoalValue(s, seat, goal)), 'it starts from the score on the screen');
+      assert.equal(said.ahead.length, s.rules.totalDays - s.day, 'one evening for every day that is left'); assert.equal(said.sides.length, said.ahead.length);
+      assert.deepEqual([...said.sides.at(-1)], [...said.end], 'the last evening is the likely finish');
+      said.ahead.forEach(([low, mid, high], d) => { assert.ok(low <= mid + 1e-9 && mid <= high + 1e-9, 'a range has its middle inside'); assert.ok(Math.abs(mid - (said.sides[d][0] - said.sides[d][1])) < (money ? 0.5 : 0.01), 'the lead is the difference of the sides'); });
+      mine.push({ day: s.day, chance: said.chance, now: said.now[0] - said.now[1], last: said.ahead.at(-1) });
+    });
+    const lead = g.kernelGoalValue(end, 0, goal) - g.kernelGoalValue(end, 1, goal);
+    for (const row of mine) rows.push({ ...row, won: end.over.winner === 0 ? 1 : 0, whole: end.over.reason === 'days', inside: lead >= row.last[0] && lead <= row.last[2] });
+  }
+  const brier = f => mean(rows.map(r => (f(r) - r.won) ** 2)), mine = brier(r => r.chance), leader = brier(r => (r.now > 0 ? 1 : r.now < 0 ? 0 : 0.5)), inside = mean(rows.filter(r => r.whole).map(r => (r.inside ? 1 : 0)));
+  t.diagnostic(`${rows.length} positions of 48 matches: Brier score ${mine.toFixed(3)}, whoever leads ${leader.toFixed(3)}, ${(inside * 100).toFixed(0)}% of the leads inside "8 in 10"`);
+  assert.ok(rows.length >= 500); assert.ok(mine <= 0.1, `Brier score ${mine.toFixed(3)}`); assert.ok(mine < leader, 'better than believing whoever leads'); assert.ok(inside > 0.7 && inside < 0.99, `${inside}`);
+});
+
+test('after a recommended move that works, the shown chance hardly ever falls', t => {
+  const shown = said => Math.round(100 * Math.max(0.01, Math.min(0.99, said.chance))); let moves = 0, falls = 0, worst = 0;
+  for (let i = 0; i < 12; i++) watched({ seed: 520000 + i, goal: GOALS[i % 3], level: LEVELS[i % 4], name: 'adviser', moves: true }, ({ when, move, out, before, said }) => {
+    if (when !== 'move' || (move.t === 'challenge' && !out.won)) return;
+    const change = shown(said) - shown(before); moves++; if (change < 0) falls++; worst = Math.min(worst, change);
+  });
+  t.diagnostic(`${moves} moves, the chance fell after ${falls} (${(100 * falls / moves).toFixed(2)}%), at worst by ${-worst} points`);
+  assert.ok(moves > 500); assert.ok(falls / moves <= 0.02, `${falls} of ${moves}`); assert.ok(worst >= -2, `${worst}`);
+});
+
+test('it rolls no dice, changes nothing and says the same twice', () => {
+  const random = Math.random, draws = JSON.stringify(g.globalRngRegistry.exportStreamStates()); Math.random = () => { throw new Error('the forecast rolled a die'); };
+  try {
+    let n = 0;
+    watched({ seed: 530001, goal: 'money', level: 'medium', name: 'fast' }, ({ s, said, habits, level }) => {
+      if (s.day % 5 !== 1) return; n++;
+      const print = g.kernelPrint(s), move = g.mindForage(s, 0); assert.deepEqual(g.mindForecast(s, level, habits), said);
+      if (move) { const copy = g.kernelCopy(s); g.kernelExpect(copy, 0, move, { v: [0, 0] }); g.mindForecast(copy, level, habits); }
+      g.mindForecast(s, level, habits, { ...g.MIND_STEADY, low: 0.1, high: 0.1, cap: 200 }, true); // another way to play on
+      assert.equal(g.kernelPrint(s), print); assert.deepEqual(g.mindForecast(s, level, habits), said, 'also after others were asked for');
+    });
+    assert.ok(n >= 5);
+  } finally { Math.random = random; }
+  assert.equal(JSON.stringify(g.globalRngRegistry.exportStreamStates()), draws);
+});
+
+test('alone there is no chance to win, and a finished match is no forecast any more', () => {
+  const alone = play({ seed: 540001, who: [PEOPLE[1], PEOPLE[2]], rules: rules({ goal: 'money', mercy: true, duel: false }), players: [player('fast'), () => null], watch: { night: s => {
+    if (s.over) return; const said = g.mindForecast(s, 'medium'); assert.equal(said.chance, null); assert.ok(said.end[0] >= 0); said.ahead.forEach(([low, mid, high], d) => { assert.ok(low <= mid && mid <= high); assert.ok(Math.abs(mid - said.sides[d][0]) < 0.5, 'alone, the range is about what you will have'); });
+  } } });
+  assert.ok(alone.over);
+  const end = watched({ seed: 540002, goal: 'money', level: 'hard', name: 'adviser' }, () => {}), said = g.mindForecast(end, 'hard');
+  assert.equal(said.chance, end.over.winner === 0 ? 1 : 0); assert.deepEqual([said.ahead.length, said.sides.length], [0, 0]);
+});
+
+test('for regions it is less sure than for money, and says so', t => {
+  const rows = [];
+  for (let i = 0; i < 24; i++) { const mine = [], end = watched({ seed: 550000 + i, goal: 'regions', level: LEVELS[i % 4], name: PLAYERS[(i >> 1) % 4] }, ({ said }) => { assert.ok(said.chance >= 0 && said.chance <= 1); mine.push(said.chance); }); for (const chance of mine) rows.push((chance - (end.over.winner === 0 ? 1 : 0)) ** 2); }
+  t.diagnostic(`${rows.length} positions: Brier score ${mean(rows).toFixed(3)}`); assert.ok(mean(rows) <= 0.25, 'better than tossing a coin');
+});

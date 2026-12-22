@@ -89,6 +89,7 @@ import { v101AskIntentLayerKind, v101ObjectiveTokenAlignment } from '../advice/a
 import { V101_DOWNLOAD_REVOKE_MS } from '../core/engine-integrity';
 import { type V113Hub } from '../screens/settings-layers';
 import { isV111Match, type V111AdviceMove, V111AdviceMoveRow, type V111ControlModeBefore, v111GuardianActions } from '../data/foundations-v111';
+import { MatchAdviceCard, type MatchOutlook } from '../play/match-outlook';
 // </imports>
 // ============================================================================
 // SECTION 13: GUARDIAN AI
@@ -5659,6 +5660,8 @@ interface CommandCenterDashboardModalProps {
   teamsById?: Record<string, any>;
   onExecuteRecommendation?: (rec: CommandCenterRecommendation) => void;
   onAskCoPilot?: (prompt: string) => void;
+  /** V11.4: the one forecast of the match; without it nothing here says who will win. */
+  outlook?: MatchOutlook | null;
 }
 
 export const CommandCenterDashboardModal: React.FC<CommandCenterDashboardModalProps> = ({
@@ -5676,7 +5679,8 @@ export const CommandCenterDashboardModal: React.FC<CommandCenterDashboardModalPr
   aiPlayer,
   teamsById,
   onExecuteRecommendation,
-  onAskCoPilot
+  onAskCoPilot,
+  outlook = null
 }) => {
   const surfaceState = useGlobalUISurfaceManager();
   const [previewedRecId, setPreviewedRecId] = safeUseState<string | null>(null);
@@ -5694,7 +5698,7 @@ export const CommandCenterDashboardModal: React.FC<CommandCenterDashboardModalPr
 
   const tabs: { id: CommandCenterTab; label: string; icon: string; badge?: number }[] = [
     { id: 'overview', label: 'Overview', icon: '📊' },
-    { id: 'next_move', label: 'Next Move', icon: '⚡', badge: commandCenterState.recommendations.length },
+    { id: 'next_move', label: 'Next Move', icon: '⚡', badge: outlook ? outlook.moves.length : commandCenterState.recommendations.length },
     { id: 'priorities', label: 'Priorities', icon: '🎯', badge: commandCenterState.priorities.length },
     { id: 'risks', label: 'Risks', icon: '⚠️', badge: commandCenterState.risks.length },
     { id: 'opportunities', label: 'Opportunities', icon: '💡', badge: commandCenterState.opportunities.length },
@@ -5964,10 +5968,10 @@ export const CommandCenterDashboardModal: React.FC<CommandCenterDashboardModalPr
                 <div className="p-4 bg-slate-800/80 border border-slate-700 rounded-xl space-y-2">
                   <div className="text-xs text-slate-400 font-medium">Ahead / Behind Status</div>
                   <div className="text-lg font-bold text-emerald-300">
-                    {positionScore >= 50 ? '📈 Leading Position (+6 pts delta)' : '📉 Trailing Rival (-3 pts delta)'}
+                    {outlook ? outlook.standing : positionScore >= 50 ? '📈 Leading position' : '📉 Trailing position'}
                   </div>
                   <p className="text-xs text-slate-400">
-                    Win Trajectory: <strong className="text-slate-200">On Track for Day {gameState?.totalDays || 20} Victory</strong>
+                    {outlook ? `${outlook.chance ? `Win chance: ${outlook.chance}. ` : ''}${outlook.finish}` : `Last day of the match: ${Math.max(1, (gameState?.totalDays || 30) - 1)}`}
                   </p>
                 </div>
 
@@ -5982,8 +5986,8 @@ export const CommandCenterDashboardModal: React.FC<CommandCenterDashboardModalPr
                 </div>
               </div>
 
-              {/* Single Top Recommendation Card */}
-              <div className="p-5 bg-gradient-to-r from-cyan-950/60 to-blue-950/60 border border-cyan-500/50 rounded-xl space-y-3 shadow-lg">
+              {/* Single Top Recommendation Card. V11.4: in a match on the shared rulebook it is the adviser's move; the older texts were written in advance. */}
+              {outlook ? <MatchAdviceCard outlook={outlook} /> : <div className="p-5 bg-gradient-to-r from-cyan-950/60 to-blue-950/60 border border-cyan-500/50 rounded-xl space-y-3 shadow-lg">
                 <div className="flex justify-between items-start">
                   <div>
                     <span className="text-xs px-2.5 py-0.5 rounded bg-cyan-900 text-cyan-300 font-semibold border border-cyan-700">
@@ -5992,7 +5996,7 @@ export const CommandCenterDashboardModal: React.FC<CommandCenterDashboardModalPr
                     <h3 className="text-lg font-bold text-white mt-1">{topRec.title}</h3>
                   </div>
                   <span className="text-xs font-mono px-2 py-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 font-bold">
-                    +{topRec.counterfactualDelta || 14.5} pts delta
+                    +{topRec.counterfactualDelta} pts delta
                   </span>
                 </div>
                 <p className="text-xs text-slate-300">{topRec.description}</p>
@@ -6021,7 +6025,7 @@ export const CommandCenterDashboardModal: React.FC<CommandCenterDashboardModalPr
                     )}
                   </div>
                 </div>
-              </div>
+              </div>}
             </div>
           )}
 
@@ -6042,9 +6046,9 @@ export const CommandCenterDashboardModal: React.FC<CommandCenterDashboardModalPr
                     </div>
 
                     <div className="p-4 bg-slate-800/80 border border-slate-700 rounded-xl space-y-2">
-                      <div className="text-xs text-slate-400 font-medium">Win Trajectory Gauge</div>
-                      <div className="text-base font-bold text-emerald-300">↗️ Projected Win Turn: Day {gameState?.totalDays || 20}</div>
-                      <p className="text-xs text-slate-400">Win Probability: <strong className="text-emerald-400">78%</strong></p>
+                      <div className="text-xs text-slate-400 font-medium">{outlook?.chance ? 'Win chance' : 'Last day of the match'}</div>
+                      <div className="text-base font-bold text-emerald-300">{outlook?.chance || `Day ${Math.max(1, (gameState?.totalDays || 30) - 1)}`}</div>
+                      {outlook && <p className="text-xs text-slate-400">{outlook.finish}</p>}
                     </div>
 
                     <div className="p-4 bg-slate-800/80 border border-slate-700 rounded-xl space-y-2">
@@ -6098,7 +6102,8 @@ export const CommandCenterDashboardModal: React.FC<CommandCenterDashboardModalPr
               )}
 
               {/* TAB 2: NEXT MOVE */}
-              {currentTab === 'next_move' && (
+              {currentTab === 'next_move' && outlook && <MatchAdviceCard outlook={outlook} />}
+              {currentTab === 'next_move' && !outlook && (
                 <div className="space-y-6">
                   {/* Primary Best Next Move Card */}
                   <div className="p-5 bg-gradient-to-r from-amber-950/40 via-cyan-950/60 to-blue-950/40 border border-amber-500/50 rounded-xl space-y-3 shadow-xl">
@@ -6110,7 +6115,7 @@ export const CommandCenterDashboardModal: React.FC<CommandCenterDashboardModalPr
                         <h3 className="text-xl font-extrabold text-white mt-1.5">{topRec.title}</h3>
                       </div>
                       <span className="text-sm font-mono px-3 py-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 font-extrabold">
-                        +{topRec.counterfactualDelta || 14.5} score delta
+                        +{topRec.counterfactualDelta} score delta
                       </span>
                     </div>
 
@@ -6571,7 +6576,7 @@ export const CommandCenterDashboardModal: React.FC<CommandCenterDashboardModalPr
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-purple-900/30 text-slate-300">
-                    {commandCenterState.recommendations.map((rec) => (
+                    {(outlook ? [] : commandCenterState.recommendations).map((rec) => (
                       <tr key={rec.id} className="hover:bg-purple-950/40">
                         <td className="p-2 text-emerald-400 font-bold">REC</td>
                         <td className="p-2 text-slate-400">{rec.id}</td>
@@ -11502,7 +11507,7 @@ export function evaluateCommandCenterSnapshot(
 ): CommandCenterSnapshot {
   const settings = (state as any).gameSettings || (state as any).settings || DEFAULT_GAME_SETTINGS;
   const posScore = evaluateCompetitivePositionScore(state, settings, actorId);
-  const winProb = Math.min(0.99, Math.max(0.01, (posScore.components?.estimatedWinProbability ?? 50) / 100));
+  const share = posScore.components?.estimatedWinProbability ?? 0.5, winProb = Math.min(0.99, Math.max(0.01, share > 1 ? share / 100 : share)); // V11.4: it is a share already; it was divided by 100 once more and always came out as 1%
 
   let aheadBehindStatus: 'dominant' | 'ahead' | 'balanced' | 'behind' | 'critical' = 'balanced';
   if (posScore.overallScore >= 80) {
@@ -11957,7 +11962,6 @@ export function evaluateCommandCenterExplanations(
 
   const explanations: CommandCenterExplanation[] = [];
 
-  const winProb = Math.min(0.99, Math.max(0.01, (posScore.components?.estimatedWinProbability ?? 50) / 100));
   let statusText = 'balanced match status';
   if (posScore.overallScore >= 80) statusText = 'dominant lead';
   else if (posScore.overallScore >= 60) statusText = 'favorable advantage';
@@ -11972,7 +11976,7 @@ export function evaluateCommandCenterExplanations(
 
   explanations.push({
     id: `exp_${actorId}_position`,
-    title: `Match Position & Win Probability Rationale (${(winProb * 100).toFixed(0)}%)`,
+    title: `Match position: ${Math.round(posScore.overallScore)} of 100`,
     summary: `Current overall competitive score is ${posScore.overallScore}/100, reflecting a ${statusText} relative to game stage benchmark ${posScore.expectedScoreForGameStage}.`,
     detailedRationale: `Position score combines Economy (${econComp}), Regional Control (${regComp}), Infrastructure (${infraComp}), and Momentum (${momComp}). Under standard match rules, relative competitive score stands at ${(posScore.relativeScore * 100).toFixed(0)}% against rival average.`,
     contributingFactors: [

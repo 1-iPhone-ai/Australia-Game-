@@ -667,6 +667,9 @@ import { kernelNightStory } from '../../kernel/story';
 import { KERNEL_NOTE_TYPES, KERNEL_READY_ABILITIES, type KernelHands, KernelPlay } from '../play/kernel-play';
 import { kernelChangedFields, kernelOptionalNight } from '../play/kernel-extras';
 import { KernelQuotes } from '../play/kernel-quotes';
+import { atlasDeal, atlasMoves } from '../play/atlas-quotes';
+import { matchOutlook, type MatchOutlook, MatchOutlookCard } from '../play/match-outlook';
+import { AskTalk } from '../ask/ask-talk';
 import { atlasAnswersKey, AtlasDesk, type AtlasHands, atlasMenuEntries, atlasMisfit, AtlasPlay, AtlasSettingRow } from '../play/atlas-host';
 // </imports>
 // ============================================================================
@@ -1765,6 +1768,8 @@ export function AustraliaGame() {
   useEffect(() => { if (gameState.gameMode === 'end') kernelGame.settle(); }, [gameState, kernelGame]); // the journal ends where the match does, world events of the last night included
   // V11.3: the Atlas. The desk remembers what is open on it for as long as the game runs; what its buttons need from the rest of the game is written down as atlasHandsRef, below.
   const [atlasDesk] = useState(() => new AtlasDesk(kernelGame));
+  const [askTalk] = useState(() => new AskTalk(kernelGame)); // V11.4: questions typed on the old page
+  const outlookHere = (): MatchOutlook | null => (gameState.gameMode === 'game' || gameState.gameMode === 'end' ? matchOutlook(kernelGame, askWaitRef.current === '') : null); // V11.4: the one forecast, for the older windows
   const atlasHandsRef = useRef<AtlasHands | null>(null);
   const [atlasHands] = useState(() => (): AtlasHands => atlasHandsRef.current as AtlasHands);
   const [atlasEndView, setAtlasEndView] = useState<{ round: number; map: boolean } | null>(null); // the page somebody chose at the end of a match: the map, or the full results
@@ -10061,6 +10066,8 @@ function dispatchGameSettingsChange(
   const atlasOn = gameSettings.atlasPlayScreen === true && atlasFits;
   const showOnAtlas = (day: number | null): void => { atlasDesk.lay(v95MatchEpochRef.current, String(playerRef.current.currentRegion || '')); atlasDesk.back(day); setAtlasEndView({ round: v95MatchEpochRef.current, map: true }); }; // the finished match: that day, or how it ended
   const atlasShown = atlasFits && (gameState.gameMode === 'game' ? atlasOn : gameState.gameMode === 'end' && (atlasEndView?.round === v95MatchEpochRef.current ? atlasEndView.map : atlasOn));
+  const atlasShownRef = useRef(false);
+  atlasShownRef.current = atlasShown;
   const v115Mode = v115DockMode(gameSettings, gameState.gameMode === 'game' && !atlasOn, v115Wide); // the Atlas has a panel of its own
   const v115DockRef = useRef<V115DockMode>('off');
   v115DockRef.current = v115Mode;
@@ -35878,6 +35885,7 @@ function dispatchGameSettingsChange(
     setSaveDescription('');
     setV9IntelFeed(prev => (prev.length === 0 ? prev : []));
     giContextRef.current = createGIConversationContext();
+    askTalk.clear();
     setDnExchange(null);
     setDnBreachPrompt(null);
     setPf12WhatIf(null);
@@ -35901,14 +35909,20 @@ function dispatchGameSettingsChange(
     if (ans) { pushIntelAnswer(ans); if (!v101RouteLayerRequest('intelligence', wp8State).inline) setExperienceLayer('intelligence'); /* V10.1 (SECTION 20BE): in the guided first match the answer shows inline on PLAY */ }
   }, [pushIntelAnswer, setExperienceLayer, wp8State]);
 
-  const submitIntelligenceQuery = useCallback(async (raw: string) => {
+  const askWaitRef = useRef(''); // V11.4: why nothing can be played now, or ''
+  askWaitRef.current = playerControlState.copilotHoldsControl ? 'Co-Pilot is playing for you' : isHumanPlayerTurn(gameState, player) ? '' : 'The rival is playing';
+  /** `own` = the player's own words or a follow-up to them. The question engine answers those about the match itself; the panels' ready-made questions go to the engine that knows their systems. */
+  const submitIntelligenceQuery = useCallback(async (raw: string, own = false) => {
     const query = String(raw || '').trim();
     if (!query || v9IntelBusy) return;
+    if (atlasShownRef.current) { atlasDesk.ask(query); return; }
     setV9IntelQuery('');
     if (!v101RouteLayerRequest('intelligence', wp8State).inline) updateUiState({ experienceLayer: 'intelligence' }); // V10.1 (SECTION 20BE): in the guided first match there are no tabs; the answer shows inline on PLAY
     // V9.6 (SECTION 20AH): approach / chain / reputation questions are answered by the Challenge Decision System.
     const wp2Answer = wp2AdvisorRef.current?.(query) || null;
     if (wp2Answer) { pushIntelAnswer(wp2Answer); return; }
+    const told = own ? askTalk.answer(query, askWaitRef.current) : null;
+    if (told) { pushIntelAnswer(told); return; }
     giQueryCounterRef.current += 1;
     setV9IntelBusy(true);
     try {
@@ -35934,7 +35948,7 @@ function dispatchGameSettingsChange(
     } finally {
       setV9IntelBusy(false);
     }
-  }, [v9IntelBusy, updateUiState, pushIntelAnswer, handleTakeControl, setPlayerControlMode, askAI, persistBackgroundAI, persistRegionalFactions, wp8State]);
+  }, [v9IntelBusy, updateUiState, pushIntelAnswer, handleTakeControl, setPlayerControlMode, askAI, persistBackgroundAI, persistRegionalFactions, wp8State, askTalk, atlasDesk]);
 
   // One dispatcher for every V9 button (PLAY cards, Intelligence answers). Each kind maps onto an
   // existing canonical path; none of them bypass legality, approvals or Co-Pilot authority.
@@ -36043,8 +36057,15 @@ function dispatchGameSettingsChange(
         handleResumeCoPilot();
         return;
       case 'ask':
-        if (button.query) void submitIntelligenceQuery(button.query);
+        if (button.query) void submitIntelligenceQuery(button.query, button.id.startsWith('fu_ask_'));
         return;
+      case 'play': { // V11.4: compared with what the answer showed, then played like every other move
+        const now = kernelGame.look(), moves = button.play ? atlasMoves(now, button.play.key) : null;
+        if (!moves || moves.length === 0) return;
+        if (atlasDeal(now, button.play!.key) !== button.play!.deal) { addNotification('That changed a moment ago. Ask again before you press.', 'warning'); return; }
+        kernelGame.pressAll(moves);
+        return;
+      }
       case 'deeplink':
         if (button.deepLink) askAI.applyDeepLink(button.deepLink);
         return;
@@ -46074,13 +46095,13 @@ function dispatchGameSettingsChange(
                           </div>
 
                           <div className="pt-2">
-                            <ProjectedOutcomePanel
+                            <MatchOutlookCard outlook={outlookHere()} theme={themeStyles}>{/* V11.4: one forecast everywhere */}<ProjectedOutcomePanel
                               gameState={gameState}
                               gameSettings={gameSettings}
                               onUpdateGameSettings={(updater) => {
                                 trackedSetGameSettings("direct_player_change", "🔮 Make Deterministic Quick Action", updater);
                               }}
-                            />
+                            /></MatchOutlookCard>
                           </div>
                         </div>
                       )}
@@ -48561,13 +48582,13 @@ function dispatchGameSettingsChange(
 
             {/* Phase 7 Task 7.4: Projected Outcome Card in Live Control Center */}
             {(currentTab === 'all' || currentTab === 'simulation') && (
-              <ProjectedOutcomePanel
+              <MatchOutlookCard outlook={outlookHere()} theme={themeStyles}><ProjectedOutcomePanel
                 gameState={gameState}
                 gameSettings={gameSettings}
                 onUpdateGameSettings={(updater) => {
                   trackedSetGameSettings("direct_player_change", "🔮 Make Deterministic Quick Action", updater);
                 }}
-              />
+              /></MatchOutlookCard>
             )}
 
             {/* Subsystem 7.1: Ledger Diagnostics & Maintenance Summary Card */}
@@ -52283,7 +52304,7 @@ function dispatchGameSettingsChange(
     const v9PlayHandlers: V9PlayHandlers = wp7Kit.handlers('v9PlayHandlers', {
       onDo: v111DoMove,
       onWhyAction: id => handleV9Button({ id: `why_${id}`, label: 'Why?', kind: 'why', candidateId: id }),
-      onWhatIf: label => void submitIntelligenceQuery(`What if I ${label.charAt(0).toLowerCase()}${label.slice(1)}?`),
+      onWhatIf: label => void submitIntelligenceQuery(`What if I ${label.charAt(0).toLowerCase()}${label.slice(1)}?`, true),
       onAsk: q => void submitIntelligenceQuery(q),
       onWhyEvent: id => showWorldExplanation(id),
       onViewPlan: () => v111OpenPlan({ showIntentPath: true, showIntentChangeGoal: false }),
@@ -52399,7 +52420,7 @@ function dispatchGameSettingsChange(
             c={v9Cohesion}
             theme={themeStyles}
             onEndTurn={v9HumanCanAct ? wp7Kit.fn('v9EndTurn', v9EndTurn) : null}
-            onStanding={wp7Kit.fn('v9Standing', () => void submitIntelligenceQuery('Who is winning and why?'))}
+            onStanding={wp7Kit.fn('v9Standing', () => void submitIntelligenceQuery('Who is winning and why?', true))}
             coachNode={glInHeader ? glCoachNode : null}
             cashDelta={v94CashDelta}
             apDelta={v94ApDelta}
@@ -52571,7 +52592,7 @@ function dispatchGameSettingsChange(
               </div>
               <form
                 className="flex flex-col sm:flex-row gap-2"
-                onSubmit={e => { e.preventDefault(); void submitIntelligenceQuery(v9IntelQuery); }}
+                onSubmit={e => { e.preventDefault(); void submitIntelligenceQuery(v9IntelQuery, true); }}
               >
                 <label htmlFor="v9-intel-input" className="sr-only">Ask Game Intelligence</label>
                 <input
@@ -52589,7 +52610,7 @@ function dispatchGameSettingsChange(
               </form>
               <div className="flex flex-wrap gap-1.5">
                 {chips.map(chip => (
-                  <button key={chip} type="button" disabled={v9IntelBusy} onClick={() => void submitIntelligenceQuery(chip)} className={`${themeStyles.buttonSecondary} px-2.5 py-1 rounded-full text-xs`}>
+                  <button key={chip} type="button" disabled={v9IntelBusy} onClick={() => void submitIntelligenceQuery(chip, true)} className={`${themeStyles.buttonSecondary} px-2.5 py-1 rounded-full text-xs`}>
                     {chip}
                   </button>
                 ))}
@@ -52601,7 +52622,7 @@ function dispatchGameSettingsChange(
                     <button type="button" className="text-xs underline opacity-80" onClick={() => setV9IntelFeed([])}>Clear</button>
                   </div>
                   {v9IntelFeed.slice().reverse().map(answer => (
-                    <GameIntelligenceAnswerCard key={answer.id} answer={answer} theme={themeStyles} onButton={handleV9Button} currentFingerprint={v9GiFingerprints} onRefresh={q => void submitIntelligenceQuery(q)} />
+                    <GameIntelligenceAnswerCard key={answer.id} answer={answer} theme={themeStyles} onButton={handleV9Button} currentFingerprint={v9GiFingerprints} onRefresh={q => void submitIntelligenceQuery(q, answer.id.startsWith('ask_'))} />
                   ))}
                 </div>
               )}
@@ -64055,7 +64076,7 @@ function dispatchGameSettingsChange(
         openDiagnosticsDrawer: () => updateUiState({ showSettings: true, settingsActiveTab: 'replayDiag', showAutoModeDiagnosticsDrawer: true }),
       },
       labEntries: () => buildV9LabEntries(),
-      ask: query => { void submitIntelligenceQuery(query); },
+      ask: query => { void submitIntelligenceQuery(query, true); },
       notify: message => addNotification(message, 'info'),
     };
   const v110Find = useV110FindAnything({
@@ -64128,6 +64149,7 @@ function dispatchGameSettingsChange(
     newMatch: startRematch,
     results: () => setAtlasEndView({ round: v95MatchEpochRef.current, map: false }),
     leave: handleReturnToMenu,
+    find: v110Find.on ? v110Find.open : null,
     menu: () => atlasMenuEntries({
       over: gameState.gameMode === 'end', settings: gameSettings, open: patch => updateUiState(patch), find: v110Find.on ? v110Find.open : null,
       oldPage: () => updateGameSetting('atlasPlayScreen', false, { settingLabel: 'Atlas play screen', section: 'Interface → Atlas play screen', source: 'direct_player_change' }),
@@ -64813,6 +64835,7 @@ function dispatchGameSettingsChange(
             player={player}
             aiPlayer={aiPlayer}
             teamsById={teamsById}
+            outlook={shouldShowCommandCenterModal ? outlookHere() : null}
           />
         );
       })()}

@@ -3,7 +3,10 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { type GameSettingsState } from '../saves/save-load-replay';
 import { isChallengeBoardActive } from '../rules/challenge-expansion';
 import { isKernelMatch } from '../data/foundations-v113';
-import { type AtlasAdviser, type AtlasBriefing, type AtlasCommands, type AtlasNotice, type AtlasPlan, type AtlasReveal, type AtlasUi, type AtlasView } from '../../atlas/types';
+import {
+  type AtlasAdviser, type AtlasBriefing, type AtlasCommands, type AtlasMove, type AtlasNotice, type AtlasPlan, type AtlasReveal, type AtlasUi,
+  type AtlasView,
+} from '../../atlas/types';
 import { atlasRegionKnown } from '../../atlas/panels';
 import { Atlas } from '../../atlas/index';
 import { type KernelState } from '../../kernel/state';
@@ -13,9 +16,12 @@ import { kernelNightStory } from '../../kernel/story';
 import { type KernelNews, type KernelPlay } from './kernel-play';
 import { atlasCash, atlasDeal, atlasMoves, atlasStakes } from './atlas-quotes';
 import {
-  atlasAdviserView, atlasBest, atlasDayOf, atlasDockView, type AtlasForesight, atlasHeading, atlasHeadingKey, atlasMapView, atlasMorningCard,
+  atlasAdviserView, atlasBest, atlasDayOf, atlasDockView, type AtlasForesight, atlasHeading, atlasHeadingKey, atlasMapView, atlasMorningCard, atlasMoveOf,
   atlasPlanView, atlasRegionView, atlasRevealOf, atlasRivalLine, type AtlasScene, atlasSummary,
 } from './atlas-view';
+import { askNames } from '../ask/ask-words';
+import { type AskKind, type AskRequest, askUnderstand } from '../ask/ask-request';
+import { ASK_NO_REQUEST, askAnswer, askOffered } from '../ask/ask-answers';
 // </imports>
 // ============================================================================
 // THE ATLAS IN THE GAME
@@ -37,6 +43,8 @@ export interface AtlasHands {
   newMatch(): void;
   results(): void;
   leave(): void;
+  /** Opens the game's search with these words, or null while it is switched off. */
+  readonly find: ((words: string) => void) | null;
   menu(): readonly AtlasMenuEntry[];
 }
 export interface AtlasMenuEntry { readonly key: string; readonly title: string; readonly detail?: string; readonly run: () => void }
@@ -57,8 +65,14 @@ interface AtlasDeskState {
   readonly day: number | null;
   /** Moves and nights heard so far: a new number means that the match moved on. */
   readonly steps: number;
+  /** The question in the player's own words, as it was read; `ui.question` is ATLAS_TYPED while its answer is open. */
+  readonly asked: AtlasAsked | null;
 }
-const ATLAS_EMPTY_DESK: AtlasDeskState = { ui: { region: 'QLD', tab: 'region', layer: 'hold', question: null }, stake: null, reveal: null, briefing: null, notice: null, menu: false, status: '', skipping: false, day: null, steps: 0 };
+export interface AtlasAsked { readonly text: string; readonly request: AskRequest; readonly offered: readonly AtlasMove[] }
+const ATLAS_TYPED = 'typed';
+/** What the adviser's own buttons ask, for a "why?" typed after one of them. */
+const ATLAS_BUTTON_ASKS: Readonly<Record<string, readonly [AskKind, string]>> = { why: ['why', ''], foe: ['rival', 'next'], best: ['compare', 'plans'], here: ['whatif', 'stake'] };
+const ATLAS_EMPTY_DESK: AtlasDeskState = { ui: { region: 'QLD', tab: 'region', layer: 'hold', question: null }, stake: null, reveal: null, briefing: null, notice: null, menu: false, status: '', skipping: false, day: null, steps: 0, asked: null };
 
 /** The other side's name, or '' when the player is alone. */
 export const atlasRivalOf = (s: KernelState): string => (s.rules.duel ? s.sides[1].who.name || 'Rival' : '');
@@ -69,6 +83,8 @@ export class AtlasDesk {
   private readonly listeners = new Set<() => void>();
   private theirs: Array<{ readonly out: KernelOutcome; readonly after: KernelState }> = [];
   private cash = 0;
+  /** The moves that stand in the open answer, for "do that" and "the second one". */
+  offers: readonly AtlasMove[] = [];
   /** The messages of this match that the Atlas tells itself. */
   private readonly told = new Set<string>();
   constructor(private readonly game: KernelPlay) { game.watch(news => { this.hear(news); }); }
@@ -90,6 +106,11 @@ export class AtlasDesk {
   }
 
   look(ui: Partial<AtlasUi>): void { this.set({ ui: { ...this.state.ui, ...ui } }); }
+  /** A question typed by the player: here, or in the game's search. */
+  ask(text: string): void {
+    const s = this.game.look(), { ui, asked } = this.state, button = ATLAS_BUTTON_ASKS[ui.question ?? ''], last = ui.question === ATLAS_TYPED ? asked?.request ?? null : button ? { ...ASK_NO_REQUEST, kind: button[0], about: button[1] } : null;
+    this.set({ asked: { text, request: askUnderstand(text, askNames(s.rules.tables, atlasRivalOf(s)), last), offered: this.offers }, day: null, briefing: null, ui: { ...ui, tab: 'adviser', question: ATLAS_TYPED } });
+  }
   choose(key: string, value: string): void { if (key === 'stake') this.set({ stake: Number(value) }); }
   menu(open: boolean): void { this.set({ menu: open }); }
   close(what: 'reveal' | 'briefing' | 'notice'): void { if (this.state[what] !== null) this.set({ [what]: null }); }
@@ -105,6 +126,8 @@ export class AtlasDesk {
     if (key === 'new-match') { hands.newMatch(); return; }
     if (key === 'results') { hands.results(); return; }
     if (key === 'leave') { hands.leave(); return; }
+    if (key === 'take-over') { hands.takeOver(); return; }
+    if (key.startsWith('find:')) { hands.find?.(key.slice(5)); return; }
     if (key.startsWith('day:')) { this.back(Number(key.slice(4))); return; }
     if (key.startsWith('menu:')) { const entry = hands.menu().find(e => `menu:${e.key}` === key); this.menu(false); if (entry) setTimeout(entry.run, 0); return; } // the menu closes first: the window then finds the menu button focused and returns to it
     const now = this.game.look(), moves = atlasMoves(now, key);
@@ -178,18 +201,32 @@ export const AtlasPlay = React.memo(function AtlasPlay({ desk, game, match, you,
   const wait = s.over || that ? '' : turn === 'copilot' ? 'Co-Pilot is playing for you' : turn === 'rival' || s.turn === 1 ? `${rival || 'The night'} is ${rival ? 'playing' : 'falling'}` : '';
   const headingKey = rival === '' || s.over || that ? '' : atlasHeadingKey(s), heading = useMemo(() => (headingKey === '' ? [] : atlasHeading(s)), [headingKey]); // eslint-disable-line react-hooks/exhaustive-deps
   // The one forecast of the match (a match ended from outside the rulebook is over for it, too).
-  const foresee = useMemo((): AtlasForesight => that?.foresee ?? ((state, style) => game.foresee(state, style)), [game, that]), ahead = useMemo(() => that?.ahead ?? (live.over ? game.foresee(live) : game.outlook()), [game, that, live]);
+  const foresee = useMemo((): AtlasForesight => that?.foresee ?? ((state, style, anew) => game.foresee(state, style, anew)), [game, that]), ahead = useMemo(() => that?.ahead ?? (live.over ? game.foresee(live) : game.outlook()), [game, that, live]);
   const scene = useMemo((): AtlasScene => ({ s, past, ui, stake, rival, wait, status: open.status, heading, that, ahead, foresee }), [s, past, days, moves, ui, stake, rival, wait, open.status, heading, that, ahead, foresee]);
   const best = useMemo(() => (wait === '' && !that ? atlasBest(s, atlasStakes(s, stake).bet) : null), [s, stake, wait, that]);
   const map = useMemo(() => atlasMapView(scene), [s, stake, wait, heading, days, moves]); // eslint-disable-line react-hooks/exhaustive-deps
   const summary = useMemo(() => atlasSummary(scene), [s, days]); // eslint-disable-line react-hooks/exhaustive-deps
+  // While a result is being told, the scores still stand as they were before it.
+  const told = open.reveal?.key ?? '', held = useRef({ told: '', before: summary, now: summary }), scores = told === '' ? summary : held.current.told === told ? held.current.before : held.current.now;
+  useLayoutEffect(() => { held.current = { told, before: held.current.told === told ? held.current.before : held.current.now, now: summary }; });
   const dock = useMemo(() => { const bar = atlasDockView(scene, best); return turn === 'copilot' && !s.over && !that ? { ...bar, end: { key: 'take-over', title: 'Take over', spoken: 'Take back control from the Co-Pilot' } } : bar; }, [s, best, wait, open.status, turn, that]); // eslint-disable-line react-hooks/exhaustive-deps
+  const asked = ui.question === ATLAS_TYPED && ui.tab === 'adviser' && !that ? open.asked : null, reply = useMemo(() => {
+    if (!asked) return null;
+    const said = askAnswer(scene, asked.request, best, asked.offered), rows = new Set(hands().menu().map(entry => `menu:${entry.key}`)), real = (move: AtlasMove): boolean => (move.key.startsWith('find:') ? hands().find !== null : !move.key.startsWith('menu:') || rows.has(move.key));
+    return { ...said, offers: said.offers.filter(real), blocks: said.blocks.map(block => (block.kind === 'moves' ? { ...block, rows: block.rows.filter(real) } : block)) };
+  }, [asked, scene, best, hands]);
+  const adviser = useMemo((): AtlasAdviser => {
+    if (ui.tab !== 'adviser') return ATLAS_NOTHING_ASKED;
+    const own = atlasAdviserView(scene, best);
+    return { ...own, ...(that ? {} : { ask: 'Ask anything about this match' }), ...(reply && asked ? { answer: { title: reply.title, blocks: reply.blocks, asked: asked.text, next: reply.next } } : {}) };
+  }, [scene, best, that, reply, asked]); // eslint-disable-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => { desk.offers = reply ? reply.offers : askOffered(adviser, best ? atlasMoveOf(s, best, wait) : null); }, [desk, reply, adviser, best, s, wait]);
   const view = useMemo((): AtlasView => ({
-    summary, rivalName: rival, map, dock, over: s.over !== null, region: atlasRegionView(scene, map.sites),
-    adviser: ui.tab === 'adviser' ? atlasAdviserView(scene, best) : ATLAS_NOTHING_ASKED, plan: ui.tab === 'plan' ? atlasPlanView(scene, best) : ATLAS_NOTHING_PLANNED,
+    summary: scores, rivalName: rival, map, dock, over: s.over !== null, region: atlasRegionView(scene, map.sites),
+    adviser, plan: ui.tab === 'plan' ? atlasPlanView(scene, best) : ATLAS_NOTHING_PLANNED,
     briefing: open.briefing, reveal: open.reveal, notice: open.notice,
     menu: open.menu ? { title: 'Menu', close: 'Back to the match', rows: hands().menu().map(entry => ({ key: `menu:${entry.key}`, title: entry.title, ...(entry.detail ? { detail: entry.detail } : {}) })) } : null
-  }), [summary, map, dock, scene, best, open.briefing, open.reveal, open.notice, open.menu, hands]); // eslint-disable-line react-hooks/exhaustive-deps
+  }), [scores, map, dock, scene, best, adviser, open.briefing, open.reveal, open.notice, open.menu, hands]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useLayoutEffect(() => { desk.lay(round, standing); }, [desk, round]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (turn === 'you' && live.turn === 0) desk.resume(); }, [desk, turn, live]);
@@ -204,6 +241,7 @@ export const AtlasPlay = React.memo(function AtlasPlay({ desk, game, match, you,
     openTab: tab => { desk.look({ tab }); },
     showLayer: layer => { desk.look({ layer }); },
     ask: question => { desk.look({ question }); },
+    askOwn: text => { desk.ask(text); },
     choose: (key, value) => { desk.choose(key, value); },
     closeBriefing: () => { desk.close('briefing'); }, closeReveal: () => { desk.close('reveal'); }, closeNotice: () => { desk.close('notice'); },
     openMenu: () => { desk.menu(true); }, closeMenu: () => { desk.menu(false); }
@@ -240,6 +278,7 @@ export function atlasMenuEntries(p: {
     ...(p.settings.investmentsEnabled ? [window('invest', 'Investments', 'Businesses that pay every night', 'showInvestments')] : []),
     ...(p.settings.equipmentShopEnabled ? [window('shop', 'Equipment', 'Gear that helps your moves', 'showShop')] : []),
     ...(p.settings.sabotageEnabled ? [window('sabotage', 'Sabotage', 'Moves against the rival', 'showSabotage')] : []),
+    window('copilot', 'Co-Pilot', 'Let it play for you, within your limits', 'showCoPilotModal'),
     window('history', 'Messages', 'Everything that happened, day by day', 'showNotifications'),
     window('save', 'Save or load', 'Keep this match as a file, or open another', 'showSaveLoadModal'),
     window('settings', 'Settings', 'Rules, sound, text size, assistants', 'showSettings'),

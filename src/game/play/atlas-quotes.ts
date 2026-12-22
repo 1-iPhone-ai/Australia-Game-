@@ -28,7 +28,7 @@ export const atlasList = (names: readonly string[]): string => (names.length < 2
 export function atlasValue(s: KernelState, value: number, sign = false): string {
   if (s.rules.goal === 'money' || s.rules.goal === 'netWorth') return sign ? atlasPlus(value) : atlasCash(value);
   const text = atlasMany(Math.abs(Math.round(value)), s.rules.goal === 'regions' ? 'region' : 'point');
-  return sign ? `${Math.round(value) < 0 ? ATLAS_MINUS : '+'}${text}` : text;
+  return !sign || Math.round(value) === 0 ? text : `${value < 0 ? ATLAS_MINUS : '+'}${text}`;
 }
 
 // ---- The stake -------------------------------------------------------------------------------------------------------

@@ -48,7 +48,7 @@ function readScreens(scene, seen) {
 function watch(n, seen, { goal = 'money', alone = false } = {}) {
   const rnd = generator(n), rules = g.kernelRules({ version: g.V113_RULES_VERSION, goal, duel: !alone }), registry = new g.GameplayRngRegistry(4000 + n), dice = g.kernelMatchDice(registry);
   const s = g.kernelNewMatch(CHARACTERS[n % 4], CHARACTERS[(n + 1 + (n >> 2)) % 4], rules, ['QLD', 'NSW']), start = g.kernelJournal(s, registry), entries = [], habits = new g.MindHabits(), past = new g.KernelChronicle(habits), rival = alone ? '' : 'Rival', level = ['easy', 'medium', 'hard', 'expert'][n % 4];
-  const foresee = (state, style) => g.mindForecast(state, level, habits, style);
+  const foresee = (state, style, anew) => g.mindForecast(state, level, habits, style, anew);
   const scene = (extra = {}) => ({ s, past: past.follow({ ...start, entries: [...entries] }), ui: { ...DESK, region: 'QLD', layer: LAYERS[n % 3] }, stake: [null, 200, 500][n % 3], rival, wait: '', status: '', heading: alone ? [] : g.atlasHeading(s), that: null, ahead: foresee(s), foresee, ...extra });
   const steps = g.atlasPlanView(scene()).steps.length;
   while (!s.over) {

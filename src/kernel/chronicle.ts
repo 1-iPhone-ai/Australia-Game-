@@ -18,6 +18,8 @@ export class KernelChronicle {
   /** Both sides' value on the match goal: at the start, then at the end of every day played. */
   readonly values: Array<readonly [number, number]> = [];
   readonly moves: KernelPast[] = [];
+  /** Both sides' cash on the first morning. */
+  readonly cash: [number, number] = [0, 0];
   /** Per side, on the match goal: what its attempts were worth when they were made, and what the dice added to that. */
   readonly tried: [number, number] = [0, 0];
   readonly luck: [number, number] = [0, 0];
@@ -48,7 +50,7 @@ export class KernelChronicle {
     this.values.length = 0; this.moves.length = 0;
     this.tried[0] = this.tried[1] = this.luck[0] = this.luck[1] = 0;
     this.agrees = true;
-    if (replayer) this.values.push(kernelStanding(replayer.state));
+    if (replayer) { this.values.push(kernelStanding(replayer.state)); this.cash[0] = replayer.state.sides[0].cash; this.cash[1] = replayer.state.sides[1].cash; }
     this.reader?.start(replayer ? replayer.state : null);
   }
 

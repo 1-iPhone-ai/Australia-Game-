@@ -24,7 +24,7 @@ export const ATLAS_CSS = `
 .atlas-map svg{display:block;width:100%;height:100%;overflow:visible}
 .atlas-map text{font-family:${ATLAS_FONT};font-weight:800}
 .atlas-place{cursor:pointer;outline:none}
-.atlas-place:focus-visible{outline:none;box-shadow:none}
+.atlas-frame .atlas-map .atlas-place:focus-visible{outline:none!important;box-shadow:none!important}
 .atlas-fill{transition:fill .45s ease}
 .atlas-visitor{transition:transform .7s cubic-bezier(.3,.1,.2,1)}
 
@@ -106,7 +106,15 @@ export const ATLAS_CSS = `
 .atlas-questions{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
 .atlas-questions button{border:0;background:var(--atlas-chip);border-radius:22px;min-height:44px;padding:4px 14px;font-size:var(--atlas-t-line);font-weight:600;text-align:left}
 .atlas-questions [aria-pressed=true]{background:var(--atlas-ink);color:var(--atlas-on-dark)}
-.atlas-answer{margin-top:14px}
+.atlas-ask{display:flex;gap:6px;margin-top:10px}
+.atlas-ask input{flex:1;min-width:0;min-height:44px;border:1.5px solid var(--atlas-axis);border-radius:22px;padding:0 14px;background:var(--atlas-surface);color:inherit;font:inherit;font-size:var(--atlas-t-body)}
+.atlas-ask input::placeholder{color:var(--atlas-ink-soft);opacity:1}
+.atlas-ask button{border:0;border-radius:22px;background:var(--atlas-ink);color:var(--atlas-on-dark);font-weight:700;min-height:44px;padding:0 18px;font-size:var(--atlas-t-line)}
+.atlas-answer{margin-top:14px;scroll-margin-block:12px}
+.atlas-frame .atlas-sheet .atlas-answer:focus-visible{outline:none!important;box-shadow:none!important}
+.atlas-answer .atlas-asked{color:inherit;font-weight:600;margin:0 0 4px}
+.atlas-answer .atlas-asked::before{content:'“'}
+.atlas-answer .atlas-asked::after{content:'”'}
 .atlas-answer h4{margin-bottom:8px}
 .atlas-answer p{font-size:var(--atlas-t-small);color:var(--atlas-ink-soft);margin-top:8px}
 .atlas-answer .atlas-moves{margin-top:12px;justify-items:start}
@@ -204,7 +212,7 @@ export const ATLAS_CSS = `
 }
 @container atlas (max-width:459px){.atlas-summary[data-tight=true] .atlas-outlook{display:block;text-align:right}.atlas-summary[data-tight=true] .atlas-outlook .atlas-track{display:none}}
 @container atlas (max-width:374px){.atlas-summary{gap:6px;padding-inline:10px}.atlas-score{column-gap:6px}.atlas-outlook{display:block;text-align:right}.atlas-outlook .atlas-track{display:none}.atlas-segments button{padding-inline:9px}.atlas-dock{padding-inline:10px;gap:8px}.atlas-pips{gap:3px}.atlas-pips i{width:11px;height:11px}.atlas-strip{justify-content:flex-start;padding-right:50px}.atlas-dock[data-days=true] button{padding-inline:2px;white-space:nowrap}}
-@container atlas (max-width:979px){.atlas-sheet :is(button,summary){scroll-margin-block:16px 104px}}
+@container atlas (max-width:979px){.atlas-sheet :is(button,summary,.atlas-answer){scroll-margin-block:16px 104px}}
 @media (max-height:520px){@container atlas (min-width:600px) and (max-width:979px){
 .atlas{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,39%,340px);grid-template-rows:auto auto minmax(0,1fr) auto;height:var(--atlas-height,100dvh);overflow:clip}
 .atlas-summary{grid-area:1/1;gap:8px;padding-block:6px}
@@ -221,7 +229,7 @@ export const ATLAS_CSS = `
 .atlas-pips i{width:11px;height:11px}
 .atlas-go span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .atlas-brief{position:absolute;left:8px;bottom:8px;width:min(340px,58%);max-height:calc(100% - 16px);overflow:auto;border-radius:14px;box-shadow:0 10px 30px #0006}
-.atlas-sheet :is(button,summary){scroll-margin-block:12px}
+.atlas-sheet :is(button,summary,.atlas-answer){scroll-margin-block:12px}
 }}
 .atlas-frame[data-calm=true] *{transition:none!important;animation:none!important}
 @media (prefers-reduced-motion:reduce){.atlas-frame *{transition:none!important;animation:none!important}}

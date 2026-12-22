@@ -42,6 +42,8 @@ import {
   v111AvoidWords, v111NameList, type V111RegionRisk, v111RegionRiskNumbers, v111RegionRiskText, type V111RivalStakes, v111RuledOut, v111SoonAtRisk,
   v111WorldRegionRisk, v111WorldRegionRisks,
 } from '../data/foundations-v111';
+import { type KernelSource } from '../../kernel/state';
+import { type KernelGlance, kernelTry } from '../play/kernel-reduce';
 // </imports>
 // ============================================================================
 // SECTION 20C: GAME INTELLIGENCE 2.0
@@ -316,6 +318,37 @@ export function simulateGIActionOnClone(
     });
     return out;
   };
+  const outcomeOf = (before: GISimSnapshot, after: GISimSnapshot, beforeInv: Record<string, number>, afterInv: Record<string, number>, lost: GISimSnapshot | null): GISimulationOutcome => {
+    const changes = (a: Record<string, number>, b: Record<string, number>): Record<string, number> => Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map(k => [k, (b[k] || 0) - (a[k] || 0)] as const).filter(([, d]) => d !== 0));
+    const inventoryDelta = changes(beforeInv, afterInv), depositDelta = changes(before.deposits, after.deposits);
+    const branches: GISimulationOutcome['branches'] = lost ? [{ label: 'If it succeeds', cashDelta: after.cash - before.cash }, { label: 'If it fails', cashDelta: lost.cash - before.cash }] : undefined;
+    const noEffect = after.cash === before.cash && after.location === before.location
+      && after.inventoryCount === before.inventoryCount && Object.keys(depositDelta).length === 0
+      && (after.apRemaining === before.apRemaining);
+    return {
+      ok: !noEffect,
+      error: noEffect ? 'The game rules would not carry out this action from the current state.' : undefined,
+      certainty: intent.randomOutcome ? 'uncertain' : (/sell|buy/.test(intent.actionType) ? 'estimated' : 'deterministic'),
+      before,
+      after,
+      cashDelta: after.cash - before.cash,
+      apDelta: before.apRemaining !== null && after.apRemaining !== null ? after.apRemaining - before.apRemaining : null,
+      locationChange: after.location !== before.location ? { from: before.location, to: after.location } : null,
+      inventoryDelta,
+      depositDelta,
+      branches,
+      notes: [],
+      noEffect
+    };
+  };
+  // V11.4: in a match on the shared rulebook the rules themselves answer, on their own small copy; the whole match need not be copied.
+  const live: KernelSource = { gameState: liveState?.gameState, player: liveState?.player, ai: liveState?.aiPlayer, settings: gameSettings }, steps = intent.chain?.length ? intent.chain : [intent];
+  const quick = kernelTry(live, actorId, steps, intent.randomOutcome ? true : null);
+  if (quick) {
+    const seen = (x: KernelGlance): GISimSnapshot => ({ cash: x.cash, apRemaining: Number.isFinite(x.actions) ? x.actions : null, location: x.region, inventoryCount: x.carried, deposits: { ...x.stakes } });
+    const lost = intent.randomOutcome ? kernelTry(live, actorId, steps, false) : null;
+    return outcomeOf(seen(quick.before), seen(quick.after), quick.before.goods, quick.after.goods, lost && seen(lost.after));
+  }
   const before = snap(liveState);
   const beforeInv = countInv(liveState);
   const rngBackup = (() => {
@@ -324,7 +357,6 @@ export function simulateGIActionOnClone(
   const incidentCount = globalRngRegistry.incidentLog.length;
   const certified = globalRngRegistry.isReplayCertified;
   const runOnce = (params?: Record<string, any>): any => {
-    const steps = intent.chain?.length ? intent.chain : [intent];
     let st: any = liveState;
     steps.forEach((step, i) => {
       st = executeCanonicalGameplayActionIntent(i === 0 ? st : { gameState: st.gameState || st, player: st.actorsById?.[actorId] || st.player, actorsById: st.actorsById, aiPlayer: st.aiPlayer, teamsById: st.teamsById }, {
@@ -349,44 +381,7 @@ export function simulateGIActionOnClone(
   };
   try {
     const afterState = runOnce(intent.randomOutcome ? { isWin: true } : undefined);
-    const after = snap(afterState);
-    const afterInv = countInv(afterState);
-    const inventoryDelta: Record<string, number> = {};
-    new Set([...Object.keys(beforeInv), ...Object.keys(afterInv)]).forEach(k => {
-      const d = (afterInv[k] || 0) - (beforeInv[k] || 0);
-      if (d) inventoryDelta[k] = d;
-    });
-    const depositDelta: Record<string, number> = {};
-    new Set([...Object.keys(before.deposits), ...Object.keys(after.deposits)]).forEach(k => {
-      const d = (after.deposits[k] || 0) - (before.deposits[k] || 0);
-      if (d) depositDelta[k] = d;
-    });
-    let branches: GISimulationOutcome['branches'];
-    if (intent.randomOutcome) {
-      const lossState = runOnce({ isWin: false });
-      branches = [
-        { label: 'If it succeeds', cashDelta: after.cash - before.cash },
-        { label: 'If it fails', cashDelta: snap(lossState).cash - before.cash }
-      ];
-    }
-    const noEffect = after.cash === before.cash && after.location === before.location
-      && after.inventoryCount === before.inventoryCount && Object.keys(depositDelta).length === 0
-      && (after.apRemaining === before.apRemaining);
-    return {
-      ok: !noEffect,
-      error: noEffect ? 'The game rules would not carry out this action from the current state.' : undefined,
-      certainty: intent.randomOutcome ? 'uncertain' : (/sell|buy/.test(intent.actionType) ? 'estimated' : 'deterministic'),
-      before,
-      after,
-      cashDelta: after.cash - before.cash,
-      apDelta: before.apRemaining !== null && after.apRemaining !== null ? after.apRemaining - before.apRemaining : null,
-      locationChange: after.location !== before.location ? { from: before.location, to: after.location } : null,
-      inventoryDelta,
-      depositDelta,
-      branches,
-      notes: [],
-      noEffect
-    };
+    return outcomeOf(before, snap(afterState), beforeInv, countInv(afterState), intent.randomOutcome ? snap(runOnce({ isWin: false })) : null);
   } catch (err) {
     return {
       ok: false,

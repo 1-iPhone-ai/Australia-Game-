@@ -91,13 +91,36 @@ function AtlasFacts({ rows, onPlay }: { rows: readonly AtlasRow[]; onPlay: (key:
   return <ul className="atlas-facts">{rows.map(row => <li key={row.key}><span><b>{row.label}</b></span>{row.text && <span className="atlas-soft"><small>{row.text}</small></span>}{row.move && <button type="button" disabled={!!row.move.blocked} title={row.move.blocked} aria-label={row.move.spoken ?? `${row.move.title}: ${row.label}`} data-move={row.move.key} onClick={() => onPlay(row.move!.key)}>{row.move.title}</button>}</li>)}</ul>;
 }
 
+/** The field for questions of one's own. A question then stands above its answer, so the field is empty again at once. */
+function AtlasAskField({ hint, onAsk }: { hint: string; onAsk: (text: string) => void }) {
+  const field = useRef<HTMLInputElement>(null);
+  const send = (event: React.FormEvent): void => { event.preventDefault(); const text = field.current!.value.trim(); if (text === '') { field.current!.focus(); return; } field.current!.value = ''; onAsk(text); };
+  return <form className="atlas-ask" onSubmit={send}><input ref={field} type="text" aria-label={hint} placeholder={hint} maxLength={200} autoComplete="off" enterKeyHint="send" /><button type="submit">Ask</button></form>;
+}
+
 function AtlasAdviserSheet({ adviser, question, on }: { adviser: AtlasAdviser; question: string | null; on: AtlasCommands }) {
+  const { answer, ask } = adviser, place = useRef<HTMLDivElement>(null), fresh = useRef<'typed' | 'pressed' | null>(null);
+  const own = (text: string): void => { fresh.current = 'typed'; on.askOwn?.(text); };
+  // An answer comes into sight, as much of it as fits. On a touch screen the keyboard makes room for it; a pressed follow-up is gone, so the answer takes the focus.
+  useEffect(() => {
+    const box = place.current;
+    const how = fresh.current;
+    if (!how || !box) return;
+    fresh.current = null;
+    if (how === 'typed' && (document.activeElement === null || document.activeElement === document.body || window.matchMedia?.('(pointer: coarse)').matches)) box.focus({ preventScroll: true });
+    if (answer) box.scrollIntoView?.({ block: 'nearest' });
+  }, [answer]);
   return <div className="atlas-pad">
     <h3>{adviser.title}</h3>
     <p className="atlas-reason">{adviser.reason}</p>
     {adviser.move && <div className="atlas-choice"><AtlasButton move={adviser.move} style="main" onPlay={on.play} />{adviser.others?.map(move => <AtlasButton key={move.key} move={move} style="plain" onPlay={on.play} />)}</div>}
-    <div className="atlas-questions" role="group" aria-label="Ask the adviser">{adviser.questions.map(q => <button type="button" key={q.key} aria-pressed={question === q.key} onClick={() => on.ask(question === q.key ? null : q.key)}>{q.label}</button>)}</div>
-    <div className="atlas-answer" aria-live="polite">{adviser.answer && <><h4>{adviser.answer.title}</h4><AtlasBlocks blocks={adviser.answer.blocks} on={on} /></>}</div>
+    <div className="atlas-questions" role="group" aria-label="Ask the adviser">{adviser.questions.map(q => <button type="button" key={q.key} aria-pressed={question === q.key} onClick={() => { fresh.current = 'pressed'; on.ask(question === q.key ? null : q.key); }}>{q.label}</button>)}</div>
+    {ask && on.askOwn && <AtlasAskField hint={ask} onAsk={own} />}
+    <div className="atlas-answer" aria-live="polite" ref={place} tabIndex={-1}>{answer && <>
+      {answer.asked && <p className="atlas-asked">{answer.asked}</p>}
+      <h4>{answer.title}</h4><AtlasBlocks blocks={answer.blocks} on={on} />
+      {answer.next && answer.next.length > 0 && <div className="atlas-questions" role="group" aria-label="Ask next">{answer.next.map(text => <button type="button" key={text} onClick={() => own(text)}>{text}</button>)}</div>}
+    </>}</div>
   </div>;
 }
 

@@ -107,7 +107,8 @@ export type AtlasBlock =
   | { readonly kind: 'moves'; readonly rows: readonly (AtlasMove & { readonly style?: 'main' | 'plain' })[] };
 export interface AtlasPlanRow { readonly label: string; readonly text: string; readonly low: number; readonly mid: number; readonly high: number; readonly note: string; readonly move?: AtlasMove }
 
-export interface AtlasAnswer { readonly title: string; readonly blocks: readonly AtlasBlock[] }
+/** `asked` = the question in the reader's own words, `next` = questions that can follow it. The answers behind the buttons have neither. */
+export interface AtlasAnswer { readonly title: string; readonly blocks: readonly AtlasBlock[]; readonly asked?: string; readonly next?: readonly string[] }
 export interface AtlasAdviser {
   readonly title: string;
   readonly reason: string;
@@ -115,6 +116,8 @@ export interface AtlasAdviser {
   /** Other ways to go on, after the match: the full results, the main menu. */
   readonly others?: readonly AtlasMove[];
   readonly questions: readonly { readonly key: string; readonly label: string }[];
+  /** The hint in the field for questions of one's own. Without it there is no field. */
+  readonly ask?: string;
   readonly answer: AtlasAnswer | null;
 }
 
@@ -185,6 +188,8 @@ export interface AtlasCommands {
   readonly openTab: (tab: AtlasTab) => void;
   readonly showLayer: (layer: AtlasLayer) => void;
   readonly ask: (question: string | null) => void;
+  /** A question in the reader's own words. */
+  readonly askOwn?: (text: string) => void;
   readonly choose: (key: string, value: string) => void;
   readonly closeBriefing: () => void;
   readonly closeReveal: () => void;

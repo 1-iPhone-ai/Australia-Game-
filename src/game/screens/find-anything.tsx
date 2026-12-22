@@ -1337,7 +1337,7 @@ export interface V110FindAnythingProps {
   /** A decision is waiting (a confirmation, Leave match?): Ctrl/⌘+K does not open over it. */
   blocked: boolean;
 }
-export interface V110FindAnythingHandle { on: boolean; open: () => void; node: React.ReactElement | null }
+export interface V110FindAnythingHandle { on: boolean; open: (words?: unknown) => void; node: React.ReactElement | null }
 
 export function v110AfterPaint(fn: () => void): void {
   try {
@@ -1378,11 +1378,13 @@ export function useV110FindAnything(props: V110FindAnythingProps): V110FindAnyth
     if (next) { setQuery(''); setActiveIndex(0); }
     latest.current.router.updateUiState({ showFindAnything: next });
   }, []);
-  const openFinder = useCallback(() => {
+  /** `words` = what to look for already, when somebody typed it elsewhere. */
+  const openFinder = useCallback((words?: unknown) => {
     const p = latest.current;
     if (!v110FindAnythingOn(p.settings)) return;
     if (p.blocked) { p.router.notify('Answer the open question first, then press Ctrl/⌘+K again.'); return; }
     setOpen(true);
+    if (typeof words === 'string') setQuery(words);
   }, [setOpen]);
 
   useEffect(() => {

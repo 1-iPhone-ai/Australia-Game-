@@ -173,11 +173,11 @@ function mindContest(s: KernelState, habits: MindHabits | null, today: MindToday
   });
 }
 
-/** What this match is heading for. `style` = how the player goes on from here, for comparing plans; without it as the adviser would. */
-export function mindForecast(s: KernelState, level: MindLevel, habits: MindHabits | null = null, style: MindStyle = MIND_STEADY): MindForecast {
+/** What this match is heading for. `style` = how the player goes on from here, for comparing plans; without it as the adviser would. `anew` = the days after today are worked out from this very position instead of this morning's. */
+export function mindForecast(s: KernelState, level: MindLevel, habits: MindHabits | null = null, style: MindStyle = MIND_STEADY, anew = false): MindForecast {
   const { goal, duel, contest } = s.rules, now: readonly [number, number] = [kernelGoalValue(s, 0, goal), kernelGoalValue(s, 1, goal)];
   if (s.over) return { chance: duel ? (s.over.winner === 0 ? 1 : 0) : null, now, end: now, sides: [], ahead: [] };
-  const today = mindToday(kernelCopy(s), style, mindFoe(s)), later = habits?.later(s, style) ?? mindLater(today.evening, style, mindFoe(s));
+  const today = mindToday(kernelCopy(s), style, mindFoe(s)), later = (anew ? null : habits?.later(s, style)) ?? mindLater(today.evening, style, mindFoe(s));
   const days = goal === 'regions' && !contest ? mindContest(s, habits, today, later) : mindRace(s, level, habits, today, later), last = days[days.length - 1], lead = ({ side }: MindEvening): number => side[0] - (duel ? side[1] : 0);
   return {
     chance: duel ? mindNormal(lead(last) / Math.max(1e-6, last.wide)) : null, now, end: last.side, sides: days.map(day => day.side),

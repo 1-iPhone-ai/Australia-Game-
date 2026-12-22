@@ -100,3 +100,30 @@ test('"what if" says what then happens, and neither the match nor its dice notic
   }
   t.diagnostic(`${tried} simulated moves: ${Object.entries(kinds).map(([kind, count]) => `${kind} ${count}`).join(', ')}`);
 });
+
+test('the quick answer to "what if" is the one the older engine gives', t => {
+  const told = { same: 0, refused: 0, chains: 0 }, tally = list => { const count = {}; for (const name of list) count[name] = (count[name] ?? 0) + 1; return Object.fromEntries(Object.entries(count).filter(([name]) => name in T.goodOf).sort()); };
+  for (let n = 0; n < 40; n++) {
+    const rnd = generator(7000 + n), bag = Object.values(T.goods).slice(0, 5).flatMap(good => Array(Math.floor(rnd() * 3)).fill(good)), at = T.regions[Math.floor(rnd() * 8)];
+    const gameState = match({ day: 2 + Math.floor(rnd() * 26), weather: T.weathers[Math.floor(rnd() * T.weathers.length)], season: 'Summer', resourcePrices: { ...g.BASE_RESOURCE_PRICES }, regionDeposits: { QLD: { player: 400 }, VIC: { ai: 300 } } });
+    const you = person(CHARACTERS[n % 4], { money: Math.floor(rnd() * 4000) + 100, currentRegion: at, inventory: bag, actionsUsedThisTurn: Math.floor(rnd() * 3) }), foe = { ...person('Tourist', { money: 2000 }), id: 'ai' };
+    const live = g.canonicalStateFromLiveRuntime({ gameState, player: you, aiPlayer: foe, gameSettings: settings, actorsById: { player: you, ai: foe }, teamsById: {} }), untouched = JSON.stringify([gameState, you, foe]);
+    const site = T.sitesIn[T.regionOf[at]].map(i => T.sites[i].name)[Math.floor(rnd() * 3)];
+    const intents = [
+      { actionType: 'work' }, { actionType: 'travel', parameters: { destination: 'NSW' }, costEstimate: 200 }, { actionType: 'travel', targetId: 'WA' }, { actionType: 'region_deposit', parameters: { region: at, amount: 300 } }, { actionType: 'emergency_loan' },
+      ...[...new Set(bag)].map(good => ({ actionType: 'sell', parameters: { resource: good, quantity: 1 } })), { actionType: 'challenge', parameters: { challengeName: site, wager: 100 }, randomOutcome: true }, { actionType: 'challenge', parameters: { challengeName: site, wager: 100 } },
+      { actionType: 'work', chain: [{ actionType: 'work' }, { actionType: 'travel', targetId: 'SA' }] }
+    ];
+    for (const intent of intents) for (const decided of intent.randomOutcome ? [true, false] : [null]) {
+      const steps = intent.chain ?? [intent], quick = g.kernelTry({ gameState, player: you, ai: foe, settings }, 'player', steps, decided).after; let slow = live;
+      for (const step of steps) slow = g.executeCanonicalGameplayActionIntent(slow, { ...step, actorId: 'player', parameters: { ...step.parameters, ...(decided === null ? {} : { isWin: decided }) } });
+      const purse = slow.actorsById.player, stakes = Object.fromEntries(Object.entries(slow.gameState.regionDeposits).map(([code, both]) => [code, both.player ?? 0]).filter(([, x]) => x).sort());
+      assert.deepEqual([quick.cash, quick.region, quick.carried, quick.actions, quick.goods, Object.fromEntries(Object.entries(quick.stakes).sort())], [purse.money, purse.currentRegion, purse.inventory.length, g.getRemainingActionPoints(purse, settings), tally(purse.inventory), stakes], JSON.stringify(intent));
+      const said = g.simulateGIActionOnClone(live, 'player', intent, settings), changed = JSON.stringify(quick) !== JSON.stringify(g.kernelTry({ gameState, player: you, ai: foe, settings }, 'player', [], null).before);
+      assert.equal(said.ok, decided === false ? said.ok : changed, 'a move that is refused is told as refused'); if (decided !== false) assert.equal(said.after.cash, quick.cash);
+      told[said.ok ? 'same' : 'refused']++; if (intent.chain) told.chains++;
+    }
+    assert.equal(JSON.stringify([gameState, you, foe]), untouched, 'nothing of the match is touched');
+  }
+  t.diagnostic(`${told.same} moves told alike, ${told.refused} refused alike, ${told.chains} of them two moves in a row`);
+});
