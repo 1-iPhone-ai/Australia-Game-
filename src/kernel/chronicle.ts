@@ -27,6 +27,9 @@ export class KernelChronicle {
   readonly cash: [number, number] = [0, 0];
   /** The match as it was then. */
   first: KernelState | null = null;
+  /** The match as it stood last evening, before the night changed the weather and the prices. Null on the first day. */
+  evening: KernelState | null = null;
+  private dusk: KernelState | null = null;
   /** Per side, on the match goal: what its attempts were worth when they were made, and what the dice added to that. */
   readonly tried: [number, number] = [0, 0];
   readonly luck: [number, number] = [0, 0];
@@ -58,6 +61,7 @@ export class KernelChronicle {
     this.tried[0] = this.tried[1] = this.luck[0] = this.luck[1] = 0;
     this.agrees = true;
     this.first = replayer ? kernelCopy(replayer.state) : null;
+    this.evening = this.dusk = null;
     if (replayer) { this.values.push(kernelStanding(replayer.state)); this.cash[0] = replayer.state.sides[0].cash; this.cash[1] = replayer.state.sides[1].cash; }
     this.reader?.start(replayer ? replayer.state : null);
   }
@@ -65,6 +69,7 @@ export class KernelChronicle {
   private note(step: KernelStep): void {
     const { state: s, outcome: out, night, entry } = step;
     let luck = 0;
+    if (entry[0] === 'e') this.dusk = kernelCopy(s);
     if (entry[0] === 'e' && entry[1] === 0 && s.rules.limited) { const left = kernelActionsLeft(s, 0); if (left >= 1) this.unused.push({ day: s.day, actions: Math.floor(left) }); }
     if (out?.ok) {
       this.moves.push({ day: s.day, out });
@@ -75,7 +80,7 @@ export class KernelChronicle {
         this.luck[out.seat] += luck;
       }
     }
-    if (night) { this.nights.push(night); this.values.push(kernelStanding(s)); if (step.agrees === false) this.agrees = false; }
+    if (night) { this.evening = this.dusk; this.nights.push(night); this.values.push(kernelStanding(s)); if (step.agrees === false) this.agrees = false; }
     this.reader?.read(step, luck);
   }
 }

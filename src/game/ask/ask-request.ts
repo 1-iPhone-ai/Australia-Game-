@@ -6,10 +6,10 @@ import { askFrame, askHeard, askKnown, askRank } from './ask-reader';
 // ============================================================================
 // ASK: WHICH REQUEST IS IT, AND WITH WHICH DETAILS?
 // ============================================================================
-// Every question becomes one of the 134 topics of ask-cards.ts with its details: which region, how much, how many days,
+// Every question becomes one of the topics of ask-cards.ts with its details: which region, how much, how many days,
 // which of two moves. "Why?", "do that", "the second one" and "what about Perth?" point back to the answer before. When
-// a question could mean several things, the likeliest is answered and the others are offered as questions to press; when
-// nothing fits well enough, the game says so and offers the three closest instead of guessing.
+// a question could mean several things, the likeliest is answered and the others get one sentence each; when nothing
+// fits well enough, the game says so and offers the three closest instead of guessing.
 // ============================================================================
 
 export type AskKind =
@@ -25,7 +25,7 @@ export interface AskRequest {
   readonly site: number | null;
   readonly amount: AskText['amount'];
   readonly days: number | null;
-  /** The sides of a comparison. */
+  /** The sides of a comparison, or the steps of a plan. */
   readonly options: readonly AskRequest[];
   /** The request this one points back to. */
   readonly of: AskRequest | null;
@@ -33,6 +33,7 @@ export interface AskRequest {
   readonly words: string;
   /** Everything of a kind that was named, and the other numbers: "day 9", "60%", "two times". */
   readonly regions: readonly number[];
+  readonly goods: readonly number[];
   readonly sites: readonly number[];
   readonly amounts: readonly number[];
   readonly day: number | null;
@@ -44,8 +45,6 @@ export interface AskRequest {
   readonly scope?: 'here' | 'near' | 'map';
   /** What else it may mean, the likeliest first: topics of ask-cards.ts. */
   readonly maybe?: readonly string[];
-  /** The answer may well miss the point, so it says where to go on. */
-  readonly doubtful?: boolean;
 }
 type AskMake = (kind: AskKind, about?: string, more?: Partial<AskRequest>) => AskRequest;
 
@@ -61,11 +60,20 @@ export const askIsQuestion = (text: string): boolean => /\?\s*$/.test(text) || (
 
 /** Turns a question into a request. `last` = the request before it, for "why?" and "the second one". */
 export function askUnderstand(question: string, names: AskNames, last: AskRequest | null = null): AskRequest {
-  const q = askRead(question, names), { text, regions, goods, sites, amount, days, amounts, day, percent, count } = q, rival = names.rival.length === 1 ? ASK_WHO[names.rival[0]] ?? null : null, who = q.who.find(name => name !== names.own) ?? (q.rival && q.who.length === 0 ? rival : null), root = last && ['because', 'pick', 'others'].includes(last.kind) && last.of ? last.of : last; // "why?" after "why?" still means the answer that started it
+  const q = askRead(question, names), { text, regions, goods, sites, amount, days, amounts, day, percent, count } = q, rival = names.rival.length === 1 ? ASK_WHO[names.rival[0]] ?? null : null, who = q.who.find(name => name !== names.own) ?? (q.rival && q.who.length === 0 ? rival : null), root = last && (['because', 'pick', 'others'].includes(last.kind) || askSaidAgain(last)) && last.of ? last.of : last; // "why?" after "why?" still means the answer that started it
   const before = root && root.kind !== 'unknown' && root.kind !== 'chat' ? { ...root, of: null, maybe: [] } : null;
-  const make: AskMake = (kind, about = '', more = {}) => ({ kind, about, region: regions[0] ?? null, good: goods[0] ?? null, site: sites[0] ?? null, amount, days, options: [], of: null, words: text.trim(), regions, sites, amounts, day, percent, count, who, ...more });
-  return q.words.length === 0 ? make('unknown') : (before && askPointsBack(q, before, make)) ?? askMeant(q, before, make, names);
+  const make: AskMake = (kind, about = '', more = {}) => ({ kind, about, region: regions[0] ?? null, good: goods[0] ?? null, site: sites[0] ?? null, amount, days, options: [], of: null, words: text.trim(), regions, goods, sites, amounts, day, percent, count, who, ...more });
+  if (q.words.length === 0) return make('unknown');
+  // The plan that the answer before asked for.
+  if (before?.kind === 'compare' && before.about === 'own' && before.options.length === 0) { const steps = askStepsIn(question, names, make); if (steps.length > (askIsQuestion(question) ? 1 : 0)) return make('compare', 'own', { options: steps }); }
+  const meant = (before && askPointsBack(q, before, make)) ?? askMeant(q, before, make, names);
+  if (meant.kind === 'chat' && meant.about === 'again') return { ...meant, of: !last || last.kind === 'unknown' || last.kind === 'chat' && !askSaidAgain(last) ? make('move') : { ...(last.of && (last.kind === 'pick' || askSaidAgain(last)) ? last.of : last), maybe: [] } };
+  if (meant.kind === 'compare' && meant.about === 'own') return { ...meant, options: askStepsIn(question, names, make) };
+  // Several different steps are a plan, ordered or asked: "sell everything, then go to Perth", "should I sell and go to Perth?".
+  const steps = askStepsIn(question, names, make, true);
+  return new Set(steps.map(step => step.about)).size > 1 && !/ (or|versus|vs|than|instead|rather|which) /.test(text) && (meant.kind === 'do' || (meant.about !== 'trade' && steps.length === askParts(question).length)) ? { ...meant, kind: 'compare', about: 'own', options: steps } : meant;
 }
+const askSaidAgain = (r: AskRequest): boolean => r.kind === 'chat' && r.about === 'again';
 
 /** "Do that", "the second one", "why?", "which is safest?", "and Perth?": only the answer before says what is meant. */
 function askPointsBack(q: AskText, before: AskRequest, make: AskMake): AskRequest | null {
@@ -94,7 +102,7 @@ function askMeant(q: AskText, before: AskRequest | null, make: AskMake, names: A
   // Words that no example holds are a sign that the question is about something else.
   const { words, of } = askHeard(askKnown(), askFrame(q.frames)), its = q.its !== null && topicOf(best!.topic).startsWith('rival/'), others = ranked.filter(({ topic }) => !/^(chat|pick)/.test(topicOf(topic)) && !(its && /^explain\/(character|ability)/.test(topicOf(topic)))), maybe = (from: number, least: number, most: number): string[] => others.filter(({ topic, share }) => topic !== ranked[from - 1]?.topic && share >= least).slice(0, most).map(({ topic }) => topicOf(topic));
   if (best!.share < 0.25 + 1.5 * (of - words) / Math.max(3, of)) return make('unknown', '', { maybe: words === 0 ? [] : maybe(0, 0.02, 3) });
-  const [kind, about = ''] = topicOf(best!.topic).split('/') as [AskKind, string?], more: { -readonly [K in keyof AskRequest]?: AskRequest[K] } = best!.share < 0.75 ? { maybe: maybe(1, 0.1, 2), doubtful: best!.share < 0.5 } : {};
+  const [kind, about = ''] = topicOf(best!.topic).split('/') as [AskKind, string?], more: { -readonly [K in keyof AskRequest]?: AskRequest[K] } = best!.share < 0.85 ? { maybe: maybe(1, 0.05, 2) } : {};
   // "How much is it to take it over?" speaks of the region of the answer before.
   if (before && named === 0 && / (it|there|that|this|them) /.test(q.text) && ['region', 'site', 'goods', 'whatif', 'do'].includes(kind)) Object.assign(more, { region: before.region, good: before.good, site: before.site });
   if (kind === 'pick') return askPicked(q, before ?? make('move'), make);
@@ -116,13 +124,29 @@ function askSides(q: AskText, make: AskMake, names: AskNames): AskRequest[] {
   return named.length >= 2 ? named.slice(0, 3) : found;
 }
 
+/** How an order begins. "No good sites left, so send me to work" is one order with its reason, not two. */
+const ASK_ORDER = /^ (please |ok |okay |so |now |first |just |lets |let us |can you |could you |i (want|would like|have) to |i will |ill |id like to |to |(what |how about )?if (i|we) |(should|shall|can|could|may) (i|we) )*(sell|dump|offload|flog|buy|go|fly|travel|drive|head|move|take|get|book|bring|send|try|do|play|surf|visit|tour|hike|swim|dive|spot|feed|explore|work|borrow|repay|pay|stake|put|invest|hold|claim|end|finish|use) /;
+const askParts = (question: string): string[] => question.split(/[,;.:!?\n]+|\b(?:and then|after that|afterwards|then|next|finally|and)\b/i).filter(part => part.trim() !== '');
+/** The steps of a plan, in their order: "sell everything, go to Victoria, then try the museum". What somebody wants to avoid is no step, and "go on" is no trip. */
+function askStepsIn(question: string, names: AskNames, make: AskMake, ordered = false): AskRequest[] {
+  const steps: AskRequest[] = [];
+  for (const text of askParts(question).slice(0, 12)) {
+    const part = askRead(text, names), own: Partial<AskRequest> = { region: part.regions[0] ?? null, good: part.goods[0] ?? null, site: part.sites[0] ?? null, amount: part.amount, count: part.count, words: part.text.trim(), maybe: [] }, last = steps[steps.length - 1];
+    if (/ (avoid|avoiding|not|never|without|dont|instead|cannot) /.test(part.text) || (/ (skip|skipping) /.test(part.text) && part.regions.length + part.sites.length > 0)) continue;
+    const step = / (buy|buying|purchase|get|getting) /.test(part.text) && part.goods.length > 0 ? { ...make('whatif', 'buy'), ...own } : askMoveIn(part, (kind, about, more) => ({ ...make(kind, about, more), ...own, ...more })) ?? (last?.about === 'sell' && part.goods.length > 0 ? { ...last, ...own } : null); // "sell the coral and the gold"
+    if (!step || (step.about === 'travel' && step.region === null && !/ (travel|travelling|traveling|leave|leaving|fly|flying|drive|trip|move on|moving on) /.test(part.text)) || (ordered && !ASK_ORDER.test(part.text))) continue;
+    if (steps.length < 6) steps.push(step);
+  }
+  return steps;
+}
+
 /** The move somebody names on one side of a comparison, or null when there is none. */
 function askMoveIn(q: AskText, make: AskMake): AskRequest | null {
   const says = (pattern: RegExp): boolean => pattern.test(q.text);
-  if (says(/ (nothing|end (the |my )?(day|turn)|wait|waiting|pass|skip|rest|sleep) /)) return make('whatif', 'nothing');
-  if (says(/ (sell|selling|sold|offload|dump) /)) return make('whatif', 'sell');
+  if (says(/ (nothing|end (the |my )?(day|turn)|wait|waiting|pass|skip|sleep) /) || (says(/ rest /) && !says(/ the rest /))) return make('whatif', 'nothing');
+  if (says(/ (sell|selling|sold|offload|offloading|dump|dumping|flog|flogging|unload|unloading|get rid of|getting rid of) /)) return make('whatif', 'sell');
   if (says(/ (borrow|borrowing|loan) /) && !says(/ (repay|pay|paying|repaying) /)) return make('whatif', 'borrow');
-  if (says(/ (repay|repaying|pay off|pay back|clear) /)) return make('whatif', 'repay');
+  if (says(/ (repay|repaying|(pay|paying)( it| them| the loan| my loan)? (off|back)|clear) /)) return make('whatif', 'repay');
   if (says(/ (another|extra|more|additional) (action|move|turn) /)) return make('whatif', 'extra');
   if (says(/ (invest|put|stake|deposit|spend|take|hold|holding|claim|own|owning) /) && q.sites.length === 0 && (q.regions.length > 0 || says(/ (region|state|territory) /))) return make('whatif', 'stake');
   if (q.sites.length > 0 || says(/ (challenge|challenges|site|sites|risk|gamble|bet|attraction|attractions) /)) return make('whatif', 'try');

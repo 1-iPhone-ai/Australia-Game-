@@ -66,6 +66,14 @@ test('a word that is spelled right is never turned into another one', () => {
   for (const q of ['will i win', 'what is left to do', 'who is playing', 'what happens then', 'is it worth it']) { const r = read(q); assert.deepEqual([r.region, r.good, r.site], [null, null, null], q); }
 });
 
+test('several steps are a plan, a single order is not', () => {
+  const steps = text => { const r = read(text); return r.kind === 'compare' && r.about === 'own' ? r.options.map(o => o.about).join(' > ') : kind(r); };
+  for (const [text, want] of Object.entries({
+    'sell everything, then go to perth': 'sell > travel', 'fly to Perth and try the whale sharks': 'travel > try', 'should i sell everything and go to perth?': 'sell > travel', 'my plan: borrow 500, stake it on queensland, then work': 'borrow > stake > work', 'go to Hobart, then end the day': 'travel > nothing', 'buy wool, fly to Sydney and sell it': 'goods/trade',
+    'go ahead and borrow': 'do/borrow', 'no good sites left, so send me off to earn some wages': 'do/work', 'that seafood has to go, sell it before it stinks': 'do/sell', "i'll take the shark dive, go.": 'do/try', 'if i buy wool here and sell it in perth do i profit after the flight': 'goods/trade'
+  })) assert.equal(steps(text), want, text);
+});
+
 // ---- Answers ---------------------------------------------------------------------------------------------------------
 
 const SCENES = [];
@@ -160,6 +168,33 @@ test('what a region pays extra is what the market really pays there', () => {
     const words = g.askExtraPay(scene.s, r), more = T.goods.slice(0, T.priced).map((name, i) => ({ name, extra: T.demand[r][i] - 1 })).filter(x => x.extra > 0.001); // the others are only found on offshore territories
     assert.equal(words === '', more.length === 0, `${T.regions[r]}: ${words}`); for (const { name, extra } of more) { assert.ok(words.includes(name), `${T.regions[r]}: ${name} is missing in "${words}"`); assert.ok(words.includes(`${Math.round(extra * 100)}%`), `${T.regions[r]}: ${words}`); }
     for (const name of T.goods.slice(0, T.priced)) if (!more.some(x => x.name === name)) assert.ok(!words.includes(name), `${T.regions[r]} pays nothing extra for ${name}: "${words}"`);
+  }
+});
+
+test('every site and every region of the map has its story', () => {
+  const scene = SCENES.find(x => !x.s.over && !x.wait), sites = T.sites.map(site => site.name), regions = g.ATLAS_REGION_IDS;
+  assert.deepEqual(Object.keys(g.ASK_SITE_STORIES).sort(), [...sites].sort()); assert.deepEqual(Object.keys(g.ASK_REGION_STORIES).sort(), [...regions].sort());
+  for (const place of [...sites, ...regions.map(id => g.ATLAS_REGION_NAMES[id].replace(' (ACT)', ''))]) {
+    const { r, said } = ask(scene, `what is ${place} in real life`), { name, text } = g.ASK_SITE_STORIES[place] ?? g.ASK_REGION_STORIES[regions.find(id => g.ATLAS_REGION_NAMES[id].startsWith(place))];
+    assert.equal(kind(r), 'site/story', place); assert.ok(said.title.includes(name) && texts(said).includes(text), `${place}: ${said.title}`);
+  }
+});
+
+test('why the odds changed overnight: the parts that differ add up to the difference', () => {
+  let compared = 0;
+  for (const { s, past } of SCENES.filter(x => !x.s.over && x.past.evening)) for (let site = 0; site < T.sites.length; site++) {
+    const is = g.askOddsList(s, site), was = g.askOddsList(past.evening, site), of = list => g.atlasSum(list.map(([, n]) => n)); compared++;
+    assert.equal(is.length, was.length, 'always the same parts in the same order'); assert.ok(Math.abs(of(is) - g.kernelChance(s, 0, site)) < 1e-9 && Math.abs(of(was) - g.kernelChance(past.evening, 0, site)) < 1e-9, T.sites[site].name);
+  }
+  assert.ok(compared > 500, `${compared}`);
+});
+
+test('the evening that is kept is the match before the night changed it', () => {
+  for (const { s, past } of SCENES.filter(x => !x.s.over)) {
+    if (s.day === 1) { assert.equal(past.evening, null); continue; }
+    assert.equal(past.evening.day, s.day - 1); const [mine, its] = past.values[past.values.length - 1], night = past.nights[past.nights.length - 1]; assert.equal(night.day, s.day);
+    for (const seat of [0, 1]) assert.ok(Math.abs(past.evening.sides[seat].cash + night.sides[seat].cash - s.sides[seat].cash - g.atlasSum(past.moves.filter(m => m.day === s.day && m.out.seat === seat).map(m => -m.out.cash))) < 0.01, `day ${s.day}, seat ${seat}: cash of the evening plus the night plus today`);
+    assert.ok(Number.isFinite(mine) && Number.isFinite(its));
   }
 });
 

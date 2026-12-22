@@ -1,4 +1,4 @@
-// How a typed question finds its topic: the reader counts the words of 7,000 example sentences (tools/ask/). The file
+// How a typed question finds its topic: the reader counts the words of 9,700 example sentences (tools/ask/). The file
 // with the examples is the one its sources give, every question the game itself offers is read as its own topic whoever
 // the rival is, what people asked before stays understood, and a question about anything else gets no invented answer.
 import { test } from 'node:test';
@@ -17,7 +17,7 @@ const plain = (question, rival) => question.replace('{rival}', rival).replace(/\
 test('the examples in the game are the ones their sources give', () => {
   const body = text => text.slice(text.indexOf('// </imports>'));
   assert.ok(body(readFileSync(new URL('../../src/game/ask/ask-cards.ts', import.meta.url), 'utf8')) === body(build(g)), 'out of date: run node tools/ask/build.mjs, then npm run imports');
-  assert.equal(topics.length, 134); assert.equal(new Set(topics.map(([topic]) => topic)).size, 134);
+  assert.equal(topics.length, 173); assert.equal(new Set(topics.map(([topic]) => topic)).size, 173);
 });
 
 test('every standing question is read as its own topic, whoever the rival is', () => {
@@ -48,11 +48,11 @@ test('a question about anything else gets no invented answer, and three question
   }
 });
 
-test('a question that can mean two things says so and offers the other one', () => {
+test('a question that can mean two things gets a line on the other one, too, and offers it', () => {
   const scene = position(g, { day: 9, who: 0, foe: 3, n: 21 }), names = g.askNamesIn(scene.s, scene.rival), best = g.atlasBest(scene.s, g.atlasStakes(scene.s, null).bet), standing = new Map(topics); let unsure = 0, guesses = 0;
   for (const text of ['how does the percent money work', 'how much is this one', 'can i win more money with regions or loan', 'price of a trip or a loan', 'money going up how', 'what about the regions number', 'bad day what now', 'when do i get paid']) {
-    const r = g.askUnderstand(text, names, null), said = g.askAnswer(scene, r, best), note = said.blocks.some(b => /^Not what you meant\?/.test(b.text ?? ''));
-    assert.ok((r.maybe ?? []).length > 0, `"${text}" -> ${topicOf(r)} without a doubt`); assert.equal(note, r.kind !== 'unknown', `"${text}": ${said.title}`); if (note) unsure++; else guesses++;
+    const r = g.askUnderstand(text, names, null), said = g.askAnswer(scene, r, best), notes = said.blocks.filter(b => /^If you meant “.+” \S/.test(b.text ?? ''));
+    assert.ok((r.maybe ?? []).length > 0, `"${text}" -> ${topicOf(r)} without a doubt`); assert.equal(notes.length > 0, r.kind !== 'unknown', `"${text}": ${said.title}`); assert.ok(notes.length <= 2, text); if (notes.length > 0) unsure++; else guesses++;
     const start = question => question.split('{')[0].trim(); // "What will {rival} do next?" is asked with the rival's name
     for (const topic of r.maybe.slice(0, 3)) assert.ok(said.next.some(next => next.startsWith(start(standing.get(topic)))), `"${text}": ${topic} is not offered, only ${said.next.join(' | ')}`);
   }

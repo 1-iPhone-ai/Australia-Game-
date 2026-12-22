@@ -2,6 +2,7 @@
 import { LOAN_AMOUNT, MINIMUM_WAGER } from '../data/regions-challenges-goods';
 import { type AtlasBlock, type AtlasMove, type AtlasRow } from '../../atlas/types';
 import { atlasRegionKnown } from '../../atlas/panels';
+import { type KernelEvent } from '../../kernel/tables';
 import { kernelCopy, type KernelSeat, type KernelState } from '../../kernel/state';
 import { kernelActionsLeft, kernelFare, kernelGoalValue, kernelHolder, type KernelMove, type KernelOutcome, kernelRefusal, kernelSale, kernelUnitSale } from '../../kernel/play';
 import { type KernelChronicle, type KernelPast } from '../../kernel/chronicle';
@@ -64,11 +65,13 @@ export const askPoints = (share: number): string => { const n = Math.round(share
 export const askFails = (chance: number): string => `${100 - Math.round(chance * 100)}%`;
 /** "a 52%", "an 85%" */
 export const askA = (chance: number): string => { const n = Math.round(chance * 100); return `${n === 8 || n === 11 || n === 18 || (n >= 80 && n < 90) ? 'an' : 'a'} ${n}%`; };
-/** "65% instead of 70%", "still 70%" */
 /** A fare in a sentence: "the trip costs $220", "the trip is free". */
 export const askFare = (fare: number): string => (fare > 0 ? `the trip costs ${atlasCash(fare)}` : 'the trip is free');
+/** "be 65% instead of 70%", "stay at 70%" */
 export const askInstead = (chance: number, was: number): string => (atlasChance(chance) === atlasChance(was) ? `stay at ${atlasChance(was)}` : `be ${atlasChance(chance)} instead of ${atlasChance(was)}`);
 export const askLower = (name: string): string => name.replace(/^[A-Z](?=[a-z])/, letter => letter.toLowerCase());
+export const askUpper = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
+export const askEventName = (event: KernelEvent): string => (typeof event.source.name === 'string' ? event.source.name : 'An event');
 /** Money that counts nothing by itself while the match is decided by something else. */
 export const askCountsMoney = (s: KernelState): boolean => s.rules.goal === 'money' || s.rules.goal === 'netWorth';
 
@@ -125,7 +128,7 @@ export function askTrend(s: KernelState): { readonly word: string; readonly unti
   return { word: s.trend === 'rising' ? 'rising' : s.trend === 'falling' ? 'falling' : s.trend === 'volatile' ? 'jumping up and down' : 'steady', until: day, share: s.trend === 'rising' ? 0.075 : s.trend === 'falling' ? -0.075 : 0 };
 }
 
-export const ASK_NO_REQUEST: AskRequest = { kind: 'unknown', about: '', region: null, good: null, site: null, amount: null, days: null, options: [], of: null, words: '', regions: [], sites: [], amounts: [], day: null, percent: null, count: null, who: null };
+export const ASK_NO_REQUEST: AskRequest = { kind: 'unknown', about: '', region: null, good: null, site: null, amount: null, days: null, options: [], of: null, words: '', regions: [], goods: [], sites: [], amounts: [], day: null, percent: null, count: null, who: null };
 
 // ---- What somebody imagines, worked out ------------------------------------------------------------------------------
 

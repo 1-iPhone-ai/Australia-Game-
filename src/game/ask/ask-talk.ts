@@ -22,8 +22,8 @@ const ASK_OLD_PAGE: ReadonlySet<AskKind> = new Set<AskKind>(['move', 'standing',
 /** Said about a strategy the player set up in this tab: the older engine keeps it, so it also reports on it. */
 const ASK_OWN_STRATEGY = /\b(my|our|the|current|active) (plan|strategy|mission|phase)\b|\bon track\b/i;
 /** These belong to the page itself: its own help and settings answer them. */
-const ASK_OF_THE_PAGE = ['save', 'undo', 'settings', 'difficulty', 'new', 'help'];
-const ASK_OLD_TOPICS = ['streak', 'mastery', 'loan', 'luck', 'ability', 'regions', 'stake', 'travel', 'prices', 'chance', 'sites', 'networth', 'odds', 'character', 'actions', 'game'];
+const ASK_OF_THE_PAGE = ['save', 'load', 'undo', 'settings', 'difficulty', 'new', 'help', 'history', 'records'];
+const ASK_OLD_TOPICS = ['streak', 'mastery', 'loan', 'luck', 'ability', 'regions', 'stake', 'travel', 'prices', 'chance', 'sites', 'networth', 'odds', 'character', 'actions', 'game', 'turns', 'order', 'worth'];
 
 /** An answer as lines of text, each block under its own heading. */
 export function askPlain(blocks: readonly AtlasBlock[]): string[] {

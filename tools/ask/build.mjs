@@ -1,4 +1,4 @@
-// Writes src/game/ask/ask-cards.ts: the 134 things a player may want to know, each with the ways people asked for it.
+// Writes src/game/ask/ask-cards.ts: the things a player may want to know, each with the ways people asked for it.
 //
 //   node tools/ask/build.mjs            write the file
 //   node tools/ask/build.mjs --check    only say whether it is up to date
@@ -14,11 +14,12 @@ export const topics = readFileSync(`${here}cards.txt`, 'utf8').trim().split('\n'
 const read = name => JSON.parse(readFileSync(`${here}examples/${name}`, 'utf8'));
 /** One list of [topic, sentence] per writer. */
 export const writers = readdirSync(`${here}examples`).filter(name => name.startsWith('writer-')).sort().map(name => Object.entries(read(name)).flatMap(([topic, list]) => list.map(text => [topic, text])));
-/** Questions people asked without knowing the topics: { q, cards }, every topic that answers it. */
+/** Questions people asked without knowing the topics: { q, cards, by }, every topic that answers it and who asked. */
 export const asked = read('asked.json');
 /** A question with the names it speaks of filled in, or without them. */
 const filled = question => [question.replace(/\{\w+\|([^}]*)\}/g, '$1').replace('{rival}', 'my rival'), question.replace(/\{(\w+)\|[^}]*\}/g, (_, what) => ({ region: 'Victoria', place: 'Victoria', site: 'Uluru', good: 'opals', money: '$300', percent: '55%' })[what]).replace('{rival}', 'the computer')];
-const own = [...topics.flatMap(([topic, question]) => [...new Set(filled(question))].map(text => [topic, text])), ...Object.entries(read('own.json')).flatMap(([topic, list]) => list.map(text => [topic, text])), ...read('else.json').map(text => ['chat/else', text])];
+/** Our own sentences: the standing questions, short ways to ask, and talk about anything else. */
+export const own = [...topics.flatMap(([topic, question]) => [...new Set(filled(question))].map(text => [topic, text])), ...['own.json', 'short.json'].flatMap(name => Object.entries(read(name)).flatMap(([topic, list]) => list.map(text => [topic, text]))), ...read('else.json').map(text => ['chat/else', text])];
 
 /** Topics in which a character's name is the rival's: "Has the Tourist left Sydney yet?" */
 const its = /^(rival\/|region\/stop|plan\/win)/;

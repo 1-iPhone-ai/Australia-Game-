@@ -132,3 +132,42 @@ facts/help | Is there a manual? | Whether there is a tutorial, a manual or help.
 chat/hello | Who are you? | A greeting, thanks or a compliment, or the question who or what they are talking to.
 why/problem | What is my biggest problem? | What they should worry about most right now.
 chat/else | What is the capital of France? | Anything that has nothing to do with the game.
+because/aim | Do you go for the most money or for the win? | What the adviser aims at, and whether it suggests riskier moves when they are behind.
+plan/last | What should I do on the last day? | What to take care of on the last day or at the very end of the match.
+compare/ways | What brings the most money? | Which way of earning is best in general: sites, trading, trips, crafting, wages or regions.
+standing/sofar | Where were we? | A summary of the match so far, for example after a break or when somebody else had played before them.
+why/chance | Why is my win chance so different from my lead? | Why the win chance does not seem to fit the lead: ahead and still under 50%, or behind and still high.
+why/best | When was I furthest ahead? | On which day their lead was biggest or smallest, when the match turned.
+rival/who | Who am I playing against? | Which character the rival plays, what it can do, which level it has.
+rival/bag | What is {rival} carrying? | Which goods the rival carries.
+rival/hurt | Can I do anything against {rival}? | Whether the two sides can harm, rob, block or trade with each other, in either direction.
+rival/why | What does {rival} want in {region|its next region}? | Why the rival goes, or went, to a certain region.
+region/fare | Why does the trip to {region|another region} cost so much? | How a fare is made up (distance, weather, season, own discount), or why it is dearer or cheaper than before.
+site/changed | Why are the odds at {site|this site} different today? | Why the chance at a site is lower or higher than yesterday or than before.
+site/wait | Should I wait for better weather? | Whether to wait a day or longer so that the chance at a site gets better.
+site/max | What is the most I can stake? | The highest or the lowest stake that is allowed on a site.
+site/points | How many points does a site bring? | How many points a won site gives (in a match for points).
+site/open | Which sites are open here? | Which sites are still open, here or elsewhere, which ones they have not won yet.
+goods/sold | Was it right to sell {good|my goods}? | Whether it would have been better to keep what they sold.
+goods/trade | What do I earn if I buy {good|something} here and sell it elsewhere? | The profit of buying goods in one place and selling them in another, after the fare.
+explain/turns | When is it {rival}'s turn? | Who plays when in a day, what ending the day does, whether the rival still plays on the last day.
+explain/order | Does the order of my actions matter? | Whether the order of their actions within a day matters.
+last/night | What changed overnight? | What is new this morning: weather, prices, events, what the rival did.
+facts/load | How do I load a saved match? | How to open a match they saved before, or how to go on with the last one.
+goods/find | Where do I find {good|this good}? | In which region a trip finds a certain good, where a good comes from.
+facts/here | Where am I? | In which region they stand now, how to find themselves on the map.
+facts/players | Can I play alone, or with a friend? | Whether one can play without the rival, with a second person, or online.
+facts/stuck | Something does not work. What can I do? | The screen or a button does not react, something is frozen, dark, missing or will not close.
+facts/history | Where can I see what happened before? | Where to look up earlier days, moves, sales, prices or messages.
+facts/records | What is my best result so far? | Their best results in earlier matches, high scores, records.
+explain/screen | Where do I press to do something? | Where on the screen to do something (travel, sell, buy, try a site, work, stake, end the day), or where a button or a tab is.
+explain/plan | What does the Plan tab show? | What the Plan tab is for, how far it looks ahead and what it assumes.
+explain/worth | What does it mean that a move is worth +$140? | What the average worth of a move means ("plus 140"), what an expected value is.
+standing/when | When will {rival} overtake me? | On which day one side will probably overtake the other.
+site/both | What is the chance to win both? | The chance that two or more attempts all work, or one large stake against two small ones at the same odds.
+site/story | What is {site|this place} in real life? | What a place is really like: facts about a sight, whether it exists, how to say its name.
+compare/own | Is my plan any good? | They tell their own plan (one or several steps) and want to know whether it is good.
+do/buy | Buy {good|something} now | They ORDER the game to buy a good (with or without a number).
+do/craft | Make {good|something} now | They ORDER the game to make (craft) something.
+chat/again | Can you say that more simply? | They did not understand the last answer, or want it shorter or simpler.
+chat/language | Can I ask in my own language? | Whether the game speaks another language.

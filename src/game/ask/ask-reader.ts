@@ -5,7 +5,7 @@ import { ASK_CARDS } from './ask-cards';
 // ============================================================================
 // ASK: WHICH OF THE THINGS A PLAYER MAY WANT TO KNOW IS IT?
 // ============================================================================
-// People put the same question in a thousand ways. So the game keeps some sixty ways to ask for each of the 134 things it
+// People put the same question in a thousand ways. So the game keeps some 55 ways to ask for each of the 173 things it
 // can answer (ask-cards.ts) and weighs a new question against all of them: which words, which pairs of words and which
 // meanings are typical of one topic and rare in the others. That is counting, done once, at the first question. Nothing
 // is learned from the player, nothing leaves the page, and the same question always finds the same topic.
@@ -219,7 +219,7 @@ export function askLearn(examples: readonly (readonly [topic: number, frame: str
 }
 
 /** Where a mark stands in the memory, or -1. */
-function askFind({ keys }: AskMemory, key: number): number {
+export function askFind({ keys }: AskMemory, key: number): number {
   let low = 0, high = keys.length - 1;
   while (low <= high) { const middle = (low + high) >> 1, at = keys[middle]; if (at === key) return middle; if (at < key) low = middle + 1; else high = middle - 1; }
   return -1;
