@@ -9,7 +9,7 @@ The game is one page that runs in the browser: no server, no account, no network
 | `npm install` | once, before anything else |
 | `npm run dev` | the game at http://localhost:5173, joined again after every edit, with the self-tests |
 | `npm run release` | writes what is delivered: `(V…) australia-game-with-ai.tsx` and `release/australia-game.html` |
-| `npm test` | every check, one after the other (about 25 minutes on four cores); `npm test -- --only types,self` runs some of them |
+| `npm test` | every check, one after the other (about 30 minutes on four cores); `npm test -- --only types,self` runs some of them |
 | `npm run imports` | writes the import block at the top of every source file, after an edit that uses a new name |
 | `npm run build` | a normal Vite build in `dist/` |
 
@@ -19,7 +19,7 @@ The game is one page that runs in the browser: no server, no account, no network
 
 ```
 src/order.json ──► tools/build/join.mjs ──► .build/game.tsx            dev server and self-tests
-  140 modules         + the stylesheet  └─► .build/game.delivery.tsx   build, golden matches, mounted tests
+  over 140 modules    + the stylesheet  └─► .build/game.delivery.tsx   build, golden matches, mounted tests
 tests/selftest/order.json (development only)          │
                                                       └─► tools/build/release.mjs ──► (V…) australia-game-with-ai.tsx
                                                                                   └─► release/australia-game.html

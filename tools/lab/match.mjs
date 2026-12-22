@@ -42,15 +42,7 @@ export async function lab(options) {
   /** Rules for a match: a rule set by name, a goal, and any other change. The mercy rule is off unless asked for, because a match cut short measures nothing. */
   const rules = ({ set = 'classic', goal = 'money', contest = {}, ...change } = {}) => g.kernelRules({ mercy: false, goal, ties: [...new Set([goal, 'money', 'netWorth', 'regions', 'challenges'])], contest: sets[set] ? { ...sets[set], ...contest } : null, ...(sets[set] ? { forecast: 3 } : {}), ...change });
 
-  /** Ways to play by name: fast, tour, step (sees one move), old:<difficulty> (the rival of V11.0). */
-  const player = (name, { style = {}, reach = {}, seed = 1 } = {}) => {
-    const how = { ...g.MIND_STEADY, ...style }, far = { ...g.MIND_REACH, ...reach }, [kind, level] = name.split(':');
-    if (kind === 'fast') return (s, seat) => g.mindForage(s, seat, how, undefined, far);
-    if (kind === 'tour') return (s, seat) => g.mindTour(s, seat, how, far);
-    if (kind === 'step') return (s, seat) => g.mindOneStep(s, seat, how);
-    if (kind === 'old') return oldRival(g, level ?? 'expert', seed);
-    throw new Error(`Who plays like "${name}"?`);
-  };
+  const player = (name, how) => chooser(g, name, how);
 
   const refused = new Map();
   /** One match. `players[seat](state, seat)` names the next move or null to end the turn. A failed site is tried again when the second chance is there. */
@@ -76,6 +68,35 @@ export async function lab(options) {
     return s;
   };
   return { g, sets, rules, player, play, refused };
+}
+
+/**
+ * Ways to play by name. adviser = the Atlas's own advice, fast, tour, step (sees one move), casual (picks among sensible moves at
+ * random), old:<difficulty> (the rival of V11.0). Each returns `(state, seat) => the next move, or null to end the turn`.
+ */
+export function chooser(g, name, { style = {}, reach = {}, seed = 1 } = {}) {
+  const how = { ...g.MIND_STEADY, ...style }, far = { ...g.MIND_REACH, ...reach }, [kind, level] = name.split(':');
+  if (kind === 'adviser') return s => g.atlasBest(s, g.atlasStakes(s, null).bet);
+  if (kind === 'fast') return (s, seat) => g.mindForage(s, seat, how, undefined, far);
+  if (kind === 'tour') return (s, seat) => g.mindTour(s, seat, how, far);
+  if (kind === 'step') return (s, seat) => g.mindOneStep(s, seat, how);
+  if (kind === 'casual') return casual(g, generator(seed));
+  if (kind === 'old') return oldRival(g, level ?? 'expert', seed);
+  throw new Error(`Who plays like "${name}"?`);
+}
+
+/** Somebody who picks among the sensible moves at random: a site worth trying where they stand, or a trip now and then. */
+function casual(g, rnd) {
+  return (s, seat) => {
+    const side = s.sides[seat], t = s.rules.tables;
+    for (let good = 0; good < side.goods.length; good++) if (side.goods[good] >= 1) return { t: 'sell', good, units: Math.floor(side.goods[good]) };
+    if (g.kernelActionsLeft(s, seat) < 1) return null;
+    const open = t.sitesIn[side.region].filter(k => !side.closed[k]), stake = Math.max(50, Math.floor(Math.min(side.cash, 500, side.cash * (0.1 + 0.4 * rnd())) / 10) * 10);
+    const tries = open.map(site => ({ t: 'challenge', site, stake })).filter(m => g.kernelRefusal(s, seat, m) === null && g.kernelChance(s, seat, m.site) >= 0.35);
+    if (tries.length > 0 && rnd() < 0.8) return tries[Math.floor(rnd() * tries.length)];
+    const trips = t.regions.map((_, to) => ({ t: 'travel', to })).filter(m => m.to !== side.region && g.kernelRefusal(s, seat, m) === null && g.kernelFare(s, seat, m.to) < side.cash * 0.4);
+    return trips.length > 0 ? trips[Math.floor(rnd() * trips.length)] : { t: 'work' };
+  };
 }
 
 /** V11.0's rival (its candidate list, its scores, its live hooks) on states of the rulebook, in either seat. */

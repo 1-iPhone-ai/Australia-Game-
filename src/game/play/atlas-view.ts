@@ -93,7 +93,7 @@ function atlasMoveOf(s: KernelState, move: KernelMove, wait: string): AtlasMove 
   const t = s.rules.tables, sale = move.t === 'sell', key = sale ? 'sell:all' : atlasKey(move), blocked = atlasBlocked(s, sale ? atlasSales(s) : [move], wait);
   const say = (title: string, detail: string): AtlasMove => ({ key, title, detail, ...(blocked === undefined ? {} : { blocked }) });
   switch (move.t) {
-    case 'challenge': { const [chance, prize] = atlasOdds(s, move); return say(t.sites[move.site].name, `${atlasPercent(chance)} to win ${atlasCash(prize)}`); }
+    case 'challenge': { const [chance, prize] = atlasOdds(s, move), points = atlasPoints(s, move.site); return say(t.sites[move.site].name, `${atlasPercent(chance)} to win ${atlasCash(prize)}${points > 0 ? ` and ${atlasMany(points, 'point')}` : ''}`); }
     case 'travel': { const fare = kernelFare(s, 0, move.to); return say(`Travel to ${atlasRegionName(s, move.to)}`, fare > 0 ? `${atlasCash(fare)} fare` : 'free trip'); }
     case 'sell': return say('Sell everything', atlasCash(atlasBagWorth(s)));
     case 'work': return say('Work for wages', atlasCash(V101_WORK_WAGE));

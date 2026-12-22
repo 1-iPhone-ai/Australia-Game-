@@ -91,3 +91,59 @@ The modules in `src/`, joined. Nothing that happens in a match may differ from V
 The delivered file is 21% smaller. The plan expected about 23% from moving the self-tests out, before the styles were built in.
 
 `npm run test:self` still runs every one of the 3,216 self-tests, now from `tests/selftest`, on the joined game.
+
+## V11.3
+
+New matches for one player are stamped 1130 and played by the shared rulebook. Team matches stay at 1110 and older matches keep their stamp.
+
+| Check | Command | Result |
+|---|---|---|
+| Everything | `npm test` with `JOBS=2`, beside another measurement | about 30 minutes. Two of the eleven checks failed in the first run and passed after a repair, see below |
+| Import blocks | `--only imports` | 230 files up to date |
+| Type check, strict | `npm run typecheck` | 0 errors |
+| Self-tests and release check | `npm run test:self` | 3,216 of 3,216 and 158 of 158, READY_WITH_WARNINGS |
+| Rulebook, journal, Atlas texts | `npm test -- --only unit` | 29 of 29, among them 174,600 results of the older helpers compared with V11.0, 1,280 odds and 13,440 sale prices compared between the two seats |
+| Mounted tests | `npm run test:live` | 136 of 136, among them the Atlas (`a01` to `a07`), the Co-Pilot and the optional rules (`k01` to `k03`) |
+| 1,000 actions against their messages | part of the same command | 1,152 actions and 251 messages of the rival: 0 disagreements, 0 unknown texts |
+| Golden matches, older rules | `node tools/live/golden.mjs --set older` | 14 of 14 identical to V11.1, so matches with older stamps play on unchanged |
+| Golden matches, rulebook | `node tools/live/golden.mjs --set rulebook` | 11 of 11 identical to their recording; replaying the journal gives the live cash on every day |
+| Older saves | `npm test -- --only saves` | 8 of 8 saves made by V11.0, V11.1 and V11.2 load, play on and finish exactly as in their own version |
+| Atlas pictures | `npm test -- --only browser` | 38 of 38 within their limits |
+| A match with the keyboard only | the same command | 29 days, 183 moves, 248 presses of Tab |
+| The page without a network | the same command | first button after 1.9 s on the busy machine, 0 requests, 0 errors |
+| Release files | `npm run release -- --check` | the source gives the delivered files byte for byte |
+
+The two first failures: a test of the Atlas did not know the words "and 3 points" in a match for points, and it was right to stop there, because the action bar left the points out; both are repaired. The picture check ran on a copy of the project without the font and the concept file.
+
+**Autopilot against the same choices by hand** (`node tools/lab/autopilot.mjs --seeds 60`, Medium, seeds 7001 to 7060, 8001 to 8060, 9001 to 9060 and 10001 to 10060). In one match the Co-Pilot plays in Autonomous; in the other its choices are pressed on the player's own buttons. Allowed: five points.
+
+| Character | Autopilot wins | By hand | Median cash, both | The same on every day |
+|---|---:|---:|---:|---:|
+| Tourist | 48 of 60 | 48 of 60 | $51,878 | 60 of 60 |
+| Businessman | 14 of 60 | 14 of 60 | $36,653 | 60 of 60 |
+| Explorer | 13 of 60 | 13 of 60 | $33,184 | 60 of 60 |
+| Scientist | 6 of 60 | 6 of 60 | $25,786 | 60 of 60 |
+
+In V11.0 the autopilot won 33% as the Tourist, and the same choices by hand 100%. The gap is gone. What the Co-Pilot chooses is still V11.0's choice; the adviser of the Atlas chooses better, and beta 3 gives the Co-Pilot the adviser's plan.
+
+**The adviser** on the rulebook alone (`tools/lab/duel.mjs`, 320 matches each, both seats, mercy rule off): against the fast player who always takes the next best thing it wins 62.5% ±2.7 for money, 62.2% ±2.7 for challenges, 74.7% ±2.4 for regions. In the mounted game against the live Medium rival it won 12 of 12 matches for regions and 12 of 12 for challenges (`tools/lab/advice.mjs`).
+
+**Autosave**, measured in jsdom: about 0.1 ms to build a copy, 1.3 to 3.7 ms to turn it into text. Size on day 28: Explorer 387 KB, Full 634 KB (the target of 420 KB belongs to the final integration).
+
+| Size | V11.2 | V11.3 |
+|---|---:|---:|
+| The delivered `.tsx` | 14.78 MB | 15.26 MB |
+| The whole game in one page | 8.00 MB | 8.25 MB |
+
+**Changed expectations.** None was loosened except where the line says so.
+
+| Test | Change | Why |
+|---|---|---|
+| `PINNED_BUILD` | 11.3.0 | new version |
+| `v98c1_01_stream_registered` | "Campaign" follows the streams of V9.7; the rival's own luck stream may come after it | one new random stream, used only by the new rules |
+| `t08b_canonical_three` | three stakes ($300, $10, $10) in the region where the rival stands instead of $10 in three regions from one place | a stake is placed where one stands, and the first one must take the region |
+| `v110fa_18`, `v113sl_07`, `v113sl_08`, `v114wg_33`, `v114wg_36`, `v115dp_33`, `v116so_02`, `v116so_32` | 605 settings, 93 sections, 66 help entries | the switch for the Atlas |
+| `v99mr_26`, `v101fr_20`, `v114wg_12`, `v116so_02`, `v113sl_05`, `v99fx_11`, `v99fx_12`, `v99fx_14` | autosave is on by default | asked for by the brief: closing the tab may cost the current turn at most |
+| mounted `r03`, `r17`, `r20`, `a03` | the new sentences | one move, one message |
+| mounted `r08` | the rival is given the same cash | otherwise the mercy rule ends that match early |
+| mounted `r20` | at least 70 messages of the rival instead of 100 (Full and Nation) | loosened: the rival now sells all units of a good in one message, so there are fewer |

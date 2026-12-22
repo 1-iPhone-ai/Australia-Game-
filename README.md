@@ -6,6 +6,8 @@ A browser game about travelling Australia, winning challenges and out-earning a 
 
 Open `release/australia-game.html` with a double-click. It works offline.
 
+The new play screen, the Atlas, is a switch for now: start a match against the rival (or alone) and press "Try the Atlas" on the play page.
+
 ## Develop
 
 ```bash
@@ -20,7 +22,7 @@ npm test
 npm run release
 ```
 
-`npm test` runs every check. `npm run release` writes the single-file game, `(V11.2) australia-game-with-ai.tsx`, and the one-page build.
+`npm test` runs every check. `npm run release` writes the single-file game, `(V11.3) australia-game-with-ai.tsx`, and the one-page build.
 
 ## Where to read on
 

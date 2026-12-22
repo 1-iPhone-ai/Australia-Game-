@@ -2,6 +2,17 @@
 
 Each release keeps the rules of matches that were started earlier. Details and reasons are in `V12_IMPLEMENTATION_LOG.md`, measurements in `V12_TEST_RESULTS.md`.
 
+## V11.3 · One rulebook, and the first match on the Atlas
+
+- You, the rival, the Co-Pilot and every preview now read the same rulebook (`src/kernel`): the odds, prices and pay on the screen are the ones that are played. The autopilot does exactly as well as the same choices made by hand (240 of 240 matches identical).
+- The rival no longer has better odds or prices than you in new matches. Matches started earlier, and team matches, finish under their own rules.
+- "Try the Atlas" on the play page opens the new play screen: the map, one panel with three tabs, one action bar. It works on a desktop, on a phone and with the keyboard alone.
+- Every match for one player keeps a journal. "Look back" shows any earlier day on the map, and "Why am I behind?" splits the gap into luck, sites and the rest, to the dollar.
+- The same seed and the same moves give the same match, also the second time in one visit.
+- Autosave is on from the start, and a waiting match is offered before anything else.
+- The adviser follows what your match counts: money, net worth, regions or challenges.
+- One move gives one message. The Replay Studio shows the right cash again.
+
 ## V11.2 · The same game, lighter and offline
 
 - The game is written in 104 modules under `src/` and delivered as one file; `npm run release` builds it. See `docs/ARCHITECTURE.md`.

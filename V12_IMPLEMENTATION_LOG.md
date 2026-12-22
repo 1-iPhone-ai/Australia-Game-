@@ -112,7 +112,7 @@ Newest milestone last. Each entry says what changed, where, and how it was check
 
 **Checks added to `npm test`:** `unit` (rulebook, journal, Atlas texts), `saves` (eight saves made by V11.0, V11.1 and V11.2), `browser` (pictures, a match with the keyboard only, the page without a network), a second set of golden matches for the new rules.
 
-**Lab tools** in `tools/lab`: `match.mjs` and `duel.mjs` (players against each other on the rulebook alone, 1,000 matches a minute and more), `advice.mjs` (the adviser against the live rival in the mounted game), `autopilot.mjs` (the Co-Pilot against the same moves by hand).
+**Lab tools** in `tools/lab`: `match.mjs` and `duel.mjs` (players against each other on the rulebook alone, 640 matches in 10 seconds with three processes), `advice.mjs` (the adviser against the live rival in the mounted game), `autopilot.mjs` (the Co-Pilot against the same moves by hand).
 
 **Seen and left for later**
 
