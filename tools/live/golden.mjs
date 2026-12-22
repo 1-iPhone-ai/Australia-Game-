@@ -4,7 +4,8 @@
 //   node tools/live/golden.mjs --against "<other game .tsx>"  play both files now and name every state key and day that differs
 // Options: --only name,name  --jobs 4  --file "<game .tsx>"  --verbose
 // A day's fingerprint has a readable core (cash, places, levels, weather, prices, dice drawn) and one hash per top-level state key,
-// so a difference can be traced to the system that caused it. Clock times are left out; nothing else is.
+// so a difference can be traced to the system that caused it. Clock times are left out, and the rules stamp is reported apart; nothing else is left out. The matches run on the
+// harness's virtual clock (clock.mjs), so a busy computer cannot change the order in which the actors' pauses end.
 import { spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -38,14 +39,11 @@ export const MATCHES = {
 const CLOCK = /^(timestamp|timestampMs|createdAt|updatedAt|at|lastUpdated|lastUpdatedAt|startedAt|endedAt|capturedAt|generatedAt|completedAt|recordedAt|exportedAt|savedAt|createdAtMs|updatedAtMs|expiresAt|matchStartedAt|time|lastSavedAt|computeMs|lastMs|ms|matchId)$/; // the last five: save clock, three stopwatch readings, and a random label for the memory file
 export const hash = v => crypto.createHash('sha1').update(JSON.stringify(v, (k, x) => (CLOCK.test(k) ? undefined : typeof x === 'function' ? undefined : x)) ?? 'undefined').digest('hex').slice(0, 10);
 
-/** In team matches these are filled in by whichever screen update comes first (V11.0 behaviour, no effect on the match), so they are not compared there. */
-const TEAM_RACE = /\.(aiPlan|lastDirectiveStatus|worldReaction)$/;
-
 export function fingerprint(t, s = t.L()) {
-  const gs = s.gameState, team = String(gs.selectedMode).startsWith('team_'), who = a => (a ? [a.money, a.currentRegion, a.level, a.xp, (a.inventory || []).length, hash(a.inventory)] : null);
+  const gs = s.gameState, who = a => (a ? [a.money, a.currentRegion, a.level, a.xp, (a.inventory || []).length, hash(a.inventory)] : null);
   const keys = {};
   const inside = (name, set) => Object.entries(set || {}).map(([id, v]) => [`${name}.${id}`, v]);
-  for (const [name, obj] of [['match', gs], ['you', s.player], ['rival', s.aiPlayer], ...inside('team', s.teamsById), ...inside('other', s.additionalActors)]) for (const k of Object.keys(obj || {}).sort()) if (!CLOCK.test(k) && !(team && TEAM_RACE.test(`${name}.${k}`))) keys[`${name}.${k}`] = hash(obj[k]);
+  for (const [name, obj] of [['match', gs], ['you', s.player], ['rival', s.aiPlayer], ...inside('team', s.teamsById), ...inside('other', s.additionalActors)]) for (const k of Object.keys(obj || {}).sort()) if (!CLOCK.test(k) && k !== 'rulesVersion') keys[`${name}.${k}`] = hash(obj[k]);
   return { day: gs.day, core: { you: who(s.player), rival: who(s.aiPlayer), weather: gs.weather, season: gs.season, prices: hash(gs.resourcePrices), events: hash((gs.activeEvents || []).map(e => e.id ?? e.name)), draws: t.draws() }, keys };
 }
 
@@ -72,7 +70,7 @@ export async function playDay(t, spec) {
 
 async function worker(name, file, out) {
   const { boot } = await import('./boot.mjs');
-  const spec = MATCHES[name], t = await boot({ file }), started = Date.now(), days = [], watching = spec.mode === 'team_ai_vs_ai';
+  const spec = MATCHES[name], started = Date.now(), t = await boot({ file, clock: process.env.LIVE_CLOCK || 'virtual' }), days = [], watching = spec.mode === 'team_ai_vs_ai';
   if (watching) { // nobody to press a button: each day is read on the first screen that shows it
     const next = globalThis.__onLive;
     globalThis.__onLive = l => { next(l); const day = l.gameState.day; if (l.gameState.gameMode === 'game' && day > (days.at(-1)?.day || 0) && day <= spec.days) days.push(fingerprint(t, l)); };
@@ -84,7 +82,7 @@ async function worker(name, file, out) {
     days.push(fingerprint(t));
     while (!t.over() && t.L().gameState.day < (spec.days || 99)) { await playDay(t, spec); if (!await t.endDay(60000)) throw new Error(`stuck on day ${t.L().gameState.day}`); days.push(fingerprint(t)); }
   }
-  fs.writeFileSync(out, JSON.stringify({ name, ms: Date.now() - started, errors: t.errors, end: t.L().gameState.gameMode, rules: t.L().gameState.rulesVersion ?? null, messages: hash(t.messages.map(m => m.text)), days }));
+  fs.writeFileSync(out, JSON.stringify({ name, ms: Math.round(process.uptime() * 1000), errors: t.errors, end: t.L().gameState.gameMode, rules: t.L().gameState.rulesVersion ?? null, messages: hash(t.messages.map(m => m.text)), days }));
   process.exit(0);
 }
 
@@ -138,13 +136,14 @@ else if (process.argv[1] && path.resolve(process.argv[1]) === self) {
     fs.writeFileSync(STORE, JSON.stringify({ file: path.basename(file), matches: { ...old.matches, ...Object.fromEntries(names.map(n => [n, compact(plays[n])])) } }).replace(/\],\[/g, '],\n['));
     console.log(`recorded ${names.length} matches of ${path.basename(file)} in ${seconds()}`); process.exit(bad ? 1 : 0);
   }
-  const stored = JSON.parse(fs.readFileSync(STORE, 'utf8')); let wrong = 0;
+  const stored = JSON.parse(fs.readFileSync(STORE, 'utf8')), stamps = new Set(); let wrong = 0;
   for (const n of names) {
     const want = stored.matches[n], got = compact(plays[n]); if (!want) { console.log(`${n}: nothing stored`); wrong++; continue; }
+    if (want.rules !== got.rules) { stamps.add(`${want.rules} -> ${got.rules}`); got.rules = want.rules; } // a new version stamps its new matches; the comparison is about everything else
     if (JSON.stringify(want) === JSON.stringify(got)) continue;
     wrong++; const day = got.days.findIndex((d, i) => JSON.stringify(d) !== JSON.stringify(want.days[i]));
     console.log(`${n}: differs${day >= 0 ? ` from day ${got.days[day][0]}` : ''}; keys: ${[...new Set([...Object.keys(want.keys), ...Object.keys(got.keys)])].filter(k => want.keys[k] !== got.keys[k]).slice(0, 25).join(', ') || 'none'}${want.messages !== got.messages ? '; messages' : ''}`);
   }
-  console.log(`${path.basename(file)} against the stored fingerprints of ${stored.file}: ${names.length - wrong} of ${names.length} matches identical, ${seconds()}`);
+  console.log(`${path.basename(file)} against the stored fingerprints of ${stored.file}: ${names.length - wrong} of ${names.length} matches identical${stamps.size ? ` apart from the rules stamp (${[...stamps].join(', ')})` : ''}, ${seconds()}`);
   process.exit(wrong || bad ? 1 : 0);
 }

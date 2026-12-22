@@ -1,36 +1,41 @@
 // Mounts the real game and gives a test the hands of a player: press buttons, end days, read the screen and the state.
 import { pathToFileURL } from 'node:url';
 import { liveBundle } from './bundle.mjs';
+import { virtualClock } from './clock.mjs';
 import { installDom } from './dom.mjs';
 
-const TIMER_SCALE = 0.03; // the rival's pauses, 33 times shorter; the order of everything stays the same
+const TIMER_SCALE = 0.03; // real clock: the rival's pauses, 33 times shorter. Both clocks take a test's waits in these short milliseconds
 
-export async function boot({ file, env = 'production', timerScale = TIMER_SCALE, width = 1440, height = 900, storage = {}, quiet = true } = {}) {
+/** `clock: 'virtual'` (or LIVE_CLOCK=virtual) runs on a clock that waits for the game (see clock.mjs); `cost` is then the game time one step of work takes. */
+export async function boot({ file, env = 'production', timerScale = TIMER_SCALE, width = 1440, height = 900, storage = {}, quiet = true, clock = process.env.LIVE_CLOCK || 'real', cost = Number(process.env.LIVE_COST) || 0 } = {}) {
   const bundle = await liveBundle({ file, env });
   installDom({ width, height, storage });
-  const realTimeout = globalThis.setTimeout;
-  globalThis.setTimeout = (f, ms = 0, ...a) => realTimeout(f, Math.max(0, (Number(ms) || 0) * timerScale), ...a);
+  const realTimeout = globalThis.setTimeout, own = clock === 'virtual' ? virtualClock({ cost }) : null;
+  if (!own) globalThis.setTimeout = (f, ms = 0, ...a) => realTimeout(f, Math.max(0, (Number(ms) || 0) * timerScale), ...a);
   const errors = [], out = console.log.bind(console);
   if (quiet) {
     console.error = (...a) => { errors.push(a.map(x => (x instanceof Error ? x.stack : String(x))).join(' ').slice(0, 600)); };
     console.warn = console.log = console.info = console.debug = () => {};
   }
   const m = await import(pathToFileURL(bundle).href);
-  const messages = [], seen = new Set();
+  const messages = []; let listed = new Set(); // what the last render's list held: ids start again with every match, so an id alone does not name a message
   globalThis.__onLive = live => {
-    for (const n of live.notifications || []) if (n && !seen.has(n.id)) { seen.add(n.id); messages.push({ id: n.id, text: String(n.message ?? n.text ?? ''), type: n.type, day: live.gameState?.day }); }
+    const list = (live.notifications || []).filter(Boolean), key = n => `${n.id}|${n.message}`;
+    for (const n of list) if (!listed.has(key(n))) messages.push({ id: n.id, text: String(n.message ?? n.text ?? ''), type: n.type, day: live.gameState?.day });
+    listed = new Set(list.map(key));
   };
   const root = m.createRoot(document.getElementById('root'));
   m.flushSync(() => root.render(m.React.createElement(m.Game)));
   const L = () => globalThis.__live;
-  const sleep = ms => new Promise(r => realTimeout(r, ms));
-  const waitFor = async (pred, limit = 20000) => { const t = performance.now(); while (performance.now() - t < limit) { if (pred()) return true; await sleep(1); } return false; };
+  const sleep = own ? ms => own.run(() => false, ms / timerScale) : ms => new Promise(r => realTimeout(r, ms));
+  const waitFor = own ? (pred, limit = 20000) => own.run(pred, limit / timerScale) : async (pred, limit = 20000) => { const t = performance.now(); while (performance.now() - t < limit) { if (pred()) return true; await sleep(1); } return false; };
   /** Waits until nothing has been drawn for `ms`. */
-  const settle = async (ms = 12) => { let last = globalThis.__renders, calm = 0; while (calm < ms) { await sleep(3); if (globalThis.__renders === last) calm += 3; else { last = globalThis.__renders; calm = 0; } } };
+  const settle = own ? async (ms = 12) => { for (let k = 0, last; k < 400; k++) { last = globalThis.__renders; if (!await own.run(() => globalThis.__renders !== last, ms / timerScale)) return; } }
+    : async (ms = 12) => { let last = globalThis.__renders, calm = 0; while (calm < ms) { await sleep(3); if (globalThis.__renders === last) calm += 3; else { last = globalThis.__renders; calm = 0; } } };
   await settle(30);
 
   const t = {
-    m, L, g: m.__all, errors, messages, log: out, sleep, waitFor, settle,
+    m, L, g: m.__all, errors, messages, log: out, sleep, waitFor, settle, clock: own,
     unmount: () => m.flushSync(() => root.unmount()),
     /** Runs one handler the way a click does, then waits for the screen to come to rest. Returns the messages it caused. */
     async act(fn, ms = 6) { const from = messages.length; let value; m.flushSync(() => { value = fn(L()); }); await settle(ms); t.last = value; return messages.slice(from).map(x => x.text); },
