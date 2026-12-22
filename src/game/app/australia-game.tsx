@@ -661,7 +661,7 @@ import {
   v111GuardianContext, v111HalfFares, v111LocateSectionInPage, v111MarkPaid, v111ProposalMark, v111RivalStakes, v111RunWorldButton, v111SessionHoldsTurn,
   v111WithEdits, v111WorldBlocker, type V111WorldButton, type V111WorldParams, v111WorldPrice, V112_CHANGELOG,
 } from '../data/foundations-v111';
-import { isKernelMatch, V113_CHANGELOG, v113RulesVersionForNewMatch } from '../data/foundations-v113';
+import { isKernelMatch, V113_CHANGELOG, v113RulesVersionForNewMatch, V114_CHANGELOG } from '../data/foundations-v113';
 import { kernelExtraPrice, kernelRefusal } from '../../kernel/play';
 import { kernelNightStory } from '../../kernel/story';
 import { KERNEL_NOTE_TYPES, KERNEL_READY_ABILITIES, type KernelHands, KernelPlay } from '../play/kernel-play';
@@ -669,8 +669,9 @@ import { kernelChangedFields, kernelOptionalNight } from '../play/kernel-extras'
 import { KernelQuotes } from '../play/kernel-quotes';
 import { atlasDeal, atlasMoves } from '../play/atlas-quotes';
 import { matchOutlook, type MatchOutlook, MatchOutlookCard } from '../play/match-outlook';
+import { adviserKnows, adviserMoveOf, adviserMoves, type AdviserPromise, adviserRanked, adviserWhy } from '../play/adviser-moves';
 import { AskTalk } from '../ask/ask-talk';
-import { atlasAnswersKey, AtlasDesk, type AtlasHands, atlasMenuEntries, atlasMisfit, AtlasPlay, AtlasSettingRow } from '../play/atlas-host';
+import { atlasAnswersKey, AtlasDesk, type AtlasHands, atlasMenuEntries, atlasMisfit, AtlasPlay, atlasRivalOf, AtlasSettingRow } from '../play/atlas-host';
 // </imports>
 // ============================================================================
 // SECTION 21: MAIN COMPONENT
@@ -1769,7 +1770,7 @@ export function AustraliaGame() {
   // V11.3: the Atlas. The desk remembers what is open on it for as long as the game runs; what its buttons need from the rest of the game is written down as atlasHandsRef, below.
   const [atlasDesk] = useState(() => new AtlasDesk(kernelGame));
   const [askTalk] = useState(() => new AskTalk(kernelGame)); // V11.4: questions typed on the old page
-  const outlookHere = (): MatchOutlook | null => (gameState.gameMode === 'game' || gameState.gameMode === 'end' ? matchOutlook(kernelGame, askWaitRef.current === '') : null); // V11.4: the one forecast, for the older windows
+  const outlookHere = (): MatchOutlook | null => (gameState.gameMode === 'game' || gameState.gameMode === 'end' ? matchOutlook(kernelGame, askWaitRef.current === '' && atlasMisfit(gameState, gameSettings, false) === '', atlasDesk.read().stake) : null); // V11.4: the one forecast, for the older windows
   const atlasHandsRef = useRef<AtlasHands | null>(null);
   const [atlasHands] = useState(() => (): AtlasHands => atlasHandsRef.current as AtlasHands);
   const [atlasEndView, setAtlasEndView] = useState<{ round: number; map: boolean } | null>(null); // the page somebody chose at the end of a match: the map, or the full results
@@ -3287,6 +3288,7 @@ function dispatchGameSettingsChange(
     intentCandidateCacheRef.current = { fingerprint, candidates };
     setIntentRecCandidates(candidates);
   }, [isLiveIntentMatch, bgAdvisorActive, gameState, player, coPilotRuntimeContext]);
+  const adviserStake = atlasDesk.read().stake;
   const intentLayerComputed = useMemo(() => {
     const actor = resolveIntentActor(gameState, player);
     const idleObjective: CurrentObjective = {
@@ -3359,18 +3361,23 @@ function dispatchGameSettingsChange(
       publicFinance: pf12Ranking,
       households: hh13Ranking
     });
+    // V11.4: where the Atlas can show the match, the older pages recommend the adviser's moves too. A strategy or a goal of the player's own comes first.
+    const adviserSpeaks = atlasMisfit(gameState, gameSettings, false) === '' && gi3Stored?.active?.status !== 'active' && !gameState.playerTrackedObjective;
+    const now = adviserSpeaks ? kernelGame.look() : null;
+    const told = !now ? null : now.turn === 0 ? adviserRanked(now, adviserMoves(now, atlasRivalOf(now), adviserStake), contextualRanked) : []; // the rival's turn: nothing can be done now
     return {
       actor,
       objective,
-      recs,
+      recs: told ? told.slice(0, 3) : recs,
       attention: classifyPlayerAttentionState(gameState, gameSettings, actor, objective),
       assistanceLevel: mapAssistanceLevelFromProfile(gameSettings.smartSettingsProfile, gameSettings),
       goalOptions: listIntentGoalOptions(gameState, gameSettings, actor),
       onboardingHint: collectIntentOnboardingHints(gameState, gameSettings, actor, objective)[0] || null,
-      contextualRanked,
-      invalidCandidates: (v99LiveCandidates || []).filter((c: any) => c && c.isValid === false)
+      contextualRanked: told ?? contextualRanked,
+      adviser: told !== null,
+      invalidCandidates: (v99LiveCandidates || []).filter((c: any) => c && c.isValid === false && !(now && adviserKnows(now, c)))
     };
-  }, [gameState, gameSettings, player, isLiveIntentMatch, intentRecCandidates, v99FailedDoIt]);
+  }, [gameState, gameSettings, player, aiPlayer, isLiveIntentMatch, intentRecCandidates, v99FailedDoIt, v99RetryOffer, kernelGame, adviserStake]);
   // Advisor / Assistant / On-Request read the human's condition from the reducer state, which in
   // 1v1 modes carries no `player` (and in team mode an unsynced one) — cash read as $0, so every
   // recommendation was "CRITICAL — Emergency Insolvency Rescue" on Day 1 with $1,000 in hand. This
@@ -10348,8 +10355,21 @@ function dispatchGameSettingsChange(
     setUiState(prev => v115DockNormalize(prev, (typeof updates === 'function' ? updates(prev) : { ...prev, ...updates }), v115DockRef.current)); // V11.0 (SECTION 20BR): off, the very same state; docked, one of the six windows at a time (the one just opened), its tab remembered
   }, []);
 
+  /** V11.4: plays a move by its key if it still offers what the button showed. False = it did not run, and the player has been told why. */
+  const playPromised = useCallback(({ key, deal }: AdviserPromise): boolean => {
+    const now = kernelGame.look(), moves = atlasMoves(now, key);
+    if (!moves || moves.length === 0) return false;
+    if (atlasDeal(now, key) !== deal) { addNotification('That changed a moment ago. Look again before you press.', 'warning'); return false; }
+    return kernelGame.pressAll(moves);
+  }, [kernelGame, addNotification]);
+
   const executeIntentRecommendation = useCallback((candidate: any) => {
     if (!candidate) return;
+    const told = adviserMoveOf(candidate);
+    if (told) {
+      if (playPromised(told.rulebook) && shouldExplainCoPilotAction(gameSettings, candidate)) updateUiState({ intentTeaching: summarizeActionImpact(candidate) });
+      return;
+    }
     const rec = typeof convertCandidateToRecommendation === 'function'
       ? convertCandidateToRecommendation(candidate, player?.id || 'player', gameState.turnCounter || gameState.day || 1)
       : { title: candidate.title, multiTurnPlanSequence: [{ actionType: candidate.actionType, targetId: candidate.targetId }], id: candidate.id };
@@ -10358,7 +10378,7 @@ function dispatchGameSettingsChange(
       const expl = summarizeActionImpact(candidate);
       updateUiState({ intentTeaching: expl });
     }
-  }, [executeCoPilotRecommendationAsHuman, player, gameState, gameSettings, updateUiState]);
+  }, [executeCoPilotRecommendationAsHuman, playPromised, player, gameState, gameSettings, updateUiState]);
 
   const openIntentNav = useCallback((nav?: IntentNavAction | null) => {
     if (!nav) return;
@@ -32453,7 +32473,8 @@ function dispatchGameSettingsChange(
     attention: isLiveIntentMatch ? intentLayerComputed.attention : null,
     apRemaining: v9ApRemaining,
     isHumanTurn: isPlayerTurnForCoPilot,
-    surfaces: v9Surfaces
+    surfaces: v9Surfaces,
+    adviser: intentLayerComputed.adviser
   }), [intentLayerComputed, isLiveIntentMatch, v9ApRemaining, isPlayerTurnForCoPilot, v9Surfaces]);
 
   const v9WinLines = useMemo(() => {
@@ -32697,6 +32718,7 @@ function dispatchGameSettingsChange(
         opponentValue: getCompetitiveMetricValue(metric, { side: 'opponent', teamMode: isTeamMode }),
         lines: v9WinLines,
         regionsTarget: metric === 'regions' ? REGION_CONTROL_MAJORITY : null,
+        regionsIdle: metric !== 'regions' && isKernelMatch(gameState),
         playerRegions: playerControlledRegions,
         rivalRegions: aiControlledRegions
       } : null,
@@ -35921,7 +35943,7 @@ function dispatchGameSettingsChange(
     // V9.6 (SECTION 20AH): approach / chain / reputation questions are answered by the Challenge Decision System.
     const wp2Answer = wp2AdvisorRef.current?.(query) || null;
     if (wp2Answer) { pushIntelAnswer(wp2Answer); return; }
-    const told = own ? askTalk.answer(query, askWaitRef.current) : null;
+    const told = own ? askTalk.answer(query, askWaitRef.current, gi3StateRef.current?.active?.status === 'active') : null;
     if (told) { pushIntelAnswer(told); return; }
     giQueryCounterRef.current += 1;
     setV9IntelBusy(true);
@@ -36031,12 +36053,14 @@ function dispatchGameSettingsChange(
       case 'open':
         openIntentNav(button.nav || candidate?.navigation || null);
         return;
-      case 'why':
+      case 'why': {
         if (!candidate) return;
+        const told = candidate.execution?.kind === 'copilot_candidate' ? adviserMoveOf(candidate.execution.candidate) : null; // V11.4: the adviser's reasons, with the win chance
         giContextRef.current = noteGIContextEntity(giContextRef.current, { kind: 'action', id: candidate.id, label: candidate.label, confidence: 1, source: 'context' });
-        pushIntelAnswer(buildWhyActionIntelligenceAnswer({ query: `Why ${candidate.legal ? '' : 'not '}${candidate.label}?`, candidate, actionSet: v9ActionSet, control: playerControlState, tradeoffs: buildDecisionTradeoffLines({ candidate, actionSet: v9ActionSet, apRemaining: v9ApFinite ? v9ApRemaining : null, cohesion: v9CohesionRef.current, daysLeft: Math.max(0, Number(gameSettings.totalDays || 0) - Number(gameState.day || 0)), cash: Number(player?.money || 0) }) }));
+        pushIntelAnswer(buildWhyActionIntelligenceAnswer({ query: `Why ${candidate.legal ? '' : 'not '}${candidate.label}?`, candidate, facts: told ? adviserWhy(kernelGame, told, (v9ActionSet?.ranked || []).filter(c => c.id !== candidate.id && c.legal && c.execution?.kind === 'copilot_candidate')) : null, actionSet: v9ActionSet, control: playerControlState, tradeoffs: buildDecisionTradeoffLines({ candidate, actionSet: v9ActionSet, apRemaining: v9ApFinite ? v9ApRemaining : null, cohesion: v9CohesionRef.current, daysLeft: Math.max(0, Number(gameSettings.totalDays || 0) - Number(gameState.day || 0)), cash: Number(player?.money || 0) }) }));
         setExperienceLayer('intelligence');
         return;
+      }
       case 'alternatives':
         pushIntelAnswer(buildAlternativesIntelligenceAnswer({ query: 'Show alternatives', actionSet: v9ActionSet, control: playerControlState, excludeId: button.candidateId || v9ActionSet.recommended?.id }));
         setExperienceLayer('intelligence');
@@ -36059,13 +36083,9 @@ function dispatchGameSettingsChange(
       case 'ask':
         if (button.query) void submitIntelligenceQuery(button.query, button.id.startsWith('fu_ask_'));
         return;
-      case 'play': { // V11.4: compared with what the answer showed, then played like every other move
-        const now = kernelGame.look(), moves = button.play ? atlasMoves(now, button.play.key) : null;
-        if (!moves || moves.length === 0) return;
-        if (atlasDeal(now, button.play!.key) !== button.play!.deal) { addNotification('That changed a moment ago. Ask again before you press.', 'warning'); return; }
-        kernelGame.pressAll(moves);
+      case 'play': // V11.4: compared with what the answer showed, then played like every other move
+        if (button.play) playPromised(button.play);
         return;
-      }
       case 'deeplink':
         if (button.deepLink) askAI.applyDeepLink(button.deepLink);
         return;
@@ -38679,8 +38699,12 @@ function dispatchGameSettingsChange(
               <SettingsSection id="interface.changelog" tab="interfaceAcc" title="What's New" chips={['UX only']}>
                 {/* V10.1 (SECTION 20BA): the current release leads the list (its label derives from VERSION_CONSTANTS); V10.0 and V9.9 follow. */}
                 {/* V11.0 (SECTION 20BL): V11.0 now leads the list; V10.1's entry keeps its own version written out. */}
+                <div className="mb-3 pb-3 border-b border-current border-opacity-10" data-testid="v114-whats-new">
+                  <div className="text-sm font-semibold mb-1">{V114_CHANGELOG[0]} <span className="text-xs font-normal opacity-60">· v{VERSION_CONSTANTS.GAME_VERSION}</span></div>
+                  <div className="text-xs opacity-80">{V114_CHANGELOG.slice(1).map(item => <div key={item}>- {item}</div>)}</div>
+                </div>
                 <div className="mb-3 pb-3 border-b border-current border-opacity-10" data-testid="v113-whats-new">
-                  <div className="text-sm font-semibold mb-1">{V113_CHANGELOG[0]} <span className="text-xs font-normal opacity-60">· v{VERSION_CONSTANTS.GAME_VERSION}</span></div>
+                  <div className="text-sm font-semibold mb-1">{V113_CHANGELOG[0]} <span className="text-xs font-normal opacity-60">· v11.3.0</span></div>
                   <div className="text-xs opacity-80">{V113_CHANGELOG.slice(1).map(item => <div key={item}>- {item}</div>)}</div>
                 </div>
                 <div className="mb-3 pb-3 border-b border-current border-opacity-10" data-testid="v112-whats-new">

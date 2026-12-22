@@ -155,7 +155,10 @@ export function kernelExpectNight(s: KernelState): void {
     side.used = 0; side.granted = 0; side.bought = 0; side.freeTryUsed = false; side.trips = 0; side.tired *= OVERRIDE_FATIGUE_DECAY; side.abilityLeft = side.who.abilityUses;
     if (season !== s.season) for (let k = 0; k < side.closed.length; k++) side.closed[k] = 0;
     if (turned) for (let r = 0; r < side.influence.length; r++) side.influence[r] *= contest!.keep;
-    if (side.loans.length > 0) side.cash = Math.max(0, side.cash - side.loans.reduce((sum, l) => sum + (l.principal ?? l.amount), 0) * LOAN_INTEREST_RATE * side.mods.interest);
+    if (side.loans.length > 0) {
+      side.cash = Math.max(0, side.cash - side.loans.reduce((sum, l) => sum + (l.principal ?? l.amount), 0) * LOAN_INTEREST_RATE * side.mods.interest);
+      side.loans = side.loans.map(l => (l.accrued > 0 ? l : { ...l, accrued: (l.principal ?? l.amount) * LOAN_INTEREST_RATE })); // from now on it can be paid back without another night's interest
+    }
     if (side.perks & PERK_MOGUL) side.cash += 100;
   }
   if (land) { s.sides[0].cash += land[0]; s.sides[1].cash += land[1]; }

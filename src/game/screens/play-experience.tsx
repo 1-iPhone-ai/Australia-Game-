@@ -27,6 +27,8 @@ import { v99FreeMovesBeforeEndTurn, v99IsRolledAction, v99TruthfulDebtCards, v99
 import { v101ControlBarIsCompact } from '../saves/first-run-and-save-safety';
 import { v110LabTotals } from './find-anything';
 import { v111FreeMoneyBeforeEndTurn } from '../data/foundations-v111';
+import { atlasMany } from '../play/atlas-quotes';
+import { adviserMoveOf } from '../play/adviser-moves';
 // </imports>
 // ============================================================================
 // SECTION 20B: V9 EXPERIENCE UNIFICATION
@@ -566,6 +568,8 @@ export interface ContextualActionCandidate {
   backgroundReason?: string | null;
   backgroundStrategicAlignment?: number | null;
   backgroundRisk?: number | null;
+  /** V11.4: what the adviser would do now. It stands first, whatever the points of the others. */
+  leads?: boolean;
 }
 
 export interface ContextualSurfaceInput {
@@ -588,6 +592,8 @@ export interface ContextualActionInput {
   apRemaining: number;
   isHumanTurn: boolean;
   surfaces?: ContextualSurfaceInput[];
+  /** V11.4: the list is the adviser's. When none of its moves leads, the adviser would end the day. */
+  adviser?: boolean;
 }
 
 export interface ContextualActionSet {
@@ -604,7 +610,7 @@ export interface ContextualActionSet {
 const CONTEXTUAL_ACTION_ICONS: Record<string, string> = {
   travel: '✈️', challenge: '🎯', sell: '💰', market: '💰', buy: '🛍️', craft: '🔨', invest: '🏦', loan: '🏦',
   contract: '📜', infrastructure: '🏗️', expedition: '🧭', relic: '🗿', sabotage: '🕵️', deposit: '🏛️', region: '🏛️',
-  equipment: '🛒', negotiat: '🤝', treasury: '🏦', governance: '🏛️', end_turn: '⏭️', rest: '😴', gather: '⛏️'
+  equipment: '🛒', negotiat: '🤝', treasury: '🏦', governance: '🏛️', override: '➕', end_turn: '⏭️', rest: '😴', gather: '⛏️'
 };
 
 export function iconForContextualAction(actionType: string, category?: string): string {
@@ -670,6 +676,7 @@ export function buildContextualActionSet(input: ContextualActionInput): Contextu
     const id = String(rec?.id || c.id || `${rec?.actionType}_${c.targetId || ''}`);
     if (!id || seenIds.has(id)) continue;
     seenIds.add(id);
+    const told = adviserMoveOf(c), settled = typeof rec.settled === 'number' ? rec.settled : null; // V11.4: the adviser's own list needs no points
     const utility = Math.round(Number(c.utilityScore || 0));
     const alignment = Math.round(Number(rec.objectiveAlignment || 0));
     const riskPenalty = Math.round(Number(c.riskFactor || 0) * 0.15);
@@ -691,7 +698,7 @@ export function buildContextualActionSet(input: ContextualActionInput): Contextu
     const hhA = rec.householdAlignment || null; const hhPoints = hhA ? Math.round(hhA.relevanceDelta * 0.25) : 0;
     if (hhA && hhPoints) breakdown.push({ factor: hhPoints > 0 ? `Household impact: ${hhA.reason}` : `Concentration strain: ${hhA.reason}`, points: hhPoints });
     if (addressesAttention && urgencyBoost) breakdown.push({ factor: `Addresses: ${attention?.label}`, points: urgencyBoost });
-    const relevance = breakdown.reduce((sum, f) => sum + f.points, 0);
+    const relevance = settled ?? breakdown.reduce((sum, f) => sum + f.points, 0);
     const cost = Number(rec.costEstimate || 0);
     const cashDelta = Number(c.expectedStateDelta?.cashDelta || 0);
     const reasons = [...(rec.whyPoints || [])];
@@ -709,20 +716,21 @@ export function buildContextualActionSet(input: ContextualActionInput): Contextu
       blockReason: null,
       relevance,
       urgency: addressesAttention && attention?.state === 'critical' ? 'critical' : relevance >= 80 ? 'high' : 'normal',
-      benefit: cashDelta > 0 && !v99IsRolledAction(c.actionType, c.parameters) ? `Expected +$${Math.round(cashDelta).toLocaleString('en-AU')}` : (c.expectedOutcome || null), // V9.9 (SECTION 20AR): a wager shows its odds and stakes, not an average dressed as a result
-      risk: describeContextualRisk(Number(c.riskFactor || 0)),
+      benefit: told ? null : cashDelta > 0 && !v99IsRolledAction(c.actionType, c.parameters) ? `Expected +$${Math.round(cashDelta).toLocaleString('en-AU')}` : (c.expectedOutcome || null), // V9.9 (SECTION 20AR): a wager shows its odds and stakes, not an average dressed as a result
+      risk: told ? null : describeContextualRisk(Number(c.riskFactor || 0)),
       costEstimate: cost > 0 ? cost : 0,
-      apCost: Number(rec.apCost ?? c.apCost ?? 1),
+      apCost: rec.actionType === 'action_override' && told ? null : Number(rec.apCost ?? c.apCost ?? 1),
       objectiveRelation: alignment > 0 && objective ? `Supports your goal: ${objective.title}` : null,
       reasons,
-      evidence: [
+      evidence: told ? ['Worked out by the rules of the match for the position as it stands. No dice were rolled for it.'] : [
         `Co-Pilot candidate scoring — utility ${utility}, risk ${Math.round(Number(c.riskFactor || 0))}, reward ${Math.round(Number(c.rewardScore || 0))}`,
         `Passed the canonical legality filter: ${rec.apCost ?? 1} AP${cost > 0 ? `, $${cost.toLocaleString('en-AU')}` : ', no cash cost'} (you have ${apRemaining} AP)`
       ],
-      sourceSystem: 'Co-Pilot action candidates',
-      confidence: Number.isFinite(Number(c.rewardScore)) ? Math.max(0, Math.min(1, Number(c.rewardScore) / 100)) : null,
+      sourceSystem: told ? 'Adviser' : 'Co-Pilot action candidates',
+      confidence: told ? null : Number.isFinite(Number(c.rewardScore)) ? Math.max(0, Math.min(1, Number(c.rewardScore) / 100)) : null,
       requiresConfirmation: false,
-      scoreBreakdown: breakdown,
+      scoreBreakdown: told ? [] : breakdown,
+      ...(told?.leads ? { leads: true } : {}),
       strategyAlignment: strat,
       nationalPriorityAlignment: npA,
       economicGeographyAlignment: egA,
@@ -827,19 +835,20 @@ export function buildContextualActionSet(input: ContextualActionInput): Contextu
       sourceSystem: 'Turn structure',
       confidence: null,
       requiresConfirmation: false,
-      scoreBreakdown: [{ factor: noAp ? 'No Action Points left' : 'Fallback', points: noAp ? 1000 : 5 }]
+      scoreBreakdown: [{ factor: noAp ? 'No Action Points left' : 'Fallback', points: noAp ? 1000 : 5 }],
+      ...(input.adviser && !actionable.some(a => a.leads) ? { leads: true } : {})
     });
   }
 
   v99FreeMovesBeforeEndTurn(actionable); // V9.9 (SECTION 20AR, W4A — f3-01): the free retry leads; End Turn is "the only move" only when it is
   v111FreeMoneyBeforeEndTurn(actionable); // V11.1: goods are sold before the day ends
-  actionable.sort(compareContextualCandidates);
+  actionable.sort((a, b) => Number(b.leads === true) - Number(a.leads === true) || compareContextualCandidates(a, b)); // V11.4: the adviser's move first
   const recommended = actionable[0] || null;
   const useful = actionable.slice(1, 4);
 
   // Blocked-but-important: canonical validator rejections that would beat what you can do now,
   // or that speak to your goal. The block itself is the useful information ("need $X more").
-  const topUtility = Number((input.rankedRecommendations?.[0]?.candidate as any)?.utilityScore || 0);
+  const topUtility = input.adviser ? 100 : Number((input.rankedRecommendations?.[0]?.candidate as any)?.utilityScore || 0); // V11.4: nothing "scores higher" than the adviser's move; what speaks to your goal is still named
   const objTokens = new Set(contextualTokens(`${objective?.title || ''} ${objective?.recommendedNextStep?.label || ''}`));
   const blocked: ContextualActionCandidate[] = [];
   const invalid = [...(input.invalidCandidates || [])]
@@ -1130,7 +1139,7 @@ export function nextIntelligenceAnswerId(prefix: string): string {
 export function describeContextualCost(c: ContextualActionCandidate): string {
   const bits: string[] = [];
   if (typeof c.costEstimate === 'number' && c.costEstimate > 0) bits.push(`$${c.costEstimate.toLocaleString('en-AU')}`);
-  if (typeof c.apCost === 'number' && c.apCost > 0) bits.push(`${c.apCost} AP`);
+  if (typeof c.apCost === 'number' && c.apCost > 0) bits.push(c.sourceSystem === 'Adviser' ? atlasMany(c.apCost, 'action') : `${c.apCost} AP`);
   return bits.length ? bits.join(' • ') : 'No cost';
 }
 
@@ -1261,9 +1270,9 @@ export function buildAlternativesIntelligenceAnswer(input: {
   excludeId?: string | null;
 }): GameIntelligenceAnswer {
   const all = (input.actionSet?.ranked || []).filter(c => c.id !== input.excludeId);
-  const picks = all.slice(0, 4);
+  const picks = all.slice(0, 4), told = (input.actionSet?.ranked || []).some(c => c.sourceSystem === 'Adviser'); // V11.4: the adviser's list has an order, not points
   const lines = picks.length
-    ? picks.map((c, i) => `${i + 1}. ${c.label} — score ${Math.round(c.relevance)}; ${c.reasons[0] || c.description || 'legal now'} (${describeContextualCost(c)})`)
+    ? picks.map((c, i) => `${i + 1}. ${c.label} — ${told ? '' : `score ${Math.round(c.relevance)}; `}${c.reasons[0] || c.description || 'legal now'} (${describeContextualCost(c)})`)
     : ['No other ranked alternatives are available right now.'];
   const blocked = (input.actionSet?.blocked || []).filter(c => c.id !== input.excludeId).slice(0, 2);
   if (blocked.length) lines.push(...blocked.map(c => `Blocked: ${c.label} — ${c.blockReason}`));
@@ -1279,7 +1288,7 @@ export function buildAlternativesIntelligenceAnswer(input: {
     kind: picks.length ? 'alternatives' : 'insufficient',
     title: 'Best alternatives',
     lines,
-    evidence: picks.map(c => ({ source: c.sourceSystem, detail: `${c.label}: ${c.scoreBreakdown.map(f => `${f.factor} ${f.points >= 0 ? '+' : ''}${Math.round(f.points)}`).join(', ')}` })),
+    evidence: picks.map(c => ({ source: c.sourceSystem, detail: told ? `${c.label}: ${c.evidence[0] || c.description}` : `${c.label}: ${c.scoreBreakdown.map(f => `${f.factor} ${f.points >= 0 ? '+' : ''}${Math.round(f.points)}`).join(', ')}` })),
     buttons,
     sourceSystems: ['Contextual Action System'],
     grounded: picks.length > 0
@@ -1293,20 +1302,24 @@ export function buildWhyActionIntelligenceAnswer(input: {
   control: PlayerControlState;
   /** V9.1: what doing this costs you right now (opportunity cost) — gameplay explanation, not telemetry. */
   tradeoffs?: string[];
+  /** V11.4: the adviser's own reasons (adviserWhy). They take the place of the points. */
+  facts?: readonly string[] | null;
 }): GameIntelligenceAnswer {
-  const c = input.candidate;
+  const c = input.candidate, facts = input.facts && input.facts.length ? input.facts : null;
   const lines: string[] = [];
   if (!c.legal) {
     lines.push(`Blocked: ${c.blockReason || 'the canonical validator rejected this action.'}`);
   }
-  if (c.reasons.length) lines.push(`Why it matters: ${c.reasons.join('; ')}.`);
+  if (facts) lines.push(...facts);
+  else if (c.reasons.length) lines.push(`Why it matters: ${c.reasons.join('; ')}.`);
   if (c.objectiveRelation) lines.push(c.objectiveRelation + '.');
   lines.push(`Cost: ${describeContextualCost(c)}.`);
   if (c.benefit) lines.push(`Expected benefit: ${c.benefit}.`);
   if (c.risk) lines.push(`Risk: ${c.risk}.`);
   const ranked = input.actionSet?.ranked || [];
   const idx = ranked.findIndex(r => r.id === c.id);
-  if (c.legal && idx === 0 && ranked[1]) {
+  if (facts) { /* the facts name the next best move */ }
+  else if (c.legal && idx === 0 && ranked[1]) {
     lines.push(`It outranks ${ranked[1].label} (score ${Math.round(c.relevance)} vs ${Math.round(ranked[1].relevance)}).`);
   } else if (c.legal && idx > 0) {
     lines.push(`It ranks #${idx + 1}; ${ranked[0].label} currently scores higher (${Math.round(ranked[0].relevance)} vs ${Math.round(c.relevance)}).`);
@@ -1319,7 +1332,7 @@ export function buildWhyActionIntelligenceAnswer(input: {
   }
   const evidence: GameIntelligenceEvidence[] = [
     ...c.evidence.map(detail => ({ source: c.sourceSystem, detail })),
-    { source: 'Relevance score', detail: c.scoreBreakdown.map(f => `${f.factor} ${f.points >= 0 ? '+' : ''}${Math.round(f.points)}`).join(', ') || 'n/a' }
+    ...(facts ? [] : [{ source: 'Relevance score', detail: c.scoreBreakdown.map(f => `${f.factor} ${f.points >= 0 ? '+' : ''}${Math.round(f.points)}`).join(', ') || 'n/a' }])
   ];
   return {
     id: nextIntelligenceAnswerId('why'),

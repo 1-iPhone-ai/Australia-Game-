@@ -19,7 +19,7 @@ function happened(before, now, challengeNames, news) {
   const words = [];
   if (now.currentRegion !== before.currentRegion) words.push([now.currentRegion, t.g.REGIONS[now.currentRegion]?.name]);
   const sold = [...new Set(before.inventory)].find(x => before.inventory.filter(y => y === x).length > (now.inventory || []).filter(y => y === x).length);
-  if (sold && now.money > before.money) words.push([sold]);
+  if (sold && now.money > before.money) words.push([sold, 'Sell everything']);
   const tried = challengeNames.find(n => news.some(m => m.includes(n)));
   if (tried && now.currentRegion === before.currentRegion) words.push([tried]);
   return words;

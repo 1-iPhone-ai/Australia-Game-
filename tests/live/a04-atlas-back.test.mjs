@@ -30,7 +30,13 @@ async function sameAsPlayed(day) {
   assert.ok(root.querySelectorAll('.atlas-log li').length > 0, `something happened on day ${day}`);
   await click(t, [...root.querySelectorAll('.atlas-questions button')][0]);
   const bars = [...atlas.root().querySelectorAll('.atlas-answer .atlas-bars li b')].map(b => signed(b.textContent));
-  assert.equal(bars.reduce((a, b) => a + b, 0), was.cash[0] - was.cash[1], `the reasons of day ${day} add up`);
+  const gap = was.cash[0] - was.cash[1];
+  if (day > 1) assert.equal(bars.reduce((a, b) => a + b, 0), gap, `the reasons of day ${day} add up`);
+  else { // nobody had moved yet: only the cash both sides began with differed
+    assert.equal(bars.length, 0);
+    const said = atlas.text('.atlas-answer'), much = Math.abs(gap).toLocaleString('en-US');
+    assert.ok(gap === 0 ? said.includes('You started level') : said.includes(`You started $${much} ${gap > 0 ? 'ahead: you began' : 'behind: '}`) && said.includes('with more cash'), said);
+  }
   await click(t, [...atlas.root().querySelectorAll('.atlas-questions button')][0]);
 }
 

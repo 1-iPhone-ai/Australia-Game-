@@ -22,7 +22,7 @@ npm test
 npm run release
 ```
 
-`npm test` runs every check. `npm run release` writes the single-file game, `(V11.3) australia-game-with-ai.tsx`, and the one-page build.
+`npm test` runs every check. `npm run release` writes the single-file game, `(V11.4) australia-game-with-ai.tsx`, and the one-page build.
 
 ## Where to read on
 

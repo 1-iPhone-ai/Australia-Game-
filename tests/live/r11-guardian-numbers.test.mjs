@@ -25,7 +25,7 @@ async function match({ settings = {}, experience = 'explorer', player = {}, stat
 
 test('all three actions used with the real buttons: Guardian does not claim that any are left', async () => {
   await match();
-  for (let n = 3; n > 0; n--) { assert.equal(left(), n); await t.press(/^Do It$/); }
+  for (let n = 0; n < 9 && left() > 0; n++) await t.press(/^Do It$/); // a sale on the way uses no action
   assert.equal(left(), 0);
   assert.deepEqual((await says()).filter(s => /Unspent|unused/.test(s)), []);
   const day = t.L().gameState.day;

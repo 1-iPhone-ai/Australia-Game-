@@ -127,11 +127,12 @@ const v9Matches = (a: string | null | undefined, b: string | null | undefined) =
 /** ONE recommendation from the ranked canonical candidates, agreement-weighted; the player's strategy wins ties. */
 export function v9ResolveRecommendation(i: V9CohesionInputs): { recommended: V9CohesionRecommendation | null; useful: V9Cohesion['useful'] } {
   const legal = i.actions.ranked.filter(c => c.legal && c.execution?.kind !== 'end_turn');
-  if (!legal.length) {
+  const toldToEnd = i.actions.ranked.some(c => c.leads === true && c.execution?.kind === 'end_turn'); // V11.4: the adviser would end the day, whatever else could be opened
+  if (!legal.length || toldToEnd) {
     // V9.9 (SECTION 20AR): with nothing left to do the card offers End Turn. It used to show the goal's next step
     // ("Protect your cash lead…") as the recommended action even with no actions left.
     const end = i.isHumanTurn ? i.actions.ranked.find(c => c.legal && c.execution?.kind === 'end_turn') : undefined;
-    return { recommended: end ? finalDayEndTurnCard<V9CohesionRecommendation>({ candidateId: end.id, label: end.label, icon: end.icon, why: end.reasons[0] || end.description, cost: 'Free', helps: null, risk: null, strength: 'Strong recommendation', provenance: ['Turn structure'], alternativeNote: null, doLabel: v99PrimaryButtonLabel(end) }, i.day, i.totalDays) /* V9.9 (SECTION 20AS, W3F1): on the final day the card says that End Turn finishes the match */ : null, useful: [] };
+    return { recommended: end ? finalDayEndTurnCard<V9CohesionRecommendation>({ candidateId: end.id, label: end.label, icon: end.icon, why: end.reasons[0] || end.description, cost: 'Free', helps: null, risk: null, strength: 'Strong recommendation', provenance: ['Turn structure'], alternativeNote: null, doLabel: v99PrimaryButtonLabel(end) }, i.day, i.totalDays) /* V9.9 (SECTION 20AS, W3F1): on the final day the card says that End Turn finishes the match */ : null, useful: legal.slice(0, v9Simple(i.presentation) ? 2 : 4).map(c => ({ candidateId: c.id, label: c.label, icon: c.icon, why: c.reasons[0] || c.description, cost: v9CostOf(c), doLabel: v99PrimaryButtonLabel(c) })) };
   }
   const stratLabel = i.strategy?.nextMove?.label || null;
   const bgLabel = i.background?.nextMove?.label || null; const bgId = i.background?.nextMove?.actionId || null;
@@ -145,22 +146,24 @@ export function v9ResolveRecommendation(i: V9CohesionInputs): { recommended: V9C
     let score = c.relevance - idx * 0.01 + (byRank ? 6 : 0) + (byStrategy ? (i.strategy?.locked ? 25 : 9) : 0) + (byBg ? 5 : 0) + (byObjective ? 6 : 0) - (conflict ? (i.strategy?.locked ? 30 : 12) : 0) + (c.urgency === 'critical' ? 20 : 0);
     return { c, score, byStrategy, byBg, byObjective, byRank, conflict };
   }).sort((a, b) => b.score - a.score || a.c.id.localeCompare(b.c.id));
-  const top = scored[0];
-  const provenance = [top.byStrategy ? 'Your strategy' : null, top.byObjective ? 'Current objective' : null, top.byBg ? 'Situation analysis' : null, top.byRank ? 'Action ranking' : null].filter(Boolean) as string[];
+  const told = scored.find(x => x.c.leads === true); // V11.4: in a rulebook match the adviser's move is the recommendation
+  const top = told || scored[0];
+  const provenance = [told ? 'Adviser' : null, top.byStrategy ? 'Your strategy' : null, top.byObjective ? 'Current objective' : null, top.byBg ? 'Situation analysis' : null, top.byRank && !told ? 'Action ranking' : null].filter(Boolean) as string[];
   // Disagreement: the situation analysis prefers something else — say so, never silently override the plan.
   const bgPick = scored.find(x => x.byBg && x.c.id !== top.c.id && !x.byStrategy);
   let alternativeNote: string | null = null;
   const ivFor = i.background?.intervention && bgPick && (!i.background.intervention.actionId || i.background.intervention.actionId === bgPick.c.id) ? i.background.intervention : null;
   if (bgPick && ivFor && (ivFor.subjectKind === 'threat' || ivFor.level !== 'notice')) alternativeNote = `Alternative: ${bgPick.c.label}. ${ivFor.message.replace(/\.$/, '')}${top.byStrategy ? `, but ${top.c.label} stays aligned with your ${i.strategy?.locked ? 'locked ' : ''}strategy` : ''}.`;
   else if (bgPick && bgPick.c.backgroundReason) alternativeNote = `Also worth considering: ${bgPick.c.label} — ${bgPick.c.backgroundReason.replace(/\.$/, '')}.`;
+  if (told) alternativeNote = null; // V11.4: the adviser has weighed the others; they are listed below, best first
   const agree = [top.byStrategy, top.byBg, top.byObjective].filter(Boolean).length;
-  const strength: V9CohesionRecommendation['strength'] = top.c.urgency === 'critical' || agree >= 2 ? 'Strong recommendation' : (top.c.confidence !== null && top.c.confidence !== undefined && top.c.confidence < 0.4) ? 'Uncertain' : 'Worth considering';
+  const strength: V9CohesionRecommendation['strength'] = told ? (scored.some(x => x !== told && x.c.relevance >= told.c.relevance * 0.9) ? 'Worth considering' : 'Strong recommendation') : top.c.urgency === 'critical' || agree >= 2 ? 'Strong recommendation' : (top.c.confidence !== null && top.c.confidence !== undefined && top.c.confidence < 0.4) ? 'Uncertain' : 'Worth considering';
   const helps = top.byStrategy && i.strategy ? `advances your current phase (${i.strategy.phases[i.strategy.phaseIndex] || 'strategy'})` : top.byObjective && i.objective ? `advances ${i.objective.title}` : top.c.benefit;
   const why = top.byStrategy && stratLabel && v9Matches(top.c.label, stratLabel) ? (i.strategy?.nextMove?.reason || top.c.reasons[0] || top.c.description) : (top.c.reasons[0] || top.c.backgroundReason || top.c.description);
   const recommended: V9CohesionRecommendation = { candidateId: top.c.id, label: top.c.label, icon: top.c.icon, why, cost: v9CostOf(top.c), helps: helps || null, risk: top.c.risk, strength, provenance, alternativeNote, doLabel: v99PrimaryButtonLabel(top.c) };
   const max = v9Simple(i.presentation) ? 2 : 4;
   const useful: V9Cohesion['useful'] = [];
-  scored.slice(1).forEach(x => { if (useful.length < max && !useful.some(u => v9Matches(u.label, x.c.label)) && !v9Matches(x.c.label, top.c.label)) useful.push({ candidateId: x.c.id, label: x.c.label, icon: x.c.icon, why: x.c.reasons[0] || x.c.description, cost: v9CostOf(x.c), doLabel: v99PrimaryButtonLabel(x.c) }); });
+  scored.filter(x => x !== top).forEach(x => { if (useful.length < max && !useful.some(u => v9Matches(u.label, x.c.label)) && !v9Matches(x.c.label, top.c.label)) useful.push({ candidateId: x.c.id, label: x.c.label, icon: x.c.icon, why: x.c.reasons[0] || x.c.description, cost: v9CostOf(x.c), doLabel: v99PrimaryButtonLabel(x.c) }); });
   return { recommended, useful };
 }
 
@@ -476,7 +479,7 @@ const V9CohesionPlayView: React.FC<{ c: V9Cohesion; theme: any; h: V9PlayHandler
               <button type="button" className={`${theme.buttonSecondary} px-3 py-1.5 rounded-lg text-xs`} data-testid="v9-rec-whatif" onClick={() => h.onWhatIf(c.recommended!.label)}>What If?</button>
             </div>
           </div>
-        ) : <div className="text-sm opacity-70 mt-1">No legal action to recommend right now.</div>}
+        ) : <div className="text-sm opacity-70 mt-1">{humanCanAct ? 'No legal action to recommend right now.' : 'The next recommendation comes with your turn.'}</div>}
         {c.useful.length > 0 && (
           <div className="mt-3" data-testid="v9-useful">
             <div className={label}>Other useful options</div>

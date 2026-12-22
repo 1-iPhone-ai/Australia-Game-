@@ -16,7 +16,7 @@ function promise(button) {
   const price = money(title); // the button itself names the price
   if (kind === 'sell' || kind === 'work' || kind === 'borrow' || kind === 'cashout') return { kind, key, row, changes: [kind === 'borrow' ? 500 : price] };
   if (kind === 'extra' || kind === 'stake' || kind === 'shop') return { kind, key, row, changes: [-Math.abs(price)] };
-  if (kind === 'repay') return { kind, key, row, changes: [-money(/You owe (\$[\d,]+)/.exec(row)[1])] };
+  if (kind === 'repay') return { kind, key, row, changes: [-(price ?? money(/You owe (\$[\d,]+)/.exec(row)?.[1] ?? ''))] }; // the adviser's own button names the price, the row of the region tab says what is owed
   if (kind === 'craft') return { kind, key, row, changes: [0] };
   return null;
 }
@@ -49,9 +49,12 @@ async function wander({ who, seed, days, settings }) {
       if (said.kind === 'try' && settings.winCondition === 'challenges' && scored !== (change > 0 ? said.points : 0)) wrong.push(`${said.key}: promised ${said.points} points, got ${scored}. ${said.row}`);
       if (said.kind !== 'try' && said.kind !== 'travel' && told.trim() === '') wrong.push(`${said.key}: nothing on the screen says what happened`);
       if (atlas.actions()[0] > left && said.kind !== 'extra') wrong.push(`${said.key}: more actions left than before`);
-      const cashShown = money(atlas.text('.atlas-score span')) ?? atlas.scores()[0]; // beside the name whenever the score is something else (loans, another goal)
-      if (!near(cashShown, now.money)) wrong.push(`${said.key}: the summary shows ${cashShown}, the cash is ${now.money}`);
-      if (atlas.root().querySelector('.atlas-reveal')) await click(t, atlas.root().querySelector('.atlas-reveal'));
+      const cashShown = () => money(atlas.text('.atlas-score span')) ?? atlas.scores()[0]; // beside the name whenever the score is something else (loans, another goal)
+      if (atlas.root().querySelector('.atlas-reveal')) { // the summary does not give the result away while its card is still telling it
+        if (!near(cashShown(), before.money)) wrong.push(`${said.key}: the summary already shows ${cashShown()} while the result is being told; it was ${before.money}`);
+        await click(t, atlas.root().querySelector('.atlas-reveal'));
+      }
+      if (!near(cashShown(), now.money)) wrong.push(`${said.key}: the summary shows ${cashShown()}, the cash is ${now.money}`);
     }
     if (!await t.endDay()) { wrong.push(`the match is stuck on day ${t.L().gameState.day}`); break; }
   }

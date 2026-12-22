@@ -42,6 +42,7 @@ import {
 } from '../rules/pay-and-challenge-balance';
 import { challengePointsFor } from '../rules/content-and-daily';
 import { ruleOversupply, ruleSale } from '../../kernel/arithmetic';
+import { adviserMoveOf } from '../play/adviser-moves';
 // </imports>
 // ============================================================================
 // SECTION 20AR: V9.9 TRUSTWORTHY ADVICE — THE RECOMMENDED ACTION WORKS AND IS RIGHT
@@ -2295,7 +2296,8 @@ export function v99FreeMoveAtTurnEnd(evaluation: { candidates?: CoPilotActionCan
  * canonical executor, which re-checks legality, Action Points, cash reserve, spending caps and Guardian protections".)
  */
 export function v99WhyDoItLine(candidate: { actionType?: unknown; parameters?: unknown } | null | undefined): string {
-  if (candidate && v99IsRolledAction(candidate.actionType, candidate.parameters)) return '"Do It" takes the challenge at this wager: the roll decides, and nothing beyond the wager is at stake.';
+  if (candidate && v99IsRolledAction(candidate.actionType, candidate.parameters) && adviserMoveOf(candidate)?.riskFactor !== 0) return '"Do It" takes the challenge at this wager: the roll decides, and nothing beyond the wager is at stake.';
+  if (adviserMoveOf(candidate)) return '"Do It" plays exactly this. If anything has changed since, nothing is played and you are told.';
   return '"Do It" checks once more that the move is still allowed — your actions, your cash reserve, your spending limits — and spends nothing if it is not.';
 }
 

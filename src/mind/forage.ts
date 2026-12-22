@@ -2,7 +2,7 @@
 import { MINIMUM_WAGER } from '../game/data/regions-challenges-goods';
 import { V101_WORK_WAGE } from '../game/advice/advice-you-can-trust';
 import { type KernelSeat, type KernelSide, type KernelState, PERK_FREE_TRY } from '../kernel/state';
-import { kernelActionsLeft, kernelChance, kernelExtraPrice, kernelFare, type KernelMove, kernelStakeLimit } from '../kernel/play';
+import { kernelActionsLeft, kernelChance, kernelExtraPrice, kernelFare, kernelLoanDue, type KernelMove, kernelStakeLimit } from '../kernel/play';
 import { kernelMeanFind, kernelMeanPrize } from '../kernel/expect';
 import { mindPointWorth, mindRegionOffer, mindRegionStake } from './goal';
 import { MIND_REACH, type MindReach, mindStillThere, mindSurveyMap } from './contend';
@@ -34,6 +34,19 @@ export const MIND_STEADY: MindStyle = { nerve: 1, low: 0.12, high: 0.5, extra: 1
 
 /** A match on averages may have a part of an action left (free actions by chance); less than this is none. In a real match actions are whole numbers. */
 export const MIND_REST = 0.05;
+
+/**
+ * The loan to pay back now, or null. A loan costs a quarter of itself every night, so it goes as soon as as much again stays in
+ * hand; on the last day, when nothing else can be done, as soon as it can be paid at all.
+ */
+export function mindRepay(s: KernelState, seat: KernelSeat): KernelMove | null {
+  const side = s.sides[seat];
+  if (side.loans.length === 0) return null;
+  let at = -1, due = Infinity;
+  side.loans.forEach((loan, i) => { const cost = kernelLoanDue(loan); if (cost < due) { due = cost; at = i; } });
+  const over = s.day >= s.rules.totalDays - 1 && kernelActionsLeft(s, seat) < 1;
+  return at >= 0 && side.cash >= (over ? due : due * 2) ? { t: 'repay', loan: at } : null;
+}
 
 /** The stake a player of this style puts on a challenge: a share of the cash that grows with the odds, in round tens. */
 export function mindStake(s: KernelState, seat: KernelSeat, site: number, chance: number, style: MindStyle): number {
@@ -93,6 +106,8 @@ export const mindChallenge = (s: KernelState, side: KernelSide, site: number, su
 export function mindForage(s: KernelState, seat: KernelSeat, style: MindStyle = MIND_STEADY, noise?: () => number, reach: MindReach = MIND_REACH): KernelMove | null {
   const t = s.rules.tables, contest = s.rules.contest, side = s.sides[seat], here = side.region, lastDay = s.day >= s.rules.totalDays - 1;
   for (let g = 0; g < side.goods.length; g++) if (side.goods[g] >= 1) return { t: 'sell', good: g, units: Math.floor(side.goods[g]) };
+  const owed = mindRepay(s, seat);
+  if (owed) return owed;
   const left = kernelActionsLeft(s, seat), freeTry = (side.perks & PERK_FREE_TRY) !== 0 && !side.freeTryUsed && s.rules.limited;
   const mayBuy = style.extra > 0 && s.rules.extraAllowed && side.bought < s.rules.extraMax;
   const trip = side.who.talents.stride && side.trips < 1 ? 0 : 1; // the Explorer's first trip of the day takes no action

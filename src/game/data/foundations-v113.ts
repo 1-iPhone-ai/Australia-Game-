@@ -50,3 +50,14 @@ export const V113_CHANGELOG: readonly string[] = [
   'Autosave is on: your match is kept in this browser after every move, and Resume match on the main menu goes on where you were.',
   'The Replay Studio shows the real cash of every day again.'
 ];
+
+export const V114_CHANGELOG: readonly string[] = [
+  'V11.4 - Foresight',
+  'A win chance: how likely you are to win if both of you play on as you have so far. It is worked out from what you can see, rolls no dice, and is the same on every screen.',
+  'The Plan tab draws where your lead is heading until the last day, with the range that 8 in 10 matches end in.',
+  'Which plan is best? Three ways to play on stand side by side, with the chance and the likely finish of each. When it is too close to call, it says so.',
+  'Ask in your own words, typing errors included: "why am i behind", "what if i put $2,000 into victoria", "how do i get back into this".',
+  'One adviser: the recommended action on the play page, the Co-Pilot windows and the Atlas give the same advice for the same reasons.',
+  'The adviser pays back a loan in time, because it costs $125 every night.',
+  'An out-of-date button plays nothing. If the position has changed since it was drawn, you are told.'
+];

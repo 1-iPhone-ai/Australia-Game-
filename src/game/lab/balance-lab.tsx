@@ -719,7 +719,7 @@ export function buildDecisionTradeoffLines(i: {
   }
   if (i.daysLeft !== null && i.daysLeft <= 5 && /invest|infrastructure|build/i.test(c.actionType)) out.push(`Only ${i.daysLeft} day(s) remain — a long-payback investment may not return its cost before the match ends.`);
   if (c.risk && /high|moderate/i.test(c.risk)) out.push(`Risk: ${c.risk}.`);
-  const alt = others[0];
+  const alt = c.sourceSystem === 'Adviser' ? undefined : others[0]; // V11.4: its own reasons name the next best move
   if (alt && Math.abs((alt.relevance || 0) - (c.relevance || 0)) <= 10) out.push(`${alt.label} is close behind — which is better depends on ${alt.strategyAlignment?.label === 'high' ? 'your strategy' : 'what you want to protect this turn'}.`);
   return out.slice(0, 5);
 }

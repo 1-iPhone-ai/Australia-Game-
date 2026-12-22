@@ -2712,7 +2712,8 @@ export const VERSION_CONSTANTS = {
   // V11.0 (SECTION 20BL): bumped from 10.1.0. The schema versions stay; V11.0 adds one profile setting and no save fields (the rules stamp stays 1010).
   // V11.2 (SECTION 20BX): bumped from 11.1.0. Nothing in a match or a save changes: V11.2 is the same game, built from many files.
   // V11.3 (SECTION 20BY): bumped from 11.2.0. New one-player matches are played by the shared rulebook (rules stamp 1130); running matches and team matches go on as they were.
-  GAME_VERSION: "11.3.0",
+  // V11.4: bumped from 11.3.0. The rules of a match and its save are those of V11.3; new are the forecast, the plan comparison and questions in the player's own words.
+  GAME_VERSION: "11.4.0",
   SCHEMA_VERSION: "7.1",
   SAVE_SCHEMA_VERSION: "7.1",
   SETTINGS_SCHEMA_VERSION: "7.1",

@@ -4,7 +4,7 @@ import { kernelSeasonOn } from '../kernel/tables';
 import { type KernelSeat, type KernelSide, type KernelState, PERK_FREE_TRY } from '../kernel/state';
 import { kernelActionsLeft, kernelExtraPrice, kernelFare, type KernelMove } from '../kernel/play';
 import { kernelMeanFind } from '../kernel/expect';
-import { MIND_REST, MIND_STEADY, mindChallenge, mindForage, mindOffer, mindOfferMove, type MindStyle, mindSurvey, mindTries, mindTrip, mindWorth } from './forage';
+import { MIND_REST, MIND_STEADY, mindChallenge, mindForage, mindOffer, mindOfferMove, mindRepay, type MindStyle, mindSurvey, mindTries, mindTrip, mindWorth } from './forage';
 import { MIND_REACH, type MindReach, mindStillThere, mindSurveyMap } from './contend';
 // </imports>
 // The planner. It works out the best tour through the country for the rest of the season: which regions, in which order,
@@ -103,6 +103,8 @@ function mindFindTour(s: KernelState, seat: KernelSeat, budget: number, trip: nu
 export function mindTour(s: KernelState, seat: KernelSeat, style: MindStyle = MIND_STEADY, reach: MindReach = MIND_REACH): KernelMove | null {
   const t = s.rules.tables, contest = s.rules.contest !== null, side = s.sides[seat], here = side.region;
   for (let g = 0; g < side.goods.length; g++) if (side.goods[g] >= 1) return { t: 'sell', good: g, units: Math.floor(side.goods[g]) };
+  const owed = mindRepay(s, seat);
+  if (owed) return owed;
   const left = kernelActionsLeft(s, seat), freeTry = (side.perks & PERK_FREE_TRY) !== 0 && !side.freeTryUsed && s.rules.limited;
   const mayBuy = style.extra > 0 && s.rules.extraAllowed && side.bought < s.rules.extraMax;
   const trip = side.who.talents.stride && side.trips < 1 ? 0 : 1;

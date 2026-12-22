@@ -2,6 +2,17 @@
 
 Each release keeps the rules of matches that were started earlier. Details and reasons are in `V12_IMPLEMENTATION_LOG.md`, measurements in `V12_TEST_RESULTS.md`.
 
+## V11.4 · Foresight
+
+- One forecast for everything: the win chance, the outlook for the next five days, "Which plan is best?", "What if…?" and every "why". It uses only what the player can see, rolls no dice, and shows the same number on every screen.
+- The chance was checked on matches nobody had tuned it on; see `V12_TEST_RESULTS.md` for how often it came true.
+- "Which plan is best?" puts three ways to play on side by side, with range and likely finish, and says so when it is too close to call.
+- Ask in your own words, typing errors included, on the Atlas, in the search and on the old page. Answers name the numbers of the rulebook and the forecast, offer the move with its button and end with questions that lead on. "Why?", "do that" and "the second one" mean the answer before.
+- One adviser: the recommended action of the old play page, the Co-Pilot windows, the Ask drawer and the background analysis now give the Atlas adviser's move and reasons.
+- The adviser pays back loans as soon as twice their price is in hand.
+- A card that is out of date plays nothing and says so.
+- The rules of a match and its save are unchanged since V11.3.
+
 ## V11.3 · One rulebook, and the first match on the Atlas
 
 - You, the rival, the Co-Pilot and every preview now read the same rulebook (`src/kernel`): the odds, prices and pay on the screen are the ones that are played. The autopilot does exactly as well as the same choices made by hand (240 of 240 matches identical).

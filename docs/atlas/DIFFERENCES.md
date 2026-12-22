@@ -32,14 +32,20 @@ NODE_PATH=$(npm root -g):$PWD/node_modules node tools/atlas/compare.cjs
    place in ink and gold; the concept's thin gold line cannot be seen on gold land.
 8. **Phone summary figures** are 16 px instead of 17 px, so that the whole interface keeps to seven text sizes.
 
-## What the real game adds or says differently (V11.3)
+## What the real game adds or says differently
 
 The concept plays a small match of its own. The real game has more rules, so some words differ and a few things had to find a place.
 
 | In the game | Why |
 |---|---|
 | The adviser's title is the move itself: "Explore Daintree Rainforest.", not "Go for Daintree Rainforest." | The game's sites are named as activities. |
-| "Lead" stands where the concept shows "Win chance" | The forecast arrives with V11.4. A number that nobody has checked is not shown. |
+| "Win chance" is the concept's place and form; alone, it reads "Likely finish" (V11.4) | Without a rival there is nothing to win against. |
+| While the result of a move is shown, the summary keeps the numbers from before it | As in the concept: the change is seen when the card closes. |
+| A text field, "Ask in your own words", under the adviser's questions (V11.4) | The plan asks for free questions, and the concept has no place for them. It is one line high and only in the Adviser tab. |
+| An answer ends with up to three questions that follow from it | No answer is a dead end. The three take the place of the usual questions, so the panel does not grow. |
+| "Play for me" is missing among the questions; the Co-Pilot is in the menu | Mandates arrive with beta 3. A button that does nothing yet is not shown. |
+| "Why am I behind?" on the first morning has no bars | Nobody has moved yet. The only reason is the cash both sides begin with, and one sentence says so. |
+| The bars are "Luck on sites", "Sites tried" and "Regions, fares, wages" | The corrected accounting of the concept. They add up to the lead to the dollar. |
 | A menu button beside the map filters | Messages, saving, settings, help and the old page need one way in. It opens a card over the map; nothing is added to the play screen. |
 | "More you can do here" in the region tab, closed until it is asked for | Wages, one more action, workshop, goods, stakes and loans exist in the real rules. |
 | The stake has three amounts that follow the cash and the match's limit | The concept always bets 45% of the cash. The adviser's bet is still never more than that. |

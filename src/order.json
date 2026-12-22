@@ -139,6 +139,7 @@
  "game/play/atlas-quotes.ts",
  "game/play/atlas-view.ts",
  "game/play/match-outlook.tsx",
+ "game/play/adviser-moves.ts",
  "game/ask/ask-dictionary.ts",
  "game/ask/ask-words.ts",
  "game/ask/ask-request.ts",

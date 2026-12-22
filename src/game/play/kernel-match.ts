@@ -11,6 +11,7 @@ import {
   type KernelBy, type KernelEntry, kernelJournal, type KernelJournal, kernelMark, type KernelMark, kernelNightEntry, kernelOutside, type KernelRegistry,
   kernelReplay,
 } from '../../kernel/journal';
+import { atlasMoves } from './atlas-quotes';
 // </imports>
 // ============================================================================
 // V11.3 A LIVE MATCH ON THE SHARED RULEBOOK
@@ -136,6 +137,7 @@ export function kernelMovesFor(s: KernelState, seat: KernelSeat, type: string, d
   const text = (...keys: string[]): string => { for (const key of keys) { const v = data[key]; if (typeof v === 'string' && v !== '') return v; } return ''; };
   const count = (fallback: number, ...keys: string[]): number => { for (const key of keys) { const v = Number(data[key]); if (data[key] !== undefined && data[key] !== null && Number.isFinite(v)) return v; } return fallback; };
   const region = (): number | undefined => t.regionOf[text('region', 'regionId', 'targetRegion', 'destinationRegion', 'destination', 'regionCode', 'targetId')];
+  if (typeof data.rulebook === 'string') return atlasMoves(s, data.rulebook); // one of the adviser's moves (adviser-moves.ts): its key says it all
   switch (type) {
     case 'challenge': case 'challenges': case 'attempt_challenge': {
       const challenge = data.challenge, name = challenge && typeof challenge === 'object' ? String(kernelRecord(challenge).name ?? '') : text('challenge', 'challengeName', 'name', 'targetId');

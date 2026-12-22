@@ -234,6 +234,8 @@ export interface ContextualRecommendation {
   relevanceScore?: number;
   /** V9: objective-alignment component of relevanceScore. */
   objectiveAlignment?: number;
+  /** V11.4: the list is in the adviser's order already. This is the move's relevance as it is, not a sum of points. */
+  settled?: number;
   /** GI3: how this (already legal) action fits the active strategy — a ranking signal only, never legality. */
   strategyAlignment?: GI3ActionAlignment | null;
   /** V10.7: relation to a live national priority — ranking metadata only (small weight, never legality). */

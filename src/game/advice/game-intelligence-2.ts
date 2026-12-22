@@ -215,6 +215,8 @@ export interface GIWorld {
     opponentValue: number;
     lines: string[];
     regionsTarget: number | null;
+    /** V11.4: holding a region brings nothing in this match (the shared rulebook, and the goal is not regions). */
+    regionsIdle?: boolean;
     playerRegions: number;
     rivalRegions: number;
   } | null;

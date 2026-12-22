@@ -19,6 +19,8 @@ import { atlasRivalOf } from '../play/atlas-host';
 // ============================================================================
 
 const ASK_OLD_PAGE: ReadonlySet<AskKind> = new Set<AskKind>(['move', 'standing', 'why', 'money', 'rival', 'region', 'site', 'goods', 'loan', 'whatif', 'compare', 'plan', 'recover', 'facts', 'last', 'others', 'pick', 'because']);
+/** Said about a strategy the player set up in this tab: the older engine keeps it, so it also reports on it. */
+const ASK_OWN_STRATEGY = /\b(my|our|the|current|active) (plan|strategy|mission|phase)\b|\bon track\b/i;
 const ASK_OLD_TOPICS = ['streak', 'mastery', 'loan', 'luck', 'ability', 'regions', 'stake', 'travel', 'prices', 'craft', 'chance', 'sites'];
 
 /** An answer as lines of text, each block under its own heading. */
@@ -44,9 +46,9 @@ export class AskTalk {
   constructor(private readonly game: KernelPlay) {}
   clear(): void { this.request = null; this.offers = []; }
 
-  /** Null = the older engine should answer. `wait` = why the player cannot play now, or ''. */
-  answer(text: string, wait: string): GameIntelligenceAnswer | null {
-    if (!this.game.on) return null;
+  /** Null = the older engine should answer. `wait` = why the player cannot play now, or ''; `planned` = a strategy of the player's own is running. */
+  answer(text: string, wait: string, planned: boolean): GameIntelligenceAnswer | null {
+    if (!this.game.on || planned && ASK_OWN_STRATEGY.test(text)) return null;
     const s = this.game.look(), rival = atlasRivalOf(s), request = askUnderstand(text, askNames(s.rules.tables, rival), this.request);
     const mine = ASK_OLD_PAGE.has(request.kind) ? !(request.kind === 'region' && request.about === 'safe') && request.about !== 'problem' : request.kind === 'explain' && ASK_OLD_TOPICS.includes(request.about);
     if (!mine || !askIsQuestion(text) && !['pick', 'because', 'others'].includes(request.kind)) return null;
