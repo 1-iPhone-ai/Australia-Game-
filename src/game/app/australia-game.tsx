@@ -2269,7 +2269,8 @@ export function AustraliaGame() {
     message: string,
     type: keyof typeof NOTIFICATION_TYPES = 'info',
     persistent: boolean = false,
-    notificationTypeOverride?: NotificationType
+    notificationTypeOverride?: NotificationType,
+    remark = false
   ) => {
     const notificationType = resolveNotificationSubtype(type, message, notificationTypeOverride);
     // V9.9 (SECTION 20AU): "Day N begins" and the lines that follow it are stamped with N, not with the day that is ending.
@@ -2290,7 +2291,8 @@ export function AustraliaGame() {
       day: dayStamp.day,
       read: false,
       persistent,
-      ...(raisedOverModal ? { toastOverModal: true } : {})
+      ...(raisedOverModal ? { toastOverModal: true } : {}),
+      ...(remark ? { remark: true } : {})
     };
     
     setNotifications(prev => capNotificationHistory([...prev, notification]));
@@ -2390,7 +2392,7 @@ export function AustraliaGame() {
     dispatchGameState({ type: 'LOAD_STATE', payload: { aiCommunication: nextComms } });
     // V10.1 (SECTION 20BH): a line from a rival carries its name (it used to appear as an unattributed 🧠 note, in a rival's voice, in a one-on-one match)
     const v101SpeakerIsAlly = Boolean(speaker.teamId && player?.teamId && speaker.teamId === player.teamId);
-    messages.forEach(message => addNotification(`🧠 ${v101SpeakerIsAlly ? '' : `${speaker.name || 'The rival'}: `}${message.text}`, 'warning', true, 'system'));
+    messages.forEach(message => addNotification(`🧠 ${v101SpeakerIsAlly ? '' : `${speaker.name || 'The rival'}: `}${message.text}`, 'warning', true, 'system', true));
   }, [actorsById, addNotification, gameSettings, gameState.aiCommunication, gameState.aiMemoriesByActor, gameState.day, gameState.dominanceTracker, gameState.gameMode, gameState.regionControlStats, gameState.regionDeposits, gameState.selectedMode, gameState.teamStrategicPlansByTeam, gameState.turnCounter, isolatedReplayRuntime, player?.money, player?.teamId, teamsById]);
   runPhase5ProactiveRef.current = runPhase5ProactiveIntelligence;
 
@@ -33232,7 +33234,7 @@ function dispatchGameSettingsChange(
       backgroundLedgerEvents(prev, next, report).forEach(ev => appendGameActivityLedgerEvent('plan', { actorId: 'player', eventType: ev.kind, summary: ev.summary.slice(0, 200) } as any));
       const surfaced = report?.surfaced;
       if (surfaced && source === 'evaluation' && (surfaced.level === 'notice' || surfaced.level === 'warning' || surfaced.level === 'critical')) {
-        addNotification(`🧠 Background AI: ${surfaced.message}`.slice(0, 180), surfaced.level === 'notice' ? 'info' : 'warning', false, 'system');
+        addNotification(`🧠 Background AI: ${surfaced.message}`.slice(0, 180), surfaced.level === 'notice' ? 'info' : 'warning', false, 'system', true);
       }
     }
     return next;
@@ -35339,7 +35341,8 @@ function dispatchGameSettingsChange(
     const profile = buildMatchContentProfile({
       seed: contentSeed, totalDays: Number(gameSettings.totalDays || 30), scenarioId: scenario?.id || null, themes: (gameSettings.v93ContentThemes || []) as ContentTheme[],
       startingPackage: gameSettings.v93StartingPackage, regionalOpening: gameSettings.v93RegionalOpening, contractAbundance: gameSettings.v93ContractAbundance,
-      crisisIntensity: gameSettings.v93CrisisIntensity, rareFrequency: gameSettings.v93RareEventFrequency, rivalProfile: resolveRivalContentProfile(aiPlayerRef.current), recentRare: gameSettings.v93RecentRare
+      crisisIntensity: gameSettings.v93CrisisIntensity, rareFrequency: gameSettings.v93RareEventFrequency, rivalProfile: resolveRivalContentProfile(aiPlayerRef.current)
+      // V11.3: rare events seen in earlier matches of the same visit are no longer avoided. They made the same seed another match the second time; every match has had a seed of its own since V9.9, so the variety stays.
     });
     const opening = resolveRegionalOpening(profile.regionalOpening, contentSeed);
     profile.regionalOpening = opening.id;
@@ -35395,8 +35398,6 @@ function dispatchGameSettingsChange(
     const plan = planContentDay(ctx, contentState, gs.regionalContracts || {}, gs.activeEvents || [], () => (typeof performance !== 'undefined' ? performance.now() : 0));
     contentPrevDepositsRef.current = sanitizeRegionDeposits(gs.regionDeposits);
     dispatchGameState({ type: 'APPLY_CONTENT_STEP', payload: (state: any) => applyContentPlanToState(state, plan) });
-    const rare = plan.newEvents.filter(e => e.v93.kind === 'rare').map(e => e.v93.templateId);
-    if (rare.length) setGameSettings(prev => ({ ...prev, v93RecentRare: [...(prev.v93RecentRare || []), ...rare].slice(-6) }));
     if (plan.notices.length && contentNotifiedDayRef.current !== day) { contentNotifiedDayRef.current = day; addNotification(plan.notices[0].text, plan.notices[0].kind === 'crisis' ? 'warning' : 'event', true, 'system'); }
     plan.newContracts.forEach(c => appendGameActivityLedgerEvent('decision', { eventType: 'content_offer', summary: `Contract offered: ${c.title} (${c.issuingRegionId})` } as any));
     if (plan.startCrisis) appendGameActivityLedgerEvent('decision', { eventType: 'content_crisis', summary: `Crisis begins: ${plan.startCrisis.title}` } as any);

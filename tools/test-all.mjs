@@ -15,19 +15,22 @@ const CHECKS = [
   ...(fs.existsSync(unit) ? [['unit', 'tests of the rules, the forecast and the planner', [node, '--test', `--test-concurrency=${jobs}`, 'tests/unit/*.test.mjs']]] : []),
   ['live', 'the real buttons in the mounted game', [node, '--test', `--test-concurrency=${jobs}`, 'tests/live/*.test.mjs']],
   ['golden', 'recorded matches, day by day', [node, 'tools/live/golden.mjs', '--jobs', jobs]],
+  ['saves', 'matches saved by older versions play on as they would have there', [node, 'tools/live/old-saves.mjs', '--jobs', jobs]],
+  ['browser', 'the Atlas in Chromium: pictures, a match by keyboard, the page without a network', [node, 'tools/browser-checks.mjs']],
   ['release', 'the delivered files are what the source gives', [node, 'tools/build/release.mjs', '--check']],
 ];
-let bad = 0;
+let bad = 0, skips = 0;
 for (const [name, what, [cmd, ...args]] of CHECKS) {
   if (only && !only.includes(name)) continue;
-  const t = Date.now(), run = spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28, env: { ...process.env, LIVE_CLOCK: process.env.LIVE_CLOCK || 'virtual' } }), ok = run.status === 0;
+  const t = Date.now(), run = spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28, env: { ...process.env, LIVE_CLOCK: process.env.LIVE_CLOCK || 'virtual' } }), ok = run.status === 0, skipped = name === 'browser' && run.status === 3; // 3 = no Playwright here
   const full = `${run.stdout}${run.stderr ? `\n--- messages of the program ---\n${run.stderr}` : ''}`, lines = `${run.stdout}${ok ? '' : run.stderr}`.trim().split('\n').filter(l => l.trim());
   const log = path.join(ROOT, '.build', 'checks', `${name}.txt`), tests = name === 'live' || name === 'unit';
   fs.mkdirSync(path.dirname(log), { recursive: true });
   fs.writeFileSync(log, full);
+  if (skipped) { console.log(`SKIP  ${name.padEnd(8)} ${what}\n        ${lines.at(-1)}`); skips++; continue; }
   const failed = tests ? lines.filter(l => /^not ok /.test(l)) : [], shown = ok ? [tests ? lines.filter(l => /^# (tests|pass|fail)|^ℹ (tests|pass|fail)/.test(l)).join(', ') : lines.at(-1) || ''] : failed.length ? failed : lines.slice(-40);
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name.padEnd(8)} ${what} (${((Date.now() - t) / 1000).toFixed(0)} s)\n${shown.map(l => `        ${l.slice(0, 260)}`).join('\n')}${ok ? '' : `\n        everything it printed: ${path.relative(ROOT, log)}`}`);
   if (!ok) bad++;
 }
-console.log(bad ? `${bad} checks failed` : 'all checks passed');
+console.log(`${bad ? `${bad} checks failed` : 'all checks passed'}${skips ? `, ${skips} skipped` : ''}`);
 process.exitCode = bad ? 1 : 0;

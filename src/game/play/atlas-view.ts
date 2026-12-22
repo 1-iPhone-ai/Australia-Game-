@@ -22,11 +22,12 @@ import { type KernelJournal, KernelReplayer } from '../../kernel/journal';
 import { type KernelNote } from '../../kernel/story';
 import { KernelChronicle, kernelReasons } from '../../kernel/chronicle';
 import { kernelExpect, kernelExpectNight, kernelMeanFind, type KernelSpread } from '../../kernel/expect';
-import { MIND_STEADY, mindSurvey, mindTrip } from '../../mind/forage';
+import { mindPointWorth } from '../../mind/goal';
+import { MIND_STEADY, mindOffer, mindSurvey, mindTrip } from '../../mind/forage';
 import { mindTour } from '../../mind/tour';
 import { mindHeading, type MindHeading } from '../../mind/heading';
 import { KERNEL_ACTION_TYPES } from './kernel-match';
-import { atlasBlocked, atlasCash, atlasKey, atlasList, atlasMany, atlasOffer, atlasPlus, atlasSales, atlasShopping, atlasStakes, atlasValue } from './atlas-quotes';
+import { atlasBlocked, atlasCash, atlasKey, atlasList, atlasMany, atlasOffer, type AtlasOffer, atlasPlus, atlasSales, atlasShopping, atlasStakes, atlasValue } from './atlas-quotes';
 // </imports>
 // ============================================================================
 // THE ATLAS: A LIVE MATCH AS PLAIN DATA
@@ -108,6 +109,14 @@ const atlasOdds = (s: KernelState, move: Extract<KernelMove, { t: 'challenge' }>
   return [kernelAttempt(s.sides[0].who.talents, shown, s.rules.tables.sites[move.site].difficulty, move.ability === true, move.retry === true), kernelPrize(s, 0, move.site, move.stake, shown)];
 };
 
+/** What a win counts in a match for points; 0 in every other match. */
+const atlasPoints = (s: KernelState, site: number): number => (s.rules.goal === 'challenges' ? s.rules.tables.sites[site].points : 0);
+/** The smallest stake that takes a region, in round tens. */
+const atlasTake = (s: KernelState, region: number): number => Math.ceil(kernelStakeToTake(s, 0, region) / 10) * 10;
+/** What an attempt is worth in this match: money, and points where they count. */
+const atlasWorth = (s: KernelState, offer: AtlasOffer): number => offer.worth + offer.chance * mindPointWorth(s, offer.site);
+const atlasTenths = (n: number): string => (Math.round(n * 10) / 10).toFixed(1);
+
 /** Open sites of a region for the player. */
 const atlasOpen = (s: KernelState, region: number): readonly number[] => s.rules.tables.sitesIn[region].filter(site => !s.sides[0].closed[site]);
 
@@ -117,16 +126,24 @@ function atlasReason(s: KernelState, move: KernelMove | null, rival: string): st
     case 'challenge': {
       const [chance, prize] = atlasOdds(s, move), worth = chance * prize - (1 - chance) * move.stake;
       const free = move.retry ? `${s.sides[0].who.ability} gives you one more try with better odds, and it takes no action. ` : '';
-      if (chance >= 1) return `${s.sides[0].who.ability} makes this one certain: it pays ${atlasCash(prize)}.`;
-      return `${free}${atlasPercent(chance)} chance to win ${atlasCash(prize)}; you lose ${atlasCash(move.stake)} if it fails. Worth ${atlasPlus(worth)} on average.`;
+      const points = atlasPoints(s, move.site), pays = `${atlasCash(prize)}${points > 0 ? ` and ${atlasMany(points, 'point')}` : ''}`;
+      if (chance >= 1) return `${s.sides[0].who.ability} makes this one certain: it pays ${pays}.`;
+      return `${free}${atlasPercent(chance)} chance to win ${pays}; you lose ${atlasCash(move.stake)} if it fails. Worth ${points > 0 ? `${atlasTenths(chance * points)} points and ` : ''}${atlasPlus(worth)} on average.`;
     }
     case 'travel': {
       const there = atlasOpen(s, move.to).length, here = atlasOpen(s, s.sides[0].region).length, fare = kernelFare(s, 0, move.to), back = kernelMeanFind(s, 0, move.to);
-      return `${atlasMany(there, 'open site')} there and ${here} left here. The trip ${fare > 0 ? `costs ${atlasCash(fare)}` : 'is free'}${back >= 1 ? ` and selling what you find returns about ${atlasCash(Math.round(back / 10) * 10)}` : ''}.`;
+      const land = s.rules.goal === 'regions' && !s.rules.contest ? kernelHolder(s, move.to) : 0, takes = atlasCash(atlasTake(s, move.to));
+      const why = land === 0 ? '' : land === 1 ? `${rival || 'The rival'} holds it: ${takes} takes it over. ` : `Nobody holds it yet: ${takes} takes it. `;
+      return `${why}${atlasMany(there, 'open site')} there and ${here} left here. The trip ${fare > 0 ? `costs ${atlasCash(fare)}` : 'is free'}${back >= 1 ? ` and selling what you find returns about ${atlasCash(Math.round(back / 10) * 10)}` : ''}.`;
     }
     case 'sell': return `Selling uses no action and brings ${atlasCash(atlasBagWorth(s))} here.`;
     case 'work': return `A steady ${atlasCash(V101_WORK_WAGE)}. Nothing better is open within reach today.`;
-    case 'extra': return `Another attempt here brings more on average than the ${atlasCash(kernelExtraPrice(s, 0))} it costs to go on today.`;
+    case 'extra': return s.rules.goal === 'challenges' ? `This match counts points: ${atlasCash(kernelExtraPrice(s, 0))} buys one more attempt today.` : `Another ${s.rules.goal === 'regions' ? 'move' : 'attempt'} here brings more on average than the ${atlasCash(kernelExtraPrice(s, 0))} it costs to go on today.`;
+    case 'stake': {
+      const holder = kernelHolder(s, move.region), name = atlasRegionName(s, move.region), need = atlasTake(s, move.region), counts = s.rules.goal === 'regions' ? 'This match counts regions. ' : '';
+      const more = move.amount >= need + 10 ? ` The other ${atlasCash(move.amount - need)} make it harder to take back.` : '';
+      return holder === 1 ? `${counts}${rival || 'The rival'} holds ${name}: ${atlasCash(need)} takes it over, one more for you and one less for ${rival || 'the rival'}.${more}` : `${counts}Nobody holds ${name} yet: ${atlasCash(need)} takes it.${more}`;
+    }
     default: return '';
   }
 }
@@ -165,7 +182,7 @@ function atlasSites(scene: AtlasScene): readonly AtlasSite[] {
     const offer = atlasOffer(s, k, bet), theirs = rival !== '' && s.sides[1].closed[k] ? past.winner(k, 1) : null, blocked = atlasBlocked(s, [offer.move], wait);
     const note = [offer.note, theirs ? `${rival} won it on day ${theirs.day}.` : ''].filter(x => x !== '').join(' ');
     out.push({
-      ...base, state: 'open', chance: offer.chance, win: atlasCash(offer.prize), lose: atlasCash(offer.move.stake), ...(note === '' ? {} : { note }),
+      ...base, state: 'open', chance: offer.chance, win: `${atlasCash(offer.prize)}${atlasPoints(s, k) > 0 ? ` and ${atlasMany(atlasPoints(s, k), 'point')}` : ''}`, lose: atlasCash(offer.move.stake), ...(note === '' ? {} : { note }),
       ...(site.region === here && !atlasStill(scene) ? { move: { key: atlasKey(offer.move), title: offer.move.retry ? 'Try again' : 'Try it', spoken: `${offer.move.retry ? 'Try again' : 'Try'}: ${site.name}, ${atlasPercent(offer.chance)} to win ${atlasCash(offer.prize)}`, ...(blocked === undefined ? {} : { blocked }) } } : {})
     });
   });
@@ -174,16 +191,18 @@ function atlasSites(scene: AtlasScene): readonly AtlasSite[] {
 
 export function atlasMapView(scene: AtlasScene): AtlasMapView {
   const { s, rival, heading } = scene, t = s.rules.tables, { bet } = atlasStakes(s, scene.stake), sites = atlasSites(scene);
-  const worth = t.regions.map((_, r) => Math.max(0, ...atlasOpen(s, r).map(site => atlasOffer(s, site, bet).worth))), top = Math.max(1, ...worth);
+  // The best site of every region, on average: money, or points in a match that counts them.
+  const count = s.rules.goal === 'challenges', best = (r: number): number => Math.max(0, ...atlasOpen(s, r).map(site => { const offer = atlasOffer(s, site, bet); return count ? offer.chance * atlasPoints(s, site) : offer.worth; }));
+  const worth = t.regions.map((_, r) => best(r)), top = Math.max(count ? 0.1 : 1, ...worth), worthText = (r: number): string => (count ? `+${atlasTenths(worth[r])}` : atlasPlus(worth[r]));
   const regions = t.regions.flatMap((id, r): AtlasMapRegion[] => {
     if (!atlasRegionKnown(id)) return [];
     const holder = kernelHolder(s, r), chance = rival === '' || s.over ? 0 : heading.find(h => h.region === r)?.chance ?? 0, open = atlasOpen(s, r).length;
     const spoken = [
       ATLAS_REGION_NAMES[id], s.sides[0].region === r ? 'you are here' : '', rival !== '' && s.sides[1].region === r ? `${rival} is here` : '',
-      holder === 0 ? 'you hold it' : holder === 1 ? `${rival || 'the rival'} holds it` : '', open > 0 ? `${atlasMany(open, 'open site')}, the best worth ${atlasPlus(worth[r])}` : 'no open site',
+      holder === 0 ? 'you hold it' : holder === 1 ? `${rival || 'the rival'} holds it` : '', open > 0 ? `${atlasMany(open, 'open site')}, the best worth ${worthText(r)}${count ? ' points' : ''}` : 'no open site',
       chance > 0 ? `${rival} next: ${atlasPercent(chance)}` : ''
     ].filter(x => x !== '').join(', ');
-    return [{ id, holder: holder === 0 ? 'you' : holder === 1 ? 'foe' : null, worth: Math.min(4, Math.floor(worth[r] / top * 4.99)), worthText: atlasPlus(worth[r]), rival: chance, spoken }];
+    return [{ id, holder: holder === 0 ? 'you' : holder === 1 ? 'foe' : null, worth: Math.min(4, Math.floor(worth[r] / top * 4.99)), worthText: worthText(r), rival: chance, spoken }];
   });
   const from = atlasRegionId(s, s.sides[1].region);
   return {
@@ -203,7 +222,7 @@ type AtlasGroup = AtlasRegionPanel['more'][number];
 /** The stake that takes the region where the player stands, or $100 more on one that is held already. */
 const atlasStakeMove = (s: KernelState): Extract<KernelMove, { t: 'stake' }> => {
   const region = s.sides[0].region;
-  return { t: 'stake', region, amount: kernelHolder(s, region) === 0 ? 100 : Math.ceil(kernelStakeToTake(s, 0, region) / 10) * 10 };
+  return { t: 'stake', region, amount: kernelHolder(s, region) === 0 ? 100 : atlasTake(s, region) };
 };
 
 /** The less common moves where the player stands, in groups. */
@@ -326,7 +345,7 @@ export function atlasAdviserView(scene: AtlasScene, best: KernelMove | null = at
 export function atlasEnding({ s, rival }: AtlasScene): string {
   const end = s.over;
   if (!end) return '';
-  if (rival === '') return end.reason === 'broke' ? 'You ran out of money.' : 'The match is over.';
+  if (rival === '') return end.reason === 'broke' ? 'You ran out of money.' : `You finished with ${atlasValue(s, Math.floor(kernelGoalValue(s, 0, s.rules.goal)))}.`;
   const you = end.winner === 0;
   if (end.reason === 'broke') return you ? `${rival} ran out of money. You won the match.` : `You ran out of money. ${rival} won the match.`;
   if (end.reason === 'mercy') return you ? 'You won the match early: you were too far ahead.' : `${rival} won the match early: the gap was too large.`;
@@ -337,7 +356,7 @@ export function atlasEnding({ s, rival }: AtlasScene): string {
 
 /** The next few days as the planner sees them, played on average: which moves, on which day, and what they bring by then. */
 function atlasSteps(s: KernelState, stake: number | null): { readonly steps: readonly AtlasStep[]; readonly brings: number; readonly until: number } {
-  const c = kernelCopy(s), spread: KernelSpread = { v: [0, 0] }, start = kernelGoalValue(s, 0, 'money'), last = Math.min(s.day + 2, s.rules.totalDays - 1), out: Array<{ key: string; when: string; title: string; detail: string }> = [];
+  const c = kernelCopy(s), spread: KernelSpread = { v: [0, 0] }, start = kernelGoalValue(s, 0, s.rules.goal === 'netWorth' ? 'money' : s.rules.goal), last = Math.min(s.day + 2, s.rules.totalDays - 1), out: Array<{ key: string; when: string; title: string; detail: string }> = [];
   if (s.turn !== 0) { kernelExpectNight(c); c.turn = 0; }
   for (let n = 0; n < 30 && out.length < 7; n++) {
     const move = atlasBest(c, atlasStakes(c, stake).bet, c.day === s.day ? undefined : 0);
@@ -347,30 +366,37 @@ function atlasSteps(s: KernelState, stake: number | null): { readonly steps: rea
     if (known) { if (move.t === 'challenge' && !known.detail.includes('retry')) known.detail += ', retry if it fails'; }
     else {
       const button = atlasMoveOf(c, move, ''), later = move.t === 'travel' && c.day !== s.day ? kernelFare(c, 0, move.to) : 0; // nobody knows that day's weather: the fare is an average
-      out.push({ key, when: `Day ${c.day}`, title: button.title, detail: move.t === 'challenge' ? atlasPercent(atlasOdds(c, move)[0]) : later > 0 ? `about ${atlasCash(Math.round(later / 10) * 10)}` : button.detail ?? '' });
+      const again = move.t === 'challenge' && out.some(step => step.key.endsWith(` site ${move.site}`)); // tried on an earlier day of this plan
+      out.push({ key, when: `Day ${c.day}`, title: button.title, detail: move.t === 'challenge' ? `${atlasPercent(atlasOdds(c, move)[0])}${again ? ', if it failed before' : ''}` : later > 0 ? `about ${atlasCash(Math.round(later / 10) * 10)}` : button.detail ?? '' });
     }
     kernelExpect(c, 0, move, spread);
   }
-  return { steps: out, brings: kernelGoalValue(c, 0, 'money') - start, until: c.day };
+  return { steps: out, brings: kernelGoalValue(c, 0, s.rules.goal === 'netWorth' ? 'money' : s.rules.goal) - start, until: c.day };
 }
 
 /** The best moves beside the recommended one, each with its own numbers. */
-function atlasOthers(s: KernelState, bet: number, best: KernelMove | null, wait: string): readonly AtlasRow[] {
+function atlasOthers(s: KernelState, bet: number, best: KernelMove | null, wait: string, rival: string): readonly AtlasRow[] {
   const here = s.sides[0].region, style = { ...MIND_STEADY, cap: bet }, taken = best ? atlasKey(best) : '', list: Array<{ rate: number; row: AtlasRow }> = [];
   const add = (rate: number, move: KernelMove, text: string): void => { const button = atlasMoveOf(s, move, wait); if (rate > 0 && button.key !== taken) list.push({ rate, row: { key: button.key, label: button.title, text, move: { ...button, title: 'Do it', spoken: `Do it: ${button.title}` } } }); };
-  for (const site of atlasOpen(s, here)) { const offer = atlasOffer(s, site, bet); if (best?.t !== 'challenge' || best.site !== site) add(offer.worth, offer.move, `${atlasPercent(offer.chance)} to win ${atlasCash(offer.prize)}, worth ${atlasPlus(offer.worth)} on average`); }
+  for (const site of atlasOpen(s, here)) {
+    const offer = atlasOffer(s, site, bet), points = atlasPoints(s, site);
+    if (best?.t !== 'challenge' || best.site !== site) add(atlasWorth(s, offer), offer.move, points > 0 ? `${atlasPercent(offer.chance)} to win ${atlasCash(offer.prize)} and ${atlasMany(points, 'point')}` : `${atlasPercent(offer.chance)} to win ${atlasCash(offer.prize)}, worth ${atlasPlus(offer.worth)} on average`);
+  }
   mindSurvey(s, 0, style, s.sides[0].abilityLeft >= 1 ? s.sides[0].who.talents.sure : 0);
+  const land = s.rules.goal === 'regions' && !s.rules.contest, takes = (r: number): string => { const holder = kernelHolder(s, r); return holder === 0 ? 'You hold it' : `${holder === 1 ? `${rival || 'The rival'} holds it` : 'Nobody holds it'}: ${atlasCash(atlasTake(s, r))} takes it`; };
+  if (land && best?.t !== 'stake' && kernelHolder(s, here) !== 0 && kernelRefusal(s, 0, atlasStakeMove(s)) === null) add(Math.max(1, mindOffer[here]), atlasStakeMove(s), takes(here));
   s.rules.tables.regions.forEach((id, r) => {
     if (r === here || !atlasRegionKnown(id)) return;
-    const fare = kernelFare(s, 0, r), move: KernelMove = { t: 'travel', to: r }, open = atlasOpen(s, r).map(site => atlasOffer(s, site, bet).worth);
-    add(mindTrip(s, 0, r, kernelMeanFind(s, 0, r) - fare, kernelMoveActions(s, 0, move), 9, null), move, `${atlasCash(fare)} fare. ${open.length > 0 ? `${atlasMany(open.length, 'open site')}, the best worth ${atlasPlus(Math.max(...open))}` : 'No open site there'}`);
+    const fare = kernelFare(s, 0, r), move: KernelMove = { t: 'travel', to: r }, open = atlasOpen(s, r).map(site => atlasOffer(s, site, bet)), points = Math.max(0, ...open.map(offer => offer.chance * atlasPoints(s, offer.site)));
+    const sites = open.length === 0 ? 'No open site there' : `${atlasMany(open.length, 'open site')}, the best worth ${points > 0 ? `${atlasTenths(points)} points` : atlasPlus(Math.max(...open.map(offer => offer.worth)))}`;
+    add(mindTrip(s, 0, r, kernelMeanFind(s, 0, r) - fare, kernelMoveActions(s, 0, move), 9, null), move, `${atlasCash(fare)} fare. ${land ? takes(r) : sites}`);
   });
   return list.sort((a, b) => b.rate - a.rate).slice(0, 3).map(x => x.row);
 }
 
 export function atlasPlanView(scene: AtlasScene, best: KernelMove | null = atlasBest(scene.s, atlasStakes(scene.s, scene.stake).bet)): AtlasPlan {
   const { s, past, rival, wait, that } = scene, over = atlasStill(scene), { bet } = atlasStakes(s, scene.stake), alone = rival === '', played = past.values.length - 1;
-  const { steps, brings, until } = over ? { steps: [], brings: 0, until: s.day } : atlasSteps(s, scene.stake), others = over || wait !== '' ? [] : atlasOthers(s, bet, best, wait);
+  const { steps, brings, until } = over ? { steps: [], brings: 0, until: s.day } : atlasSteps(s, scene.stake), others = over || wait !== '' ? [] : atlasOthers(s, bet, best, wait, rival);
   // The lead after every day, and as it stands now while a day is being played.
   const now = [kernelGoalValue(s, 0, s.rules.goal), kernelGoalValue(s, 1, s.rules.goal)] as const, all = over || past.values.length === 0 ? (past.values.length > 0 ? past.values : [now]) : [...past.values, now];
   const lead = ([mine, theirs]: readonly [number, number]): number => (alone ? mine : mine - theirs), money = s.rules.goal === 'money' || s.rules.goal === 'netWorth', final = all[all.length - 1];
@@ -378,7 +404,9 @@ export function atlasPlanView(scene: AtlasScene, best: KernelMove | null = atlas
     const running = !over && d === all.length - 1 && d > 0, when = running ? 'Now' : d === 0 ? 'At the start' : `End of day ${d}`;
     return alone ? `${when}: ${atlasValue(s, pair[0])}.` : `${when}: you ${atlasValue(s, pair[0])}, ${rival} ${atlasValue(s, pair[1])}, so your lead ${running ? 'is' : 'was'} ${atlasValue(s, lead(pair), true)}.`;
   });
-  const blocks: AtlasBlock[] = [], about = steps.length > 0 && Math.round(brings) !== 0 ? `On average these steps bring ${atlasPlus(Math.round(brings / 10) * 10)} by the end of day ${until}. Sites that fail and finds that surprise change it: the plan is worked out again after every move.` : '';
+  const blocks: AtlasBlock[] = [], gains = atlasValue(s, money ? Math.round(brings / 10) * 10 : brings, true);
+  const about = steps.length === 0 || Math.round(brings) === 0 ? '' : s.rules.goal === 'regions' && !alone ? `These steps bring ${gains} by the end of day ${until}, unless ${rival} stakes more. The plan is worked out again after every move.`
+    : `On average these steps bring ${gains} by the end of day ${until}. Sites that fail and finds that surprise change it: the plan is worked out again after every move.`;
   if (others.length > 0) blocks.push({ kind: 'title', text: 'Other good moves now' }, { kind: 'facts', rows: others });
   if (!that && played > 0) blocks.push({ kind: 'moves', rows: [{ key: `day:${s.over ? 1 : played}`, title: 'Look back, day by day', style: 'plain' }] });
   return {

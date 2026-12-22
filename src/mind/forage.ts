@@ -4,6 +4,7 @@ import { V101_WORK_WAGE } from '../game/advice/advice-you-can-trust';
 import { type KernelSeat, type KernelSide, type KernelState, PERK_FREE_TRY } from '../kernel/state';
 import { kernelActionsLeft, kernelChance, kernelExtraPrice, kernelFare, type KernelMove, kernelStakeLimit } from '../kernel/play';
 import { kernelMeanFind, kernelMeanPrize } from '../kernel/expect';
+import { mindPointWorth, mindRegionOffer, mindRegionStake } from './goal';
 import { MIND_REACH, type MindReach, mindStillThere, mindSurveyMap } from './contend';
 // </imports>
 // A fast, sensible player: it always takes the move that brings the most per action, counting what waits elsewhere.
@@ -40,9 +41,9 @@ export function mindStake(s: KernelState, seat: KernelSeat, site: number, chance
 
 /** Per site: what one attempt brings, the stake, how many attempts it takes on average until it is won, and the chance that one attempt closes it. */
 export const mindGain = new Float64Array(64), mindBet = new Float64Array(64), mindTries = new Float64Array(64), mindWins = new Float64Array(64);
-/** What an attempt is worth with everything it does to the map, and what a region offers besides its sites. Under classic rules an attempt is worth the money it brings, and a region offers nothing else. */
+/** What an attempt is worth with everything it does to the map and for the goal of the match, and what a region offers besides its sites. In a classic match for money an attempt is worth what it brings, and a region offers nothing else. */
 export const mindWorth = new Float64Array(64), mindOffer = new Float64Array(16);
-export const mindOfferKind: Array<'back' | 'invest' | null> = [];
+export const mindOfferKind: Array<'back' | 'invest' | 'stake' | null> = [];
 
 /** Fills the lists for every site a side could go for now. */
 export function mindSurvey(s: KernelState, seat: KernelSeat, style: MindStyle, sure: number, noise?: () => number): void {
@@ -60,9 +61,18 @@ export function mindSurvey(s: KernelState, seat: KernelSeat, style: MindStyle, s
     mindTries[k] = open / wins;
     mindWins[k] = wins;
     mindBet[k] = bet;
-    mindGain[k] = Math.max(0, gain) * (noise && style.blur > 0 ? 1 + style.blur * (noise() * 2 - 1) : 1);
-    mindWorth[k] = mindGain[k];
+    const slip = noise && style.blur > 0 ? 1 + style.blur * (noise() * 2 - 1) : 1;
+    mindGain[k] = Math.max(0, gain) * slip;
+    mindWorth[k] = s.rules.goal === 'challenges' ? Math.max(0, gain + wins * mindPointWorth(s, k)) * slip : mindGain[k];
   }
+  const held = s.rules.goal === 'regions' && !s.rules.contest;
+  for (let r = 0; r < t.regions.length; r++) { mindOffer[r] = held ? mindRegionOffer(s, seat, r) * (noise && style.blur > 0 ? 1 + style.blur * (noise() * 2 - 1) : 1) : 0; mindOfferKind[r] = mindOffer[r] > 0 ? 'stake' : null; }
+}
+
+/** The move behind what a region offers. */
+export function mindOfferMove(s: KernelState, seat: KernelSeat, region: number): KernelMove | null {
+  const kind = mindOfferKind[region];
+  return kind === null || kind === undefined ? null : kind === 'stake' ? { t: 'stake', region, amount: mindRegionStake(s, seat, region) } : { t: kind, region };
 }
 
 export const mindChallenge = (s: KernelState, side: KernelSide, site: number, sure: number): KernelMove =>
@@ -85,7 +95,7 @@ export function mindForage(s: KernelState, seat: KernelSeat, style: MindStyle = 
   if (contest) mindSurveyMap(s, seat, style, reach);
   let best = -1, stay = 0, offer: KernelMove | null = null;
   for (const k of t.sitesIn[here]) { const gain = mindWorth[k] * Math.min(1, mindTries[k]); if (gain > stay) { stay = gain; best = k; } }
-  if (contest && mindOffer[here] > stay) { stay = mindOffer[here]; offer = { t: mindOfferKind[here] as 'back' | 'invest', region: here }; }
+  if (mindOffer[here] > stay) { stay = mindOffer[here]; offer = mindOfferMove(s, seat, here); }
   const more = left - trip + (lastDay ? 0 : (s.rules.totalDays - 1 - s.day) * s.rules.actions[seat]); // actions that remain after a trip
   let go = -1, rate = 0;
   if (more > 0 && (left >= 1 || trip === 0)) for (let r = 0; r < t.regions.length; r++) {
@@ -109,7 +119,7 @@ export function mindForage(s: KernelState, seat: KernelSeat, style: MindStyle = 
 
 /** The best average per action a trip leads to: the trip itself, then what the region offers from the best down, as long as the next thing lifts the average. */
 export function mindTrip(s: KernelState, seat: KernelSeat, region: number, start: number, trip: number, room: number, reach: MindReach | null): number {
-  let sum = start, count = trip, last = Infinity, used = -1, offer = reach ? mindOffer[region] : 0;
+  let sum = start, count = trip, last = Infinity, used = -1, offer = mindOffer[region];
   while (room > 0) {
     let top = -1, value = 0;
     for (const k of s.rules.tables.sitesIn[region]) {

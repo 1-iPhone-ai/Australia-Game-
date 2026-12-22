@@ -1,0 +1,102 @@
+// Looking back and looking ahead: the chronicle that explains a match, the older recording's checkpoints, and simulated
+// moves, which must say what then happens without touching the match or its dice.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { game } from '../../tools/lab/game.mjs';
+import { CHARACTERS, generator, makers } from './sides.mjs';
+
+const g = await game(), T = g.kernelTables(false), { person, match, settings, table } = makers(g);
+
+/** Plays some days on a table and hands every new journal to `each`. */
+function playOn(x, rnd, days, each = () => {}) {
+  for (let day = 0; day < days; day++) {
+    for (const seat of [0, 1]) {
+      for (let i = 0; i < 8; i++) {
+        const s = x.play.look(), r = rnd(), move = r < 0.1 ? { t: 'stake', region: s.sides[seat].region, amount: 300 } : r < 0.15 ? { t: 'borrow' } : g.mindForage(s, seat);
+        if (!move || (!x.play.play(seat, move, seat ? 'rival' : 'hand').ok && r >= 0.15)) break;
+        each();
+      }
+      x.play.endTurn(seat);
+    }
+    if (x.play.night().night.ending) return;
+    each();
+  }
+}
+
+test('the chronicle: read bit by bit or at once, it tells the same match, and its reasons add up', t => {
+  let steps = 0, wins = 0;
+  for (let n = 0; n < 12; n++) {
+    const goal = ['money', 'netWorth', 'regions', 'challenges'][n % 4], x = table({ who: CHARACTERS[n % 4], rival: CHARACTERS[(n + 2) % 4], seed: 50 + n, state: { day: 1 }, you: { money: 1200 }, foe: { money: 1200, currentRegion: 'VIC' }, options: { winCondition: goal } });
+    const slow = new g.KernelChronicle(), won = new Map(), ends = [];
+    x.play.watch(news => {
+      if (news.kind === 'move' && news.out.won) { won.set(`${news.out.move.site}:${news.out.seat}`, news.before.day); wins++; }
+      if (news.kind === 'night') ends.push([0, 1].map(seat => g.kernelGoalValue(news.after, seat, goal)));
+    });
+    playOn(x, generator(n), 9, () => { slow.follow(x.play.journal()); steps++; });
+    const journal = x.play.journal(), quick = new g.KernelChronicle().follow(JSON.parse(JSON.stringify(journal))), s = x.play.look();
+    slow.follow(journal);
+    assert.deepEqual([slow.values, slow.tried, slow.luck, slow.moves.length, slow.agrees], [quick.values, quick.tried, quick.luck, quick.moves.length, true]);
+    assert.deepEqual(slow.values.slice(1), ends, 'the value of every evening is the match’s own');
+    for (const [key, day] of won) { const [site, seat] = key.split(':').map(Number); assert.equal(slow.winner(site, seat).day, day, 'the last win at a site'); }
+    const why = g.kernelReasons(slow, s); assert.ok(Math.abs(why.luck + why.tried + why.rest - why.lead) < 1e-6);
+    assert.equal(why.lead, g.kernelGoalValue(s, 0, goal) - g.kernelGoalValue(s, 1, goal));
+    // another match on the same chronicle starts it anew
+    const other = table({ seed: 5 }); playOn(other, generator(5), 2); slow.follow(other.play.journal()); assert.equal(slow.values.length, 3);
+    slow.follow(null); assert.equal(slow.values.length, 0);
+  }
+  t.diagnostic(`${steps} readings, ${wins} wins found again`);
+});
+
+test('a journal somebody edited is noticed', () => {
+  const x = table({ seed: 8 }); playOn(x, generator(8), 4);
+  const journal = JSON.parse(JSON.stringify(x.play.journal())), night = journal.entries.find(entry => entry[0] === 'n'); night[2] += 1000;
+  assert.equal(new g.KernelChronicle().follow(journal).agrees, false);
+  const torn = JSON.parse(JSON.stringify(x.play.journal())); torn.entries[2] = ['?', 1]; torn.entries.splice(4, 1);
+  assert.doesNotThrow(() => new g.KernelChronicle().follow(torn));
+});
+
+test('a recording keeps every day, and complete snapshots only where a match can be continued', () => {
+  const snapshot = day => ({ gameState: { day, turnCounter: day * 2, weather: 'Sunny', filler: 'x'.repeat(2000) }, player: { money: day * 100 }, aiPlayer: { money: day * 90 }, teamsById: {} });
+  let list = [];
+  const add = (kind, day, label) => { list = g.retainReplayCheckpoints(list, { id: 'cp_same', sequence: list.length, day, turn: day, label, kind, fullStateSnapshot: snapshot(day) }); };
+  add('match_start', 1, 'start');
+  for (let day = 2; day <= 30; day++) add('day', day, `Day ${day}`);
+  add('match_end', 30, 'end');
+  assert.equal(new Set(list.map(cp => cp.id)).size, 31, 'no checkpoint replaces another');
+  assert.deepEqual(list.map(cp => cp.day), [1, ...Array.from({ length: 29 }, (_, i) => i + 2), 30]);
+  const whole = list.filter(cp => cp.fullStateSnapshot).map(cp => cp.day), slim = list.filter(cp => !cp.fullStateSnapshot);
+  assert.deepEqual([...new Set(whole)], [1, 5, 10, 15, 20, 25, 28, 29, 30]);
+  for (const cp of slim) { assert.equal(cp.view.player.money, cp.day * 100, `day ${cp.day} still shows its own cash`); assert.equal(cp.view.gameState.filler, undefined); }
+  for (let i = 0; i < 400; i++) add('action', 30, `move ${i}`);
+  assert.ok(list.length <= 200); assert.equal(list[0].kind, 'match_start'); assert.equal(list.at(-1).kind, 'match_end');
+});
+
+test('"what if" says what then happens, and neither the match nor its dice notice', t => {
+  let tried = 0; const kinds = {};
+  for (let n = 0; n < 40; n++) {
+    const rnd = generator(700 + n), money = Math.floor(rnd() * 4000) + 100, who = CHARACTERS[n % 4], bag = Object.values(T.goods).slice(0, 5).flatMap(good => Array(Math.floor(rnd() * 3)).fill(good));
+    const gameState = match({ day: 2 + Math.floor(rnd() * 26), weather: T.weathers[Math.floor(rnd() * T.weathers.length)], season: 'Winter', resourcePrices: { ...g.BASE_RESOURCE_PRICES } });
+    const you = person(who, { money, currentRegion: T.regions[Math.floor(rnd() * 8)], inventory: bag, actionsUsedThisTurn: Math.floor(rnd() * 3) }), foe = { ...person('Businessman', { money: 2000 }), id: 'ai' };
+    const live = { gameState, player: you, ai: foe, settings }, s = g.kernelRead(live);
+    const actions = [
+      { type: 'work' }, ...T.regions.map(region => ({ type: 'travel', targetRegion: region })), ...[...new Set(bag)].map(good => ({ type: 'sell', parameters: { resource: good, quantity: bag.filter(x => x === good).length } })),
+      { type: 'region_deposit', targetRegion: you.currentRegion, investmentAmount: 300 }, { type: 'emergency_loan' }, ...T.sitesIn[s.sides[0].region].map(site => ({ type: 'challenge', parameters: { challengeName: T.sites[site].name, wager: 100, isWin: rnd() < 0.5 } }))
+    ];
+    for (const action of actions) {
+      const state = g.canonicalStateFromLiveRuntime({ gameState, player: you, aiPlayer: foe, gameSettings: settings, actorsById: { player: you, ai: foe }, teamsById: {} }), before = JSON.stringify([gameState, you, foe, state.player]);
+      const draws = Object.values(g.globalRngRegistry.streams).reduce((sum, x) => sum + x.drawCount, 0);
+      const result = g.reduceGameAction(state, { actorId: 'player', ...action }, { active: true, operation: action.type, actorId: 'player' });
+      assert.equal(JSON.stringify([gameState, you, foe, state.player]), before, `${action.type}: the state that was asked about stays as it is`);
+      assert.equal(Object.values(g.globalRngRegistry.streams).reduce((sum, x) => sum + x.drawCount, 0), draws, `${action.type}: no die of the match is rolled`);
+      const moves = g.kernelMovesFor(s, 0, action.type, { ...action.parameters, region: action.targetRegion, amount: action.investmentAmount, principal: undefined }), copy = g.kernelCopy(s);
+      const refused = moves.map(move => g.kernelRefusal(copy, 0, move)).find(why => why !== null);
+      assert.equal(result.success, refused === undefined, `${JSON.stringify(action)}: ${refused ?? 'legal'}`);
+      if (refused !== undefined) continue;
+      const out = moves.map(move => g.kernelPlay(copy, 0, move, roll => (roll === 'attempt' ? (action.parameters?.isWin ? 0 : 0.999999) : 0.999999)));
+      tried++; kinds[action.type] = (kinds[action.type] ?? 0) + 1;
+      assert.equal(result.nextState.player.money, copy.sides[0].cash, `${JSON.stringify(action)}: the simulated purse is the real one`);
+      assert.equal(result.nextState.player.currentRegion, T.regions[copy.sides[0].region]); assert.equal(result.nextState.player.actionsUsedThisTurn, copy.sides[0].used); assert.ok(out.every(x => x.ok));
+    }
+  }
+  t.diagnostic(`${tried} simulated moves: ${Object.entries(kinds).map(([kind, count]) => `${kind} ${count}`).join(', ')}`);
+});

@@ -5,23 +5,9 @@ import assert from 'node:assert/strict';
 import { game } from '../../tools/lab/game.mjs';
 import { CHARACTERS, generator, makers } from './sides.mjs';
 
-const g = await game(), { person, match, settings } = makers(g);
+const g = await game(), { table } = makers(g);
 
-/** A match on a table of its own: the state as the game stores it, and everything the rulebook asked the screen to do. */
-function table({ you = {}, foe = {}, state = {}, who = 'Tourist', rival = 'Businessman', seed = 11, options = {}, wait = false } = {}) {
-  const registry = new g.GameplayRngRegistry(seed), done = { said: [], asked: [], refused: [], ledger: [], writes: 0, records: [], news: [], closed: [], retry: [] };
-  const live = { gameState: match({ resourcePrices: { ...g.BASE_RESOURCE_PRICES }, ...state }), player: person(who, you), ai: { ...person(rival, foe), id: 'ai' }, settings: { ...settings, ...options } };
-  const hands = {
-    live: () => ({ ...live }), dice: () => registry,
-    write: change => { done.writes++; live.player = { ...live.player, ...change.player, money: live.player.money + change.cash[0] }; live.ai = { ...live.ai, ...change.ai, money: live.ai.money + change.cash[1] }; live.gameState = { ...live.gameState, ...change.match }; },
-    say: note => { done.said.push(note); }, ask: (question, go) => { done.asked.push({ ...question, go }); }, blocked: () => done.wait, ledger: line => { done.ledger.push(line); }, record: (kind, value) => { done.records.push([kind, value]); },
-    remember: () => {}, spare: () => false, spared: () => {}, attempted: () => {}, refused: (move, why) => { done.refused.push(why); }, retry: failed => { done.retry.push(failed); }, done: move => { done.closed.push(move.t); }, checkpoint: () => {}
-  };
-  done.wait = wait;
-  const play = new g.KernelPlay(() => hands); play.watch(news => { done.news.push(news); });
-  return { play, live, done, registry, draws: () => registry.streams && Object.values(registry.streams).reduce((sum, x) => sum + x.drawCount, 0) };
-}
-const T = g.kernelTables(false), site = name => T.siteOf[name], region = id => T.regionOf[id], snapshot = x => JSON.stringify([x.live.gameState, x.live.player, x.live.ai]);
+const T = g.kernelTables(false), region = id => T.regionOf[id], snapshot = x => JSON.stringify([x.live.gameState, x.live.player, x.live.ai]);
 
 test('looking and quoting write nothing and roll nothing', () => {
   const x = table(), before = snapshot(x), quotes = new g.KernelQuotes(() => x.play.look(), () => true);

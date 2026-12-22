@@ -124,6 +124,7 @@
  "kernel/story.ts",
  "kernel/chronicle.ts",
  "kernel/expect.ts",
+ "mind/goal.ts",
  "mind/forage.ts",
  "mind/contend.ts",
  "mind/tour.ts",

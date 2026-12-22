@@ -75,15 +75,15 @@ function mindLandValues(s: KernelState, seat: KernelSeat, reach: MindReach): voi
 export function mindSurveyMap(s: KernelState, seat: KernelSeat, style: MindStyle, reach: MindReach): void {
   const t = s.rules.tables, c = s.rules.contest!, side = s.sides[seat];
   if (reach.trust > 0) { // the guess about the other side uses the same lists, so this side's survey is put back afterwards
-    const gain = mindGain.slice(), bet = mindBet.slice(), tries = mindTries.slice(), wins = mindWins.slice();
+    const gain = mindGain.slice(), bet = mindBet.slice(), tries = mindTries.slice(), wins = mindWins.slice(), worth = mindWorth.slice();
     mindForesee(s, seat, style);
-    mindGain.set(gain); mindBet.set(bet); mindTries.set(tries); mindWins.set(wins);
+    mindGain.set(gain); mindBet.set(bet); mindTries.set(tries); mindWins.set(wins); mindWorth.set(worth);
   } else mindEta.fill(0);
   mindLandValues(s, seat, reach);
   for (let k = 0; k < t.sites.length; k++) {
     if (mindWins[k] === 0) { mindWorth[k] = 0; continue; }
     const first = mindEta[k] > 0 && c.shared ? reach.trust * mindWins[k] * (reach.deny * mindLoss[k] + reach.rush * mindGain[k]) : 0;
-    mindWorth[k] = Math.max(0, mindGain[k] + mindWins[k] * mindOne[t.sites[k].region] + first);
+    mindWorth[k] = Math.max(0, mindWorth[k] + mindWins[k] * mindOne[t.sites[k].region] + first);
   }
   const nights = s.rules.totalDays - s.day, spare = side.cash - 1.5 * kernelStakeLimit(s, seat, 0), backing = kernelBackingPrice(s);
   for (let r = 0; r < t.regions.length; r++) {

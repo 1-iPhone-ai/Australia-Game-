@@ -81,8 +81,8 @@ export class AtlasDesk {
   private set(change: Partial<AtlasDeskState>): void { this.state = { ...this.state, ...change }; this.listeners.forEach(listener => { listener(); }); }
 
   /** Of the game's messages the Atlas shows warnings, errors and answers to an open window, as far as it does not tell them itself. The rest is in the message history. */
-  readonly showsToast = (message: { readonly type?: string; readonly message?: string; readonly toastOverModal?: boolean }): boolean =>
-    (message.type === 'warning' || message.type === 'error' || message.toastOverModal === true) && !this.told.has(message.message ?? '');
+  readonly showsToast = (message: { readonly type?: string; readonly message?: string; readonly toastOverModal?: boolean; readonly remark?: boolean }): boolean =>
+    (message.type === 'warning' || message.type === 'error' || message.toastOverModal === true) && message.remark !== true && !this.told.has(message.message ?? '');
 
   /** Lays the desk out for a match, once. `region` = where the player stands. */
   lay(round: number, region: string): void {

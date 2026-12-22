@@ -43,16 +43,17 @@ export function atlasArrowCurve(from: AtlasRegionId, to: AtlasRegionId): { reado
   return { x1, y1, x2, y2, mx: (x1 + x2) / 2 + (y2 - y1) * 0.22, my: (y1 + y2) / 2 - (x2 - x1) * 0.22 };
 }
 
-/** Where the percentage on each arrow goes: halfway along, or at the nearest place that covers no name, odds label, marker or other percentage. */
-export function atlasArrowTags(arrows: readonly { readonly from: AtlasRegionId; readonly to: AtlasRegionId }[], taken: readonly AtlasBox[], grow: number): readonly (readonly [number, number])[] {
+/** Where the percentage on each arrow goes: halfway along, or at the nearest place on or beside the arrow that covers no site, name, odds label, marker or other percentage. */
+export function atlasArrowTags(arrows: readonly { readonly from: AtlasRegionId; readonly to: AtlasRegionId }[], taken: readonly AtlasBox[], sites: readonly AtlasSitePoint[], grow: number): readonly (readonly [number, number])[] {
   const w = 54 * grow, h = 30 * grow, done: AtlasBox[] = [];
   return arrows.map(({ from, to }) => {
-    const { x1, y1, x2, y2, mx, my } = atlasArrowCurve(from, to);
+    const { x1, y1, x2, y2, mx, my } = atlasArrowCurve(from, to), long = Math.hypot(x2 - x1, y2 - y1) || 1;
     let best: readonly [number, number] = [0, 0], least = Infinity;
-    for (const t of [0.5, 0.45, 0.55, 0.4, 0.6, 0.35, 0.65, 0.3, 0.7, 0.25, 0.75, 0.8, 0.2]) {
-      const u = 1 - t, x = u * u * x1 + 2 * u * t * mx + t * t * x2, y = u * u * y1 + 2 * u * t * my + t * t * y2, box = { x: x - w / 2, y: y - h / 2, w, h };
-      let cost = Math.abs(t - 0.5) * 100;
+    for (const beside of [0, 0.7, -0.7]) for (const t of [0.5, 0.45, 0.55, 0.4, 0.6, 0.35, 0.65, 0.3, 0.7, 0.25, 0.75, 0.8, 0.2]) {
+      const u = 1 - t, x = u * u * x1 + 2 * u * t * mx + t * t * x2 - (y2 - y1) / long * beside * h, y = u * u * y1 + 2 * u * t * my + t * t * y2 + (x2 - x1) / long * beside * h, box = { x: x - w / 2, y: y - h / 2, w, h };
+      let cost = Math.abs(t - 0.5) * 100 + (beside ? 30 : 0);
       for (const other of [...taken, ...done]) cost += atlasOverlap(box, other, 2);
+      for (const site of sites) cost += atlasOverlap(box, atlasAround(site.at, 9 * grow), 2) * 3;
       if (cost < least - 1e-6) { least = cost; best = [x, y]; }
     }
     done.push({ x: best[0] - w / 2, y: best[1] - h / 2, w, h });

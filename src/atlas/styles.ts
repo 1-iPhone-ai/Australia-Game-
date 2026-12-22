@@ -203,7 +203,7 @@ export const ATLAS_CSS = `
 .atlas-reveal{position:fixed}
 }
 @container atlas (max-width:459px){.atlas-summary[data-tight=true] .atlas-outlook{display:block;text-align:right}.atlas-summary[data-tight=true] .atlas-outlook .atlas-track{display:none}}
-@container atlas (max-width:374px){.atlas-summary{gap:6px;padding-inline:10px}.atlas-score{column-gap:6px}.atlas-outlook{display:block;text-align:right}.atlas-outlook .atlas-track{display:none}.atlas-segments button{padding-inline:9px}.atlas-dock{padding-inline:10px;gap:8px}.atlas-pips{gap:3px}.atlas-pips i{width:11px;height:11px}}
+@container atlas (max-width:374px){.atlas-summary{gap:6px;padding-inline:10px}.atlas-score{column-gap:6px}.atlas-outlook{display:block;text-align:right}.atlas-outlook .atlas-track{display:none}.atlas-segments button{padding-inline:9px}.atlas-dock{padding-inline:10px;gap:8px}.atlas-pips{gap:3px}.atlas-pips i{width:11px;height:11px}.atlas-strip{justify-content:flex-start;padding-right:50px}.atlas-dock[data-days=true] button{padding-inline:2px;white-space:nowrap}}
 @container atlas (max-width:979px){.atlas-sheet :is(button,summary){scroll-margin-block:16px 104px}}
 @media (max-height:520px){@container atlas (min-width:600px) and (max-width:979px){
 .atlas{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,39%,340px);grid-template-rows:auto auto minmax(0,1fr) auto;height:var(--atlas-height,100dvh);overflow:clip}

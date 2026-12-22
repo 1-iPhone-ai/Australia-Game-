@@ -30,7 +30,7 @@ for (const [who, name, mode, goal] of [[0, 'Tourist', 'ai', 'money'], [1, 'Busin
     const end = root.querySelector('.atlas-dock .atlas-dark'), [you, foe] = atlas.scores();
     assert.ok(end.disabled, 'End day is off');
     assert.equal(tidy(root.querySelector('[role=tab][aria-selected=true]').textContent), 'Adviser');
-    if (mode === 'single') { assert.match(atlas.text('.atlas-dock'), /The match is over/); assert.equal(foe, undefined); }
+    if (mode === 'single') { assert.match(atlas.text('.atlas-dock'), /You finished with \$[\d,]+\./); assert.equal(foe, undefined); }
     else {
       const says = atlas.text('.atlas-dock'), lead = you - foe;
       assert.match(says, lead > 0 ? /You won the match/ : lead < 0 ? /\S+ won the match/ : /won the match/, `${says} at ${you} to ${foe}`);

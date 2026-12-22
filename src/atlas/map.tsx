@@ -108,7 +108,7 @@ export const AtlasMap = React.memo(function AtlasMap({ view, layer, selected, ne
     const standing = view.visitors.map(v => ({ visitor: v, ...atlasMarkerSpot(v, view.visitors, points, labels, grow, spot, clear) }));
     const shown = points.filter(p => p.region === selected && p.open && p.chance !== null);
     const bodies = standing.map(m => ({ x: m.x - m.r, y: m.y - m.r, w: m.r * 2, h: m.r * 2 })), odds = atlasLayoutTags(shown, points, bodies, labels, grow, clear);
-    return { markers: standing, tags: odds, signs: atlasArrowTags(view.arrows, [...labels, ...odds, ...bodies], grow) };
+    return { markers: standing, tags: odds, signs: atlasArrowTags(view.arrows, [...labels, ...odds, ...bodies], points, grow) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view.sites, view.visitors, view.arrows, selected, grow, narrow]);
 

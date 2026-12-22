@@ -1,0 +1,119 @@
+// Whole matches on the shared rulebook, without a screen: two players, one set of rules, dice from a seed. The same seed and the
+// same players always give the same match, and both seats meet the same dice for the same day, move and side.
+//   import { lab } from './match.mjs'; const { g, play, player, rules } = await lab();
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { game } from './game.mjs';
+
+export const PEOPLE = ['Tourist', 'Businessman', 'Explorer', 'Scientist'];
+
+/** What is in the command line: `--name value`, or the given value. */
+export const option = (name, otherwise) => { const at = process.argv.indexOf(`--${name}`); return at < 0 ? otherwise : process.argv[at + 1]; };
+export const flag = name => process.argv.includes(`--${name}`);
+export const mean = list => list.reduce((a, b) => a + b, 0) / Math.max(1, list.length);
+export const median = list => [...list].sort((a, b) => a - b)[list.length >> 1];
+/** "58.8% ±2.7": a share with its standard error. */
+export const share = list => { const p = mean(list); return `${(p * 100).toFixed(1)}% ±${(Math.sqrt(p * (1 - p) / Math.max(1, list.length)) * 100).toFixed(1)}`; };
+export const money = n => `${n < 0 ? '-' : ''}$${(Math.abs(n) / 1000).toFixed(1)}k`;
+/** Numbers between 0 and 1 from a seed; never the game's dice. */
+export const generator = seed => { let v = seed * 7919 + 77; return () => { v = (v + 0x6D2B79F5) | 0; let x = Math.imul(v ^ (v >>> 15), 1 | v); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; };
+
+/**
+ * Spreads a measurement over several processes. The script calls itself once per part; `work(index, count)` does one part and returns
+ * plain data, `total(list)` gets all parts in order and prints.
+ */
+export async function inParts(url, jobs, work, total) {
+  const own = option('part');
+  if (own !== undefined) { const [i, n] = own.split('/').map(Number); process.stdout.write(`\n@@${JSON.stringify(await work(i, n))}\n`); return; }
+  if (jobs <= 1) { total([await work(0, 1)]); return; }
+  const file = fileURLToPath(url), args = process.argv.slice(2);
+  await game(); // the bundle is made once; the parts find it ready
+  const parts = await Promise.all(Array.from({ length: jobs }, (_, i) => new Promise((done, fail) => {
+    const child = spawn(process.execPath, [file, ...args, '--part', `${i}/${jobs}`], { stdio: ['ignore', 'pipe', 'inherit'] }); let out = '';
+    child.stdout.on('data', x => { out += x; }); child.on('error', fail);
+    child.on('close', code => { const line = out.split('\n').find(x => x.startsWith('@@')); if (code !== 0 || !line) fail(new Error(`part ${i} ended with ${code}`)); else done(JSON.parse(line.slice(2))); });
+  })));
+  total(parts);
+}
+
+export async function lab(options) {
+  const g = await game(options);
+  const sets = { classic: null, races: g.CONTEST_RACES, sites: g.CONTEST_SITES, australia: g.CONTEST_AUSTRALIA };
+  /** Rules for a match: a rule set by name, a goal, and any other change. The mercy rule is off unless asked for, because a match cut short measures nothing. */
+  const rules = ({ set = 'classic', goal = 'money', contest = {}, ...change } = {}) => g.kernelRules({ mercy: false, goal, ties: [...new Set([goal, 'money', 'netWorth', 'regions', 'challenges'])], contest: sets[set] ? { ...sets[set], ...contest } : null, ...(sets[set] ? { forecast: 3 } : {}), ...change });
+
+  /** Ways to play by name: fast, tour, step (sees one move), old:<difficulty> (the rival of V11.0). */
+  const player = (name, { style = {}, reach = {}, seed = 1 } = {}) => {
+    const how = { ...g.MIND_STEADY, ...style }, far = { ...g.MIND_REACH, ...reach }, [kind, level] = name.split(':');
+    if (kind === 'fast') return (s, seat) => g.mindForage(s, seat, how, undefined, far);
+    if (kind === 'tour') return (s, seat) => g.mindTour(s, seat, how, far);
+    if (kind === 'step') return (s, seat) => g.mindOneStep(s, seat, how);
+    if (kind === 'old') return oldRival(g, level ?? 'expert', seed);
+    throw new Error(`Who plays like "${name}"?`);
+  };
+
+  const refused = new Map();
+  /** One match. `players[seat](state, seat)` names the next move or null to end the turn. A failed site is tried again when the second chance is there. */
+  const play = ({ seed, who, players, rules: r, talents, watch }) => {
+    const s = g.kernelNewMatch(who[0], who[1], r, undefined, talents), dice = new g.KernelFutureDice(seed), roll = dice.roll;
+    dice.at(0, 2, 0); g.kernelOpen(s, roll);
+    while (!s.over) {
+      for (const seat of [0, 1]) {
+        for (let n = 0; n < 60 && !s.over; n++) {
+          dice.at(s.day, seat, n);
+          const side = s.sides[seat]; let move = side.retry ? { t: 'challenge', site: side.retry.site, stake: Math.min(side.retry.stake, Math.floor(side.cash)), retry: true } : null;
+          if (!move || g.kernelRefusal(s, seat, move)) move = players[seat](s, seat);
+          if (!move) break;
+          const before = watch?.before?.(s, seat, move), out = g.kernelPlay(s, seat, move, roll);
+          watch?.move?.(s, seat, move, out, before);
+          if (!out.ok) { const why = `${move.t}: ${out.why}`; refused.set(why, (refused.get(why) ?? 0) + 1); break; }
+        }
+        g.kernelEndTurn(s, seat);
+      }
+      dice.at(s.day, 2, 0); g.kernelNight(s, roll);
+      watch?.night?.(s);
+    }
+    return s;
+  };
+  return { g, sets, rules, player, play, refused };
+}
+
+/** V11.0's rival (its candidate list, its scores, its live hooks) on states of the rulebook, in either seat. */
+export function oldRival(g, difficulty, seed = 1) {
+  const t = g.kernelTables(false), base = g.createDefaultGameSettings(), fresh = JSON.parse(JSON.stringify(g.initialGameState)), rng = g.createSeededRng(seed * 31 + 7), tried = new WeakMap();
+  const actor = (side, id) => {
+    const character = g.CHARACTERS.find(c => c.name === side.who.name), kind = id === 'player' ? 'human' : 'ai';
+    return {
+      ...g.createActorSnapshot({ id, name: id, teamId: id === 'player' ? 'team_player' : 'team_opponent', kind, role: 'leader', character, currentRegion: t.regions[side.region] }),
+      character, money: side.cash, inventory: side.goods.flatMap((n, i) => Array(n).fill(t.goods[i])), completedThisSeason: t.sites.filter((_, k) => side.closed[k]).map(x => x.name),
+      visitedRegions: t.regions.filter((_, r) => side.visited & (1 << r)), challengesCompleted: [], consecutiveWins: side.streak,
+      stats: { strength: side.stats[0], charisma: side.stats[1], luck: side.stats[2], intelligence: side.stats[3] }, level: side.level, xp: side.xp,
+      challengeMastery: Object.fromEntries(side.wins.map((n, k) => [t.sites[k].name, n]).filter(([, n]) => n)), overrideFatigue: side.tired, loans: side.loans, investments: [], equipment: [], debuffs: [],
+      masteryUnlocks: Object.keys(g.KERNEL_PERKS).filter(k => k !== 'Master of Challenges' && side.perks & g.KERNEL_PERKS[k]), specialAbilityUses: side.abilityLeft, actionsUsedThisTurn: side.used
+    };
+  };
+  const key = c => `${c.type}:${c.data?.region ?? c.data?.resource ?? c.data?.challenge?.name ?? c.data?.recipeId ?? ''}`;
+  return (s, seat) => {
+    const me = s.sides[seat]; if (g.kernelActionsLeft(s, seat) < 1) return null;
+    const today = tried.get(me)?.day === s.day ? tried.get(me).set : new Set(); tried.set(me, { day: s.day, set: today });
+    const player = actor(s.sides[1 - seat], 'player'), ai = actor(me, 'ai'), n = t.regions.length, mine = seat * n, theirs = (1 - seat) * n, settings = { ...base, winCondition: s.rules.goal, totalDays: s.rules.totalDays };
+    const gameState = {
+      ...fresh, gameMode: 'game', selectedMode: 'ai', turnOrder: ['player', 'ai'], aiDifficulty: difficulty, rulesVersion: 1110, day: s.day, turnCounter: s.day * 2, currentTurn: 'ai',
+      regionDeposits: Object.fromEntries(t.regions.map((code, r) => [code, { ...(s.stakes[theirs + r] ? { player: s.stakes[theirs + r] } : {}), ...(s.stakes[mine + r] ? { ai: s.stakes[mine + r] } : {}) }])),
+      weather: t.weathers[Math.min(3, s.weather)], season: t.seasons[s.season], resourcePrices: Object.fromEntries(s.prices.map((p, i) => [t.goods[i], p])),
+      supplyDemand: Object.fromEntries(s.sold.map((x, i) => [t.goods[i], x]).filter(([, x]) => x)), activeEvents: s.events.map(e => ({ ...e.source, remainingDays: e.left }))
+    };
+    const live = g.rivalLiveHooksFor({ options: { isRejected: c => c.type === 'special_ability' || today.has(key(c)), paidSlot: false }, aiState: ai, gameState, playerState: player, settings, difficultyKey: difficulty });
+    for (let tries = 0; tries < 8; tries++) {
+      const state = g.canonicalStateFromLiveRuntime({ gameState, player, aiPlayer: ai, gameSettings: settings, actorsById: { player, ai } });
+      const pick = g.chooseAction(state, 'ai', g.gameSettingsToWeights(settings), rng, { difficultyKey: difficulty, settings, live });
+      if (!pick) return null;
+      const d = pick.data ?? {}, move = pick.type === 'challenge' ? { t: 'challenge', site: t.siteOf[d.challenge.name], stake: Math.floor(d.wager) } : pick.type === 'travel' ? { t: 'travel', to: t.regionOf[d.region] }
+        : pick.type === 'sell' ? { t: 'sell', good: t.goodOf[d.resource], units: 1 } : pick.type === 'craft' ? { t: 'craft', recipe: t.recipeOf[d.recipeId] } : pick.type === 'region_deposit' ? { t: 'stake', region: t.regionOf[d.region], amount: Math.floor(d.amount) } : null;
+      if (move && move.t === 'stake') move.amount = Math.max(move.amount, Math.min(Math.floor(me.cash), g.kernelStakeToTake(s, seat, move.region))); // the live game asks for the stake that takes the region
+      if (move && g.kernelRefusal(s, seat, move) === null) return move;
+      today.add(key(pick));
+    }
+    return null;
+  };
+}

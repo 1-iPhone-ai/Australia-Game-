@@ -4,7 +4,7 @@ import { kernelSeasonOn } from '../kernel/tables';
 import { type KernelSeat, type KernelSide, type KernelState, PERK_FREE_TRY } from '../kernel/state';
 import { kernelActionsLeft, kernelExtraPrice, kernelFare, type KernelMove } from '../kernel/play';
 import { kernelMeanFind } from '../kernel/expect';
-import { MIND_STEADY, mindChallenge, mindOffer, mindOfferKind, type MindStyle, mindSurvey, mindTries, mindTrip, mindWorth } from './forage';
+import { MIND_STEADY, mindChallenge, mindForage, mindOffer, mindOfferMove, type MindStyle, mindSurvey, mindTries, mindTrip, mindWorth } from './forage';
 import { MIND_REACH, type MindReach, mindStillThere, mindSurveyMap } from './contend';
 // </imports>
 // The planner. It works out the best tour through the country for the rest of the season: which regions, in which order,
@@ -44,7 +44,7 @@ function mindTourAt(s: KernelState, side: KernelSide, price: number, budget: num
   for (let step = 0, rest = 1; step < steps; step++, rest *= Math.pow(keep, MIND_STEP)) for (let r = 0; r < n; r++) {
     let sum = 0, uses = 0;
     for (const k of t.sitesIn[r]) { const v = mindWorth[k] * rest * (reach ? mindStillThere(k, step * MIND_STEP, reach) : 1); if (v > price) { sum += (v - price) * mindTries[k]; uses += mindTries[k]; } }
-    if (reach && mindOffer[r] * rest > price) { sum += mindOffer[r] * rest - price; uses++; }
+    if (mindOffer[r] * rest > price) { sum += mindOffer[r] * rest - price; uses++; }
     mindSurplus[step * n + r] = sum; mindUses[step * n + r] = uses;
   }
   const size = 1 << n;
@@ -85,7 +85,7 @@ function mindFindTour(s: KernelState, seat: KernelSeat, budget: number, trip: nu
   side.region = home;
   let low: number = V101_WORK_WAGE, high = 0;
   for (let k = 0; k < t.sites.length; k++) if (mindWorth[k] > high) high = mindWorth[k];
-  if (reach) for (let r = 0; r < n; r++) if (mindOffer[r] > high) high = mindOffer[r];
+  for (let r = 0; r < n; r++) if (mindOffer[r] > high) high = mindOffer[r];
   let found = mindTourAt(s, side, low, budget, trip, reach), price = low;
   if (found.used > budget) {
     for (let i = 0; i < 8; i++) {
@@ -113,7 +113,7 @@ export function mindTour(s: KernelState, seat: KernelSeat, style: MindStyle = MI
   const tour = mindFindTour(s, seat, mindActionsAhead(s, seat) * MIND_TUNE.budget, trip, contest ? reach : null);
   let best = -1, stay = 0, offer: KernelMove | null = null;
   for (const k of t.sitesIn[here]) { const gain = mindWorth[k] * Math.min(1, mindTries[k]); if (gain > stay) { stay = gain; best = k; } }
-  if (contest && mindOffer[here] > stay) { stay = mindOffer[here]; offer = { t: mindOfferKind[here] as 'back' | 'invest', region: here }; }
+  if (mindOffer[here] > stay) { stay = mindOffer[here]; offer = mindOfferMove(s, seat, here); }
   const act = (): KernelMove => offer ?? mindChallenge(s, side, best, sure);
   if (left < 1) {
     if (freeTry && best >= 0) return mindChallenge(s, side, best, sure);
@@ -125,5 +125,6 @@ export function mindTour(s: KernelState, seat: KernelSeat, style: MindStyle = MI
   const hurry = MIND_TUNE.press > 0 && tour.stops.length > 0 ? mindTrip(s, seat, tour.stops[0], mindFind[tour.stops[0]] - mindFares[here * t.regions.length + tour.stops[0]], trip, 9, contest ? reach : null) : 0;
   if (stay > 0 && (stay >= tour.price + MIND_TUNE.press * Math.max(0, hurry - tour.price) || tour.stops.length === 0) && stay > V101_WORK_WAGE) return act();
   if (tour.stops.length > 0) return { t: 'travel', to: tour.stops[0] };
-  return stay > V101_WORK_WAGE ? act() : { t: 'work' };
+  // No tour at that price: the sites that are left are worth the same everywhere. Then the best single trip decides.
+  return stay > V101_WORK_WAGE ? act() : mindForage(s, seat, style, undefined, reach);
 }

@@ -3,6 +3,7 @@
 //   release/australia-game.html         the same game as one page: open it with a double-click, no server and no internet needed
 //   npm run release            writes both, and checks that a second run gives exactly the same files
 //   npm run release -- --check writes nothing, fails when the files in the repository are not what src/ gives
+//   npm run release -- --page <file>  only the one page, to that file: for a look at work in progress and for the browser checks
 import { build } from 'esbuild';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -26,7 +27,13 @@ const page = async () => {
   const script = out.outputFiles[0].text.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
   return `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n<title>Aussie Adventure ${label}</title>\n<link rel="icon" href="data:,">\n</head>\n<body>\n<div id="root"></div>\n<script>\n${script}</script>\n</body>\n</html>\n`;
 };
-const html = await page();
+const html = await page(), only = process.argv.indexOf('--page');
+if (only >= 0) {
+  const file = path.resolve(ROOT, process.argv[only + 1]);
+  fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, html);
+  console.log(`${path.relative(ROOT, file)}  ${(Buffer.byteLength(html) / 1e6).toFixed(2)} MB  ${label}, ${((Date.now() - started) / 1000).toFixed(0)} s`);
+  process.exit(0);
+}
 if (sha(html) !== sha(await page())) throw new Error('two builds of the same source differ');
 
 const files = [[path.join(ROOT, `(${label}) australia-game-with-ai.tsx`), tsx], [path.join(ROOT, 'release', 'australia-game.html'), html]];

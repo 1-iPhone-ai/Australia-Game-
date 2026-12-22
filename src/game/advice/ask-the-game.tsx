@@ -2997,6 +2997,8 @@ export interface Notification {
   toastHidden?: boolean;
   /** V9.9 (SECTION 20AU): true when the toast was raised while a window was open — it is drawn over that window (missing = false). */
   toastOverModal?: boolean;
+  /** V11.3: a remark of an assistant about the match. The Atlas keeps it in the message history: its map and its adviser say the same. */
+  remark?: boolean;
   guardianRiskId?: string;
   guardianEvaluationId?: string;
   ledgerEventId?: string;
