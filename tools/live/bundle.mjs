@@ -23,7 +23,8 @@ export const LIVE_NAMES = `gameState player aiPlayer gameSettings teamsById addi
  handleDilemmaChoice resolveDilemma guardianSnapshot replayRecordingRef loadedReplayFile startBranchFromReplay seekIsolatedReplay
  handleReturnToMenu requestManualAction handleTakeControl handleResumeCoPilot persistBackgroundAI experienceLayer setExperienceLayer
  depositInRegion buyInvestment activateSpecialAbility useSabotage retryFailedChallenge takeAdvancedLoan repayAdvancedLoan chooseContentDilemma
- canCraftRecipe handlePlayerResourceMarketPurchase getActorDisplayName handleExecuteUiRescue wp8State advanceDay failedChallengeData regionDeposits teamOsView v9IntelFeed`.split(/\s+/).filter(Boolean);
+ canCraftRecipe handlePlayerResourceMarketPurchase getActorDisplayName handleExecuteUiRescue wp8State advanceDay failedChallengeData regionDeposits teamOsView v9IntelFeed v9Cohesion
+ ${process.env.LIVE_EXTRA || ''}`.split(/\s+/).filter(Boolean);
 
 export function hookGameSource(source) {
   const component = source.search(/^export default function AustraliaGame\b|^function AustraliaGame\b|^export function AustraliaGame\b/m);
@@ -42,8 +43,9 @@ export function topLevelNames(source) {
 }
 
 export async function liveBundle({ file = currentGameFile(), env = 'production' } = {}) {
+  file = path.resolve(ROOT, file);
   const source = fs.readFileSync(file, 'utf8');
-  const key = crypto.createHash('sha1').update(source).update(fs.readFileSync(fileURLToPath(import.meta.url))).update(env).digest('hex').slice(0, 16);
+  const key = crypto.createHash('sha1').update(source).update(fs.readFileSync(fileURLToPath(import.meta.url))).update(env).update(LIVE_NAMES.join(' ')).digest('hex').slice(0, 16);
   const out = path.join(CACHE, `${key}.mjs`);
   if (fs.existsSync(out)) return out;
   fs.mkdirSync(CACHE, { recursive: true });
@@ -67,7 +69,7 @@ export async function liveBundle({ file = currentGameFile(), env = 'production' 
     }],
   });
   fs.renameSync(tmp, out);
-  const old = fs.readdirSync(CACHE).filter(f => f.endsWith('.mjs') && !f.includes('.tmp.')).map(f => ({ f, t: fs.statSync(path.join(CACHE, f)).mtimeMs })).sort((a, b) => b.t - a.t).slice(6);
+  const old = fs.readdirSync(CACHE).filter(f => f.endsWith('.mjs') && !f.includes('.tmp.')).map(f => ({ f, t: fs.statSync(path.join(CACHE, f)).mtimeMs })).sort((a, b) => b.t - a.t).slice(24);
   for (const o of old) fs.rmSync(path.join(CACHE, o.f), { force: true });
   return out;
 }

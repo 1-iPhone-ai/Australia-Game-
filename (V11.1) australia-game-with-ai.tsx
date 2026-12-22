@@ -3987,7 +3987,8 @@ export const VERSION_CONSTANTS = {
   // V10.0 (SECTION 20AY): bumped from 9.9.0. The schema versions stay; V10.0 adds only optional save fields.
   // V10.1 (SECTION 20BA): bumped from 10.0.0. The schema versions stay; V10.1 adds only optional save fields.
   // V11.0 (SECTION 20BL): bumped from 10.1.0. The schema versions stay; V11.0 adds one profile setting and no save fields (the rules stamp stays 1010).
-  GAME_VERSION: "11.0.0",
+  // V11.1 (SECTION 20BX): bumped from 11.0.0. The schema versions stay; V11.1 adds no save fields. New matches are stamped 1110.
+  GAME_VERSION: "11.1.0",
   SCHEMA_VERSION: "7.1",
   SAVE_SCHEMA_VERSION: "7.1",
   SETTINGS_SCHEMA_VERSION: "7.1",
@@ -137172,7 +137173,7 @@ export function runV95ReleaseReadinessSelfTests(opts: { stressTurns?: number } =
   const fixture = () => JSON.parse(JSON.stringify(createV95SaveFixture()));
 
   // ---- Version consistency
-  check('v_game_version', 'GAME_VERSION reports the V11.0 build', () => GAME_VERSION === '11.0.0' || `GAME_VERSION=${GAME_VERSION}`); // V11.0 (SECTION 20BL): pin moved with the version bump (V10.1 moved it from 10.0.0)
+  check('v_game_version', 'GAME_VERSION reports the pinned build', () => GAME_VERSION === PINNED_BUILD || `GAME_VERSION=${GAME_VERSION}`); // V11.0 (SECTION 20BL): pin moved with the version bump (V10.1 moved it from 10.0.0)
   check('v_schema_labels', 'Save / replay schema labels agree with their numeric forms', () =>
     (VERSION_CONSTANTS.SAVE_SCHEMA_VERSION === '7.1' && Number.parseInt(VERSION_CONSTANTS.REPLAY_SCHEMA_VERSION, 10) === REPLAY_SCHEMA_VERSION) || `${VERSION_CONSTANTS.SAVE_SCHEMA_VERSION}/${VERSION_CONSTANTS.REPLAY_SCHEMA_VERSION}/${REPLAY_SCHEMA_VERSION}`);
 
@@ -182106,8 +182107,8 @@ export function runV96ExperienceModesSelfTests(): V9SelfTestResult[] {
     return (m1.migrated && m1.sourceVersion === '9.5.0' && m1.data.gameSettings.experienceMode === 'full' && !m2.migrated && m1.data.metadata.gameVersion === VERSION_CONSTANTS.GAME_VERSION && !current.migrated) || `m1=${m1.migrated}/${String(m1.data.gameSettings.experienceMode)} m2=${m2.migrated} current=${current.migrated}`;
   });
   // V9.9 (SECTION 20AQ): pin moved with the version bump (was 9.6.0).
-  check('em34_version_bumped', 'GAME_VERSION is 11.0.0 and new saves stamp it', () => // V11.0 (SECTION 20BL): pin moved with the version bump
-    (GAME_VERSION === '11.0.0' && createV95SaveFixture().metadata.gameVersion === '11.0.0') || `GAME_VERSION=${GAME_VERSION}`);
+  check('em34_version_bumped', 'GAME_VERSION is the pinned build and new saves stamp it', () => // V11.1: one pin for the whole file (PINNED_BUILD, SECTION 20BX)
+    (GAME_VERSION === PINNED_BUILD && createV95SaveFixture().metadata.gameVersion === PINNED_BUILD) || `GAME_VERSION=${GAME_VERSION}`);
   check('em35_sanitize_game_settings', 'sanitizeGameSettings: valid kept, missing → full, invalid → full, DEFAULT → explorer', () =>
     (sanitizeGameSettings({ experienceMode: 'nation' }).experienceMode === 'nation' && sanitizeGameSettings({}).experienceMode === 'full' && sanitizeGameSettings({ experienceMode: 'x' }).experienceMode === 'full' && sanitizeGameSettings(DEFAULT_GAME_SETTINGS).experienceMode === 'explorer') || 'sanitize wrong');
   check('em36_confirmation_rule', 'Mode switch: same mode → noop; start screen / game over → apply at once; live match → confirm', () =>
@@ -188186,8 +188187,8 @@ export function runV97CorrectnessSweepSelfTests(): V9SelfTestResult[] {
     return swing?.id === 'tp_swing_big' || JSON.stringify(swing);
   });
   // V9.9 (SECTION 20AQ): GAME_VERSION moved to 9.9.0 with the V9.9 bump; what WP-A pinned for the save schema still holds.
-  check('v97cs36_version_unchanged', 'GAME_VERSION is 11.0.0 (bumped in V11.0) and SAVE_SCHEMA_VERSION stays 7.1', () => // V11.0 (SECTION 20BL): pin moved with the version bump
-    (VERSION_CONSTANTS.GAME_VERSION === '11.0.0' && VERSION_CONSTANTS.SAVE_SCHEMA_VERSION === '7.1') || `${VERSION_CONSTANTS.GAME_VERSION} / ${VERSION_CONSTANTS.SAVE_SCHEMA_VERSION}`);
+  check('v97cs36_version_unchanged', 'GAME_VERSION is the pinned build and SAVE_SCHEMA_VERSION stays 7.1', () => // V11.1: one pin for the whole file
+    (VERSION_CONSTANTS.GAME_VERSION === PINNED_BUILD && VERSION_CONSTANTS.SAVE_SCHEMA_VERSION === '7.1') || `${VERSION_CONSTANTS.GAME_VERSION} / ${VERSION_CONSTANTS.SAVE_SCHEMA_VERSION}`);
   check('v97cs37_crisis_slices', "Crisis slices: flag off keeps V9.6's default-80 working copy; flag on uses the live stability and chains", () => {
     const a: GameAction = { type: 'mitigateCrisis', actorId: 'player', price: 120, parameters: { cost: 120, crisisId: 'crisis_cyber_grid_blackout' } };
     const offRes = act(fixture(false), a), onRes = act(fixture(true), a);
@@ -189551,6 +189552,12 @@ export function runSaveMigrationLadder(data: SaveGameData, sourceVersion: string
     current = step.data;
     changed = changed || step.changed;
   }
+  // V11.1 (SECTION 20BX): a save written before V11.1 never carries V11.1 rules (migrateSaveTo1110).
+  if (compareSemVer(sourceVersion, '11.1.0') < 0) {
+    const step = migrateSaveTo1110(current);
+    current = step.data;
+    changed = changed || step.changed;
+  }
   return { data: current, changed };
 }
 
@@ -189614,8 +189621,8 @@ export function runV99FoundationsSelfTests(): V9SelfTestResult[] {
 
   // ---- Version ----------------------------------------------------------------------------------------------------------
   // V10.0 (SECTION 20AY): pin moved with the version bump — the label still derives from GAME_VERSION.
-  check('v99fx_01_version', 'GAME_VERSION is 11.0.0, the label reads V11.0 and a new save stamps it', () => // V11.0 (SECTION 20BL): pin moved with the version bump
-    (GAME_VERSION === '11.0.0' && VERSION_CONSTANTS.GAME_VERSION === '11.0.0' && GAME_VERSION_LABEL === 'V11.0' && createV95SaveFixture().metadata.gameVersion === '11.0.0') || `${GAME_VERSION} / ${GAME_VERSION_LABEL}`);
+  check('v99fx_01_version', 'GAME_VERSION is the pinned build, the label follows it and a new save stamps it', () => // V11.1: one pin for the whole file
+    (GAME_VERSION === PINNED_BUILD && VERSION_CONSTANTS.GAME_VERSION === PINNED_BUILD && GAME_VERSION_LABEL === PINNED_BUILD_LABEL && createV95SaveFixture().metadata.gameVersion === PINNED_BUILD) || `${GAME_VERSION} / ${GAME_VERSION_LABEL}`);
   check('v99fx_02_schemas_unchanged', 'The bump leaves every schema version where it was', () =>
     (VERSION_CONSTANTS.SAVE_SCHEMA_VERSION === '7.1' && VERSION_CONSTANTS.SCHEMA_VERSION === '7.1' && VERSION_CONSTANTS.SETTINGS_SCHEMA_VERSION === '7.1' && VERSION_CONSTANTS.REPLAY_SCHEMA_VERSION === '4.0'
       && VERSION_CONSTANTS.RNG_SCHEMA_VERSION === '1.0' && VERSION_CONSTANTS.CHECKPOINT_SCHEMA_VERSION === '1.0') || json(VERSION_CONSTANTS));
@@ -208983,8 +208990,8 @@ export function runV100FoundationsSelfTests(): V9SelfTestResult[] {
   const sig = (o: Partial<FirstRunSignals> = {}): FirstRunSignals => ({ day: 1, money: 1000, inventoryCount: 0, challengesWon: 0, rivalAhead: false, diplomacyOffer: false, inShopRegion: false, ...o });
 
   // ---- Version and release notes -----------------------------------------------------------------------------------------
-  check('v100fx_01_version', 'GAME_VERSION is 11.0.0, the label reads V11.0 and a new save stamps it', () => // V11.0 (SECTION 20BL): pin moved with the version bump
-    (GAME_VERSION === '11.0.0' && GAME_VERSION_LABEL === 'V11.0' && createV95SaveFixture().metadata.gameVersion === '11.0.0' && VERSION_CONSTANTS.SAVE_SCHEMA_VERSION === '7.1') || `${GAME_VERSION} / ${GAME_VERSION_LABEL}`);
+  check('v100fx_01_version', 'GAME_VERSION is the pinned build, the label follows it and a new save stamps it', () => // V11.1: one pin for the whole file
+    (GAME_VERSION === PINNED_BUILD && GAME_VERSION_LABEL === PINNED_BUILD_LABEL && createV95SaveFixture().metadata.gameVersion === PINNED_BUILD && VERSION_CONSTANTS.SAVE_SCHEMA_VERSION === '7.1') || `${GAME_VERSION} / ${GAME_VERSION_LABEL}`);
   check('v100fx_02_whats_new', "What's New leads with V10.0, names the new switch as off by default, and keeps V9.9's entry written out", () =>
     (V100_CHANGELOG[0].startsWith('V10.0 - ') && V100_CHANGELOG.length >= 8 && V100_CHANGELOG.length <= 14 && new Set(V100_CHANGELOG).size === V100_CHANGELOG.length
       && V100_CHANGELOG.every(line => line.length >= 20 && line.length <= 240)
@@ -209835,8 +209842,8 @@ export function runV101FoundationsSelfTests(): V9SelfTestResult[] {
   };
   const gsOf = (d: SaveGameData): Record<string, unknown> => d.gameState as unknown as Record<string, unknown>;
 
-  check('v101fx_01_version', 'GAME_VERSION is 11.0.0, the label reads V11.0, a new save stamps it and the schemas stay put', () => // V11.0 (SECTION 20BL): pin moved with the version bump
-    (GAME_VERSION === '11.0.0' && GAME_VERSION_LABEL === 'V11.0' && createV95SaveFixture().metadata.gameVersion === '11.0.0'
+  check('v101fx_01_version', 'GAME_VERSION is the pinned build, the label follows it, a new save stamps it and the schemas stay put', () => // V11.1: one pin for the whole file
+    (GAME_VERSION === PINNED_BUILD && GAME_VERSION_LABEL === PINNED_BUILD_LABEL && createV95SaveFixture().metadata.gameVersion === PINNED_BUILD
       && VERSION_CONSTANTS.SAVE_SCHEMA_VERSION === '7.1' && VERSION_CONSTANTS.SETTINGS_SCHEMA_VERSION === '7.1') || `${GAME_VERSION} / ${GAME_VERSION_LABEL}`);
   check('v101fx_02_whats_new', "What's New leads with V10.1 and keeps V10.0's and V9.9's entries written out", () =>
     (V101_CHANGELOG[0].startsWith('V10.1 - ') && V100_CHANGELOG[0].startsWith('V10.0 - ') && V99_CHANGELOG[0].startsWith('V9.9 - ')
@@ -218253,7 +218260,7 @@ export function isV110SettingKeyName(key: unknown): boolean {
 // ---- What's New ---------------------------------------------------------------------------------------------------------------
 // V11.0: the current release's entry; it leads the "What's New" list. (V10.1's entry keeps its own label written out.)
 export const V110_CHANGELOG: readonly string[] = [
-  `${GAME_VERSION_LABEL} - Find anything`,
+  'V11.0 - Find anything', // V11.1: written out, GAME_VERSION_LABEL now follows the current build
   'Find Anything (off by default: Settings › Interface & Accessibility › 🔎 Find Anything): one search box over every action, screen, setting, keyboard shortcut and LAB card. Press 🔎 Find or Ctrl/⌘+K, type, press Enter, and the result opens through the same button you would have pressed.',
   'Every setting can be found by its name or its key, including the ones the settings search used to miss. A setting with no switch of its own says so, and one that only appears behind another switch names that switch.',
   'Ask is a result too: type a question and "Ask the game" answers it on the Intelligence tab. With Find Anything on, Ctrl/⌘+K opens Find Anything; with it off, Ctrl/⌘+K works exactly as before.',
@@ -219983,8 +219990,8 @@ export function runV110FindAnythingSelfTests(): V9SelfTestResult[] {
   const matchCtx = (over: Partial<V110FindContext> = {}): V110FindContext => ({ gameMode: 'game', humanTurn: true, settings: createDefaultGameSettings() as unknown as Record<string, unknown>, facts: { shopRegion: true, competitiveMode: true, loansForPlayer: true }, ...over });
 
   // ---- 1. Foundations --------------------------------------------------------------------------------------------------------------
-  check('v110fa_01_version', 'GAME_VERSION is 11.0.0, the label reads V11.0, a new save stamps it and the schemas stay 7.1', () =>
-    (GAME_VERSION === '11.0.0' && GAME_VERSION_LABEL === 'V11.0' && createV95SaveFixture().metadata.gameVersion === '11.0.0'
+  check('v110fa_01_version', 'GAME_VERSION is the pinned build, the label follows it, a new save stamps it and the schemas stay 7.1', () => // V11.1: one pin for the whole file
+    (GAME_VERSION === PINNED_BUILD && GAME_VERSION_LABEL === PINNED_BUILD_LABEL && createV95SaveFixture().metadata.gameVersion === PINNED_BUILD
       && VERSION_CONSTANTS.SAVE_SCHEMA_VERSION === '7.1' && VERSION_CONSTANTS.SETTINGS_SCHEMA_VERSION === '7.1') || `${GAME_VERSION} / ${GAME_VERSION_LABEL}`);
   check('v110fa_02_rules_stamp_unchanged', 'The rules stamp stays 1010: a new match is stamped as in V10.1 whether Find Anything is on or off', () => {
     const withFind: GameSettingsState = { ...createDefaultGameSettings(), findAnythingEnabled: true };
@@ -220005,7 +220012,7 @@ export function runV110FindAnythingSelfTests(): V9SelfTestResult[] {
     const tx = prepareSaveLoadTransaction(json(stamped('10.1.0', { rulesVersion: 1010 })));
     if (!tx.ok || !tx.data) return `not loadable: ${tx.report.fatalErrors.join(' | ')}`;
     const upgraded = v95MigrateSaveForLoad(tx.data);
-    return (readRulesVersion(upgraded.data.gameState) === 1010 && isV101Match(upgraded.data.gameState) && upgraded.migrated && upgraded.data.metadata.gameVersion === '11.0.0') || json({ stamp: readRulesVersion(upgraded.data.gameState), migrated: upgraded.migrated });
+    return (readRulesVersion(upgraded.data.gameState) === 1010 && isV101Match(upgraded.data.gameState) && upgraded.migrated && upgraded.data.metadata.gameVersion === PINNED_BUILD) || json({ stamp: readRulesVersion(upgraded.data.gameState), migrated: upgraded.migrated });
   });
   check('v110fa_06_old_saves_play_move_for_move', 'Real V9.7, V9.8 and V10.0 saves play the same days move for move with Find Anything on as with it off', () => {
     const wrong: string[] = [];
@@ -225085,7 +225092,7 @@ export function v116TwinTitle(key: string, settings: { readonly classicLayoutV10
 // ---- What's New ------------------------------------------------------------------------------------------------------------------------------------
 /** V11.0's entry for the whole round (UX-2 to UX-6); it leads What's New in place of UX-2's (V110_CHANGELOG, kept as it was). */
 export const V116_CHANGELOG: readonly string[] = [
-  `${GAME_VERSION_LABEL} - Everything easier to find`,
+  'V11.0 - Everything easier to find', // V11.1: written out, GAME_VERSION_LABEL now follows the current build
   'A new layout, on for everyone. If you played before, the game moved you to it once and said so on the main menu; from then on your own choices stick.',
   '🔎 Find Anything: one search box over every action, screen, setting, keyboard shortcut and LAB card. Press 🔎 Find or Ctrl/⌘+K, type a few letters and press Enter: the result opens through the same button you would have pressed, and a setting opens at its own row. Type a question and Ask answers it.',
   '⭐ Essentials: Settings opens on the 12 choices most players want, with everything else filed under five goals (Match & rules, Your rival, Teams & automation, Help, screen & sound, Records & tools) instead of 11 tabs. Every setting has one home, and the search still finds every one.',
@@ -225618,7 +225625,8 @@ export function runV116SwitchOverSelfTests(): V9SelfTestResult[] {
   // ---- 9. What's New, the suite, determinism, saves ------------------------------------------------------------------------------------------------
   check('v116so_34_whats_new', "What's New leads with V11.0's entry for the whole round: Find Anything, Essentials, What's in the game, the side panel and the classic switch, and that nothing about a match changed", () => {
     const text = V116_CHANGELOG.join(' ');
-    return (V116_CHANGELOG[0] === `${GAME_VERSION_LABEL} - Everything easier to find` && GAME_VERSION_LABEL === 'V11.0' && new Set(V116_CHANGELOG).size === V116_CHANGELOG.length
+    return (V116_CHANGELOG[0] === 'V11.0 - Everything easier to find' && GAME_VERSION_LABEL === PINNED_BUILD_LABEL && // V11.1: V11.0's entry keeps its own label written out
+       new Set(V116_CHANGELOG).size === V116_CHANGELOG.length
       && ['Find Anything', 'Essentials', "What's in the game", 'Side panel', V116_CLASSIC_LABEL, 'move for move'].every(word => text.includes(word))) || V116_CHANGELOG[0];
   });
   check('v116so_35_suite_registered', 'v116so is registered once, quick tier, right after v115dp, and the suite manifest is whole', () => {
@@ -225641,9 +225649,9 @@ export function runV116SwitchOverSelfTests(): V9SelfTestResult[] {
     v110FindResults(base, 'classic', ctxFor(withClassic()), 10); v116LayoutReadings(withClassic());
     return (banned.length === 0 && json(captureRngState()) === before) || json({ banned });
   });
-  check('v116so_38_rules_stamp', 'The rules stamp stays 1010 with the new layout, all four off and the classic layout; GAME_VERSION is 11.0.0', () => {
+  check('v116so_38_rules_stamp', 'The V10.1 stamp stays 1010 with the new layout, all four off and the classic layout; GAME_VERSION is the pinned build', () => { // V11.1: one pin for the whole file
     const stamps = [defaults(), allOff(), withClassic()].map(s => v101RulesVersionForNewMatch(s));
-    return (json(stamps) === json([1010, 1010, 1010]) && V101_RULES_VERSION === 1010 && GAME_VERSION === '11.0.0') || json(stamps);
+    return (json(stamps) === json([1010, 1010, 1010]) && V101_RULES_VERSION === 1010 && GAME_VERSION === PINNED_BUILD) || json(stamps);
   });
   check('v116so_39_real_saves_move_for_move', "Real V9.7, V9.8, V10.0 and V10.1 saves play the same three days as the V10.1 build itself, as saved, with all four switches on, all off, and with the classic layout on", () => {
     const saves = v116RealSaves();
@@ -225669,6 +225677,49 @@ export function runV116SwitchOverSelfTests(): V9SelfTestResult[] {
   });
   return results;
 }
+
+// ============================================================================
+// SECTION 20BX: V11.1 CORRECTNESS — THE MATCH'S RULES STAMP, THE SAVE RUNG, SMALL HELPERS OF THE REPAIRS
+// ============================================================================
+// V11.1 adds no features. Every message says what happened and every button does what it says (V12.0_MASTER_PLAN.md, P1).
+// Most repairs change only what is shown or advised. Three change what can happen in a match (the world buttons act on the
+// real player, paid dilemma options pay back, an approved teammate action is the one that runs); those apply only to a match
+// stamped 1110 or later, so a match that was already running plays on as it was. Tests: tests/live (mounted game).
+// ============================================================================
+
+/** The one version pin of the self-tests. Bump it together with VERSION_CONSTANTS.GAME_VERSION. */
+export const PINNED_BUILD = '11.1.0';
+export const PINNED_BUILD_LABEL = 'V11.1';
+
+/** The rules a match started on V11.1 plays by: V10.1's, plus the three repairs named above. */
+export const V111_RULES_VERSION = 1110;
+
+/** True for a match started on V11.1 or later. */
+export function isV111Match(gameState: unknown): boolean {
+  const version = readRulesVersion(gameState);
+  return version !== null && version >= V111_RULES_VERSION;
+}
+
+/** The stamp a new match gets: V11.1's, or V10.0's when the player chose the classic rules. */
+export function v111RulesVersionForNewMatch(settings: { classicRulesV100?: unknown } | null | undefined): number {
+  const stamp = v101RulesVersionForNewMatch(settings);
+  return stamp === V101_RULES_VERSION ? V111_RULES_VERSION : stamp;
+}
+
+/** Rung for saves older than 11.1.0: such a save cannot carry a V11.1 stamp, so a stray one is brought back to V10.1's. */
+export function migrateSaveTo1110(data: SaveGameData): SaveMigrationStepResult {
+  const gs = data && data.gameState && typeof data.gameState === 'object' ? data.gameState as unknown as Record<string, unknown> : null;
+  if (!gs || !isV111Match(gs)) return { data, changed: false };
+  return { data: { ...data, gameState: { ...gs, rulesVersion: V101_RULES_VERSION } as unknown as SaveGameData['gameState'] }, changed: true };
+}
+
+/** What's New: the current release's entry. */
+export const V111_CHANGELOG: readonly string[] = [
+  'V11.1 - What it says is what it does',
+  // <<V111-CHANGELOG>>
+];
+
+// <<V111-HELPERS>>
 
 // ============================================================================
 // SECTION 21: MAIN COMPONENT
@@ -235854,7 +235905,7 @@ function dispatchGameSettingsChange(
         matchEnd: undefined, // V9.9 (SECTION 20AS): a new match has not ended
         dailyChallenge: wpMfOverrides?.dailyChallenge, // V10.1 (SECTION 20BJ): explicit, so the previous match's Daily cannot survive the LOAD_STATE merge
         rivalRecap: undefined, // V10.1 (SECTION 20BC): a new match has no rival turns to recap
-        rulesVersion: v101RulesVersionForNewMatch(wpMfSettings), // V10.0 (SECTION 20AY): a match carries the rules it started with; V10.1 (SECTION 20BA): V10.1's unless the classic rules are on
+        rulesVersion: v111RulesVersionForNewMatch(wpMfSettings), // V11.1 (SECTION 20BX): 1110 unless the classic rules are on. V10.0 (SECTION 20AY): a match carries the rules it started with; V10.1 (SECTION 20BA): V10.1's unless the classic rules are on
         rivalRaces: undefined, // V10.0 (SECTION 20AZ): no race has run in a new match
         purchasePressure: undefined, // V10.1 (SECTION 20BB): nothing has been bought in a new match (explicit, so the previous match's pressure cannot survive the LOAD_STATE merge)
         regionDeposits: {},
@@ -263771,8 +263822,12 @@ function dispatchGameSettingsChange(
               <SettingsSection id="interface.changelog" tab="interfaceAcc" title="What's New" chips={['UX only']}>
                 {/* V10.1 (SECTION 20BA): the current release leads the list (its label derives from VERSION_CONSTANTS); V10.0 and V9.9 follow. */}
                 {/* V11.0 (SECTION 20BL): V11.0 now leads the list; V10.1's entry keeps its own version written out. */}
+                <div className="mb-3 pb-3 border-b border-current border-opacity-10" data-testid="v111-whats-new">
+                  <div className="text-sm font-semibold mb-1">{V111_CHANGELOG[0]} <span className="text-xs font-normal opacity-60">· v{VERSION_CONSTANTS.GAME_VERSION}</span></div>
+                  <div className="text-xs opacity-80">{V111_CHANGELOG.slice(1).map(item => <div key={item}>- {item}</div>)}</div>
+                </div>
                 <div className="mb-3 pb-3 border-b border-current border-opacity-10" data-testid="v110-whats-new">
-                  <div className="text-sm font-semibold mb-1">{V116_CHANGELOG[0] /* V11.0 (SECTION 20BU): V11.0's entry for the whole round (was UX-2's V110_CHANGELOG) */} <span className="text-xs font-normal opacity-60">· v{VERSION_CONSTANTS.GAME_VERSION}</span></div>
+                  <div className="text-sm font-semibold mb-1">{V116_CHANGELOG[0] /* V11.0 (SECTION 20BU): V11.0's entry for the whole round (was UX-2's V110_CHANGELOG) */} <span className="text-xs font-normal opacity-60">· v11.0.0</span></div>
                   <div className="text-xs opacity-80">
                     {V116_CHANGELOG.slice(1).map(item => ( /* V11.0 (SECTION 20BU) */
                       <div key={item}>- {item}</div>
