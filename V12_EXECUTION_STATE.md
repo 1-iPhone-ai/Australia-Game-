@@ -30,7 +30,7 @@ Carry out the whole Transformational roadmap of `V12.0_MASTER_PLAN.md` (section 
 
 ## Exact next step
 
-Record V11.0 golden fingerprints (`node tools/live/golden.mjs --record`), then make the 15 P1 repairs in `(V11.1) australia-game-with-ai.tsx`, each with a mounted test in `tests/live/`.
+Record V11.0 golden fingerprints (`node tools/live/golden.mjs --record --file "(V11.0) australia-game-with-ai.tsx"`, done), then make the 15 P1 repairs in `(V11.1) australia-game-with-ai.tsx`, each with a mounted test in `tests/live/`.
 
 ## Commands
 

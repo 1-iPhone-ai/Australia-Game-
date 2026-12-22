@@ -22,7 +22,8 @@ export const LIVE_NAMES = `gameState player aiPlayer gameSettings teamsById addi
  executeTeamAiAction submitIntelligenceQuery askAI playerControlState bgStateRef gi3StateRef swrState lrState gameStateLiveRef aiPlayerRef playerRef
  handleDilemmaChoice resolveDilemma guardianSnapshot replayRecordingRef loadedReplayFile startBranchFromReplay seekIsolatedReplay
  handleReturnToMenu requestManualAction handleTakeControl handleResumeCoPilot persistBackgroundAI experienceLayer setExperienceLayer
- handleExecuteUiRescue wp8State advanceDay failedChallengeData regionDeposits teamOsView v9IntelFeed`.split(/\s+/).filter(Boolean);
+ depositInRegion buyInvestment activateSpecialAbility useSabotage retryFailedChallenge takeAdvancedLoan repayAdvancedLoan chooseContentDilemma
+ canCraftRecipe handlePlayerResourceMarketPurchase getActorDisplayName handleExecuteUiRescue wp8State advanceDay failedChallengeData regionDeposits teamOsView v9IntelFeed`.split(/\s+/).filter(Boolean);
 
 export function hookGameSource(source) {
   const component = source.search(/^export default function AustraliaGame\b|^function AustraliaGame\b|^export function AustraliaGame\b/m);
