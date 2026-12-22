@@ -20,6 +20,9 @@ import {
 import { type KernelExtras, type KernelNight } from '../../kernel/night';
 import { type KernelBy, type KernelJournal, type KernelRegistry } from '../../kernel/journal';
 import { type KernelNote, kernelOneMessage, kernelStory } from '../../kernel/story';
+import { KernelChronicle } from '../../kernel/chronicle';
+import { type MindStyle } from '../../mind/forage';
+import { mindForecast, type MindForecast, MindHabits, mindLevel, type MindLevel } from '../../mind/forecast';
 import {
   KERNEL_ACTION_TYPES, kernelCloseTurn, kernelJournalOf, kernelMovesFor, kernelSee, kernelSettled, kernelTakeMove, kernelThread, type KernelThread,
   kernelTurnDay, type KernelWrite,
@@ -203,6 +206,9 @@ const kernelNameOf = (actor: unknown, otherwise: string): string => { const name
 
 export class KernelPlay {
   private thread: KernelThread | null = null;
+  private readonly habits = new MindHabits();
+  private readonly chronicle = new KernelChronicle(this.habits);
+  private told: { readonly live: KernelSource; readonly outlook: MindForecast } | null = null;
   private readonly watchers = new Set<(news: KernelNews) => void>();
   /** `hands` is read anew at every step: the screen replaces them whenever it draws. */
   constructor(private readonly hands: () => KernelHands) {}
@@ -226,6 +232,24 @@ export class KernelPlay {
 
   /** The journal of the match on the table, or null before the first move. */
   journal(): KernelJournal | null { return kernelJournalOf(this.hands().live().gameState); }
+
+  /** The match so far, read from its journal. Every screen that looks back asks here. */
+  past(): KernelChronicle { return this.chronicle.follow(this.journal()); }
+
+  /** The forecast of the match as it stands. It is worked out once for a position, so every screen that looks ahead shows the same numbers. */
+  outlook(): MindForecast {
+    const live = this.source(), known = this.told;
+    if (known && known.live.gameState === live.gameState && known.live.player === live.player && known.live.ai === live.ai && known.live.settings === live.settings) return known.outlook;
+    const outlook = this.foresee(kernelSee(live, this.thread));
+    this.told = { live, outlook };
+    return outlook;
+  }
+
+  /** The same forecast for another position of this match (a move that was only imagined), or for another way to go on. */
+  foresee(s: KernelState, style?: MindStyle): MindForecast { this.past(); return mindForecast(s, this.level, this.habits, style); }
+
+  /** How strong the rival plays, as the player chose it. */
+  get level(): MindLevel { return mindLevel(kernelRecord(this.hands().live().gameState).aiDifficulty); }
 
   /** The challenge the Tourist may try once more, or null. */
   secondChance(): { readonly name: string; readonly stake: number } | null { return kernelRetryName(this.look()); }

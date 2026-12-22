@@ -10,12 +10,11 @@ import { type KernelState } from '../../kernel/state';
 import { type KernelOutcome } from '../../kernel/play';
 import { kernelCount } from '../../kernel/night';
 import { kernelNightStory } from '../../kernel/story';
-import { KernelChronicle } from '../../kernel/chronicle';
 import { type KernelNews, type KernelPlay } from './kernel-play';
 import { atlasCash, atlasDeal, atlasMoves, atlasStakes } from './atlas-quotes';
 import {
-  atlasAdviserView, atlasBest, atlasDayOf, atlasDockView, atlasHeading, atlasHeadingKey, atlasMapView, atlasMorningCard, atlasPlanView, atlasRegionView,
-  atlasRevealOf, atlasRivalLine, type AtlasScene, atlasSummary,
+  atlasAdviserView, atlasBest, atlasDayOf, atlasDockView, type AtlasForesight, atlasHeading, atlasHeadingKey, atlasMapView, atlasMorningCard,
+  atlasPlanView, atlasRegionView, atlasRevealOf, atlasRivalLine, type AtlasScene, atlasSummary,
 } from './atlas-view';
 // </imports>
 // ============================================================================
@@ -65,8 +64,6 @@ const ATLAS_EMPTY_DESK: AtlasDeskState = { ui: { region: 'QLD', tab: 'region', l
 export const atlasRivalOf = (s: KernelState): string => (s.rules.duel ? s.sides[1].who.name || 'Rival' : '');
 
 export class AtlasDesk {
-  /** What the journal of this match tells, brought up to date whenever somebody looks. */
-  readonly past = new KernelChronicle();
   private state = ATLAS_EMPTY_DESK;
   private round: number | null = null;
   private readonly listeners = new Set<() => void>();
@@ -174,13 +171,15 @@ export const AtlasPlay = React.memo(function AtlasPlay({ desk, game, match, you,
     if (ended && !now.over) now.over = { reason: 'days', ...kernelCount(now) };
     return now;
   }, [game, open.steps, match, you, foe, settings, ended]); // eslint-disable-line react-hooks/exhaustive-deps
-  const journal = game.journal(), whole = desk.past.follow(journal), rival = atlasRivalOf(live), { ui, stake } = open;
+  const journal = game.journal(), whole = game.past(), rival = atlasRivalOf(live), { ui, stake } = open;
   // Looking back: the same screen, built from the journal as it was on that morning. A day that is over does not change any more.
-  const that = useMemo(() => (open.day === null || !journal ? null : atlasDayOf(journal, open.day, rival)), [open.day, round, rival]); // eslint-disable-line react-hooks/exhaustive-deps
+  const that = useMemo(() => (open.day === null || !journal ? null : atlasDayOf(journal, open.day, rival, game.level)), [open.day, round, rival]); // eslint-disable-line react-hooks/exhaustive-deps
   const s = that ? that.s : live, past = that ? that.past : whole, days = past.values.length, moves = past.moves.length, standing = live.rules.tables.regions[live.sides[0].region];
   const wait = s.over || that ? '' : turn === 'copilot' ? 'Co-Pilot is playing for you' : turn === 'rival' || s.turn === 1 ? `${rival || 'The night'} is ${rival ? 'playing' : 'falling'}` : '';
   const headingKey = rival === '' || s.over || that ? '' : atlasHeadingKey(s), heading = useMemo(() => (headingKey === '' ? [] : atlasHeading(s)), [headingKey]); // eslint-disable-line react-hooks/exhaustive-deps
-  const scene = useMemo((): AtlasScene => ({ s, past, ui, stake, rival, wait, status: open.status, heading, that }), [s, past, days, moves, ui, stake, rival, wait, open.status, heading, that]);
+  // The one forecast of the match (a match ended from outside the rulebook is over for it, too).
+  const foresee = useMemo((): AtlasForesight => that?.foresee ?? ((state, style) => game.foresee(state, style)), [game, that]), ahead = useMemo(() => that?.ahead ?? (live.over ? game.foresee(live) : game.outlook()), [game, that, live]);
+  const scene = useMemo((): AtlasScene => ({ s, past, ui, stake, rival, wait, status: open.status, heading, that, ahead, foresee }), [s, past, days, moves, ui, stake, rival, wait, open.status, heading, that, ahead, foresee]);
   const best = useMemo(() => (wait === '' && !that ? atlasBest(s, atlasStakes(s, stake).bet) : null), [s, stake, wait, that]);
   const map = useMemo(() => atlasMapView(scene), [s, stake, wait, heading, days, moves]); // eslint-disable-line react-hooks/exhaustive-deps
   const summary = useMemo(() => atlasSummary(scene), [s, days]); // eslint-disable-line react-hooks/exhaustive-deps

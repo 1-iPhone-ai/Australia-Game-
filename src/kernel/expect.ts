@@ -10,8 +10,8 @@ import {
   PERK_TREASURE,
 } from './state';
 import {
-  kernelAttempt, kernelBackingPrice, kernelBusinessPrice, kernelChance, kernelExtraPrice, kernelFare, kernelLoanDue, type KernelMove, kernelMoveActions,
-  kernelPurchase, kernelSale, kernelUnitSale,
+  kernelActionsLeft, kernelAttempt, kernelBackingPrice, kernelBusinessPrice, kernelChance, kernelExtraPrice, kernelFare, kernelLoanDue, type KernelMove,
+  kernelMoveActions, kernelPurchase, kernelSale, kernelUnitSale,
 } from './play';
 import { kernelLandPay } from './night';
 // </imports>
@@ -19,8 +19,8 @@ import { kernelLandPay } from './night';
 // lucky throw says nothing about a plan. The state keeps its shape; cash, experience, wins and closed sites become
 // fractions ("won with 60%"), and `spread` adds up how far the real result may lie from the average.
 
-/** The variance of each side's cash that the moves so far have built up. */
-export interface KernelSpread { readonly v: [number, number] }
+/** The variance that the moves so far have built up, per side, in what the match is decided on: points in a match for points, otherwise cash. */
+export interface KernelSpread { readonly v: [number, number]; /** Counts on no action that is only free by chance. */ readonly strict?: boolean }
 
 const kernelBetween = (table: readonly number[], at: number): number => {
   const x = Math.max(0, Math.min(table.length - 1, at)), low = Math.floor(x), high = Math.min(table.length - 1, low + 1);
@@ -77,7 +77,7 @@ export function kernelMeanFind(s: KernelState, seat: KernelSeat, region: number)
 /** Carries a move out on average. Finds are sold at once, as every sensible player does. `s` is changed in place. */
 export function kernelExpect(s: KernelState, seat: KernelSeat, move: KernelMove, spread: KernelSpread): void {
   const t = s.rules.tables, side = s.sides[seat];
-  const actions = kernelMoveActions(s, seat, move);
+  const actions = kernelMoveActions(s, seat, move), costs = side.perks & PERK_EXPERT && !spread.strict ? 1 - side.who.talents.expert : 1;
   if (move.t === 'challenge') {
     const site = t.sites[move.site], shown = kernelChance(s, seat, move.site);
     const prize = kernelMeanPrize(s, seat, move.site, move.stake, shown);
@@ -93,9 +93,10 @@ export function kernelExpect(s: KernelState, seat: KernelSeat, move: KernelMove,
       p += use * (1 - p) * again;
     }
     // Whoever loses tries again, so a site takes 1/p attempts on average and every one of them is worth the full amount: "60% closed" means that 40% of those attempts are left, not that the next one is worth less.
-    const open = Math.min(1, (1 - side.closed[move.site]) / p);
+    // Somebody whose actions are sometimes free has fractions of an action left on average; such a rest buys that part of an attempt.
+    const left = s.rules.limited && actions > 0 ? kernelActionsLeft(s, seat) : 1, share = left < 1 ? Math.max(0, left) : 1, open = share * Math.min(1, (1 - side.closed[move.site]) / p);
     side.cash = Math.max(0, side.cash + open * gain);
-    spread.v[seat] += open * wide;
+    spread.v[seat] += open * (s.rules.goal === 'challenges' ? p * (1 - p) * site.points * site.points : wide);
     side.tired = Math.min(Math.max(side.tired, V101_FATIGUE_MAX), side.tired + V101_FATIGUE_PER_CHALLENGE * open);
     kernelMeanGrow(side, open * p * site.difficulty * 20 * (1 + kernelRun(side).xp) * (1 + kernelBetween(RULE_MASTERY_XP, side.wins[move.site] + 1)));
     side.wins[move.site] += open * p;
@@ -103,10 +104,10 @@ export function kernelExpect(s: KernelState, seat: KernelSeat, move: KernelMove,
     if (s.rules.contest) { if (s.rules.contest.shared) s.sides[seat === 0 ? 1 : 0].closed[move.site] = side.closed[move.site]; if (s.rules.contest.lead > 0) side.influence[site.region] += open * p; }
     side.points += open * p * site.points;
     side.run = kernelRunAfter(kernelRun(side), open, p);
-    if (actions === 0 && s.rules.limited) side.freeTryUsed = true; else side.used += actions * (side.perks & PERK_EXPERT ? 1 - side.who.talents.expert : 1);
+    if (actions === 0 && s.rules.limited) side.freeTryUsed = true; else side.used += share * actions * costs;
     return;
   }
-  side.used += actions * (side.perks & PERK_EXPERT ? 1 - side.who.talents.expert : 1);
+  side.used += actions * costs;
   switch (move.t) {
     case 'travel':
       side.cash = Math.max(0, side.cash - kernelFare(s, seat, move.to)) + kernelMeanFind(s, seat, move.to);

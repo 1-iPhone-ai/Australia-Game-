@@ -129,6 +129,7 @@
  "mind/contend.ts",
  "mind/tour.ts",
  "mind/outlook.ts",
+ "mind/forecast.ts",
  "mind/heading.ts",
  "game/play/kernel-match.ts",
  "game/play/kernel-play.ts",

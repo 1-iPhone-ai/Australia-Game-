@@ -25,8 +25,13 @@ export interface MindStyle {
   readonly cap: number;
   /** Leaves a region when what is left there brings less than this share of the best average elsewhere. */
   readonly leave: number;
+  /** A region it does not leave before nothing pays there any more. */
+  readonly home?: number;
 }
 export const MIND_STEADY: MindStyle = { nerve: 1, low: 0.12, high: 0.5, extra: 1.25, blur: 0, cap: 2000, leave: 1 };
+
+/** A match on averages may have a part of an action left (free actions by chance); less than this is none. In a real match actions are whole numbers. */
+export const MIND_REST = 0.05;
 
 /** The stake a player of this style puts on a challenge: a share of the cash that grows with the odds, in round tens. */
 export function mindStake(s: KernelState, seat: KernelSeat, site: number, chance: number, style: MindStyle): number {
@@ -89,7 +94,7 @@ export function mindForage(s: KernelState, seat: KernelSeat, style: MindStyle = 
   const left = kernelActionsLeft(s, seat), freeTry = (side.perks & PERK_FREE_TRY) !== 0 && !side.freeTryUsed && s.rules.limited;
   const mayBuy = style.extra > 0 && s.rules.extraAllowed && side.bought < s.rules.extraMax;
   const trip = side.who.talents.stride && side.trips < 1 ? 0 : 1; // the Explorer's first trip of the day takes no action
-  if (left < 1 && !freeTry && trip > 0 && !mayBuy) return null;
+  if (left < MIND_REST && !freeTry && trip > 0 && !mayBuy) return null;
   const sure = side.abilityLeft >= 1 ? side.who.talents.sure : 0;
   mindSurvey(s, seat, style, sure, noise);
   if (contest) mindSurveyMap(s, seat, style, reach);
@@ -108,11 +113,12 @@ export function mindForage(s: KernelState, seat: KernelSeat, style: MindStyle = 
   const act = (): KernelMove => offer ?? mindChallenge(s, side, best, sure);
   if (left < 1) { // out of actions: a free attempt, a free trip, one more action, or the end of the day
     if (freeTry && best >= 0) return mindChallenge(s, side, best, sure);
+    if (left >= MIND_REST && offer === null && stay > V101_WORK_WAGE) return mindChallenge(s, side, best, sure);
     if (trip === 0 && go >= 0 && rate > stay) return { t: 'travel', to: go };
     const price = kernelExtraPrice(s, seat);
     return mayBuy && stay > price * style.extra && side.cash > price * 4 ? { t: 'extra' } : null;
   }
-  if (stay > 0 && stay >= rate * style.leave) return act();
+  if (stay > 0 && (stay >= rate * style.leave || here === style.home)) return act();
   if (go >= 0 && rate > V101_WORK_WAGE) return { t: 'travel', to: go };
   return stay > V101_WORK_WAGE ? act() : { t: 'work' };
 }

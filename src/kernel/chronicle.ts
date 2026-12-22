@@ -10,6 +10,9 @@ import { type KernelJournal, KernelReplayer, type KernelStep } from './journal';
 /** One move as it went. `day` is the day it was made on. */
 export interface KernelPast { readonly day: number; readonly out: KernelOutcome }
 
+/** Somebody who reads along while a chronicle is written: the match's first morning (null = there is no match yet), then every step with the luck in it. */
+export interface KernelReader { start(s: KernelState | null): void; read(step: KernelStep, luck: number): void }
+
 export class KernelChronicle {
   private replayer: KernelReplayer | null = null;
   /** Both sides' value on the match goal: at the start, then at the end of every day played. */
@@ -20,6 +23,7 @@ export class KernelChronicle {
   readonly luck: [number, number] = [0, 0];
   /** True while every night of the replay landed where the match did. */
   agrees = true;
+  constructor(private readonly reader: KernelReader | null = null) {}
 
   /** Brings the chronicle up to the end of this journal. Another match starts it anew; the same match only adds what is new. */
   follow(journal: KernelJournal | null): this {
@@ -45,19 +49,23 @@ export class KernelChronicle {
     this.tried[0] = this.tried[1] = this.luck[0] = this.luck[1] = 0;
     this.agrees = true;
     if (replayer) this.values.push(kernelStanding(replayer.state));
+    this.reader?.start(replayer ? replayer.state : null);
   }
 
   private note(step: KernelStep): void {
     const { state: s, outcome: out, night } = step;
+    let luck = 0;
     if (out?.ok) {
       this.moves.push({ day: s.day, out });
       if (out.move.t === 'challenge') {
         const [worth, paid] = kernelAttemptOn(s, out);
         this.tried[out.seat] += worth;
-        this.luck[out.seat] += paid - worth;
+        luck = paid - worth;
+        this.luck[out.seat] += luck;
       }
     }
     if (night) { this.values.push(kernelStanding(s)); if (step.agrees === false) this.agrees = false; }
+    this.reader?.read(step, luck);
   }
 }
 

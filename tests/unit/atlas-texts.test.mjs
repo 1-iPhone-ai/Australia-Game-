@@ -21,7 +21,8 @@ function* parts(x, name = '') {
 function readScreens(scene, seen) {
   const { s } = scene, before = g.kernelPrint(s), best = g.atlasBest(s, g.atlasStakes(s, scene.stake).bet), views = [g.atlasSummary(scene), g.atlasMapView(scene), g.atlasDockView(scene, best), g.atlasPlanView(scene, best)];
   for (const region of g.ATLAS_REGION_IDS) views.push(g.atlasRegionView({ ...scene, ui: { ...DESK, region } }));
-  for (const question of [null, 'why', 'foe']) views.push(g.atlasAdviserView({ ...scene, ui: { ...scene.ui, question } }, best));
+  // Comparing plans plays the rest of the match several times over, so not every reading asks for it.
+  for (const question of [null, 'why', 'foe', ...(seen.reads++ % 4 === 0 ? ['best', 'here'] : [])]) views.push(g.atlasAdviserView({ ...scene, ui: { ...scene.ui, question } }, best));
   assert.equal(g.kernelPrint(s), before, 'looking changes nothing');
   for (const view of views) for (const part of parts(view)) {
     if (typeof part.value === 'string') assert.doesNotMatch(part.value, /NaN|undefined|Infinity|\[object|null/, part.name);
@@ -46,8 +47,9 @@ function readScreens(scene, seen) {
 /** Plays a match on the rulebook, keeps its journal, and reads the screens several times a day. */
 function watch(n, seen, { goal = 'money', alone = false } = {}) {
   const rnd = generator(n), rules = g.kernelRules({ version: g.V113_RULES_VERSION, goal, duel: !alone }), registry = new g.GameplayRngRegistry(4000 + n), dice = g.kernelMatchDice(registry);
-  const s = g.kernelNewMatch(CHARACTERS[n % 4], CHARACTERS[(n + 1 + (n >> 2)) % 4], rules, ['QLD', 'NSW']), start = g.kernelJournal(s, registry), entries = [], past = new g.KernelChronicle(), rival = alone ? '' : 'Rival';
-  const scene = (extra = {}) => ({ s, past: past.follow({ ...start, entries: [...entries] }), ui: { ...DESK, region: 'QLD', layer: LAYERS[n % 3] }, stake: [null, 200, 500][n % 3], rival, wait: '', status: '', heading: alone ? [] : g.atlasHeading(s), that: null, ...extra });
+  const s = g.kernelNewMatch(CHARACTERS[n % 4], CHARACTERS[(n + 1 + (n >> 2)) % 4], rules, ['QLD', 'NSW']), start = g.kernelJournal(s, registry), entries = [], habits = new g.MindHabits(), past = new g.KernelChronicle(habits), rival = alone ? '' : 'Rival', level = ['easy', 'medium', 'hard', 'expert'][n % 4];
+  const foresee = (state, style) => g.mindForecast(state, level, habits, style);
+  const scene = (extra = {}) => ({ s, past: past.follow({ ...start, entries: [...entries] }), ui: { ...DESK, region: 'QLD', layer: LAYERS[n % 3] }, stake: [null, 200, 500][n % 3], rival, wait: '', status: '', heading: alone ? [] : g.atlasHeading(s), that: null, ahead: foresee(s), foresee, ...extra });
   const steps = g.atlasPlanView(scene()).steps.length;
   while (!s.over) {
     for (const seat of alone ? [0] : [0, 1]) {
@@ -68,8 +70,8 @@ function watch(n, seen, { goal = 'money', alone = false } = {}) {
   // and any day of it afterwards
   const journal = { ...start, entries: [...entries] };
   for (const day of [1, 2, Math.floor(s.day / 2), s.day - 1]) {
-    const that = g.atlasDayOf(journal, day, rival); assert.ok(that, `day ${day} can be looked at again`); assert.equal(that.s.day, day);
-    readScreens({ ...scene(), s: that.s, past: that.past, that, heading: [] }, seen);
+    const that = g.atlasDayOf(journal, day, rival, level); assert.ok(that, `day ${day} can be looked at again`); assert.equal(that.s.day, day);
+    readScreens({ ...scene(), s: that.s, past: that.past, that, heading: [], ahead: that.ahead, foresee: that.foresee }, seen);
   }
   return steps;
 }
@@ -81,7 +83,7 @@ test('every site of the game has its place on the map, in its own region', () =>
 });
 
 test('screens of whole matches: nothing changes, keys are moves, prices hold, reasons add up', t => {
-  const seen = { keys: new Set(), buttons: 0, played: 0, bars: 0, nights: 0 };
+  const seen = { keys: new Set(), reads: 0, buttons: 0, played: 0, bars: 0, nights: 0 };
   for (let n = 0; n < 12; n++) { const steps = watch(n, seen); assert.ok(steps >= 3, `${CHARACTERS[n % 4]} has a plan on the first day: ${steps} steps`); }
   for (const goal of ['netWorth', 'regions', 'challenges']) for (let n = 0; n < 4; n++) watch(20 + n, seen, { goal });
   for (let n = 0; n < 4; n++) watch(40 + n, seen, { alone: true });
