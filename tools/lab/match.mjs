@@ -73,16 +73,24 @@ export async function lab(options) {
 /**
  * Ways to play by name. adviser = the Atlas's own advice, fast, tour, step (sees one move), casual (picks among sensible moves at
  * random), old:<difficulty> (the rival of V11.0). Each returns `(state, seat) => the next move, or null to end the turn`.
+ * In a match for regions, step and casual take the region where they stand when it costs less than 30% of their cash (casual: half the time).
  */
 export function chooser(g, name, { style = {}, reach = {}, seed = 1 } = {}) {
   const how = { ...g.MIND_STEADY, ...style }, far = { ...g.MIND_REACH, ...reach }, [kind, level] = name.split(':');
-  if (kind === 'adviser') return s => g.atlasBest(s, g.atlasStakes(s, null).bet);
+  if (kind === 'adviser') return (s, seat) => { if (seat !== 0) throw new Error('The adviser speaks to the player: use "tour" for the other seat.'); return g.atlasBest(s, g.atlasStakes(s, null).bet); };
   if (kind === 'fast') return (s, seat) => g.mindForage(s, seat, how, undefined, far);
   if (kind === 'tour') return (s, seat) => g.mindTour(s, seat, how, far);
-  if (kind === 'step') return (s, seat) => g.mindOneStep(s, seat, how);
+  if (kind === 'step') return (s, seat) => claim(g, s, seat) ?? g.mindOneStep(s, seat, how);
   if (kind === 'casual') return casual(g, generator(seed));
   if (kind === 'old') return oldRival(g, level ?? 'expert', seed);
   throw new Error(`Who plays like "${name}"?`);
+}
+
+/** The stake of somebody who knows that the match counts regions, but does not plan for it. */
+function claim(g, s, seat) {
+  const region = s.sides[seat].region; if (s.rules.goal !== 'regions' || s.rules.contest || g.kernelHolder(s, region) === seat) return null;
+  const move = { t: 'stake', region, amount: Math.ceil(g.kernelStakeToTake(s, seat, region) / 10) * 10 };
+  return move.amount < s.sides[seat].cash * 0.3 && g.kernelRefusal(s, seat, move) === null ? move : null;
 }
 
 /** Somebody who picks among the sensible moves at random: a site worth trying where they stand, or a trip now and then. */
@@ -91,6 +99,7 @@ function casual(g, rnd) {
     const side = s.sides[seat], t = s.rules.tables;
     for (let good = 0; good < side.goods.length; good++) if (side.goods[good] >= 1) return { t: 'sell', good, units: Math.floor(side.goods[good]) };
     if (g.kernelActionsLeft(s, seat) < 1) return null;
+    const mine = s.rules.goal === 'regions' && rnd() < 0.5 ? claim(g, s, seat) : null; if (mine) return mine;
     const open = t.sitesIn[side.region].filter(k => !side.closed[k]), stake = Math.max(50, Math.floor(Math.min(side.cash, 500, side.cash * (0.1 + 0.4 * rnd())) / 10) * 10);
     const tries = open.map(site => ({ t: 'challenge', site, stake })).filter(m => g.kernelRefusal(s, seat, m) === null && g.kernelChance(s, seat, m.site) >= 0.35);
     if (tries.length > 0 && rnd() < 0.8) return tries[Math.floor(rnd() * tries.length)];
@@ -99,7 +108,7 @@ function casual(g, rnd) {
   };
 }
 
-/** V11.0's rival (its candidate list, its scores, its live hooks) on states of the rulebook, in either seat. */
+/** V11.0's rival (its candidate list, its scores, its live rules, its bought actions) on states of the rulebook, in either seat. */
 export function oldRival(g, difficulty, seed = 1) {
   const t = g.kernelTables(false), base = g.createDefaultGameSettings(), fresh = JSON.parse(JSON.stringify(g.initialGameState)), rng = g.createSeededRng(seed * 31 + 7), tried = new WeakMap();
   const actor = (side, id) => {
@@ -115,16 +124,20 @@ export function oldRival(g, difficulty, seed = 1) {
   };
   const key = c => `${c.type}:${c.data?.region ?? c.data?.resource ?? c.data?.challenge?.name ?? c.data?.recipeId ?? ''}`;
   return (s, seat) => {
-    const me = s.sides[seat]; if (g.kernelActionsLeft(s, seat) < 1) return null;
+    const me = s.sides[seat], spent = g.kernelActionsLeft(s, seat) < 1;
+    // Out of actions: it buys one more only when it is behind, on a roll of 60%, and when the best move is worth the price.
+    if (spent && (g.kernelRefusal(s, seat, { t: 'extra' }) !== null || g.kernelGoalValue(s, seat, 'netWorth') >= g.kernelGoalValue(s, 1 - seat, 'netWorth') || rng.next() >= 0.6)) return null;
     const today = tried.get(me)?.day === s.day ? tried.get(me).set : new Set(); tried.set(me, { day: s.day, set: today });
     const player = actor(s.sides[1 - seat], 'player'), ai = actor(me, 'ai'), n = t.regions.length, mine = seat * n, theirs = (1 - seat) * n, settings = { ...base, winCondition: s.rules.goal, totalDays: s.rules.totalDays };
-    const gameState = {
-      ...fresh, gameMode: 'game', selectedMode: 'ai', turnOrder: ['player', 'ai'], aiDifficulty: difficulty, rulesVersion: 1110, day: s.day, turnCounter: s.day * 2, currentTurn: 'ai',
+    const gameState = { // without a match seed it would play as in V9.8
+      ...fresh, gameMode: 'game', selectedMode: 'ai', turnOrder: ['player', 'ai'], aiDifficulty: difficulty, rulesVersion: 1110, matchSeed: seed, day: s.day, turnCounter: s.day * 2, currentTurn: 'ai',
       regionDeposits: Object.fromEntries(t.regions.map((code, r) => [code, { ...(s.stakes[theirs + r] ? { player: s.stakes[theirs + r] } : {}), ...(s.stakes[mine + r] ? { ai: s.stakes[mine + r] } : {}) }])),
       weather: t.weathers[Math.min(3, s.weather)], season: t.seasons[s.season], resourcePrices: Object.fromEntries(s.prices.map((p, i) => [t.goods[i], p])),
       supplyDemand: Object.fromEntries(s.sold.map((x, i) => [t.goods[i], x]).filter(([, x]) => x)), activeEvents: s.events.map(e => ({ ...e.source, remainingDays: e.left }))
     };
-    const live = g.rivalLiveHooksFor({ options: { isRejected: c => c.type === 'special_ability' || today.has(key(c)), paidSlot: false }, aiState: ai, gameState, playerState: player, settings, difficultyKey: difficulty });
+    const isRejected = c => c.type === 'special_ability' || today.has(key(c));
+    if (spent) return g.rivalOverrideWorthBuying({ gameState, player, aiPlayer: ai, settings, weights: g.gameSettingsToWeights(settings), specialAbilityActive: false, isRejected, fareBoost: 1, cost: g.kernelExtraPrice(s, seat) }) ? { t: 'extra' } : null;
+    const live = g.rivalLiveHooksFor({ options: { isRejected, paidSlot: me.bought > 0 }, aiState: ai, gameState, playerState: player, settings, difficultyKey: difficulty });
     for (let tries = 0; tries < 8; tries++) {
       const state = g.canonicalStateFromLiveRuntime({ gameState, player, aiPlayer: ai, gameSettings: settings, actorsById: { player, ai } });
       const pick = g.chooseAction(state, 'ai', g.gameSettingsToWeights(settings), rng, { difficultyKey: difficulty, settings, live });

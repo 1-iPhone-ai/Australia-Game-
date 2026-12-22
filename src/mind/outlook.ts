@@ -30,21 +30,21 @@ function mindDay(s: KernelState, seat: KernelSeat, next: () => KernelMove | null
   for (let n = 0; n < 60; n++) { const move = next(); if (move === null) return; kernelExpect(s, seat, move, spread); }
 }
 
-/** Finishes today on averages: the player as the adviser says, the other side like any sensible player. `s` is used up (pass a copy). */
-export function mindToday(s: KernelState, style: MindStyle = MIND_STEADY): MindToday {
+/** Finishes today on averages: the player as the adviser says, the other side in the style of `foe`. `s` is used up (pass a copy). */
+export function mindToday(s: KernelState, style: MindStyle = MIND_STEADY, foe: MindStyle = MIND_STEADY): MindToday {
   const goal = s.rules.goal, now = [kernelGoalValue(s, 0, goal), kernelGoalValue(s, 1, goal)], spread: KernelSpread = { v: [0, 0], strict: true };
   if (s.turn === 0) { mindDay(s, 0, () => mindTour(s, 0, style), spread); s.turn = 1; }
   const evening = kernelCopy(s);
-  if (s.rules.duel) mindDay(s, 1, () => mindForage(s, 1), spread);
+  if (s.rules.duel) mindDay(s, 1, () => mindForage(s, 1, foe), spread);
   return { gain: [kernelGoalValue(s, 0, goal) - now[0], kernelGoalValue(s, 1, goal) - now[1]], dice: spread.v, evening };
 }
 
 /** Plays from the evening of today to the end of the match, in every way to travel, and averages what each side adds. */
-export function mindLater(evening: KernelState, style: MindStyle = MIND_STEADY): MindLater {
+export function mindLater(evening: KernelState, style: MindStyle = MIND_STEADY, foe: MindStyle = MIND_STEADY): MindLater {
   const goal = evening.rules.goal, seats: readonly KernelSeat[] = evening.rules.duel ? [0, 1] : [0], part = 1 / MIND_WAYS.length;
   const gains: Array<[number, number]> = [[0, 0]], dice: Array<[number, number]> = [[0, 0]];
   for (const way of MIND_WAYS) {
-    const c = kernelCopy(evening), styles = [{ ...style, leave: style.leave * way }, { ...MIND_STEADY, leave: way }], spread: KernelSpread = { v: [0, 0] };
+    const c = kernelCopy(evening), styles = [{ ...style, leave: style.leave * way }, { ...foe, leave: foe.leave * way }], spread: KernelSpread = { v: [0, 0] };
     if (seats.length > 1) mindDay(c, 1, () => mindForage(c, 1, styles[1]), { v: [0, 0] });
     const from = [kernelGoalValue(c, 0, goal), kernelGoalValue(c, 1, goal)];
     for (let day = 1; c.day + 1 < c.rules.totalDays; day++) {

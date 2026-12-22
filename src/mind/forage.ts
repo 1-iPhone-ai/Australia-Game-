@@ -27,6 +27,8 @@ export interface MindStyle {
   readonly leave: number;
   /** A region it does not leave before nothing pays there any more. */
   readonly home?: number;
+  /** In a match for regions: takes the one where it stands as soon as it can pay, instead of waiting for a good moment. */
+  readonly grabs?: boolean;
 }
 export const MIND_STEADY: MindStyle = { nerve: 1, low: 0.12, high: 0.5, extra: 1.25, blur: 0, cap: 2000, leave: 1 };
 
@@ -71,7 +73,7 @@ export function mindSurvey(s: KernelState, seat: KernelSeat, style: MindStyle, s
     mindWorth[k] = s.rules.goal === 'challenges' ? Math.max(0, gain + wins * mindPointWorth(s, k)) * slip : mindGain[k];
   }
   const held = s.rules.goal === 'regions' && !s.rules.contest;
-  for (let r = 0; r < t.regions.length; r++) { mindOffer[r] = held ? mindRegionOffer(s, seat, r) * (noise && style.blur > 0 ? 1 + style.blur * (noise() * 2 - 1) : 1) : 0; mindOfferKind[r] = mindOffer[r] > 0 ? 'stake' : null; }
+  for (let r = 0; r < t.regions.length; r++) { mindOffer[r] = held ? mindRegionOffer(s, seat, r, style.grabs) * (noise && style.blur > 0 ? 1 + style.blur * (noise() * 2 - 1) : 1) : 0; mindOfferKind[r] = mindOffer[r] > 0 ? 'stake' : null; }
 }
 
 /** The move behind what a region offers. */

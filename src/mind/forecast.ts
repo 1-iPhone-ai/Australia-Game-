@@ -5,7 +5,7 @@ import { type KernelStep } from '../kernel/journal';
 import { type KernelReader } from '../kernel/chronicle';
 import { kernelExpect, type KernelSpread } from '../kernel/expect';
 import { MIND_STEADY, mindForage, type MindStyle } from './forage';
-import { mindLater, type MindLater, mindNormal, mindToday } from './outlook';
+import { mindLater, type MindLater, mindNormal, mindToday, type MindToday } from './outlook';
 // </imports>
 // The one forecast. Every screen, every answer and every comparison that looks ahead reads it, so they cannot disagree.
 //
@@ -31,18 +31,26 @@ interface MindPace {
   /** What somebody who plays as the adviser says makes of a day, beside the steady player of MindHabits. */
   readonly day: readonly number[];
 }
-/** In the order of MIND_PEOPLE. */
-export const MIND_PACES: Readonly<Record<'cash' | 'points' | 'regions', MindPace>> = {
-  cash: { you: [0.96, 1.15, 1.13, 1.11], rival: { easy: [0.49, 0.53, 0.66, 0.46], medium: [0.6, 0.66, 0.71, 0.56], hard: [0.63, 0.65, 0.74, 0.67], expert: [0.57, 0.69, 0.72, 0.54] }, day: [0.85, 0.91, 0.93, 0.97] },
-  points: { you: [1, 1, 1, 1], rival: { easy: [0.6, 0.6, 0.6, 0.6], medium: [0.7, 0.7, 0.7, 0.7], hard: [0.7, 0.7, 0.7, 0.7], expert: [0.7, 0.7, 0.7, 0.7] }, day: [1, 1, 1, 1] },
-  regions: { you: [1, 1, 1, 1], rival: { easy: [1, 1, 1, 1], medium: [1, 1, 1, 1], hard: [1, 1, 1, 1], expert: [1, 1, 1, 1] }, day: [1, 1, 1, 1] }
+/** In the order of MIND_PEOPLE. Money and net worth share the first table. */
+export const MIND_PACES: Readonly<Record<'cash' | 'points', MindPace>> = {
+  cash: { you: [0.96, 1.14, 1.13, 1.11], rival: { easy: [0.62, 0.69, 0.75, 0.61], medium: [0.82, 0.93, 0.93, 0.78], hard: [0.84, 0.99, 1.06, 0.86], expert: [0.83, 1.04, 1.03, 0.85] }, day: [0.85, 0.91, 0.92, 0.98] },
+  points: { you: [1.06, 1.08, 1.12, 1.12], rival: { easy: [0.57, 0.55, 0.6, 0.59], medium: [0.69, 0.63, 0.66, 0.69], hard: [0.7, 0.66, 0.67, 0.72], expert: [0.69, 0.65, 0.69, 0.73] }, day: [0.87, 0.98, 0.98, 0.91] }
 };
 /**
- * How far a result lies from the forecast. `dice`: the dice count this much more than they do in a run on averages.
- * `play`: how far a player's gains stray from the pace of the kind, as a share of them. `stranger`: the same doubt about
- * somebody whose play is not known yet; after `known` days half of it is left.
+ * How far a result lies from the forecast. `dice`: how much more the dice count than they do in a run on averages.
+ * `play`: how far a player's gains stray from the pace of the kind, as a share of them; `daily`: how far one day's gains stray
+ * from that player's usual day. `stranger`: the doubt about somebody whose play is not known yet; after `known` days half of it is left.
  */
-export const MIND_WIDTH = { dice: 1.7, play: 0.13, stranger: 0.35, known: 1.5 };
+export const MIND_WIDTH = { dice: 1, play: 0.09, daily: 0.3, stranger: 0.5, known: 1 };
+/**
+ * A match for regions is not a race but a contest over eight things, so it has numbers of its own. A stranger is taken to be
+ * `trust` as good as the adviser until about `known` dollars of play have been seen, and to win regions as planned until about
+ * `planned` regions should have come; older days fade. `spread`: how far the last lead lies from the forecast, in regions, and
+ * `doubt` the same as a share of what is still to be won.
+ */
+export const MIND_LAND = { trust: 0.8, known: 1000, planned: 2, fade: 0.9, spread: 2, doubt: 0.4 };
+/** How the rival of V11.0 plays for regions: it takes each one it can pay for as soon as it stands there, and has little left to earn with. */
+export const MIND_GRABBER: MindStyle = { ...MIND_STEADY, extra: 0, cap: 350, grabs: true };
 /** 8 of 10 results of a normal spread lie within this many spreads of the middle. */
 const MIND_EIGHT_IN_TEN = 1.2816;
 
@@ -58,29 +66,45 @@ export interface MindForecast {
   readonly ahead: ReadonlyArray<readonly [number, number, number]>;
 }
 
+/** What a side owns when the match counts regions: its money, and what it has staked. */
+const mindWealth = (s: KernelState): number => s.sides[0].cash + s.stakes.slice(0, s.rules.tables.regions.length).reduce((sum, stake) => sum + stake, 0);
+const mindFoe = (s: KernelState): MindStyle => (s.rules.goal === 'regions' && !s.rules.contest ? MIND_GRABBER : MIND_STEADY);
+
 /**
  * What a forecast knows beyond the position: how the player has played so far, and this morning's outlook. The days are
  * compared with a steady player who starts every one of them in the same place, and luck is taken out.
  */
 export class MindHabits implements KernelReader {
   days = 0;
+  /** What the player made of the days so far, and what the steady player would have: on the goal of the match; money and stakes when it counts regions. */
   made = 0;
   could = 0;
+  /** The regions held on every morning. */
+  private readonly held: number[] = [];
   private from = 0;
   private steady = 0;
   private luck = 0;
+  private first: KernelState | null = null;
+  private path: readonly number[] | null = null;
   private morning: KernelState | null = null;
   private evening: KernelState | null = null;
   private usual: MindLater | null = null;
 
-  start(s: KernelState | null): void { this.days = this.made = this.could = 0; this.morning = null; if (s) this.dawn(s); }
+  start(s: KernelState | null): void {
+    this.days = this.made = this.could = this.held.length = 0;
+    this.morning = this.path = null;
+    this.first = s && kernelCopy(s);
+    if (s) this.dawn(s);
+  }
 
   read(step: KernelStep, luck: number): void {
-    if (step.outcome?.seat === 0) this.luck += luck;
+    const land = step.state.rules.goal === 'regions', out = step.outcome;
+    if (out?.seat === 0) this.luck += land ? (out.move.t === 'challenge' && out.ok ? out.cash - out.expected : 0) : luck;
     if (!step.night) return;
+    const gain = (land ? mindWealth(step.state) : kernelGoalValue(step.state, 0, step.state.rules.goal)) - this.from - this.luck, fade = land ? MIND_LAND.fade : 1;
     this.days++;
-    this.made += kernelGoalValue(step.state, 0, step.state.rules.goal) - this.from - this.luck;
-    this.could += this.steady;
+    if (!land || this.steady > 100) { this.made = this.made * fade + gain; this.could = this.could * fade + this.steady; } // a day meant for buying regions says little about earning
+    else { this.made *= fade; this.could *= fade; }
     this.dawn(step.state);
   }
 
@@ -88,18 +112,31 @@ export class MindHabits implements KernelReader {
   later(s: KernelState, style: MindStyle): MindLater | null {
     if (!this.morning || this.morning.day !== s.day || this.morning.over) return null;
     this.evening ??= mindToday(kernelCopy(this.morning)).evening;
-    return style === MIND_STEADY ? this.usual ??= mindLater(this.evening) : mindLater(this.evening, style);
+    return style === MIND_STEADY ? this.usual ??= mindLater(this.evening, style, mindFoe(s)) : mindLater(this.evening, style, mindFoe(s));
+  }
+
+  /** In a match for regions: how much of the adviser's plan the player carries out, 0 to 1, from the money earned and from the regions won lately. */
+  land(): number {
+    const L = MIND_LAND, sure = this.could / (this.could + L.known), earns = this.could > 50 ? Math.max(0, Math.min(1, this.made / this.could / 0.95)) : L.trust;
+    let won = 0, meant = 0;
+    if (this.days > 0 && this.first) {
+      if (!this.path) { const today = mindToday(kernelCopy(this.first), MIND_STEADY, MIND_GRABBER), had = this.held[0] + today.gain[0]; this.path = [this.held[0], ...mindLater(today.evening, MIND_STEADY, MIND_GRABBER).gains.map(gain => had + gain[0])]; }
+      for (let i = 1; i < this.held.length; i++) { won = won * L.fade + this.held[i] - this.held[i - 1]; meant = meant * L.fade + Math.max(0, (this.path[i] ?? 0) - (this.path[i - 1] ?? 0)); }
+    }
+    const share = meant > 0.02 ? Math.max(0, Math.min(1, won / meant)) : 1;
+    return (sure * earns + (1 - sure) * L.trust) ** 2 * (1 + meant / (meant + L.planned) * (share - 1));
   }
 
   /** A new morning: what would a steady player make of this day? */
   private dawn(s: KernelState): void {
-    const goal = s.rules.goal, c = kernelCopy(s), spread: KernelSpread = { v: [0, 0] };
+    const goal = s.rules.goal, land = goal === 'regions', worth = (x: KernelState): number => (land ? mindWealth(x) : kernelGoalValue(x, 0, goal)), c = kernelCopy(s), spread: KernelSpread = { v: [0, 0] };
     this.luck = 0;
     this.morning = kernelCopy(s); this.evening = this.usual = null;
-    this.from = kernelGoalValue(s, 0, goal);
+    this.from = worth(s);
+    if (land) this.held.push(kernelGoalValue(s, 0, goal));
     if (s.over) { this.steady = 0; return; }
     for (let n = 0; n < 60; n++) { const move = mindForage(c, 0); if (move === null) break; kernelExpect(c, 0, move, spread); }
-    this.steady = kernelGoalValue(c, 0, goal) - this.from;
+    this.steady = worth(c) - this.from;
   }
 }
 
@@ -112,24 +149,39 @@ function mindSkill(habits: MindHabits | null, day: number, least: number): numbe
   return 1 + habits.days / (habits.days + MIND_WIDTH.known) * (seen - 1);
 }
 
+/** One evening: what each side is likely to have, and how far the lead may stray from that. */
+interface MindEvening { readonly side: readonly [number, number]; readonly wide: number }
+
+/** Money, net worth and points: both sides add to what they have, each at its own pace. */
+function mindRace(s: KernelState, level: MindLevel, habits: MindHabits | null, today: MindToday, later: MindLater): MindEvening[] {
+  const points = s.rules.goal === 'challenges', paces = MIND_PACES[points ? 'points' : 'cash'], goal = s.rules.goal, now = [kernelGoalValue(s, 0, goal), kernelGoalValue(s, 1, goal)];
+  const skill = mindSkill(habits, mindRow(paces.day, s.sides[0].who.name), points ? 0.5 : 50), pace = skill * mindRow(paces.you, s.sides[0].who.name), his = s.rules.duel ? mindRow(paces.rival[level], s.sides[1].who.name) : 0;
+  const doubt = MIND_WIDTH.play ** 2, daily = MIND_WIDTH.daily ** 2, unknown = MIND_WIDTH.stranger ** 2 * MIND_WIDTH.known / (MIND_WIDTH.known + (habits?.days ?? 0));
+  return later.gains.map(([mine, theirs], i) => {
+    const first = skill * today.gain[0], own = pace * mine, other = his * (today.gain[1] + theirs), dice = skill ** 2 * today.dice[0] + pace ** 2 * later.dice[i][0] + his ** 2 * (today.dice[1] + later.dice[i][1]);
+    const stray = doubt * (own ** 2 + other ** 2) + daily * ((first + own) ** 2 + other ** 2) / (i + 1) + unknown * mine ** 2;
+    return { side: [now[0] + first + own, now[1] + other], wide: Math.sqrt(MIND_WIDTH.dice * dice + stray) };
+  });
+}
+
+/** Regions: what one side does not take, the other one gets. */
+function mindContest(s: KernelState, habits: MindHabits | null, today: MindToday, later: MindLater): MindEvening[] {
+  const all = s.rules.tables.regions.length, now = [kernelGoalValue(s, 0, 'regions'), kernelGoalValue(s, 1, 'regions')], skill = habits ? habits.land() : MIND_LAND.trust ** 2, days = later.gains.length;
+  return later.gains.map((gains, i) => {
+    const [plan, theirs] = [0, 1].map(k => now[k] + today.gain[k] + gains[k]), more = Math.max(0, plan - now[0]), mine = now[0] + skill * more + Math.min(0, plan - now[0]);
+    return { side: [mine, Math.max(0, Math.min(all - mine, theirs + plan - mine))], wide: Math.sqrt(MIND_LAND.spread ** 2 * (i + 1) / days + (MIND_LAND.doubt * more) ** 2) };
+  });
+}
+
 /** What this match is heading for. `style` = how the player goes on from here, for comparing plans; without it as the adviser would. */
 export function mindForecast(s: KernelState, level: MindLevel, habits: MindHabits | null = null, style: MindStyle = MIND_STEADY): MindForecast {
-  const goal = s.rules.goal, duel = s.rules.duel, now: readonly [number, number] = [kernelGoalValue(s, 0, goal), kernelGoalValue(s, 1, goal)];
+  const { goal, duel, contest } = s.rules, now: readonly [number, number] = [kernelGoalValue(s, 0, goal), kernelGoalValue(s, 1, goal)];
   if (s.over) return { chance: duel ? (s.over.winner === 0 ? 1 : 0) : null, now, end: now, sides: [], ahead: [] };
-  const kind = goal === 'regions' ? 'regions' : goal === 'challenges' ? 'points' : 'cash', paces = MIND_PACES[kind], [you, foe] = s.sides;
-  const skill = kind === 'regions' ? 1 : mindSkill(habits, mindRow(paces.day, you.who.name), kind === 'points' ? 0.5 : 50);
-  const pace = skill * mindRow(paces.you, you.who.name), his = duel ? mindRow(paces.rival[level], foe.who.name) : 0;
-  const today = mindToday(kernelCopy(s), style), later = habits?.later(s, style) ?? mindLater(today.evening, style);
-  const doubt = MIND_WIDTH.play ** 2, unknown = MIND_WIDTH.stranger ** 2 * MIND_WIDTH.known / (MIND_WIDTH.known + (habits?.days ?? 0));
-  const days = later.gains.map(([mine, theirs], i) => {
-    const own = pace * mine, other = his * (today.gain[1] + theirs), dice = skill ** 2 * today.dice[0] + pace ** 2 * later.dice[i][0] + his ** 2 * (today.dice[1] + later.dice[i][1]);
-    const side: readonly [number, number] = [now[0] + skill * today.gain[0] + own, now[1] + other];
-    return { side, lead: duel ? side[0] - side[1] : side[0], wide: Math.sqrt(MIND_WIDTH.dice * dice + doubt * (own ** 2 + other ** 2) + unknown * mine ** 2) };
-  });
-  const last = days[days.length - 1];
+  const today = mindToday(kernelCopy(s), style, mindFoe(s)), later = habits?.later(s, style) ?? mindLater(today.evening, style, mindFoe(s));
+  const days = goal === 'regions' && !contest ? mindContest(s, habits, today, later) : mindRace(s, level, habits, today, later), last = days[days.length - 1], lead = ({ side }: MindEvening): number => side[0] - (duel ? side[1] : 0);
   return {
-    chance: duel ? mindNormal(last.lead / Math.max(1e-6, last.wide)) : null, now, end: last.side, sides: days.map(day => day.side),
-    ahead: days.map(({ lead, wide }) => [lead - MIND_EIGHT_IN_TEN * wide, lead, lead + MIND_EIGHT_IN_TEN * wide] as const)
+    chance: duel ? mindNormal(lead(last) / Math.max(1e-6, last.wide)) : null, now, end: last.side, sides: days.map(day => day.side),
+    ahead: days.map(day => [lead(day) - MIND_EIGHT_IN_TEN * day.wide, lead(day), lead(day) + MIND_EIGHT_IN_TEN * day.wide] as const)
   };
 }
 
