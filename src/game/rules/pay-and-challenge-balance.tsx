@@ -12,6 +12,7 @@ import {
 } from '../advice/trustworthy-advice';
 import { type V99BulkSaleQuote, v99DecaySupplyDemand, v99QuoteBulkSale, v99ResourceBasePrice } from '../screens/play-screen-v99';
 import { isV101Match } from '../data/foundations-v101';
+import { rulePayShare, rulePurchase } from '../../kernel/arithmetic';
 // </imports>
 // ============================================================================
 // SECTION 20BB: V10.1 ECONOMY & CHALLENGE BALANCE — NO ONE-BUTTON WINS, NO RISKLESS MARKET LOOP
@@ -143,7 +144,7 @@ export function v101QuoteMarketPurchase(i: V101PurchaseQuoteInput): V101Purchase
   const tariff = Math.max(0, Number(i.tariffRate) || 0);
   const pressure = Math.max(0, Math.floor(Number(i.pressureUnits) || 0));
   const unitPrices: number[] = [];
-  for (let k = 0; k < quantity; k++) unitPrices.push(Math.round(gross * (1 + tariff) * v101PressureFactor(pressure + k + 1)));
+  for (let k = 0; k < quantity; k++) unitPrices.push(rulePurchase(gross, tariff, pressure + k));
   return {
     quantity, unitPrices, total: unitPrices.reduce((sum, price) => sum + price, 0), first: unitPrices[0], last: unitPrices[quantity - 1], gross,
     tariffPercent: Math.round(tariff * 100)
@@ -278,9 +279,7 @@ export function v101OddsCeilingFor(state: unknown): number | undefined {
 
 /** The share of a challenge's multiplier a win pays at these odds: 1 up to 50%, then falling to 0.45 (at 89%+). Pure. */
 export function v101ChallengePayoutFactor(successChance: number): number {
-  const p = Math.max(0, Math.min(1, Number(successChance) || 0));
-  if (p <= V101_PAYOUT_KNEE) return 1;
-  return Math.max(V101_PAYOUT_FLOOR, 1 - (p - V101_PAYOUT_KNEE) * V101_PAYOUT_SLOPE);
+  return rulePayShare(Number(successChance) || 0);
 }
 
 /** The pay factor for the match: 1 outside a V10.1 match (so the payout is the multiplier, as before), the curve inside one. `successChance` is the odds shown for the challenge (before any one-off ability). */

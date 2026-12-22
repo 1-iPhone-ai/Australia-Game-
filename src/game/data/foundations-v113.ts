@@ -43,7 +43,10 @@ export const V113_CHANGELOG: readonly string[] = [
   'V11.3 - One rulebook',
   'You and the rival now play by exactly the same rules: the same odds, prices, fares and free moves. (New one-player matches.)',
   'A preview, the move itself and the message about it come from one calculation, so they always agree.',
-  'Every match keeps a journal of its moves. It can be played again from the start and lands on the same cash every day.',
+  'One move, one message: what happened, what it paid and what it unlocked now stand in a single line.',
+  'New: the Atlas, a first version of the new play screen with the map in the middle. Switch it on from the play page.',
+  'The Atlas adviser plays for what your match counts: cash, net worth, regions or challenge points. It names the price and the odds before every move.',
+  'Every match keeps a journal. On the Atlas you can look back at any earlier day, and the same seed always plays the same match.',
   'Autosave is on: your match is kept in this browser after every move, and Resume match on the main menu goes on where you were.',
-  'New: the Atlas, a first version of the new play screen with the map in the middle. Switch it on from the play page.'
+  'The Replay Studio shows the real cash of every day again.'
 ];

@@ -60,7 +60,9 @@ const TAS = 5, OWN = path.join(ROOT, 'tests/atlas/own');
       await page.click('[data-layer=value]'); await compare('6-layer-value'); await page.click('[data-layer=rival]'); await compare('7-layer-rival'); await page.click('[data-layer=hold]');
       const day = await page.evaluate(() => g.day);
       await page.evaluate(() => { while (g.ap > 0 && best() && best().t !== 'c') act(strip(best()), true); if (g.ap < 1) end(true); while (best().t !== 'c') act(strip(best()), true); });
-      await page.click('.dock .go'); await page.waitForTimeout(500); await compare('8-action-result'); await page.waitForFunction(() => !busy);
+      // The concept closes a result after 1.4 seconds. That timer is held back until both pictures are taken, however busy the computer is.
+      await page.evaluate(() => { const start = window.setTimeout; window.setTimeout = (run, ms, ...rest) => (ms >= 1000 ? (window.__close = () => { window.setTimeout = start; run(); }, 0) : start(run, ms, ...rest)); });
+      await page.click('.dock .go'); await page.waitForTimeout(500); await compare('8-action-result'); await page.evaluate(() => window.__close()); await page.waitForFunction(() => !busy);
       await page.evaluate(() => { while (g.ap > 0) act(strip(best()), true); }); const from = Math.max(day, await page.evaluate(() => g.day));
       await page.click('.dock [data-end]'); await page.waitForFunction(d => g.day > d && !busy, from, { timeout: 15000 }); await page.waitForTimeout(150); await compare('9-morning-after-rival');
     }

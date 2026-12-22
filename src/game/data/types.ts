@@ -10,7 +10,7 @@ import {
   getBuiltinInfrastructureProjects, getBuiltinRegionalContracts, LOAN_AMOUNT, LOAN_INTEREST_RATE, MAX_ACTIVE_LOANS, MAX_INVENTORY, PRESET_CRISIS_CHAINS,
   PRESET_GAME_SCENARIOS, PRESET_RELIC_ITEMS, PRIMARY_3LEG_EXPEDITION_CAMPAIGN, REGIONAL_INVESTMENTS, REGIONAL_RESOURCES, REGIONS, RELIC_RARITY_WEIGHTS,
   RESOURCE_CATEGORIES, RESOURCE_MARKET_PRICES_BY_CATEGORY, SABOTAGE_ACTIONS, SABOTAGE_CHALLENGE_PENALTY, SABOTAGE_MARKET_PANIC_MULTIPLIER,
-  SABOTAGE_RUMORS_MULTIPLIER, SEASON_EFFECTS, SHOP_ITEMS, STREAK_BONUSES, WEATHER_EFFECTS, WIN_METRIC_PROFILES,
+  SABOTAGE_RUMORS_MULTIPLIER, SEASON_EFFECTS, SHOP_ITEMS, WEATHER_EFFECTS, WIN_METRIC_PROFILES,
 } from './regions-challenges-goods';
 import { DEFAULT_GAME_SETTINGS } from './default-settings';
 import {
@@ -75,6 +75,10 @@ import { v99ResourceBasePrice } from '../screens/play-screen-v99';
 import { v101ExplicitPurchaseTotal, v101ExplicitSaleTotal, v101RecordCanonicalMarketPurchase } from '../rules/pay-and-challenge-balance';
 import { v101DebtIsCleared } from '../rules/match-rules-and-endings';
 import { v101WorldReducerBlock } from '../world/world-layer-honesty';
+import {
+  RULE_FARE_FAR, RULE_FARE_FAST, RULE_FARE_NEAR, RULE_FARE_TASMANIA, RULE_MASTERY_PAY, RULE_STREAK_PAY, ruleChance, ruleExtraAction, ruleFareFar,
+  ruleFareForPerson, ruleFareNear, rulePrize,
+} from '../../kernel/arithmetic';
 import { kernelReduce } from '../play/kernel-reduce';
 // </imports>
 // ============================================================================
@@ -571,8 +575,7 @@ export function calculateActionPointOverrideCost(actor: any, settings: any, over
   const baseCost = settings?.overrideCost ?? settings?.actionOverrideCost ?? 250;
   const count = overridesUsedToday || actor?.overridesUsedToday || 0;
   const netWorth = actor?.netWorth || actor?.money || 1000;
-  const scaleFactor = Math.max(1, Math.floor(netWorth / 50000));
-  return Math.round(baseCost * Math.pow(1.5, count) * scaleFactor);
+  return ruleExtraAction(baseCost, count, netWorth);
 }
 
 export function validateActionPointRequest(
@@ -4382,6 +4385,7 @@ export function completeRegionalContractPayout(nextState: any, contract: any, ac
 
 
 // ---- V9.1: canonical outcome formulas (single source of truth for live play AND balance simulation) -------
+// V11.3: the formulas themselves are the shared rules in src/kernel/arithmetic.ts; these functions translate an older caller's words into their numbers.
 
 /** Challenge success probability. Live play passes its weather/season/event/equipment/sabotage modifiers. */
 export function computeChallengeSuccessChanceCore(i: {
@@ -4395,12 +4399,10 @@ export function computeChallengeSuccessChanceCore(i: {
   const statValue = i.type === 'finale'
     ? ((st.strength || 3) + (st.charisma || 3) + (st.luck || 3) + (st.intelligence || 3)) / 4
     : ((i.type === 'physical' ? st.strength : i.type === 'social' ? st.charisma : i.type === 'wildlife' ? st.luck : st.intelligence) || 3);
-  const raw = 0.5 + statValue * 0.05 - i.difficulty * 0.1 + (i.characterName === 'Tourist' ? 0.1 : 0) + (i.level || 0) * 0.02
-    + (i.weatherEffect || 0) + (i.seasonEffect || 0) + (i.eventBonus || 0) + (i.underdogBonus || 0) - (i.leaderPenalty || 0)
-    - (i.fatiguePenalty || 0) - (i.sabotagePenalty || 0) + (i.equipmentBonus || 0);
   // V10.1 (SECTION 20BB): a V10.1 match caps the odds at 85% (oddsCeiling); every other caller keeps 95%.
   const ceiling = typeof i.oddsCeiling === 'number' && Number.isFinite(i.oddsCeiling) ? Math.max(0.1, Math.min(0.95, i.oddsCeiling)) : 0.95;
-  return Math.min(ceiling, Math.max(0.1, raw));
+  return ruleChance(statValue, i.difficulty, i.characterName === 'Tourist' ? 0.1 : 0, i.level || 0, i.weatherEffect || 0, i.seasonEffect || 0, i.eventBonus || 0, i.underdogBonus || 0, i.leaderPenalty || 0,
+    i.fatiguePenalty || 0, i.sabotagePenalty || 0, i.equipmentBonus || 0, ceiling, 0);
 }
 
 /** Challenge payout on a win (the wager is kept; a loss costs the wager). */
@@ -4410,21 +4412,10 @@ export function computeChallengeRewardCore(i: {
   /** V10.1 (SECTION 20BB): the share of the multiplier a win pays at these odds (a V10.1 match passes v101ChallengePayoutFactor(chance)); absent = 1, the V10.0 payout. */
   payoutFactor?: number;
 }): { reward: number; luckyStreakBonus: number; streakBonus: number; masteryBonus: number; masteryLabel: string } {
-  let reward = typeof i.payoutFactor === 'number' && Number.isFinite(i.payoutFactor) && i.payoutFactor !== 1 && i.payoutFactor > 0 ? Math.floor(i.wager * i.rewardMultiplier * i.payoutFactor) : Math.floor(i.wager * i.rewardMultiplier); // V10.1 (SECTION 20BB): the pay curve
-  if (i.characterName === 'Tourist') reward = Math.floor(reward * 1.2);
-  if (i.characterName === 'Businessman') reward = Math.floor(reward * 1.1);
-  if (i.leaderPenalty) reward = Math.floor(reward * 0.9);
-  let luckyStreakBonus = 0;
-  if (i.luckyStreak && (i.consecutiveWins || 0) > 0) { luckyStreakBonus = Math.min(0.5, (i.consecutiveWins || 0) * 0.1); reward = Math.floor(reward * (1 + luckyStreakBonus)); }
-  const newStreak = (i.consecutiveWins || 0) + 1;
-  let streakBonus = 0;
-  const tiers = Object.keys(STREAK_BONUSES).map(Number).sort((a, b) => b - a);
-  for (const t of tiers) { if (newStreak >= t) { streakBonus = (STREAK_BONUSES as Record<number, any>)[t].rewardBonus; break; } }
-  if (streakBonus && !i.luckyStreak) reward = Math.floor(reward * (1 + streakBonus));
-  const m = Math.min(i.masteryCount || 1, 4);
-  const masteryBonus = m === 2 ? 0.25 : m === 3 ? 0.5 : m === 4 ? 1.0 : 0;
-  const masteryLabel = m === 2 ? 'Mastered' : m === 3 ? 'Expert' : m === 4 ? 'Legendary' : '';
-  if (masteryBonus > 0) reward = Math.floor(reward * (1 + masteryBonus));
+  const share = typeof i.payoutFactor === 'number' && Number.isFinite(i.payoutFactor) && i.payoutFactor > 0 ? i.payoutFactor : 1, wins = i.consecutiveWins || 0, times = Math.min(i.masteryCount || 1, 4);
+  const reward = rulePrize(i.wager, i.rewardMultiplier, share, i.characterName === 'Tourist' ? 1.2 : i.characterName === 'Businessman' ? 1.1 : 1, i.leaderPenalty === true, i.luckyStreak === true, wins, times);
+  const luckyStreakBonus = i.luckyStreak && wins > 0 ? Math.min(0.5, wins * 0.1) : 0, streakBonus = RULE_STREAK_PAY[Math.min(10, wins + 1)] || 0, masteryBonus = RULE_MASTERY_PAY[times] || 0;
+  const masteryLabel = ['', '', 'Mastered', 'Expert', 'Legendary'][times] || '';
   return { reward, luckyStreakBonus, streakBonus: i.luckyStreak ? 0 : streakBonus, masteryBonus, masteryLabel };
 }
 
@@ -4434,26 +4425,12 @@ export function computeTravelCostCore(i: {
   standingMult?: number | null; equipmentDiscount?: number; underdog?: boolean; leaderTax?: boolean;
 }): number {
   const mastery = i.mastery || [];
-  const person = (c: number) => { let x = c; if (i.characterName === 'Explorer') x *= 0.75; if (mastery.includes('Globe Trotter')) x *= 0.85; if (mastery.includes('Negotiator')) x *= 0.8; return x; };
-  const env = (i.weatherMod ?? 1) * (i.seasonMod ?? 1) * (i.eventMod ?? 1);
-  const disc = (c: number) => (i.equipmentDiscount && i.equipmentDiscount > 0 ? c * (1 - i.equipmentDiscount) : c);
-  if ((ADJACENT_REGIONS as Record<string, string[]>)[i.from]?.includes(i.to)) {
-    if (mastery.includes('Pathfinder')) return 0;
-    let c = person(200) * env;
-    if (typeof i.standingMult === 'number') c *= i.standingMult;
-    return Math.floor(disc(c));
-  }
-  if (isExternalTerritory(i.to) && EXTERNAL_TERRITORIES[i.to]) {
-    let c = person(EXTERNAL_TERRITORIES[i.to].travelCost || 1200) * env;
-    if (typeof i.standingMult === 'number') c *= i.standingMult;
-    return Math.floor(disc(c));
-  }
-  let c = person(i.to === 'TAS' ? 800 : 500);
-  if (mastery.includes('Fast Travel')) return 300;
-  c = disc(c * env);
-  if (i.underdog) c *= 0.75;
-  if (i.leaderTax) c *= 1.05;
-  return Math.floor(c);
+  const person = (base: number) => ruleFareForPerson(base, i.characterName === 'Explorer' ? 0.75 : 1, mastery.includes('Globe Trotter'), mastery.includes('Negotiator'));
+  const conditions = (i.weatherMod ?? 1) * (i.seasonMod ?? 1) * (i.eventMod ?? 1), gear = i.equipmentDiscount || 0, standing = typeof i.standingMult === 'number' ? i.standingMult : 1;
+  if ((ADJACENT_REGIONS as Record<string, string[]>)[i.from]?.includes(i.to)) return mastery.includes('Pathfinder') ? 0 : ruleFareNear(person(RULE_FARE_NEAR), conditions, standing, gear);
+  if (isExternalTerritory(i.to) && EXTERNAL_TERRITORIES[i.to]) return ruleFareNear(person(EXTERNAL_TERRITORIES[i.to].travelCost || 1200), conditions, standing, gear);
+  if (mastery.includes('Fast Travel')) return RULE_FARE_FAST;
+  return ruleFareFar(person(i.to === 'TAS' ? RULE_FARE_TASMANIA : RULE_FARE_FAR), conditions, gear, i.underdog === true, i.leaderTax === true);
 }
 
 /**

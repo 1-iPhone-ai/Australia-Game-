@@ -41,6 +41,7 @@ import {
   type V101StateQuoteOptions,
 } from '../rules/pay-and-challenge-balance';
 import { challengePointsFor } from '../rules/content-and-daily';
+import { ruleOversupply, ruleSale } from '../../kernel/arithmetic';
 // </imports>
 // ============================================================================
 // SECTION 20AR: V9.9 TRUSTWORTHY ADVICE — THE RECOMMENDED ACTION WORKS AND IS RIGHT
@@ -241,7 +242,7 @@ export function v99RegionalDemandBonus(resource: string, region: string): number
 
 /** Oversupply: every unit already sold lowers the price by 1%, to at most 25%. */
 export function v99SupplyDemandModifier(unitsAlreadySold: number): number {
-  return 1 - Math.min(0.25, (Number(unitsAlreadySold) || 0) * 0.01);
+  return ruleOversupply(Number(unitsAlreadySold) || 0);
 }
 
 /**
@@ -251,44 +252,33 @@ export function v99SupplyDemandModifier(unitsAlreadySold: number): number {
 export function v99ComputeSellPrice(i: V99SellPriceInput): V99SellPriceResult {
   const seller: V99AdviceActorView = i.seller || {};
   const region = String(i.region || '');
-  let finalPrice = Number(i.listPrice) || 0;
+  const regionalBonus = v99RegionalDemandBonus(i.resource, region), supplyDemandMod = v99SupplyDemandModifier(i.unitsAlreadySold);
 
-  const regionalBonus = v99RegionalDemandBonus(i.resource, region);
-  finalPrice = Math.floor(finalPrice * regionalBonus);
-
-  const supplyDemandMod = v99SupplyDemandModifier(i.unitsAlreadySold);
-  finalPrice = Math.floor(finalPrice * supplyDemandMod);
-
-  const events: V99MarketEventView[] = Array.isArray(i.activeEvents) ? (i.activeEvents as V99MarketEventView[]) : [];
-  events.forEach(event => {
+  const events: number[] = [];
+  (Array.isArray(i.activeEvents) ? (i.activeEvents as V99MarketEventView[]) : []).forEach(event => {
     const multiplier = event && event.effect && event.effect.resourcePrice ? event.effect.resourcePrice[i.resource] : undefined;
-    if (multiplier) {
-      // Good standing where the event is strengthens a favourable price (exactly 1× at reputation 50); approaches off → as is.
-      finalPrice = Math.floor(finalPrice * (i.approachesEnabled && event.region === region ? scaleFavourableEventMultiplier(multiplier, getActorRegionalReputation(seller, String(event.region))) : multiplier));
-    }
+    // Good standing where the event is strengthens a favourable price (exactly 1× at reputation 50); approaches off → as is.
+    if (multiplier) events.push(i.approachesEnabled && event.region === region ? scaleFavourableEventMultiplier(multiplier, getActorRegionalReputation(seller, String(event.region))) : multiplier);
   });
-
   const seasonMod: unknown = i.season ? SEASON_EFFECTS[i.season]?.resourcePriceModifier?.[RESOURCE_CATEGORIES[i.resource]] : undefined;
-  if (typeof seasonMod === 'number' && seasonMod) finalPrice = Math.floor(finalPrice * seasonMod);
 
-  if (i.isUnderdog) finalPrice = Math.floor(finalPrice * 1.15);
-  if (i.leaderTax) finalPrice = Math.floor(finalPrice * 0.95);
-
-  if (seller.character && seller.character.name === 'Businessman') finalPrice = Math.floor(finalPrice * 1.1);
-
+  // What the seller brings, in the order in which each share is rounded down.
+  const own: number[] = [];
+  if (i.isUnderdog) own.push(1.15);
+  if (i.leaderTax) own.push(0.95);
+  if (seller.character && seller.character.name === 'Businessman') own.push(1.1);
   if (CRAFTING_RECIPES.some(recipe => recipe.output === i.resource)) {
     const effect = seller.character && seller.character.craftingBonus ? seller.character.craftingBonus.effect : null;
-    if (effect && effect.sellBonus) finalPrice = Math.floor(finalPrice * (1 + effect.sellBonus));
-    if (effect && effect.qualityBonus) finalPrice = Math.floor(finalPrice * (1 + effect.qualityBonus));
+    if (effect && effect.sellBonus) own.push(1 + effect.sellBonus);
+    if (effect && effect.qualityBonus) own.push(1 + effect.qualityBonus);
   }
-
-  if (Array.isArray(seller.masteryUnlocks) && seller.masteryUnlocks.includes('Investment Genius')) finalPrice = Math.floor(finalPrice * 1.15);
-
+  if (Array.isArray(seller.masteryUnlocks) && seller.masteryUnlocks.includes('Investment Genius')) own.push(1.15);
   if (i.sabotageEnabled) {
     const sabotageMultiplier = getSabotageSellMultiplier(Array.isArray(seller.debuffs) ? (seller.debuffs as Array<{ type: string; remainingDays: number }>) : undefined);
-    if (sabotageMultiplier < 1) finalPrice = Math.floor(finalPrice * sabotageMultiplier);
+    if (sabotageMultiplier < 1) own.push(sabotageMultiplier);
   }
 
+  const finalPrice = ruleSale(Number(i.listPrice) || 0, regionalBonus, supplyDemandMod, events, typeof seasonMod === 'number' && seasonMod ? seasonMod : 1, own);
   return { finalPrice, regionalBonus, supplyDemandMod };
 }
 

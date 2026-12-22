@@ -31,3 +31,20 @@ NODE_PATH=$(npm root -g):$PWD/node_modules node tools/atlas/compare.cjs
 7. **Keyboard.** The map is one stop for the Tab key and the arrow keys move between places. The focus ring is drawn around the whole
    place in ink and gold; the concept's thin gold line cannot be seen on gold land.
 8. **Phone summary figures** are 16 px instead of 17 px, so that the whole interface keeps to seven text sizes.
+
+## What the real game adds or says differently (V11.3)
+
+The concept plays a small match of its own. The real game has more rules, so some words differ and a few things had to find a place.
+
+| In the game | Why |
+|---|---|
+| The adviser's title is the move itself: "Explore Daintree Rainforest.", not "Go for Daintree Rainforest." | The game's sites are named as activities. |
+| "Lead" stands where the concept shows "Win chance" | The forecast arrives with V11.4. A number that nobody has checked is not shown. |
+| A menu button beside the map filters | Messages, saving, settings, help and the old page need one way in. It opens a card over the map; nothing is added to the play screen. |
+| "More you can do here" in the region tab, closed until it is asked for | Wages, one more action, workshop, goods, stakes and loans exist in the real rules. |
+| The stake has three amounts that follow the cash and the match's limit | The concept always bets 45% of the cash. The adviser's bet is still never more than that. |
+| Percentages on the rival's arrows may stand beside the arrow | They cover no site, name or odds label. |
+| Look back: a bar with "Day before", "Day after" and "Back to today" replaces the action bar while an earlier day is shown | The map, all three tabs and the summary show that day. Nothing can be played from there. |
+| After the match: "New match", "Look back", "Full results" | The map stays; the old results page is one press away and leads back. |
+| Short news above the action bar, for a few seconds | Levels, unlocked skills and refused presses. Everything is also in the message history. |
+| In a match for regions or points the sentences, the chart and the "Best value" layer use that unit | The match is decided by it. |

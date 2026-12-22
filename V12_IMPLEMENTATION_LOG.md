@@ -87,3 +87,37 @@ Newest milestone last. Each entry says what changed, where, and how it was check
 **Development tools.** Vite 7.3.7 had a critical weakness when its development server can be reached by others, and this project's server listens on every address. It is now 7.3.8. Tailwind, PostCSS and esbuild are development dependencies with exact versions; the game itself still depends only on React.
 
 **Left for later, on purpose.** The main component is still one module of 4.2 MB. Its handlers are replaced step by step from V11.3 on, by calls into the shared rulebook and the Atlas, instead of being moved as they are.
+
+## V11.3, One rulebook
+
+**One rulebook for both sides** (`src/kernel`, 12 modules, no React). `arithmetic.ts` holds every formula once: odds, pay, experience, fares, sale and purchase prices, the price of one more action. `state.ts` reads the live match into a small numeric state, `play.ts` quotes, refuses and carries out the eleven moves, `night.ts` turns the day, `dice.ts` throws the match's own named dice. The older helpers in `types.ts` and `trustworthy-advice.tsx` hand their numbers to the same formulas; 174,600 results are compared with V11.0's.
+
+**The live match plays through it** (`src/game/play`). In a new match for one player (stamp 1130) the player's buttons, the rival's moves, the Co-Pilot, "Do It", the teammates' automation of the human seat, simulated moves, the previews and the Tuning Lab all call `KernelPlay`. It checks the move again when it is made, asks what the game asks, writes both sides and the match in one stroke, says one message, writes one ledger line and tells the screens that watch. Team matches and older matches take the old path.
+
+**The journal.** Every move, end of turn, night, and every change that another system made in between is written down (17 to 20 KB for a whole match). `KernelReplayer` plays a journal again in about 2 ms and has the live cash on every day. The Atlas's "Look back" and its reasons ("Luck on sites", "Sites tried", "Regions, fares, wages") read it; the three reasons add up to the lead to the dollar.
+
+**The adviser** (`src/mind`). `tour.ts` plans the next days over all regions, `forage.ts` values what is open where one stands, `goal.ts` prices what the match counts, `heading.ts` estimates where the rival goes from public facts only. It throws no die of the match.
+
+**The Atlas, first version** (`src/atlas` draws, `src/game/play/atlas-*.ts` connect). Every button on it is a move of the rulebook with its exact price; a press whose price or odds changed meanwhile is refused and explained. Day one shows 25 controls and 103 words. The match can be played with the keyboard alone.
+
+**Autosave** is on by default, restores an open second chance, and a waiting match comes before the guided first match.
+
+**Repairs found on the way**
+
+- The Replay Studio showed wrong cash and stored 430 KB per checkpoint; checkpoints shared one id.
+- The same seed gave another match the second time in one visit, because rare events of earlier matches were avoided.
+- Unused actions of a match that ends in the middle of a day, the last finale move of the Grand Tour and world events after the last night were missing from the record of a match.
+- Up to five messages for one move pushed its result out of the message lane.
+- "Resume match" was hidden behind the guided first match.
+
+**Checks added to `npm test`:** `unit` (rulebook, journal, Atlas texts), `saves` (eight saves made by V11.0, V11.1 and V11.2), `browser` (pictures, a match with the keyboard only, the page without a network), a second set of golden matches for the new rules.
+
+**Lab tools** in `tools/lab`: `match.mjs` and `duel.mjs` (players against each other on the rulebook alone, 1,000 matches a minute and more), `advice.mjs` (the adviser against the live rival in the mounted game), `autopilot.mjs` (the Co-Pilot against the same moves by hand).
+
+**Seen and left for later**
+
+- Memory: the main component's callbacks hold on to each other's old renders. About 12 MB stay behind for eight days played by hand, and it adds up over several matches in one tab. One callback at a time does not cure it. For the performance part of V12.0.
+- An autosave copy of a Full match has 634 KB on day 28 (Explorer 387 KB). Largest parts: world reaction, economic geography, messages, settings.
+- "Double or Nothing" is not offered on the Atlas yet, and older windows still open in the old dark style over it (beta 2).
+- The rival's memory never learns the player's ordinary moves in a match for one player (beta 1).
+- Older windows say "day N of 30", the Atlas says "of 29" (beta 2).

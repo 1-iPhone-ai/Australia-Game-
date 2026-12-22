@@ -9,7 +9,7 @@ The game is one page that runs in the browser: no server, no account, no network
 | `npm install` | once, before anything else |
 | `npm run dev` | the game at http://localhost:5173, joined again after every edit, with the self-tests |
 | `npm run release` | writes what is delivered: `(V…) australia-game-with-ai.tsx` and `release/australia-game.html` |
-| `npm test` | every check, one after the other (about 15 minutes on four cores); `npm test -- --only types,self` runs some of them |
+| `npm test` | every check, one after the other (about 25 minutes on four cores); `npm test -- --only types,self` runs some of them |
 | `npm run imports` | writes the import block at the top of every source file, after an edit that uses a new name |
 | `npm run build` | a normal Vite build in `dist/` |
 
@@ -19,7 +19,7 @@ The game is one page that runs in the browser: no server, no account, no network
 
 ```
 src/order.json ──► tools/build/join.mjs ──► .build/game.tsx            dev server and self-tests
-  104 modules         + the stylesheet  └─► .build/game.delivery.tsx   build, golden matches, mounted tests
+  140 modules         + the stylesheet  └─► .build/game.delivery.tsx   build, golden matches, mounted tests
 tests/selftest/order.json (development only)          │
                                                       └─► tools/build/release.mjs ──► (V…) australia-game-with-ai.tsx
                                                                                   └─► release/australia-game.html
@@ -46,13 +46,35 @@ tests/selftest/order.json (development only)          │
 | `src/game/lab` | the Balance Lab |
 | `src/game/app` | `australia-game.tsx`, the main component that ties everything together, and `root.tsx`, the error boundary around it |
 | `src/atlas` | the Atlas play screen: map, panels, layout, theme. It draws plain data and reports key strings; it knows no rule |
+| `src/kernel` | the rulebook: every rule of a match for one player, as pure functions over a small numeric state. No React, no text except refusals and stories |
+| `src/mind` | what thinks with the rulebook: the adviser's planner, the value of a goal, where the rival is heading |
+| `src/game/play` | the bridge between the live match and the rulebook (`kernel-*.ts`) and between the match and the Atlas (`atlas-*.ts`) |
 | `src/attic` | code that nothing uses, kept until the retire list of V12.1 is settled. Not part of any build |
 
 The main component is still very large (4.2 MB). It holds the handlers of the live match and the old screens. New live code goes into its own modules and is called from there.
 
+## How a move is made (matches from V11.3 on)
+
+```
+button, key, Co-Pilot, rival, automation
+        │  "try site 12 with $350"
+        ▼
+KernelPlay (src/game/play/kernel-play.ts)
+   reads the live match into a KernelState ─► kernelRefusal? ─► asks the player if the game asks ─► kernelPlay (rules + the match's dice)
+        │                                                                                               │
+        ├─ writes player, rival and match in one stroke, with the journal ◄─────────────────────────────┘
+        ├─ one message, one ledger line
+        └─ tells the screens that watch (the Atlas shows the result, the levels, the morning)
+```
+
+- **The state in React stays the truth.** The numeric state is read from it before every move and only the changed fields are written back. Systems outside the rulebook (world events, contracts, the shop) may change the match between two moves; the journal notes such a change as it finds it.
+- **The journal** (`src/kernel/journal.ts`) holds the seed, the start and every move, end of turn and night. Playing it again gives the same match. Looking back on the Atlas, the reasons and the replay check all use it.
+- **Advice never throws the match's dice.** It works with averages (`expect.ts`) or with dice of its own.
+- **The Atlas knows no rule.** `atlas-view.ts` turns a state into plain data with the texts and one key per button (`try:12:350`); `atlas-host.tsx` turns a pressed key back into a move, and refuses it when the price or the odds on the button are no longer true.
+
 ## Two rules that keep old matches safe
 
-1. **A match is played to its end under the rules it started with.** Every match carries `rulesVersion`: 1000 Classic (V10.0), 1010 (V10.1 and V11.0), 1110 (V11.1 and V11.2). A repair that changes what happens in a match asks for the stamp first (`isV111Match`).
+1. **A match is played to its end under the rules it started with.** Every match carries `rulesVersion`: 1000 Classic (V10.0), 1010 (V10.1 and V11.0), 1110 (V11.1 and V11.2, and team matches), 1130 (the shared rulebook, for one player). A repair that changes what happens in a match asks for the stamp first (`isV111Match`, `isKernelMatch`).
 2. **Chance comes from named dice.** Each purpose has its own stream (`RNG_STREAM_NAMES`); the n-th throw of a stream depends only on the match's seed, the stream's name and n. Looking at a screen throws nothing.
 
 ## Tests
@@ -60,9 +82,14 @@ The main component is still very large (4.2 MB). It holds the handlers of the li
 | Folder | What it checks |
 |---|---|
 | `tests/selftest` | the 3,216 self-tests the game used to carry in its own file, unchanged. They are joined to the game only for development and testing |
+| `tests/unit` | the rulebook, the journal, the planner and the Atlas's texts on their own, on thousands of positions, without the page |
 | `tests/live` | the real buttons: the whole game is mounted in Node, a test presses a button and then reads the real player. `tests/live/README.md` explains the harness |
-| `tests/golden` | 14 recorded matches: every day's cash, places, goods, weather, prices, dice and messages. A release may change one only where the log says why |
+| `tests/golden` | recorded matches: every day's cash, places, goods, weather, prices, dice and messages. 14 with the rules of V11.1, recorded from V11.1, and 11 with the shared rulebook, whose journals are replayed as well. A release may change one only where the log says why |
+| `tests/saves` | eight save files made by V11.0, V11.1 and V11.2, with the days those versions played on from there. The current version has to play exactly the same days |
+| `tests/browser` | Chromium: a whole match with the keyboard only, and the one-page build without a network. Skipped, and reported as skipped, where Playwright is not installed |
 | `tests/atlas` | pictures of the Atlas at ten sizes, compared with the concept and with the last accepted pictures |
+
+Measurements that are not tests are in `tools/lab`: players against each other on the rulebook alone (`duel.mjs`), the adviser against the live rival (`advice.mjs`), the Co-Pilot against the same moves by hand (`autopilot.mjs`).
 
 The game never names a test. Its developer screens call `gameSelfTests.<name>()` in `src/game/core/self-tests-door.ts`; in the delivered game that answers "The self-tests are not part of the delivered game."
 
