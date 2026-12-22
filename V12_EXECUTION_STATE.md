@@ -5,10 +5,10 @@ Read this first after any interruption. It says where the work stands and what t
 | | |
 |---|---|
 | Branch | `claude/blissful-archimedes-oy4g94` (commit and push here only; no pull request, no merge into main, no force push) |
-| Current milestone | V11.4, Foresight |
+| Current milestone | V11.5, Contested Australia |
 | Source of the game | `src/`, joined in the order of `src/order.json` (see `docs/ARCHITECTURE.md`); `node tools/current-file.mjs` prints the joined file and its version |
-| Last verified game | V11.3 (`(V11.3) australia-game-with-ai.tsx` and `release/australia-game.html`); V11.0 is kept unchanged (md5 `55c3c595f7ef114d64f6f92e09aab65b`) |
-| Last verified commit | the commit "V11.3: one rulebook for both sides, a journal, and the first match on the Atlas" (find it with `git log --oneline`) |
+| Last verified game | V11.4 (`(V11.4) australia-game-with-ai.tsx` and `release/australia-game.html`); V11.0 is kept unchanged (md5 `55c3c595f7ef114d64f6f92e09aab65b`) |
+| Last verified commit | `54d0f6f0`, "V11.4: forecast fitted to the real rival, records, release files" (all eleven checks of `npm test` passed on it) |
 
 ## The brief in short
 
@@ -21,8 +21,8 @@ Carry out the whole Transformational roadmap of `V12.0_MASTER_PLAN.md` (section 
 | 1 | V11.1 Correctness | done, all checks passed (see `V12_TEST_RESULTS.md`) |
 | 2 | V11.2 Architecture | done, all checks passed |
 | 3 | V11.3 One rulebook | done, all checks passed |
-| 4 | V11.4 Foresight | in progress |
-| 5 | V11.5 Contested Australia | three sets of rules are in `src/kernel/contest.ts`, switched off; numbers pre-tuned, gate not run yet |
+| 4 | V11.4 Foresight | done, all checks passed; one criterion is open: "Ask" answered 67.5% of new questions in full (87.5% at least in part) instead of 80% |
+| 5 | V11.5 Contested Australia | in progress: three sets of rules in `src/kernel/contest.ts`, balanced characters and the measuring tools exist; the live side is being built |
 | 6 | V12.0 beta 1, Rival | not started |
 | 7 | V12.0 beta 2, Atlas | the Atlas components and their picture check exist (`src/atlas`, `tools/atlas`) |
 | 8 | V12.0 beta 3, Co-Pilot | not started |
@@ -30,15 +30,15 @@ Carry out the whole Transformational roadmap of `V12.0_MASTER_PLAN.md` (section 
 
 ## Exact next step
 
-V11.4 (plan sections P4 and the first half of P11):
+V11.5 (plan section P5 and the scheduled part of P7). Classic stays the preselected choice and running matches keep their rules.
 
-1. one forecast in `src/mind/forecast.ts`: the rest of the match played once on averages by both sides, scaled by what each kind of player really makes (learned while the match goes on), with a chance, a range and an expected finish; it draws no die and reads nothing the player cannot see;
-2. the same numbers everywhere: summary, plan with the days ahead, five-day outlook, comparison of plans, "what if", "why", and the older screens that show a chance to win today;
-3. Ask, first half: about twelve kinds of questions, names with typing errors, follow-ups, no dead ends;
-4. calibration on fresh matches (Brier score 0.10 or lower), new recommendation against the old card on 200 new seeds per character, chance falls after good advice that worked in fewer than 1% of cases, hidden-information swaps;
+1. stamps: 1150 for a new one-player match (balanced characters, three days of weather and events known in advance), 1200 for the contested trial against one rival; the match keeps the whole set of contested rules it started with;
+2. the live side: reading and writing the contested state, the rival's turn under the new rules, the choice at the setup, the Atlas (influence, backing, businesses, star region, forecast), the adviser and the forecast for these rules;
+3. new dilemmas whose options all change something real;
+4. evaluation: each of the three candidates (`races`, `sites`, `australia`) with at least 2,000 headless matches per character and difficulty on seeds that were not used for tuning (`--from 1000000` and above), and all six criteria of P5; if none passes, the trial stays optional and the plan's fallback applies;
 5. `npm test`, records, `npm run release`, commit.
 
-Then V11.5 (contested rules).
+Then V12.0 beta 1 (the rival, plan section P8 and the first half of P9).
 
 ## Open defects
 

@@ -147,3 +147,103 @@ In V11.0 the autopilot won 33% as the Tourist, and the same choices by hand 100%
 | mounted `r03`, `r17`, `r20`, `a03` | the new sentences | one move, one message |
 | mounted `r08` | the rival is given the same cash | otherwise the mercy rule ends that match early |
 | mounted `r20` | at least 70 messages of the rival instead of 100 (Full and Nation) | loosened: the rival now sells all units of a good in one message, so there are fewer |
+
+## V11.4
+
+No rule and no save format changed: new matches keep the stamp 1130.
+
+| Check | Command | Result |
+|---|---|---|
+| Everything | `npm test` | all eleven checks passed, 27 minutes with `JOBS=2` beside another measurement, on a copy of commit `54d0f6f0` |
+| Type check, strict; import blocks | parts of the same command | 0 errors; 248 files up to date |
+| Self-tests and release check | `npm run test:self` | 3,216 of 3,216 and 158 of 158, READY_WITH_WARNINGS |
+| Rulebook, forecast, adviser, "Ask" | `npm test -- --only unit` | 69 of 69 |
+| Mounted tests | `npm run test:live` | 147 of 147, among them the 1,000 actions against their messages (0 disagreements) |
+| Golden matches, older rules | `node tools/live/golden.mjs --set older` | 14 of 14 identical to V11.1 |
+| Golden matches, rulebook | `node tools/live/golden.mjs --set rulebook` | 11 of 11 identical to their recording, which was made anew for V11.4 (see below); replaying the journal gives the live cash on every day |
+| Older saves | `npm test -- --only saves` | 8 of 8 saves made by V11.0, V11.1 and V11.2 play on exactly as in their own version |
+| Pictures, keyboard only, page without a network | `npm test -- --only browser` | 38 of 38 pictures within their limits; a match with the keyboard only (29 days, 183 moves, 253 presses of Tab); the page without a network |
+| Release files | `npm run release -- --check` | the source gives the delivered files byte for byte |
+
+**Acceptance criteria of P4 (forecast) and the first half of P11 (Ask)**
+
+| Criterion | Result | State |
+|---|---|---|
+| Brier score 0.10 or lower on at least 500 new positions, all characters and difficulties | 0.082 on 21,116 positions of 800 mounted matches; 0.096 on 32,490 positions of 1,280 lab matches with all goals, difficulties and four kinds of player | PASS |
+| Every screen shows the same chance for the same state | one source; compared on every screen that shows one (`a09`) | PASS |
+| After a recommended move that worked, the chance falls in fewer than 1% of cases | new seeds 330000 to 330159 per goal: money 0.67% of 17,111 moves, net worth 0.68% of 17,093, points 0.07% of 35,101, regions 0.12% of 15,211; mostly by one point (`tools/lab` measurement, beside `tests/unit/forecast.test.mjs`) | PASS |
+| The new card beats the old one for Businessman, Explorer and Scientist on 200 new seeds each and is no worse for the Tourist | see below | PASS |
+| The forecast draws nothing from the dice of the match | dice compared before and after looking at everything (`a01`); it rolls none, changes nothing and says the same twice (`tests/unit/forecast.test.mjs`) | PASS |
+| Whoever follows every recommendation is told of nothing lost through choices, in 200 matches | 200 matches, 160 explanations, 9,400 recommended attempts, each worth more than nothing on average; the parts add up to the lead (`tests/unit/adviser-moves.test.mjs`) | PASS |
+| Swap test: hidden values changed, output unchanged | rival's plan, memory, mood and its future rolls (`a09`) | PASS |
+| At least 50 of the audit's 60 questions answered | 60 of 60 are recognised for what they ask (`a08`, `tests/unit/ask.test.mjs`) | PASS |
+| At least 80 of 100 new phrasings by other people | the first run on 120 questions of an independent writer: 81 in full (67.5%), 24 in part (20%), 15 not (12.5%) | **FAIL** in full, 87.5% at least in part; with real players UNVERIFIED |
+| No dead ends | a question that is not recognised gets three that can be answered (`tests/unit/ask.test.mjs`) | PASS |
+| All region and goods names, also misspelled | every name with a random slip of the finger (`tests/unit/ask.test.mjs`) | PASS |
+
+**The new card against the old card** (`tools/lab/advice.mjs`, mounted game, goal money, Medium rival, 200 seeds per character, 1,600 matches, seeds from 30201; one move of the old card was refused, no errors).
+
+| Character | Wins, new card | Wins, old card | Only the new one won | Only the old one won | Final cash, new minus old |
+|---|---:|---:|---:|---:|---:|
+| Tourist | 100.0% | 100.0% | 0 | 0 | +$10,577 ±1,357 |
+| Businessman | 53.5% ±3.5 | 30.0% ±3.2 | 48 | 1 | +$8,471 ±794 |
+| Explorer | 56.0% ±3.5 | 29.0% ±3.2 | 56 | 2 | +$8,536 ±553 |
+| Scientist | 80.0% ±2.8 | 36.0% ±3.4 | 89 | 1 | +$24,765 ±1,198 |
+
+**Is the forecast honest?** Its numbers were fitted on 1,920 lab matches (seeds from 100000) and 800 mounted matches (odd seeds 30201 to 33399) and judged on others: the 800 mounted matches with even seeds, and 1,280 lab matches with seeds from 640000 (`tools/lab/calibrate.mjs`). A Brier score of 0 is perfect; "whoever leads" is the score of simply naming the leader.
+
+| Judged on | Positions | Brier score | Whoever leads | Results inside "8 in 10" |
+|---|---:|---:|---:|---:|
+| Mounted game, money, Medium: half the matches followed the adviser, half V11.0's card | 21,116 | **0.082** | 0.196 | 85% |
+| Lab, all together | 32,490 | **0.096** | 0.197 | 84% |
+| of these: money / net worth / points | 25,197 | 0.083 / 0.076 / 0.066 | 0.195 / 0.181 / 0.096 | 86% / 86% / 92% |
+| of these: regions | 7,293 | 0.170 | 0.344 | 70% |
+| Easy / Medium / Hard / Expert | | 0.091 / 0.094 / 0.101 / 0.098 | | |
+| follows the adviser / plays fast / sees one step / at random | | 0.052 / 0.047 / 0.125 / 0.156 | | |
+
+What it said and what came true, in the mounted game: 10-20% 17%, 20-30% 26%, 30-40% 38%, 40-50% 44%, 50-60% 55%, 60-70% 68%, 70-80% 82%, 80-90% 92%. For somebody who plays much worse than the adviser it is too hopeful in the first days (said 40-50%, came true 32% in the lab), because it takes a stranger for a good player until it has seen some days. Regions alone are above 0.10: who holds a region at the end hangs on a few late stakes. Both are fitted again when the new rival comes (beta 1).
+
+**The adviser against V11.0's rival, by difficulty** (`tools/lab/duel.mjs --a tour --b old:<level> --mercy --matches 80 --from 100000`, the same character on both sides, both seats, 640 matches per level).
+
+| Difficulty | All | Tourist | Businessman | Explorer | Scientist | Cash, adviser : rival |
+|---|---:|---:|---:|---:|---:|---:|
+| Easy | 97.7% ±0.6 | 99.4% | 98.1% | 93.1% | 100.0% | $49,180 : $24,974 |
+| Medium | 85.2% ±1.4 | 98.8% | 76.3% | 68.8% | 96.9% | $59,121 : $43,160 |
+| Hard | 81.6% ±1.5 | 98.1% | 65.0% | 67.5% | 95.6% | $58,940 : $46,607 |
+| Expert | 78.1% ±1.6 | 99.4% | 58.8% | 60.6% | 93.8% | $58,702 : $46,990 |
+
+The steps between the difficulties are 12.5, 3.6 and 3.5 points. The brief asks for at least eight; that belongs to the new rival (beta 1).
+
+The lab's copy of V11.0's rival had to be corrected twice. First it did not know that its match has a seed and never bought an extra action, so it was too weak. Then it used the Tourist's second try, which the live rival leaves alone, and ranked its sites with the older odds, so it was too strong as the Tourist and 6 to 8% too weak otherwise. It was compared with the live rival move by move and over 707 whole matches: final cash now differs by 0 to 5%. Lab numbers from before these corrections were thrown away.
+
+**"Ask" on questions nobody had counted.** Three sets of 120 questions, each by a writer who saw neither the engine nor its examples; the engine was frozen before each set was opened, and afterwards the set was used to improve it. The questions, what the writers wanted and the judgement are in `docs/evaluation/ask-fresh-questions.json`. The writers were agents, not players.
+
+| Set | Engine | In full | In part | Not |
+|---|---|---:|---:|---:|
+| 1 | word rules | 33 (27.5%) | 20 | 67 |
+| 2 | learned from examples, 134 topics | 62 (51.7%) | 25 | 33 |
+| 3 | 173 topics, two meanings answered | 81 (67.5%) | 24 | 15 |
+
+**Loans.** The same 4,320 positions with little cash, played on with and without the borrowing rule (`tools/lab/broke.mjs`): 29.6% against 31.4% won, +1.8 ±0.4 points and +$2.9k ±0.2k. Over 1,200 whole matches it changes nothing (0.0 ±0.2 points), because somebody who follows the adviser is almost never broke.
+
+**The rival's arrows** on 334 matches not used for their numbers: the likeliest region was right on 70% of 4,343 mornings. An arrow of 35% came true in 44% of cases, 55% in 67%, 75% in 76%, 86% in 84%. They are capped at 90%.
+
+| Size | V11.3 | V11.4 |
+|---|---:|---:|
+| The delivered `.tsx` | 15.26 MB | 16.11 MB |
+| The whole game in one page | 8.25 MB | 8.92 MB |
+
+Nearly all of the growth is "Ask" (0.79 MB); half of that is what it learned from, 9,869 example sentences and a dictionary of everyday words (0.41 MB).
+
+**Changed expectations.** None was loosened.
+
+| Test | Change | Why |
+|---|---|---|
+| `PINNED_BUILD` | 11.4.0 | new version |
+| golden matches, rulebook | recorded again | the stored advice of the Background AI follows the new adviser, four repeated messages "Opportunity: final turns" on day 28 are gone, and the running numbers inside some ids shifted. Cash, prices, weather and dice are the same on every day |
+| mounted `a02` | the summary has to show the old score while a result card is open, and the new one after it | the summary used to give the result away before the card had told it |
+| mounted `a04` | day 1 explains the difference in starting cash instead of an empty list of reasons | nobody had moved yet |
+| mounted `a10` | on the older page a loan card keeps that page's own warning | the warning says more than the adviser's reason |
+| mounted `r01` | accepts "Sell everything" beside the name of a good | the adviser sells the whole bag with one button |
+| mounted `r11` | presses the recommended move until the day has no action left, instead of exactly three times | a sale on the way uses no action |
+| `tests/unit/ask.test.mjs`, written during V11.4 | four topics renamed, one title reworded, "nobody is told to borrow" became "only somebody who is nearly broke" | the topics were split more finely; the borrowing rule was measured and kept |
