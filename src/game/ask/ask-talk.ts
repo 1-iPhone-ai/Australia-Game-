@@ -3,9 +3,9 @@ import { type GameIntelligenceAnswer, type GameIntelligenceButton } from '../scr
 import { type AtlasBlock, type AtlasMove } from '../../atlas/types';
 import { atlasRegionKnown } from '../../atlas/panels';
 import { type KernelPlay } from '../play/kernel-play';
-import { atlasDeal, atlasStakes } from '../play/atlas-quotes';
+import { atlasDeal, atlasMoves, atlasStakes } from '../play/atlas-quotes';
 import { atlasBest, atlasHeading, atlasMoveOf, type AtlasScene } from '../play/atlas-view';
-import { askNames } from './ask-words';
+import { askNamesIn } from './ask-words';
 import { askIsQuestion, type AskKind, type AskRequest, askUnderstand } from './ask-request';
 import { askAnswer } from './ask-answers';
 import { atlasRivalOf } from '../play/atlas-host';
@@ -21,7 +21,9 @@ import { atlasRivalOf } from '../play/atlas-host';
 const ASK_OLD_PAGE: ReadonlySet<AskKind> = new Set<AskKind>(['move', 'standing', 'why', 'money', 'rival', 'region', 'site', 'goods', 'loan', 'whatif', 'compare', 'plan', 'recover', 'facts', 'last', 'others', 'pick', 'because']);
 /** Said about a strategy the player set up in this tab: the older engine keeps it, so it also reports on it. */
 const ASK_OWN_STRATEGY = /\b(my|our|the|current|active) (plan|strategy|mission|phase)\b|\bon track\b/i;
-const ASK_OLD_TOPICS = ['streak', 'mastery', 'loan', 'luck', 'ability', 'regions', 'stake', 'travel', 'prices', 'craft', 'chance', 'sites'];
+/** These belong to the page itself: its own help and settings answer them. */
+const ASK_OF_THE_PAGE = ['save', 'undo', 'settings', 'difficulty', 'new', 'help'];
+const ASK_OLD_TOPICS = ['streak', 'mastery', 'loan', 'luck', 'ability', 'regions', 'stake', 'travel', 'prices', 'chance', 'sites', 'networth', 'odds', 'character', 'actions', 'game'];
 
 /** An answer as lines of text, each block under its own heading. */
 export function askPlain(blocks: readonly AtlasBlock[]): string[] {
@@ -49,20 +51,20 @@ export class AskTalk {
   /** Null = the older engine should answer. `wait` = why the player cannot play now, or ''; `planned` = a strategy of the player's own is running. */
   answer(text: string, wait: string, planned: boolean): GameIntelligenceAnswer | null {
     if (!this.game.on || planned && ASK_OWN_STRATEGY.test(text)) return null;
-    const s = this.game.look(), rival = atlasRivalOf(s), request = askUnderstand(text, askNames(s.rules.tables, rival), this.request);
-    const mine = ASK_OLD_PAGE.has(request.kind) ? !(request.kind === 'region' && request.about === 'safe') && request.about !== 'problem' : request.kind === 'explain' && ASK_OLD_TOPICS.includes(request.about);
+    const s = this.game.look(), rival = atlasRivalOf(s), request = askUnderstand(text, askNamesIn(s, rival), this.request);
+    const mine = ASK_OLD_PAGE.has(request.kind) ? !(request.kind === 'region' && request.about === 'safe') && request.about !== 'problem' && !(request.kind === 'facts' && ASK_OF_THE_PAGE.includes(request.about)) : request.kind === 'explain' && ASK_OLD_TOPICS.includes(request.about);
     if (!mine || !askIsQuestion(text) && !['pick', 'because', 'others'].includes(request.kind)) return null;
     const best = wait === '' && !s.over ? atlasBest(s, atlasStakes(s, null).bet) : null, region = s.rules.tables.regions[s.sides[0].region];
     const scene: AtlasScene = {
-      s, past: this.game.past(), ui: { region: atlasRegionKnown(region) ? region : 'QLD', tab: 'adviser', layer: 'hold', question: null }, stake: null, rival, wait, status: '', heading: rival === '' || s.over ? [] : atlasHeading(s), that: null,
+      s, past: this.game.past(), ui: { region: atlasRegionKnown(region) ? region : 'QLD', tab: 'adviser', layer: 'hold', question: null }, stake: null, rival, level: this.game.level, wait, status: '', heading: rival === '' || s.over ? [] : atlasHeading(s, this.game.level), that: null,
       ahead: s.over ? this.game.foresee(s) : this.game.outlook(), foresee: (state, style, anew) => this.game.foresee(state, style, anew)
     };
-    const said = askAnswer(scene, request, best, this.offers.length > 0 ? this.offers : best ? [atlasMoveOf(s, best, wait)] : []), id = `ask_${++this.count}`;
+    const said = askAnswer(scene, request, best, this.offers.length > 0 ? this.offers : best ? [atlasMoveOf(s, best, wait)] : [], true), id = `ask_${++this.count}`;
     this.request = request; this.offers = said.offers;
     return {
       id, query: text, kind: 'next_step', title: said.title, lines: askPlain(said.blocks), evidence: [], sourceSystems: ['Rules', 'Match record', 'Forecast'], grounded: true,
       buttons: [
-        ...said.offers.filter(move => !move.blocked && !move.key.startsWith('menu:')).slice(0, 3).map((move, i): GameIntelligenceButton => ({ id: `${id}_${i}`, kind: 'play', label: move.detail ? `${move.title}, ${move.detail}` : move.title, play: { key: move.key, deal: atlasDeal(s, move.key) }, tone: i === 0 ? 'primary' : 'secondary' })),
+        ...said.offers.filter(move => !move.blocked && (atlasMoves(s, move.key) ?? []).length > 0).slice(0, 3).map((move, i): GameIntelligenceButton => ({ id: `${id}_${i}`, kind: 'play', label: move.detail ? `${move.title}, ${move.detail}` : move.title, play: { key: move.key, deal: atlasDeal(s, move.key) }, tone: i === 0 ? 'primary' : 'secondary' })),
         ...said.next.map((query, i): GameIntelligenceButton => ({ id: `fu_${id}_${i}`, kind: 'ask', label: query, query }))
       ]
     };

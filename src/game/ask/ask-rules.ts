@@ -1,0 +1,264 @@
+// <imports> written by `npm run imports`: do not edit this block
+import { BANKRUPTCY_STREAK_DAYS, BANKRUPTCY_THRESHOLD, LOAN_AMOUNT, LOAN_INTEREST_RATE, MAX_ACTIVE_LOANS, MINIMUM_WAGER } from '../data/regions-challenges-goods';
+import { REGION_MIN_CONTROL_STAKE } from '../assistants/command-center';
+import { MECHANICS_DIRECTORY_ENTRIES } from '../screens/guided-learning';
+import { MERCY_STREAK_DAYS } from '../rival/match-flow';
+import { V101_WORK_WAGE } from '../advice/advice-you-can-trust';
+import { type AtlasBlock, type AtlasMove, type AtlasRow } from '../../atlas/types';
+import { atlasPercent } from '../../atlas/layout';
+import { RULE_FARE_FAR, RULE_FARE_NEAR, RULE_FARE_TASMANIA, RULE_MASTERY_PAY, RULE_STREAK_PAY } from '../../kernel/arithmetic';
+import { type KernelTables } from '../../kernel/tables';
+import { KERNEL_TALENTS, kernelCharacter, kernelCopy, kernelNewMatch, type KernelState } from '../../kernel/state';
+import { kernelActionsLeft, kernelChance, kernelDebt, kernelExtraPrice, kernelGoalValue, kernelSale, kernelStakeLimit, kernelStat } from '../../kernel/play';
+import { kernelExpect, type KernelSpread } from '../../kernel/expect';
+import { mindForecast, mindIf } from '../../mind/forecast';
+import { atlasCash, atlasList, atlasMany, atlasPlus, atlasSales, atlasStakes } from '../play/atlas-quotes';
+import { atlasAbout, atlasBagWorth, atlasBest, atlasChance, atlasGoalWords, atlasGoods, atlasOdds, atlasRegionName, atlasSum, atlasTenths } from '../play/atlas-view';
+import { ASK_CARDS } from './ask-cards';
+import { type AskRequest } from './ask-request';
+import { ASK_NO_REQUEST, askDo, askFacts, askHead, askInstead, askNextSeason, askPoints, askRow, type AskSaid, askSite, askStanding, type AskTable, askText } from './ask-parts';
+import { askSayHandover, askWaiting } from './ask-moves';
+// </imports>
+// ============================================================================
+// ASK: PLAIN FACTS, HOW THE GAME WORKS, THE PROGRAM ITSELF
+// ============================================================================
+
+const askShare = (n: number): string => `${Math.round(n * 100)}%`;
+/** Buttons into the menu. The screen leaves out those its menu does not offer. */
+const ASK_MENU: Readonly<Record<string, AtlasMove>> = { save: { key: 'menu:save', title: 'Save or load' }, settings: { key: 'menu:settings', title: 'Open Settings' }, help: { key: 'menu:help', title: 'Open Help' }, leave: { key: 'menu:leave', title: 'Leave the match' }, main: { key: 'menu:main-menu', title: 'Main menu' } };
+
+/** What decides the match. */
+export function askGoal({ s, foe, alone }: AskTable): string {
+  const last = s.rules.totalDays - 1, what = { money: 'Cash minus loans', netWorth: 'Cash, goods, investments and equipment minus loans', regions: 'The number of regions held by the larger stake', challenges: 'The points of the sites you win' }[s.rules.goal];
+  return `${what} count${s.rules.goal === 'money' || s.rules.goal === 'regions' ? 's' : ''} on the evening of day ${last}.${alone ? '' : ` Whoever has more wins.${s.rules.mercy ? ` The match ends earlier when one side has five times as much as the other for ${MERCY_STREAK_DAYS} nights in a row, or runs out of money.` : ` ${foe} or you can also lose by running out of money.`}`}`;
+}
+
+/** What the weather or a season does to the odds, by kind of site: "physical +5 points". Kinds with the same change stand together. */
+function askOddsOf(t: KernelTables, chances: readonly number[]): string {
+  const kinds: Array<readonly [string, string]> = [['physical', 'active'], ['wildlife', 'wildlife'], ['social', 'social'], ['educational', 'learning']], by = new Map<number, string[]>();
+  for (const [type, name] of kinds) { const n = Math.round((chances[t.sites.findIndex(site => site.type === type)] ?? 0) * 100); if (n !== 0) by.set(n, [...(by.get(n) ?? []), name]); }
+  return by.size === 0 ? 'no change' : [...by].sort((a, b) => b[0] - a[0]).map(([n, names]) => `${atlasList(names)} sites ${askPoints(n / 100)}`).join(', ');
+}
+const askFareOf = (factor: number): string => (Math.abs(factor - 1) < 0.005 ? 'the usual price' : `${Math.round(Math.abs(factor - 1) * 100)}% ${factor > 1 ? 'more' : 'less'}`);
+
+export function askSayFacts(c: AskTable, r: AskRequest): AskSaid {
+  const { s, scene, alone, foe } = c, side = s.sides[0], t = s.rules.tables, last = s.rules.totalDays - 1, turn = askNextSeason(s), next = ['Am I winning?', 'What should I do now?', 'What is the plan for the next five days?'], open = t.sites.filter((_, k) => !side.closed[k]).length;
+  switch (r.about) {
+    case 'days': return { title: s.over ? 'The match is over.' : s.day >= last ? 'This is the last day.' : `${atlasMany(last - s.day + 1, 'day')} left, today included.`, blocks: [askText(`It is day ${Math.min(s.day, last)} of ${last}.${turn === null ? '' : ` The season turns on day ${turn}.`}`)], next };
+    case 'day': return { title: `Day ${Math.min(s.day, last)} of ${last}, ${t.seasons[s.season]}.`, blocks: [askText(`${t.weathers[s.weather] ?? ''} today.${turn === null ? '' : ` The season turns on day ${turn}, and every site opens again.`}`.trim())], next };
+    case 'actions': return { title: !s.rules.limited ? 'This match has no limit on actions.' : `${Math.floor(kernelActionsLeft(s, 0))} of ${s.rules.actions[0] + side.granted} actions left today.`, blocks: [askText(`${s.rules.extraAllowed && s.rules.limited ? `One more costs ${atlasCash(kernelExtraPrice(s, 0))} now. ` : ''}Selling, borrowing and paying back take none.`)], next: ['Is anything still worth doing today?', 'What uses up an action?', next[0]] };
+    case 'goal': return { title: `This match counts ${atlasGoalWords(s)}.`, blocks: [askText(askGoal(c)), askText(askStanding(c))], next: ['How do I win?', 'Who wins if we are equal?', next[0]] };
+    case 'tie': return askSayTie(c);
+    case 'broke': return askSayBroke(c);
+    case 'worst': return askSayWorst(c);
+    case 'cash': return { title: `You have ${atlasCash(Math.floor(side.cash))} in cash.`, blocks: [askFacts([atlasSales(s).length > 0 ? askRow('Goods', `sell for ${atlasCash(atlasBagWorth(s))} here`) : null, kernelDebt(side) > 0 ? askRow('Loans', `you owe ${atlasCash(kernelDebt(side))}`) : null, askRow('Net worth', atlasCash(Math.floor(kernelGoalValue(s, 0, 'netWorth')))), alone ? null : askRow(foe, `${atlasCash(Math.floor(s.sides[1].cash))} in cash`)])], next: ['Where did my money go?', 'How do I get more money fast?', next[0]] };
+    case 'bag': { const rows = side.goods.flatMap((units, good) => (units >= 1 ? [askRow(atlasGoods(s, [[good, Math.floor(units)]]), `sells for ${atlasCash(atlasSum(kernelSale(s, 0, good, Math.floor(units))))} here`)] : [])); return { title: rows.length > 0 ? `You carry ${atlasMany(Math.floor(side.held), 'item')}.` : 'Your bag is empty.', blocks: rows.length > 0 ? [askFacts(rows)] : [askText('Every trip finds something to sell.')], next: ['Should I sell now?', 'Where do my goods sell best?', next[1]] }; }
+    case 'weather': case 'tomorrow': return askSayWeather(c, r.about === 'tomorrow');
+    case 'level': return {
+      title: `You are level ${side.level}, with ${Math.floor(side.xp)} of ${side.level * 100} points to the next.`,
+      blocks: [askFacts([askRow('Abilities', `strength ${side.stats[0]}, charisma ${side.stats[1]}, luck ${side.stats[2]}, intelligence ${side.stats[3]}`), askRow('Wins in a row', String(side.streak)), s.over || (side.who.talents.sure === 0 && side.who.talents.second === 0) ? null : askRow(side.who.ability, side.abilityLeft >= 1 ? `${side.abilityLeft} left today` : 'used up today'), alone ? null : askRow(foe, `level ${s.sides[1].level}`)]), askText('Winning a site brings 20 points for each step of difficulty. A level adds 1 to every ability and 2 points to every chance; some levels bring a mastery.')],
+      next: ['How do masteries work?', 'What do my odds depend on?', next[1]]
+    };
+    case 'save': if (s.over) return { title: 'The match is over. You can still keep it as a file.', blocks: [askText('A file keeps the match with its last day, and you can load it again at any time. The copy that this browser keeps is for a match you can still play on.'), askDo([ASK_MENU.save])], next }; return { title: 'It is saved in this browser as you play.', blocks: [askText('Close the page whenever you like. The main menu then shows "Resume match" and goes on where you stopped. This is the setting "Autosave & Resume", and it is on unless you switch it off.'), askText('To keep a match somewhere else, or to move it to another device, save it as a file and load that file there.'), askDo([ASK_MENU.save])], next: ['How do I start a new match?', next[1], next[0]] };
+    case 'undo': return { title: 'A move cannot be taken back.', blocks: [askText('The dice have fallen, and it stays that way for you and for the other side. You can look back at any earlier day, or load a file you saved before.'), askDo([...(scene.past.values.length > 1 ? [{ key: `day:${Math.max(1, s.day - 1)}`, title: `Look at day ${Math.max(1, s.day - 1)}` }] : []), ASK_MENU.save])], next: ['What just happened?', next[1], next[0]] };
+    case 'settings': return { title: 'In the menu, under Settings.', blocks: [askText('Sound, speed, text size, colours and the assistants can be changed at any time, and the match goes on. Only what the match counts, its length and the rival\'s strength stay fixed until the next match.'), askDo([ASK_MENU.settings])], next: ['Can I make the rival easier?', 'How do I save the match?', next[1]] };
+    case 'difficulty': return {
+      title: alone ? 'You play alone, so there is no rival to set.' : s.over ? 'You can choose another level for the next match.' : `${foe} plays at ${(scene.level ?? 'medium')[0].toUpperCase()}${(scene.level ?? 'medium').slice(1)}, and that is fixed until the match ends.`,
+      blocks: [askText(`For the next match choose Easy, Medium, Hard or Expert: Settings, Quick Setup, "Difficulty". It changes only how well the rival chooses, not its money or its dice.`), askDo([ASK_MENU.settings])],
+      next: [...(alone ? [] : [`Does ${foe} cheat?`]), 'How do I start a new match?', next[1], next[0]]
+    };
+    case 'new': return { title: s.over ? 'Press "New match" for another one.' : 'Leave this match, then start a new one in the main menu.', blocks: [askText(s.over ? 'It uses the same setup. The main menu lets you choose another character, rival, length or goal first.' : 'The game asks before it leaves, and this match stays saved until you start another one. In the main menu you choose your character and rival; what the match counts and how long it takes is in the settings.'), askDo(s.over ? [{ key: 'new-match', title: 'New match' }, ASK_MENU.main] : [ASK_MENU.leave])], next: ['How do I save the match?', 'Which character is best?', next[1]] };
+    case 'help': return { title: 'Help is in the menu, and you can ask me.', blocks: [askText('Help explains every part of the game and lists the keys. I can answer questions about the rules, about this match, and about what to do next.'), askDo([ASK_MENU.help])], next: ['What are the rules in short?', next[1], 'How do I win?'] };
+    default: { // season
+      const coming = turn === null ? null : (s.season + 1) % t.seasons.length;
+      return {
+        title: `${t.seasons[s.season]} until day ${turn === null ? last : turn - 1}.`,
+        blocks: [askText(turn === null ? 'This is the last season: sites you have won stay closed.' : `The season turns on day ${turn}, and every site you have won opens again.`), askFacts([askRow(`Odds in ${t.seasons[s.season].toLowerCase()}`, askOddsOf(t, t.seasonChance[s.season])), askRow('Trips', askFareOf(t.seasonFare[s.season])), coming === null ? null : askRow(`${t.seasons[coming]} comes next`, `${askOddsOf(t, t.seasonChance[coming])}; trips ${askFareOf(t.seasonFare[coming])}`)]), askText(`${atlasMany(open, 'site')} of ${t.sites.length} ${open === 1 ? 'is' : 'are'} open for you now.`)],
+        next: ['Which site is best?', 'Where should I go?', next[1]]
+      };
+    }
+  }
+}
+
+/** Equal at the end: what is compared then. */
+function askSayTie(c: AskTable): AskSaid {
+  const { s, alone, foe } = c, names = { money: 'cash minus loans', netWorth: 'net worth', regions: 'regions held', challenges: 'challenge points' }, order = [...new Set([s.rules.goal, ...s.rules.ties])];
+  if (alone) return { title: 'Nobody plays against you, so nothing can be equal.', blocks: [askText(askGoal(c))], next: ['How do I win?', 'What should I do now?'] };
+  return { title: `Then ${names[order[1] ?? order[0]]} decide${order[1] === 'netWorth' ? 's' : ''}.`, blocks: [askText(`The match compares ${atlasList(order.map(goal => names[goal]))}, in this order, until one side has more. If all of it is equal, you win, not ${foe}.`)], next: ['Am I winning?', 'What counts in this match?', 'What should I do now?'] };
+}
+
+/** Out of money: what happens, and when it is over. */
+function askSayBroke(c: AskTable): AskSaid {
+  const { s, alone } = c, side = s.sides[0], cash = Math.floor(side.cash);
+  return {
+    title: `You lose after ${BANKRUPTCY_STREAK_DAYS} nights in a row below ${atlasCash(BANKRUPTCY_THRESHOLD)}.`,
+    blocks: [
+      askText(`Until then you can go on: work brings ${atlasCash(V101_WORK_WAGE)} for an action, selling takes none, and a loan brings ${atlasCash(LOAN_AMOUNT)} at once for ${atlasCash(LOAN_AMOUNT * LOAN_INTEREST_RATE)} a night. Overnight, goods in your bag are sold for less than they are worth until you have ${atlasCash(BANKRUPTCY_THRESHOLD)} again.`),
+      askText(`You have ${atlasCash(cash)} now.${side.brokeNights > 0 ? ` That was too little for ${atlasMany(side.brokeNights, 'night')} so far.` : ''}${alone ? '' : ' The same rule holds for the other side.'}`)
+    ],
+    next: ['Should I take a loan?', 'How do I get more money fast?', 'What should I do now?']
+  };
+}
+
+/** The most today can cost when every attempt fails, and how likely that is. */
+function askSayWorst(c: AskTable): AskSaid {
+  const { s, scene, alone } = c, x = kernelCopy(s), spread: KernelSpread = { v: [0, 0] }, tries: Array<{ name: string; times: number; lost: number }> = [], start = s.sides[0].cash, next = ['What is the safest option?', 'Could I still win after two losses?', 'How much should I stake?'];
+  if (scene.wait !== '') return askWaiting(c);
+  let all = 1, lost = 0; // the same site again counts together
+  for (let n = 0; n < 12; n++) {
+    const move = atlasBest(x, atlasStakes(x, scene.stake).bet);
+    if (!move) break;
+    if (move.t !== 'challenge') { if (move.t === 'sell') { for (const sale of atlasSales(x)) kernelExpect(x, 0, sale, spread); } else kernelExpect(x, 0, move, spread); continue; }
+    const [chance] = atlasOdds(x, move);
+    if (chance >= 1) { kernelExpect(x, 0, move, spread); continue; }
+    const after = mindIf(x, move, false);
+    if (!after) break;
+    all *= 1 - chance; lost += move.stake; const name = s.rules.tables.sites[move.site].name, same = tries.find(row => row.name === name); if (same) { same.times++; same.lost += move.stake; } else tries.push({ name, times: 1, lost: move.stake });
+    Object.assign(x, after);
+  }
+  if (tries.length === 0) return { title: 'Nothing: no attempt I would recommend today puts money at risk.', blocks: [askText(`You have ${atlasCash(Math.floor(start))}. Money is only at risk when you stake it on a site${s.sides[0].loans.length > 0 ? ', and your loan charges interest every night' : ''}.`)], next };
+  const said = scene.foresee(x);
+  return {
+    title: `${atlasCash(lost)} at most, if everything I recommend today fails.`,
+    blocks: [{ kind: 'log', rows: tries.map(x => `${x.name}${x.times > 1 ? `, ${x.times} tries` : ''}: ${atlasPlus(-x.lost)}`) }, askText(`All of it fails about ${atlasPercent(Math.max(0.01, all))} of the time. You would have ${atlasCash(Math.floor(x.sides[0].cash))} left${alone || said.chance === null ? '' : `, and your win chance would ${askInstead(said.chance, scene.ahead.chance!)}`}.`)], next
+  };
+}
+
+/** Today's weather and what it changes, or tomorrow's. */
+function askSayWeather(c: AskTable, tomorrow: boolean): AskSaid {
+  const { s } = c, t = s.rules.tables, next = ['Which site is best?', 'What should I do now?', 'Which season is it?'], known = s.skies[0], name = (w: number): string => t.weathers[w] ?? 'Average weather';
+  const effect = (w: number): AtlasBlock => askFacts([askRow('Odds', askOddsOf(t, t.weatherChance[w])), askRow('Trips', askFareOf(t.weatherFare[w]))]);
+  if (tomorrow) {
+    if (known) return { title: `${name(known.weather)} tomorrow.`, blocks: [effect(known.weather), ...(s.skies.length > 1 ? [askText(`After that: ${atlasList(s.skies.slice(1).map((sky, i) => `${name(sky.weather).toLowerCase()} on day ${s.day + 2 + i}`))}.`)] : [])], next };
+    return { title: 'Nobody can know: it is drawn anew every morning.', blocks: [askText('Sunny, cloudy, rainy and stormy weather are equally likely, whatever it is today.'), askFacts([0, 1, 2, 3].map(w => askRow(name(w), `${askOddsOf(t, t.weatherChance[w])}; trips ${askFareOf(t.weatherFare[w])}`)))], next };
+  }
+  return { title: `${name(s.weather)} today.`, blocks: [effect(s.weather), askText(`Weather holds for one day and is the same for both sides. ${known ? `Tomorrow: ${name(known.weather).toLowerCase()}.` : 'Nobody knows tomorrow\'s.'}`)], next: ['What will the weather be tomorrow?', ...next.slice(0, 2)] };
+}
+
+// ---- How the game works ----------------------------------------------------------------------------------------------
+
+/** The parts a chance is made of, in the order in which they are explained. They add up to the chance before its limits. */
+export function askOddsParts(s: KernelState, site: number): ReadonlyArray<readonly [string, number]> {
+  const t = s.rules.tables, side = s.sides[0], at = t.sites[site], names = ['strength', 'charisma', 'luck', 'intelligence'], stat = kernelStat(side, at.stat), gear = side.mods.gearChance ? side.mods.gearChance[at.type] || 0 : 0;
+  const parts: Array<readonly [string, number]> = [
+    ['Everybody starts at', 0.5], [`Your ${names[at.stat] ?? 'abilities'} (${atlasTenths(stat).replace(/\.0$/, '')})`, stat * 0.05], [`Difficulty ${at.difficulty}`, -at.difficulty * 0.1], [`Your level (${side.level})`, side.level * 0.02], [side.who.name, side.who.talents.chance],
+    [t.weathers[s.weather] ?? 'Weather', t.weatherChance[s.weather][site]], [t.seasons[s.season], t.seasonChance[s.season][site]], ['An event', atlasSum(s.events.map(e => e.chance[site]))], ['Tired from extra actions', -side.tired], ['Sabotage', -side.mods.jitters], ['Equipment', gear]
+  ];
+  const rest = kernelChance(s, 0, site) - atlasSum(parts.map(([, n]) => n));
+  return [...parts.filter(([, n]) => Math.abs(n) >= 0.0005), ...(Math.abs(rest) >= 0.0005 ? [[s.rules.handicap || s.rules.contest ? 'Other rules and limits' : `The limit: never below 10% or above ${askShare(s.rules.ceiling)}`, rest] as const] : [])];
+}
+function askSayOdds(c: AskTable, r: AskRequest): AskSaid {
+  const { s } = c, t = s.rules.tables, site = askSite(c, r) ?? t.sitesIn[s.sides[0].region][0], parts = askOddsParts(s, site);
+  return {
+    title: 'Your ability, your level, the site, the weather and the season.',
+    blocks: [
+      askHead(`${t.sites[site].name}: ${atlasPercent(kernelChance(s, 0, site))}`), askFacts(parts.map(([label, n], i) => askRow(label, i === 0 ? askShare(n) : askPoints(n)))),
+      askText('Better odds: win sites to rise in level (every level adds 7 points), choose sites that suit your strongest ability, and wait for better weather or a better season. The weather changes every morning, and the odds with it; an event or being tired from extra actions can change them, too.')
+    ],
+    next: ['Which site is the easiest?', 'What does a level bring?', 'Is 60% good enough?']
+  };
+}
+
+/** Whether the character is a good choice: the same start with every character, worked out by the forecast. */
+function askSayCharacter(c: AskTable): AskSaid {
+  const { s, scene, alone, foe } = c, own = s.sides[0].who.name, other = s.sides[1].who.name, level = scene.level ?? 'medium', t = s.rules.tables, first = scene.past.first, start: [string, string] = [t.regions[first?.sides[0].region ?? 3] ?? 'QLD', t.regions[first?.sides[1].region ?? 1] ?? 'NSW'];
+  const rows = Object.keys(KERNEL_TALENTS).map(name => { const f = mindForecast(kernelNewMatch(name, other, s.rules, start), level); return { name, end: f.end[0], chance: alone ? null : f.chance }; }), rank = (x: typeof rows[number]): number => x.chance ?? x.end, sorted = [...rows].sort((a, b) => rank(b) - rank(a) || b.end - a.end);
+  const tell = (x: typeof rows[number]): string => `${x.chance === null ? '' : `${atlasChance(x.chance)} to win, `}likely finish ${atlasAbout(s, x.end)}`, place = sorted.findIndex(x => x.name === own);
+  return {
+    title: place === 0 ? `The ${own} is the strongest choice for a match like this.` : `The ${sorted[0].name} does best in a match like this. You play the ${own}.`,
+    blocks: [askFacts(sorted.map(x => askRow(x.name === own ? `${x.name} (you)` : x.name, tell(x)))), askText(`Worked out for a new match with these rules${alone ? '' : ` against ${foe}`}, played as well as the adviser would. A character stays the same for the whole match: you choose it in the main menu before the next one.`)],
+    next: ['How does my ability work?', 'Am I winning?', 'What should I do now?']
+  };
+}
+
+/** How a part of the game works, with this match's own numbers. */
+export function askExplain(c: AskTable, topic: string, r: AskRequest = ASK_NO_REQUEST): AskSaid {
+  const { s, scene, foe, alone } = c, self = r.who === null || r.who === s.sides[0].who.name, side = s.sides[self || r.who !== s.sides[1].who.name ? 0 : 1], who = self || r.who === s.sides[1].who.name ? side.who : kernelCharacter(r.who), t = s.rules.tables, next = ['What should I do now?', 'How do I win?', 'Am I winning?'], days = s.rules.totalDays - 1;
+  const say = (title: string, ...texts: string[]): AskSaid => ({ title, blocks: texts.map(askText), next }), facts = (about: string): AskSaid => askSayFacts(c, { ...ASK_NO_REQUEST, about });
+  const manual = (id: string): AskSaid => { const entry = MECHANICS_DIRECTORY_ENTRIES.find(e => e.id === id)!; return { ...say(`${entry.title}.`, entry.body), blocks: [askText(entry.body), askDo([ASK_MENU.help])] }; };
+  switch (topic) {
+    case 'game': return {
+      title: alone ? `Finish day ${days} with as much ${atlasGoalWords(s)} as you can.` : `Finish day ${days} with more ${atlasGoalWords(s)} than ${foe}.`,
+      blocks: [askFacts([
+        askRow('Every day', s.rules.limited ? `you have ${atlasMany(s.rules.actions[0], 'action')}, then the night comes` : 'you play as long as you like, then the night comes'), askRow('Sites', 'stake money on an attempt: a win pays a prize, a loss costs the stake'), askRow('Trips', 'cost a fare and an action, open new sites and find goods'),
+        askRow('Goods', 'sell for cash without an action'), askRow('Regions', s.rules.goal === 'regions' ? 'belong to the larger stake, and decide this match' : s.rules.contest ? 'pay whoever holds them' : 'belong to the larger stake, and do not count in this match')
+      ]), askText(`${c.old ? 'The page' : 'The Adviser'} shows a good next move at any time. Follow it for a few days, and you will know the game.`)],
+      next: ['What should I do now?', 'How does a site work?', 'What does a trip cost in general?']
+    };
+    case 'streak': return say('Wins in a row pay more.', `The fifth win in a row pays ${askShare(RULE_STREAK_PAY[5])} more, the seventh ${askShare(RULE_STREAK_PAY[7])}, the tenth ${askShare(RULE_STREAK_PAY[10])}. One loss ends the row. You have ${side.streak} now.`);
+    case 'mastery': return say('Winning the same site again pays more, and levels bring perks.', `The second win at a site adds ${askShare(RULE_MASTERY_PAY[2])}, the third ${askShare(RULE_MASTERY_PAY[3])}, the fourth ${askShare(RULE_MASTERY_PAY[4])}.`, `${who.name}: ${atlasList(who.masteries.map(([level, , name]) => `${name} at level ${level}`))}. You are level ${side.level}.`);
+    case 'level': return facts('level');
+    case 'season': return facts('season');
+    case 'weather': return facts('weather');
+    case 'win': return facts('goal');
+    case 'actions': { // what takes one, from this match's own table
+      const cost = s.rules.costs[0], one = (label: string, n: number): AtlasRow => askRow(label, n > 0 ? atlasMany(n, 'action') : 'no action'), left = Math.floor(kernelActionsLeft(s, 0));
+      return {
+        title: s.rules.limited ? `You have ${atlasMany(s.rules.actions[0], 'action')} a day. Selling and loans take none.` : 'This match has no limit on actions.',
+        blocks: [askFacts([one('Trying a site', cost.challenge), one('A trip', cost.travel), one('Buying one good', cost.buy), one('Making something', cost.craft), one('Working for wages', cost.work), one('Staking on a region', cost.stake), one('Selling', cost.sell), one('Loans', 0)]), askText(`${s.rules.limited ? 'Actions you do not use are lost overnight. ' : ''}${s.rules.limited && s.rules.extraAllowed ? `You can buy up to ${s.rules.extraMax} more a day, ${atlasCash(kernelExtraPrice(s, 0))} for the next one. ` : ''}${s.rules.limited && !s.over ? `You have ${left} left today.` : ''}`.trim())],
+        next: ['Is anything still worth doing today?', 'Should I buy one more action?', 'What should I do now?']
+      };
+    }
+    case 'loan': return { ...say(`${atlasCash(LOAN_AMOUNT)} now, ${askShare(LOAN_INTEREST_RATE)} every night.`, `Each loan costs ${atlasCash(Math.round(LOAN_AMOUNT * LOAN_INTEREST_RATE))} a night from your cash until you pay it back. You can have ${MAX_ACTIVE_LOANS} at a time, and what you owe is taken off your score. Borrowing and paying back take no action.`), next: ['Should I take a loan?', 'How much do I owe?', next[0]] };
+    case 'luck': return { ...say('Chance decides every attempt, and it is fair.', 'Every attempt is rolled at the odds you see, for both sides alike. The dice of a match are fixed when it starts, so nobody can bend them later, and the same match played the same way ends the same way.', 'Weather, market trends and finds are drawn, too. A win pays more the lower the odds are, so a hard site is not a bad site.'), next: ['Was I unlucky?', alone ? 'How do I win?' : `Does ${foe} cheat?`, next[0]] };
+    case 'ability': return {
+      ...say(`${who.name}: ${who.ability}.`, `${[who.talents.sure > 0 ? `Once a day a site of difficulty ${who.talents.sure} or less is a sure win.` : '', who.talents.second > 0 ? `After a loss you may try the same site again at once, with ${Math.round(who.talents.second * 100)} points better odds.` : '', who.talents.chance > 0 ? `Every chance is ${Math.round(who.talents.chance * 100)} points better.` : '', who.talents.prize > 1 ? `Wins pay ${askShare(who.talents.prize - 1)} more.` : '', who.talents.sale > 1 ? `Goods sell for ${askShare(who.talents.sale - 1)} more.` : '', who.talents.fare < 1 ? `Trips cost ${askShare(1 - who.talents.fare)} less.` : '', who.talents.find > 0 ? `Trips find ${askShare(who.talents.find)} more.` : '', who.talents.xp > 1 ? `You learn ${askShare(who.talents.xp - 1)} faster.` : ''].filter(x => x !== '').join(' ')}`, who.talents.sure > 0 || who.talents.second > 0 ? `${s.over || !self ? '' : side.abilityLeft >= 1 ? `${atlasMany(side.abilityLeft, 'use')} left today. ` : 'Used up for today. '}It comes back every morning.` : 'That works all the time: there is nothing to switch on.'),
+      next: [!self ? 'How does my ability work?' : who.talents.sure > 0 ? 'Where should I use my sure win?' : 'What do my odds depend on?', 'Is my character a good choice?', next[0]]
+    };
+    case 'character': return askSayCharacter(c);
+    case 'networth': return { title: 'Everything you own, minus what you owe.', blocks: [askText('Cash, goods at today\'s market price, investments and equipment, minus loans.'), askFacts([askRow('You', atlasCash(Math.floor(kernelGoalValue(s, 0, 'netWorth')))), alone ? null : askRow(foe, atlasCash(Math.floor(kernelGoalValue(s, 1, 'netWorth'))))]), askText(s.rules.goal === 'netWorth' ? 'It decides this match.' : `This match counts ${atlasGoalWords(s)}, so net worth only matters when both sides are equal.`)], next: ['How much money do I have?', 'What counts in this match?', next[0]] };
+    case 'regions': return { ...say(s.rules.goal === 'regions' ? 'This match counts regions.' : `Regions do not decide this match: it counts ${atlasGoalWords(s)}.`, `The larger stake holds a region, ${atlasCash(REGION_MIN_CONTROL_STAKE)} at least. You stake where you stand, for one action.${alone ? '' : ` ${foe} takes it back by staking more.`}`, ...(s.rules.goal === 'regions' ? [] : ['Before a match starts you can choose what it counts: Settings, "How to win".'])), next: ['Which region should I take next?', 'Which regions do I own?', next[0]] };
+    case 'stake': return { title: 'The money you risk on one attempt.', blocks: [askText('If you win, you keep the stake and the prize comes on top. If you lose, the stake is gone, and nothing else.'), askText(`You choose it before the attempt, from ${atlasCash(MINIMUM_WAGER)} up to ${atlasCash(Math.max(...t.sites.map((_, k) => kernelStakeLimit(s, 0, k))))}. A stake on a region is something else: it stays there and holds the region.`)], next: ['How much should I stake?', 'What happens if I lose?', next[0]] };
+    case 'odds': return askSayOdds(c, r);
+    case 'travel': return { ...say('A trip costs money and an action, and finds something to sell.', `A region next door costs ${atlasCash(RULE_FARE_NEAR)}, one farther away ${atlasCash(RULE_FARE_FAR)}, Tasmania ${atlasCash(RULE_FARE_TASMANIA)}, before weather, season and your own discounts. The map shows today's price of every trip.`), next: ['Which trip is the cheapest?', 'Where should I go?', next[0]] };
+    case 'prices': return { ...say('Prices change every night.', 'Every third day a new trend is drawn: steady, rising, falling or jumping. Prices stay between 40% and 200% of the usual one and drift back towards it.', 'Most regions pay 10% to 20% more for certain goods. Selling several of one good at once lowers its price for a while. Selling uses no action.'), next: ['What sells well in another region?', 'Are prices high now?', 'Should I sell now?'] };
+    case 'craft': return { ...say('Buy the parts, then make it.', `Every part takes one action to buy, and making it takes one more. It succeeds ${askShare(Math.min(1, who.craftChance))} of the time, and what you make can be sold like other goods.`, 'The Workshop is in the tab of the region where you stand, under "More you can do here".'), next: ['What is worth making?', 'What can I make out of what I carry?', next[0]] };
+    case 'chance': return s.over ? { ...say('It shows how likely you are to win, and now it is decided.', `During a match the game works out how both sides are likely to go on to the last day, and how far luck can push the result. ${askStanding(c)}`), next } : alone ? { ...say('You play alone, so there is no win chance: only your likely finish.', askStanding(c)), next } : { ...say(`${atlasChance(scene.ahead.chance ?? 0.5)} is your chance to win this match. The rest is ${foe}'s.`, `The game works out how both sides are likely to go on from here to the last day, from what everybody can see, and how far luck can push the result. ${askStanding(c)}`, 'It is an estimate. Of ten matches with a chance of 70%, about seven are won.'), next: ['Am I winning?', 'Why did my win chance change?', next[0]] };
+    case 'chart': return { ...say(alone ? 'What you had after every day, and where it is heading.' : `Your lead over ${foe} after every day, and where it is heading.`, `${alone ? '' : 'The line in the middle is level: above it you are ahead, below it behind. '}Up to today the line is what happened. After today the shaded band shows where 8 of 10 forecasts land, and the line inside it the likely one.`, 'It is in the Plan tab. Point at a day, or tap it, to read what happened then.'), next: ['Why did the line go down?', 'Am I winning?', next[0]] };
+    case 'map': return {
+      title: 'The buttons above the map choose what its colours mean.',
+      blocks: [askFacts([
+        askRow('Who holds it', `gold is yours${alone ? '' : `, striped magenta is ${foe}'s`}, sand is nobody's`), askRow('Best value', 'the darker a region, the more its best open site is worth on average'), alone || s.over ? null : askRow(foe, 'striped regions are where it is likely to go next; the arrows show the same with a percentage'),
+        askRow('Gold diamond', 'you'), alone ? null : askRow('Magenta circle', foe), askRow('Small signs', `a dark ring is an open site, a gold tick one you have won${s.rules.contest?.shared ? ', a magenta cross one the rival has won' : ''}`), askRow('White tags', 'your odds at the open sites of the region you selected')
+      ])], next: ['Where should I go?', 'Which site is best?', next[0]]
+    };
+    case 'sites': return { ...say('A site is a wager on yourself.', 'You stake money. A win pays a prize on top of it, which is larger the lower the odds are; a loss costs the stake. A site you have won opens again when the season turns.', 'Odds grow with your level and the ability that fits, and change with weather and season.'), next: ['Which site is best?', 'What do my odds depend on?', next[0]] };
+    case 'fog': return say('With fog of war on, assistants only use what you could have seen.', 'It hides nothing on the play screen. It is a setting, and off unless you switch it on.');
+    case 'guardian': return say('Guardian warns before a serious mistake.', 'It checks moves that the Co-Pilot or an automation wants to make, and your own when you ask for that. It never plays by itself. You choose in the settings how strict it is.');
+    case 'copilot': return askSayHandover(c, { ...ASK_NO_REQUEST, about: 'on' });
+    case 'equipment': return say('Equipment helps your moves for the rest of the match.', 'It is an optional rule. When it is on, the shop is in the menu. Each piece has its price and says what it changes.');
+    case 'sabotage': return say('Sabotage hurts the other side for a few days.', 'It is an optional rule. When it is on, it is in the menu, and the rival may use it too.');
+    case 'team': return { ...say(alone ? 'You play this match alone.' : `It is you against ${foe}: there is no team in this match.`, 'The Co-Pilot can play some of your moves for you, within limits you set.'), next: ['Play for me', ...next.slice(0, 2)] };
+    case 'investments': return manual('infrastructure');
+    case 'contracts': return manual('contracts');
+    case 'diplomacy': return manual('rivals');
+    case 'projects': return { ...manual('infrastructure'), title: `Projects need capital: you have ${atlasCash(Math.floor(side.cash))}.` };
+    default: return askSayUnknown(c, ASK_NO_REQUEST);
+  }
+}
+
+// ---- Small talk, and what is not understood --------------------------------------------------------------------------
+
+export function askSayChat(c: AskTable, r: AskRequest): AskSaid {
+  if (r.about === 'else') return { title: 'I only know this match.', blocks: [askText('I am a part of the game: I know its rules, everything that has happened here, and what is likely to come. For anything else you need somebody else.')], next: ['What should I do now?', 'Am I winning?', 'What are the rules in short?'] };
+  const thanks = / (thanks?|thank|thx|ty|cheers|great|good|nice|cool|awesome|brilliant|perfect|well done|love|helpful) /.test(` ${r.words} `) && !/ (who|what|are you) /.test(` ${r.words} `), next = c.s.over ? ['Where did my money go?'] : ['What should I do now?', 'Am I winning?', 'What are the rules in short?'];
+  return { title: thanks ? 'You are welcome.' : 'Hello! I am the adviser of this match.', blocks: [askText(`${thanks ? '' : 'I am a part of the game, not a person: I know its rules, everything that has happened in this match, and what is likely to come. '}${askStanding(c)}`)], next };
+}
+
+/** The question that stands for a topic, with the names of the question before: "Should I go to Victoria?" */
+export function askStandsFor(c: AskTable, topic: string, r: AskRequest): string | null {
+  const card = ASK_CARDS.find(([id]) => id === topic), { tables: t } = c.s.rules;
+  if (!card || c.alone && (topic.startsWith('rival/') || ['standing/need', 'region/stop', 'facts/tie'].includes(topic))) return null;
+  const named: Readonly<Record<string, string | null>> = {
+    region: r.region === null ? null : atlasRegionName(c.s, r.region), site: r.site === null ? null : t.sites[r.site].name, good: r.good === null ? null : t.goods[r.good], place: r.site !== null ? t.sites[r.site].name : r.region !== null ? atlasRegionName(c.s, r.region) : null,
+    money: typeof r.amount === 'number' ? atlasCash(r.amount) : null, percent: r.percent === null ? null : `${r.percent}%`
+  };
+  return card[1].replace(/\{(\w+)\|([^}]*)\}/g, (_, what: string, other: string) => named[what] ?? other).replace('{rival}', c.foe);
+}
+
+/** Nothing certain: the closest topics as questions to press. */
+export function askSayUnknown(c: AskTable, r: AskRequest): AskSaid {
+  const guesses = (r.maybe ?? []).map(topic => askStandsFor(c, topic, r)).filter((text): text is string => text !== null);
+  const search: AtlasBlock[] = r.words === '' ? [] : [{ kind: 'moves', rows: [{ key: `find:${r.words}`, title: 'Search settings and screens', style: 'plain' }] }];
+  return { title: guesses.length > 0 ? 'I am not sure what you mean. Is it one of these?' : 'I am not sure what you mean.', blocks: [askText(guesses.length > 0 ? 'Press the question that fits, or ask it in other words.' : 'I know the rules, everything that has happened in this match, and what is likely to come. Try one of the questions below.'), ...search], next: [...new Set([...guesses, 'What should I do now?', 'Am I winning?', ...(c.alone ? ['How do I win?'] : [`What will ${c.foe} do next?`])])].slice(0, 3) };
+}

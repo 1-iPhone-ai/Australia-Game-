@@ -17,6 +17,7 @@ import { v114IndexFor, v114IsPagePhrase, v114SynonymTargets } from './whats-in-t
 import { v115IndexFor, v115SynonymTargets } from './docked-panel';
 import { V116_UI } from './one-look';
 import { v116SynonymTargets } from './switch-over';
+import { askPrepare } from '../ask/ask-reader';
 // </imports>
 // ============================================================================
 // SECTION 20BM: V11.0 FIND ANYTHING — ONE SEARCH BOX OVER ACTIONS, SCREENS, SETTINGS, SHORTCUTS AND LAB CARDS
@@ -1260,6 +1261,7 @@ export function V110FindAnythingView(p: V110FindViewProps): React.ReactElement {
             onChange={e => p.onQuery(e.target.value)}
             className={`${p.theme.input} w-full ${V116_UI.field} ${V116_UI.focus}` /* V11.0 (SECTION 20BT): the shared look */}
             data-testid="v110-find-input"
+            onFocus={askPrepare}
           />
         </div>
         <div role="status" aria-live="polite" className="sr-only" data-testid="v110-find-status">{p.status}</div>

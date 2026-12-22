@@ -1,7 +1,8 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { type KernelTables } from '../../kernel/tables';
+import { type KernelState } from '../../kernel/state';
 import { kernelRegionName } from '../../kernel/play';
-import { askEveryday } from './ask-dictionary';
+import { askEveryday, askUsual } from './ask-dictionary';
 // </imports>
 // ============================================================================
 // ASK: WHAT SOMEBODY TYPED, AS WORDS THE GAME KNOWS
@@ -58,20 +59,26 @@ export type AskMeaning = keyof typeof ASK_LEXICON;
 
 /** How people type in a hurry. */
 const ASK_SHORTHAND: Readonly<Record<string, string>> = Object.fromEntries((
-  'wat=what|wut=what|wht=what|waht=what|whta=what|whats=what is|wats=what is|whos=who is|wheres=where is|hows=how is|whens=when is|thats=that is|its=it is|theres=there is|lets=let us|im=i am|ive=i have|id=i would|ill=i will|youre=you are|'
+  'teh=the|hte=the|th=the|adn=and|taht=that|yuo=you|fo=of|ot=to|si=is|ti=it|wehn=when|wich=which|wat=what|wut=what|wht=what|waht=what|whta=what|whats=what is|wats=what is|whos=who is|wheres=where is|hows=how is|whens=when is|thats=that is|its=it is|theres=there is|lets=let us|im=i am|ive=i have|id=i would|ill=i will|youre=you are|'
   + 'shud=should|shuld=should|shoud=should|sould=should|shld=should|cud=could|wud=would|wld=would|dont=do not|doesnt=does not|didnt=did not|cant=can not|cannot=can not|wont=will not|isnt=is not|arent=are not|havent=have not|'
   + 'u=you|ur=your|r=are|y=why|n=and|w=with|pls=please|plz=please|gimme=give me|gonna=going to|wanna=want to|gotta=have to|lemme=let me|dunno=do not know|idk=i do not know|cuz=because|coz=because|bc=because|cos=because|rn=now|atm=now|asap=now|'
-  + 'tmrw=tomorrow|tmr=tomorrow|tho=though|thru=through|bout=about|em=them|ppl=people|opp=opponent|opps=opponent|moneys=money|monies=money|ok=okay|k=okay|yep=yes|yeah=yes|yup=yes|nah=no|nope=no|info=about|strat=strategy|strats=strategies|chal=challenge|inv=inventory'
+  + 'youd=you would|youll=you will|youve=you have|weve=we have|theyre=they are|theyve=they have|theyll=they will|hes=he is|shes=she is|wasnt=was not|werent=were not|hasnt=has not|hadnt=had not|wouldnt=would not|couldnt=could not|shouldnt=should not|aint=is not|itll=it will|thatll=that will|whatll=what will|wholl=who will|whatcha=what are you|outta=out of|lotta=lot of|kinda=kind of|sorta=sort of|wen=when|wot=what|wots=what is|woz=was|hav=have|hv=have|abt=about|b4=before|yday=yesterday|def=definitely|defo=definitely|prob=probably|probs=probably|diff=different|calc=calculate|rec=recommend|cpu=computer|gday=hello|thx=thanks|ty=thanks|cheers=thanks|'
+  // Words that are spelled right and mostly mean something else here.
+  + 'loose=lose|looses=loses|loosing=losing|looser=loser|steak=stake|steaks=stakes|cite=site|cites=sites|prise=prize|prises=prizes|dosh=money|quid=dollars|skint=broke|righto=right|'
+  + 'tmrw=tomorrow|tmr=tomorrow|tho=though|thru=through|bout=about|em=them|ppl=people|opp=opponent|opps=opponent|moneys=money|monies=money|ok=okay|k=okay|yep=yes|yeah=yes|yup=yes|nah=no|nope=no|info=about|strat=strategy|strats=strategies|chal=challenge|inv=inventory|croc=crocodile|crocs=crocodile|roo=kangaroos|roos=kangaroos'
 ).split('|').map(pair => pair.split('=') as [string, string]));
 
 /** The words a word may come from: "playing" from "play", "making" from "make", "bigger" from "big". */
-function askRoots(word: string): string[] {
+export function askRoots(word: string): string[] {
   const roots = [word];
   for (const end of ['s', 'es', 'd', 'ed', 'ing', 'r', 'er', 'st', 'est', 'ly', 'y']) {
     if (!word.endsWith(end) || word.length - end.length < 2) continue;
-    const root = word.slice(0, -end.length); roots.push(root, `${root}e`);
+    const root = word.slice(0, -end.length); roots.push(`${root}e`);
+    // A short word doubles its last letter: "better" comes from "bet", "beter" is a slip.
+    if (!/^(ed|ing|er|est|y)$/.test(end) || !/^[^aeiou]*[aeiou][^aeiouwxy]$/.test(root)) roots.push(root);
     if (root.endsWith('i')) roots.push(`${root.slice(0, -1)}y`);
     if (root.length > 3 && root[root.length - 1] === root[root.length - 2]) roots.push(root.slice(0, -1));
+    if (end === 's' && root.length > 5) roots.push(...askRoots(root).slice(1)); // "settings"
   }
   return roots;
 }
@@ -86,6 +93,10 @@ const ASK_PLACES: Readonly<Record<string, readonly string[]>> = {
 /** Words in the names of sites that say nothing about which site is meant. */
 const ASK_GOODS_FILLER = new Set('government research energy natural deep sea light heavy high kit data box cell suit gear polar climate extreme solar power wind license chart package set art fish core ice transport unspoiled minerals designer thermal survival southern ocean island tourist patrol navigation reserves bio tech marine rare red heat'.split(' '));
 const ASK_SITE_FILLER = new Set('visit explore tour spot make a the in at with over of to national park great'.split(' '));
+/** Words in the names of sites that mostly mean something else: "the market", "prices fall". They need a second word of the name beside them. */
+const ASK_SITE_WEAK = new Set('market fall hot air central rock nature war white reserve house road spotting'.split(' '));
+/** Short names for what is seen there. */
+const ASK_SITE_SHORT: Readonly<Record<string, string>> = { devil: 'devils' };
 
 export interface AskNames {
   readonly regions: readonly (readonly [readonly string[], number])[];
@@ -94,14 +105,19 @@ export interface AskNames {
   readonly sites: readonly { readonly site: number; readonly region: number; readonly words: readonly string[]; readonly telling: readonly string[] }[];
   readonly rival: readonly string[];
   readonly known: ReadonlySet<string>;
+  /** The region where the player stands: "the museum" is the one there. */
+  readonly here: number;
+  /** The player's own character: any other name may be the rival's. */
+  readonly own: string;
 }
+export const ASK_WHO: Readonly<Record<string, string>> = { tourist: 'Tourist', tourists: 'Tourist', businessman: 'Businessman', businessmen: 'Businessman', explorer: 'Explorer', explorers: 'Explorer', scientist: 'Scientist', scientists: 'Scientist' };
 
 const askPlainWords = (text: string): string[] => text.toLowerCase().replace(/[^a-z0-9$%.,' -]/g, ' ').split(/[\s-]+/).map(word => word.replace(/[.,']+$|^[.,']+/g, '')).filter(word => word !== '');
 /** The end of a word that only makes it plural. */
 const askStem = (word: string): string => (word.length > 3 && word.endsWith('s') && !word.endsWith('ss') ? word.slice(0, -1) : word);
 
 /** All names of one match, prepared once. */
-export function askNames(t: KernelTables, rival: string): AskNames {
+export function askNames(t: KernelTables, rival: string, here = -1, own = ''): AskNames {
   const byLength = <T extends readonly [readonly string[], number]>(list: T[]): T[] => list.sort((a, b) => b[0].length - a[0].length);
   const regions = byLength(t.regions.flatMap((id, i) => [...new Set([kernelRegionName(t, i).toLowerCase(), id.toLowerCase(), ...(ASK_PLACES[id] ?? [])])].map(name => [askPlainWords(name), i] as const)));
   // A good also goes by the one word that tells it from all others: "sugar", "pearls", "leather".
@@ -109,8 +125,11 @@ export function askNames(t: KernelTables, rival: string): AskNames {
   const goods = byLength(full.flatMap((words, i) => [words, ...alone[i]!.map(word => [word])].map(name => [name, i] as const))), places = new Set(regions.filter(([words]) => words.length === 1).map(([words]) => words[0]!));
   const sites = t.sites.map((site, i) => { const words = askPlainWords(site.name); return { site: i, region: site.region, words, telling: words.filter(word => !ASK_SITE_FILLER.has(word) && !places.has(word)).map(askStem) }; });
   const known = new Set<string>([...Object.values(ASK_LEXICON).flatMap(row => row.split(' ')), ...regions.flatMap(([words]) => words), ...goods.flatMap(([words]) => words), ...sites.flatMap(site => site.words)]);
-  return { regions, goods, sites, rival: askPlainWords(rival), known };
+  return { regions, goods, sites, rival: askPlainWords(rival), known, here, own };
 }
+
+/** The names of the match on the screen. */
+export const askNamesIn = (s: KernelState, rival: string): AskNames => askNames(s.rules.tables, rival, s.sides[0].region, s.sides[0].who.name);
 
 const ASK_KEYBOARD = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
 /** What it costs to read one letter for another: keys side by side and vowels are easily mixed up, others are not. */
@@ -149,7 +168,7 @@ const askClose = (typed: string, word: string): boolean => {
 function askMend(word: string, known: ReadonlySet<string>): string {
   if (askSound(word, known)) return word;
   let best = word, least = askSlips(word) + 0.25;
-  for (const list of [known, askEveryday]) for (const other of list) {
+  for (const list of [known, askUsual]) for (const other of list) {
     if (other.length < 4 && word.length > 4) continue;
     const d = askDistance(word, other, least) + (word[0] === other[0] ? 0 : 0.75);
     if (d < least) { least = d; best = other; }
@@ -157,12 +176,45 @@ function askMend(word: string, known: ReadonlySet<string>): string {
   return best;
 }
 
-const ASK_NUMBERS: Readonly<Record<string, number>> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, fifteen: 15, twenty: 20, hundred: 100, thousand: 1000, couple: 2, few: 3 };
-const askNumber = (word: string | undefined): number | null => {
-  if (word === undefined) return null;
-  const typed = /^\$?(\d[\d,]*(?:\.\d+)?)(k)?$/.exec(word);
-  return typed ? Number(typed[1]!.replace(/,/g, '')) * (typed[2] ? 1000 : 1) : ASK_NUMBERS[word] ?? null;
-};
+const ASK_NUMBERS: Readonly<Record<string, number>> = Object.fromEntries([
+  ...'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ').map((word, n) => [word, n] as const),
+  ...'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ').map((word, n) => [word, 20 + 10 * n] as const), ['couple', 2], ['few', 3]
+]);
+const ASK_SCALES: Readonly<Record<string, number>> = { hundred: 100, thousand: 1000, grand: 1000, k: 1000 };
+
+/** What a number in a question counts. */
+export type AskNumberKind = 'money' | 'percent' | 'days' | 'day' | 'count';
+interface AskNumber { readonly value: number; readonly kind: AskNumberKind; /** Words it takes up, a following "dollars" or "days" included. */ readonly length: number }
+
+/** The number that begins at this word: "$1,450", "2k", "37%", "three hundred bucks", "5 days", "day ten". */
+function askNumberAt(words: readonly string[], at: number): AskNumber | null {
+  const typed = /^(\$)?(\d[\d,]*(?:\.\d+)?)(k)?(\$|%)?$/.exec(words[at]!), day = (word: string | undefined): boolean => /^(day|days|turn|turns|round|rounds|night|nights|evening|evenings|morning|mornings)$/.test(word ?? '');
+  let value = 0, length = 0;
+  if (typed) { value = Number(typed[2]!.replace(/,/g, '')) * (typed[3] ? 1000 : 1); length = 1; if (!typed[3] && ASK_SCALES[words[at + 1] ?? ''] !== undefined) { value *= ASK_SCALES[words[at + 1]!]!; length = 2; } }
+  else {
+    let part = ASK_NUMBERS[words[at]!] ?? (words[at] === 'a' && ASK_SCALES[words[at + 1] ?? ''] !== undefined ? 1 : -1), sum = 0;
+    if (part < 0) return null;
+    for (length = 1; at + length < words.length; length++) {
+      const word = words[at + length]!, scale = ASK_SCALES[word], more = ASK_NUMBERS[word];
+      if (scale === 100 && part > 0 && part < 100) part *= 100;
+      else if (scale === 1000 && part > 0) { sum += part * 1000; part = 0; }
+      else if (more !== undefined && more > 0 && (more < 10 ? part % 10 === 0 && part >= 20 : part >= 100 && part % 100 === 0)) part += more;
+      else if (word === 'and' && part >= 100 && (ASK_NUMBERS[words[at + length + 1] ?? ''] ?? 0) > 0) continue;
+      else break;
+    }
+    value = sum + part;
+  }
+  if (words[at + length] === 'of' && (words[at] === 'couple' || words[at] === 'few')) length++;
+  const next = words[at + length], money = typed?.[1] !== undefined || typed?.[4] === '$';
+  if (typed?.[4] === '%' || next === 'percent' || next === '%') return { value, kind: 'percent', length: length + (typed?.[4] === '%' ? 0 : 1) };
+  if (next === 'per' && words[at + length + 1] === 'cent') return { value, kind: 'percent', length: length + 2 };
+  if (/^(dollar|dollars|bucks|cash)$/.test(next ?? '')) return { value, kind: 'money', length: length + 1 };
+  if (!money && day(next) && value <= 60) return { value: Math.round(value), kind: 'days', length: length + 1 };
+  if (!money && /^weeks?$/.test(next ?? '') && value <= 4) return { value: Math.round(value * 7), kind: 'days', length: length + 1 };
+  if (!money && at > 0 && /^(day|turn|round)$/.test(words[at - 1]!) && value <= 60) return { value: Math.round(value), kind: 'day', length };
+  // "Which one", "a few": a word, not a number.
+  return length === 1 && /^(one|couple|few)$/.test(words[at]!) ? null : { value, kind: money || value >= 50 ? 'money' : 'count', length };
+}
 
 export interface AskText {
   /** The question with its spelling mended, a space at both ends. */
@@ -173,53 +225,85 @@ export interface AskText {
   readonly goods: readonly number[];
   readonly sites: readonly number[];
   readonly amount: number | 'all' | 'half' | null;
+  /** Every sum of money in it, in order. */
+  readonly amounts: readonly number[];
   /** How far ahead: a number of days, 99 = to the end of the match. */
   readonly days: number | null;
+  /** "On day 10". */
+  readonly day: number | null;
+  readonly percent: number | null;
+  /** Any other number: "the next two". */
+  readonly count: number | null;
   /** The other side is meant. */
   readonly rival: boolean;
+  /** The characters somebody names, as the game writes them. */
+  readonly who: readonly string[];
+  /** Sentence by sentence, the way the examples are written down: names and numbers as "@region", "@money", "@days". */
+  readonly frames: readonly { readonly words: readonly string[]; readonly asks: boolean }[];
+  /** The same with the rival's name read as "the rival", or null when nobody names it. */
+  readonly its: AskText['frames'] | null;
 }
 
 /** Reads a question. */
 export function askRead(question: string, names: AskNames): AskText {
-  const loud = /\bACT\b/.test(question), typed = askPlainWords(question.replace(/n[’']t\b/gi, ' not').replace(/\b(what|who|where|how|when|that|it|there|here|he|she)[’']s\b/gi, '$1 is').replace(/[’']/g, '')).flatMap(word => (ASK_SHORTHAND[word] ?? word).split(' '));
-  const sound = typed.map(word => askSound(word, names.known)), taken = typed.map(() => false), regions: number[] = [], goods: number[] = [], sites: number[] = [];
+  const loud = /\bACT\b/.test(question), parts = question.split(/(?<=[.!?;])\s+|\n+/).filter(part => /[a-z0-9]/i.test(part)), from: number[] = [];
+  const typed = parts.flatMap((part, i) => {
+    const plain = askPlainWords(part.replace(/\b(co|auto)[- ]pilot/gi, '$1pilot').replace(/n[’']t\b/gi, ' not').replace(/\b(what|who|where|how|when|that|it|there|here|he|she)[’']s\b/gi, '$1 is').replace(/[’']/g, '')).flatMap(word => (ASK_SHORTHAND[word] ?? word).split(' '));
+    plain.forEach(() => from.push(i)); return plain;
+  });
+  const sound = typed.map(word => askSound(word, names.known)), taken = typed.map(() => false), stands: string[] = typed.map(() => ''), regions: number[] = [], goods: number[] = [], sites: number[] = [];
   const same = (at: number, word: string): boolean => askAlike(typed[at]!, word) || (!sound[at] && askClose(typed[at]!, word));
   // A name of several words may have a slip in one of them even where that makes another word: "New South Whales".
-  const claim = (words: readonly string[], fits: (at: number) => boolean = () => true): number => {
+  const claim = (words: readonly string[], as: string, fits: (at: number) => boolean = () => true): number => {
     for (let at = 0; at + words.length <= typed.length; at++) {
       const off = words.filter((word, i) => taken[at + i] || !same(at + i, word)).length, near = off === 1 && words.length > 2 && words.every((word, i) => !taken[at + i] && (same(at + i, word) || askClose(typed[at + i]!, word)));
-      if ((off === 0 || near) && fits(at)) { words.forEach((word, i) => { taken[at + i] = true; typed[at + i] = word; }); return at; }
+      if ((off === 0 || near) && fits(at)) { words.forEach((word, i) => { taken[at + i] = true; typed[at + i] = word; stands[at + i] = i === 0 ? as : '-'; }); return at; }
     }
     return -1;
   };
   const named = (list: AskNames['regions']): void => {
     for (const [words, region] of list) {
-      const at = claim(words, i => words[0] !== 'act' || loud || (i > 0 && ['in', 'to', 'the', 'take', 'hold', 'at', 'for', 'about', 'from'].includes(typed[i - 1]!)));
+      const at = claim(words, '@region', i => words[0] !== 'act' || loud || (i > 0 && ['in', 'to', 'the', 'take', 'hold', 'at', 'for', 'about', 'from'].includes(typed[i - 1]!)));
       if (at >= 0 && !regions.includes(region)) regions.push(region);
     }
   };
   named(names.regions.filter(([words]) => words.length > 1));
+  // A good by its whole name of two words first: "Diving Gear" is no dive with the sharks.
+  for (const [words, good] of names.goods) if (words.length > 1 && claim(words, '@good') >= 0 && !goods.includes(good)) goods.push(good);
   // Sites before cities and goods: "Melbourne Museum" is no region, and "wine tour" is nothing to sell.
   const cities = names.regions.filter(([words]) => words.length === 1).map(([words]) => words[0]!), city = typed.map((word, at) => !taken[at] && cities.some(name => word === name || (!sound[at] && askClose(word, name)))); // "tasmannia" is Tasmania, not the Tasmanian devils
-  const has = (word: string): boolean => typed.some((_, at) => !taken[at] && !city[at] && same(at, word));
-  const found = names.sites.map(site => ({ site, hits: site.telling.filter(has), all: site.words.filter(has).length })).filter(({ site, hits, all }) => hits.length > 0
-    && (hits.length >= 2 || hits.length === site.telling.length || names.sites.every(other => other === site || !other.telling.includes(hits[0]!)))
-    && (all >= 2 || !names.goods.some(([words]) => words.some(word => askStem(word) === hits[0]))));
-  const most = Math.max(0, ...found.map(x => x.hits.length * 10 + x.all));
-  for (const { site, hits, all } of found) if (hits.length * 10 + all === most) { sites.push(site.site); for (const word of site.words) { const at = typed.findIndex((_, i) => !taken[i] && !ASK_SITE_FILLER.has(word) && same(i, word)); if (at >= 0) { taken[at] = true; typed[at] = word; } } }
+  const typedAs = typed.map(word => ASK_SITE_SHORT[word] ?? word), roots = typedAs.map(askRoots);
+  const isIt = (at: number, word: string): boolean => same(at, word) || askAlike(typedAs[at]!, word) || roots[at]!.includes(askStem(word)) || askRoots(word).includes(typedAs[at]!); // "surfing", "ballooning", "crocs"
+  const has = (word: string): boolean => typed.some((_, at) => !taken[at] && !city[at] && isIt(at, word));
+  // One site after the other, the one with most of its words first: "the Blue Mountains or the Opera House". A word that several sites share means the one where the player stands.
+  for (let n = 0; n < 3; n++) {
+    const found = names.sites.filter(site => !sites.includes(site.site)).map(site => ({ site, hits: site.telling.filter(has), all: site.words.filter(has).length, place: site.words.some(word => cities.includes(word) && typed.some((other, at) => !taken[at] && other === word)) ? 1 : 0 }))
+      .filter(({ hits, all, place }) => hits.length + place >= 2 || (hits.length === 1 && !ASK_SITE_WEAK.has(hits[0]!) && (all >= 2 || !names.goods.some(([words]) => words.some(word => askStem(word) === hits[0])))));
+    const most = Math.max(0, ...found.map(x => x.hits.length * 10 + x.place * 10 + x.all)), top = found.filter(x => x.hits.length * 10 + x.place * 10 + x.all === most), best = top.find(x => x.site.region === names.here) ?? top[0];
+    if (!best) break;
+    sites.push(best.site.site);
+    let first = true;
+    for (const word of best.site.words) { const at = typed.findIndex((_, i) => !taken[i] && !ASK_SITE_FILLER.has(word) && isIt(i, word)); if (at >= 0) { taken[at] = true; typed[at] = word; stands[at] = first ? '@site' : '-'; first = false; } }
+  }
   named(names.regions.filter(([words]) => words.length === 1));
-  for (const [words, good] of names.goods) if (claim(words) >= 0 && !goods.includes(good)) goods.push(good);
+  for (const [words, good] of names.goods) if (claim(words, '@good') >= 0 && !goods.includes(good)) goods.push(good);
   const words = typed.map((word, i) => (taken[i] ? word : askMend(word, names.known))), text = ` ${words.join(' ')} `;
   const means = new Set((Object.keys(ASK_LEXICON) as AskMeaning[]).filter(key => { const row = ASK_LEXICON[key].split(' '); return words.some(word => row.includes(word)); }));
 
-  let amount: AskText['amount'] = null, days: number | null = null;
-  words.forEach((word, i) => {
-    const n = askNumber(word); if (n === null) return;
-    const after = words[i + 1] ?? '', more = askNumber(after), whole = more !== null && more >= 100 && n < 100 ? n * more : n;
-    if (/^(day|days|turn|turns|round|rounds)$/.test(after)) { if (n <= 60) days = Math.round(n); } else if (word.startsWith('$') || whole >= 50 || /^(dollar|dollars|bucks)$/.test(after)) amount = whole;
-  });
+  let amount: AskText['amount'] = null, days: number | null = null, day: number | null = null, percent: number | null = null, count: number | null = null;
+  const amounts: number[] = [];
+  for (let i = 0; i < words.length; i++) {
+    const n = taken[i] ? null : askNumberAt(words, i); if (n === null) continue;
+    if (n.kind === 'money') amounts.push(n.value); else if (n.kind === 'percent') percent ??= n.value; else if (n.kind === 'days') days ??= n.value; else if (n.kind === 'day') day ??= n.value; else count ??= n.value;
+    for (let k = 0; k < n.length; k++) stands[i + k] = k === 0 ? `@${n.kind}` : '-';
+    i += n.length - 1;
+  }
+  if (amounts.length > 0) amount = amounts[0]!;
   if (days === null) days = / (rest of|whole|entire|end of) (the |this |my )?(game|match) | till the end | until the end | long term | to the end /.test(text) ? 99 : / (this|next|a) week /.test(text) ? 7 : / tomorrow | next (day|turn) /.test(text) ? 1 : null;
   if (amount === null) amount = / (everything|all|all in|entire|whole|full|max|maximum) /.test(text) && !/ all (the )?(regions|sites|goods|options|day) | at all /.test(text) ? 'all' : / half /.test(text) ? 'half' : null;
   const rival = means.has('rival') || (names.rival.length > 0 && names.rival.every(word => words.some(other => askAlike(other, word) || (!askSound(other, names.known) && askClose(other, word))))) || / other (player|side|guy|one|team) | (is|does|will|did|can|has|would) (he|she|they) | (his|their) /.test(text);
-  return { text, words, means, regions, goods, sites, amount, days, rival };
+  // The rival goes by its character: "Where is the Explorer?" So does everybody who plays one: "Is the Explorer a good choice?" Both readings are kept.
+  const who = words.flatMap(word => ASK_WHO[word] ?? []), its = names.rival.length === 1 ? ASK_WHO[names.rival[0]!] : undefined, meant = its !== undefined && its !== names.own && who.includes(its);
+  const read = (as: (word: string) => string): AskText['frames'] => parts.map((part, i) => ({ words: words.flatMap((word, at) => (from[at] !== i || stands[at] === '-' ? [] : [stands[at] || as(word)])), asks: /\?\s*$/.test(part) }));
+  return { text, words, means, regions, goods, sites, amount, amounts, days, day, percent, count, rival, who, frames: read(word => word), its: meant ? read(word => (ASK_WHO[word] === its ? 'rival' : word)) : null };
 }

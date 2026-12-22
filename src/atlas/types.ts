@@ -190,6 +190,8 @@ export interface AtlasCommands {
   readonly ask: (question: string | null) => void;
   /** A question in the reader's own words. */
   readonly askOwn?: (text: string) => void;
+  /** Somebody is about to type a question. */
+  readonly askSoon?: () => void;
   readonly choose: (key: string, value: string) => void;
   readonly closeBriefing: () => void;
   readonly closeReveal: () => void;

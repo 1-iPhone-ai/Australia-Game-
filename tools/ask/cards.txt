@@ -1,0 +1,134 @@
+move | What should I do now? | What to do right now: one clear next move.
+move/left | Is anything still worth doing today? | Whether anything is still worth doing today, or whether to end the day.
+move/safe | What is the safest option? | The move with the least risk right now.
+move/earn | How do I get more money fast? | The quickest way to get more money.
+move/spend | What should I spend my money on? | What to spend the money they have on.
+move/travel | Where should I go? | Which region to go to next, or whether to stay where they are.
+others | What else could I do? | Another idea than the one that was just recommended.
+because | Why do you recommend that? | Why the adviser recommends the move it recommends.
+because/sure | How sure are you? | How sure the recommendation is and what could go wrong with it.
+because/how | How do you work this out? | How the adviser works out its advice, and whether it can be trusted.
+because/not | Why not {place|something else}? | Why the adviser does NOT recommend a certain site or region (name one).
+because/lost | I did what you said and it went wrong. How can that be? | They did what the adviser said and it went wrong: how that can be.
+plan | What is the plan for the next five days? | Which moves make sense over the next few days (sometimes with a number of days).
+plan/win | How do I win? | How to win the match, how to beat the rival.
+plan/amount | How much will I have at the end? | How much they will probably have in some days or at the end.
+plan/without | What is the plan if I stay out of {region|one region}? | A plan that keeps away from one region they do not want to visit (name one).
+compare/plans | Which plan is best? | Which general strategy is the best one.
+compare/style | Is it better to travel a lot or to stay in one place? | One style of play against another (travelling a lot or staying, challenges or trading, holding regions or challenges), sometimes for their own character.
+compare/moves | Which of the two is better now? | Which of two concrete things is better now (two sites, two regions, or two moves such as working and travelling; name them).
+recover | How can I recover? | How to catch up when they are behind.
+recover/risk | Should I take more risks? | Whether to take bigger risks now, or whether they play too carefully or too boldly.
+standing | Am I winning? | Who is ahead, who will probably win, whether they can still win.
+standing/good | Do I have enough money for this day of the match? | Whether the money they have is good for this day of the match (with an amount and a day).
+standing/need | How much must I earn a day to catch up? | How much they must earn per day to overtake the rival.
+why | Why am I behind? | Why they are behind (or ahead).
+why/mistake | What were my mistakes? | Which of their own moves cost them the most, what they did wrong.
+why/luck | Was I unlucky? | Whether losing several times in a row, or losing at a high chance, is just bad luck.
+why/line | Why did the line go down? | Why the win chance or the line on the chart went down (or up).
+money | Where did my money go? | What their money was spent on, where it went, what they earned.
+money/night | Why do I have less money than last evening? | Why they have less money this morning than last evening.
+rival/next | What will {rival} do next? | What the rival will do next, what the rival is planning.
+rival/did | What did {rival} do last? | What the rival did in its last turn.
+rival/where | Where is {rival} now? | Where the rival is now.
+rival/cash | How much money does {rival} have? | How much money the rival has.
+rival/threat | Is {rival} a threat? | How strong or dangerous the rival is for them.
+rival/how | How does {rival} earn so much? | How the rival got its lead, how it earns so much.
+rival/site | Can {rival} take {site|a site} from me? | Whether the rival can get to a site before them or take sites away (sometimes name one).
+rival/follow | Should I follow {rival} or keep away? | Whether to follow the rival, keep away from it or ignore it.
+rival/cheat | Does {rival} cheat? | Whether the computer cheats or plays by the same rules.
+region/go | Should I go to {region|another region}? | Whether a trip to a certain region is worth it, what it costs, whether they can afford it (name a region or its main city).
+region/cheap | Which trip is the cheapest? | Which trip from here is the cheapest.
+region/about | What is there in {region|this region}? | What there is in a certain region, which sites there are still open (name one).
+region/who | Which regions do I own? | Who holds a certain region, or which regions they and the rival hold.
+region/take | How do I take {region|a region}? | How to get a certain region and what that costs (name one).
+region/which | Which region should I take next? | Which region would be the best one to hold.
+region/safe | Is my region safe? | Whether the rival can take a region from them.
+region/stop | How do I stop {rival} from taking {region|a region}? | How to stop the rival from getting a region (name one).
+region/worth | What is it good for to hold a region? | What holding a region is good for, whether that is worth the money, whether both players can hold the same one.
+site/odds | What are my odds at {site|this site}? | Their chance to win at a certain site (name one), or at the one just recommended.
+site/good | Is {percent|60%} good enough? | Whether a chance of a certain percentage is good enough to risk money on (with a number).
+site/best | Which site is best? | Which site is the best one to try, here, close by or on the whole map.
+site/easy | Which site is the easiest? | Which site is the easiest, where the chance to win is highest.
+site/prize | Which site pays the biggest prize? | Which site pays the biggest prize.
+site/pays | What do I win at {site|this site} if I stake {money|$200}? | How much they win at a certain site if they stake a certain amount (name both).
+site/stake | How much should I stake? | How much money to stake, sometimes with two amounts to choose from or with the cash they have.
+site/lose | What happens if I lose? | What happens if they lose at a site.
+site/closed | Why can I not try {site|this site} again? | Why they cannot try a certain site again and when they can.
+site/again | May I try the same site again today? | Whether they may try the same site again on the same day after losing there.
+site/sure | Where should I use my special ability today? | On which site to use their sure win or special ability today.
+goods/sell | Should I sell {good|my goods} now? | Whether to sell a good (or everything) now or keep it (sometimes name a good).
+goods/where | Where can I sell {good|my goods} best? | In which region a good sells best (sometimes name a good).
+goods/worth | What do I get for {good|my goods} here? | What a good, or everything they carry, is worth here now.
+goods/trend | Will the price of {good|my goods} go up? | Whether a price will go up or down (sometimes name a good).
+goods/low | Are prices high now? | How to tell whether a price is high or low at the moment.
+goods/why | Why is the price of {good|this good} so high today? | Why a good is so cheap or so expensive today (name a good).
+goods/there | What sells well in {region|another region}? | What sells well in a certain region (name one).
+goods/end | Do my goods still count at the end? | How long before the end they should sell everything, and whether goods still count when the match ends.
+goods/buy | What should I buy? | Whether buying goods is worth it, and which ones.
+goods/with | What can I make out of {good|what I carry}? | What can be made out of a certain good (name one).
+goods/craft | What is worth making? | Whether crafting something is worth it, and what.
+explain/craft | How does crafting work? | How crafting works.
+facts/bag | What am I carrying? | What they are carrying.
+loan/borrow | Should I take a loan? | Whether to borrow money.
+loan/more | Can I take another loan? | Whether they can borrow again while they still owe money, how many loans there can be.
+loan/repay | Should I pay off my loan? | Whether to pay the loan back now.
+loan/owe | How much do I owe? | How much they owe, now or after some nights.
+loan/end | What happens if I never pay it back? | What happens if the loan is not paid back before the match ends.
+explain/loan | How do loans work? | How loans and their interest work.
+facts/days | How many days are left? | How many days are left, when the match ends, which day it is.
+facts/actions | How many actions do I have left? | How many actions they have left today, whether they have used them all up.
+explain/actions | What uses up an action? | What uses up an action and what does not, and whether unused actions are lost.
+whatif/extra | Should I buy one more action? | Whether to buy an extra action and what it costs.
+facts/goal | What counts in this match? | What counts in this match, what decides who wins.
+facts/tie | Who wins if we are equal? | Who wins when both end up equal.
+facts/broke | What happens when I have no money left? | What happens when they have no money left.
+facts/cash | How much money do I have? | How much money they have, all in all.
+facts/weather | What does today's weather change? | What today's weather changes.
+facts/tomorrow | What will the weather be tomorrow? | What the weather will be like tomorrow.
+facts/season | When do the sites open again? | What changes with a new season, when it comes, when the sites open again.
+facts/level | What does a level bring? | Which level they are, how to get more experience and what a level brings.
+facts/worst | How much can I lose today? | How much they could lose today if everything goes wrong.
+explain/game | What are the rules in short? | The rules in short, what they are supposed to do in this game.
+explain/networth | What does net worth mean? | What net worth means.
+explain/stake | What is a stake? | What a stake is, and whether they get it back when they win.
+explain/odds | What do my odds depend on? | What the chance at a site depends on and how to improve it.
+explain/chance | What does the win chance mean? | What the win chance in percent on the screen means and whose chance it is.
+explain/ability | How does my ability work? | What their special ability is, how often they can use it and when it comes back.
+explain/character | Which character is best? | Whether their character is a good choice, which character is the best, whether they can change it.
+explain/streak | What do wins in a row bring? | What winning several times in a row brings.
+explain/mastery | How do masteries work? | What masteries (bonuses for repeating a site and for levels) are.
+explain/travel | What does a trip cost in general? | How travelling works, what trips cost in general and what one finds.
+explain/prices | How do the prices work? | How the market prices work.
+explain/sites | How does a site work? | How a challenge at a site works.
+explain/luck | Is this game only luck? | Whether the game is random, how the dice work, whether it is rigged.
+explain/chart | What does the chart show? | What the chart with the line shows.
+explain/map | What do the colours on the map mean? | What the colours, marks and numbers on the map mean.
+whatif/nothing | What happens if I do nothing? | What happens if they do nothing today or end the day right away.
+whatif/work | Is it worth working for wages? | Whether working for wages is worth an action.
+whatif/try | What if I try {site|this site}? | What would happen to their position if they tried a certain site, or put all their money on it (name one).
+whatif/travel | What if I go to {region|another region} instead? | What would happen if they went to a certain region instead (name one).
+whatif/stake | What if I put {money|everything} into holding {region|this region}? | What would happen if they put a certain amount, or everything, into holding a region (name one).
+whatif/lose | Could I still win after two losses? | Whether they could still win after losing the next one or two times.
+do/travel | Take me to {region|another region} | They ORDER the game to make a trip (name the place).
+do/sell | Sell {good|everything} | They ORDER the game to sell something or everything.
+do/try | Try {site|this site} now | They ORDER the game to try a certain site (name one).
+do/end | End the day | They ORDER the game to end the day.
+do/work | Work for wages now | They ORDER the game to work for wages.
+do/borrow | Take out a loan now | They ORDER the game to take a loan.
+do/repay | Pay my loan back now | They ORDER the game to pay the loan back.
+pick | Do that | They accept what was just recommended ("yes, do that"), or pick the first, second or last of several.
+last | What just happened? | What just happened, what the last move or the last night brought.
+handover/on | Play for me | The game (Co-Pilot) should play for them for a while.
+handover/off | Stop playing for me | The game should stop playing for them; they want to play themselves again.
+handover/status | What has the Co-Pilot done for me? | What the Co-Pilot is doing, or has done, for them.
+explain/copilot | What is the Co-Pilot good for? | What the Co-Pilot is and what it is good for.
+facts/save | How do I save the match? | How to save the match and go on another day.
+facts/undo | Can I take a move back? | Whether a move or a day they ended by mistake can be taken back.
+facts/settings | Where are the settings? | Where to change the settings (sound, speed, looks), and whether that restarts the match.
+facts/difficulty | Can I make the rival easier? | Whether the rival can be made easier or harder.
+facts/new | How do I start a new match? | How to start a new match or leave this one.
+facts/help | Is there a manual? | Whether there is a tutorial, a manual or help.
+chat/hello | Who are you? | A greeting, thanks or a compliment, or the question who or what they are talking to.
+why/problem | What is my biggest problem? | What they should worry about most right now.
+chat/else | What is the capital of France? | Anything that has nothing to do with the game.

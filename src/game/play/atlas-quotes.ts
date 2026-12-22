@@ -15,7 +15,7 @@ import {
 // ============================================================================
 
 /** The invisible joiner after the minus sign keeps a line from ending between the sign and the amount. */
-const ATLAS_MINUS = '−\u2060';
+export const ATLAS_MINUS = '−\u2060';
 /** Money as the Atlas writes it: "$1,204", "−$300". */
 export const atlasCash = (n: number): string => `${Math.round(n) < 0 ? ATLAS_MINUS : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`;
 /** A difference in money: "+$1,204", "−$300". */

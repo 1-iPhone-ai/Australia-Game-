@@ -15,12 +15,12 @@ const AUDIT = {
   'what do i do now': 'move', 'best move?': 'move', 'whats the smartest thing to do this turn': 'move', 'i dont know what to do': 'move', 'wat shud i do': 'move', 'any tips?': 'move', 'what should i spend my money on': 'move/spend', 'help me win': 'plan/win',
   'am i winning': 'standing', 'whos winning': 'standing', 'whats the score': 'standing', 'how far behind am i': 'standing', 'can i still win this': 'standing', 'why is the ai beating me': 'why', 'why do i keep losing money': 'money', 'where did all my money go': 'money',
   'what is the ai doing': 'rival/did', 'what did the rival do last turn': 'rival/did', 'is the ai going to attack me': 'rival/threat', 'how much money does the ai have': 'rival/cash', 'what will scientist ai do next': 'rival/next', 'is the rival a threat': 'rival/threat',
-  'should i go to queensland': 'region/go', 'is tasmania worth it': 'region/go', 'how do i take queensland': 'region/take', 'how much to take new south wales': 'region/take', 'which region should i take next': 'region/which', 'what regions do i own': 'region/mine', 'is my region safe': 'region/safe', 'how do i protect victoria': 'region/safe',
+  'should i go to queensland': 'region/go', 'is tasmania worth it': 'region/go', 'how do i take queensland': 'region/take', 'how much to take new south wales': 'region/take', 'which region should i take next': 'region/which', 'what regions do i own': 'region/who', 'is my region safe': 'region/safe', 'how do i protect victoria': 'region/safe',
   'should i sell my wine': 'goods/sell', 'where can i sell wine for the most': 'goods/where', 'is now a good time to sell': 'goods/sell', 'will prices go up': 'goods/trend', 'what is wine worth': 'goods/worth', 'what should i buy': 'goods/buy',
   'should i pay off my loan': 'loan/repay', 'how much do i owe': 'loan/owe', 'is a loan a good idea': 'loan/borrow', 'how do i get more money fast': 'move/earn', 'can i afford the rail hub': 'explain/projects',
-  'what happens if i sell all my stuff': 'whatif/sell', 'what happens if i lose the challenge': 'site/lose', 'how risky is that challenge': 'site/odds', 'what are my odds': 'site/odds', 'is it better to work or do the challenge': 'compare/moves', 'whats the safest option': 'move/safe',
-  'give me a plan for the rest of the game': 'plan', 'how much will i have in 5 days': 'plan/amount', 'how do i win on regions': 'explain/regions', 'what does guardian do': 'explain/guardian', 'turn on the copilot': 'handover/on', 'play my turn for me': 'handover/on', 'stop playing for me': 'handover/off',
-  'how do contracts work': 'explain/contracts', 'how do i craft things': 'explain/craft', 'explain the last move': 'last', 'how many turns are left': 'facts/days', 'what day is it': 'facts/day', 'do i need more action points': 'whatif/extra'
+  'what happens if i sell all my stuff': 'goods/sell', 'what happens if i lose the challenge': 'site/lose', 'how risky is that challenge': 'site/odds', 'what are my odds': 'site/odds', 'is it better to work or do the challenge': 'compare/moves', 'whats the safest option': 'move/safe',
+  'give me a plan for the rest of the game': 'plan', 'how much will i have in 5 days': 'plan/amount', 'how do i win on regions': 'region/worth', 'what does guardian do': 'explain/guardian', 'turn on the copilot': 'handover/on', 'play my turn for me': 'handover/on', 'stop playing for me': 'handover/off',
+  'how do contracts work': 'explain/contracts', 'how do i craft things': 'explain/craft', 'explain the last move': 'last', 'how many turns are left': 'facts/days', 'what day is it': 'facts/days', 'do i need more action points': 'whatif/extra'
 };
 // The eight questions of the plan, in several wordings.
 const EIGHT = {
@@ -70,7 +70,7 @@ test('a word that is spelled right is never turned into another one', () => {
 
 const SCENES = [];
 for (let k = 0; k < 36; k++) SCENES.push(position(g, { day: 1 + (k * 5) % 28, who: k % 4, foe: (k + 1 + (k >> 2)) % 4, goal: ['money', 'money', 'regions', 'challenges', 'netWorth'][k % 5], alone: k % 9 === 8, n: k, spent: k % 5, wait: k % 11 === 10 ? 'Rival is playing' : '', loans: k % 7 === 3 ? 1 : 0, over: k % 12 === 11 }));
-const about = scene => ({ names: g.askNames(T, scene.rival), best: scene.s.over || scene.wait ? null : g.atlasBest(scene.s, g.atlasStakes(scene.s, null).bet) });
+const about = scene => ({ names: g.askNamesIn(scene.s, scene.rival), best: scene.s.over || scene.wait ? null : g.atlasBest(scene.s, g.atlasStakes(scene.s, null).bet) });
 const texts = said => [said.title, ...said.next, ...said.blocks.flatMap(b => (b.text !== undefined ? [b.text] : b.rows.flatMap(r => (typeof r === 'string' ? [r] : [r.label, r.text, r.note, r.title, r.detail, r.move?.title, r.move?.detail])))).filter(x => x !== undefined)];
 const buttons = said => said.blocks.flatMap(b => (b.kind === 'moves' ? b.rows : b.kind === 'facts' ? b.rows.flatMap(r => (r.move ? [r.move] : [])) : []));
 const FREE = /^(day:|now|end-day|skip|new-match|menu:|find:|take-over)/;
@@ -97,7 +97,13 @@ test('every question gets an answer without gaps, and the questions it ends with
     if ((i + k) % 3 !== 0 && i % 6 !== 0) continue; // every question in a third of the positions, all of them in every sixth
     const { r, said } = ask(scene, text); asked++;
     if (!scene.s.over) assert.ok(said.next.length >= 1, `"${text}" is a dead end: ${said.title}`);
-    for (const next of said.next) { const then = g.askUnderstand(next, about(scene).names, r); if (then.kind === 'unknown') odd.add(next); }
+    for (const next of said.next) {
+      const then = g.askUnderstand(next, about(scene).names, r); if (then.kind === 'unknown') odd.add(next);
+      const reply = g.askAnswer(scene, then, about(scene).best);
+      if (scene.s.over && kind(then) !== 'standing' && reply.title === g.atlasEnding(scene)) odd.add(`${next} (the match is over)`); // a question that is only answered with the result
+      if (scene.wait && buttons(reply).some(b => b.blocked === undefined && !FREE.test(b.key))) odd.add(`${next} (somebody else plays)`);
+      if (scene.wait && /^(move|do|others|pick)$/.test(then.kind)) odd.add(`${next} (a move while somebody else plays)`);
+    }
   }
   assert.deepEqual([...odd], [], 'every question offered is understood'); assert.ok(asked > 1000, `${asked}`);
 });
@@ -137,10 +143,30 @@ test('before the first move nothing was earned, spent or lost', () => {
 test('what the rival can do to a region follows the rule it plays by', () => {
   const scene = SCENES.find(x => !x.s.over && x.rival && x.s.rules.goal === 'regions'), s = g.kernelCopy(scene.s), vic = at('VIC'), seats = T.regions.length, now = { ...scene, s, heading: g.atlasHeading(s) };
   s.stakes[vic] = 700; s.stakes[seats + vic] = 0; s.sides[1].region = vic; s.sides[1].cash = 6000;
-  assert.match(ask(now, 'is victoria safe').said.title, /^No: .* is there and can take Victoria on its next turn\.$/);
+  assert.match(ask(now, 'is victoria safe').said.title, /^[A-Z][a-z]+ is there and can take Victoria on its next turn\.$/);
   s.sides[1].cash = 900; assert.match(ask(now, 'is victoria safe').said.title, /has to earn more first/);
   s.sides[1].region = at('WA'); s.sides[1].cash = 6000; assert.match(ask(now, 'will the rival take victoria').said.title, /has to travel first/);
   s.rules = { ...s.rules, goal: 'money' }; assert.match(ask({ ...now, foresee: scene.foresee }, 'is victoria safe').said.title, /does not go after regions in this match/);
+});
+
+test('the parts of the odds add up to the odds', () => {
+  for (const scene of SCENES.filter(x => !x.s.over)) for (let site = 0; site < T.sites.length; site++) {
+    const parts = g.askOddsParts(scene.s, site); assert.ok(Math.abs(g.atlasSum(parts.map(([, n]) => n)) - g.kernelChance(scene.s, 0, site)) < 1e-9, T.sites[site].name); assert.ok(parts.every(([label]) => label.length > 0));
+  }
+});
+
+test('what a region pays extra is what the market really pays there', () => {
+  for (const scene of SCENES.filter(x => !x.s.over).slice(0, 6)) for (let r = 0; r < T.regions.length; r++) {
+    const words = g.askExtraPay(scene.s, r), more = T.goods.slice(0, T.priced).map((name, i) => ({ name, extra: T.demand[r][i] - 1 })).filter(x => x.extra > 0.001); // the others are only found on offshore territories
+    assert.equal(words === '', more.length === 0, `${T.regions[r]}: ${words}`); for (const { name, extra } of more) { assert.ok(words.includes(name), `${T.regions[r]}: ${name} is missing in "${words}"`); assert.ok(words.includes(`${Math.round(extra * 100)}%`), `${T.regions[r]}: ${words}`); }
+    for (const name of T.goods.slice(0, T.priced)) if (!more.some(x => x.name === name)) assert.ok(!words.includes(name), `${T.regions[r]} pays nothing extra for ${name}: "${words}"`);
+  }
+});
+
+test('while the Co-Pilot plays the way back is one press away', () => {
+  const scene = { ...position(g, { day: 16, who: 3, foe: 0, n: 5 }), wait: 'Co-Pilot is playing for you' };
+  for (const text of ['what should i do now', 'why do you recommend that', 'how sure are you', 'go to victoria', 'how much can i lose today']) { const { said } = ask(scene, text); assert.deepEqual(said.offers.map(x => x.key), ['take-over'], `"${text}": ${said.title}`); }
+  const rival = { ...scene, wait: 'Tourist is playing' }; assert.equal(ask(rival, 'what should i do now').said.offers.length, 0); assert.match(ask(rival, 'what should i do now').said.title, /^Tourist is playing/);
 });
 
 test('it takes a few milliseconds', () => {

@@ -1,6 +1,7 @@
 // <imports> written by `npm run imports`: do not edit this block
-import { type KernelSeat, type KernelState } from './state';
-import { kernelGoalValue, type KernelOutcome } from './play';
+import { kernelCopy, type KernelSeat, type KernelState } from './state';
+import { kernelActionsLeft, kernelGoalValue, type KernelOutcome } from './play';
+import { type KernelNight } from './night';
 import { type KernelJournal, KernelReplayer, type KernelStep } from './journal';
 // </imports>
 // What the journal of a match tells: the lead after every day, who won which site and when, and what both sides' results
@@ -18,8 +19,14 @@ export class KernelChronicle {
   /** Both sides' value on the match goal: at the start, then at the end of every day played. */
   readonly values: Array<readonly [number, number]> = [];
   readonly moves: KernelPast[] = [];
+  /** What every night brought, in order. */
+  readonly nights: KernelNight[] = [];
+  /** Days the human ended with actions left. */
+  readonly unused: Array<{ readonly day: number; readonly actions: number }> = [];
   /** Both sides' cash on the first morning. */
   readonly cash: [number, number] = [0, 0];
+  /** The match as it was then. */
+  first: KernelState | null = null;
   /** Per side, on the match goal: what its attempts were worth when they were made, and what the dice added to that. */
   readonly tried: [number, number] = [0, 0];
   readonly luck: [number, number] = [0, 0];
@@ -47,16 +54,18 @@ export class KernelChronicle {
 
   private clear(replayer: KernelReplayer | null): void {
     this.replayer = replayer;
-    this.values.length = 0; this.moves.length = 0;
+    this.values.length = 0; this.moves.length = 0; this.nights.length = 0; this.unused.length = 0;
     this.tried[0] = this.tried[1] = this.luck[0] = this.luck[1] = 0;
     this.agrees = true;
+    this.first = replayer ? kernelCopy(replayer.state) : null;
     if (replayer) { this.values.push(kernelStanding(replayer.state)); this.cash[0] = replayer.state.sides[0].cash; this.cash[1] = replayer.state.sides[1].cash; }
     this.reader?.start(replayer ? replayer.state : null);
   }
 
   private note(step: KernelStep): void {
-    const { state: s, outcome: out, night } = step;
+    const { state: s, outcome: out, night, entry } = step;
     let luck = 0;
+    if (entry[0] === 'e' && entry[1] === 0 && s.rules.limited) { const left = kernelActionsLeft(s, 0); if (left >= 1) this.unused.push({ day: s.day, actions: Math.floor(left) }); }
     if (out?.ok) {
       this.moves.push({ day: s.day, out });
       if (out.move.t === 'challenge') {
@@ -66,7 +75,7 @@ export class KernelChronicle {
         this.luck[out.seat] += luck;
       }
     }
-    if (night) { this.values.push(kernelStanding(s)); if (step.agrees === false) this.agrees = false; }
+    if (night) { this.nights.push(night); this.values.push(kernelStanding(s)); if (step.agrees === false) this.agrees = false; }
     this.reader?.read(step, luck);
   }
 }

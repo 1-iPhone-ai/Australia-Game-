@@ -670,6 +670,7 @@ import { KernelQuotes } from '../play/kernel-quotes';
 import { atlasDeal, atlasMoves } from '../play/atlas-quotes';
 import { matchOutlook, type MatchOutlook, MatchOutlookCard } from '../play/match-outlook';
 import { adviserKnows, adviserMoveOf, adviserMoves, type AdviserPromise, adviserRanked, adviserWhy } from '../play/adviser-moves';
+import { askPrepare } from '../ask/ask-reader';
 import { AskTalk } from '../ask/ask-talk';
 import { atlasAnswersKey, AtlasDesk, type AtlasHands, atlasMenuEntries, atlasMisfit, AtlasPlay, atlasRivalOf, AtlasSettingRow } from '../play/atlas-host';
 // </imports>
@@ -52621,6 +52622,7 @@ function dispatchGameSettingsChange(
                 <label htmlFor="v9-intel-input" className="sr-only">Ask Game Intelligence</label>
                 <input
                   id="v9-intel-input"
+                  onFocus={askPrepare}
                   type="text"
                   value={v9IntelQuery}
                   onChange={e => setV9IntelQuery(e.target.value)}

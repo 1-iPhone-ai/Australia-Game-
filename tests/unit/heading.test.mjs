@@ -1,0 +1,58 @@
+// Where the rival goes next, and what the chronicle of a match keeps for the answers. The arrows on the map come from
+// public facts alone, use no dice and never claim more than was measured; the nights, the unused actions and the first
+// morning are those of the match itself.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { game } from '../../tools/lab/game.mjs';
+import { position } from './scenes.mjs';
+
+const g = await game(), T = g.kernelTables(false), LEVELS = ['easy', 'medium', 'hard', 'expert'];
+const many = change => Array.from({ length: 28 }, (_, i) => position(g, { day: 1 + i, who: i % 4, foe: (i + 1 + (i >> 2)) % 4, n: 60 + i, ...change(i) })).filter(x => !x.s.over);
+const POSITIONS = many(i => ({ goal: ['money', 'netWorth', 'challenges', 'regions'][i % 4] }));
+
+test('the arrows add up, stay below what was measured and are the same every time', () => {
+  for (const { s, registry } of POSITIONS) for (const level of LEVELS) {
+    const before = g.kernelPrint(s), dice = JSON.stringify(registry.exportStreamStates()), list = g.mindHeading(s, 1, level);
+    assert.deepEqual(g.mindHeading(s, 1, level), list); assert.equal(g.kernelPrint(s), before); assert.equal(JSON.stringify(registry.exportStreamStates()), dice);
+    assert.ok(list.length <= 3); assert.ok(list.reduce((sum, x) => sum + x.chance, 0) <= 1 + 1e-9);
+    list.forEach(({ region, chance }, i) => { assert.ok(chance >= 0.08 && chance <= 0.9, `${chance}`); assert.ok(i === 0 || list[i - 1].chance >= chance); assert.notEqual(region, s.sides[1].region); assert.ok(g.kernelFare(s, 1, region) <= s.sides[1].cash, 'a trip it can pay'); });
+  }
+});
+
+test('on the last day of a match for money nobody travels any more', () => {
+  for (const goal of ['money', 'netWorth']) assert.deepEqual(g.mindHeading(position(g, { day: 29, who: 0, foe: 3, n: 90, goal }).s, 1), []);
+  assert.deepEqual(g.mindHeading(position(g, { day: 5, who: 0, foe: 3, n: 91, over: true }).s, 1), []);
+});
+
+test('the arrows follow what everybody can see of the rival, and nothing of yours', () => {
+  let moved = 0;
+  for (const { s } of POSITIONS.filter(x => x.s.rules.goal !== 'regions')) {
+    const list = g.mindHeading(s, 1), mine = g.kernelCopy(s), its = g.kernelCopy(s); if (list.length === 0) continue;
+    Object.assign(mine.sides[0], { cash: 77, region: (s.sides[0].region + 3) % 8, points: 1, goods: mine.sides[0].goods.map(() => 2) }); assert.deepEqual(g.mindHeading(mine, 1), list, 'your side does not matter');
+    for (const site of T.sitesIn[list[0].region]) its.sides[1].closed[site] = 1; // it has just won everything there
+    const after = g.mindHeading(its, 1).find(x => x.region === list[0].region)?.chance ?? 0; if (after < list[0].chance || s.day % 7 === 0) moved++;
+  }
+  assert.ok(moved >= POSITIONS.length / 2, `${moved}`);
+});
+
+test('the chronicle keeps every night, the actions left over and the first morning', () => {
+  for (const n of [3, 4, 5]) {
+    const { s, past } = position(g, { day: 12, who: n % 4, foe: (n + 1) % 4, n, spent: 2 });
+    assert.equal(past.nights.length, 11); assert.deepEqual(past.nights.map(x => x.day), Array.from({ length: 11 }, (_, i) => i + 2));
+    assert.deepEqual(past.nights.filter(x => x.season !== undefined && x.season !== null).map(x => x.day), [8], 'the season turned once');
+    assert.equal(past.first.day, 1); assert.equal(past.first.sides[0].cash, past.cash[0]); assert.equal(past.first.sides[0].level, 1); assert.notEqual(past.first, s);
+    // Cash of a side = its start, its moves and its nights.
+    for (const seat of [0, 1]) { const moves = past.moves.filter(m => m.out.seat === seat).reduce((sum, m) => sum + m.out.cash, 0), nights = past.nights.reduce((sum, x) => sum + x.sides[seat].cash, 0); assert.ok(Math.abs(past.cash[seat] + moves + nights - s.sides[seat].cash) < 0.01, `seat ${seat}`); }
+    for (const { day, actions } of past.unused) { assert.ok(day >= 1 && day < 12); assert.ok(actions >= 1); }
+  }
+});
+
+test('a plan without a region never goes there', () => {
+  let trips = 0;
+  for (const { s, stake } of many(() => ({ goal: 'money' })).slice(0, 14)) for (let avoid = 0; avoid < T.regions.length; avoid += 3) {
+    const style = { ...g.MIND_STEADY, avoid }, x = g.kernelCopy(s);
+    for (const move of [g.mindTour(x, 0, style), g.mindForage(x, 0, style)]) if (move?.t === 'travel') { trips++; assert.notEqual(move.to, avoid); }
+    const { steps } = g.atlasSteps(s, stake, 4, 30, style); for (const step of steps) assert.ok(!step.title.includes(`to ${g.atlasRegionName(s, avoid)}`), step.title);
+  }
+  assert.ok(trips > 10, `${trips} trips looked at`);
+});

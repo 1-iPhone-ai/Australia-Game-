@@ -19,9 +19,11 @@ import {
   atlasAdviserView, atlasBest, atlasDayOf, atlasDockView, type AtlasForesight, atlasHeading, atlasHeadingKey, atlasMapView, atlasMorningCard, atlasMoveOf,
   atlasPlanView, atlasRegionView, atlasRevealOf, atlasRivalLine, type AtlasScene, atlasSummary,
 } from './atlas-view';
-import { askNames } from '../ask/ask-words';
+import { askNamesIn } from '../ask/ask-words';
+import { askPrepare } from '../ask/ask-reader';
 import { type AskKind, type AskRequest, askUnderstand } from '../ask/ask-request';
-import { ASK_NO_REQUEST, askAnswer, askOffered } from '../ask/ask-answers';
+import { ASK_NO_REQUEST } from '../ask/ask-parts';
+import { askAnswer, askOffered } from '../ask/ask-answers';
 // </imports>
 // ============================================================================
 // THE ATLAS IN THE GAME
@@ -109,7 +111,7 @@ export class AtlasDesk {
   /** A question typed by the player: here, or in the game's search. */
   ask(text: string): void {
     const s = this.game.look(), { ui, asked } = this.state, button = ATLAS_BUTTON_ASKS[ui.question ?? ''], last = ui.question === ATLAS_TYPED ? asked?.request ?? null : button ? { ...ASK_NO_REQUEST, kind: button[0], about: button[1] } : null;
-    this.set({ asked: { text, request: askUnderstand(text, askNames(s.rules.tables, atlasRivalOf(s)), last), offered: this.offers }, day: null, briefing: null, ui: { ...ui, tab: 'adviser', question: ATLAS_TYPED } });
+    this.set({ asked: { text, request: askUnderstand(text, askNamesIn(s, atlasRivalOf(s)), last), offered: this.offers }, day: null, briefing: null, ui: { ...ui, tab: 'adviser', question: ATLAS_TYPED } });
   }
   choose(key: string, value: string): void { if (key === 'stake') this.set({ stake: Number(value) }); }
   menu(open: boolean): void { this.set({ menu: open }); }
@@ -127,6 +129,7 @@ export class AtlasDesk {
     if (key === 'results') { hands.results(); return; }
     if (key === 'leave') { hands.leave(); return; }
     if (key === 'take-over') { hands.takeOver(); return; }
+    if (key === 'end-day') { hands.endDay(); return; } // the same questions as the button in the corner
     if (key.startsWith('find:')) { hands.find?.(key.slice(5)); return; }
     if (key.startsWith('day:')) { this.back(Number(key.slice(4))); return; }
     if (key.startsWith('menu:')) { const entry = hands.menu().find(e => `menu:${e.key}` === key); this.menu(false); if (entry) setTimeout(entry.run, 0); return; } // the menu closes first: the window then finds the menu button focused and returns to it
@@ -199,10 +202,10 @@ export const AtlasPlay = React.memo(function AtlasPlay({ desk, game, match, you,
   const that = useMemo(() => (open.day === null || !journal ? null : atlasDayOf(journal, open.day, rival, game.level)), [open.day, round, rival]); // eslint-disable-line react-hooks/exhaustive-deps
   const s = that ? that.s : live, past = that ? that.past : whole, days = past.values.length, moves = past.moves.length, standing = live.rules.tables.regions[live.sides[0].region];
   const wait = s.over || that ? '' : turn === 'copilot' ? 'Co-Pilot is playing for you' : turn === 'rival' || s.turn === 1 ? `${rival || 'The night'} is ${rival ? 'playing' : 'falling'}` : '';
-  const headingKey = rival === '' || s.over || that ? '' : atlasHeadingKey(s), heading = useMemo(() => (headingKey === '' ? [] : atlasHeading(s)), [headingKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const headingKey = rival === '' || s.over || that ? '' : atlasHeadingKey(s), heading = useMemo(() => (headingKey === '' ? [] : atlasHeading(s, game.level)), [headingKey]); // eslint-disable-line react-hooks/exhaustive-deps
   // The one forecast of the match (a match ended from outside the rulebook is over for it, too).
   const foresee = useMemo((): AtlasForesight => that?.foresee ?? ((state, style, anew) => game.foresee(state, style, anew)), [game, that]), ahead = useMemo(() => that?.ahead ?? (live.over ? game.foresee(live) : game.outlook()), [game, that, live]);
-  const scene = useMemo((): AtlasScene => ({ s, past, ui, stake, rival, wait, status: open.status, heading, that, ahead, foresee }), [s, past, days, moves, ui, stake, rival, wait, open.status, heading, that, ahead, foresee]);
+  const scene = useMemo((): AtlasScene => ({ s, past, ui, stake, rival, level: game.level, wait, status: open.status, heading, that, ahead, foresee }), [s, past, days, moves, ui, stake, rival, wait, open.status, heading, that, ahead, foresee]);
   const best = useMemo(() => (wait === '' && !that ? atlasBest(s, atlasStakes(s, stake).bet) : null), [s, stake, wait, that]);
   const map = useMemo(() => atlasMapView(scene), [s, stake, wait, heading, days, moves]); // eslint-disable-line react-hooks/exhaustive-deps
   const summary = useMemo(() => atlasSummary(scene), [s, days]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -241,7 +244,7 @@ export const AtlasPlay = React.memo(function AtlasPlay({ desk, game, match, you,
     openTab: tab => { desk.look({ tab }); },
     showLayer: layer => { desk.look({ layer }); },
     ask: question => { desk.look({ question }); },
-    askOwn: text => { desk.ask(text); },
+    askOwn: text => { desk.ask(text); }, askSoon: askPrepare,
     choose: (key, value) => { desk.choose(key, value); },
     closeBriefing: () => { desk.close('briefing'); }, closeReveal: () => { desk.close('reveal'); }, closeNotice: () => { desk.close('notice'); },
     openMenu: () => { desk.menu(true); }, closeMenu: () => { desk.menu(false); }

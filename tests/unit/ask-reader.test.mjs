@@ -1,0 +1,66 @@
+// How a typed question finds its topic: the reader counts the words of 7,000 example sentences (tools/ask/). The file
+// with the examples is the one its sources give, every question the game itself offers is read as its own topic whoever
+// the rival is, what people asked before stays understood, and a question about anything else gets no invented answer.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { game } from '../../tools/lab/game.mjs';
+import { asked, build, frame, topics, writers } from '../../tools/ask/build.mjs';
+import { CHARACTERS } from './sides.mjs';
+import { position } from './scenes.mjs';
+
+const g = await game(), T = g.kernelTables(false), other = name => CHARACTERS.find(x => x !== name);
+const topicOf = r => `${r.kind}/${r.about}`.replace(/\/$/, ''), read = (text, rival = 'Scientist', own = other(rival)) => g.askUnderstand(text, g.askNames(T, rival, 3, own), null);
+/** The standing question of a topic, as the game writes it. */
+const plain = (question, rival) => question.replace('{rival}', rival).replace(/\{\w+\|([^}]*)\}/g, '$1');
+
+test('the examples in the game are the ones their sources give', () => {
+  const body = text => text.slice(text.indexOf('// </imports>'));
+  assert.ok(body(readFileSync(new URL('../../src/game/ask/ask-cards.ts', import.meta.url), 'utf8')) === body(build(g)), 'out of date: run node tools/ask/build.mjs, then npm run imports');
+  assert.equal(topics.length, 134); assert.equal(new Set(topics.map(([topic]) => topic)).size, 134);
+});
+
+test('every standing question is read as its own topic, whoever the rival is', () => {
+  const wrong = [];
+  for (const rival of CHARACTERS) for (const [topic, question] of topics) {
+    const got = topicOf(read(plain(question, rival), rival)).replace(/^pick\/.*/, 'pick'); if (got !== topic) wrong.push(`${plain(question, rival)} -> ${got}, not ${topic}`);
+  }
+  assert.deepEqual(wrong, []);
+});
+
+test('questions other people asked stay understood', () => {
+  const wrong = asked.filter(({ q, cards }) => { const r = read(q), all = [topicOf(r), ...(r.maybe ?? [])]; return !cards.some(card => all.includes(card.replace(/\/$/, ''))); }).map(({ q, cards }) => `${q} -> ${topicOf(read(q))}, not ${cards[0]}`);
+  assert.ok(wrong.length <= asked.length * 0.04, `${wrong.length} of ${asked.length}:\n${wrong.join('\n')}`);
+});
+
+test('a sentence of a writer it has never counted is understood nine times in ten among the first three', () => {
+  const left = writers[2], counted = writers.filter(list => list !== left).flat(), at = new Map(topics.map(([topic], i) => [topic, i])); // the third writer is the hardest of the seven
+  const memory = g.askLearn(counted.map(([topic, text]) => [at.get(topic), frame(g, topic, text)]), topics.length); let first = 0, three = 0;
+  for (const [topic, text] of left) { const fit = g.askWeigh(memory, frame(g, topic, text)), better = fit.filter(x => x > fit[at.get(topic)]).length; if (better === 0) first++; if (better < 3) three++; }
+  assert.ok(first / left.length >= 0.8, `${first} of ${left.length} right at once`); assert.ok(three / left.length >= 0.89, `${three} of ${left.length} among three`);
+});
+
+test('a question about anything else gets no invented answer, and three questions the game can answer', () => {
+  const scene = position(g, { day: 9, who: 0, foe: 3, n: 21 }), names = g.askNamesIn(scene.s, scene.rival), best = g.atlasBest(scene.s, g.atlasStakes(scene.s, null).bet);
+  for (const text of ['what is the capital of france', 'tell me a joke', 'who won the football last night', 'can you write my essay', 'asdf qwer zxcv', 'how tall is mount everest', 'what is 17 times 23']) {
+    const r = g.askUnderstand(text, names, null), said = g.askAnswer(scene, r, best); assert.ok(['unknown', 'chat/else'].includes(topicOf(r)), `"${text}" -> ${topicOf(r)}`);
+    assert.equal(said.next.length, 3, `"${text}": ${said.title}`); for (const next of said.next) assert.notEqual(g.askUnderstand(next, names, r).kind, 'unknown', next);
+  }
+});
+
+test('a question that can mean two things says so and offers the other one', () => {
+  const scene = position(g, { day: 9, who: 0, foe: 3, n: 21 }), names = g.askNamesIn(scene.s, scene.rival), best = g.atlasBest(scene.s, g.atlasStakes(scene.s, null).bet), standing = new Map(topics); let unsure = 0, guesses = 0;
+  for (const text of ['how does the percent money work', 'how much is this one', 'can i win more money with regions or loan', 'price of a trip or a loan', 'money going up how', 'what about the regions number', 'bad day what now', 'when do i get paid']) {
+    const r = g.askUnderstand(text, names, null), said = g.askAnswer(scene, r, best), note = said.blocks.some(b => /^Not what you meant\?/.test(b.text ?? ''));
+    assert.ok((r.maybe ?? []).length > 0, `"${text}" -> ${topicOf(r)} without a doubt`); assert.equal(note, r.kind !== 'unknown', `"${text}": ${said.title}`); if (note) unsure++; else guesses++;
+    const start = question => question.split('{')[0].trim(); // "What will {rival} do next?" is asked with the rival's name
+    for (const topic of r.maybe.slice(0, 3)) assert.ok(said.next.some(next => next.startsWith(start(standing.get(topic)))), `"${text}": ${topic} is not offered, only ${said.next.join(' | ')}`);
+  }
+  assert.ok(unsure >= 3 && guesses >= 3, `${unsure} doubtful, ${guesses} not understood`);
+});
+
+test('counting the examples goes in small steps, so typing never waits for it', () => {
+  const steps = g.askCounting(g.ASK_CARDS.flatMap(([, , examples], topic) => examples.split('|').map(text => [topic, text])), g.ASK_CARDS.length); let count = 0, total = 0, longest = 0;
+  for (let done = false; !done; count++) { const t0 = performance.now(); done = steps.next().done === true; const ms = performance.now() - t0; total += ms; longest = Math.max(longest, ms); }
+  assert.ok(count > 10, `${count} steps`); assert.ok(longest < 60, `longest ${longest.toFixed(1)} ms of ${total.toFixed(0)}`);
+});

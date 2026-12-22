@@ -27,6 +27,8 @@ export interface MindStyle {
   readonly leave: number;
   /** A region it does not leave before nothing pays there any more. */
   readonly home?: number;
+  /** A region it never travels to. */
+  readonly avoid?: number;
   /** In a match for regions: takes the one where it stands as soon as it can pay, instead of waiting for a good moment. */
   readonly grabs?: boolean;
 }
@@ -121,7 +123,7 @@ export function mindForage(s: KernelState, seat: KernelSeat, style: MindStyle = 
   const more = left - trip + (lastDay ? 0 : (s.rules.totalDays - 1 - s.day) * s.rules.actions[seat]); // actions that remain after a trip
   let go = -1, rate = 0;
   if (more > 0 && (left >= 1 || trip === 0)) for (let r = 0; r < t.regions.length; r++) {
-    if (r === here) continue;
+    if (r === here || r === style.avoid) continue;
     const fare = kernelFare(s, seat, r);
     if (fare > side.cash) continue;
     const value = mindTrip(s, seat, r, kernelMeanFind(s, seat, r) - fare, trip, more, contest ? reach : null);

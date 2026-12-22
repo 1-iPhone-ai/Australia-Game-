@@ -78,11 +78,12 @@ function mindTourAt(s: KernelState, side: KernelSide, price: number, budget: num
 }
 
 /** Finds the price of an action and the tour that goes with it. The survey lists must be filled. */
-function mindFindTour(s: KernelState, seat: KernelSeat, budget: number, trip: number, reach: MindReach | null): MindTour {
+function mindFindTour(s: KernelState, seat: KernelSeat, budget: number, trip: number, reach: MindReach | null, avoid = -1): MindTour {
   const t = s.rules.tables, side = s.sides[seat], n = t.regions.length, home = side.region;
   for (let r = 0; r < n; r++) mindFind[r] = kernelMeanFind(s, seat, r);
   for (let from = 0; from < n; from++) { side.region = from; for (let to = 0; to < n; to++) mindFares[from * n + to] = from === to ? 0 : kernelFare(s, seat, to); }
   side.region = home;
+  if (avoid >= 0) for (let from = 0; from < n; from++) mindFares[from * n + avoid] = Infinity;
   let low: number = V101_WORK_WAGE, high = 0;
   for (let k = 0; k < t.sites.length; k++) if (mindWorth[k] > high) high = mindWorth[k];
   for (let r = 0; r < n; r++) if (mindOffer[r] > high) high = mindOffer[r];
@@ -112,7 +113,7 @@ export function mindTour(s: KernelState, seat: KernelSeat, style: MindStyle = MI
   const sure = side.abilityLeft >= 1 ? side.who.talents.sure : 0;
   mindSurvey(s, seat, style, sure);
   if (contest) mindSurveyMap(s, seat, style, reach);
-  const tour = mindFindTour(s, seat, mindActionsAhead(s, seat) * MIND_TUNE.budget, trip, contest ? reach : null);
+  const tour = mindFindTour(s, seat, mindActionsAhead(s, seat) * MIND_TUNE.budget, trip, contest ? reach : null, style.avoid);
   let best = -1, stay = 0, offer: KernelMove | null = null;
   for (const k of t.sitesIn[here]) { const gain = mindWorth[k] * Math.min(1, mindTries[k]); if (gain > stay) { stay = gain; best = k; } }
   if (mindOffer[here] > stay) { stay = mindOffer[here]; offer = mindOfferMove(s, seat, here); }
