@@ -1,0 +1,30 @@
+{
+  "name": "australia-game",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 5173",
+    "imports": "node tools/build/imports.mjs",
+    "release": "node tools/build/release.mjs",
+    "typecheck": "tsc -p tsconfig.json --pretty false",
+    "test": "node tools/test-all.mjs",
+    "test:self": "node tools/selftest/parallel.mjs",
+    "test:live": "node --test --test-concurrency=3 tests/live/",
+    "test:golden": "node tools/live/golden.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "jsdom": "^31.3.0",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.9.3",
+    "vite": "7.3.7"
+  }
+}

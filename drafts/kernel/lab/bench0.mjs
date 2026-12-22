@@ -1,0 +1,18 @@
+import { boot } from '/home/user/Australia-Game-/tools/live/boot.mjs';
+const say = console.log.bind(console);
+const t = await boot({});
+const g = t.g;
+const time = (name, f, n = 300000) => { for (let i = 0; i < 20000; i++) f(i); const a = performance.now(); let x = 0; for (let i = 0; i < n; i++) x += f(i); say(name.padEnd(28), ((performance.now() - a) / n * 1e6).toFixed(0) + ' ns', x > 0 ? '' : ' '); };
+const stats = { strength: 3, charisma: 5, luck: 4, intelligence: 3 };
+const types = ['physical', 'social', 'wildlife', 'educational'];
+time('odds core', i => g.computeChallengeSuccessChanceCore({ difficulty: 1 + i % 3, type: types[i & 3], stats, characterName: 'Tourist', level: 1 + (i & 7), weatherEffect: .05, seasonEffect: .1, eventBonus: 0, equipmentBonus: 0, underdogBonus: 0, leaderPenalty: 0, fatiguePenalty: .01, sabotagePenalty: 0, oddsCeiling: .85 }));
+time('reward core', i => g.computeChallengeRewardCore({ wager: 100 + i % 400, rewardMultiplier: 1.5 + (i % 10) / 10, characterName: 'Tourist', leaderPenalty: false, luckyStreak: false, consecutiveWins: i % 9, masteryCount: 1 + i % 4, payoutFactor: .8 }).reward);
+const codes = ['ACT','NSW','NT','QLD','SA','TAS','VIC','WA'];
+time('fare core', i => g.computeTravelCostCore({ from: codes[i & 7], to: codes[(i >> 3) & 7], characterName: 'Explorer', mastery: ['Treasure Hunter'], weatherMod: 1.15, seasonMod: 1.1, eventMod: 1 }));
+const seller = { character: { name: 'Businessman', craftingBonus: { effect: { sellBonus: .2 } } }, masteryUnlocks: ['Investment Genius'] };
+const goods = ['Coral', 'Wine', 'Gold', 'Coal'];
+time('sale price', i => g.v99ComputeSellPrice({ resource: goods[i & 3], listPrice: 100 + i % 100, region: codes[i & 7], unitsAlreadySold: i % 10, activeEvents: [{ region: 'WA', effect: { resourcePrice: { Gold: 1.5 } } }], season: 'Summer', seller, isUnderdog: false, leaderTax: false, approachesEnabled: false, sabotageEnabled: false }).finalPrice);
+time('buy quote x1', i => g.v101QuoteMarketPurchase({ resource: goods[i & 3], region: codes[i & 7], quantity: 1, listPrice: 120, tariffRate: .1, pressureUnits: 0, activeEvents: [], season: 'Summer', buyer: seller }).total);
+time('pay factor', i => g.v101ChallengePayoutFactor((i % 100) / 100));
+await t.unmount?.();
+process.exit(0);

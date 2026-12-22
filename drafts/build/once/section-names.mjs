@@ -1,0 +1,20 @@
+// Readable file names for the sections of the single file: section id (and occurrence) -> folder/name.
+export const NAMES = {
+  '1': 'app/react-imports', '1B': 'rival/memory', '2': 'data/regions-challenges-goods', '3': 'data/types', '4': 'data/default-settings',
+  '5': 'core/helpers', '6': 'saves/save-load-replay', '7': 'rules/actions-and-reducer', '8': 'rules/economy-and-teams', '9': 'rival/decision-systems', '10': 'rival/governance',
+  '11': 'screens/automation-and-advanced', '12': 'advice/ask-the-game', '13': 'assistants/guardian', '14': 'assistants/co-pilot', '15': 'assistants/command-center', '16': 'assistants/strategy-planner',
+  '17': 'screens/shared-parts', '18': 'assistants/team-oversight', '19': 'screens/settings-hub', '20': 'screens/feature-parts', '20B': 'screens/play-experience',
+  '20C': 'advice/game-intelligence-2', '20D': 'advice/team-intelligence', '20E': 'advice/game-intelligence-3', '20F': 'advice/background-ai', '20G': 'advice/settings-intelligence',
+  '20H': 'world/diplomacy', '20I': 'world/world-reactions', '20J': 'world/living-regions', '20K': 'world/factions', '20L': 'advice/cohesion', '20M': 'lab/balance-lab', '20N': 'screens/guided-learning',
+  '20O': 'rules/scenarios-and-dilemmas', '20P': 'screens/feedback-and-polish', '20Q': 'saves/stability-and-release-checks', '20R': 'rival/turn-controller',
+  '20S': 'world/national-systems', '20T': 'world/industries', '20U': 'world/infrastructure', '20V': 'world/megaprojects', '20W': 'world/development-strategy', '20X': 'world/innovation', '20Y': 'world/resilience', '20Z': 'world/national-priorities',
+  '20AA': 'world/economic-geography', '20AB': 'world/strategic-capital', '20AC': 'world/workforce', '20AC#2': 'world/workforce-engine', '20AC#3': 'world/workforce-adapters', '20AC#4': 'world/workforce-screens', '20AC#5': 'world/workforce-checks',
+  '20AD': 'world/state-capacity', '20AD#2': 'world/state-capacity-screens', '20AE': 'world/public-finance', '20AF': 'world/households', '20AG': 'advice/experience-modes',
+  '20AH': 'rules/challenge-decisions', '20AI': 'rules/challenge-expansion', '20AJ': 'screens/map-motion-sound', '20AK': 'rival/opponent-mind', '20AL': 'rules/match-shape', '20AM': 'core/state-slices', '20AN': 'screens/first-run',
+  '20AO': 'core/type-hardening', '20AP': 'saves/campaign', '20AQ': 'data/foundations-v99', '20AR': 'advice/trustworthy-advice', '20AS': 'rival/match-flow', '20AT': 'saves/session-safety', '20AU': 'screens/play-screen-v99',
+  '20AV': 'saves/match-recovery', '20AW': 'screens/match-journal', '20AX': 'screens/turn-digest', '20AY': 'data/foundations-v100', '20AZ': 'rules/rival-races', '20BA': 'data/foundations-v101', '20BB': 'rules/pay-and-challenge-balance',
+  '20BC': 'rival/parity-and-recap', '20BD': 'rules/match-rules-and-endings', '20BE': 'saves/first-run-and-save-safety', '20BF': 'screens/play-screen-v101', '20BG': 'screens/settings-truth', '20BH': 'advice/advice-you-can-trust', '20BI': 'world/world-layer-honesty',
+  '20BJ': 'rules/content-and-daily', '20BK': 'core/engine-integrity', '20BL': 'data/foundations-v110', '20BM': 'screens/find-anything', '20BN': 'screens/settings-layers', '20BO': 'screens/find-anything-words', '20BP': 'screens/whats-in-the-game', '20BQ': 'screens/whats-in-the-game-map',
+  '20BR': 'screens/docked-panel', '20BS': 'screens/docked-panel-map', '20BT': 'screens/one-look', '20BU': 'screens/switch-over', '20BV': 'screens/clean-ups-v110', '20BW': 'screens/switch-over-checks', '20BX': 'data/foundations-v111',
+  '21': 'app/australia-game', '22': 'app/root',
+};
