@@ -9,3 +9,10 @@ The owner settled these before the work began: Atlas is the interface for deskto
 | 3 | A repair that changes how a match plays out applies only to matches started on V11.1 or later (rules stamp 1110). Older matches and Classic V10.0 rules keep their behaviour, faults included. | Old saves must finish under their original rules, and replays must stay exact. | No |
 | 4 | Test hooks are added while the test bundle is built, never written in the game. | The shipped file must not carry test code. | No |
 | 5 | jsdom is a development dependency. The game itself still depends only on React. | Mounted tests need a page; the player never downloads it. | No |
+| 6 | The approved move is checked again when it runs. It is never replaced by another one. | The brief asks for exactly this, and the player's word must count. | No |
+| 7 | The national readings (row 7) are repaired for new matches only. | The rival multiplies some scores by them, so an old save would play on differently. | No |
+| 8 | A region alarm needs the rival to stand in the region and to have the money. It can miss a rival who first earns or travels. | A warning that is wrong nine times in ten teaches players to ignore warnings. V11.4 replaces the rule with the forecast. | No |
+| 9 | Each paid decision now pays back something that counts. Paying before day 10 is still a poor deal for a casual player. | The amounts are a first setting. | Yes: do players find the choices interesting? |
+| 10 | The mounted tests run on a clock that waits for the game. | On a busy computer the pauses of several actors ended in another order and the same match came out differently. | No |
+| 11 | The Atlas components and the picture check were built before the engine work reached them. | They depend on nothing in the game, and later milestones can be compared with the approved look from the start. | No |
+

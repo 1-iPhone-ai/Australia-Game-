@@ -33,7 +33,7 @@ say('odds', n, 'cases,', bad, 'different'); const odds = n;
 // ---- pay: stakes x streaks x times won x perks
 for (const c of chars) for (const stake of [50, 137, 500, 1850]) for (const streak of [0, 2, 4, 6, 9, 14]) for (const times of [1, 2, 3, 4, 7]) for (const lucky of [false, true]) for (const k of [0, 5, 11, 18, 29]) for (const factor of [1, .83, .51]) {
   const site = T.sites[k];
-  eq(g.rulePrize(stake, site.reward, factor, c === 'Tourist', c === 'Businessman', false, lucky, streak, times), g.computeChallengeRewardCore({ wager: stake, rewardMultiplier: site.reward, characterName: c, leaderPenalty: false, luckyStreak: lucky, consecutiveWins: streak, masteryCount: times, payoutFactor: factor }).reward, `pay ${c} ${stake} ${streak} ${times} ${lucky}`);
+  eq(g.rulePrize(stake, site.reward, factor, g.KERNEL_TALENTS[c].prize, false, lucky, streak, times), g.computeChallengeRewardCore({ wager: stake, rewardMultiplier: site.reward, characterName: c, leaderPenalty: false, luckyStreak: lucky, consecutiveWins: streak, masteryCount: times, payoutFactor: factor }).reward, `pay ${c} ${stake} ${streak} ${times} ${lucky}`);
 }
 say('pay', n - odds, 'cases,', bad, 'different so far'); let mark = n;
 // ---- fares

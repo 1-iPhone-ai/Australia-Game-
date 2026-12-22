@@ -1346,7 +1346,7 @@ export function setCoPilotWaitingShell(visible: boolean, actorLabel?: string): v
     }
     const nameRaw = actorLabel && String(actorLabel).trim() ? String(actorLabel) : 'Another player';
     const name = nameRaw.replace(/</g, '&lt;');
-    el.innerHTML = `<div style="max-width:560px"><div style="font-size:20px;font-weight:800;color:#93c5fd">Co-Pilot is waiting for other players</div><p style="margin-top:12px;color:#cbd5e1;line-height:1.5">${name} is taking their turn. Adam’s turn will resume automatically. Do not refresh.</p></div>`;
+    el.innerHTML = `<div style="max-width:560px"><div style="font-size:20px;font-weight:800;color:#93c5fd">Co-Pilot is waiting for other players</div><p style="margin-top:12px;color:#cbd5e1;line-height:1.5">${name} is taking their turn. Yours starts by itself afterwards.</p></div>`;
   } catch {
     // shell must never throw
   }
@@ -4096,7 +4096,7 @@ export const V99_CHANGELOG = [
 const ACTION_GROUPS = {
   primary: ["challenges", "travel", "market", "endTurn"],
   secondary: ["workshop", "resourceMarket", "contracts", "investments", "shop", "progress"],
-  advanced: ["loans", "sabotage", "negotiations", "governance", "teamAiSettings", "automation", "replay", "diagnostics", "settings", "help", "history"]
+  advanced: ["loans", "sabotage", "negotiations", "governance", "teamAiSettings", "automation", "replay", "settings", "help", "history"]
 } as const;
 
 const TEAM_MODE_AI_SYSTEM_PROFILE_OPTIONS: TeamModeAiSystemProfile[] = [
@@ -5581,7 +5581,7 @@ export const WIN_METRIC_PROFILES: Record<WinMetric, WinMetricProfile> = {
     label: 'Most Money',
     shortLabel: 'Money',
     icon: '💰',
-    description: 'Money mode: winner is based on raw cash only.',
+    description: 'Money mode: the most cash wins, after the loans still owed are taken off.',
     formatValue: (val) => `$${Math.round(val).toLocaleString('en-AU')}`,
     formatCoachValue: (val) => `$${Math.round(val).toLocaleString('en-AU')}`,
     getDisplayLabel: (opts) => `${opts?.sideLabel ? opts.sideLabel + ' ' : ''}${opts?.isTeam ? 'Cash' : 'Money'}`,
@@ -10828,26 +10828,25 @@ export function canonicalStateFromCheckpoint(checkpoint: any): CanonicalGameStat
 // Phase C: Authoritative Pure Selectors
 export type ActionExecutionContext = GameplayExecutionContext;
 
-type GameActionType =
-  | 'move'
-  | 'movement'
-  | 'travel'
-  | 'invest'
-  | 'investment'
-  | 'buy_equipment'
-  | 'equipment'
-  | 'market_trade'
-  | 'trade'
-  | 'sabotage'
-  | 'support'
-  | 'ai_action'
-  | 'governance_decision'
-  | 'governance'
-  | 'emergency_override'
-  | 'emergency'
-  | 'end_turn'
-  | 'turn_end'
-  | string;
+/** V11.1: every action type reduceGameAction handles; a type outside this list does not compile. */
+export type GameActionType =
+  | 'copilot_telemetry_noop' | 'copilot_event' | 'copilot_recommendation_accepted' | 'copilot_takeover_started' | 'copilot_takeover_interrupted' | 'copilot_rescue_triggered' | 'move' | 'movement'
+  | 'travel' | 'emergency_loan' | 'take_advanced_loan' | 'take_loan' | 'draw_credit_line' | 'repay_emergency_loan' | 'repay_advanced_loan' | 'repay_loan' | 'refinance_advanced_loan'
+  | 'start_infrastructure_project' | 'build_infrastructure' | 'start_expedition' | 'launch_expedition' | 'emergency_rescue' | 'mitigate_crisis' | 'work' | 'craft' | 'challenge_approach' | 'challenge'
+  | 'double_or_nothing' | 'region_deposit' | 'give_cash' | 'transfer_cash' | 'transfer_resource' | 'invest' | 'investment' | 'buy_investment' | 'invest_for_actor' | 'buy_equipment' | 'equipment'
+  | 'buy_equipment_for_actor' | 'market_trade' | 'trade' | 'buy_market' | 'buyResource' | 'sell' | 'sellResource' | 'sabotage' | 'support' | 'ai_action' | 'governance_decision' | 'governance'
+  | 'emergency_override' | 'emergency' | 'end_turn' | 'turn_end' | 'accept_regional_contract' | 'acceptContract' | 'cancel_regional_contract' | 'cancelContract' | 'fulfill_regional_contract'
+  | 'fulfillContract' | 'invest_infrastructure_project' | 'investInfrastructure' | 'megaproject_command' | 'progress_contract_objective' | 'progressContractObjective' | 'deliver_contract_objectives'
+  | 'expire_regional_contracts' | 'expireRegionalContracts' | 'startInfrastructureProject' | 'contribute_infrastructure_labor' | 'contributeInfrastructureLabor' | 'complete_infrastructure_project'
+  | 'completeInfrastructureProject' | 'upgrade_regional_dev_level' | 'upgradeRegionalDevLevel' | 'apply_regional_bonus' | 'applyRegionalBonus' | 'startExpedition' | 'start_narrative_story_leg'
+  | 'START_NARRATIVE_STORY_LEG' | 'startNarrativeStoryLeg' | 'set_expedition_risk' | 'setExpeditionRisk' | 'resolve_expedition_beat_choice' | 'RESOLVE_EXPEDITION_BEAT_CHOICE'
+  | 'resolveExpeditionBeatChoice' | 'resolve_expedition_beat' | 'RESOLVE_EXPEDITION_BEAT' | 'advance_story_choice' | 'ADVANCE_STORY_CHOICE' | 'resolve_story_outcome' | 'RESOLVE_STORY_OUTCOME'
+  | 'advance_expedition_day' | 'ADVANCE_EXPEDITION_DAY' | 'advanceExpeditionDay' | 'resolve_expedition_node' | 'resolveExpeditionNode' | 'BUY_SUPPLIES' | 'buy_supplies' | 'buySupplies'
+  | 'CONSUME_SUPPLIES' | 'consume_supplies' | 'consumeSupplies' | 'SET_CONDITION' | 'set_condition' | 'setCondition' | 'TRIGGER_FORCED_RETREAT' | 'trigger_forced_retreat' | 'triggerForcedRetreat'
+  | 'RESTOCK_SUPPLIES' | 'restock_supplies' | 'restockSupplies' | 'equip_relic' | 'equipRelic' | 'unequip_relic' | 'unequipRelic' | 'resolve_crisis_choice' | 'resolveCrisisChoice' | 'mitigateCrisis'
+  | 'GAIN_CAREER_XP' | 'UNLOCK_ACHIEVEMENT' | 'use_relic_ability' | 'useRelicAbility' | 'abort_expedition' | 'abortExpedition' | 'create_replay_branch' | 'createReplayBranch' | 'switch_replay_branch'
+  | 'switchReplayBranch' | 'create_whatif_timeline' | 'createWhatIfTimeline' | 'switch_active_timeline' | 'switchActiveTimeline' | 'simulate_alternative_action' | 'simulateAlternativeAction'
+  | 'compute_branch_delta' | 'computeBranchDelta' | 'prune_replay_branch' | 'pruneReplayBranch' | 'merge_timeline_outcomes' | 'mergeTimelineOutcomes';
 
 export interface GameAction {
   type: GameActionType;
@@ -11452,6 +11451,21 @@ export function reduceGameAction(
                 turn: nextState.turn
               });
             }
+            actionExecuted = true;
+          }
+          break;
+        }
+
+        // V11.1: diplomacy builds this action for goods promised in a deal, and no case handled it.
+        case 'transfer_resource': {
+          const resource = String(action.parameters?.resource || action.item || '');
+          const quantity = Math.floor(Number(action.parameters?.quantity) || 0);
+          const receiver = nextState.actorsById[String(action.targetActorId || action.parameters?.targetActorId || '')];
+          const held = (actor?.inventory || []).filter(item => item === resource).length;
+          if (actor && receiver && receiver !== actor && quantity > 0 && held >= quantity) {
+            let left = quantity;
+            actor.inventory = (actor.inventory || []).filter(item => item !== resource || left-- <= 0);
+            receiver.inventory = [...(receiver.inventory || []), ...Array(quantity).fill(resource)];
             actionExecuted = true;
           }
           break;
@@ -13319,7 +13333,7 @@ export const SETTINGS_HUB_FIELD_META: Record<string, SettingsHubFieldMeta> = {
   },
   campaignModeEnabled: {
     key: 'campaignModeEnabled', tab: 'gameplay', label: 'Campaign Mode',
-    description: 'Enables multi-chapter narrative campaign story mode.',
+    description: 'Shows the first chapter of a story campaign and tracks its objectives; the later chapters do not open in this version.',
     tags: ['Scenario', 'Campaign'], chips: ['Campaign']
   },
   whatIfTimelinesEnabled: {
@@ -13471,7 +13485,7 @@ export const SETTINGS_HUB_FIELD_META: Record<string, SettingsHubFieldMeta> = {
     key: 'externalTerritoriesEnabled',
     tab: 'competition',
     label: 'External Territories System',
-    description: 'Master toggle for 7 offshore Australian external territories across 3 operational tiers (Norfolk Island, Christmas Island, Cocos Islands, Coral Sea Islands, Ashmore & Cartier Islands, Australian Antarctic Territory, Heard & McDonald Islands).',
+    description: 'Master toggle for 8 offshore places across 3 operational tiers (Lord Howe Island, Norfolk Island, Christmas Island, Cocos Islands, Coral Sea Islands, Ashmore & Cartier Islands, Australian Antarctic Territory, Heard & McDonald Islands).',
     tags: ['Team Mode', 'Travel', 'Economy'],
     chips: ['Off by default', 'Travel']
   },
@@ -13514,7 +13528,7 @@ export const SETTINGS_HUB_FIELD_META: Record<string, SettingsHubFieldMeta> = {
   },
   adaptiveAiEnabled: {
     key: 'adaptiveAiEnabled', tab: 'aiTeams', label: 'Adaptive AI ("Comeback Mode")',
-    description: 'AI gets more aggressive when it is falling behind.',
+    description: 'In Team Mode, an AI team that falls behind takes bigger risks. The one-on-one rival announces the change and plays the same moves.',
     tags: ['AI', 'Advanced']
   },
   aiWinConditionAdaptationV2Enabled: {
@@ -13691,7 +13705,8 @@ const createDefaultNotificationSettings = (): NotificationSettings => ({
     task_completion: 5,
     challenge_result: 8,
     level_up: 10,
-    system: 10
+    system: 10,
+    copilot: 5
   },
   typeFilters: {
     ai_travel: true,
@@ -13714,7 +13729,8 @@ const createDefaultNotificationSettings = (): NotificationSettings => ({
     task_completion: true,
     challenge_result: true,
     level_up: true,
-    system: true
+    system: true,
+    copilot: true
   },
   opacity: 100,
   maxVisible: 3,
@@ -17398,7 +17414,8 @@ type NotificationType =
   | 'control_gain' | 'control_lost' | 'deposit' | 'cashout'
   | 'proposal_received' | 'proposal_accepted' | 'proposal_declined'
   | 'proposal_completed' | 'counter_proposal' | 'task_completion'
-  | 'challenge_result' | 'level_up' | 'system';
+  | 'challenge_result' | 'level_up' | 'system'
+  | 'copilot'; // V11.1: the Co-Pilot's own moves (they were sent with this type, which no list had, so every one was filtered out)
 
 type NotificationClearShortcut = 'ctrl+shift+c' | 'ctrl+alt+c' | 'disabled';
 
@@ -18182,14 +18199,6 @@ export interface FloatingWidgetDockProps {
 
 declare var uiState: any;
 
-export interface NotificationLaneManagerProps {
-  settings?: NotificationLaneSettings;
-  notifications?: Array<{ id: string; title?: string; message?: string; severity?: string; type?: string; persistent?: boolean; notificationType?: string; [key: string]: any }>;
-  onDismiss?: (id: string) => void;
-  surfaceManagerState?: GlobalUISurfaceManagerState;
-  uiState?: UiState;
-}
-
 export interface FloatingUIConflictControlSettings {
   enabled: boolean;                 // Master toggle (default: true)
   allowRelocation: boolean;         // Relocate lower priority widgets (default: true)
@@ -18725,7 +18734,7 @@ export const SMART_CONTROLLABLE_SETTINGS_REGISTRY: SmartControllableSettingDefin
     key: 'expandedChallengeContentEnabled',
     category: 'difficulty',
     label: 'Expanded Challenge Content',
-    description: '128 more hand-written challenges across the eight regions, shown on a rotating 4-slot board you can scout.',
+    description: '132 more hand-written challenges across the eight regions, shown on a rotating 4-slot board you can scout.',
     valueType: 'boolean',
     defaultValue: false,
     validate: (v: unknown) => typeof v === 'boolean',
@@ -19475,7 +19484,7 @@ export const SMART_CONTROLLABLE_SETTINGS_REGISTRY: SmartControllableSettingDefin
     key: 'fogOfWarEnabled',
     category: 'difficulty',
     label: 'Fog of War',
-    description: 'Hides unvisited region details, opponent inventories, and hidden actions from you. V10.1 (SECTION 20BC): the one-on-one rival still reads your cash and net worth when it chooses its moves.',
+    description: 'The INTELLIGENCE tab predicts the rival only from what you could have seen; the PLAY screen hides nothing. V10.1 (SECTION 20BC): the one-on-one rival still reads your cash and net worth when it chooses its moves.',
     valueType: 'boolean',
     defaultValue: false,
     validate: (v: any) => typeof v === 'boolean',
@@ -24909,7 +24918,7 @@ function createGameActionFromReplayEvent(ev: ReplayEvent | any): GameAction {
   const actorId = ev?.actorId || payload.actorId || 'player';
   const teamId = ev?.teamId || payload.teamId || (actorId === 'player' ? 'team_player' : 'team_ai');
   return {
-    type: rawType,
+    type: rawType as GameActionType, // V11.1: a recording may name an action of another version; the reducer reports it as not handled
     actorId,
     teamId,
     payload: canonicalPayload,
@@ -27847,7 +27856,27 @@ export function mapGoalKindToPlanType(goal: TeamGoal, context: TeamAiContext): T
 // ============================================================================
 // SECTION 7: CORE GAMEPLAY SYSTEMS
 // ============================================================================
-export function gameStateReducer(state: any, action: any) {
+/** V11.1: every action type the match reducer handles; a type outside this list does not compile. */
+export type GameStateActionType =
+  | 'NEXT_DAY' | 'UPDATE_WEATHER' | 'UPDATE_REGIONAL_STANDING' | 'UPDATE_RESOURCE_PRICES' | 'ADD_EVENT' | 'REMOVE_EVENT' | 'UPDATE_MARKET_TREND' | 'SET_GAME_MODE' | 'SET_SCENARIO_OUTCOME'
+  | 'SET_CUSTOM_SCENARIO_BUILDER' | 'SET_CAMPAIGN_STATE' | 'SET_NARRATIVE_POPUP' | 'APPLY_CONTENT_STEP' | 'SET_CRISIS_CHAIN_STATE' | 'SET_PUBLIC_STABILITY_STATE' | 'SET_PLAYER_STATE'
+  | 'UPDATE_PLAYER' | 'CREATE_WHATIF_TIMELINE' | 'createWhatIfTimeline' | 'SET_ACTIVE_TIMELINE' | 'SWITCH_TIMELINE' | 'SWITCH_REPLAY_BRANCH' | 'switchReplayBranch' | 'SET_TURN' | 'ADVANCE_ACTOR_TURN'
+  | 'COPILOT_RESUME_AFTER_OPPONENTS' | 'SET_CURRENT_ACTOR' | 'SET_TURN_ORDER' | 'SET_TURN_COUNTER' | 'SET_ROUND_NUMBER' | 'SET_AUTOPLAY' | 'SET_DIRECTIVE_STRENGTH' | 'SET_AI_THINKING'
+  | 'SET_AI_DIFFICULTY' | 'INCREMENT_ACTIONS' | 'RESET_ACTIONS' | 'SET_PLAYER_ACTIONS' | 'INCREMENT_PLAYER_ACTIONS' | 'SET_ACTION_LIMITS_ENABLED' | 'SET_MAX_ACTIONS' | 'SET_ALL_CHALLENGES_COMPLETED'
+  | 'SET_AI_MOOD' | 'ADD_PRICE_HISTORY' | 'ADD_NET_WORTH_HISTORY' | 'UPDATE_BEST_DAY' | 'UPDATE_SUPPLY_DEMAND' | 'UPDATE_PURCHASE_PRESSURE' | 'SET_DOUBLE_OR_NOTHING' | 'UPDATE_ACTIVE_EVENTS'
+  | 'SET_DYNAMIC_EVENT' | 'SET_BANKRUPTCY_TRACKER' | 'SET_DOMINANCE_TRACKER' | 'APPROVE_AUTO_MODE_PROPOSAL' | 'REJECT_AUTO_MODE_PROPOSAL' | 'DISMISS_AUTO_MODE_PROPOSAL' | 'SNOOZE_AUTO_MODE_PROPOSAL'
+  | 'UPDATE_GAME_STATE' | 'EVALUATE_AUTO_MODE_TURN_STEP' | 'SET_ADAPTIVE_AI_PHASE' | 'SET_ADAPTIVE_AI_DAYS_TRIGGERED' | 'SET_PLAYER_DOMINANCE_DAYS' | 'UPDATE_AI_PATTERN_DATA'
+  | 'SET_AI_STRATEGY_FOCUS' | 'SET_REGION_CONTROL_DATA' | 'V96_FIRST_RUN_PATCH' | 'V96_MATCH_SHAPE_PATCH' | 'ADD_CHALLENGE_COMPLETION' | 'SET_GRAND_TOUR_STATE' | 'SET_NEGOTIATION_DATA'
+  | 'SET_DECISION_STATE' | 'RECORD_DECISION_TRACE' | 'UPDATE_DECISION_EXECUTION_RESULT' | 'SET_GAME_ACTIVITY_LEDGER_STATE' | 'EVALUATE_ACTIVITY_LEDGER_EXPECTATIONS'
+  | 'RECORD_GAME_ACTIVITY_LEDGER_EVENT' | 'TOGGLE_BOOKMARK_GAME_ACTIVITY_LEDGER_EVENT' | 'ANNOTATE_GAME_ACTIVITY_LEDGER_EVENT' | 'TAG_GAME_ACTIVITY_LEDGER_EVENT' | 'CREATE_DIAGNOSTIC_COLLECTION'
+  | 'UPDATE_DIAGNOSTIC_COLLECTION' | 'DELETE_DIAGNOSTIC_COLLECTION' | 'PRUNE_GAME_ACTIVITY_LEDGER' | 'CLEAR_ARCHIVED_GAME_ACTIVITY_LEDGER' | 'CLEAR_ARCHIVED_LEDGER_EVENTS' | 'RESET_GAME'
+  | 'GAIN_CAREER_XP' | 'UNLOCK_ACHIEVEMENT' | 'UPDATE_CAREER_STATS' | 'RESET_CAREER_PROGRESS' | 'SET_INTEL_INVESTMENT' | 'DISPATCH_RECON_MISSION' | 'EXECUTE_RECON_MISSION' | 'UPDATE_FOG_OF_WAR'
+  | 'RESOLVE_RECON_MISSION' | 'MODIFY_AI_TRUST' | 'SET_DIPLOMATIC_STANCE' | 'APPLY_RIVALRY_MODIFIER' | 'UPDATE_AI_RELATIONSHIPS' | 'SAVE_CUSTOM_SCENARIO' | 'LOAD_CUSTOM_SCENARIO'
+  | 'GENERATE_DEBRIEF_REPORT' | 'MIGRATE_SAVE_DATA' | 'RUN_DETERMINISM_CHECK' | 'LOG_STATE_CHECKSUM' | 'SET_TAKEOVER_SESSION' | 'UPDATE_TAKEOVER_SESSION' | 'UPDATE_GAME_STATE_FUNCTION'
+  | 'COPILOT_COMMIT' | 'LOAD_STATE';
+export type GameStateAction = { [K in GameStateActionType]: { type: K; payload?: any; parameters?: Record<string, any>; event?: any } }[GameStateActionType];
+
+export function gameStateReducer(state: any, action: GameStateAction) {
   switch (action.type) {
     case 'NEXT_DAY': {
       const newDay = state.day + 1;
@@ -29110,11 +29139,13 @@ export function gameStateReducer(state: any, action: any) {
         isAiThinking: Boolean(action.payload?.isAiThinking ?? false)
       };
     }
-    default:
+    default: {
+      const unhandled: never = action; // V11.1: the compiler stops here when a listed type has no case
       if (typeof process !== 'undefined' && process.env?.NODE_ENV !== 'production') {
-        console.warn(`[gameStateReducer] Unhandled action type: "${(action as FlexibleAction)?.type}"`, action);
+        console.warn(`[gameStateReducer] Unhandled action type: "${(unhandled as FlexibleAction)?.type}"`, unhandled);
       }
       return state;
+    }
   }
 }
 
@@ -34165,7 +34196,7 @@ export function recordGameActivityLedgerEvent(
   if (event) {
     globalGameActivityLedgerEvents.push(event);
   }
-  return playerReducer(state, {
+  return gameStateReducer(state, { // V11.1: was sent to the player reducer, which has no such case
     type: 'RECORD_GAME_ACTIVITY_LEDGER_EVENT',
     payload: {
       event,
@@ -36553,7 +36584,16 @@ export function generateMatchStoryTimeline(
   };
 }
 
-export function playerReducer(state: any, action: any) {
+/** V11.1: every action type the player reducer handles; a type outside this list does not compile. */
+export type PlayerActionType =
+  | 'UPDATE_MONEY' | 'SET_ACTIVE_JOURNEY' | 'SET_REGION' | 'COMPLETE_CHALLENGE' | 'RESET_STREAK' | 'COLLECT_RESOURCES' | 'SELL_RESOURCE' | 'INCREMENT_ACTIONS' | 'RESET_ACTIONS'
+  | 'CONSUME_ACTION_POINTS' | 'USE_ACTION_OVERRIDE' | 'GAIN_XP' | 'USE_SPECIAL_ABILITY' | 'RESET_SPECIAL_ABILITY' | 'UNLOCK_MASTERY' | 'MARK_FREE_CHALLENGE_USED' | 'RESET_DAILY_STATE'
+  | 'RESET_SEASONAL_CHALLENGES' | 'SET_LOANS' | 'SET_INVENTORY' | 'MERGE_STATE' | 'RESET_PLAYER' | 'EVALUATE_ACTIVITY_LEDGER_EXPECTATIONS' | 'UPDATE_GAME_STATE_PARTIAL' | 'LOAD_STATE'
+  | 'BUY_SUPPLIES' | 'buy_supplies' | 'buySupplies' | 'CONSUME_SUPPLIES' | 'consume_supplies' | 'consumeSupplies' | 'SET_CONDITION' | 'set_condition' | 'setCondition' | 'TRIGGER_FORCED_RETREAT'
+  | 'trigger_forced_retreat' | 'triggerForcedRetreat' | 'RESTOCK_SUPPLIES' | 'restock_supplies' | 'restockSupplies';
+export type PlayerAction = { [K in PlayerActionType]: { type: K; payload?: any } }[PlayerActionType];
+
+export function playerReducer(state: any, action: PlayerAction) {
   switch (action.type) {
     case 'UPDATE_MONEY':
       return { ...state, money: Math.max(0, state.money + action.payload) };
@@ -36784,11 +36824,13 @@ export function playerReducer(state: any, action: any) {
         condition: newCondition
       };
     }
-    default:
+    default: {
+      const unhandled: never = action; // V11.1: the compiler stops here when a listed type has no case
       if (typeof process !== 'undefined' && process.env?.NODE_ENV !== 'production') {
-        console.warn(`[playerReducer] Unhandled action type: "${(action as FlexibleAction)?.type}"`, action);
+        console.warn(`[playerReducer] Unhandled action type: "${(unhandled as FlexibleAction)?.type}"`, unhandled);
       }
       return state;
+    }
   }
 }
 
@@ -38121,25 +38163,6 @@ export function addGuardianSessionOverride(
   return {
     ...state,
     activeSessionOverrides: [...existing, processedOverride],
-  };
-}
-
-export function clearGuardianSessionOverrides(
-  state: Record<string, unknown>,
-  currentTurn: number
-): Record<string, unknown> {
-  const existing = Array.isArray(state.activeSessionOverrides)
-    ? (state.activeSessionOverrides as readonly GuardianActiveSessionOverride[])
-    : [];
-  const active = existing.filter((ov) => {
-    if (ov.scope === 'once') return false;
-    const expTurn = ov.expiresTurn ?? currentTurn;
-    if (ov.scope === 'turn' && currentTurn > expTurn) return false;
-    return true;
-  });
-  return {
-    ...state,
-    activeSessionOverrides: active,
   };
 }
 
@@ -42460,7 +42483,7 @@ export function processAskGameQuerySync(
 
 export interface UseAskGameAIStateOptions {
   gameState: any;
-  setGameState?: any;
+  setGameState?: (action: GameStateAction) => void;
   gameSettings?: any;
   player?: any;
   isolatedReplayRuntime?: boolean;
@@ -44564,7 +44587,8 @@ export function evaluateContractRisk(
   }
 
   // Rule 2: Travel / Turn-End Causing Contract Expiration
-  if (['travel', 'expedition_begin', 'end_turn'].includes(normAction)) {
+  // V11.1: without a real duration this rule assumed two days and a $1,000 fine that the game never charges; a contract that ends tonight is the turn-end rule's.
+  if (['travel', 'expedition_begin', 'end_turn'].includes(normAction) && !(v111GuardianKnowsOnlyFacts(context) && typeof payload.travelDays !== 'number')) {
     const travelDays = typeof payload.travelDays === 'number' ? payload.travelDays : (normAction === 'end_turn' ? 1 : 2);
 
     activeContractIds.forEach((cId) => {
@@ -44622,6 +44646,7 @@ export function evaluateInfrastructureRisk(
   const actor = extractActorState(context);
   const currentCash = context.currentCash;
   const payload = context.actionPayload || {};
+  if (v111GuardianKnowsOnlyFacts(context) && typeof payload.cost !== 'number' && typeof payload.investmentAmount !== 'number') return risks; // V11.1: it judged a made-up $3,000 project
   const cost = typeof payload.cost === 'number' ? payload.cost : typeof payload.investmentAmount === 'number' ? payload.investmentAmount : 3000;
 
   // Rule 1: Unaffordable Construction Cost
@@ -44787,6 +44812,8 @@ export function evaluateTravelRisk(
   const actor = extractActorState(context);
   const currentCash = context.currentCash;
   const payload = context.actionPayload || {};
+  const facts = v111GuardianKnowsOnlyFacts(context);
+  if (facts && typeof payload.cost !== 'number' && typeof payload.travelCost !== 'number') return risks; // V11.1: nobody has chosen a trip yet; it judged a made-up $300 fare
   const travelCost = typeof payload.cost === 'number' ? payload.cost : typeof payload.travelCost === 'number' ? payload.travelCost : 300;
   const travelDays = typeof payload.travelDays === 'number' ? payload.travelDays : 2;
   const destination = typeof payload.destinationRegion === 'string' ? payload.destinationRegion : typeof payload.destination === 'string' ? payload.destination : 'remote';
@@ -44816,7 +44843,7 @@ export function evaluateTravelRisk(
 
   // Rule 2: Unaffordable Travel & Liquidity Deficit
   const debtInfo = extractActorDebt(actor);
-  const dailyMaintenance = typeof actor?.maintenanceCost === 'number' ? actor.maintenanceCost : 100;
+  const dailyMaintenance = typeof actor?.maintenanceCost === 'number' ? actor.maintenanceCost : facts ? 0 : 100; // V11.1: this game bills no daily upkeep
   const mandatoryTurnExpenses = dailyMaintenance + debtInfo.dailyLoanInterest;
   const postTravelCash = currentCash - travelCost;
 
@@ -45479,7 +45506,7 @@ export function evaluateActionTokenTurnEndRisk(
             evidence: [
               `Contract: '${title}'`,
               `Turns remaining: ${turnsRemaining}`,
-              `Available AP: ${context.currentActionTokens}`,
+              `Available AP: ${Number.isFinite(context.currentActionTokens) ? context.currentActionTokens : 'no limit'}`,
             ],
             assumptions: ['Next turn transition will trigger contract failure penalty.'],
             probability: 0.95,
@@ -45495,7 +45522,7 @@ export function evaluateActionTokenTurnEndRisk(
     });
 
     // Rule 2: Unspent Action Points Warning
-    if (context.currentActionTokens > 1) {
+    if (Number.isFinite(context.currentActionTokens) && context.currentActionTokens > 1) { // V11.1: without an action limit nothing is lost (it said "Infinity unused Action Points")
       risks.push({
         id: `risk_unspent_ap_${context.actorId}_t${context.turn}`,
         category: 'action_tokens',
@@ -46661,12 +46688,11 @@ export const GuardianInlineWarning: React.FC<GuardianInlineWarningProps> = ({
   onCreateSessionOverride,
   className = '',
 }) => {
+  const [expanded, setExpanded] = useState<boolean>(false); // V11.1: before the early return, because the warning now comes and goes
   const activeRisk = risk || evaluationResult?.risks?.[0];
   if (!activeRisk && (!evaluationResult || evaluationResult.risks.length === 0)) {
     return null;
   }
-
-  const [expanded, setExpanded] = useState<boolean>(false);
 
   const severity = activeRisk?.severity || evaluationResult?.highestSeverity || 'caution';
 
@@ -47119,7 +47145,7 @@ export const GuardianAiStatusPanel: React.FC<GuardianAiStatusPanelProps> = ({
                 {activeOverrides.length > 0 && onUpdateGameState && (
                   <button
                     onClick={() => {
-                      onUpdateGameState((st) => clearGuardianSessionOverrides(st, 999999));
+                      onUpdateGameState((st) => ({ ...st, activeSessionOverrides: [] })); // V11.1: "Clear All" kept every override made for the whole match
                     }}
                     className="px-2.5 py-1 bg-red-900/60 hover:bg-red-800 text-red-200 rounded font-semibold text-[11px]"
                   >
@@ -47634,7 +47660,7 @@ export const GuardianAiCenterModal: React.FC<GuardianAiCenterModalProps> = ({
                 {activeOverrides.length > 0 && onUpdateGameState && (
                   <button
                     onClick={() => {
-                      onUpdateGameState((st) => clearGuardianSessionOverrides(st, 999999));
+                      onUpdateGameState((st) => ({ ...st, activeSessionOverrides: [] })); // V11.1: "Clear All" kept every override made for the whole match
                     }}
                     className="px-3 py-1 bg-red-900/60 hover:bg-red-800 text-red-200 rounded font-semibold text-xs"
                   >
@@ -50324,11 +50350,11 @@ const NOTIFICATION_TYPES_ALL: NotificationType[] = [
   'control_gain', 'control_lost', 'deposit', 'cashout',
   'proposal_received', 'proposal_accepted', 'proposal_declined',
   'proposal_completed', 'counter_proposal', 'task_completion',
-  'challenge_result', 'level_up', 'system'
+  'challenge_result', 'level_up', 'system', 'copilot'
 ];
 
 const NOTIFICATION_GROUPS: Record<string, NotificationType[]> = {
-  ai_actions: ['ai_travel', 'ai_sabotage', 'ai_trade', 'ai_challenge'],
+  ai_actions: ['ai_travel', 'ai_sabotage', 'ai_trade', 'ai_challenge', 'copilot'],
   resource_updates: ['resource_buy', 'resource_sell', 'crafting', 'market'],
   region_control: ['control_gain', 'control_lost', 'deposit', 'cashout'],
   negotiation_events: ['proposal_received', 'proposal_accepted', 'proposal_declined', 'proposal_completed', 'counter_proposal', 'task_completion'],
@@ -61917,7 +61943,7 @@ export const CommandCenterDashboardModal: React.FC<CommandCenterDashboardModalPr
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="font-bold text-white">Enable Command Center</div>
-                        <div className="text-slate-400">Master toggle for AI Command Center telemetry</div>
+                        <div className="text-slate-400">Off closes this window. Turn it on again in Settings › AI Assistant Surfaces</div>
                       </div>
                       <input
                         type="checkbox"
@@ -62518,7 +62544,7 @@ export function validateCoPilotActionPermissions(
         source: 'co_pilot',
         day: state?.day || 1,
         turn: state?.turn || 1,
-        currentActionTokens: actorObj?.currentActionTokens ?? state?.player?.currentActionTokens ?? 3,
+        currentActionTokens: isV111Match(state) ? v111GuardianActions(actorObj, state?.gameSettings || state?.settings) : 3, // V11.1: the field it read does not exist, so it was always 3; Guardian can stop the Co-Pilot, so an older match keeps that
         currentCash: actorCash,
         activeContracts: [],
         activeExpeditions: [],
@@ -63146,6 +63172,9 @@ export interface CoPilotTakeoverSession {
   /** Latched when the human explicitly stopped Co-Pilot (distinct from waiting_for_other_players) */
   manualStopLatched?: boolean;
 
+  /** V11.1: the control mode the player had before "Let Co-Pilot take this turn"; it comes back when the session ends. */
+  v111ModeBefore?: V111ControlModeBefore;
+
   /** True while Co-Pilot owns the current human turn; non-executor ADVANCE/SET_TURN must not skip it */
   claimHeld?: boolean;
 
@@ -63268,7 +63297,7 @@ export function resolveEffectiveCoPilotAuthority(
         source: 'human_direct' as const,
         day: state.day || 1,
         turn: state.turn || 1,
-        currentActionTokens: player?.actionPoints || 3,
+        currentActionTokens: v111GuardianActions(player, state.gameSettings),
         currentCash: player?.money || 0,
         activeContracts: [],
         activeExpeditions: [],
@@ -64008,65 +64037,71 @@ export function formatCoPilotActionNotification(
   actorBefore?: any,
   actorAfter?: any
 ): { message: string; type: 'success' | 'info' | 'warning' | 'error' } {
+  // V11.1: every amount is the measured change in the player's cash; when it is not known the message gives no amount (it used to invent one).
+  const change = typeof verifiedDeltas?.cashDelta === 'number' && Number.isFinite(verifiedDeltas.cashDelta) ? Math.round(verifiedDeltas.cashDelta) : null;
+  const dollars = (n: number) => `$${Math.abs(n).toLocaleString('en-AU')}`;
+  const paid = change !== null && change < 0 ? ` for ${dollars(change)}` : '';
+  const got = change !== null && change > 0 ? ` for ${dollars(change)}` : '';
   switch (actionType) {
     case 'travel':
     case 'move':
     case 'movement': {
-      const origin = parameters?.origin || parameters?.from || actorBefore?.currentRegion || actorBefore?.location || 'NSW';
-      const dest = parameters?.destinationRegion || parameters?.targetRegion || parameters?.region || actorAfter?.currentRegion || 'VIC';
-      const cost = Math.abs(verifiedDeltas?.cashDelta !== undefined ? verifiedDeltas.cashDelta : (parameters?.cost || 0));
+      const origin = parameters?.origin || parameters?.from || actorBefore?.currentRegion || actorBefore?.location;
+      const dest = actorAfter?.currentRegion || parameters?.destinationRegion || parameters?.targetRegion || parameters?.region;
       return {
-        message: `🤖 Co-Pilot: You traveled from ${origin} to ${dest} for $${cost.toLocaleString('en-AU')}.`,
+        message: `🤖 Co-Pilot: You travelled${origin ? ` from ${origin}` : ''}${dest ? ` to ${dest}` : ''}${paid}.`,
         type: 'success'
       };
     }
     case 'sell':
     case 'sellResource':
     case 'sell_market': {
-      const amount = parameters?.quantity || parameters?.amount || 1;
-      const resource = parameters?.resource || parameters?.item || 'Gold';
-      const earned = verifiedDeltas?.cashDelta !== undefined ? Math.max(0, verifiedDeltas.cashDelta) : (parameters?.totalPrice || parameters?.price || 0);
+      const resource = parameters?.resource || parameters?.item || 'goods';
+      const count = (actor: any): number | null => Array.isArray(actor?.inventory) ? actor.inventory.filter((x: unknown) => x === resource).length : null;
+      const before = count(actorBefore), after = count(actorAfter);
+      const units = before !== null && after !== null && before > after ? `${before - after} ` : '';
       return {
-        message: `🤖 Co-Pilot: You sold ${amount} ${resource} for $${earned.toLocaleString('en-AU')}.`,
+        message: `🤖 Co-Pilot: You sold ${units}${resource}${got}.`,
         type: 'success'
       };
     }
     case 'buy_equipment':
     case 'equipment':
     case 'buy_equipment_for_actor': {
-      const itemName = parameters?.itemName || parameters?.name || parameters?.itemId || parameters?.item || 'Equipment';
-      const cost = Math.abs(verifiedDeltas?.cashDelta !== undefined ? verifiedDeltas.cashDelta : (parameters?.cost || parameters?.price || 1600));
+      const itemName = parameters?.itemName || parameters?.name || parameters?.itemId || parameters?.item || 'equipment';
       return {
-        message: `🤖 Co-Pilot: You purchased ${itemName} for $${cost.toLocaleString('en-AU')}.`,
+        message: `🤖 Co-Pilot: You purchased ${itemName}${paid}.`,
         type: 'success'
       };
     }
     case 'challenge': {
-      const reward = verifiedDeltas?.cashDelta !== undefined ? Math.max(0, verifiedDeltas.cashDelta) : (parameters?.reward || parameters?.amount || 850);
-      return {
-        message: `🤖 Co-Pilot: Your challenge succeeded and earned $${reward.toLocaleString('en-AU')}.`,
-        type: 'success'
-      };
+      // V11.1: a lost challenge is reported as lost (every result used to read "succeeded and earned").
+      const name = parameters?.challengeName || 'the challenge';
+      if (change === null || change === 0) return { message: `🤖 Co-Pilot: You took ${name}.`, type: 'info' };
+      return change > 0
+        ? { message: `🤖 Co-Pilot: You won ${name}: +${dollars(change)}.`, type: 'success' }
+        : { message: `🤖 Co-Pilot: You lost ${name}: -${dollars(change)}.`, type: 'warning' };
     }
     case 'take_loan':
     case 'take_advanced_loan':
     case 'emergency_loan':
     case 'draw_credit_line': {
-      const amount = verifiedDeltas?.cashDelta !== undefined ? Math.max(0, verifiedDeltas.cashDelta) : (parameters?.principal || parameters?.amount || 1000);
       return {
-        message: `🤖 Co-Pilot: Your loan request added $${amount.toLocaleString('en-AU')} cash.`,
+        message: change !== null && change > 0 ? `🤖 Co-Pilot: You borrowed ${dollars(change)}.` : '🤖 Co-Pilot: You took a loan.',
         type: 'success'
       };
     }
     case 'repay_loan':
+    case 'repay_emergency_loan':
     case 'repay_advanced_loan':
     case 'repay_debt': {
-      const amount = Math.abs(verifiedDeltas?.debtDelta !== undefined ? verifiedDeltas.debtDelta : (parameters?.amount || 500));
       return {
-        message: `🤖 Co-Pilot: You repaid $${amount.toLocaleString('en-AU')} of loan principal.`,
+        message: change !== null && change < 0 ? `🤖 Co-Pilot: You repaid ${dollars(change)} of your loan.` : '🤖 Co-Pilot: You repaid a loan.',
         type: 'success'
       };
     }
+    case 'work':
+      return { message: `🤖 Co-Pilot: You worked for wages${change ? `: ${change > 0 ? '+' : '-'}${dollars(change)}` : ''}.`, type: 'success' };
     case 'end_turn':
       return {
         message: '🤖 Co-Pilot ended your turn.',
@@ -64075,50 +64110,10 @@ export function formatCoPilotActionNotification(
     default: {
       const formattedName = actionType.replace(/_/g, ' ');
       return {
-        message: `🤖 Co-Pilot: You executed ${formattedName}.`,
+        message: `🤖 Co-Pilot: You did: ${formattedName}${change ? ` (${change > 0 ? '+' : '-'}${dollars(change)})` : ''}.`,
         type: 'info'
       };
     }
-  }
-}
-
-export function formatCoPilotActivityLedgerSummary(
-  actionType: string,
-  parameters: any = {},
-  verifiedDeltas?: any
-): string {
-  switch (actionType) {
-    case 'travel':
-    case 'move': {
-      const origin = parameters?.origin || parameters?.from || 'current location';
-      const dest = parameters?.destinationRegion || parameters?.targetRegion || parameters?.region || 'destination';
-      const cost = Math.abs(verifiedDeltas?.cashDelta !== undefined ? verifiedDeltas.cashDelta : (parameters?.cost || 0));
-      return `[Co-Pilot] Human player traveled from ${origin} to ${dest} for $${cost.toLocaleString('en-AU')}`;
-    }
-    case 'sell':
-    case 'sellResource': {
-      const amount = parameters?.quantity || parameters?.amount || 1;
-      const resource = parameters?.resource || parameters?.item || 'resources';
-      const earned = verifiedDeltas?.cashDelta !== undefined ? Math.max(0, verifiedDeltas.cashDelta) : (parameters?.totalPrice || parameters?.price || 0);
-      return `[Co-Pilot] Human player sold ${amount} ${resource} for $${earned.toLocaleString('en-AU')}`;
-    }
-    case 'buy_equipment': {
-      const item = parameters?.itemName || parameters?.name || parameters?.itemId || parameters?.item || 'Equipment';
-      const cost = Math.abs(verifiedDeltas?.cashDelta !== undefined ? verifiedDeltas.cashDelta : (parameters?.cost || parameters?.price || 0));
-      return `[Co-Pilot] Human player purchased ${item} for $${cost.toLocaleString('en-AU')}`;
-    }
-    case 'challenge': {
-      const reward = verifiedDeltas?.cashDelta !== undefined ? Math.max(0, verifiedDeltas.cashDelta) : (parameters?.reward || 0);
-      return `[Co-Pilot] Human player completed challenge and earned $${reward.toLocaleString('en-AU')}`;
-    }
-    case 'take_loan': {
-      const amount = verifiedDeltas?.cashDelta !== undefined ? Math.max(0, verifiedDeltas.cashDelta) : (parameters?.principal || parameters?.amount || 1000);
-      return `[Co-Pilot] Human player took loan adding $${amount.toLocaleString('en-AU')} cash`;
-    }
-    case 'end_turn':
-      return `[Co-Pilot] Human player ended turn`;
-    default:
-      return `[Co-Pilot] Human player executed ${actionType.replace(/_/g, ' ')}`;
   }
 }
 
@@ -64163,7 +64158,7 @@ export const CoPilotLiveTurnIndicator: React.FC<CoPilotLiveTurnIndicatorProps> =
           <div className="w-10 h-10 rounded-full bg-indigo-500/20 border border-indigo-400/50 flex items-center justify-center text-xl shrink-0">▶</div>
           <div>
             <span className="font-extrabold text-indigo-200 text-base">Co-Pilot Autonomous is armed</span>
-            <p className="text-xs text-slate-300 mt-1">Settings saved. Press Start Co-Pilot when you want it to take Adam’s turn.</p>
+            <p className="text-xs text-slate-300 mt-1">Settings saved. Press Start Co-Pilot when you want it to take your turn.</p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
@@ -64326,7 +64321,9 @@ export interface CoPilotModalProps {
   onUpdateSettings: (settings: Partial<CoPilotSettings>) => void;
   takeoverSession?: CoPilotTakeoverSession | null;
   onInterruptTakeover?: () => void;
-  onAcceptRecommendation?: (rec: CoPilotRecommendation) => void;
+  /** V11.1: the Play card's own moves, and its own way of doing one. */
+  moves?: V111AdviceMove[];
+  onDoMove?: (id: string) => void;
   isPlayerTurn?: boolean;
   /** V10.1 (SECTION 20BG): the match's actions per day, and whether the match plays by V10.1 rules, so the cap slider can say how the two numbers relate. */
   matchActionsPerDay?: number;
@@ -64348,13 +64345,14 @@ export const CoPilotModal: React.FC<CoPilotModalProps> = ({
   onUpdateSettings,
   takeoverSession,
   onInterruptTakeover,
-  onAcceptRecommendation,
+  moves = [],
+  onDoMove,
   isPlayerTurn = true,
   matchActionsPerDay,
   matchIsV101 = false,
   matchActionLimitsEnabled = true
 }) => {
-  const [activeTab, setActiveTab] = React.useState<'overview' | 'advisory' | 'governance' | 'takeover'>('overview');
+  const [activeTab, setActiveTab] = React.useState<'overview' | 'governance' | 'takeover'>('overview');
   const [customSpendLimit, setCustomSpendLimit] = React.useState<number>(coPilotSettings?.spendingCaps?.maximumSpendPerTurn || 1000);
   const [customMaxActions, setCustomMaxActions] = React.useState<number>(coPilotSettings?.maxActionsPerTurn || 3);
   // V10.1 (SECTION 20BG): how the cap and the match's actions per day fit together (read each render: the flag lives in this browser's storage, and a blocked store reads as "not moved").
@@ -64369,11 +64367,6 @@ export const CoPilotModal: React.FC<CoPilotModalProps> = ({
     ? detectCoPilotProblems(gameState, humanCondition)
     : [];
   const primaryProblem = problems.length > 0 ? problems[0] : null;
-  const intent = typeof evaluateCoPilotIntentContext === 'function' ? evaluateCoPilotIntentContext(gameState, problems) : null;
-  const recommendations = (typeof generateCoPilotRecommendations === 'function' && humanCondition)
-    ? generateCoPilotRecommendations(gameState, humanCondition, problems, intent)
-    : [];
-  const topRec = recommendations.length > 0 ? recommendations[0] : null;
 
   const authorityMode = coPilotSettings?.authorityMode || 'off';
   const isTakeoverActive = takeoverSession && takeoverSession.status === 'active';
@@ -64395,7 +64388,7 @@ export const CoPilotModal: React.FC<CoPilotModalProps> = ({
             <span className="text-3xl">🤖</span>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-xl font-bold text-white">Co-Pilot Strategic Advisory & Governance</h2>
+                <h2 className="text-xl font-bold text-white">Co-Pilot</h2>
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40 uppercase">
                   {authorityMode.replace(/_/g, ' ')}
                 </span>
@@ -64408,7 +64401,7 @@ export const CoPilotModal: React.FC<CoPilotModalProps> = ({
                   Condition: {overallGrade}
                 </span>
               </div>
-              <p className="text-xs text-gray-400 mt-0.5">Real-time situational intelligence, autonomous safeguards, and tactical execution.</p>
+              <p className="text-xs text-gray-400 mt-0.5">How you stand, the moves it recommends, and what it may do for you.</p>
             </div>
           </div>
           <button
@@ -64424,7 +64417,6 @@ export const CoPilotModal: React.FC<CoPilotModalProps> = ({
         <div className="flex gap-2 pt-3 pb-2 border-b border-gray-800 text-xs font-semibold">
           {[
             { id: 'overview', label: '📊 Overview & Condition' },
-            { id: 'advisory', label: '💡 Tactical Consult' },
             { id: 'governance', label: '⚙️ Mode & Limits' },
             ...(isTakeoverActive ? [{ id: 'takeover', label: '⚡ Active Takeover' }] : [])
           ].map((tab) => (
@@ -64495,78 +64487,8 @@ export const CoPilotModal: React.FC<CoPilotModalProps> = ({
               </div>
 
               {/* Top Recommended Move */}
-              {topRec && (
-                <div className="bg-gradient-to-r from-slate-800/90 to-sky-950/60 border border-sky-500/40 rounded-xl p-4 space-y-2">
-                  <div className="flex justify-between items-center">
-                    <span className="text-xs font-bold text-sky-300 uppercase tracking-wider flex items-center gap-1">
-                      <span>⚡</span> Top Immediate Recommendation
-                    </span>
-                    <span className="text-xs font-bold text-emerald-400">
-                      {Math.round(topRec.confidenceScore)}% Confidence
-                    </span>
-                  </div>
-                  <div className="font-bold text-white text-base">{topRec.title}</div>
-                  <p className="text-xs text-gray-300">{topRec.reasoningSummary}</p>
-                  {onAcceptRecommendation && (
-                    <div className="pt-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onAcceptRecommendation(topRec);
-                          onClose();
-                        }}
-                        disabled={!isPlayerTurn}
-                        className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white rounded-lg text-xs font-bold transition-colors shadow"
-                      >
-                        ⚡ Apply This Move
-                      </button>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
-
-          {activeTab === 'advisory' && (
-            <div className="space-y-3">
-              <h3 className="font-bold text-sm text-gray-200">Domain Strategic Advisories</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5 space-y-1.5">
-                  <div className="font-bold text-amber-300 flex items-center gap-1.5">
-                    <span>📈</span> Economy & Commercial Arbitrage
-                  </div>
-                  <p className="text-gray-300 leading-relaxed">
-                    Evaluate commodity price variations across regional hubs. Buy Minerals and Agricultural resources in low-cost supply zones and transport them to demand centres.
-                  </p>
-                </div>
-
-                <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5 space-y-1.5">
-                  <div className="font-bold text-blue-300 flex items-center gap-1.5">
-                    <span>🛡️</span> Risk & Stability Management
-                  </div>
-                  <p className="text-gray-300 leading-relaxed">
-                    Keep cash reserves above $1,500 to absorb random crisis shocks. Avoid high-interest debt when cash-flow positive. Maintain good standing with local governments.
-                  </p>
-                </div>
-
-                <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5 space-y-1.5">
-                  <div className="font-bold text-emerald-300 flex items-center gap-1.5">
-                    <span>🏗️</span> Infrastructure & Contracts
-                  </div>
-                  <p className="text-gray-300 leading-relaxed">
-                    Prioritize regional contracts that align with your current inventory and equipment. Invest in workshop upgrades to increase crafting yields and transaction margins.
-                  </p>
-                </div>
-
-                <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5 space-y-1.5">
-                  <div className="font-bold text-purple-300 flex items-center gap-1.5">
-                    <span>🗺️</span> Regional Travel & Expeditions
-                  </div>
-                  <p className="text-gray-300 leading-relaxed">
-                    Plan multi-stop travel routes to minimize fuel and transit penalties. Leverage seasonal weather forecasts before launching high-stakes expeditions.
-                  </p>
-                </div>
-              </div>
+              {onDoMove && moves.slice(0, 1).map(m => <V111AdviceMoveRow key={m.id} move={m} lead canAct={isPlayerTurn} onDo={onDoMove} />)}
+              {!moves.length && <p className="text-xs text-gray-400">There is no legal move to recommend right now.</p>}
             </div>
           )}
 
@@ -64746,31 +64668,23 @@ export const CoPilotModal: React.FC<CoPilotModalProps> = ({
 export interface CoPilotRecommendationsModalProps {
   isOpen: boolean;
   onClose: () => void;
-  recommendations: CoPilotRecommendation[];
-  onExecuteRecommendation: (rec: CoPilotRecommendation) => void;
+  /** V11.1: the Play card's own moves, and its own way of doing one. */
+  moves: V111AdviceMove[];
+  onDoMove: (id: string) => void;
   isPlayerTurn: boolean;
-  gameState?: GameState;
 }
 
 /**
- * CoPilotRecommendationsModal renders a filterable list of strategic recommendations.
+ * CoPilotRecommendationsModal lists the moves the Play card ranks, each with the card's own button.
  */
 export const CoPilotRecommendationsModal: React.FC<CoPilotRecommendationsModalProps> = ({
   isOpen,
   onClose,
-  recommendations,
-  onExecuteRecommendation,
-  isPlayerTurn,
-  gameState
+  moves,
+  onDoMove,
+  isPlayerTurn
 }) => {
-  const [selectedFilter, setSelectedFilter] = React.useState<string>('all');
-
   if (!isOpen) return null;
-
-  const filteredRecs = (recommendations || []).filter((rec) => {
-    if (selectedFilter === 'all') return true;
-    return rec.category === selectedFilter || rec.type === selectedFilter;
-  });
 
   return (
     <div
@@ -64787,8 +64701,8 @@ export const CoPilotRecommendationsModal: React.FC<CoPilotRecommendationsModalPr
           <div className="flex items-center gap-3">
             <span className="text-3xl">📋</span>
             <div>
-              <h2 className="text-xl font-bold text-white">Co-Pilot Strategic Recommendations</h2>
-              <p className="text-xs text-gray-400 mt-0.5">Ranked tactical recommendations evaluated from live economic and security state.</p>
+              <h2 className="text-xl font-bold text-white">Co-Pilot recommendations</h2>
+              <p className="text-xs text-gray-400 mt-0.5">The moves on your Play card, best first. Each button does exactly what its card says.</p>
             </div>
           </div>
           <button
@@ -64800,80 +64714,11 @@ export const CoPilotRecommendationsModal: React.FC<CoPilotRecommendationsModalPr
           </button>
         </div>
 
-        {/* Filter Categories */}
-        <div className="flex flex-wrap gap-2 pt-3 pb-2 border-b border-gray-800 text-xs">
-          {['all', 'economy', 'expansion', 'defense', 'emergency', 'infrastructure'].map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setSelectedFilter(cat)}
-              className={`px-3 py-1 rounded-lg capitalize transition-colors ${
-                selectedFilter === cat
-                  ? 'bg-indigo-600 text-white font-bold shadow'
-                  : 'bg-gray-800 text-gray-400 hover:text-white hover:bg-gray-700'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
         {/* Recommendations List */}
         <div className="flex-1 overflow-y-auto py-4 space-y-3">
-          {filteredRecs.length === 0 ? (
-            <div className="p-8 text-center bg-slate-800/40 rounded-xl border border-slate-700">
-              <div className="text-2xl mb-1">✨</div>
-              <div className="font-bold text-sm text-gray-300">No active recommendations in this category</div>
-              <div className="text-xs text-gray-500 mt-1">Current operational strategy is balanced. Check back next turn.</div>
-            </div>
-          ) : (
-            filteredRecs.map((rec, idx) => (
-              <div
-                key={rec.id || idx}
-                className="bg-slate-800/80 border border-slate-700 hover:border-indigo-500/60 rounded-xl p-4 space-y-2.5 transition-all shadow"
-              >
-                <div className="flex justify-between items-start">
-                  <div className="space-y-0.5">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold px-2 py-0.5 bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded uppercase">
-                        {rec.category || rec.type || 'Tactical'}
-                      </span>
-                      <h3 className="text-base font-bold text-white">{rec.title}</h3>
-                    </div>
-                    <p className="text-xs text-gray-300">{rec.reasoningSummary}</p>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-xs font-bold text-emerald-400 block">
-                      {Math.round(rec.confidenceScore || 80)}% Confidence
-                    </span>
-                  </div>
-                </div>
-
-                {rec.multiTurnPlanSequence && rec.multiTurnPlanSequence.length > 0 && (
-                  <div className="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 text-xs space-y-1">
-                    <span className="text-gray-400 font-semibold block">Planned Actions Sequence:</span>
-                    {rec.multiTurnPlanSequence.map((act, actIdx) => (
-                      <div key={actIdx} className="flex justify-between text-gray-300 pl-2 border-l-2 border-indigo-500/40">
-                        <span>{actIdx + 1}. {act.actionType}</span>
-                        {act.costEstimate ? <span className="text-amber-300">${act.costEstimate}</span> : null}
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                <div className="pt-1 flex justify-end items-center">
-                  <button
-                    type="button"
-                    onClick={() => onExecuteRecommendation(rec)}
-                    disabled={!isPlayerTurn}
-                    className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white rounded-lg text-xs font-bold transition-colors shadow flex items-center gap-1"
-                  >
-                    <span>⚡</span> Execute Move
-                  </button>
-                </div>
-              </div>
-            ))
-          )}
+          {moves.length === 0
+            ? <div className="p-8 text-center bg-slate-800/40 rounded-xl border border-slate-700 text-sm text-gray-300">There is no legal move to recommend right now.</div>
+            : moves.map((m, i) => <V111AdviceMoveRow key={m.id} move={m} lead={i === 0} canAct={isPlayerTurn} onDo={onDoMove} />)}
         </div>
 
         {/* Footer */}
@@ -65230,7 +65075,7 @@ export const SETTINGS_HUB_SECTION_INDEX: SettingsHubSectionMeta[] = [
   { id: 'interface.launcherDock', tab: 'interfaceAcc', title: '🚀 Unified Launcher & Dock', tags: ['UX', 'Launcher', 'Dock'], fieldKeys: ['launcherSettings', 'dockSettings'], keywords: 'unified launcher floating widget dock positioning mode dragging collapse badge' },
   { id: 'interface.quickActionsVisibility', tab: 'interfaceAcc', title: '⚡ Quick Actions Visibility & Close Behavior', tags: ['UX', 'Quick Actions'], fieldKeys: ['keepQuickActionsReopenHandleWhenClosed', 'fullyHideQuickActionsWhenClosed'], keywords: 'quick actions visibility reopen handle button close behavior minimize hide' },
   { id: 'interface.layoutPresets', tab: 'interfaceAcc', title: '🎨 Interface Layout Presets', tags: ['UX', 'Presets'], fieldKeys: ['presetSettings'], keywords: 'interface layout presets clean assisted advanced developer custom layout profile' },
-  { id: 'interface.modalSizes', tab: 'interfaceAcc', title: '📐 Modal Size Modes & Contextual Auto-Hide', tags: ['UX', 'Modals', 'Auto-Hide'], fieldKeys: ['modalSizeSettings', 'autoHideSettings', 'notificationLaneSettings'], keywords: 'modal size modes compact standard wide fullscreen contextual auto hide notification lane anchor' },
+  { id: 'interface.modalSizes', tab: 'interfaceAcc', title: '📐 Modal Size Modes & Contextual Auto-Hide', tags: ['UX', 'Modals', 'Auto-Hide'], fieldKeys: ['modalSizeSettings', 'autoHideSettings', 'notificationLaneSettings'], keywords: 'modal size modes compact standard wide fullscreen contextual auto hide' },
   { id: 'interface.uiRescue', tab: 'interfaceAcc', title: '🆘 UI Rescue Mode & Emergency Controls', tags: ['UX', 'Rescue', 'Hotkeys'], fieldKeys: ['uiRescueSettings', 'rescueSettings'], keywords: 'ui rescue mode emergency clear escape shift escape hotkey reset layout offscreen widgets blocking approvals' },
   { id: 'interface.safeAreaPreview', tab: 'interfaceAcc', title: '🛡️ Safe-Area Preview & Widget Diagnostics', tags: ['UX', 'Safe Area', 'Diagnostics'], fieldKeys: ['safeAreaPreviewSettings'], keywords: 'safe area preview widget diagnostics reserved zones lanes collision overlay coordinates' },
   { id: 'interface.accessibility', tab: 'interfaceAcc', title: '♿ Accessibility, Focus Trapping & Motion', tags: ['UX', 'Accessibility'], fieldKeys: ['accessibilitySettings', 'diagnosticsSettings'], keywords: 'accessibility focus trap aria keyboard high contrast reduced motion focus rings text scale' },
@@ -71537,8 +71382,7 @@ export function evaluateObjectiveProgress(
 
 /**
  * Generates CoPilot recommendations across 8 CoPilotRecommendationType formats.
- * Integrates candidate decision ranking, recovery safety checks, and deterministic tie-breaking.
- * Uses drawGameRandom(state, 'AI', 'deterministic') for all RNG / tie-breaking (zero direct Math.random()).
+ * Integrates candidate decision ranking, recovery safety checks, and deterministic tie-breaking. Draws no dice.
  */
 export function generateCoPilotRecommendations(
   state: any,
@@ -71558,11 +71402,8 @@ export function generateCoPilotRecommendations(
   const currentTurn = typeof gs.turn === 'number' ? gs.turn : (gs.day ?? 1);
   const actorId = evalCondition?.actorId || evalIntent?.actorId || gs.currentActorId || 'player';
 
-  // Helper for deterministic PRNG integers using state
-  const getDeterministicSeed = (salt: number) => {
-    const rawRng = drawGameRandom(state, 'AI', 'deterministic');
-    return Math.floor(rawRng * 9000) + 1000 + salt;
-  };
+  // V11.1: these numbers only make ids. They used to be drawn from the rival's dice, so reading a recommendation changed the rival's next move.
+  const getDeterministicSeed = (salt: number) => 1000 + salt;
 
   // Rule 1: urgent_rescue
   if (
@@ -71882,14 +71723,7 @@ export function generateCoPilotRecommendations(
     });
   }
 
-  // Deterministic sorting & tie-breaking using drawGameRandom
-  recommendations.sort((a, b) => {
-    if (b.priorityWeight !== a.priorityWeight) {
-      return b.priorityWeight - a.priorityWeight;
-    }
-    const tieRoll = drawGameRandom(state, 'AI', 'deterministic');
-    return tieRoll > 0.5 ? 1 : -1;
-  });
+  recommendations.sort((a, b) => b.priorityWeight - a.priorityWeight); // V11.1: equal weights keep the order they were found in (no dice)
 
   return recommendations;
 }
@@ -71973,21 +71807,6 @@ export function convertCandidateToRecommendation(
   };
 }
 
-/** Map advisory plan-step names onto executable candidate actionTypes. */
-export const COPILOT_RECOMMENDED_STEP_TO_CANDIDATE_TYPES: Record<string, string[]> = {
-  take_loan: ['take_loan', 'emergency_loan'],
-  repay_loan: ['repay_loan'],
-  sell: ['sell'],
-  buy_market: ['buy_market'],
-  craft: ['craft'],
-  travel: ['travel'],
-  fulfill_contract: ['fulfill_regional_contract', 'accept_regional_contract'],
-  mitigate_crisis: ['emergency_rescue'],
-  resupply_expedition: ['start_expedition'],
-  invest: ['invest_infrastructure_project', 'start_infrastructure_project'],
-  build_infrastructure: ['start_infrastructure_project', 'invest_infrastructure_project']
-};
-
 export function listLegalCoPilotCandidates(
   evaluation: { candidates?: CoPilotActionCandidate[] } | null | undefined,
   apLeft?: number
@@ -71995,40 +71814,6 @@ export function listLegalCoPilotCandidates(
   return (evaluation?.candidates || [])
     .filter((c: any) => c && c.isValid !== false && (apLeft === undefined || (c.apCost ?? 1) <= apLeft))
     .sort((a: any, b: any) => (b.utilityScore || 0) - (a.utilityScore || 0));
-}
-
-/**
- * Advisory recs use canned steps (e.g. 'craft') that are often illegal. Rewrite the rec
- * onto a legal candidate so the HUD / Accept Top Move / Assistant modal match what will execute.
- */
-export function alignCoPilotRecommendationToLegalCandidate(
-  recommendation: CoPilotRecommendation | null | undefined,
-  legalCandidates: CoPilotActionCandidate[],
-  actorId: string = 'player',
-  currentTurn: number = 1
-): CoPilotRecommendation | null {
-  if (!legalCandidates.length) return recommendation || null;
-  const stepType = String(recommendation?.multiTurnPlanSequence?.[0]?.actionType || '');
-  const preferred = COPILOT_RECOMMENDED_STEP_TO_CANDIDATE_TYPES[stepType] || (stepType ? [stepType] : []);
-  const matched = legalCandidates.find(c => preferred.includes(c.actionType));
-  const candidate = matched || legalCandidates[0];
-  const converted = convertCandidateToRecommendation(candidate, actorId, currentTurn);
-  if (!recommendation) return converted;
-  if (matched) {
-    return {
-      ...recommendation,
-      title: candidate.title,
-      description: candidate.description,
-      reasoningSummary: candidate.expectedOutcome || recommendation.reasoningSummary,
-      multiTurnPlanSequence: converted.multiTurnPlanSequence,
-      apCost: candidate.apCost
-    };
-  }
-  return {
-    ...converted,
-    id: recommendation.id,
-    teachingExplanation: `${recommendation.title} is not legal this turn. Doing "${candidate.title}" instead.`
-  };
 }
 
 /**
@@ -72041,8 +71826,8 @@ export function executeCoPilotEmergencyRescueAction(
     actorId?: string;
     coPilotSettings?: CoPilotSettings;
     takeoverSession?: CoPilotTakeoverSession | null;
-    dispatchGameState?: (action: any) => void;
-    dispatchPlayer?: (action: any) => void;
+    dispatchGameState?: (action: GameStateAction) => void;
+    dispatchPlayer?: (action: PlayerAction) => void;
   }
 ): {
   updatedState: any;
@@ -73607,8 +73392,8 @@ export interface CoPilotRuntimeStepInput {
   settings?: CoPilotSettings;
   executionGeneration?: number;
   manualStopLatched?: boolean;
-  dispatchGameState?: (action: any) => void;
-  dispatchPlayer?: (action: any) => void;
+  dispatchGameState?: (action: GameStateAction) => void;
+  dispatchPlayer?: (action: PlayerAction) => void;
   executeIntent?: typeof executeCoPilotActionIntent;
   generateCandidates?: typeof generateCoPilotPlayerActionCandidates;
   validatePass?: typeof validateTakeoverActionWith10PointPass;
@@ -74704,8 +74489,8 @@ export function executeCoPilotEndTurn(
   setTakeoverSession: React.Dispatch<React.SetStateAction<CoPilotTakeoverSession | null>>,
   rawGameSettings: any,
   setGameSettings: any,
-  dispatchPlayer: any,
-  dispatchGameState: any,
+  dispatchPlayer: (action: PlayerAction) => void,
+  dispatchGameState: (action: GameStateAction) => void,
   helpers?: {
     setActiveSpecialAbility?: (ability: any) => void;
     setFailedChallengeData?: (data: any) => void;
@@ -74851,7 +74636,7 @@ const COPILOT_ACTION_PACING_MS = 450;
  */
 export function useAutonomousRuntimeController(
   gameStateOrContext: CoPilotRuntimeContext | any,
-  setGameStateOrDispatch: React.Dispatch<React.SetStateAction<any>> | any,
+  setGameStateOrDispatch: (action: GameStateAction) => void,
   takeoverSession: CoPilotTakeoverSession | null,
   setTakeoverSession: React.Dispatch<React.SetStateAction<CoPilotTakeoverSession | null>>,
   coPilotSettingsParam?: CoPilotSettings | any,
@@ -74860,7 +74645,7 @@ export function useAutonomousRuntimeController(
   callbacks?: {
     appendReplayEvent?: (category: ReplayEventCategory, fields: any) => void;
     dispatchLedgerEvent?: (category: any, fields: any) => void;
-    dispatchPlayer?: (action: any) => void;
+    dispatchPlayer?: (action: PlayerAction) => void;
     addNotification?: (message: string, type?: any, persistent?: boolean, subtype?: any, meta?: any) => void;
     setCoPilotDeduplicationSet?: (s: Set<string>) => void;
     coPilotDeduplicationSet?: Set<string>;
@@ -78009,8 +77794,8 @@ export function executeCoPilotActionIntent<T extends GameState | ExtendedGameSta
     coPilotSettings?: Partial<CoPilotSettings>;
     mode?: CoPilotAuthorityMode;
     forceExecution?: boolean;
-    dispatchPlayer?: (action: any) => void;
-    dispatchGameState?: (action: any) => void;
+    dispatchPlayer?: (action: PlayerAction) => void;
+    dispatchGameState?: (action: GameStateAction) => void;
     context?: CoPilotRuntimeContext;
     currentTurnSpend?: number;
     executionGeneration?: number;
@@ -78551,7 +78336,7 @@ export function executeAutoModePipeline(
     source: 'auto_mode',
     day: updatedState.day || 1,
     turn: (updatedState as any).turn || 1,
-    currentActionTokens: (currentActor as any).actionPoints ?? 3,
+    currentActionTokens: v111GuardianActions(currentActor, settings),
     currentCash: (currentActor as any).money ?? 0,
     activeContracts: updatedState.activeContracts || [],
     activeExpeditions: Array.isArray(updatedState.activeExpeditions) ? updatedState.activeExpeditions : [],
@@ -86774,7 +86559,7 @@ interface UIState {
   activeGuardianWarningModalConfig?: GuardianModalConfig | null;
   showAiCommandCenterModal: boolean;
   aiCommandCenterActiveTab: CommandCenterTab;
-  aiCommandCenterViewMode: CommandCenterViewMode;
+  aiCommandCenterViewMode?: CommandCenterViewMode; // V11.1: empty until the player picks one, so the default view mode of the settings counts
   settingsSearchViewMode?: 'results' | 'focused';
   focusedSearchResultIndex?: number;
   pendingSettingsNavigation?: PendingSettingsNavigation | null;
@@ -89050,83 +88835,6 @@ export function isCriticalNotification(n: any): boolean {
 
   return false;
 }
-
-// --- 11. Notification Lane Manager Component ---
-export const NotificationLaneManager: React.FC<NotificationLaneManagerProps> = ({
-  settings,
-  notifications = [],
-  onDismiss,
-  surfaceManagerState,
-  uiState: uiStateProp
-}) => {
-  const globalSurfaceState = useGlobalUISurfaceManager();
-  const surfaceState = surfaceManagerState || globalSurfaceState;
-
-  if (!notifications || notifications.length === 0) return null;
-
-  const currentUiState = uiStateProp !== undefined ? uiStateProp : uiState;
-  const anchor = settings?.anchor || "top_right";
-  const avoidCoveringModals = settings?.avoidCoveringModals ?? true;
-  const isBlockingModalOpen = globalUISurfaceManager.hasBlockingModal() || Boolean(surfaceState?.activeBlockingModal) || ((surfaceState?.modalStack?.length ?? 0) > 0) || Boolean(surfaceState?.isBackgroundBlocked) || Boolean(currentUiState?.showQuickActionsCustomizer);
-
-  // V7.2 R1 & R2: Hide ordinary notification toasts during active blocking modals while preserving critical alerts
-  let activeToasts = notifications;
-  if (isBlockingModalOpen) {
-    activeToasts = notifications.filter(n => isCriticalNotification(n));
-  }
-
-  if (activeToasts.length === 0) return null;
-
-  const visibleToasts = activeToasts.slice(0, settings?.maxVisibleToasts || 4);
-
-  const isCoPilotHudActive = Boolean(
-    (surfaceState as any)?.activeSurfaces?.["copilot_hud"] ||
-    (surfaceState as any)?.reservedScreenZones?.["copilot_hud"] ||
-    currentUiState?.coPilotManualOverride ||
-    (currentUiState as any)?.takeoverSession
-  );
-
-  let positionClasses = isCoPilotHudActive ? "top-36 right-4 flex-col items-end z-[600]" : "top-16 right-4 flex-col items-end z-[600]";
-
-  if (isBlockingModalOpen) {
-    // V7.2 R2: Reposition critical notifications to safe area bottom-8 right-8 z-[1000] during active blocking modals
-    positionClasses = "bottom-8 right-8 flex-col items-end z-[1000]";
-  } else {
-    if (anchor === "top_center") positionClasses = "top-16 left-1/2 -translate-x-1/2 flex-col items-center z-[600]";
-    else if (anchor === "bottom_right") positionClasses = "bottom-16 right-4 flex-col items-end z-[600]";
-    else if (anchor === "bottom_center") positionClasses = "bottom-16 left-1/2 -translate-x-1/2 flex-col items-center z-[600]";
-    else if (anchor === "dedicated_rail") positionClasses = "top-24 right-2 flex-col items-end max-w-xs z-[600]";
-    else positionClasses = isCoPilotHudActive ? "top-36 right-4 flex-col items-end z-[600]" : "top-16 right-4 flex-col items-end z-[600]";
-  }
-
-  return (
-    <div
-      className={`fixed ${positionClasses} flex gap-2 pointer-events-none max-w-sm w-full p-2`}
-      data-testid="notification-lane-manager"
-    >
-      {visibleToasts.map(n => (
-        <div
-          key={n.id}
-          className="pointer-events-auto w-full p-3 rounded-xl bg-slate-900/95 border border-slate-700 text-slate-100 shadow-2xl backdrop-blur-md flex items-start justify-between gap-3 animate-slideIn"
-        >
-          <div>
-            <div className="font-bold text-xs text-indigo-300">{n.title}</div>
-            <div className="text-xs text-slate-300 mt-0.5 break-words">{n.message}</div>
-          </div>
-          {onDismiss && (
-            <button
-              type="button"
-              onClick={() => onDismiss(n.id)}
-              className="text-slate-400 hover:text-white text-xs font-bold p-1"
-            >
-              ✕
-            </button>
-          )}
-        </div>
-      ))}
-    </div>
-  );
-};
 
 // MILESTONE 4 (R5): FLOATING UI CONFLICT CONTROL & 11-TIER PRIORITY MATRIX
 
@@ -100528,7 +100236,7 @@ export function exportSettingsToJson(settings: GameSettingsState, presetName?: s
   const payload = {
     version: '7.3',
     timestamp: new Date().toISOString(),
-    presetName: presetName || 'Antigravity Game Settings',
+    presetName: presetName || 'Australia Game settings',
     settingsCount: Object.keys(settings).length,
     settings: settings
   };
@@ -100563,7 +100271,7 @@ export function importSettingsFromJson(jsonString: string): { success: boolean; 
       validatedSettings.autoModeEnabled = false;
     }
     if (diffCount === 0) {
-      return { success: false, error: 'No recognized Antigravity game settings keys found in JSON file.' };
+      return { success: false, error: 'No recognized game settings keys found in JSON file.' };
     }
     return { success: true, settings: validatedSettings, diffCount, repaired: v99Checked.repaired };
   } catch (err: any) {
@@ -100848,7 +100556,7 @@ export const SettingsImportExportModal: React.FC<SettingsImportExportModalProps>
           {activeTab === 'export' ? (
             <div className="space-y-3">
               <p className="text-xs text-slate-300">
-                Copy or download your complete current Antigravity game configuration as JSON.
+                Copy or download your complete current game configuration as JSON.
               </p>
               <div className="relative">
                 <textarea
@@ -100892,7 +100600,7 @@ export const SettingsImportExportModal: React.FC<SettingsImportExportModalProps>
                 <textarea
                   value={importJsonText}
                   onChange={e => { setImportJsonText(e.target.value); setImportResult(null); }}
-                  placeholder="Paste Antigravity settings JSON here..."
+                  placeholder="Paste settings JSON here..."
                   rows={8}
                   className="w-full p-3 font-mono text-xs bg-slate-950 border border-slate-800 rounded-lg text-slate-200"
                 />
@@ -102028,6 +101736,7 @@ export function buildContextualActionSet(input: ContextualActionInput): Contextu
   }
 
   v99FreeMovesBeforeEndTurn(actionable); // V9.9 (SECTION 20AR, W4A — f3-01): the free retry leads; End Turn is "the only move" only when it is
+  v111FreeMoneyBeforeEndTurn(actionable); // V11.1: goods are sold before the day ends
   actionable.sort(compareContextualCandidates);
   const recommended = actionable[0] || null;
   const useful = actionable.slice(1, 4);
@@ -103687,6 +103396,10 @@ export interface GIWorld {
   isTeamMode: boolean;
   isAiOnly: boolean;
   negotiationMode: boolean;
+  /** V11.1: where this match's rivals stake money (left out = worked out from the goal; 'cash' = the rule before 11.1, see v111WorldRegionRisk). */
+  rivalStakes?: V111RivalStakes | 'cash';
+  /** V11.1: the match began before 11.1, so whatever advice steers (a teammate on a strategy phase, the Co-Pilot's nudge) keeps the old alarm rule. */
+  olderMatch?: boolean;
   /** The amount the region Deposit button currently uses (the player's own input). */
   defaultDepositAmount: number | null;
   player: {
@@ -105096,7 +104809,7 @@ export function buildGILexicon(world: GIWorld): GILexicon {
   const mate = world.actors.find(a => a.relation === 'teammate');
   if (mate) ['teammate', 'partner', 'ally'].forEach(w => addSurface(w, { kind: 'actor', id: mate.id, label: mate.name, matched: w, confidence: 0.85, source: 'query' }));
   const vocabList = Array.from(vocab.keys()).sort();
-  giLexiconCache = { key, surfaces, maxWords: 4, vocab, vocabList };
+  giLexiconCache = { key, surfaces, maxWords: 5, vocab, vocabList };
   return giLexiconCache;
 }
 
@@ -105135,8 +104848,11 @@ function giRecoverTypos(tokens: GIToken[], lex: GILexicon, ctx: GIConversationCo
   const corrections: GISemanticFrame['corrections'] = [];
   const uncorrected: GISemanticFrame['uncorrected'] = [];
   const salient = new Set([ctx.activeTopic?.label, ...ctx.recent.map(r => r.label)].filter(Boolean).map(s => String(s).toLowerCase()));
+  // V11.1: "New South Wales" became "New South wages" and was no place any more.
+  const inName = new Set<GIToken>();
+  tokens.forEach((_, i) => { for (let n = 2; n <= lex.maxWords; n++) if (lex.surfaces.has(tokens.slice(i, i + n).map(t => t.t).join(' '))) tokens.slice(i, i + n).forEach(t => inName.add(t)); });
   tokens.forEach(tok => {
-    if (tok.kind !== 'word') return;
+    if (tok.kind !== 'word' || inName.has(tok)) return;
     const w = tok.t;
     if (w.length < 4 || GI_ENGLISH_LEXICON.has(w) || lex.vocab.has(w) || lex.surfaces.has(w) || GI_FILLER_WORDS.has(w)) return;
     if (w.endsWith('s') && (lex.vocab.has(w.slice(0, -1)) || GI_ENGLISH_LEXICON.has(w.slice(0, -1)))) return;
@@ -105203,8 +104919,9 @@ function giTagEntities(tokens: GIToken[], lex: GILexicon, originalQuery: string)
     const prev = words.slice(0, idx).reverse().find(t => t.kind === 'word' && !t.filler)?.t || '';
     const next = words.slice(idx + 1).find(t => t.kind === 'word' && !t.filler)?.t || '';
     const contentCount = words.filter(t => t.kind === 'word' && !t.filler).length;
-    const placeContext = /^(go|to|in|into|travel|visit|defend|hold|take|from|about|actually|meant|mean|or|vs|than|protect|keep|leave|at|try|for|over|then)$/.test(prev) || next === 'or' || contentCount <= 2;
-    if (written || (placeContext && tok.t !== 'act') || (placeContext && tok.t === 'act' && /^(to|in|go|travel|visit|actually|or)$/.test(prev))) {
+    const placeContext = /^(go|to|in|into|travel|visit|defend|hold|take|from|about|actually|meant|mean|or|vs|than|protect|keep|leave|at|try|for|over|then)$/.test(prev) || next === 'or' || contentCount <= 2
+      || (/^(sa|wa|nt)$/.test(tok.t) && /^(avoid|of|off|forget|ignore|skip|drop|not|no|only|and|after|before)$/.test(prev)); // V11.1: "avoid nt", "stay out of wa", "hold qld and sa"
+    if (written || (placeContext && tok.t !== 'act') || (placeContext && tok.t === 'act' && /^(to|in|go|travel|visit|actually|or)$/.test(prev)) || (tok.t === 'act' && /^(avoid|of|forget|skip)$/.test(prev))) {
       const code = upper;
       tok.entity = { kind: 'region', id: code, label: getGILocationName(code), matched: tok.raw, confidence: written ? 0.95 : 0.8, source: 'query' };
       if (!written) tok.raw = code;
@@ -105233,7 +104950,7 @@ function giSegmentClauses(tokens: GIToken[]): GIClause[] {
       const first = content[0]?.t || '';
       const text = cur.map(t => t.raw).join(' ').replace(/\s+([.?!,;:])/g, '$1').trim();
       const second = content[1]?.t || '';
-      const negImperative = (first === 'do' || first === 'please') && second === 'not' || first === 'never' || first === 'no' || first === 'avoid';
+      const negImperative = (first === 'do' || first === 'please') && /^(not|nothing)$/.test(second) || first === 'never' || first === 'no' || first === 'avoid';
       // A question word only makes a question when the clause isn't closed as a statement ("Can't use loans.").
       const closedStatement = cur.some(t => t.t === '.' || t.t === '!');
       const isQ = !negImperative && (cur.some(t => t.t === '?') || (GI_QUESTION_START.test(first) && !closedStatement && !(first === 'can' && second === 'not')));
@@ -106080,7 +105797,7 @@ const GI_AMBIGUOUS_PHRASES: Array<{ re: RegExp; candidates: Array<{ label: strin
 
 export interface GIStrategicReading {
   clause: number;
-  kind: 'protect_region' | 'target_region' | 'deprioritize_region' | 'threat_cleared' | 'cash_target' | 'reserve' | 'spend_cap' | 'regions_count'
+  kind: 'protect_region' | 'target_region' | 'deprioritize_region' | 'allow_region' | 'threat_cleared' | 'cash_target' | 'reserve' | 'spend_cap' | 'regions_count'
     | 'project' | 'contracts' | 'contracts_drop' | 'debt' | 'mission_regions' | 'mission_net_worth' | 'mission_money' | 'loan_allowed' | 'deadline_turn' | 'lock';
   regionId?: string;
   amount?: number;
@@ -106091,14 +105808,16 @@ export interface GIStrategicReading {
   order: number;
   /** Read with GI 2.1 polarity (giReadPolarity) — negated readings never become targets. */
   negated: boolean;
+  /** V11.1: "only X": the other region goals of the strategy go. */
+  only?: boolean;
   agentId: string | null;
   evidence: string;
 }
 
 const GI_STRAT_PROTECT = /^(protect|protecting|protected|defend|defending|hold|holding|held|keep|keeping|safe|secure|securing|secured|guard|guarding|stay|stays|save|saving|priority)$/;
 const GI_STRAT_LOSS = /^(lose|losing|lost|fall|falls|falling|slip)$/;
-const GI_STRAT_TARGET = /^(go|going|push|pushing|expand|expanding|expansion|take|taking|target|targets|targeting|attack|attacking|contest|contesting|grab|invade|capture|conquer|claim|move|after|next|then|later)$/;
-const GI_STRAT_DROP = /^(forget|ignore|skip|drop|abandon|deprioritise|deprioritize|deprioritised|deprioritized)$/;
+const GI_STRAT_TARGET = /^(go|going|push|pushing|expand|expanding|expansion|take|taking|target|targets|targeting|attack|attacking|contest|contesting|grab|invade|capture|get|win|focus|focusing|concentrate|concentrating|prioritise|prioritize|conquer|claim|move|after|next|then|later)$/;
+const GI_STRAT_DROP = /^(avoid|avoiding|forget|forgetting|ignore|ignoring|skip|skipping|drop|dropping|abandon|abandoning|exclude|excluding|sacrifice|sacrificing|deprioritise|deprioritize|deprioritised|deprioritized)$/;
 const GI_STRAT_STOP = /^(stop|stopped|quit|cease|ceasing)$/;
 const GI_STRAT_PROJECT = /^(rail|railway|railroad|port|harbour|harbor|bridge|pipeline|highway|airport|dam|project|infrastructure|mine|refinery|network)$/;
 
@@ -106108,6 +105827,8 @@ export function giReadStrategicClauses(clauses: GIClause[], quantities: GIQuanti
   // "Don't go | after Victoria": the clause splitter can separate a negated verb from its region; the
   // negation carries into the next clause when that clause only supplies the object.
   let carryNegTarget = false;
+  // V11.1: "avoid Tasmania, Victoria and SA": the names after a comma are still to be avoided ("not X, Y" only when an "or" follows).
+  let leftOut: { sentence: number; firmly: boolean } | null = null;
   clauses.forEach(clause => {
     const toks = clause.tokens;
     const words = toks.map(t => t.t);
@@ -106126,50 +105847,92 @@ export function giReadStrategicClauses(clauses: GIClause[], quantities: GIQuanti
     };
     const moneyPos = (q: GIQuantity) => { const j = toks.findIndex(t => (t.kind === 'money' || t.kind === 'number') && q.raw.toLowerCase().includes(t.t)); return j < 0 ? 0 : j; };
     const push = (r: Omit<GIStrategicReading, 'clause' | 'order' | 'evidence'> & { order?: number; pos?: number }) => { const { pos, ...rest } = r; out.push({ clause: clause.index, order: r.order ?? orderAt(pos ?? 0), evidence: clause.text.slice(0, 120), ...rest }); };
+    const said = v111AvoidWords(toks);
     const polarityAt = (i: number) => {
-      const reading = giReadPolarity(clause, i, i + 1);
+      // V11.1: "I don't want to go to X" denies the going, not only the wanting.
+      let k = i - 1;
+      while (k >= 0 && /^(to|want|wanting|wish|plan|planning|intend|need|have|going|be|ever|even|really|point|reason|use|sense|in)$/.test(words[k])) k -= 1;
+      const negated = giReadPolarity(clause, i, i + 1, [i]).negated || (k < i - 1 && (/^(not|never)$/.test(words[k] || '') || (words[k] === 'no' && /^(need|point|reason|use|sense)$/.test(words[k + 1]))));
       // "don't stop protecting" — a stop-verb before the verb flips once more (continue = keep doing it).
       const stopBefore = toks.slice(Math.max(0, i - 3), i).some(t => GI_STRAT_STOP.test(t.t));
-      return stopBefore ? !reading.negated : reading.negated;
+      // V11.1: "avoid losing X" is "don't lose X".
+      const avoidAt = said.slice(0, i).map(w => /^avoid/.test(w)).lastIndexOf(true);
+      const avoidBefore = avoidAt >= 0 && avoidAt >= i - 3 && !toks.slice(avoidAt, i).some(t => t.entity?.kind === 'region');
+      return stopBefore || avoidBefore ? !negated : negated;
     };
     const agentAt = (i: number) => { const a = giClauseAgent(clause, i, world, ctx); return a && a !== 'other' ? a : null; };
 
     // "X instead of Y": X is the new choice, Y the replaced one (for both regions and amounts).
     const insteadIdx = toks.findIndex((t, j) => t.t === 'instead' && toks[j + 1]?.t === 'of');
-    const rather = toks.findIndex((t, j) => t.t === 'rather' && toks[j + 1]?.t === 'than');
+    // V11.1: also "I'd rather take X than Y", "I prefer X to Y" and "X over Y".
+    const rather = toks.findIndex((t, j) => (t.t === 'than' && words.slice(0, j).some(w => /^(rather|sooner)$/.test(w)))
+      || (toks[j + 1]?.entity?.kind === 'region' && toks.slice(0, j).some(x => x.entity?.kind === 'region') && (t.t === 'over' || (t.t === 'to' && words.some(w => /^prefer/.test(w)) && !words.slice(0, j).includes('from')))));
     const replacedFrom = insteadIdx >= 0 ? insteadIdx : rather;
     // Regions: bind each region to its own verb in the clause (not a global entity list).
+    const joins = (t?: GIToken) => Boolean(t) && /^(and|or|nor|plus|also|both|the)$/.test(t!.t);
+    const listGoesOn = leftOut !== null && leftOut.sentence === clause.sentence && (clause.marker === null || clause.marker === 'and') && (leftOut.firmly || words.some(w => /^(or|nor)$/.test(w)))
+      && toks.every(t => t.entity?.kind === 'region' || t.filler || joins(t) || /^(alone|too|either|well|as)$/.test(t.t));
+    let anchor = 0, last = -1, firmly = false, role: GIStrategicReading['kind'] | null = null;
     toks.forEach((t, i) => {
-      if (t.entity?.kind !== 'region') return;
-      const regionId = t.entity.id;
-      if (replacedFrom >= 0) {
-        const heldR = Boolean(world.regions[regionId]?.controlledByPlayer);
-        push({ kind: i > replacedFrom ? 'deprioritize_region' : heldR ? 'protect_region' : 'target_region', regionId, negated: false, agentId: null, pos: i });
-        return;
-      }
-      const window = toks.map((x, j) => ({ x, j })).filter(({ j }) => j !== i && j >= i - 5 && j <= i + 4);
-      const nearest = (re: RegExp) => window.filter(({ x }) => re.test(x.t)).sort((a, b) => Math.abs(a.j - i) - Math.abs(b.j - i))[0] || null;
-      const drop = nearest(GI_STRAT_DROP) || (/\bstop caring about\b/.test(text) ? { x: t, j: i } : null);
+      if (t.entity?.kind !== 'region' || i <= last) return;
+      const regionId = t.entity.id, name = t.entity.matched || '';
+      // V11.1: one verb speaks for all of "X, Y and Z" (it was looked for within five words, so the third name was lost), and "New South Wales" is one place, not three.
+      if (last < 0 || !toks.slice(last + 1, i).every(joins)) anchor = i;
+      last = i;
+      while (name.includes(' ') && toks[last + 1]?.entity?.id === regionId && toks[last + 1].entity?.matched === name) last += 1;
+      let listEnd = last;
+      while (toks[listEnd + 1]?.entity?.kind === 'region' || joins(toks[listEnd + 1])) listEnd += 1;
+      const window = said.map((w, j) => ({ w, j })).filter(({ w, j }) => w && (j < i || j > last) && j >= anchor - 5 && j <= last + 4);
+      const away = (j: number) => (j < i ? anchor - j : j - last);
+      const nearest = (re: RegExp) => window.filter(({ w }) => re.test(w)).sort((a, b) => away(a.j) - away(b.j))[0] || null;
+      const before = (re: RegExp) => window.filter(({ w, j }) => j < anchor && re.test(w)).pop() || null;
+      const drop = before(GI_STRAT_DROP);
       const loss = nearest(GI_STRAT_LOSS);
-      const target = window.filter(({ x, j }) => GI_STRAT_TARGET.test(x.t) && j < i).sort((a, b) => b.j - a.j)[0] || nearest(/^(after|next|later|then)$/);
+      const target = before(GI_STRAT_TARGET) || nearest(/^(after|next|later|then)$/);
       const protect = nearest(GI_STRAT_PROTECT);
       const problem = nearest(/^(problem|threat|threatened|danger|dangerous|issue|risk)$/);
-      const agentId = agentAt(i);
+      const agentId = replacedFrom >= 0 ? null : agentAt(i);
       const held = Boolean(world.regions[regionId]?.controlledByPlayer);
-      if (drop) { push({ kind: 'deprioritize_region', regionId, negated: false, agentId, pos: i }); return; }
-      if (carryNegTarget && !held && !protect && (!target || /^(after|next|later|then)$/.test(target.x.t))) { push({ kind: 'deprioritize_region', regionId, negated: false, agentId, pos: i }); return; }
-      if (problem && polarityAt(problem.j)) { push({ kind: 'threat_cleared', regionId, negated: false, agentId, pos: i }); return; }
-      if (loss) { if (polarityAt(loss.j)) push({ kind: 'protect_region', regionId, negated: false, agentId, pos: i }); return; }
-      if (target && (!protect || Math.abs(target.j - i) <= Math.abs(protect.j - i))) {
-        const neg = polarityAt(target.j);
-        push({ kind: neg ? 'deprioritize_region' : held ? 'protect_region' : 'target_region', regionId, negated: false, agentId, pos: i });
-        return;
-      }
-      if (protect) { const neg = polarityAt(protect.j); if (!neg) push({ kind: held || !/^(take|expand)$/.test(protect.x.t) ? 'protect_region' : 'target_region', regionId, negated: false, agentId, pos: i }); return; }
-      // Bare mention in a plan ("NSW first, … Victoria after"): what the team already holds is protected,
-      // anything else is a target — grounded in canonical control, never guessed.
-      if (/\b(first|then|after|next|later|actually|instead)\b/.test(text) || clauses.length > 1) push({ kind: held ? 'protect_region' : 'target_region', regionId, negated: false, agentId, pos: i });
+      const goal = held ? 'protect_region' as const : 'target_region' as const;
+      const lead = ` ${said.slice(0, anchor).filter(Boolean).join(' ')} `;
+      const ruledOut = v111RuledOut(lead, ` ${words.slice(last + 1).join(' ')} `, ` ${words.slice(listEnd + 1).join(' ')} `);
+      const read = (): GIStrategicReading['kind'] | null => {
+        if (replacedFrom >= 0) return i > replacedFrom ? 'deprioritize_region' : goal;
+        if (listGoesOn || ruledOut) return 'deprioritize_region';
+        // "avoid taking X" is about the taking, so only a drop verb with no other verb behind it speaks for the region itself.
+        if (drop && !window.some(({ w, j }) => j > drop.j && j < anchor && (GI_STRAT_TARGET.test(w) || GI_STRAT_PROTECT.test(w) || GI_STRAT_LOSS.test(w)))) {
+          return !polarityAt(drop.j) ? 'deprioritize_region' : /^avoid/.test(drop.w) ? 'allow_region' : goal; // "don't avoid X" only lifts the ban, "don't forget X" names a goal
+        }
+        if (carryNegTarget && !held && !protect && (!target || /^(after|next|later|then)$/.test(target.w))) return 'deprioritize_region';
+        if (problem && polarityAt(problem.j)) return 'threat_cleared';
+        if (loss) return polarityAt(loss.j) ? 'protect_region' : null;
+        if (target && (!protect || away(target.j) <= away(protect.j))) return polarityAt(target.j) ? 'deprioritize_region' : goal;
+        // "stop protecting X" gives it up; "I can't hold X" is a call for help and changes no plan.
+        if (protect) return !polarityAt(protect.j) ? 'protect_region' : anchor - protect.j === 1 && !/ (can|could|able) /.test(lead) ? 'deprioritize_region' : null;
+        // Bare mention in a plan ("NSW first, … Victoria after"): what the team already holds is protected,
+        // anything else is a target — grounded in canonical control, never guessed.
+        // V11.1: "Tasmania is a trap" says something about the place and is no step of the plan; "Tasmania: avoid" is answered by the next clause.
+        const about = ` ${words.slice(listEnd + 1).join(' ')} `, answer = clauses[clause.index + 1]?.tokens.filter(x => !x.filler) || [];
+        if (answer.length === 1 && words.length === listEnd + 1 && GI_STRAT_DROP.test(answer[0].t)) return 'deprioritize_region';
+        if (/^ (is|are|was|were|has|have|can|could|might|may|must|should|will|would|looks?|seems?|costs?|needs?|sounds?|feels?) /.test(about) && !/ (first|second|third|next|last|later|after|priority|goal|target|mine|ours|taken|claimed|captured|won|targeted) /.test(about)) return null;
+        return (/\b(first|then|after|next|later|actually|instead)\b/.test(text) || clauses.length > 1) && !/^(because|though)$/.test(clause.marker || '') && !/ not (in|at) $/.test(lead) ? goal : null;
+      };
+      let kind = read();
+      // V11.1: what a rival does to a region concerns the player's plan only where the player holds it: "don't let the rival take Queensland" protects it.
+      if (kind && agentId && world.actors.some(a => a.id === agentId && a.relation === 'rival')) kind = !held ? null : words.includes('let') && !polarityAt(words.indexOf('let')) ? 'deprioritize_region' : 'protect_region';
+      if (!kind) return;
+      const onlyAt = words.lastIndexOf('only');
+      const only = kind === goal && onlyAt >= 0 && words[onlyAt - 1] !== 'not' && (onlyAt < anchor || onlyAt === last + 1);
+      push({ kind, regionId, negated: false, agentId, pos: i, ...(only ? { only } : {}) });
+      role = kind;
+      firmly = listGoesOn ? leftOut!.firmly : !(ruledOut && / (not|no) (the )?$/.test(lead));
     });
+    leftOut = role === 'deprioritize_region' ? { sentence: clause.sentence, firmly } : null;
+    // V11.1: "keep my regions safe" (the game's own example) and "hold everything I have" mean each region the player holds; it was dropped without a word.
+    const keeps = words.findIndex(w => GI_STRAT_PROTECT.test(w));
+    if (last < 0 && keeps >= 0 && !polarityAt(keeps) && / (?:my (?:own |other )?(?:regions|states|territory|territories|land)|(?:everything|what|all|whatever) (?:that )?(?:i|we) (?:already |now )?(?:have|hold|own|control)) /.test(text)) {
+      Object.values(world.regions).filter(r => r.controlledByPlayer).forEach(r => push({ kind: 'protect_region', regionId: r.code, negated: false, agentId: null, pos: keeps }));
+    }
 
     // Money: a target unless the clause describes a reserve, a spending cap or a concrete purchase.
     quantities.filter(q => q.clause === clause.index && q.unit === '$' && (q.value !== null || typeof q.fraction === 'number') && !(replacedFrom >= 0 && moneyPos(q) > replacedFrom)).forEach(q => {
@@ -106208,6 +105971,16 @@ export function giReadStrategicClauses(clauses: GIClause[], quantities: GIQuanti
     carryNegTarget = !toks.some(t => t.entity?.kind === 'region') && toks.some((t, j) => GI_STRAT_TARGET.test(t.t) && !/^(after|next|later|then)$/.test(t.t) && polarityAt(j));
   });
   void lowerText;
+  // V11.1: "take X after Y" and "before X, take Y" name the later step first.
+  clauses.forEach((c, n) => {
+    const [first, next] = c.tokens.map(t => t.t), early = /^(after|once)$/.test(first || ''), own = out.filter(r => r.clause === c.index);
+    if (!own.length || (!early && first !== 'before') || /^(that|this|it|which|all)$/.test(next || '')) return;
+    if (n && /^(go|going|look|looking|come|coming)$/.test(clauses[n - 1].tokens.slice(-1)[0]?.t || '')) return; // "go after X" is a chase, not an order
+    const near = [...clauses.slice(0, n).reverse(), ...clauses.slice(n + 1)].filter(x => x.sentence === c.sentence).map(x => out.filter(r => r.clause === x.index)).find(rs => rs.length);
+    if (!near) return;
+    const orders = near.map(r => r.order), order = early ? Math.min(...orders) - 0.5 : Math.max(...orders) + 0.5;
+    own.forEach(r => { r.order = order; });
+  });
   return out;
 }
 
@@ -106520,7 +106293,10 @@ export function understandGIQuery(query: string, world: GIWorld, ctxIn: GIConver
   const ctx = sanitizeGIConversationContext(ctxIn);
   const frame = parseGILanguage(query, world, ctx);
   const repair = frame.conversationRepair;
-  if (repair && repair.rewrittenQuery && repair.op !== 'cancel') {
+  // V11.1: after a strategy sentence a short follow-up is read on its own. Repeating the plan with the region swapped in made "forget Victoria" change nothing.
+  const afterPlan = Boolean(repair?.rewrittenQuery) && ['replace_entity', 'shift_focus', 'add_constraint'].includes(repair!.op) && ctx.lastStrategyDomain === 'gi3'
+    && ['create', 'update'].includes(detectGI3StrategyIntent(parseGILanguage(String(ctx.lastQuery), world, { ...ctx, lastQuery: null }), world, ctx, world.gi3?.active || null).kind);
+  if (repair && repair.rewrittenQuery && repair.op !== 'cancel' && !afterPlan) {
     // Conversation repair re-runs the previous question with the correction applied (one level only).
     const repairedFrame = parseGILanguage(repair.rewrittenQuery, world, { ...ctx, lastQuery: null });
     repairedFrame.conversationRepair = null;
@@ -106528,7 +106304,7 @@ export function understandGIQuery(query: string, world: GIWorld, ctxIn: GIConver
     return { ...u, originalQuery: query, effectiveQuery: repair.rewrittenQuery, repair, horizon: repair.horizon || u.horizon };
   }
   const u = understandGIQueryFromFrame(query, frame, world, ctx);
-  return repair ? { ...u, repair } : u;
+  return repair && !afterPlan ? { ...u, repair } : u;
 }
 
 /** Modes that hand authority to the AI (asking about them never changes control). */
@@ -106851,7 +106627,7 @@ function understandGIQueryFromFrame(query: string, frame: GISemanticFrame, world
   if (primary !== 'control' && !diplomacyQuery && !worldReactionQuery && !livingRegionsQuery && !factionQuery) {
     const det = detectGI3StrategyIntent(frame, world, ctx, world.gi3?.active || null);
     // A team-coordination instruction with no multi-turn goal stays with Team Intelligence.
-    const teamOnly = det.kind === 'create' && Boolean(world.team?.enabled) && !det.signals.some(sg => sg === 'mission' || sg === 'ordered goals' || sg === 'cash target') && !/\b(my plan|strategy|over the next|few turns|win)\b/.test(normalized);
+    const teamOnly = det.kind === 'create' && Boolean(world.team?.enabled) && !det.signals.some(sg => sg === 'mission' || sg === 'ordered goals' || sg === 'cash target' || sg === 'leaves a region out') && !/\b(my plan|strategy|over the next|few turns|win)\b/.test(normalized);
     if (det.kind !== 'none' && !teamOnly) {
       strategyIntent = det.kind;
       strategyControl = det.control;
@@ -107709,14 +107485,8 @@ function runGITool(step: GIPlanStep, world: GIWorld, u: GIQueryUnderstanding, pr
     case 'threat_scan': {
       const rival = world.actors.find(a => a.id === (step.args.ids?.[0] || world.primaryRivalId)) || world.actors.find(a => a.relation === 'rival') || null;
       const facts: GIFact[] = [];
-      const threatened: Array<{ region: GIRegionView; rivalCanAfford: boolean | null }> = [];
-      Object.values(world.regions).forEach(r => {
-        if (!r.controlledByPlayer || r.rivalCostToControl === null) return;
-        const rivalCash = rival?.visible ? rival.money : null;
-        const canAfford = rivalCash === null ? null : rivalCash >= r.rivalCostToControl;
-        if (canAfford !== false) threatened.push({ region: r, rivalCanAfford: canAfford });
-      });
-      threatened.sort((a, b) => (a.region.rivalCostToControl || 0) - (b.region.rivalCostToControl || 0) || a.region.code.localeCompare(b.region.code));
+      // V11.1: who could take a held region, and when, is decided in one place. "The rival has the cash" alone was wrong 208 times out of 214.
+      const threatened = v111WorldRegionRisks(world).filter(risk => risk.when !== 'none').map(risk => ({ region: world.regions[risk.code], risk }));
       if (rival) {
         const rn = g.node(`actor:${rival.id}`, 'actor', rival.name);
         if (rival.visible && rival.money !== null) { const f = fact(`actor.${rival.id}.money`, `${rival.name} cash`, rival.money, 'Visible actor state', 'ai', { unit: '$' }); facts.push(f); g.fact(f, rn); }
@@ -107961,14 +107731,11 @@ export function diagnoseGIPosition(world: GIWorld, exec: GIExecution, economic: 
     }
   }
   const threat = giResult(exec, 'threat_scan')?.data;
-  if (!economic && threat?.threatened?.length) {
-    const t = threat.threatened[0];
-    const rivalName = threat.rival?.name || 'Your rival';
-    add('threatened_region', t.rivalCanAfford ? 78 : 50, claim(
-      t.rivalCanAfford
-        ? `${t.region.name} is exposed: ${rivalName} needs ${money(t.region.rivalCostToControl)} to take it and currently has enough cash.`
-        : `${t.region.name} is your most exposed region (${rivalName} would need ${money(t.region.rivalCostToControl)}).`,
-      'fact', 'confirmed', [`threat.${t.region.code}`, `actor.${threat.rival?.id}.money`].filter(id => exec.graph.facts[id])), `defend ${t.region.name}`);
+  const t: { region: GIRegionView; risk: V111RegionRisk } | undefined = threat?.threatened?.[0];
+  if (!economic && t && (t.risk.when !== 'later' || (t.risk.rival?.location === t.region.code && !t.risk.short))) { // a rival that has to travel first is no problem yet
+    const now = t.risk.when === 'next_turn';
+    add('threatened_region', now ? 78 : 50, claim(`${v111RegionRiskText(t.risk, t.region.name)}.`, now ? 'fact' : 'inference', now ? 'confirmed' : 'moderate',
+      [`threat.${t.region.code}`, `actor.${t.risk.rival?.id}.money`].filter(id => exec.graph.facts[id]), { derived: v111RegionRiskNumbers(t.risk) }), now ? `defend ${t.region.name}` : undefined);
   }
   if (world.objective?.completionState === 'blocked' && world.objective.blockers[0]) {
     add('objective_blocked', 65, claim(`Your goal is blocked: ${world.objective.blockers[0]}.`, 'fact', 'confirmed', ['objective.title']));
@@ -107991,9 +107758,9 @@ export function compareGIOptions(world: GIWorld, u: GIQueryUnderstanding, exec: 
     const region = o.regionId ? world.regions[o.regionId] : null;
     if (o.kind === 'deposit' && region) {
       if (region.controlledByPlayer) {
-        const threatened = threat?.threatened?.some((t: any) => t.region.code === region.code);
+        const threatened = threat?.threatened?.some((t: any) => t.region.code === region.code && t.risk.when === 'next_turn');
         const raise = o.amount && region.rivalCostToControl !== null ? ` (your rival's cost to take it rises from $${region.rivalCostToControl.toLocaleString('en-AU')} to $${(region.rivalCostToControl + o.amount).toLocaleString('en-AU')})` : '';
-        objectiveEffect = threatened ? `protects ${region.name}, which is currently exposed${raise}` : `adds to your hold on ${region.name}${raise}`;
+        objectiveEffect = threatened ? `protects ${region.name}, which could change hands next turn${raise}` : `adds to your hold on ${region.name}${raise}`;
         score += threatened ? 40 : 15;
       } else {
         objectiveEffect = `would give you control of ${region.name}`;
@@ -108279,13 +108046,9 @@ export function composeGISituation(u: GIQueryUnderstanding, world: GIWorld, exec
     if (!r) return;
     const rival = world.actors.find(a => a.id === (t.actorId || world.primaryRivalId)) || world.actors.find(a => a.relation === 'rival') || null;
     const rivalName = rival?.name || 'Your rival';
-    const lead = liquidity ? `${r.name} is the bigger strategic risk` : `${r.name} is at risk`;
     if (r.controlledByPlayer && r.rivalCostToControl !== null) {
-      const cost = r.rivalCostToControl;
-      const visibleCash = rival?.visible && rival.money !== null ? rival.money : null;
-      const tail = visibleCash === null ? ' (their cash is hidden, so I can’t tell whether they can afford it)'
-        : visibleCash >= cost ? ` and has ${money(visibleCash)}, enough to do it` : `, more than the ${money(visibleCash)} they have right now`;
-      claims.push(claim(`${lead}: ${rivalName} needs ${money(cost)} to take it${tail}.`, 'fact', 'confirmed', giFactIds(exec, [`region.${r.code}.rivalCost`, `threat.${r.code}`, `actor.${rival?.id}.money`]), { derived: [cost, ...(visibleCash !== null ? [visibleCash] : [])] }));
+      const risk = v111WorldRegionRisk(world, r.code);
+      claims.push(claim(`${liquidity && risk.when === 'next_turn' ? `${r.name} is the bigger strategic risk. ` : ''}${v111RegionRiskText(risk, r.name)}.`, 'fact', 'confirmed', giFactIds(exec, [`region.${r.code}.rivalCost`, `threat.${r.code}`, `actor.${risk.rival?.id}.money`]), { derived: v111RegionRiskNumbers(risk) }));
     } else if (r.controlledByRival) {
       claims.push(claim(`${rivalName} already controls ${r.name}; taking it back would need ${money(r.playerCostToControl || 0)}.`, 'fact', 'confirmed', giFactIds(exec, [`region.${r.code}.playerCost`]), { derived: [r.playerCostToControl || 0] }));
     } else {
@@ -108332,7 +108095,9 @@ export function composeGISituationMoves(u: GIQueryUnderstanding, world: GIWorld,
   const legal = (world.actionSet?.ranked || []).filter(c => c.legal && c.execution?.kind === 'copilot_candidate');
   const policy = applyGIConstraintPolicies(legal, u.constraints, world);
   const moves: GIClaim[] = [];
-  const threat = f.threats.find(t => t.regionId && world.regions[t.regionId]);
+  // V11.1: "Defend X" is an answer only to a region that could really change hands next turn, or where fog of war hides that.
+  const riskOf = (code: string) => (world.regions[code].controlledByPlayer ? v111WorldRegionRisk(world, code).when : 'next_turn');
+  const threat = f.threats.find(t => t.regionId && world.regions[t.regionId] && ['next_turn', 'unknown'].includes(riskOf(t.regionId)));
   if (threat) {
     const r = world.regions[threat.regionId!];
     const opt = buildGIOption('deposit', r.controlledByPlayer ? 'defend' : 'take', world, [{ kind: 'region', id: r.code, label: r.name, confidence: 1, source: 'context' }]);
@@ -108340,7 +108105,7 @@ export function composeGISituationMoves(u: GIQueryUnderstanding, world: GIWorld,
       const floor = Math.max(u.constraints.cashFloor || 0, 0);
       const breaksFloor = floor > 0 && opt.cashCost > 0 && P.money - opt.cashCost < floor;
       if (opt.legal && !breaksFloor) {
-        moves.push(claim(`${opt.label} — it answers the threat directly and leaves you ${money(P.money - opt.cashCost)}.`, 'recommendation', 'high', giFactIds(exec, [`region.${r.code}.rivalCost`]), { optionLegal: true, derived: [P.money - opt.cashCost, opt.cashCost, ...giNumbersIn(opt.label).map(n => n.value)] }));
+        moves.push(claim(`${opt.label} — ${riskOf(r.code) === 'unknown' ? 'it makes the region dearer to take' : 'it answers the threat directly'} and leaves you ${money(P.money - opt.cashCost)}.`, 'recommendation', 'high', giFactIds(exec, [`region.${r.code}.rivalCost`]), { optionLegal: true, derived: [P.money - opt.cashCost, opt.cashCost, ...giNumbersIn(opt.label).map(n => n.value)] }));
       } else if (breaksFloor) {
         moves.push(claim(`${opt.label} would take you below the ${money(floor)} you want to keep, so it's left out for now.`, 'caveat', 'confirmed', [], { derived: [floor, opt.cashCost, ...giNumbersIn(opt.label).map(n => n.value)] }));
       } else {
@@ -108410,12 +108175,10 @@ export function composeGIConditional(u: GIQueryUnderstanding, world: GIWorld): G
   describe(cond.otherwise, 'Otherwise');
   if (!claims.length) return null;
   claims.push(claim("Game Intelligence only advises: it won't watch for this and act on its own. When it happens, ask again, or let Co-Pilot handle turns through the control modes.", 'caveat', 'confirmed', []));
-  const threatened = cond.trigger.regionId ? world.regions[cond.trigger.regionId] : null;
-  const rival = world.actors.find(a => a.id === cond.trigger.actorId);
-  if (threatened?.controlledByPlayer && threatened.rivalCostToControl !== null && rival?.visible && rival.money !== null) {
-    claims.push(claim(rival.money >= threatened.rivalCostToControl
-      ? `${rival.name} can afford the ${money(threatened.rivalCostToControl)} needed to take ${threatened.name} right now, so the trigger is realistic.`
-      : `${rival.name} can't yet afford the ${money(threatened.rivalCostToControl)} needed to take ${threatened.name}.`, 'inference', 'high', [], { derived: [threatened.rivalCostToControl, rival.money] }));
+  const held = world.regions[cond.trigger.regionId || ''];
+  if (held?.controlledByPlayer && held.rivalCostToControl !== null && world.actors.some(a => a.id === cond.trigger.actorId)) {
+    const risk = v111WorldRegionRisk(world, held.code);
+    claims.push(claim(`${v111RegionRiskText(risk, held.name)}${risk.when === 'next_turn' ? ', so the trigger is realistic' : ''}.`, 'inference', 'high', [], { derived: v111RegionRiskNumbers(risk) }));
   }
   return { title: 'Your conditional plan', sections: [{ id: 'conditional', heading: 'Your conditional plan', claims }], buttons };
 }
@@ -108682,7 +108445,7 @@ function gi3PreviewSections(c: GI3StrategyContract, world: GIWorld, changes: str
   if (c.constraints.loanPolicy !== 'allowed') cons.push(gi3Claim(`Loans: ${c.constraints.loanPolicy === 'forbidden' ? 'no new loans' : 'avoid unless nothing else works'}.`));
   if (c.constraints.minimumCashReserve) cons.push(gi3Claim(`Keep at least ${gi3Money(c.constraints.minimumCashReserve)} safe${c.locks.reserve ? ' (locked)' : ''}.`, 'fact', 'confirmed', [c.constraints.minimumCashReserve]));
   if (c.constraints.maximumSpendFraction) cons.push(gi3Claim(`Spend at most ${Math.round(c.constraints.maximumSpendFraction * 100)}% of your cash at once.`, 'fact', 'confirmed', [Math.round(c.constraints.maximumSpendFraction * 100)]));
-  if (c.constraints.deprioritizedRegions.length) cons.push(gi3Claim(`Not targeting: ${c.constraints.deprioritizedRegions.join(', ')}.`));
+  if (c.constraints.deprioritizedRegions.length) cons.push(gi3Claim(`Leaving alone: ${v111NameList(c.constraints.deprioritizedRegions)}.`));
   if (cons.length) sections.push({ id: 'constraints', heading: 'Constraints and resource strategy', claims: cons });
   if (c.responsibilities.length) sections.push({ id: 'resp', heading: 'Team responsibilities', claims: [
     ...c.responsibilities.map(r => gi3Claim(`${teamName(world, r.actorId)} → ${r.focus === 'region' ? getGILocationName(r.regionId || '') : r.focus}${r.untilCash ? ` until ${gi3Money(r.untilCash)}` : ''}.`, 'fact', 'confirmed', [r.untilCash || 0])),
@@ -108715,8 +108478,18 @@ export function composeGI3Answer(u: GIQueryUnderstanding, world: GIWorld, convo:
     const base = isUpdate ? (convo.pendingGI3Draft?.contract || active) : null;
     const compiled = compileGI3StrategyIntent(frame, world, convo, base);
     const live = compiled.contract.goals.filter(g => g.status !== 'removed');
-    if (!live.length && compiled.contract.mission.kind === 'custom' && !compiled.changes.length) {
-      say('none', null, [gi3Claim('I did not find a concrete goal to track. Try something like “Protect NSW, reach $15K, then go Victoria.”', 'caveat')]);
+    const without = v111NameList(compiled.contract.constraints.deprioritizedRegions);
+    if (!live.length && compiled.contract.mission.kind === 'custom' && (!compiled.changes.length || base)) {
+      // V11.1: only naming what to leave out, or dropping the last goal, is no strategy: say so instead of offering an empty one.
+      say('none', null, [gi3Claim(base ? `That would leave your strategy without a goal (${compiled.changes.join(', ')}). Name a new goal, or abandon the strategy.` : without ? `Leaving ${without} alone needs a goal beside it. Try something like “Reach $15K and avoid ${without}.”`
+        : 'I did not find a concrete goal to track. Try something like “Protect NSW, reach $15K, then go Victoria.”', 'caveat', 'confirmed', [15, ...giNumbersIn(compiled.changes.join(' ')).map(n => n.value)])]);
+      if (base && active) buttons.push({ id: 'gi3_control_abandon', label: 'Abandon Strategy', kind: 'gi3_control', query: 'abandon', tone: 'danger' });
+      return { title: 'Strategy', sections, buttons, shape: 'plan', ctx: ctxOut };
+    }
+    const content = (c: GI3StrategyContract) => JSON.stringify([c.goals.map(g => [g.id, g.status, g.owner, g.deadlineTurn, g.locked]), c.constraints, c.locks, c.mission, c.responsibilities, c.timeHorizon]);
+    if (active && base === active && !compiled.notes.length && content(active) === content(compiled.contract)) {
+      // V11.1: an edit that changes nothing used to come back as "Apply Changes".
+      say('none', null, [gi3Claim(`That changes nothing in your strategy. It stays: ${active.summary}`, 'fact', 'confirmed', giNumbersIn(active.summary).map(n => n.value))]);
       return { title: 'Strategy', sections, buttons, shape: 'plan', ctx: ctxOut };
     }
     sections.push(...gi3PreviewSections(compiled.contract, world, isUpdate ? compiled.changes : [], compiled.notes));
@@ -108767,7 +108540,11 @@ export function composeGI3Answer(u: GIQueryUnderstanding, world: GIWorld, convo:
     buttons.push({ id: 'gi3_activate', label: 'Activate Strategy', kind: 'gi3_activate', tone: 'primary' });
     return { title: 'Explaining the strategy', sections, buttons, shape: 'explanation', ctx: ctxOut };
   }
-  if (!active) { say('none', null, [gi3Claim('You have no active strategy. Tell me what you want to achieve over the next few turns, e.g. “Protect NSW, reach $15K, then go Victoria.”', 'caveat')]); return { title: 'Strategy', sections, buttons, shape: 'status', ctx: ctxOut }; }
+  if (/\bhow (do|can) i (change|modify|edit)\b|\b(change|modify|edit) (the|my|our) (plan|strategy)\b/.test(q)) {
+    say('how', null, [gi3Claim('Just tell me what to change, for example “Make that $20K”, “Actually Queensland instead of Victoria”, “Keep $10K instead”, “Forget contracts”, “Avoid Tasmania” or “Remove the loan restriction”. I will show the change before applying it.', 'fact', 'confirmed', [20, 10])]);
+    return { title: 'Changing the strategy', sections, buttons, shape: 'explanation', ctx: ctxOut };
+  }
+  if (!active) { say('none', null, [gi3Claim('You have no active strategy. Tell me what you want to achieve over the next few turns, e.g. “Protect NSW, reach $15K, then go Victoria.”', 'caveat', 'confirmed', [15])]); return { title: 'Strategy', sections, buttons, shape: 'status', ctx: ctxOut }; }
   const ev = evaluateGI3Strategy(state, world);
   const c = ev.state.active || active;
   const p = ev.progress;
@@ -108836,13 +108613,9 @@ export function composeGI3Answer(u: GIQueryUnderstanding, world: GIWorld, convo:
     say('ignore', null, [gi3Claim('You are always free to ignore the plan — it never blocks your actions.', 'fact'), phaseLine(), cashMs ? gi3Claim(`Spending away from the plan delays the ${cashMs.label} milestone (${gi3Money(cashMs.current)} of ${gi3Money(cashMs.target)} now).`, 'inference', 'high', [cashMs.current, cashMs.target]) : null, c.constraints.minimumCashReserve ? gi3Claim(`It could also break your ${gi3Money(c.constraints.minimumCashReserve)} reserve; Guardian will mention that when it applies.`, 'inference', 'moderate', [c.constraints.minimumCashReserve]) : null]);
     return { title: 'Ignoring the plan', sections, buttons, shape: 'explanation', ctx: ctxOut };
   }
-  if (/\b(how do i|how can i) (change|modify|edit)\b|\b(change|modify|edit) (the|my|our) (plan|strategy)\b/.test(q)) {
-    say('how', null, [gi3Claim('Just tell me what to change, for example “Make that $20K”, “Actually Queensland instead of Victoria”, “Keep $10K instead”, “Forget contracts” or “Remove the loan restriction”. I will show the change before applying it.', 'fact')]);
-    return { title: 'Changing the strategy', sections, buttons, shape: 'explanation', ctx: ctxOut };
-  }
   // Default: overall status ("How are we doing?", "Are we on track?", "What is my plan?").
   const cashGoal = live.find(g => g.type === 'reach_cash');
-  const regionLines = Object.entries(p.regionStatus).map(([code, st]) => gi3Claim(`${code}: ${st === 'held_stable' ? 'held and stable' : st === 'held_at_risk' ? 'held but at risk (a visible rival can afford to take it)' : st === 'held_unknown' ? 'held (rival cash is hidden, so pressure is unknown)' : live.find(g => g.regionId === code && live.indexOf(g) > p.phaseIndex) ? 'not started yet' : 'not under your control'}.`, st === 'held_at_risk' ? 'inference' : 'fact', st === 'held_at_risk' ? 'high' : 'confirmed'));
+  const regionLines = Object.entries(p.regionStatus).map(([code, st]) => gi3Claim(`${code}: ${st === 'held_stable' ? (v111SoonAtRisk(v111WorldRegionRisk(world, code)) ? 'held, but a rival there could take it soon' : 'held and stable') : st === 'held_at_risk' ? 'held but at risk (a visible rival can afford to take it)' : st === 'held_unknown' ? 'held (rival cash is hidden, so pressure is unknown)' : live.find(g => g.regionId === code && live.indexOf(g) > p.phaseIndex) ? 'not started yet' : 'not under your control'}.`, st === 'held_at_risk' ? 'inference' : 'fact', st === 'held_at_risk' ? 'high' : 'confirmed'));
   say('status', null, [
     gi3Claim(`${gi3OnTrackText(p.onTrack)}.`, 'inference', p.onTrack === 'on_track' ? 'high' : 'moderate'),
     gi3Claim(`Strategy: ${c.summary}`, 'fact', 'confirmed', giNumbersIn(c.summary).map(n => n.value)),
@@ -109178,8 +108951,8 @@ export function composeGIAnswer(u: GIQueryUnderstanding, plan: GIQueryPlan, exec
           const why: GIClaim[] = [];
           if (world.win?.regionsTarget) why.push(claim(`Your win condition counts regions: you hold ${world.win.playerRegions} of the ${world.win.regionsTarget} you need, so ${r.controlledByPlayer ? 'keeping' : 'taking'} ${r.name} matters directly.`, 'inference', 'high', ['win.playerRegions', 'win.regionsTarget'].filter(id => exec.graph.facts[id]), { derived: [world.win.playerRegions, world.win.regionsTarget] }));
           if (r.controlledByPlayer && r.rivalCostToControl !== null) {
-            const rival = world.actors.find(a => a.id === world.primaryRivalId);
-            if (rival?.visible && rival.money !== null) why.push(claim(rival.money >= r.rivalCostToControl ? `${rival.name} currently has enough cash to take it.` : `${rival.name} does not currently have the ${money(r.rivalCostToControl)} needed to take it.`, 'inference', 'high', [`region.${r.code}.rivalCost`]));
+            const risk = v111WorldRegionRisk(world, r.code);
+            if (risk.when !== 'none') why.push(claim(`${v111RegionRiskText(risk, r.name)}.`, 'inference', 'high', [`region.${r.code}.rivalCost`], { derived: v111RegionRiskNumbers(risk) }));
           }
           if (r.isHere) why.push(claim(`You are in ${r.name} now, so you can deposit or run its challenges without travelling.`, 'fact', 'confirmed', ['player.location'].filter(id => exec.graph.facts[id])));
           const held = r.resources.filter(res => (P.inventory[res] || 0) > 0);
@@ -109330,7 +109103,7 @@ export function composeGIAnswer(u: GIQueryUnderstanding, plan: GIQueryPlan, exec
         const top = causes[0];
         if (!top || !['threatened_region', 'behind_regions', 'behind_metric'].includes(top.id)) return null;
         const t = giResult(exec, 'threat_scan')?.data?.threatened?.[0];
-        if (t) return buildGIOption('deposit', 'defend', world, [{ kind: 'region', id: t.region.code, label: t.region.name, confidence: 1, source: 'context' }]);
+        if (t?.risk.when === 'next_turn') return buildGIOption('deposit', 'defend', world, [{ kind: 'region', id: t.region.code, label: t.region.name, confidence: 1, source: 'context' }]);
         if (top.id === 'behind_regions') {
           const cheapest = Object.values(world.regions)
             .filter(r => !r.controlledByPlayer && r.playerCostToControl !== null && r.playerCostToControl > 0)
@@ -109623,15 +109396,12 @@ export function composeGIAnswer(u: GIQueryUnderstanding, plan: GIQueryPlan, exec
       } else {
         pattern.push(claim(`No actions by ${rival.name} have been observed yet this match.`, 'fact', 'confirmed', []));
       }
-      if (threat?.threatened?.length) {
-        const t = threat.threatened[0];
-        pattern.push(claim(t.rivalCanAfford
-          ? `${t.region.name} is a likely target: ${rival.name} can afford the ${money(t.region.rivalCostToControl)} needed to take it.`
-          : `${t.region.name} is your most exposed region (${money(t.region.rivalCostToControl)} needed to take it).`,
-        u.needs.prediction ? 'prediction' : 'inference', 'moderate', [`threat.${t.region.code}`]));
-      }
+      // V11.1: the region the question names, else the one at most risk.
+      const namedRegion = u.entities.find(e => e.kind === 'region' && world.regions[e.id]?.controlledByPlayer)?.id;
+      const risk: V111RegionRisk | undefined = namedRegion ? v111WorldRegionRisk(world, namedRegion) : threat?.threatened?.[0]?.risk;
+      if (risk) pattern.push(claim(`${v111RegionRiskText(risk, world.regions[risk.code].name)}.`, u.needs.prediction ? 'prediction' : 'inference', 'moderate', [`threat.${risk.code}`].filter(id => exec.graph.facts[id]), { derived: v111RegionRiskNumbers(risk) }));
       section('pattern', u.needs.prediction ? 'Likely behaviour (prediction)' : 'Pattern', pattern);
-      if (threat?.threatened?.[0]) buttons.push({ id: 'defend', label: `Defend ${threat.threatened[0].region.code}?`, kind: 'ask', query: `Should I defend ${threat.threatened[0].region.code} or travel to ${Object.values(world.regions).find(r => !r.controlledByPlayer && !r.isHere)?.name || 'another region'}?`, tone: 'secondary' });
+      if (risk?.when === 'next_turn') buttons.push({ id: 'defend', label: `Defend ${risk.code}?`, kind: 'ask', query: `Should I defend ${risk.code} or travel to ${Object.values(world.regions).find(r => !r.controlledByPlayer && !r.isHere)?.name || 'another region'}?`, tone: 'secondary' });
       const ref: GIEntityRef = { kind: 'actor', id: rival.id, label: rival.name, confidence: 1, source: 'context' };
       ctx.last = { actor: ref };
       ctx.activeTopic = ref;
@@ -110834,7 +110604,8 @@ export function runGameIntelligence21SelfTests(): V9SelfTestResult[] {
   });
 
   check('gi21_constraint_answer', 'Compound problem: situation first, loans excluded, NSW defence offered, long-term respected', () => {
-    const r = run('bro im broke, riley boutta take nsw and i dont wanna loan anything. what can i do rn without screwing myself later');
+    const w = W(); // V11.1: Riley stands in NSW here; from Victoria it could not take NSW next turn
+    const r = run('bro im broke, riley boutta take nsw and i dont wanna loan anything. what can i do rn without screwing myself later', undefined, { ...w, actors: w.actors.map(a => (a.relation === 'rival' ? { ...a, location: 'NSW' } : a)) });
     const t = text(r);
     const moves = (r.answer.sections || []).find(s => s.id === 'moves')?.claims.map(c => c.text).join(' ') || '';
     return (r.understanding.primary === 'action_recommendation' && /immediate problem is cash/.test(t) && /bigger strategic risk/.test(t) && /Defend New South Wales/.test(moves) && !/Loan/.test(moves) && /Loans are left out/.test(t)) || t;
@@ -111589,6 +111360,8 @@ export interface TeamOSInputs {
   pendingApprovals: number;
   win: { metric: string; label: string; teamValue: number; opponentValue: number; regionsTarget: number | null; teamRegions: number; opponentRegions: number } | null;
   scenarioObjectives: string[];
+  /** V11.1: where the rivals stake money; only for the words shown, the planner does not read it. */
+  rivalStakes?: V111RivalStakes;
   playerPlan: { objective: string; secondary: string | null; regions: string[]; status: string } | null;
   brainGoal: { kind: string; description: string; targetRegion?: string } | null;
   fogOfWar: boolean;
@@ -111777,7 +111550,7 @@ export function decomposeTeamMission(inputs: TeamOSInputs, mission: TeamMission,
     mission.regionIds.filter(c => !deprioritized.has(c)).forEach(c => holdRegion(c, `The mission is to ${mission.label.toLowerCase()}.`, 1));
   }
   // Threatened held regions are win-critical whenever the win condition counts regions.
-  threats.slice(0, 2).forEach(t => { if (!deprioritized.has(t.code)) holdRegion(t.code, t.opponentCanAfford ? 'The opponent can afford to take it right now.' : 'It is the team’s most exposed region.', 1); });
+  threats.slice(0, 2).forEach(t => { if (!deprioritized.has(t.code)) holdRegion(t.code, t.opponentCanAfford ? 'The opponent has the cash to take it.' : 'It is the team’s most exposed region.', 1); });
   if (mission.kind === 'control_regions' && inputs.win) {
     const target = mission.targetRegions || inputs.win.regionsTarget || 0;
     if (inputs.win.teamRegions < target) {
@@ -112199,7 +111972,7 @@ export function detectTeamReplanTriggers(prev: TeamSituationSnapshot | null, nex
   if (lost.length) out.push({ key: `lost:${lost.join(',')}`, label: `Region lost: ${lost.join(', ')}`, severity: 5 });
   if (gained.length) out.push({ key: `gained:${gained.join(',')}`, label: `Region secured: ${gained.join(', ')}`, severity: 3 });
   const newThreats = next.threatenedRegions.filter(t => t.opponentCanAfford && !prev.threatenedRegions.some(p => p.code === t.code && p.opponentCanAfford));
-  if (newThreats.length) out.push({ key: `threat:${newThreats.map(t => t.code).join(',')}`, label: `Major opponent pressure on ${newThreats.map(t => t.code).join(', ')}`, severity: 5 });   // a held region suddenly takeable is critical: bypasses the cooldown
+  if (newThreats.length) out.push({ key: `threat:${newThreats.map(t => t.code).join(',')}`, label: `The opponent now has the cash to take ${newThreats.map(t => t.code).join(', ')}`, severity: 5 });   // a held region suddenly takeable is critical: bypasses the cooldown
   const enteredRec = next.recoveringActors.filter(a => !prev.recoveringActors.includes(a));
   const exitedRec = prev.recoveringActors.filter(a => !next.recoveringActors.includes(a));
   if (enteredRec.length) out.push({ key: `rec+:${enteredRec.join(',')}`, label: 'An actor entered economic recovery', severity: 3 });
@@ -113125,7 +112898,8 @@ export function parseTeamCommandFromFrame(frame: GISemanticFrame, world: GIWorld
       // "I'll defend." with no region named → the region you're in (or the most exposed one you hold).
       if (/\b(defend|defending|hold|holding|protect|protecting|guard|cover)\b/.test(ct) && !region) {
         const here = world.regions[a === 'player' ? world.player.location : (world.actors.find(x => x.id === a)?.location || '')];
-        const exposed = Object.values(world.regions).filter(r => r.controlledByPlayer && r.rivalCostToControl !== null).sort((x, y) => (x.rivalCostToControl || 0) - (y.rivalCostToControl || 0))[0];
+        // V11.1: the region at most risk first, then the cheapest to take (an older match: the cheapest, as before).
+        const exposed = world.regions[v111WorldRegionRisks(world.olderMatch ? { ...world, rivalStakes: null } : world).find(x => world.regions[x.code].rivalCostToControl !== null)?.code || ''];
         const target = here?.controlledByPlayer ? here : exposed || here;
         if (target) addResp({ actorId: a, focus: 'region', regionId: target.code });
       }
@@ -113166,7 +112940,11 @@ export function parseTeamCommandFromFrame(frame: GISemanticFrame, world: GIWorld
     if (single) priorities.push(/contract/.test(single[1]) ? 'contracts' : /expan/.test(single[1]) ? 'expansion' : /defen/.test(single[1]) ? 'defense' : 'economy');
     else if (/\b(we|us|team) (all )?(defend|hold|protect) (our|the team'?s?) regions\b/.test(text)) priorities.push('defense');
   }
-  const deprioritizedRegions = frame.clauses.filter(c => /\b(stop caring about|forget about|ignore|drop|abandon)\b/.test(c.tokens.map(t => t.t).join(' '))).flatMap(c => c.tokens.filter(t => t.entity?.kind === 'region').map(t => t.entity!.id));
+  // V11.1: the same reading as a strategy ("stay out of", "not X", "don't forget X" were missed or turned round here); a region named as a goal or allowed again comes back.
+  const regionWords = (frame.strategic || []).filter(r => r.regionId);
+  const setAside = (ctx?.lastTeamCommand || world.team?.state.contract?.commandIntent || null)?.deprioritizedRegions || [];
+  const wantedAgain = setAside.filter(r => regionWords.some(x => x.regionId === r && x.kind !== 'deprioritize_region'));
+  const deprioritizedRegions = Array.from(new Set(regionWords.filter(r => r.kind === 'deprioritize_region').map(r => r.regionId!)));
   const spendLocks = /\bstop\b.*\bspend/.test(text) ? flat.map(mateByToken).filter(Boolean) as string[] : [];
   const swap = /\b(swap|switch) (us|roles|our roles|them)\b/.test(text);
   // Swap the responsibilities in force: the last command, the applied intent, or the contract's own roles.
@@ -113186,7 +112964,7 @@ export function parseTeamCommandFromFrame(frame: GISemanticFrame, world: GIWorld
     const mateId = mates[0].id;
     return { ...prev, responsibilities: prev.responsibilities.map(r => ({ ...r, actorId: r.actorId === 'player' ? mateId : r.actorId === mateId ? 'player' : r.actorId })), swap: true, evidence: ['swap us'] };
   }
-  if (!responsibilities.length && reserveFloor === null && !contingencies.length && !priorities.length && !deprioritizedRegions.length && !spendLocks.length) return null;
+  if (!responsibilities.length && reserveFloor === null && !contingencies.length && !priorities.length && !deprioritizedRegions.length && !wantedAgain.length && !spendLocks.length) return null;
   // A partial command refines the strategy in force: new responsibilities replace only the actors they
   // name; the reserve, contingencies and other assignments carry over ("Riley handles VIC", "make that $15K").
   const base = ctx?.lastTeamCommand || world.team?.state.contract?.commandIntent || null;
@@ -113197,7 +112975,7 @@ export function parseTeamCommandFromFrame(frame: GISemanticFrame, world: GIWorld
     reserveFloor: reserveFloor ?? base?.reserveFloor ?? null,
     contingencies: contingencies.length ? contingencies : (base?.contingencies || []),
     priorities: priorities.length ? priorities : (base?.priorities || []),
-    deprioritizedRegions: deprioritizedRegions.length ? deprioritizedRegions : (base?.deprioritizedRegions || []),
+    deprioritizedRegions: Array.from(new Set([...setAside.filter(r => !wantedAgain.includes(r)), ...deprioritizedRegions])),
     spendLocks: spendLocks.length ? spendLocks : (base?.spendLocks || []),
     missionHint: null,
     swap: false,
@@ -113259,7 +113037,7 @@ export const TeamMissionBoard: React.FC<TeamMissionBoardProps> = ({ view, theme,
   const ev = view.evaluation;
   const nameOf = (id: string) => { const a = view.inputs.actors.find(x => x.id === id); return a ? (a.isHuman ? 'You' : a.name) : id; };
   const health = TEAM_OS_HEALTH_META[ev.health.health];
-  const threat = ev.snapshot.threatenedRegions[0] || null;
+  const threat = v111TeamRegionRisks(view.inputs)[0] || null;
   const opportunity = ev.snapshot.opportunities[0] || null;
   const openProposals = view.state.proposals.filter(p => p.status === 'open');
   const label = 'text-[11px] font-semibold uppercase tracking-wider opacity-70';
@@ -113295,7 +113073,7 @@ export const TeamMissionBoard: React.FC<TeamMissionBoardProps> = ({ view, theme,
         </div>
         <div>
           <div className={label}>Threat</div>
-          <div className="text-xs">{threat ? `${threat.code}: rival needs $${Math.round(threat.opponentCostToTake).toLocaleString('en-AU')}${threat.opponentCanAfford === true ? ' (can afford)' : threat.opponentCanAfford === null ? ' (rival cash hidden)' : ''}` : 'No held region under visible threat'}</div>
+          <div className="text-xs">{threat ? `${v111RegionRiskText(threat, threat.code)}.` : 'No held region under visible threat'}</div>
         </div>
         <div>
           <div className={label}>Opportunity</div>
@@ -113379,7 +113157,7 @@ export const TeamOSInspector: React.FC<TeamOSInspectorProps> = ({ view, theme, e
         {c.objectives.map(o => <div key={o.id}>P{o.priority} / tier {o.tier} — {o.description} [{o.status}{o.pausedReason ? `: ${o.pausedReason}` : ''}] {Math.round(o.progress * 100)}%</div>)}
         <div className={h}>Live status</div>
         <div>Health: {v.evaluation.health.health.replace(/_/g, ' ')} — {v.evaluation.health.reason} • readiness {Math.round(v.evaluation.readiness.overall * 100)}% • confidence {v.evaluation.confidence.label}</div>
-        <div>Threats: {v.evaluation.snapshot.threatenedRegions.map(t => `${t.code} (rival needs $${Math.round(t.opponentCostToTake).toLocaleString('en-AU')}${t.opponentCanAfford === null ? ', cash hidden' : t.opponentCanAfford ? ', affordable' : ''})`).join('; ') || 'none'} • pressure {v.evaluation.snapshot.rivalPressure}</div>
+        <div>Threats: {v111TeamRegionRisks(v.inputs).map(t => v111RegionRiskText(t, t.code)).join('; ') || 'none'}</div>
         {c.taskGraph.map(t => <div key={t.id}>{t.id}: {t.label} → {t.assignedActorIds.join('+') || '—'} [{t.status}{t.humanStatus ? `, ${t.humanStatus}` : ''}] P{t.priority}{t.dependencies.length ? ` deps ${t.dependencies.join(',')}` : ''}{t.blockers.length ? ` — ${t.blockers.join('; ')}` : ''}</div>)}
         {v.evaluation.graphIssues.length > 0 && <div>Graph issues: {v.evaluation.graphIssues.join('; ')}</div>}
         <div className={h}>Constraints</div>
@@ -114351,7 +114129,7 @@ export type GI3Control = 'pause' | 'resume' | 'abandon' | 'replan' | 'lock' | 'u
 
 const GI3_CREATE_SIGNALS = /\b(my plan|the plan is|our plan is|our strategy|my strategy|strategy should|i want to|i want us to|we want to|over the next|for the next few|next few turns|help me (get|reach|win)|i need to (reach|get)|we need to (reach|get|secure|take|hold)|let'?s focus|focus on|until we|win through|win by|win via|win on|going forward|long term|get me to|get me above|build (cash )?to|then|after that|first\b)/;
 const GI3_UPDATE_SIGNALS = /\b(change the plan|change of plan|update the plan|new plan|actually|instead|make that|make it|forget|drop the|remove the|stop caring|make \w+ the (priority|next target)|keep \$?\d|switch to|swap|no, |go back to|resume the old)\b/;
-const GI3_STATUS_SIGNALS = /\b(how are we doing|how am i doing|are we on track|am i on track|on track|what are we working toward|what am i working toward|what'?s next|what is next|what changed|what'?s blocking|what is blocking|blocking (the|my|our) plan|how far|why did (the|my|our) (strategy|plan) change|why did we replan|what is my plan|what'?s my plan|what is our plan|what'?s our plan|what phase|which phase|waiting for|how much more money|ahead or behind|which milestone|what happens after|what should \w+ be doing|ignore the plan|what is the strategy|what'?s the strategy|summari[sz]e (the|my|our) (plan|strategy)|strategy status|plan status|why is \w+ (paused|waiting)|progress)\b/;
+const GI3_STATUS_SIGNALS = /\b(how are we doing|how am i doing|are we on track|am i on track|on track|what are we working toward|what am i working toward|what'?s next|what is next|what changed|what'?s blocking|what is blocking|blocking (the|my|our) plan|how far|why did (the|my|our) (strategy|plan) change|why did we replan|what is my plan|what'?s my plan|what is our plan|what'?s our plan|what phase|which phase|waiting for|how much more money|ahead or behind|which milestone|what happens after|what should \w+ be doing|ignore the plan|what is the strategy|what'?s the strategy|summari[sz]e (the|my|our) (plan|strategy)|strategy status|plan status|how is (my|the|our) (strategy|plan)|why is \w+ (paused|waiting)|progress)\b/;
 
 /** Does this GI 2.1 frame express a persistent multi-turn strategy (or a change to one)? */
 export function detectGI3StrategyIntent(frame: GISemanticFrame, world: GIWorld, ctx: GIConversationContext | null, active: GI3StrategyContract | null): { kind: GI3IntentKind; control?: GI3Control; signals: string[] } {
@@ -114359,6 +114137,7 @@ export function detectGI3StrategyIntent(frame: GISemanticFrame, world: GIWorld, 
   const readings = (frame.strategic || []).filter(r => !r.negated);
   const goalReadings = readings.filter(r => ['protect_region', 'target_region', 'cash_target', 'regions_count', 'project', 'contracts', 'debt'].includes(r.kind));
   const missionReading = readings.some(r => r.kind.startsWith('mission_'));
+  const leavesOut = readings.some(r => r.kind === 'deprioritize_region');
   const signals: string[] = [];
   const hasActive = Boolean(active && (active.status === 'active' || active.status === 'paused'));
   const strategyNoun = /\b(strategy|plan|mission)\b/.test(text);
@@ -114368,18 +114147,22 @@ export function detectGI3StrategyIntent(frame: GISemanticFrame, world: GIWorld, 
       : /\b(abandon|cancel|scrap|throw out|give up on)\b/.test(text) ? 'abandon' : /\b(replan|re-plan|rethink|redo)\b/.test(text) ? 'replan' : /\bunlock\b/.test(text) ? 'unlock' : null;
     if (control && hasActive) return { kind: 'control', control, signals: [`control:${control}`] };
   }
-  if (/\bexplain (this|the|my|our) (strategy|plan)\b/.test(text) && (ctx?.pendingGI3Draft || hasActive)) return { kind: 'status', signals: ['explain'] };
+  if (/\b(explain|how (do|can) i (change|modify|edit)) (this|the|my|our) (strategy|plan)\b/.test(text) && (ctx?.pendingGI3Draft || hasActive)) return { kind: 'status', signals: ['explain'] }; // V11.1: the Modify button got "I cannot answer that from this drawer"
   if (/\b(what if|what would happen if|suppose)\b/.test(text) && (strategyNoun || /\b(switch|instead|first|focus)\b/.test(text)) && (hasActive || goalReadings.length)) return { kind: 'whatif', signals: ['whatif'] };
   if (hasActive && GI3_STATUS_SIGNALS.test(text) && (frame.isQuestion || /^\s*(how|what|why|are|am|which|where|when|summari)/.test(text)) && !goalReadings.some(r => r.kind === 'cash_target' && /\bmake that|make it\b/.test(text))) return { kind: 'status', signals: ['status'] };
   // Repairs / edits to an active strategy ("make that $20K", "actually Queensland instead", "forget Victoria").
   const recentGI3 = Boolean(ctx?.lastStrategyDomain === 'gi3' || ctx?.pendingGI3Draft);
   if (hasActive || ctx?.pendingGI3Draft) {
-    const editsContent = goalReadings.length > 0 || readings.some(r => ['deprioritize_region', 'reserve', 'spend_cap', 'loan_allowed', 'contracts_drop', 'threat_cleared', 'lock'].includes(r.kind)) || frame.constraints.some(c => c.subject === 'loan' || c.subject === 'cash_floor');
-    if (editsContent && (GI3_UPDATE_SIGNALS.test(text) || recentGI3 || /\b(plan|strategy|priority)\b/.test(text)) && !(ctx?.lastStrategyDomain === 'team' && /\b(make that|make it|swap|switch)\b/.test(text))) { signals.push('update'); return { kind: 'update', signals }; }
+    const editsContent = goalReadings.length > 0 || readings.some(r => ['deprioritize_region', 'allow_region', 'reserve', 'spend_cap', 'loan_allowed', 'contracts_drop', 'threat_cleared', 'lock'].includes(r.kind)) || frame.constraints.some(c => c.subject === 'loan' || c.subject === 'cash_floor');
+    // V11.1: a question about a region ("Will the rival take Queensland?") wants an answer, not a change of plan.
+    const asking = frame.isQuestion && !GI3_UPDATE_SIGNALS.test(text) && !/^\s*(can|could|would|will) (you|we)\b/.test(text);
+    if (editsContent && !asking && (GI3_UPDATE_SIGNALS.test(text) || recentGI3 || leavesOut || /\b(plan|strategy|priority)\b/.test(text)) && !(ctx?.lastStrategyDomain === 'team' && /\b(make that|make it|swap|switch)\b/.test(text))) { signals.push('update'); return { kind: 'update', signals }; }
     if (/\bswap (riley and me|me and \w+|us|roles)\b/.test(text) && ctx?.lastStrategyDomain === 'gi3') return { kind: 'update', signals: ['swap'] };
   }
   // Questions stay questions ("should I … or …?"), unless the player explicitly states a plan.
-  if ((frame.isQuestion || frame.comparisons.length) && !/\b(my plan is|the plan is|our plan is|help me (get|reach|win))\b/.test(text)) return { kind: 'none', signals: ['question'] };
+  // V11.1: a sentence that rules a region out ("X instead of Y", "not X or Y") or puts it off says what to do; it is no choice to be answered.
+  const choice = frame.comparisons.length > 0 && (frame.isQuestion || !(leavesOut || / for later /.test(text)) || /\b(vs|versus|compared to)\b/.test(text));
+  if ((frame.isQuestion || choice) && !/\b(my plan is|the plan is|our plan is|help me (get|reach|win))\b/.test(text)) return { kind: 'none', signals: ['question'] };
   // Creation: explicit strategic language with strategic goals, several ordered goals, or a mission.
   const explicit = GI3_CREATE_SIGNALS.test(text);
   const goalKeys = new Map<string, number>();
@@ -114390,12 +114173,16 @@ export function detectGI3StrategyIntent(frame: GISemanticFrame, world: GIWorld, 
   if (ordered) signals.push('ordered goals');
   if (persistentCash) signals.push('cash target');
   if (explicit && goalReadings.length) signals.push('explicit strategy language');
-  if ((explicit && goalReadings.length) || ordered || missionReading || persistentCash || (goalReadings.length && /\b(until|the whole time|few turns|over time)\b/.test(text))) {
+  // V11.1: "hold X and avoid Y" is a strategy (it used to pass as one only because Y was misread as a second goal); "avoid Y" alone is told that it needs a goal.
+  const withoutRegion = goalReadings.length > 0 && readings.some(r => /^(deprioritize|allow)_region$/.test(r.kind));
+  const onlyWithout = leavesOut && !world.team?.enabled && readings.every(r => r.kind === 'deprioritize_region');
+  if (withoutRegion && !(world.team?.enabled && frame.entities.some(e => world.teammateIds.includes(e.id)))) signals.push('leaves a region out');
+  if ((explicit && goalReadings.length) || ordered || withoutRegion || onlyWithout || missionReading || persistentCash || (goalReadings.length && /\b(until|the whole time|few turns|over time)\b/.test(text))) {
     // A purely tactical sequence of concrete actions ("sell gold then put $3K into NSW") stays a GI 2.1 plan.
     const strongWords = /\b(my plan|the plan is|our plan|strategy|i want|we want|over the next|few turns|help me|i need to reach|let'?s focus|focus on|until we|win through|win by|going forward|long term|get me to|get me above)\b/.test(text);
     const tactical = frame.actions.some(a => a.amount || a.family === 'sell' || a.family === 'buy') && !missionReading && !strongWords;
     // A choice ("X or Y?") or a GI 2.1 conditional instruction ("if Riley attacks NSW, defend it") is not a persistent strategy.
-    const choiceOrConditional = (frame.comparisons.length > 0 || frame.conditions.some(cd => cd.isStrategy)) && !strongWords && !missionReading;
+    const choiceOrConditional = (choice || frame.conditions.some(cd => cd.isStrategy)) && !strongWords && !missionReading;
     if (!tactical && !choiceOrConditional) return { kind: 'create', signals };
   }
   return { kind: 'none', signals };
@@ -114428,7 +114215,7 @@ function gi3NormalizeGoals(goals: GI3StrategyGoal[], world: GIWorld): GI3Strateg
   const live = goals.filter(g => g.status !== 'removed');
   // Protection runs first (stabilize), then the stated order — unless the player explicitly ordered otherwise.
   const key = (g: GI3StrategyGoal) => (g.order <= -100 ? -1000 + g.order : g.type === 'protect_region' && g.order <= 0 ? -500 + g.order : g.order);
-  live.sort((a, b) => key(a) - key(b) || a.id.localeCompare(b.id));
+  live.sort((a, b) => key(a) - key(b)); // V11.1: "take Victoria and SA" keeps that order (it was put in alphabetical order)
   const seen = new Set<string>();
   const out: GI3StrategyGoal[] = [];
   live.forEach(g => { if (!seen.has(g.id) && out.length < GI3_LIMITS.goals) { seen.add(g.id); out.push({ ...g, label: gi3GoalLabel(g, world) }); } });
@@ -114439,9 +114226,9 @@ function gi3NormalizeGoals(goals: GI3StrategyGoal[], world: GIWorld): GI3Strateg
 function gi3Summary(c: Pick<GI3StrategyContract, 'goals' | 'constraints' | 'mission'>): string {
   const live = c.goals.filter(g => g.status !== 'removed');
   const steps = live.map((g, i) => (i === 0 ? g.label : i === live.length - 1 && live.length > 1 ? `then ${g.label.charAt(0).toLowerCase()}${g.label.slice(1)}` : g.label.charAt(0).toLowerCase() + g.label.slice(1)));
-  const tail = [c.constraints.loanPolicy === 'forbidden' ? 'without new loans' : c.constraints.loanPolicy === 'avoid' ? 'avoiding loans' : null, c.constraints.minimumCashReserve ? `keeping ${gi3Money(c.constraints.minimumCashReserve)} safe` : null].filter(Boolean);
+  const tail = [c.constraints.loanPolicy === 'forbidden' ? 'without new loans' : c.constraints.loanPolicy === 'avoid' ? 'avoiding loans' : null, c.constraints.minimumCashReserve ? `keeping ${gi3Money(c.constraints.minimumCashReserve)} safe` : null, c.constraints.deprioritizedRegions.length ? `leaving ${v111NameList(c.constraints.deprioritizedRegions)} alone` : null].filter(Boolean) as string[];
   const body = steps.join(', ') || c.mission.label;
-  return `${body}${tail.length ? `, ${tail.join(' and ')}` : ''}.`.replace(/^./, m => m.toUpperCase());
+  return `${body}${tail.length ? `, ${v111AndList(tail)}` : ''}.`.replace(/^./, m => m.toUpperCase());
 }
 
 /** Default contingencies and assumptions derived from the goals (bounded, deterministic). */
@@ -114457,7 +114244,7 @@ function gi3DeriveSafety(c: GI3StrategyContract, world: GIWorld, conditions: GIC
   });
   if (c.constraints.minimumCashReserve) contingencies.push({ id: 'g3c_cash_below_reserve', label: `If cash falls below ${gi3Money(c.constraints.minimumCashReserve)}, pause spending goals`, trigger: { kind: 'cash_below', threshold: c.constraints.minimumCashReserve }, effect: 'pause_expansion', status: 'armed', source: 'default' });
   const assumptions: GI3Assumption[] = [];
-  protect.forEach(g => assumptions.push({ id: `g3a_stable_${g.regionId}`, label: `${g.regionId} stays stable while the plan builds toward later phases`, kind: 'region_stable', regionId: g.regionId, confidence: 'moderate', status: 'holding' }));
+  protect.forEach(g => assumptions.push({ id: `g3a_stable_${g.regionId}`, label: `${g.regionId} stays stable${c.goals.some(x => x.type !== 'protect_region' && x.status !== 'removed') ? ' while the plan builds toward later phases' : ''}`, kind: 'region_stable', regionId: g.regionId, confidence: 'moderate', status: 'holding' }));
   if (c.constraints.loanPolicy !== 'allowed') assumptions.push({ id: 'g3a_no_debt', label: 'The plan can be funded without new loans', kind: 'no_new_debt', confidence: 'moderate', status: 'holding' });
   if (c.goals.some(g => g.type === 'reach_cash' && g.status !== 'removed')) assumptions.push({ id: 'g3a_income', label: 'Income opportunities (sales, contracts, work) stay available', kind: 'income_available', confidence: 'moderate', status: 'holding' });
   const mateEconomy = c.responsibilities.find(r => r.actorId !== 'player' && r.focus === 'economy');
@@ -114505,6 +114292,7 @@ export function compileGI3StrategyIntent(frame: GISemanticFrame, world: GIWorld,
   const locks: GI3StrategyLocks = base ? { ...base.locks, regions: [...base.locks.regions] } : { mission: false, primaryGoal: false, reserve: false, regions: [], responsibilities: false, ordering: false };
   let mission = base?.mission || { kind: 'custom' as const, label: '' };
   const findGoal = (pred: (g: GI3StrategyGoal) => boolean) => goals.find(g => g.status !== 'removed' && pred(g));
+  const addGoal = (g: GI3StrategyGoal) => { goals = [...goals.filter(x => x.status !== 'removed' || x.id !== g.id), g]; };
   const replaceWord = /\b(instead|replace|rather than|make \w+ the (next target|priority)|swap .* for)\b/.test(text);
   const lockAll = readings.some(r => r.kind === 'lock');
   const firstExplicit = /\bfirst\b/.test(text);
@@ -114514,8 +114302,8 @@ export function compileGI3StrategyIntent(frame: GISemanticFrame, world: GIWorld,
       case 'protect_region': {
         if (!r.regionId) break;
         const existing = findGoal(g => g.regionId === r.regionId && (g.type === 'protect_region' || g.type === 'control_region'));
-        if (existing && base) { if (firstExplicit) { existing.order = -100; changes.push(`${r.regionId} moved first`); } }
-        else if (!existing) { goals.push(gi3NewGoal(regionHeld(r.regionId) ? 'protect_region' : 'control_region', order, world, { regionId: r.regionId, locked: lockAll })); if (base) changes.push(`added ${regionHeld(r.regionId) ? 'protect' : 'take'} ${r.regionId}`); }
+        if (existing && base) { if (firstExplicit) { existing.order = Math.min(-100, r.order - 200); changes.push(`${r.regionId} moved first`); } }
+        else if (!existing) { addGoal(gi3NewGoal(regionHeld(r.regionId) ? 'protect_region' : 'control_region', order, world, { regionId: r.regionId, locked: lockAll })); if (base) changes.push(`added ${regionHeld(r.regionId) ? 'protect' : 'take'} ${r.regionId}`); }
         if (lockAll && !locks.regions.includes(r.regionId)) locks.regions.push(r.regionId);
         constraints.deprioritizedRegions = constraints.deprioritizedRegions.filter(x => x !== r.regionId);
         break;
@@ -114523,16 +114311,18 @@ export function compileGI3StrategyIntent(frame: GISemanticFrame, world: GIWorld,
       case 'target_region': {
         if (!r.regionId) break;
         const existing = findGoal(g => g.regionId === r.regionId);
-        if (existing) { if (base && firstExplicit) { existing.order = -100; changes.push(`${r.regionId} moved first`); } break; }
+        if (existing) { if (base && firstExplicit) { existing.order = Math.min(-100, r.order - 200); changes.push(`${r.regionId} moved first`); } break; }
         // "Actually Queensland instead of Victoria" → replace the future expansion target only.
         const future = base ? goals.filter(g => g.status !== 'removed' && g.type === 'control_region' && !(locks.regions.includes(g.regionId || ''))) : [];
-        if (base && future.length && (replaceWord || /\b(actually|next target|go \w+ next)\b/.test(text)) && !firstExplicit) {
-          const old = future[future.length - 1];
+        // V11.1: "Tasmania instead of Victoria" replaces Victoria, not whatever comes last; a region that was no goal is not replaced by dropping another one.
+        const named = readings.filter(x => x.kind === 'deprioritize_region').map(x => x.regionId);
+        const old = named.length ? future.find(g => named.includes(g.regionId)) : future[future.length - 1];
+        if (base && old && (replaceWord || /\b(actually|next target|go \w+ next)\b/.test(text)) && !firstExplicit) {
           changes.push(`future target ${old.regionId} → ${r.regionId}`);
           const replaced = gi3NewGoal('control_region', old.order, world, { regionId: r.regionId, owner: old.owner });
           goals = goals.map(g => (g.id === old.id ? replaced : g));
         } else {
-          goals.push(gi3NewGoal('control_region', firstExplicit && base ? -100 : order, world, { regionId: r.regionId }));
+          addGoal(gi3NewGoal('control_region', firstExplicit && base ? Math.min(-100, r.order - 200) : order, world, { regionId: r.regionId }));
           if (base) changes.push(`added expand ${r.regionId}${firstExplicit ? ' (first)' : ''}`);
         }
         constraints.deprioritizedRegions = constraints.deprioritizedRegions.filter(x => x !== r.regionId);
@@ -114541,8 +114331,15 @@ export function compileGI3StrategyIntent(frame: GISemanticFrame, world: GIWorld,
       case 'deprioritize_region': {
         if (!r.regionId) break;
         if (locks.regions.includes(r.regionId)) { notes.push(`${r.regionId} is locked in your strategy, so it was not dropped.`); break; }
-        goals.forEach(g => { if (g.regionId === r.regionId && g.status !== 'removed' && g.type === 'control_region') { g.status = 'removed'; changes.push(`dropped ${g.label}`); } });
-        if (!constraints.deprioritizedRegions.includes(r.regionId)) constraints.deprioritizedRegions.push(r.regionId);
+        // V11.1: a region left out also loses its protect goal ("forget Queensland" kept "Protect Queensland").
+        goals.forEach(g => { if (g.regionId === r.regionId && g.status !== 'removed' && (g.type === 'control_region' || g.type === 'protect_region')) { g.status = 'removed'; changes.push(`dropped ${g.label}`); } });
+        if (!constraints.deprioritizedRegions.includes(r.regionId)) { constraints.deprioritizedRegions.push(r.regionId); if (base) changes.push(`leaving ${gi3RegionName(world, r.regionId)} alone`); }
+        break;
+      }
+      case 'allow_region': {
+        if (!r.regionId || !constraints.deprioritizedRegions.includes(r.regionId)) break;
+        constraints.deprioritizedRegions = constraints.deprioritizedRegions.filter(x => x !== r.regionId);
+        changes.push(`${gi3RegionName(world, r.regionId)} is no longer left alone`);
         break;
       }
       case 'threat_cleared': notes.push(`${r.regionId} is no longer treated as under threat.`); break;
@@ -114574,6 +114371,11 @@ export function compileGI3StrategyIntent(frame: GISemanticFrame, world: GIWorld,
       default: break;
     }
   });
+  // V11.1: "only Victoria" keeps that region and lets the other region goals go.
+  if (base && readings.some(r => r.only)) goals.forEach(g => {
+    if (!g.regionId || g.status === 'removed' || locks.regions.includes(g.regionId) || readings.some(r => r.regionId === g.regionId && /^(target|protect)_region$/.test(r.kind))) return;
+    g.status = 'removed'; changes.push(`dropped ${g.label}`);
+  });
   // Loans and reserves from GI 2.1 constraints (polarity already resolved there).
   const loan = [...frame.constraints, ...frame.preferences].find(c => c.subject === 'loan');
   if (loan) { const policy = loan.policy === 'forbidden' ? 'forbidden' : loan.policy === 'avoid' || loan.policy === 'fallback_only' ? 'avoid' : loan.policy === 'allowed' ? 'allowed' : constraints.loanPolicy; if (policy !== constraints.loanPolicy) changes.push(`loans ${constraints.loanPolicy} → ${policy}`); constraints.loanPolicy = policy; }
@@ -114604,6 +114406,9 @@ export function compileGI3StrategyIntent(frame: GISemanticFrame, world: GIWorld,
       teamIntent = { ...cmd, responsibilities: responsibilities.map(r => ({ ...r })) };
     } else if (cmd && !teamIntent) teamIntent = cmd;
     // A teammate responsible for a later expansion target ("then we push VIC") is recorded on the goal.
+    // V11.1: a region that is a goal again, or allowed again, is no longer set aside for the team either.
+    const wanted = readings.filter(r => /^(target|protect|allow)_region$/.test(r.kind)).map(r => r.regionId!);
+    if (teamIntent) teamIntent = { ...teamIntent, deprioritizedRegions: teamIntent.deprioritizedRegions.filter(r => !wanted.includes(r)) };
     goals.forEach(g => { const owner = responsibilities.find(r => r.regionId && r.regionId === g.regionId); if (owner) g.owner = owner.actorId; });
     if (/\b(we|us|our|both|team)\b/.test(text)) goals.forEach(g => { if (g.type === 'control_region' && g.owner === 'player' && !responsibilities.some(r => r.regionId === g.regionId)) g.owner = 'team'; });
   }
@@ -114657,16 +114462,10 @@ export function compileGI3StrategyIntent(frame: GISemanticFrame, world: GIWorld,
 // ---- Progress, phases, events, replanning ------------------------------------------------------------
 
 function gi3RegionStatus(world: GIWorld, code: string): GI3ProgressState['regionStatus'][string] {
-  const r = world.regions[code];
-  if (!r) return 'not_held';
-  if (!r.controlledByPlayer) return 'not_held';
-  const rivals = world.actors.filter(a => a.relation === 'rival');
-  const visible = rivals.filter(a => a.money !== null);
-  if (!visible.length) return 'held_unknown';
-  const best = Math.max(...visible.map(a => a.money || 0));
-  const cost = r.rivalCostToControl;
-  if (cost !== null && cost !== undefined && best >= cost) return 'held_at_risk';
-  return 'held_stable';
+  if (!world.regions[code]?.controlledByPlayer) return 'not_held';
+  // V11.1: the shared rule. A match from before 11.1 keeps the old one: the phase it decides orders the teammates and leans on the Co-Pilot.
+  const { when } = v111WorldRegionRisk(world.olderMatch ? { ...world, rivalStakes: 'cash' } : world, code);
+  return when === 'next_turn' ? 'held_at_risk' : when === 'unknown' ? 'held_unknown' : 'held_stable';
 }
 
 function gi3CashMeasure(c: GI3StrategyContract, world: GIWorld): { cash: number; source: 'player' | 'team' } {
@@ -114689,10 +114488,12 @@ function gi3EvaluateGoal(g: GI3StrategyGoal, c: GI3StrategyContract, world: GIWo
   switch (g.type) {
     case 'protect_region': {
       const st = gi3RegionStatus(world, g.regionId || '');
-      const ms: GI3StrategyMilestone[] = [{ id: `${g.id}_held`, goalId: g.id, label: `${g.regionId} held and stable`, type: 'region_status', target: 1, current: st === 'held_stable' || st === 'held_unknown' ? 1 : 0, unit: 'status', status: st === 'held_stable' || st === 'held_unknown' ? 'reached' : 'pending', progress: st === 'held_stable' ? 1 : st === 'held_unknown' ? 0.8 : st === 'held_at_risk' ? 0.5 : 0, completionCondition: `${g.regionId} held with no visible rival able to take it`, deadlineTurn: null, confidence: st === 'held_unknown' ? 'low' : 'high' }];
+      // V11.1: a rival that stands there with the price, but not its reserve on top, is no alarm for the next turn and no "stable" either.
+      const soon = st === 'held_stable' && v111SoonAtRisk(v111WorldRegionRisk(world, g.regionId || '')), safe = st === 'held_unknown' || (st === 'held_stable' && !soon);
+      const ms: GI3StrategyMilestone[] = [{ id: `${g.id}_held`, goalId: g.id, label: `${g.regionId} held and stable`, type: 'region_status', target: 1, current: safe ? 1 : 0, unit: 'status', status: safe ? 'reached' : 'pending', progress: soon ? 0.8 : st === 'held_stable' ? 1 : st === 'held_unknown' ? 0.8 : st === 'held_at_risk' ? 0.5 : 0, completionCondition: `${g.regionId} held with no visible rival able to take it`, deadlineTurn: null, confidence: st === 'held_unknown' ? 'low' : 'high' }];
       if (st === 'not_held') { blockers.push({ goalId: g.id, kind: 'region_lost', label: `${g.regionId} is not under your control`, chain: [g.label, `${g.regionId} must be retaken first`] }); return { progress: 0, status: 'blocked', detail: `${g.regionId} is not held`, milestones: ms, blockers }; }
       if (st === 'held_at_risk') { const cost = world.regions[g.regionId!]?.rivalCostToControl || 0; blockers.push({ goalId: g.id, kind: 'region_pressure', label: `A visible rival can afford the ${gi3Money(cost)} needed to take ${g.regionId}`, chain: [g.label, `rival pressure on ${g.regionId}`] }); return { progress: 0.5, status: 'active', detail: `${g.regionId} is at risk`, milestones: ms, blockers }; }
-      return { progress: st === 'held_stable' ? 1 : 0.8, status: 'maintained', detail: st === 'held_stable' ? `${g.regionId} is held and stable` : `${g.regionId} is held (rival cash hidden)`, milestones: ms, blockers };
+      return { progress: st === 'held_stable' && !soon ? 1 : 0.8, status: 'maintained', detail: soon ? `${g.regionId} is held, but a rival there could take it soon` : st === 'held_stable' ? `${g.regionId} is held and stable` : `${g.regionId} is held (rival cash hidden)`, milestones: ms, blockers };
     }
     case 'control_region': {
       const r = world.regions[g.regionId || ''];
@@ -114874,6 +114675,7 @@ export function evaluateGI3Strategy(stateIn: GI3StrategyState | null | undefined
   if (phaseIndex < 0) phaseIndex = liveGoals.length;   // every goal done
   // Minimum phase duration: never step BACK to an earlier phase within the same turn unless critical.
   if (phaseIndex < c.phaseIndex && turn - c.phaseEnteredTurn < GI3_LIMITS.minPhaseTurns && !events.some(e => e.significance === 'critical' || e.kind === 'contingency_triggered')) phaseIndex = c.phaseIndex;
+  if (!world.olderMatch && v111OnlyHolding(liveGoals)) phaseIndex = 0;
   if (phaseIndex !== c.phaseIndex) {
     const from = liveGoals[c.phaseIndex]?.label || 'start';
     const to = liveGoals[phaseIndex]?.label || 'complete';
@@ -114910,7 +114712,9 @@ export function evaluateGI3Strategy(stateIn: GI3StrategyState | null | undefined
   // 8) Overall state.
   const weights = liveGoals.map(g => (g.role === 'primary' ? 2 : 1));
   const overall = liveGoals.length ? Math.round((liveGoals.reduce((s, g, i) => s + (evals2.get(g.id)?.progress || 0) * weights[i], 0) / weights.reduce((a, b) => a + b, 0)) * 100) / 100 : 0;
-  const allDone = liveGoals.length > 0 && liveGoals.every(g => g.status === 'completed' || g.status === 'maintained');
+  // V11.1: "hold Queensland and avoid Tasmania" was called complete the moment it was stored, and Tasmania was recommended again. (A match from before 11.1 keeps that: the phase orders the teammates.)
+  const holding = !world.olderMatch && v111OnlyHolding(liveGoals);
+  const allDone = !holding && liveGoals.length > 0 && liveGoals.every(g => g.status === 'completed' || g.status === 'maintained');
   const anyFailed = liveGoals.some(g => g.status === 'failed');
   const atRisk = Object.values(regionStatus).includes('held_at_risk') || (reserve !== null && cash < reserve);
   const trend: GI3ProgressState['trend'] = !prev ? 'unknown' : overall > prev.overallProgress + 0.02 ? 'improving' : overall < prev.overallProgress - 0.02 ? 'worsening' : 'flat';
@@ -114949,7 +114753,7 @@ export function evaluateGI3Strategy(stateIn: GI3StrategyState | null | undefined
 function gi3NextMove(g: GI3StrategyGoal, e: { status: GI3GoalStatus; blockers: GI3Blocker[] }, c: GI3StrategyContract, world: GIWorld): { label: string; reason: string } {
   const loanNote = c.constraints.loanPolicy !== 'allowed' ? ' without new loans' : '';
   switch (g.type) {
-    case 'protect_region': return e.status === 'active' ? { label: `Reinforce ${g.regionId}`, reason: `${g.regionId} is at risk and protecting it is the current phase.` } : e.status === 'blocked' ? { label: `Retake ${g.regionId}`, reason: `${g.regionId} is not under your control.` } : { label: 'Build cash for the next phase', reason: `${g.regionId} is stable, so the plan moves on.` };
+    case 'protect_region': return e.status === 'active' ? { label: `Reinforce ${g.regionId}`, reason: `${g.regionId} is at risk and protecting it is the current phase.` } : e.status === 'blocked' ? { label: `Retake ${g.regionId}`, reason: `${g.regionId} is not under your control.` } : v111OnlyHolding(c.goals.filter(x => x.status !== 'removed')) ? { label: `Hold ${v111NameList(c.goals.filter(x => x.status !== 'removed').map(x => x.regionId || ''))}`, reason: `${v111RegionRiskText(v111WorldRegionRisk(world, g.regionId || ''), gi3RegionName(world, g.regionId))}.` } : { label: 'Build cash for the next phase', reason: `${g.regionId} is stable, so the plan moves on.` };
     case 'reach_cash': return { label: `Earn income${loanNote}`, reason: e.blockers[0]?.label || 'The cash milestone is the current phase.' };
     case 'control_region': return e.status === 'blocked' ? { label: `Save toward ${g.regionId}${loanNote}`, reason: e.blockers[0]?.label || '' } : { label: world.regions[g.regionId || '']?.isHere ? `Deposit to take ${g.regionId}` : `Travel to ${g.regionId}`, reason: `The expansion into ${g.regionId} is funded.` };
     case 'control_n_regions': return { label: 'Take the cheapest available region', reason: 'Each region counts toward the target.' };
@@ -115077,7 +114881,7 @@ export function projectGI3CurrentObjective(state: GI3StrategyState | null | unde
   if (!c || c.status !== 'active' || !p) return null;
   const live = c.goals.filter(g => g.status !== 'removed');
   const g = live[p.phaseIndex];
-  if (!g) return null;
+  if (!g || v111OnlyHolding(live)) return null; // V11.1: a region that is safe is nothing to work on
   const ms = p.milestones.filter(m => m.goalId === g.id);
   return {
     id: `gi3:${c.id}:${g.id}`, sourceType: 'manual', sourceId: `gi3_${g.id}`,
@@ -115104,7 +114908,7 @@ export function gi3RankingContext(state: GI3StrategyState | null | undefined, ca
 export function scoreGI3ActionAlignment(candidate: any, ctx: GI3RankingContext): GI3ActionAlignment {
   const c = ctx.contract;
   const live = c.goals.filter(g => g.status !== 'removed');
-  const g = live[ctx.progress.phaseIndex] || null;
+  const g = v111OnlyHolding(live) ? null : live[ctx.progress.phaseIndex] || null; // V11.1: a region that is safe needs no deposit
   const type = String(candidate?.actionType || candidate?.type || '').toLowerCase();
   const blob = `${type} ${candidate?.title || ''} ${candidate?.category || ''}`.toLowerCase();
   const region = String(candidate?.regionId || candidate?.targetId || candidate?.multiTurnPlanSequence?.[0]?.targetId || '').toUpperCase();
@@ -115176,7 +114980,7 @@ export function observeGI3PlayerActions(state: GI3StrategyState, actions: Array<
   const recent = [...state.recentPlayerActions, ...actions.map(a => ({ turn: a.turn, category: categorize(`${a.eventType || ''} ${a.summary}`.toLowerCase()), key: a.id }))].slice(-GI3_LIMITS.recentActions);
   let notices = state.notices;
   const c = state.active;
-  if (c && c.status === 'active') {
+  if (c && c.status === 'active' && !v111OnlyHolding(c.goals.filter(g => g.status !== 'removed'))) {
     const wanted = new Set<string>(['economy', 'travel', 'other']);
     c.goals.filter(g => g.status !== 'removed').forEach(g => { if (g.type === 'complete_project') wanted.add('infrastructure'); if (g.type === 'focus_contracts') wanted.add('contracts'); if (g.type === 'protect_region' || g.type === 'control_region' || g.type === 'control_n_regions') wanted.add('regions'); if (g.type === 'reach_cash') wanted.add('contracts'); });
     const last = recent.slice(-6);
@@ -116298,14 +116102,6 @@ function bgAvoidsDebt(world: GIWorld): boolean {
   const g3 = world.gi3?.active;
   return Boolean(g3 && g3.status === 'active' && g3.constraints.loanPolicy !== 'allowed');
 }
-/** Player-held regions and whether a VISIBLE rival can afford to take them (fog of war → unknown, never guessed). */
-function bgRegionThreats(world: GIWorld): Array<{ code: string; cost: number; rivalMoney: number | null; canAfford: boolean | null }> {
-  const rival = bgRival(world);
-  const rivalMoney = rival && rival.visible && typeof rival.money === 'number' ? rival.money : null;
-  return Object.values(world.regions).filter(r => r.controlledByPlayer && typeof r.rivalCostToControl === 'number').map(r => ({
-    code: r.code, cost: r.rivalCostToControl as number, rivalMoney, canAfford: rivalMoney === null ? null : rivalMoney >= (r.rivalCostToControl as number)
-  }));
-}
 
 // ---- OBSERVE: compact domain hashes + observation snapshot ---------------------------------------------
 
@@ -116330,7 +116126,7 @@ export function computeBackgroundDomainHashes(world: GIWorld): Record<BGDomain, 
 }
 
 export function observeBackgroundWorld(world: GIWorld): BackgroundObservation {
-  const threatened = bgRegionThreats(world).filter(t => t.canAfford === true).map(t => t.code).sort();
+  const threatened = v111WorldRegionRisks(world).filter(t => t.when === 'next_turn').map(t => t.code).sort();
   const rival = bgRival(world);
   void rival;
   return {
@@ -116360,8 +116156,8 @@ export function classifyBackgroundEvents(prev: BackgroundObservation | null, nex
   }
   prev.held.filter(c => !next.held.includes(c)).forEach(c => add('region_lost', 'critical', `${c} changed owner (you lost it)`));
   next.held.filter(c => !prev.held.includes(c)).forEach(c => add('region_gained', 'major', `You now control ${c}`));
-  next.threatened.filter(c => !prev.threatened.includes(c)).forEach(c => add('region_threat_rose', 'critical', `${c} became contestable by a visible rival`));
-  prev.threatened.filter(c => !next.threatened.includes(c) && next.held.includes(c)).forEach(c => add('region_threat_fell', 'meaningful', `${c} is no longer contestable`));
+  next.threatened.filter(c => !prev.threatened.includes(c)).forEach(c => add('region_threat_rose', 'critical', `${c} could now change hands on the rival's next turn`));
+  prev.threatened.filter(c => !next.threatened.includes(c) && next.held.includes(c)).forEach(c => add('region_threat_fell', 'meaningful', `${c} can no longer change hands on the rival's next turn`));
   Object.entries(next.rivalDeposits).forEach(([c, v]) => { const b = prev.rivalDeposits[c] || 0; if (v - b >= 500) add('rival_deposit', next.held.includes(c) ? 'major' : 'meaningful', `Rival deposited ${bgMoney(v - b)} in ${c}`); });
   Object.entries(next.contracts).forEach(([id, st]) => { if (prev.contracts[id] && prev.contracts[id] !== st) add('contract_changed', /complete|fail/.test(st) ? 'major' : 'meaningful', `Contract ${id}: ${prev.contracts[id]} → ${st}`); });
   if (next.debt !== prev.debt) add(next.debt > prev.debt ? 'loan_created' : 'loan_paid', 'meaningful', `Debt ${bgMoney(prev.debt)} → ${bgMoney(next.debt)}`);
@@ -116388,17 +116184,19 @@ export function deriveBackgroundThreats(world: GIWorld, prevThreats: BackgroundT
   const rival = bgRival(world);
   const rivalName = rival?.name || 'The rival';
   const actionsFor = (pred: (c: ContextualActionCandidate) => boolean) => (world.actionSet?.ranked || []).filter(c => c.legal && pred(c)).slice(0, 2).map(c => ({ actionId: c.id, label: c.label }));
-  bgRegionThreats(world).forEach(t => {
+  const risks = v111WorldRegionRisks(world);
+  risks.forEach(t => {
+    const name = bgRegionName(world, t.code), who = t.rival?.name || rivalName;
     const protectedByStrategy = Boolean(g3?.goals.some(g => g.regionId === t.code && g.status !== 'removed' && (g.type === 'protect_region' || g.retake)))
       || Boolean(world.team?.state.contract?.taskGraph.some(x => x.regionId === t.code && x.type === 'defend_region' && !['completed', 'cancelled', 'superseded'].includes(x.status)));
     const mitigation = actionsFor(c => /deposit|defend|reinforce|secure/.test(`${c.actionType} ${c.label}`.toLowerCase()) && `${c.label} ${c.actionType}`.toUpperCase().includes(t.code));
-    if (t.canAfford === true) {
+    if (t.when === 'next_turn') {
       out.push({ id: `bgt_region_${t.code}`, type: 'region_vulnerable', subject: t.code, severity: protectedByStrategy ? 'critical' : 'high', urgency: 'now', confidence: 'high',
-        evidence: [`${rivalName} has ${bgMoney(t.rivalMoney || 0)} visible`, `taking ${t.code} costs about ${bgMoney(t.cost)}`], possibleImpact: `${bgRegionName(world, t.code)} could change hands on ${rivalName}'s next turn`,
+        evidence: [`${who} is in ${name} with ${bgMoney(t.rival?.money || 0)}`, `taking ${t.code} costs about ${bgMoney(t.cost)}`], possibleImpact: `${name} could change hands on ${who}'s next turn`,
         timeHorizon: 'next rival turn', mitigationOptions: mitigation, status: 'active', exposure: t.cost, regionId: t.code });
-    } else if (t.canAfford === null && t.cost <= 1500) {
+    } else if (t.when === 'unknown' && t.cost <= 1500) {
       out.push({ id: `bgt_margin_${t.code}`, type: 'region_thin_margin', subject: t.code, severity: protectedByStrategy ? 'high' : 'medium', urgency: 'soon', confidence: 'low',
-        evidence: [`taking ${t.code} costs only about ${bgMoney(t.cost)}`, 'rival cash is hidden by fog of war'], possibleImpact: `a thin margin in ${bgRegionName(world, t.code)} — the rival's cash is unknown`,
+        evidence: [`taking ${t.code} costs only about ${bgMoney(t.cost)}`, "the rival's cash and position are hidden by fog of war"], possibleImpact: `it is unknown whether ${name} could change hands next turn`,
         timeHorizon: 'next few turns', mitigationOptions: mitigation, status: 'active', exposure: t.cost, regionId: t.code });
     }
   });
@@ -116413,6 +116211,10 @@ export function deriveBackgroundThreats(world: GIWorld, prevThreats: BackgroundT
   if (g3 && g3p && (g3p.onTrack === 'blocked' || g3p.onTrack === 'failed')) out.push({ id: 'bgt_objective', type: 'objective_at_risk', subject: g3.summary.slice(0, 60), severity: g3p.onTrack === 'failed' ? 'high' : 'medium', urgency: 'soon', confidence: 'high', evidence: [g3p.blockers[0]?.label || `strategy ${g3p.onTrack}`], possibleImpact: 'the active strategy cannot progress as planned', timeHorizon: 'current phase', mitigationOptions: [], status: 'active' });
   const recentRival = world.observed.filter(o => o.actorId && o.actorId === rival?.id && /deposit|claim|control/i.test(o.summary)).slice(-2);
   recentRival.forEach(o => { const code = Object.keys(world.regions).find(c => o.summary.toUpperCase().includes(c) && world.regions[c].controlledByPlayer); if (code && !out.some(t => t.regionId === code)) out.push({ id: `bgt_pressure_${code}`, type: 'rival_pressure', subject: code, severity: 'medium', urgency: 'soon', confidence: 'moderate', evidence: [o.summary.slice(0, 100)], possibleImpact: `${rivalName} is investing in a region you hold`, timeHorizon: 'next few turns', mitigationOptions: [], status: 'active', regionId: code }); });
+  // V11.1: a rival with the money that still has to travel (or earn a little) is worth one quiet line, never an alarm.
+  const later = risks.find(t => t.when === 'later' && !t.short);
+  if (later && !out.some(t => t.regionId === later.code)) out.push({ id: `bgt_later_${later.code}`, type: 'rival_pressure', subject: later.code, severity: 'low', urgency: 'later', confidence: 'high',
+    evidence: [`${later.rival?.name || rivalName} has ${bgMoney(later.rival?.money || 0)}`, `taking ${later.code} costs about ${bgMoney(later.cost)}`], possibleImpact: v111RegionRiskText(later, bgRegionName(world, later.code)), timeHorizon: later.rival?.location === later.code ? 'next few turns' : 'after it has travelled there', mitigationOptions: [], status: 'active', regionId: later.code });
   out.sort((a, b) => bgSevRank[b.severity] - bgSevRank[a.severity] || a.id.localeCompare(b.id));
   // Resolved threats stay visible for one evaluation (so the UI can say "resolved"), then disappear.
   const resolved = prevThreats.filter(p => p.status === 'active' && !out.some(t => t.id === p.id)).map(p => ({ ...p, status: 'resolved' as const }));
@@ -116463,7 +116265,7 @@ export function deriveBackgroundAssessment(world: GIWorld, threats: BackgroundTh
   const economy = cash < 300 ? 'Critical' : reserve.amount && cash < reserve.amount ? 'Below reserve' : momentum === 'declining' ? 'Weakening' : momentum === 'improving' ? (cash < 3000 ? 'Recovering' : 'Growing') : world.player.debtTotal > cash ? 'Leveraged' : 'Stable';
   const liquidity = free < 0 ? 'Critical' : exposure && free < exposure ? 'Tight' : free < 1000 ? 'Tight' : free < 5000 ? 'Adequate' : 'Comfortable';
   const held = Object.values(world.regions).filter(r => r.controlledByPlayer);
-  const regions = !held.length ? 'No regions held' : active.some(t => t.type === 'region_vulnerable') ? 'At risk' : active.some(t => t.type === 'region_thin_margin' || t.type === 'rival_pressure') ? 'Contested' : 'Secure';
+  const regions = !held.length ? 'No regions held' : active.some(t => t.type === 'region_vulnerable') ? 'At risk' : active.some(t => t.type === 'region_thin_margin' || (t.type === 'rival_pressure' && t.severity !== 'low')) ? 'Contested' : 'Secure';
   const obj = world.objective;
   const objectives = obj ? `${obj.title} (${obj.progress.completed}/${obj.progress.total})${obj.completionState === 'blocked' ? ' — blocked' : ''}` : 'No tracked objective';
   const invValue = Object.entries(world.player.inventory).reduce((s, [k, q]) => s + (world.market[k] || 0) * q, 0);
@@ -116508,8 +116310,7 @@ export function deriveBackgroundPredictions(world: GIWorld, threats: BackgroundT
   const turn = world.turn;
   const add = (p: Omit<BackgroundPrediction, 'id' | 'createdTurn' | 'resolution'>) => out.push({ ...p, id: `bgp_${p.watchCondition}_${p.subject}`, createdTurn: turn, resolution: 'unresolved' });
   threats.filter(t => t.status === 'active' && t.type === 'region_vulnerable').forEach(t => {
-    add({ event: `${t.subject} remains contested`, subject: t.subject, likelihoodBand: 'high', confidence: 'high', evidence: t.evidence, timeHorizon: 'next turn', impact: t.possibleImpact, watchCondition: 'region_contested', resolveByTurn: turn + 1, regionId: t.regionId, amount: t.exposure });
-    add({ event: `${rivalName} can afford to challenge ${t.subject}`, subject: `${t.subject}_afford`, likelihoodBand: 'moderate', confidence: 'moderate', evidence: t.evidence, timeHorizon: 'next rival turn', impact: 'a challenge would force a defense deposit or a loss', watchCondition: 'rival_can_challenge', resolveByTurn: turn + 1, regionId: t.regionId, amount: t.exposure });
+    add({ event: t.possibleImpact, subject: t.subject, likelihoodBand: world.isTeamMode ? 'moderate' : 'high', confidence: 'high', evidence: t.evidence, timeHorizon: 'next rival turn', impact: 'you would lose a region you hold', watchCondition: 'region_contested', resolveByTurn: turn + 1, regionId: t.regionId, amount: t.exposure });
   });
   // Rival targeting from OBSERVED actions only (never hidden plans or memory).
   const targets = new Map<string, number>();
@@ -116537,10 +116338,9 @@ export function resolveBackgroundPredictions(prev: BackgroundPrediction[], world
     if (world.turn <= p.resolveByTurn) { stillOpen.push(p); return; }
     let outcome: 'supported' | 'contradicted' | 'unresolved' = 'unresolved';
     const r = p.regionId ? world.regions[p.regionId] : null;
-    const rivalMoney = bgRival(world)?.visible ? bgRival(world)?.money ?? null : null;
     switch (p.watchCondition) {
-      case 'region_contested': outcome = r ? (!r.controlledByPlayer || (rivalMoney !== null && r.rivalCostToControl !== null && rivalMoney >= r.rivalCostToControl) ? 'supported' : 'contradicted') : 'unresolved'; break;
-      case 'rival_can_challenge': outcome = r && rivalMoney !== null && r.rivalCostToControl !== null ? (rivalMoney >= r.rivalCostToControl || !r.controlledByPlayer ? 'supported' : 'contradicted') : 'unresolved'; break;
+      // V11.1: right only when the region did change hands ("the rival has the cash" used to count as right); one the player has made dearer since proves nothing.
+      case 'region_contested': outcome = !r ? 'unresolved' : !r.controlledByPlayer ? 'supported' : (r.rivalCostToControl || 0) > (p.amount || 0) ? 'unresolved' : 'contradicted'; break;
       case 'contract_expires': { const c = world.contracts.find(x => x.id === p.subject); outcome = !c || /fail|expire/.test(c.status) ? 'supported' : /complete/.test(c.status) ? 'contradicted' : 'unresolved'; break; }
       case 'cash_reaches_target': outcome = world.player.money >= (p.amount || Infinity) ? 'supported' : 'contradicted'; break;
       case 'match_ends': outcome = 'supported'; break;
@@ -117141,6 +116941,12 @@ export function evaluateBackgroundAI(prevIn: BackgroundAIState | null | undefine
     diagnostics: { significance, events: events.map(e => `${e.significance}: ${e.summary}`).slice(0, 8), recomputed: Array.from(recompute), skipped: false }
   };
   base.coPilotHandoffPackage = buildBackgroundHandoffPackage(world, base, simHash);
+  // V11.1: in a match from before 11.1 the Co-Pilot's nudge (move types and region) still follows the old alarm, so that match plays on as it did.
+  if (world.olderMatch) {
+    const asBefore = { ...world, olderMatch: false, rivalStakes: 'cash' as const, tools: { ...world.tools, simulate: undefined }, actors: world.actors.filter(a => a.relation !== 'rival' || a.id === bgRival(world)?.id) };
+    const old = evaluateBackgroundAI(prevIn, asBefore, { force: true }).state.coPilotHandoffPackage;
+    if (old) base.coPilotHandoffPackage = { ...base.coPilotHandoffPackage, recommendedSequence: old.recommendedSequence, focusRegion: old.focusRegion };
+  }
   base.lastMeaningfulHash = bgHash([shadowPlan?.revision, shadowPlan?.nextMove?.actionId, activeThreats.map(t => `${t.id}:${t.severity}`).join(','), opportunities.map(o => o.id).join(','), intervention.rec ? `${intervention.rec.cooldownKey}:${intervention.rec.level}:${intervention.rec.surfacedTurn}` : '', planDivergence?.id || '', predictions.map(p => p.id).join(','), hypotheses.map(h => `${h.id}:${h.confidence}`).join(','), impact ? impact.turn : '', status, alternativeMoves.map(m => m.actionId).join(','), preparedSimulations.map(s => s.actionId + s.stateHash).join(','), teamInsights.map(i => i.id).join(','), assessment.overallPosition, assessment.economy, assessment.liquidity].join('|'));
   return { state: base, report: { significance, events, recomputed: Array.from(recompute), skipped: false, surfaced: intervention.fresh ? intervention.rec : null, planChanged, resolvedPredictions: resolved, impact } };
 }
@@ -117173,7 +116979,7 @@ export function evaluateBackgroundPreAction(st: BackgroundAIState | null | undef
   const lines: string[] = [];
   let level: BGInterruptLevel = 'silent';
   if (threat && exposure && cash >= exposure && cashAfter < exposure) {
-    const rival = bgRival(world);
+    const rival = (threat.regionId ? v111WorldRegionRisk(world, threat.regionId).rival : null) || bgRival(world);
     lines.push(`This would leave you with ${bgMoney(cashAfter)}.`);
     lines.push(threat.type === 'region_vulnerable' ? `${rival?.name || 'The rival'} can currently challenge ${threat.subject} for about ${bgMoney(exposure)}.` : `${threat.subject} can be challenged for about ${bgMoney(exposure)} (the rival's cash is hidden).`);
     level = threat.severity === 'critical' ? 'critical' : threat.type === 'region_vulnerable' ? 'warning' : 'notice';
@@ -117519,7 +117325,7 @@ export function runBackgroundAISelfTests(): V9SelfTestResult[] {
   const setRival = (w: GIWorld, money: number | null): GIWorld => ({ ...w, actors: w.actors.map(a => (a.relation === 'rival' ? { ...a, money, visible: money !== null } : a)), settings: { ...w.settings, fogOfWar: money === null } });
   const setCash = (w: GIWorld, money: number): GIWorld => ({ ...w, player: { ...w.player, money }, actors: w.actors.map(a => (a.relation === 'self' ? { ...a, money } : a)) });
   const turnOf = (w: GIWorld, turn: number): GIWorld => ({ ...w, turn });
-  const base = () => createGIFixtureWorld().world;
+  const base = () => { const w = createGIFixtureWorld().world; return { ...w, actors: w.actors.map(a => (a.relation === 'rival' ? { ...a, location: 'NSW' } : a)) }; }; // V11.1: a rival in Victoria cannot take NSW next turn, so the alarm tests put it there
   const STD = (w: GIWorld) => withActions(w, [
     cand('c_sell_gold', 'sell', 'Sell Gold at market', 70, 1000, 0),
     cand('c_def_nsw_small', 'deposit_region', 'Deposit $1,000 into NSW', 55, -1000, 1000, 'NSW'),
@@ -118371,8 +118177,8 @@ export const SETTINGS_INTELLIGENCE_METADATA: SettingsIntelligenceMetadata[] = [
     zone: { base: [0.95, 1.05] }, effects: { fairness: -1, ai_intelligence: 0 }
   },
   {
-    key: 'fogOfWarEnabled', domain: 'fairness', axis: 'Fog of war', playerMeaning: 'Hides rival details from you. In a one-on-one match the rival still reads your cash and net worth when it chooses its moves.', // V10.1 (SECTION 20BC): the live rival ignores fog
-    on: { meaning: 'Rival cash and locations are hidden from you. The one-on-one rival is not blinded: it still reads your cash and net worth.', why: 'Uncertainty and bluffing.', hurts: 'Harder to plan precisely.' },
+    key: 'fogOfWarEnabled', domain: 'fairness', axis: 'Fog of war', playerMeaning: 'The INTELLIGENCE tab predicts the rival only from what you could have seen. In a one-on-one match the rival still reads your cash and net worth when it chooses its moves.', // V10.1 (SECTION 20BC): the live rival ignores fog
+    on: { meaning: 'Predictions about the rival use only what you could have seen; the PLAY screen still shows its cash. The one-on-one rival is not blinded: it still reads your cash and net worth.', why: 'Uncertainty and bluffing.', hurts: 'Harder to plan precisely.' },
     off: { meaning: 'All details are visible.', why: 'Clear, strategic play.', hurts: 'Less uncertainty.' },
     effects: { randomness: 1, complexity: 1 }
   },
@@ -124577,12 +124383,12 @@ export function backgroundWorldReactionInputs(world: GIWorld): { attention: Back
   const viewer = world.player.id;
   const recent = v.state.events.filter(e => canObserveSWREvent(e, viewer) && world.turn - e.turn <= 1 && (SWR_SIG_RANK[e.significance] >= 3 || e.tags.includes('gi3_relevant')));
   const attention: BackgroundAttentionItem[] = recent.slice(-4).map(e => ({
-    id: `wr_${e.id}`.slice(0, 80), domain: (e.affectedDomains.includes('diplomacy') ? 'world' : e.affectedDomains.includes('economy') ? 'economy' : e.affectedDomains.includes('strategy') ? 'strategy' : 'regions') as BGDomain, subject: e.subjectId,
+    id: `wr_${e.id}`.slice(0, 80), domain: (e.affectedDomains.includes('diplomacy') ? 'world' : e.affectedDomains.includes('economy') ? 'economy' : e.affectedDomains.includes('strategy') ? 'strategy' : 'regions') as BGDomain, subject: world.actors.find(a => a.id === e.subjectId)?.name || e.subjectId,
     importance: (SWR_SIG_RANK[e.significance] >= 4 ? 'critical' : SWR_SIG_RANK[e.significance] >= 3 ? 'high' : 'medium') as BGSeverity, urgency: (SWR_SIG_RANK[e.significance] >= 4 ? 'now' : 'soon') as BGUrgency, confidence: (e.confidence === 'high' ? 'high' : e.confidence === 'moderate' ? 'moderate' : 'low') as BGBand,
     reversibility: e.kind === 'region_lost' ? 'hard_to_reverse' : 'reversible', deadline: e.expiresTurn, trend: 'new', reason: e.strategicMeaning, evidence: e.evidence.slice(0, 2), lastUpdated: world.turn, status: 'active'
   }));
   const opportunities: BackgroundOpportunity[] = v.state.windows.filter(w => w.status === 'open' && w.observers.includes(viewer)).slice(0, 3).map(w => ({
-    id: `wr_${w.id}`.slice(0, 80), type: 'strategic_window', subject: w.subject, value: null, urgency: (w.expiresTurn !== null && w.expiresTurn - world.turn <= 1 ? 'now' : 'soon') as BGUrgency, confidence: (w.confidence === 'high' ? 'high' : w.confidence === 'moderate' ? 'moderate' : 'low') as BGBand,
+    id: `wr_${w.id}`.slice(0, 80), type: 'strategic_window', subject: world.actors.find(a => a.id === w.subject)?.name || w.subject /* V11.1: not the actor's id */, value: null, urgency: (w.expiresTurn !== null && w.expiresTurn - world.turn <= 1 ? 'now' : 'soon') as BGUrgency, confidence: (w.confidence === 'high' ? 'high' : w.confidence === 'moderate' ? 'moderate' : 'low') as BGBand,
     expiresTurn: w.expiresTurn, strategicAlignment: 'neutral', resourceRequirement: 0, reason: `${w.reason}${w.expiresTurn !== null ? ` Window until ${v.timeWord === 'day' ? 'day' : 'round'} ${w.expiresTurn}; no outcome is guaranteed.` : ''}`, actionIds: []
   }));
   return { attention, opportunities };
@@ -124715,7 +124521,8 @@ export function composeWorldReactionAnswer(query: SWRQuery, gw: GIWorld, raw: st
       const second = p.events.filter(e => e.reactionDepth > 0 && canObserveSWREvent(e, viewer));
       say('direct', 'Likely immediate effect', direct.length ? direct.slice(0, 3).map(e => swClaim(swText(e.strategicMeaning).replace(/ became /, ' would become ').replace(/ after you reinforced it/, ' if you reinforce it').replace(/ fell to /, ' would fall to ').replace(/ rose to /, ' would rise to '), 'projection', 'moderate')) : [swClaim('No strategically meaningful change expected.', 'projection', 'moderate')]);
       if (second.length) say('second', 'Possible second-order effect', second.slice(0, 2).map(e => swClaim(swText(e.strategicMeaning).replace(/appears to be/, 'may start').replace(/ fell to /, ' would fall to ').replace(/ rose to /, ' would rise to '), 'projection', 'low')));
-      if (p.exposed) say('exposed', 'Most exposed alternative region', [swClaim(`${gw.regions[p.exposed]?.name || p.exposed} — the next-cheapest target for the rival to turn to.`, 'projection', 'low')]);
+      const other = p.exposed && gw.regions[p.exposed]?.controlledByPlayer ? v111WorldRegionRisk(gw, p.exposed) : null;
+      if (other && other.when !== 'none') say('exposed', 'Most exposed alternative region', [swClaim(`${v111RegionRiskText(other, gw.regions[other.code].name)}.`, 'projection', 'low')]);
       if (p.systems.length) say('systems', 'Systems that would re-evaluate', [swClaim(p.systems.join(', ') + '.', 'projection', 'moderate')]);
       say('note', null, [swClaim('Projection from the current visible state (2 steps deep) — nothing was changed.', 'caveat')]);
       break;
@@ -128907,7 +128714,7 @@ const V9_CONTROL_TONE: Record<V9Cohesion['header']['controlTone'], string> = { y
 // shows the key beside the header's End Turn while the turn row (whose End Turn carries the key) is closed. The turn
 // row keeps its own End Turn: from 1024 px up the row stays at the top of the window after the header has scrolled
 // away, so the two buttons serve different scroll positions. All three default to V9.8.
-const V9MatchHeaderView: React.FC<{ c: V9Cohesion; theme: any; onEndTurn: (() => void) | null; endTurnExtra?: React.ReactNode; onStanding: () => void; coachNode?: React.ReactNode; cashDelta?: UiFeedbackEvent | null; apDelta?: UiFeedbackEvent | null; apZero?: boolean; endgame?: boolean; quietTurnLabel?: boolean; quietControl?: boolean; endTurnHint?: string | null }> = ({ c, theme, onEndTurn, endTurnExtra, onStanding, coachNode = null, cashDelta = null, apDelta = null, apZero = false, endgame = false, quietTurnLabel = false, quietControl = false, endTurnHint = null }) => {
+const V9MatchHeaderView: React.FC<{ c: V9Cohesion; theme: any; onEndTurn: (() => void) | null; onStanding: () => void; coachNode?: React.ReactNode; cashDelta?: UiFeedbackEvent | null; apDelta?: UiFeedbackEvent | null; apZero?: boolean; endgame?: boolean; quietTurnLabel?: boolean; quietControl?: boolean; endTurnHint?: string | null }> = ({ c, theme, onEndTurn, onStanding, coachNode = null, cashDelta = null, apDelta = null, apZero = false, endgame = false, quietTurnLabel = false, quietControl = false, endTurnHint = null }) => {
   const h = c.header;
   const w = c.endTurnWarnings;
   return (
@@ -128928,7 +128735,6 @@ const V9MatchHeaderView: React.FC<{ c: V9Cohesion; theme: any; onEndTurn: (() =>
         {h.notice && <span className="px-2 py-0.5 rounded border border-emerald-500/60 text-xs font-semibold" role="status" title={h.notice.detail} data-testid="v99-header-notice">🏳 {h.notice.label}</span>}
         {onEndTurn && (
           <span className="ml-auto flex flex-wrap items-center gap-2">
-            {endTurnExtra}
             {/* End-turn context is informative, never a forced block; the game's own End Turn confirmation (with "Don't ask again") still applies. */}
             {w.length > 0 && <span className={`text-xs ${theme.warningText || 'text-amber-300'}`} role="note" title={w.join('\n')} data-testid="v9-end-turn-context">Before ending: {w[0]}{w.length > 1 ? ` (+${w.length - 1})` : ''}</span>}
             <button type="button" className={`${apZero ? `${theme.button} v94-ring px-4 py-1.5 text-sm` : `${theme.buttonSecondary} px-3 py-1 text-xs`} rounded-lg font-bold`} data-testid="v9-header-end-turn" data-emphasis={apZero ? 'primary' : 'secondary'} aria-describedby={w.length ? 'v9-end-turn-context-sr' : undefined} onClick={onEndTurn}>⏭ End Turn{h.finalDay === true ? ' — finish match' : apZero ? ' — no actions left' : ''}</button>
@@ -128946,7 +128752,7 @@ export const V9MatchHeader = React.memo(withRenderCount('V9MatchHeader', V9Match
 
 export interface V9PlayHandlers {
   onDo: (candidateId: string) => void; onWhyAction: (candidateId: string) => void; onWhatIf: (label: string) => void; onAsk: (q: string) => void;
-  onWhyEvent: (eventId: string) => void; onViewPlan: () => void; onAllActions: () => void; onDecision: (kind: string, optionId: string, refId: string) => void;
+  onWhyEvent: (eventId: string) => void; onViewPlan: () => void; onChangeGoal: () => void; onAllActions: () => void; onDecision: (kind: string, optionId: string, refId: string) => void;
   onDismissBrief: () => void; onRegion: (code: string) => void;
 }
 
@@ -129018,7 +128824,7 @@ const V9CohesionPlayView: React.FC<{ c: V9Cohesion; theme: any; h: V9PlayHandler
           <div className="flex flex-wrap gap-3 text-xs mt-2">
             <button type="button" className="underline" onClick={() => h.onAsk(`Why is ${c.focus.title} my focus?`)}>Why?</button>
             <button type="button" className="underline" onClick={h.onViewPlan}>View Plan</button>
-            <button type="button" className="underline" onClick={h.onViewPlan}>Change Goal</button>
+            <button type="button" className="underline" onClick={h.onChangeGoal}>Change Goal</button>
           </div>
           {coachAtFocus}
         </section>
@@ -130826,12 +130632,12 @@ export interface MechanicsDirectoryEntry { id: string; icon: string; title: stri
 
 export const MECHANICS_DIRECTORY_ENTRIES: MechanicsDirectoryEntry[] = [
   // V9.9 (SECTION 20AS): the last two sentences of this entry say when a match really ends.
-  { id: 'win', icon: '🏁', title: 'Win Conditions', body: `The match ends after the configured number of days. The winner has the most cash (net of loans), the highest net worth, or the most controlled regions — whichever the match uses. Cash is money available now; net worth also counts resources, investments and equipment. If the main measure ties exactly, the tie-breakers you set decide it; if every one ties, the win goes to you (there is no overtime and no draw). The last day you play is one short of the Game Length (day 29 of 30): the header shows FINAL DAY on it. A match can also end early: by bankruptcy (cash under $50 at three day-ends in a row; a team match started before V10.1 counted team cash after loans) or by the mercy rule (one side 5-to-1 ahead on the win condition for five days in a row; it is announced every day and does not apply in Single Player, Grand Tour or scenarios).`, settingsTab: 'economy', settingsLabel: 'Configure Win Condition' },
+  { id: 'win', icon: '🏁', title: 'Win Conditions', body: `The match ends after the configured number of days. The winner has the most cash (net of loans), the highest net worth, the most controlled regions, or the most challenge points — whichever the match uses. Cash is money available now; net worth also counts resources, investments and equipment. If the main measure ties exactly, the tie-breakers you set decide it; if every one ties, the win goes to you (there is no overtime and no draw). The last day you play is one short of the Game Length (day 29 of 30): the header shows FINAL DAY on it. A match can also end early: by bankruptcy (cash under $50 at three day-ends in a row; a team match started before V10.1 counted team cash after loans) or by the mercy rule (one side 5-to-1 ahead on the win condition for five days in a row; it is announced every day and does not apply in Single Player, Grand Tour or scenarios, or while Secret objectives & Final Stretch is on).`, settingsTab: 'economy', settingsLabel: 'Configure Win Condition' },
   { id: 'focus', icon: '🎯', title: 'Current Focus, Strategy & Recommendations', body: 'Your Strategy is the larger multi-turn plan; Current Focus is the part you are working on now. The Recommended Action is one useful move for that focus — advice, never a requirement. Other Useful Options serve different priorities, and Why? / What If? explain and preview them without changing the match.' },
   { id: 'action_limits', icon: '⏱️', title: 'Turns, Actions & Overrides', body: 'Each turn you get a set number of Actions; most major moves use one, selling and loans use none. End Turn passes play on and your Actions refresh next turn. An Action Override buys one extra action for cash; each further override the same day costs 1.5× more.', settingsTab: 'gameplay', settingsLabel: 'Configure Action Limits' },
   { id: 'regions', icon: '🗺️', title: 'Regions, Travel, Standing & Control', body: `Travel uses an Action and cash (neighbouring regions are cheaper) and collects a local resource. Standing is your reputation in a region — it unlocks contracts and better terms. Control is separate: the largest regional stake (at least $${REGION_MIN_CONTROL_STAKE}) controls a region, and a rival must out-stake you to take it. Staked cash is tied up; cashing out (if enabled) returns 50%.` },
-  { id: 'challenges', icon: '🎰', title: 'Challenges & Wagers', body: 'Each region has challenges. Win and you receive your wager times the challenge multiplier; lose and you lose the wager. You can retry until you succeed; each challenge pays out once per match. Double or Nothing is an even-odds gamble on your last reward.', settingsTab: 'gameplay', settingsLabel: 'Configure Challenges' },
-  { id: 'resources', icon: '📦', title: 'Resources & Market', body: 'Travel collects regional resources. Selling uses the day\'s market price, which drifts and swings with market trends; buying from the Resource Market costs the base price and an Action. Resources count toward net worth while you hold them.' },
+  { id: 'challenges', icon: '🎰', title: 'Challenges & Wagers', body: 'Each region has challenges. Win and you receive your wager times the challenge multiplier, less when the odds favour you (full pay up to 50% odds, about half at 85%); lose and you lose the wager. You can retry until you succeed; each challenge pays out once per season (7 days). Double or Nothing, when it is switched on, is an even-odds gamble on your last reward.', settingsTab: 'gameplay', settingsLabel: 'Configure Challenges' },
+  { id: 'resources', icon: '📦', title: 'Resources & Market', body: 'Travel collects regional resources. Selling uses the day\'s market price, which drifts and swings with market trends; buying from the Resource Market uses an Action and costs that price (never less than the base price) plus a tariff, usually 10%, and 1% more for every unit you buy. Resources count toward net worth while you hold them.' },
   { id: 'contracts', icon: '📜', title: 'Regional Contracts', body: 'A contract has requirements to accept (cash on hand, sometimes standing or equipment), objectives to deliver (resources in a region, capital, infrastructure or days of presence), a deadline that starts when you accept, and a reward. Deliver / Progress hands over what you have; the reward pays when every objective is complete.' },
   { id: 'infrastructure', icon: '🏗️', title: 'Infrastructure & Investments', body: 'Infrastructure and regional investments use capital now for benefits over many turns. They can shape how a region develops; late in a match they rarely pay back.' },
   { id: 'loans', icon: '🏦', title: 'Loans & Debt', body: 'An emergency loan gives $500 now and charges 25% of the principal per day until you repay it (repaying the same day still costs one day). Outstanding loans are subtracted from cash for a cash victory and from net worth.', settingsTab: 'economy', settingsLabel: 'Configure Loans' },
@@ -130842,7 +130648,7 @@ export const MECHANICS_DIRECTORY_ENTRIES: MechanicsDirectoryEntry[] = [
   { id: 'situations', icon: '🗺', title: 'Situations: Decisions, Events & Opportunities', body: 'Each match draws a small, different set of situations from the world\'s actual condition: contract offers that expire, strategic decisions with several valid answers, national and rare events that shift prices or travel for a few days, multi-stage crises that reward preparation, and opportunities that point at actions you already have. Budgets and cooldowns keep them rare enough to matter.' },
   { id: 'adaptive', icon: '⚖️', title: 'Fairness & Adaptive AI', body: 'Under Strictly Equal and Smarter Decisions Only, the AI plays with exactly your numbers — harder AI plans better, it does not get richer. Catch-up effects apply only if you opt into adaptive handicaps.', settingsTab: 'aiTeams', settingsLabel: 'Configure Adaptive AI' },
   // V10.1 (SECTION 20BE): the one lesson about saving needed somewhere to point.
-  { id: 'saving', icon: '💾', title: 'Saving & Autosave', body: 'Matches are not saved automatically. Save / Load (More menu) downloads a save file you can load later from the main menu. Autosave & Resume (Settings, off by default) keeps a copy of your match in this browser as you play and puts a "Resume match" card on the main menu; starting another match or loading a file replaces that copy, and the game asks first. "Warn before closing the tab" is a separate switch.' },
+  { id: 'saving', icon: '💾', title: 'Saving & Autosave', body: 'Matches are not saved automatically. Save / Load (a button on the PLAY screen, or Ctrl+S) downloads a save file you can load later from the main menu. Autosave & Resume (Settings, off by default) keeps a copy of your match in this browser as you play and puts a "Resume match" card on the main menu; starting another match or loading a file replaces that copy, and the game asks first. "Warn before closing the tab" is a separate switch.' },
 ];
 
 export const MechanicsDirectoryEntries: React.FC<{ theme: any; focusId: string | null; onConfigure: (tab: SettingsHubTabId) => void; onAsk?: (q: string) => void }> = ({ theme, focusId, onConfigure }) => {
@@ -131533,7 +131339,7 @@ export interface MatchContentState {
   used: { crises: number; dilemmas: number; rare: number; exceptional: number; nationalEvents: number; offers: number };
   offers: ContentOffer[];
   activeDilemma: ActiveDilemma | null;
-  resolved: Array<{ id: string; templateId: string; choiceId: string; day: number; regionId: string }>;
+  resolved: Array<{ id: string; templateId: string; choiceId: string; day: number; regionId: string; deal?: V111Deal }>;
   opportunities: ContentOpportunity[];
   flags: Record<string, string | number | boolean>;
   regionLastDilemma: Record<string, number>;
@@ -133346,7 +133152,7 @@ export function planContentMatchStart(profile: MatchContentProfile, seed: number
 // V9.3 CONTENT UI — PLAY shows ONE situation; INTELLIGENCE lists them; LAB inspects the machinery
 // ============================================================================
 
-export interface ContentMomentHandlers { onChoose: (choiceId: string) => void; onNav: (target: IntentNavTarget, label: string) => void; onAsk: (q: string) => void; onTrack: (t: PlayerTrackedObjective) => void; onDismissOpportunity: (id: string) => void }
+export interface ContentMomentHandlers { onChoose: (choiceId: string) => void; onNav: (target: IntentNavTarget, label: string) => void; onAsk: (q: string) => void; onTrack: (t: PlayerTrackedObjective) => void; onDismissOpportunity: (id: string) => void; /** V11.1: what an option does in this match, how an earlier one stands, and the last day that is played. */ effectLines?: (d: ActiveDilemma, c: DilemmaChoiceDef) => string[]; decisionNote?: (r: MatchContentState['resolved'][number]) => string; lastDay?: number }
 export type ContentMoment =
   | { kind: 'dilemma'; dilemma: ActiveDilemma }
   | { kind: 'opportunity'; opportunity: ContentOpportunity }
@@ -133376,7 +133182,7 @@ export const ContentMomentCard: React.FC<{ theme: any; moment: ContentMoment; mo
     const d = moment.dilemma;
     return (
       <section className={`${card} border-2 border-violet-500/60`} aria-labelledby="v93-dilemma-h" data-testid="v93-dilemma">
-        <div className="flex items-center justify-between gap-2"><div className="text-[11px] font-bold uppercase tracking-wider opacity-70">Strategic decision · {REGIONS[d.regionId]?.name || 'National'}</div><span className="text-[11px] opacity-70">{decisionDeadlineText(d.expiresDay, lastDay)}</span></div>
+        <div className="flex items-center justify-between gap-2"><div className="text-[11px] font-bold uppercase tracking-wider opacity-70">Strategic decision · {REGIONS[d.regionId]?.name || 'National'}</div><span className="text-[11px] opacity-70">{decisionDeadlineText(d.expiresDay, lastDay ?? h.lastDay)}</span></div>
         <h3 id="v93-dilemma-h" className="font-extrabold">⚖️ {d.title}</h3>
         <p className="text-xs opacity-90">{d.prompt}</p>
         {d.evidence.length > 0 && <p className="text-[11px] opacity-75" data-testid="v93-dilemma-why"><span className="font-semibold">Why now: </span>{d.evidence.join(' · ')}</p>}
@@ -133389,12 +133195,13 @@ export const ContentMomentCard: React.FC<{ theme: any; moment: ContentMoment; mo
                 <div className="font-bold">{c.label}</div>
                 <ul className="text-[11px] mt-0.5 flex-1">{c.pros.map(p => <li key={p} className={v99ProConClasses(theme).pro}>+ {p}</li>)}{c.cons.map(p => <li key={p} className={v99ProConClasses(theme).con}>− {p}</li>)}</ul>{/* V9.9 (SECTION 20AU, W4A — f1-04): readable on Light */}
                 <div className="text-[11px] opacity-80 mt-1">{cost > 0 ? `Cost: $${cost.toLocaleString('en-AU')}` : 'No cash cost'}</div>
+                {h.effectLines && <ul className="text-[11px] font-semibold" data-testid={`v111-effect-${c.id}`}>{h.effectLines(d, c).map(x => <li key={x}>{x}</li>)}</ul>}
                 <button type="button" disabled={blocked} title={!canAct ? 'Wait for your turn' : cost > money ? `Needs $${cost.toLocaleString('en-AU')}` : undefined} className={`${theme.buttonSecondary} mt-1 px-2 py-1 rounded text-xs font-bold disabled:opacity-50`} onClick={() => h.onChoose(c.id)}>Choose</button>
               </div>
             );
           })}
         </div>
-        <div className="text-[11px] opacity-70 mt-1">Every option is defensible — they favour different priorities. <button type="button" className="underline" onClick={() => h.onAsk(`Which option should I pick for ${d.title}?`)}>Ask</button></div>
+        <div className="text-[11px] opacity-70 mt-1">The bold lines are what an option really does in this match. <button type="button" className="underline" onClick={() => h.onAsk(`Which option should I pick for ${d.title}?`)}>Ask</button></div>
       </section>
     );
   }
@@ -133454,7 +133261,7 @@ export const ContentSituationsPanel: React.FC<{ theme: any; st: MatchContentStat
       {events.map(e => <div key={e.id} className="text-xs">{e.v93.kind === 'rare' ? '✨' : '📰'} <span className="font-semibold">{e.name}</span> ({e.remainingDays}d) — {e.description}</div>)}
       {offers.length > 0 && <div className="text-xs"><span className="font-semibold">Offers: </span>{offers.map(o => `${contracts[o.contractId].title} (until day ${o.expiresDay})`).join(' · ')} <button type="button" className="underline" onClick={() => h.onNav('contracts', 'Contracts')}>Open</button></div>}
       {!st.activeDilemma && !st.opportunities.length && !events.length && !crisisLive.length && !offers.length && <p className="text-xs opacity-70">Nothing pressing. New situations arise from how the regions, rivals and markets move.</p>}
-      {st.resolved.length > 0 && <div className="text-[11px] opacity-70">Your earlier decisions: {st.resolved.slice(-3).map(r => `${DILEMMA_TEMPLATE_BY_ID[r.templateId]?.title.replace('{region}', REGIONS[r.regionId]?.name || '') || r.templateId} → ${DILEMMA_TEMPLATE_BY_ID[r.templateId]?.choices.find(c => c.id === r.choiceId)?.label || r.choiceId}`).join(' · ')}</div>}
+      {st.resolved.length > 0 && <div className="text-[11px] opacity-70">Your earlier decisions: {st.resolved.slice(-3).map(r => `${DILEMMA_TEMPLATE_BY_ID[r.templateId]?.title.replace('{region}', REGIONS[r.regionId]?.name || '') || r.templateId} → ${DILEMMA_TEMPLATE_BY_ID[r.templateId]?.choices.find(c => c.id === r.choiceId)?.label || r.choiceId}${h.decisionNote?.(r) || ''}`).join(' · ')}</div>}
     </section>
   );
 };
@@ -149741,15 +149548,18 @@ export function computeRegionalAttractiveness(i: EconomicGeographyInputs): { pro
       ['waterReadiness', 'Water security'], ['resilience', 'Systemic resilience & headroom'],
       ['infrastructureReadiness', 'Infrastructure readiness'], ['developmentCapacity', 'Development absorption capacity']
     ];
-    const sortedPos = [...posLabels].sort((a, b) => dimensions[b[0]] - dimensions[a[0]]);
-    const mainAdvantages = sortedPos.filter(([d]) => dimensions[d] >= 52).slice(0, 3).map(([d, l]) => `${l} (${String(bands[d]).replace('_', ' ').toUpperCase()})`);
-    if (!mainAdvantages.length) mainAdvantages.push(`${sortedPos[0][1]} (${String(bands[sortedPos[0][0]]).replace('_', ' ').toUpperCase()})`);
+    // V11.1: words only. REGIONS has no resource list, so until its regional state is stored every region, WA included, was told its mineral base is "CRITICAL"; and a region that has not built an industry yet is low on it, not in an emergency.
+    const told = lrReg ? dimensions : { ...dimensions, resourceAccess: v108C(v108R(((REGIONAL_RESOURCES[r] || []).some(x => /iron|coal|gold|uranium|gas|mineral/i.test(x)) ? 28 + 35 * 0.52 : 6) + agSector * 0.22 + minSupply * 0.35), 5, 98) };
+    const word = (d: RegionalAttractivenessDimension) => { const b = v108AttrBand(told[d]); return b === 'critical' ? 'VERY LOW' : b === 'strained' ? 'LOW' : b === 'weak' ? 'MODEST' : b.replace('_', ' ').toUpperCase(); };
+    const sortedPos = [...posLabels].sort((a, b) => told[b[0]] - told[a[0]]);
+    const mainAdvantages = sortedPos.filter(([d]) => told[d] >= 52).slice(0, 3).map(([d, l]) => `${l} (${word(d)})`);
+    if (!mainAdvantages.length) mainAdvantages.push(`${sortedPos[0][1]} (${word(sortedPos[0][0])})`);
 
     const mainConstraints: string[] = [];
     if (competitionPressure >= 56) mainConstraints.push(`High infrastructure & corridor utilization pressure (${bands.competitionPressure.toUpperCase()})`);
     if (concentrationRisk >= 58) mainConstraints.push(`High regional concentration exposure (${bands.concentrationRisk.toUpperCase()})`);
-    sortedPos.slice().reverse().filter(([d]) => dimensions[d] < 44).slice(0, 3).forEach(([d, l]) => {
-      if (mainConstraints.length < 3) mainConstraints.push(`${l} (${String(bands[d]).replace('_', ' ').toUpperCase()})`);
+    sortedPos.slice().reverse().filter(([d]) => told[d] < 44).slice(0, 3).forEach(([d, l]) => {
+      if (mainConstraints.length < 3) mainConstraints.push(`${l} (${word(d)})`);
     });
     if (!mainConstraints.length) mainConstraints.push('No severe structural bottlenecks currently active');
 
@@ -164904,6 +164714,7 @@ export function buildStateCapacityInputs(raw: {
   turn: number;
   viewerId?: string;
   gameState?: any;
+  gameSettings?: any;
   player?: any;
   publicStability?: PublicStabilityState | null;
   regionalFactions?: RegionalFactionsState | null;
@@ -165025,7 +164836,10 @@ export function buildStateCapacityInputs(raw: {
   for (const c of rawCrises) {
     if (!c || typeof c.id !== 'string') continue;
     const st = String(c.status || 'active').toLowerCase();
-    const reg = c.targetRegion && V1011_VALID_REGIONS.has(String(c.targetRegion)) ? [String(c.targetRegion)] : ['QLD'];
+    // V11.1: the four dormant preset chains counted as four major emergencies, all in QLD. An older match keeps that count: this system sends events into its world, and its rival weighs projects with the result.
+    const v111 = isV111Match(raw.gameState);
+    if (v111 && st !== 'resolved' && st !== 'failed' && !v111CrisisIsLive(c, raw.gameSettings)) continue;
+    const reg = v111 ? v111CrisisRegions(c, V1011_VALID_REGIONS) : c.targetRegion && V1011_VALID_REGIONS.has(String(c.targetRegion)) ? [String(c.targetRegion)] : ['QLD'];
     crises.push({
       id: String(c.id),
       title: String(c.title || c.name || c.id),
@@ -168520,7 +168334,7 @@ export const RegionStateCapacitySection: React.FC<{
       <div className="flex items-center justify-between">
         <div>
           <div className="text-[10px] font-bold uppercase tracking-wider text-indigo-400">
-            V10.11 Regional Institutional Delivery
+            Regional delivery capacity
           </div>
           <div className="text-xs font-bold text-white">
             {code} — Delivery {INSTITUTIONAL_MATURITY_LABEL[delivDom.maturity]}
@@ -168565,7 +168379,7 @@ export const RegionStateCapacitySection: React.FC<{
             onClick={() => onAskQuestion(`Which regions are hardest to coordinate right now?`)}
             className="ml-2 whitespace-nowrap text-[10px] font-semibold text-indigo-400 hover:text-indigo-300"
           >
-            Ask GI →
+            Ask about this →
           </button>
         )}
       </div>
@@ -170597,6 +170411,7 @@ export function buildPublicFinanceInputs(raw: {
   turn: number;
   viewerId?: string;
   gameState?: any;
+  gameSettings?: any;
   player?: any;
   livingRegions?: LivingRegionsState | null;
   regionalFactions?: RegionalFactionsState | null;
@@ -170753,7 +170568,9 @@ export function buildPublicFinanceInputs(raw: {
     if (!c || typeof c.id !== 'string') continue;
     const st = String(c.status || 'active').toLowerCase();
     if (st === 'resolved' || st === 'failed') continue;
-    const reg = c.targetRegion && V1012_VALID_REGIONS.has(String(c.targetRegion)) ? [String(c.targetRegion)] : ['QLD'];
+    const v111 = isV111Match(raw.gameState); // V11.1: a dormant chain costs the nation nothing. An older match keeps counting it, because its rival weighs projects with the result.
+    if (v111 && !v111CrisisIsLive(c, raw.gameSettings)) continue;
+    const reg = v111 ? v111CrisisRegions(c, V1012_VALID_REGIONS) : c.targetRegion && V1012_VALID_REGIONS.has(String(c.targetRegion)) ? [String(c.targetRegion)] : ['QLD'];
     crises.push({
       id: String(c.id),
       title: String(c.title || c.name || c.id),
@@ -176771,7 +176588,7 @@ export function buildHouseholdEconomyInputs(params: any): HouseholdEconomyInputs
 
   const rawCrises: any[] = gs.crisisChainState?.activeCrisisChains || gs.crises || [];
   const crises: HouseholdEconomyInputs['crises'] = rawCrises
-    .filter((c: any) => c && c.status !== 'resolved')
+    .filter((c: any) => c && (isV111Match(gs) ? v111CrisisIsLive(c, params?.gameSettings) : c.status !== 'resolved')) // V11.1: a dormant drought does not empty anyone's tap. An older match keeps the old count, because its rival weighs projects with the result.
     .map((c: any) => ({
       id: String(c.id || c.chainId || 'crisis'),
       name: String(c.name || c.title || c.id || 'Crisis'),
@@ -176823,7 +176640,7 @@ export function buildHouseholdEconomyInputs(params: any): HouseholdEconomyInputs
     turn,
     enabled: isSystemVisible('households', gset),
     regions: params?.regions || gs.regions || undefined,
-    livingRegions: params?.livingRegions || gs.livingRegions || null,
+    livingRegions: isV111Match(gs) ? v111RegionsForHouseholds(params?.livingRegions || gs.livingRegions) : params?.livingRegions || gs.livingRegions || null,
     nationalSystems: params?.nationalSystems || gs.nationalSystems || null,
     industries: params?.industries || gs.industries || null,
     infraNetworks: params?.infraNetworks || gs.infraNetworks || gs.infraState || null,
@@ -187145,7 +186962,7 @@ const KeyboardShortcutsHelpModalView: React.FC<KeyboardShortcutsHelpModalProps> 
         
         {/* Sticky Footer */}
         <div className={`px-4 sm:px-6 py-3 border-t shrink-0 ${themeStyles.border} text-sm opacity-75 text-center`}>
-          Press any key while focused on the game to use shortcuts
+          These keys work on the PLAY screen while you are not typing in a field
         </div>
       </div>
     </div>
@@ -187208,7 +187025,7 @@ export const FIRST_RUN_EXPLANATIONS: Readonly<Record<FirstRunConcept, string>> =
   crafting: 'Crafting: the Workshop combines raw resources into goods worth more than their parts.',
   shop: 'Shop: equipment gives lasting bonuses to travel, challenges and experience (NSW and VIC have shops).',
   loans: `Loans: borrow $${LOAN_AMOUNT} now at ${Math.round(LOAN_INTEREST_RATE * 100)}% interest a day ($${Math.floor(LOAN_AMOUNT * LOAN_INTEREST_RATE)} a day) — repay quickly.`, // V10.1 (SECTION 20BE): the real rate
-  sabotage: 'Sabotage slows your rival down, but it can backfire, and the rival remembers.',
+  sabotage: 'Sabotage costs cash and slows your rival down for a day or two; with regional standing on, it can fail.',
   diplomacy: 'AI diplomacy: your rival may offer deals — read every term before you answer.',
   teams: 'Teams: in Team mode you play beside an AI ally against a rival squad (open More → Leave match, then pick a Team mode).' // V10.1 (SECTION 20BE): there is no "New Game" button
 };
@@ -198675,21 +198492,18 @@ export function finalizeLoadedGameState<T extends { gameMode?: unknown; day?: un
   return clean.gameMode === screen ? clean : { ...clean, gameMode: screen };
 }
 
-/** One reducer step of a load. */
-export type V99LoadAction = { type: 'RESET_GAME' } | { type: 'RESET_PLAYER'; payload: { characterIndex: number; name: string } } | { type: 'LOAD_STATE'; payload: object };
-
 /**
  * Finding b1-03 — LOAD_STATE merges: any key the save does not carry kept the value of the match that was running
  * (tutorial state, secret objectives, derived caches, leaked keys …). A load now resets the match state first, with
  * the reducer's own RESET_GAME, and then merges the save into that clean state. Both steps reach the reducer in one
  * batch, so nothing in between is ever drawn.
  */
-export function cleanGameStateLoadActions(payload: object): V99LoadAction[] {
+export function cleanGameStateLoadActions(payload: object): GameStateAction[] {
   return [{ type: 'RESET_GAME' }, { type: 'LOAD_STATE', payload }];
 }
 
 /** The same for the player's own state: reset to a fresh actor, then merge the saved one (reputation, unlocked challenges, scouting … no longer leak in). */
-export function cleanPlayerLoadActions(payload: { name?: unknown; character?: { name?: unknown } | null }): V99LoadAction[] {
+export function cleanPlayerLoadActions(payload: { name?: unknown; character?: { name?: unknown } | null }): PlayerAction[] {
   const index = CHARACTERS.findIndex(character => character.name === payload.character?.name);
   return [{ type: 'RESET_PLAYER', payload: { characterIndex: index >= 0 ? index : 0, name: typeof payload.name === 'string' && payload.name ? payload.name : 'Player' } }, { type: 'LOAD_STATE', payload }];
 }
@@ -213192,8 +213006,8 @@ export function v101HowToPlayLines(o: { winCondition?: unknown; actionsPerDay?: 
       : 'This match has no daily action limit. Press End Turn when you are done for the day.',
     `How you win: when the last day ends, the winner is whoever has ${goal}. The standing in the header shows who is ahead.`,
     o.autosaveOn === true
-      ? 'Saving: Save / Load (the More menu) downloads a file. Autosave & Resume is on, so a copy is also kept in this browser.'
-      : 'Saving: matches are not saved automatically. Save / Load (the More menu) downloads a file; turn on Autosave & Resume in Settings to keep a copy in this browser.'
+      ? 'Saving: Save / Load (on the PLAY screen) downloads a file. Autosave & Resume is on, so a copy is also kept in this browser.'
+      : 'Saving: matches are not saved automatically. Save / Load (on the PLAY screen) downloads a file; turn on Autosave & Resume in Settings to keep a copy in this browser.'
   ];
 }
 
@@ -213640,7 +213454,7 @@ export function v101MarketShortfallNote(total: number, cash: number, quantity: n
   return null;
 }
 /** Text for the icon-only entries of the More menu (they were blank squares when the menu was clipped). Everything else keeps its own label. */
-export const V101_MORE_MENU_LABELS: Readonly<Record<string, string>> = { settings: 'Settings', help: 'Help' };
+export const V101_MORE_MENU_LABELS: Readonly<Record<string, string>> = { settings: 'Settings', help: 'Help', teamAiSettings: 'AI & teams' };
 export function v101MoreMenuDescriptor<T extends { id: string; label: string }>(descriptor: T): T {
   const label = V101_MORE_MENU_LABELS[descriptor?.id];
   return descriptor && !descriptor.label && label ? { ...descriptor, label } : descriptor;
@@ -214530,6 +214344,7 @@ export const V101_INERT_SETTINGS: readonly V99InertSetting[] = [
   { key: 'replayWhatIfBranchingEnabled', reason: 'Replays offer branching whether this is on or off in this version.' },
   { key: 'replayDeveloperDiagnosticsEnabled', reason: 'Replays show the same diagnostics whether this is on or off in this version.' },
   { key: 'forcedRetreatEnabled', reason: 'Nothing reads this switch in this version; expedition risk follows its own setting.' },
+  { key: 'notificationLaneSettings', reason: 'It placed a second message lane that no message ever used; messages follow the notification position. Kept so saved games keep their value.' }, // V11.1: its box is gone
 ];
 /** The hub settings V10.1 wired to a real reader, with the reader (the registry walk in the self-tests holds this table to account). */
 export const V101_WIRED_HUB_SETTINGS: Readonly<Record<string, string>> = {
@@ -218416,7 +218231,7 @@ export const V110_FIND_CALLS: readonly V110FindCall[] = ['endTurn', 'saveGame', 
 export type V110FindRoute =
   | { kind: 'ui'; patch: Readonly<Record<string, boolean | string>> }
   | { kind: 'settings'; tab: SettingsHubTabId; section?: string; field?: string; press?: string }
-  | { kind: 'layer'; layer: V110FindLayer; anchor?: string; ask?: string }
+  | { kind: 'layer'; layer: V110FindLayer; anchor?: string; ask?: string; patch?: Readonly<Record<string, boolean>> } // V11.1: patch = the part of the tab to open
   | { kind: 'call'; call: V110FindCall }
   | { kind: 'lab'; cardId: string }
   | { kind: 'ask'; query: string }
@@ -218797,6 +218612,7 @@ export const V110_SETTING_ROUTES: Readonly<Record<string, V110FindRoute>> = {
 };
 /** Settings with no control of their own (map §11.3): 'no-control' (presets, imports and saves only), 'reset-only' (only a reset button touches it) or 'internal' (state, not a choice). */
 export const V110_SETTING_VERDICTS: Readonly<Record<string, 'no-control' | 'reset-only' | 'internal'>> = {
+  notificationLaneSettings: 'no-control', // V11.1
   rescueSettings: 'reset-only',
   rememberCategoryNavigationMode: 'no-control',
   autoCollapseCategoriesOnNarrow: 'no-control',
@@ -219202,10 +219018,10 @@ export const V110_FIND_PLACES: readonly V110FindPlace[] = [
   { id: 'action:text_size', kind: 'action', title: 'Text size', where: 'Settings › Interface & Accessibility › ♿ Accessibility (A− / A+)', route: { kind: 'settings', tab: 'interfaceAcc', section: 'interface.accessibility', field: 'v101-text-scale-label' }, keywords: 'text size font bigger larger smaller zoom scale readable accessibility settings text scale multiplier' },
   { id: 'action:ask_drawer', kind: 'action', title: 'Ask the Game AI drawer', where: 'Floating ✨ Ask Game AI button', route: v110Call('openAskDrawer'), keywords: 'ask chat question assistant drawer conversation', needs: { on: ['askGameAiUiEnabled'] }, surfaceId: 'ask_game_ai' },
   // The play screen
-  { id: 'screen:layer_play', kind: 'screen', title: 'PLAY', where: 'Header › PLAY tab', route: { kind: 'layer', layer: 'play' }, keywords: 'play board game screen main card', needs: V110_IN_MATCH, surfaceId: 'base_game' },
-  { id: 'screen:game_hud', kind: 'screen', title: 'Header and status bar', where: 'Top of the play screen', route: { kind: 'layer', layer: 'play' }, keywords: 'hud status cash day turn header', needs: V110_IN_MATCH, surfaceId: 'game_hud', note: 'Always at the top of the play screen.' },
-  { id: 'screen:quick_actions', kind: 'screen', title: 'Quick actions bar', where: 'Play screen, above the play card', route: { kind: 'layer', layer: 'play' }, keywords: 'quick bar chips shortcuts dock', needs: V110_IN_MATCH, surfaceId: 'quick_actions', note: '✕ hides it; a small handle brings it back.' },
-  { id: 'screen:quick_actions_reopen_handle', kind: 'screen', title: 'Bring back the quick actions bar', where: 'Play screen, after ✕ Hide quick actions', route: { kind: 'layer', layer: 'play' }, keywords: 'quick bar handle restore show', needs: V110_IN_MATCH, surfaceId: 'quick_actions_reopen_handle', note: 'The handle appears where the bar was.' },
+  { id: 'screen:layer_play', kind: 'screen', title: 'PLAY', where: 'Header › PLAY tab', route: { kind: 'layer', layer: 'play', anchor: '[data-testid="v9-header"]' }, keywords: 'play board game screen main card', needs: V110_IN_MATCH, surfaceId: 'base_game' },
+  { id: 'screen:game_hud', kind: 'screen', title: 'Header and status bar', where: 'Top of the play screen', route: { kind: 'layer', layer: 'play', anchor: '[data-testid="v9-header"]' }, keywords: 'hud status cash day turn header', needs: V110_IN_MATCH, surfaceId: 'game_hud', note: 'Always at the top of the play screen.' },
+  { id: 'screen:quick_actions', kind: 'screen', title: 'Quick actions bar', where: 'Play screen, above the play card', route: { kind: 'layer', layer: 'play', anchor: '[data-testid="v99-quick-bar"]', patch: { quickActionsOpen: true } }, keywords: 'quick bar chips shortcuts dock', needs: V110_IN_MATCH, surfaceId: 'quick_actions', note: '✕ hides it; a small handle brings it back.' },
+  { id: 'screen:quick_actions_reopen_handle', kind: 'screen', title: 'Bring back the quick actions bar', where: 'Play screen, after ✕ Hide quick actions', route: { kind: 'layer', layer: 'play', anchor: '[data-testid="v99-quick-bar"]', patch: { quickActionsOpen: true } }, keywords: 'quick bar handle restore show', needs: V110_IN_MATCH, surfaceId: 'quick_actions_reopen_handle', note: 'The handle appears where the bar was.' },
   { id: 'screen:quick_actions_customizer', kind: 'screen', title: 'Customize quick actions', where: 'Quick bar ⋯ › ⚙️ Customize', route: v110Ui({ showQuickActionsCustomizer: true }), keywords: 'quick bar order pin chips', needs: V110_IN_MATCH, surfaceId: 'quick_actions_customizer' },
   { id: 'screen:notification_toasts', kind: 'screen', title: 'Notification toasts', where: 'Top right of the screen', route: { kind: 'none' }, keywords: 'toast popup message alert', surfaceId: 'notification_toasts', note: 'Toasts appear by themselves; History keeps every one.' },
   { id: 'screen:notification_drawer', kind: 'screen', title: 'Notification history', where: 'More › 📜 History (H)', route: v110Ui({ showNotifications: true }), keywords: 'history log messages notifications alerts h', needs: V110_IN_MATCH, surfaceId: 'notification_drawer' },
@@ -219221,11 +219037,11 @@ export const V110_FIND_PLACES: readonly V110FindPlace[] = [
   { id: 'screen:intel_whatif', kind: 'screen', title: 'What-If (Intelligence)', where: '🧠 INTELLIGENCE › What-If', route: { kind: 'layer', layer: 'intelligence', ask: 'What if I end my turn now?' }, keywords: 'what if simulate preview end turn', needs: V110_IN_MATCH, surfaceId: 'intelligence_tabs' },
   { id: 'screen:layer_intelligence', kind: 'screen', title: 'INTELLIGENCE', where: 'Header › 🧠 INTELLIGENCE tab', route: { kind: 'layer', layer: 'intelligence' }, keywords: 'intelligence advice brain analysis', needs: V110_IN_MATCH },
   { id: 'screen:layer_lab', kind: 'screen', title: 'LAB', where: 'Header › 🧪 LAB tab', route: { kind: 'layer', layer: 'lab' }, keywords: 'lab inspectors self tests technical deep configuration', needs: V110_IN_MATCH, surfaceId: 'lab_inspectors' },
-  { id: 'screen:intent_all_actions', kind: 'screen', title: 'All actions (play card)', where: 'Play card › View All Actions', route: v110Ui({ experienceLayer: 'play', showIntentAllActions: true }), keywords: 'all actions list every move options', needs: V110_IN_MATCH, surfaceId: 'intent_panels' },
-  { id: 'screen:intent_change_goal', kind: 'screen', title: 'Change goal', where: 'Play card › Change Goal', route: v110Ui({ experienceLayer: 'play', showIntentChangeGoal: true }), keywords: 'goal intent objective change', needs: V110_IN_MATCH, surfaceId: 'intent_panels' },
-  { id: 'screen:intent_goal_planner', kind: 'screen', title: 'Goal planner', where: 'Play card › Goal Planner', route: v110Ui({ experienceLayer: 'play', showIntentGoalPlanner: true }), keywords: 'goal planner plan steps', needs: V110_IN_MATCH, surfaceId: 'intent_panels' },
-  { id: 'screen:intent_path', kind: 'screen', title: 'Path to your goal', where: 'Play card › Path', route: v110Ui({ experienceLayer: 'play', showIntentPath: true }), keywords: 'path route steps goal', needs: V110_IN_MATCH, surfaceId: 'intent_panels' },
-  { id: 'screen:intent_why_these', kind: 'screen', title: 'Why these actions', where: 'Play card › Why these', route: v110Ui({ experienceLayer: 'play', showIntentWhyThese: true }), keywords: 'why explain reasons recommendation', needs: V110_IN_MATCH, surfaceId: 'intent_panels' },
+  { id: 'screen:intent_all_actions', kind: 'screen', title: 'All actions (play card)', where: 'Play card › View All Actions', route: { kind: 'layer', layer: 'play', anchor: '#v9-all-actions-bar', patch: { showIntentAllActions: true, simplifiedMoreOpen: true } }, keywords: 'all actions list every move options', needs: V110_IN_MATCH, surfaceId: 'intent_panels' },
+  { id: 'screen:intent_change_goal', kind: 'screen', title: 'Change goal', where: 'Play card › Change Goal', route: { kind: 'layer', layer: 'intelligence', anchor: '#v9-intel-plan', patch: { showIntentChangeGoal: true, showIntentPath: false } }, keywords: 'goal intent objective change', needs: V110_IN_MATCH, surfaceId: 'intent_panels' },
+  { id: 'screen:intent_goal_planner', kind: 'screen', title: 'Goal planner', where: '🧠 INTELLIGENCE › Plan › How do I get there?', route: { kind: 'layer', layer: 'intelligence', anchor: '#v9-intel-plan', patch: { showIntentChangeGoal: true, showIntentPath: true } }, keywords: 'goal planner plan steps', needs: V110_IN_MATCH, surfaceId: 'intent_panels' },
+  { id: 'screen:intent_path', kind: 'screen', title: 'Path to your goal', where: 'Play card › View Plan', route: { kind: 'layer', layer: 'intelligence', anchor: '#v9-intel-plan', patch: { showIntentPath: true, showIntentChangeGoal: false } }, keywords: 'path route steps goal', needs: V110_IN_MATCH, surfaceId: 'intent_panels' },
+  { id: 'screen:intent_why_these', kind: 'screen', title: 'Why these actions', where: '🧠 INTELLIGENCE › All ranked actions · with reasons', route: { kind: 'layer', layer: 'intelligence', anchor: '#v9-intel-ranked' }, keywords: 'why explain reasons recommendation', needs: V110_IN_MATCH, surfaceId: 'intent_panels' },
   // The six action windows and Loans (docked in UX-5)
   { id: 'screen:travel_modal', kind: 'screen', title: 'Travel', where: 'Play screen › ✈️ Travel (T)', route: v110Ui({ showTravelModal: true }), keywords: 'travel fly move go region explore trip t', needs: v110OnYourTurn('travel'), surfaceId: 'travel_modal' },
   { id: 'screen:challenges_modal', kind: 'screen', title: 'Challenges', where: 'Play screen › 🎯 Challenges (C)', route: v110Ui({ showChallenges: true }), keywords: 'challenges bet wager compete c', needs: v110OnYourTurn('challenges'), surfaceId: 'challenges_modal' },
@@ -219260,8 +219076,8 @@ export const V110_FIND_PLACES: readonly V110FindPlace[] = [
   { id: 'screen:floating_widget_dock', kind: 'screen', title: 'Floating Widget Dock', where: 'Bottom right of the play screen', route: { kind: 'none' }, keywords: 'dock widgets floating tools', surfaceId: 'floating_widget_dock', note: 'Off by default: switch it on under 🚀 Unified Launcher & Dock.' },
   { id: 'screen:unified_interface_launcher', kind: 'screen', title: 'Unified Launcher', where: 'Play screen launcher button', route: { kind: 'none' }, keywords: 'launcher tools menu shortcuts', surfaceId: 'unified_interface_launcher', note: 'Off by default: switch it on under 🚀 Unified Launcher & Dock.' },
   { id: 'screen:strategy_planner', kind: 'screen', title: 'Strategy Planner', where: '🚀 Launcher › 🎯 Strategy Planner', route: v110Ui({ showStrategyPlannerModal: true }), keywords: 'strategy planner plan turns goals alt s', needs: V110_IN_MATCH, surfaceId: 'strategy_planner', note: 'The Launcher and the Widget Dock open it too.' },
-  { id: 'screen:activity_ledger', kind: 'screen', title: 'Activity Ledger', where: 'Play screen › 🗺️ Region Ledger Log', route: v110Ui({ showGameActivityLedgerDashboard: true }), keywords: 'activity ledger log history events audit', needs: V110_IN_MATCH, surfaceId: 'activity_ledger' },
-  { id: 'screen:developer_diagnostics', kind: 'screen', title: 'Developer Diagnostics dashboard', where: '🚀 Launcher › Tools', route: v110Ui({ showDeveloperDiagnostics: true }), keywords: 'developer diagnostics debug dashboard', needs: V110_IN_MATCH, surfaceId: 'developer_diagnostics' },
+  { id: 'screen:activity_ledger', kind: 'screen', title: 'Activity Ledger', where: '🧪 LAB › Game Activity Ledger', route: v110Ui({ showGameActivityLedgerDashboard: true }), keywords: 'activity ledger log history events audit', needs: V110_IN_MATCH, surfaceId: 'activity_ledger' },
+  { id: 'screen:developer_diagnostics', kind: 'screen', title: 'Developer tools', where: 'Header › 🧪 LAB tab', route: { kind: 'layer', layer: 'lab' }, keywords: 'developer diagnostics debug dashboard', needs: V110_IN_MATCH, surfaceId: 'developer_diagnostics' },
   { id: 'screen:diagnostics_drawer', kind: 'screen', title: 'Diagnostics drawer', where: '🧪 LAB › Diagnostics Drawer (Ctrl+Alt+D)', route: v110Call('openDiagnosticsDrawer'), keywords: 'diagnostics drawer auto mode co-pilot debug ctrl alt d', needs: V110_IN_MATCH, surfaceId: 'diagnostics_drawer' },
   { id: 'screen:overseer_dashboard', kind: 'screen', title: 'Team AI Overseer dashboard', where: '🧪 LAB › Overseer Dashboard', route: v110Ui({ showOverseerDashboard: true }), keywords: 'overseer team ai directives interventions', needs: V110_IN_MATCH, surfaceId: 'overseer_dashboard' },
   { id: 'screen:auditor_dashboard', kind: 'screen', title: 'AI Operations Auditor dashboard', where: '🧪 LAB › Auditor Dashboard', route: v110Ui({ showAuditorDashboard: true }), keywords: 'auditor incidents findings audit', needs: V110_IN_MATCH, surfaceId: 'auditor_dashboard' },
@@ -219284,8 +219100,8 @@ export const V110_FIND_PLACES: readonly V110FindPlace[] = [
   { id: 'screen:career_progression_modal', kind: 'screen', title: 'Career', where: 'Play screen › 👑 Career', route: v110Ui({ showCareerProgressionModal: true }), keywords: 'career progression level rank', needs: V110_IN_MATCH, surfaceId: 'career_progression_modal' },
   { id: 'screen:ai_rivalry_modal', kind: 'screen', title: 'Diplomacy', where: 'Play screen › 🤝 Diplomacy', route: v110Ui({ showAiRivalryModal: true }), keywords: 'diplomacy rivalry relations rival ai', needs: V110_IN_MATCH, surfaceId: 'ai_rivalry_modal' },
   { id: 'screen:ai_stats', kind: 'screen', title: 'Match standing', where: 'Play screen › 📊 Match standing ▸', route: v110Ui({ showAiStats: true }), keywords: 'standing score ai stats rival comparison who is winning', needs: V110_IN_MATCH, surfaceId: 'ai_stats' },
-  { id: 'screen:determinism_audit_modal', kind: 'screen', title: 'Determinism audit', where: 'Play screen › 🔍 Determinism', route: v110Ui({ showDeterminismAuditModal: true }), keywords: 'determinism audit replay check seed', needs: V110_IN_MATCH, surfaceId: 'determinism_audit_modal' },
-  { id: 'screen:save_migration_modal', kind: 'screen', title: 'Save migration', where: 'Play screen › 💾 Migration', route: v110Ui({ showSaveMigrationModal: true }), keywords: 'save migration upgrade version old save', needs: V110_IN_MATCH, surfaceId: 'save_migration_modal' },
+  { id: 'screen:determinism_audit_modal', kind: 'screen', title: 'Determinism audit', where: '🧪 LAB › Determinism Audit', route: v110Ui({ showDeterminismAuditModal: true }), keywords: 'determinism audit replay check seed', needs: V110_IN_MATCH, surfaceId: 'determinism_audit_modal' },
+  { id: 'screen:save_migration_modal', kind: 'screen', title: 'Save migration', where: '🧪 LAB › Save Migration', route: v110Ui({ showSaveMigrationModal: true }), keywords: 'save migration upgrade version old save', needs: V110_IN_MATCH, surfaceId: 'save_migration_modal' },
   { id: 'screen:end_game_modes', kind: 'screen', title: 'End-Game Modes', where: 'Quick bar › End-Game Modes 🏆', route: v110Ui({ showEndGameModes: true }), keywords: 'end game modes sandbox battle royale', needs: { match: true, facts: ['allChallengesCompleted'] }, surfaceId: 'end_game_modes' },
   { id: 'screen:campaign_select_modal', kind: 'screen', title: 'Scenario picker', where: 'Main menu › 📜 Scenario Mode', route: v110Ui({ showCampaignSelect: true }), keywords: 'scenario mode picker difficulty campaign select', needs: { menu: true }, surfaceId: 'campaign_select_modal' },
   { id: 'screen:main_menu', kind: 'screen', title: 'Main menu', where: 'More › 🚪 Leave match', route: v110Call('openLeaveMatch'), keywords: 'main menu home start new match theme dark light retro character name experience mode', needs: V110_IN_MATCH, surfaceId: 'main_menu', note: 'From a match the way back is Leave match; it asks first.' },
@@ -219314,9 +219130,9 @@ export const V110_FIND_SHORTCUTS: readonly V110FindPlace[] = [
   { id: 'shortcut:ctrl-alt-d', kind: 'shortcut', shortcutId: 'ctrl-alt-d', title: 'Ctrl+Alt+D: diagnostics drawer', where: 'Everywhere', route: v110Ui({ showAutoModeDiagnosticsDrawer: true }), keywords: 'ctrl alt d diagnostics drawer key' },
   { id: 'shortcut:slash-ctrl-f', kind: 'shortcut', shortcutId: 'slash-ctrl-f', title: '/ or Ctrl/⌘+F: search inside Settings', where: 'Settings', route: { kind: 'settings', tab: 'home' }, keywords: 'slash ctrl f search settings key', note: 'Inside Settings these keys jump to its own search box.' },
   { id: 'shortcut:replay-keys', kind: 'shortcut', shortcutId: 'replay-keys', title: '← → Home End: step through a replay', where: 'Replay Studio', route: v110Call('openReplayStudio'), keywords: 'arrows home end replay step keys' },
-  { id: 'shortcut:layer-arrows', kind: 'shortcut', shortcutId: 'layer-arrows', title: '← →: move between PLAY, INTELLIGENCE and LAB', where: 'Header tabs', route: { kind: 'layer', layer: 'play' }, keywords: 'arrows tabs layers keys', needs: V110_IN_MATCH },
+  { id: 'shortcut:layer-arrows', kind: 'shortcut', shortcutId: 'layer-arrows', title: '← →: move between PLAY, INTELLIGENCE and LAB', where: 'Header tabs', route: { kind: 'none' }, keywords: 'arrows tabs layers keys', note: 'Click one of the three header tabs (or Tab to it), then press ← or →.' },
   { id: 'shortcut:tab-trap', kind: 'shortcut', shortcutId: 'tab-trap', title: 'Tab: stays inside the open window', where: 'Any window', route: { kind: 'none' }, keywords: 'tab focus trap keyboard', note: 'Focus Trapping (Accessibility) switches it.' },
-  { id: 'shortcut:alt-s', kind: 'shortcut', shortcutId: 'alt-s', title: 'Alt+S: Strategy Planner (the key is not wired yet)', where: 'Play screen', route: v110Ui({ showStrategyPlannerModal: true }), keywords: 'alt s strategy planner key', needs: V110_IN_MATCH, note: 'The key itself does nothing in V10.1; this opens the planner the way the Launcher does.' },
+  { id: 'shortcut:alt-s', kind: 'shortcut', shortcutId: 'alt-s', title: 'Alt+S: Strategy Planner', where: 'Play screen', route: v110Ui({ showStrategyPlannerModal: true }), keywords: 'alt s strategy planner key', needs: V110_IN_MATCH },
 ];
 
 // ---- Building the index -----------------------------------------------------------------------------------------------------------
@@ -219631,7 +219447,7 @@ export function v110RunRoute(route: V110FindRoute, router: V110FindRouter): stri
       if (route.press) { const selector = route.press; router.afterPaint(() => { if (!router.press(selector)) router.afterPaint(() => { router.press(selector); }); }); }
       return 'settings';
     case 'layer': {
-      router.updateUiState({ showFindAnything: false });
+      router.updateUiState({ ...route.patch, showFindAnything: false });
       router.setExperienceLayer(route.layer);
       const { anchor, ask } = route;
       if (anchor || ask) router.afterPaint(() => { if (anchor && router.scrollTo(anchor)) return; if (ask) router.ask(ask); });
@@ -220627,8 +220443,9 @@ export function v113GroupForNav(sectionId: string | null | undefined, fieldKey: 
   const byKey = fieldKey ? v113GroupOfKey(fieldKey) : null;
   if (byKey) return byKey;
   if (sectionId) {
-    if (sectionId === 'quickSetup.core' || sectionId === 'interface.firstRun' || sectionId === 'interface.mapSound') return 'essentials';
-    if (sectionId === 'competition.competitiveActions' || sectionId === 'gameplay.v99' || sectionId === 'gameplay.v100' || sectionId === 'gameplay.v101') return 'match';
+    if (sectionId === 'quickSetup.core' || sectionId === 'interface.firstRun' || sectionId === 'interface.mapSound' || sectionId === 'interface.classicLayout') return 'essentials'; // V11.1: the classic switch lives in Essentials
+    if (sectionId === 'competition.competitiveActions' || sectionId === 'gameplay.v99' || sectionId === 'gameplay.v101') return 'match';
+    if (sectionId === 'gameplay.v100') return 'rival'; // V11.1: both of its settings are about the rival and live there
     const g = v113GroupOfHome(sectionId);
     if (g) return g;
   }
@@ -220662,7 +220479,7 @@ export function v113Inactive(key: string): boolean {
 }
 export function v113InactiveKeys(): string[] { return Object.keys(DEFAULT_GAME_SETTINGS).filter(v113Inactive); }
 /** Settings with no effect that have no control in Settings either (two Adaptive AI values nothing draws, three replay switches only
- *  Replay Studio's presets set): listed read-only like the rest, behind Show inactive, so every one of the 21 can be seen. */
+ *  Replay Studio's presets set): listed read-only like the rest, behind Show inactive, so every one of the 22 can be seen. */
 export const V113_READONLY_INACTIVE: readonly string[] = ['adaptiveAiMaxDifficulty', 'aiCalibrationLearningRate', 'replayTurningPointDetectionEnabled', 'replayWhatIfBranchingEnabled', 'replayDeveloperDiagnosticsEnabled'];
 /** Settings with no control of their own: shown read-only with their value ("Set by presets"): no control anywhere, a reset only, or presets only. */
 export function v113PresetOnlyKeys(): string[] {
@@ -221763,7 +221580,10 @@ export function v113HelpShortcuts(settings: { readonly findAnythingEnabled?: unk
 export const V113_SUITE_IDS: readonly string[] = ['v113sl'];
 /** Fingerprints of V10.1 (taken from the V10.1 file before UX-3): the defaults of its 599 settings and its profile and match scope lists. */
 export const V113_V101_FINGERPRINTS = { defaults: 'dcb4ea4a', profile: 'd3c29432', profileCount: 62, match: '71084305', matchCount: 36 } as const;
+/** V11.1: the Co-Pilot's moves are a message type of their own. Its two entries in the message settings (shown, gone after 5 s) are the only change to V10.1's defaults. */
+const V111_NEW_DEFAULTS = /,"copilot":(?:5|true)/g;
 export function v113Fingerprint(text: string): string {
+  text = text.replace(V111_NEW_DEFAULTS, '');
   let h = 0x811c9dc5;
   for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
   return h.toString(16).padStart(8, '0');
@@ -222000,14 +221820,14 @@ export function runV113SettingsLayersSelfTests(): V9SelfTestResult[] {
     return (v113TeamsOpen({ teamCompetitiveAiEnabled: true }, false) && v113TeamsOpen({}, true) && !v113TeamsOpen({ teamCompetitiveAiEnabled: 'true' }, false) && !v113TeamsOpen(null, false)
       && teamSections.every(id => open.sectionVisible(id)) && open.pseudoVisible('v113.teamOs') && !open.pseudoVisible('v113.teamsGate') && teamSections.length === 27) || json(teamSections.filter(id => !open.sectionVisible(id)));
   });
-  check('v113sl_19_inactive_behind_show_inactive', 'The 20 no-effect settings and deterministicRngActive (nothing reads it) are drawn only with Show inactive on, wherever they are drawn', () => {
+  check('v113sl_19_inactive_behind_show_inactive', 'The 21 no-effect settings and deterministicRngActive (nothing reads it) are drawn only with Show inactive on, wherever they are drawn', () => {
     const inert = [...V99_INERT_SETTINGS, ...V101_INERT_SETTINGS].map(row => row.key);
     const inactive = v113InactiveKeys();
     const hidden = view({ showInactive: false }); const shown = view({ showInactive: true });
     const leaks = inactive.filter(k => { const home = v113HomeOf(k) || ''; return hidden.keyVisible(k, home) || !shown.keyVisible(k, home); });
-    return (inert.length === 20 && inactive.length === 21 && inert.every(k => inactive.includes(k)) && inactive.includes('deterministicRngActive') && leaks.length === 0) || json({ inert: inert.length, inactive: inactive.length, leaks });
+    return (inert.length === 21 /* V11.1: + the empty message lane */ && inactive.length === 22 && inert.every(k => inactive.includes(k)) && inactive.includes('deterministicRngActive') && leaks.length === 0) || json({ inert: inert.length, inactive: inactive.length, leaks });
   });
-  check('v113sl_20_presets_only_list', '"Set by presets" lists, read-only with their value, the 45 settings only presets set (44 with no control and deterministicRngActive), the 5 only a reset changes and the 5 with no effect that nothing in Settings draws; those with no effect wait behind Show inactive', () => {
+  check('v113sl_20_presets_only_list', '"Set by presets" lists, read-only with their value, the 46 settings only presets set (45 with no control and deterministicRngActive), the 5 only a reset changes and the 5 with no effect that nothing in Settings draws; those with no effect wait behind Show inactive', () => {
     const presetKeys = v113PresetOnlyKeys();
     const noControl = presetKeys.filter(k => V110_SETTING_VERDICTS[k] === 'no-control');
     const resetOnly = presetKeys.filter(k => V110_SETTING_VERDICTS[k] === 'reset-only');
@@ -222020,7 +221840,7 @@ export function runV113SettingsLayersSelfTests(): V9SelfTestResult[] {
     const hiddenRng = v113Tree(V113PresetOnlyList({ group: 'tools', settings: createDefaultGameSettings(), showInactive: false, cls: V113_TEST_CLASSES })).some(n => n.props['data-setting-key'] === 'deterministicRngActive');
     const drawnInactive = ['scenarioEngineV73Enabled', 'customScenarioBuilderEnabled', 'nationalEventsEnabled', 'aiPersistentAivsAiEnabled', 'priorityTransparencyEnabled', 'decisionTransparencyExplanationDepth', 'projectedOutcomeEnabled', 'governanceVetoUsesPerMatch'];
     const unseen = v113InactiveKeys().filter(k => !presetKeys.includes(k) && !drawnInactive.includes(k)); // every setting with no effect is drawn somewhere behind Show inactive
-    return (noControl.length === 44 && resetOnly.length === 5 && presetKeys.length === 55 && presetKeys.includes('deterministicRngActive') && !presetKeys.includes('aiDifficulty') && unseen.length === 0
+    return (noControl.length === 45 /* V11.1: + the empty message lane */ && resetOnly.length === 5 && presetKeys.length === 56 && presetKeys.includes('deterministicRngActive') && !presetKeys.includes('aiDifficulty') && unseen.length === 0
       && V113_READONLY_INACTIVE.every(k => v113Inactive(k)) && json(listed.slice().sort()) === json(presetKeys.slice().sort()) && controls.length === 0 && !hiddenRng) || json({ noControl: noControl.length, resetOnly: resetOnly.length, listed: listed.length, controls, hiddenRng, unseen });
   });
   check('v113sl_21_presets_show_current_values', 'The read-only list shows what each setting holds now (on/off, numbers, words, lists)', () => {
@@ -222461,26 +222281,26 @@ function v114NationalCards(): V114Card[] {
 export const V114_CARDS: readonly V114Card[] = [
   // Play & content
   { id: 'challenge_approaches', map: 'Challenge approaches', switches: [v114Sw('challengeApproachesEnabled', v114T(V114_RULES))], sentence: 'Every challenge offers two or three ways to try it, each with its own odds, reward and cost of failure, and regions remember how you treat them.', needs: [], window: v114Place('screen:challenges_modal') },
-  { id: 'more_challenges', map: 'More challenges', switches: [v114Sw('expandedChallengeContentEnabled', v114T(V114_RULES))], sentence: 'Adds 128 hand-written challenges across the eight regions, on a rotating board of four per region that you can scout ahead.', needs: [], window: v114Place('screen:challenges_modal') },
+  { id: 'more_challenges', map: 'More challenges', switches: [v114Sw('expandedChallengeContentEnabled', v114T(V114_RULES))], sentence: "Adds 132 hand-written challenges across the eight regions, on a rotating board of four per region that you can scout ahead.", needs: [], window: v114Place('screen:challenges_modal') },
   { id: 'procedural_challenges', map: 'Procedural challenges', switches: [v114Sw('proceduralChallengesEnabled', v114T(V114_RULES))], sentence: "Tops up a region's challenge board with generated challenges once its hand-written ones are used up for the season.", needs: [], window: v114Place('screen:challenges_modal') },
   { id: 'dynamic_wagers', map: 'Dynamic wagers', switches: [v114Sw('dynamicWagerEnabled', v114T(V114_RULES))], sentence: "The largest wager you can place grows with a challenge's difficulty instead of staying in the fixed $50 to $500 range.", needs: [], window: v114Place('screen:challenges_modal') },
   { id: 'double_or_nothing', map: 'Double or Nothing', switches: [v114Sw('doubleOrNothingEnabled', v114T(V114_RULES))], sentence: 'After you win a challenge you can risk the reward for a chance to double it.', needs: [v114Note('Offered right after you win a challenge')] },
   { id: 'equipment_shop', map: 'Equipment Shop', switches: [v114Sw('equipmentShopEnabled', v114T(V114_EXPANSIONS))], sentence: 'Shops in some regions sell gear with lasting travel, experience and challenge bonuses.', needs: [v114Note('The 🛒 Shop button appears in regions that have a shop')], window: v114Place('screen:shop_modal') },
   { id: 'regional_investments', map: 'Regional Investments', switches: [v114Sw('investmentsEnabled', v114T(V114_EXPANSIONS))], sentence: 'You can buy properties that pay you a little income every day.', needs: [], window: v114Place('screen:investments_modal') },
   { id: 'sabotage', map: 'Sabotage', switches: [v114Sw('sabotageEnabled', v114T(V114_EXPANSIONS))], sentence: 'You can pay to hinder your rival, and the rival can do the same to you.', needs: [V114_NEED_RIVAL], window: v114Place('screen:sabotage_modal') },
-  { id: 'bank_loans', map: 'Bank loans', switches: [v114Sw('advancedLoansEnabled', v114T('🏦 Advanced Loans'))], sentence: 'Adds a four-tier bank with credit scores, interest, refinancing and loan events.', needs: [{ kind: 'loansForPlayer' }], window: v114Place('screen:advanced_loans_modal') },
+  { id: 'bank_loans', map: 'Bank loans', switches: [v114Sw('advancedLoansEnabled', v114T('🏦 Advanced Loans'))], sentence: "Adds a bank with four sizes of loan, while credit scores, refinancing and loan events are switches of their own beside it.", needs: [{ kind: 'loansForPlayer' }], window: v114Place('screen:advanced_loans_modal') },
   { id: 'negotiations', map: 'Negotiations', switches: [v114Sw('negotiationMode', v114T('Negotiations'))], sentence: 'Regions and cash change hands through proposals both sides agree to, instead of deposit bidding.', needs: [V114_NEED_RIVAL], window: v114Place('screen:negotiation_center') },
   { id: 'regional_contracts', map: 'Regional contracts', switches: [v114Sw('regionalContractsEnabled', v114T(V114_STANDING))], sentence: 'Regions post delivery contracts that pay a bounty when you meet their quota.', needs: [], window: v114Place('screen:regional_contracts_modal') },
   { id: 'state_infrastructure', map: 'State infrastructure', switches: [v114Sw('stateInfrastructureEnabled', v114T(V114_STANDING)), v114Sw('infrastructureEnabled', V114_NO_CONTROL, 'notFalse')], sentence: 'You can fund infrastructure projects in a state for lasting regional bonuses.', needs: [{ kind: 'switch', key: 'infrastructureEnabled', read: 'notFalse', gates: [] }], window: v114Place('screen:infrastructure_projects_modal') },
   { id: 'expeditions_relics', map: 'Expeditions & relics', switches: [v114Sw('expeditionsRelicsEnabled', v114T(V114_TERRITORIES)), v114Sw('expeditionModeEnabled', V114_NO_CONTROL)], sentence: 'Adds expeditions to new places and ancient relics you can find and equip.', needs: [], window: v114Place('screen:expeditions_relics_modal') },
-  { id: 'external_territories', map: 'External territories', switches: [v114Sw('externalTerritoriesEnabled', v114T(V114_TERRITORIES))], sentence: "Opens Australia's seven external territories, from Norfolk Island to the Antarctic Territory, as places to reach.", needs: [] },
+  { id: 'external_territories', map: 'External territories', switches: [v114Sw('externalTerritoriesEnabled', v114T(V114_TERRITORIES))], sentence: "Opens eight offshore places, from Lord Howe Island to the Antarctic Territory, that you can travel to once you meet their conditions.", needs: [] },
   { id: 'regional_standing', map: 'Regional standing', switches: [v114Sw('regionalStandingEnabled', v114T(V114_STANDING))], sentence: 'Each region rates you from Hostile to Honored, and your standing changes what you gain and pay there.', needs: [] },
-  { id: 'fog_of_war', map: 'Fog of war', switches: [v114Sw('fogOfWarEnabled', v114T(V114_SCENARIO))], sentence: "Hides unvisited regions and the rival's inventory and hidden actions from you, though the rival still reads your cash.", needs: [], window: v114Place('screen:fog_of_war_intel_modal') },
+  { id: 'fog_of_war', map: 'Fog of war', switches: [v114Sw('fogOfWarEnabled', v114T(V114_SCENARIO))], sentence: "The INTELLIGENCE tab predicts the rival only from what you could have seen, but the PLAY screen hides nothing and the rival still reads your cash.", needs: [], window: v114Place('screen:fog_of_war_intel_modal') },
   { id: 'what_if', map: 'What-If timelines', switches: [v114Sw('whatIfTimelinesEnabled', v114T('🛡️ Replay Safety'))], sentence: 'Lets you branch off an earlier moment of a match and compare how it could have gone.', needs: [v114Note('Branches come from a replay recording')], window: v114Place('screen:what_if_timelines_modal') },
   { id: 'crises', map: 'Crises', switches: [v114Sw('dynamicCrisesEnabled', { via: 'pair', title: V114_SCENARIO, with: 'dynamicCrisisChainsEnabled' }), v114Sw('dynamicCrisisChainsEnabled', { via: 'pair', title: V114_SCENARIO, with: 'dynamicCrisesEnabled' })], sentence: 'Crises build up over several turns and get worse unless someone deals with them.', needs: [], window: v114Place('screen:crisis_management_modal') },
-  { id: 'campaign_mode', map: 'Campaign mode', switches: [v114Sw('campaignModeEnabled', { via: 'pair', title: V114_SCENARIO, with: 'campaignEngineEnabled' }), v114Sw('campaignEngineEnabled', { via: 'pair', title: V114_SCENARIO, with: 'campaignModeEnabled' })], sentence: 'Plays as a five-chapter story campaign, with the progress of each chapter tracked.', needs: [], window: v114Place('screen:campaign_progression_modal') },
-  { id: 'career', map: 'Career progression', switches: [v114Sw('careerProgressionEnabled', v114T(V114_SCENARIO))], sentence: 'You earn experience and career levels that unlock rewards as you play.', needs: [], window: v114Place('screen:career_progression_modal') },
-  { id: 'ai_rivalry', map: 'AI rivalry', switches: [v114Sw('aiRivalryEnabled', v114T(V114_SCENARIO))], sentence: "The rival's attitude toward you changes as you play, with rivalry perks and diplomacy.", needs: [V114_NEED_RIVAL], window: v114Place('screen:ai_rivalry_modal') },
+  { id: 'campaign_mode', map: 'Campaign mode', switches: [v114Sw('campaignModeEnabled', { via: 'pair', title: V114_SCENARIO, with: 'campaignEngineEnabled' }), v114Sw('campaignEngineEnabled', { via: 'pair', title: V114_SCENARIO, with: 'campaignModeEnabled' })], sentence: "Shows the first chapter of a story campaign and tracks its objectives during a match, but the later chapters do not open in this version.", needs: [], window: v114Place('screen:campaign_progression_modal') },
+  { id: 'career', map: 'Career progression', switches: [v114Sw('careerProgressionEnabled', v114T(V114_SCENARIO))], sentence: "Adds a window with a career level and achievements, but nothing you do in a match adds to them in this version.", needs: [], window: v114Place('screen:career_progression_modal') },
+  { id: 'ai_rivalry', map: 'AI rivalry', switches: [v114Sw('aiRivalryEnabled', v114T(V114_SCENARIO))], sentence: "Nothing in a match uses this switch in this version, and the 🤝 Diplomacy window works whether it is on or off.", needs: [V114_NEED_RIVAL], window: v114Place('screen:ai_rivalry_modal') },
   { id: 'story_decisions', map: 'Story decisions (Narrative Engine)', switches: [v114Sw('narrativeEngineEnabled', v114T(V114_SCENARIO))], sentence: 'Story moments ask you to make choices during a match.', needs: [{ kind: 'v101Match' }, v114Note('The choices appear by themselves during a match')] },
   { id: 'scenario_mode', map: 'Scenario mode', switches: [v114Sw('scenarioModeEnabled', v114T(V114_SCENARIO))], sentence: 'Plays a preset scenario with a fixed seed, set starting cash and objectives of its own.', needs: [], window: v114Place('screen:campaign_select_modal') },
   { id: 'dynamic_situations', map: 'Dynamic situations', switches: [v114Sw('v93ContentEnabled', { via: 'checkbox', title: '🎲 Match Variety' }, 'notFalse')], sentence: 'Contracts, decisions, events and crises turn up as the match goes on.', needs: [], window: v114Place('screen:intel_situations') },
@@ -222491,11 +222311,11 @@ export const V114_CARDS: readonly V114Card[] = [
   ...v114NationalCards(),
   // Your rival
   { id: 'rival_personality', map: 'Rival personality', switches: [v114Sw('opponentPersonalityEnabled', { via: 'checkbox', title: '🗣️ Opponent Personality' }, 'true')], sentence: 'The rival talks from what it remembers about you and shows what it is thinking in an Opponent panel.', needs: [V114_NEED_RIVAL] },
-  { id: 'rival_taunts', map: 'Rival taunts', switches: [v114Sw('adaptiveAiTauntsEnabled', v114T(V114_ADAPTIVE))], sentence: 'The rival sends you messages while it is playing to catch up.', needs: [V114_NEED_RIVAL] },
-  { id: 'special_abilities', map: 'Rival special abilities', switches: [v114Sw('aiSpecialAbilitiesEnabled', v114T('AI Difficulty'))], sentence: 'The rival gets a few simple but strong special abilities.', needs: [V114_NEED_RIVAL] },
+  { id: 'rival_taunts', map: 'Rival taunts', switches: [v114Sw('adaptiveAiTauntsEnabled', v114T(V114_ADAPTIVE))], sentence: "The rival sends you a short message after some of its turns, most often when it is well ahead.", needs: [V114_NEED_RIVAL] },
+  { id: 'special_abilities', map: 'Rival special abilities', switches: [v114Sw('aiSpecialAbilitiesEnabled', v114T('AI Difficulty'))], sentence: "The rival may use its own character's special ability, as you can use yours.", needs: [V114_NEED_RIVAL] },
   { id: 'rival_recap', map: 'Rival Recap', switches: [v114Sw('rivalRecapEnabled', v114T(V101_SETTINGS_HUB_SECTION_TITLE, 'true'), 'true')], sentence: "After the rival's turn, a card lists what it did and why, with the cash each move made or lost.", needs: [V114_NEED_RIVAL] },
-  { id: 'adaptive_ai', map: 'Adaptive AI', switches: [v114Sw('adaptiveAiEnabled', v114T(V114_ADAPTIVE))], sentence: 'The rival plays more aggressively when it falls behind you.', needs: [V114_NEED_RIVAL] },
-  { id: 'ai_memory', map: 'AI memory', switches: [v114Sw('aiMemoryEnabled', v114T('🧠 AI Memory'))], sentence: 'Rivals and AI teammates remember what happened in this match and let it shape their decisions a little.', needs: [] },
+  { id: 'adaptive_ai', map: 'Adaptive AI', switches: [v114Sw('adaptiveAiEnabled', v114T(V114_ADAPTIVE))], sentence: "In Team Mode an AI team that falls behind takes bigger risks, while the one-on-one rival announces the change and plays the same moves.", needs: [V114_NEED_RIVAL] },
+  { id: 'ai_memory', map: 'AI memory', switches: [v114Sw('aiMemoryEnabled', v114T('🧠 AI Memory'))], sentence: "In Team Mode the AI players remember what happened in this match and let it nudge their choices, while a one-on-one rival plays the same without it.", needs: [] },
   { id: 'persistent_memory', map: 'Persistent AI memory', switches: [v114Sw('aiPersistentMemoryEnabled', { via: 'persistentMemory' })], sentence: 'Keeps rival profiles on this device so new matches start from what earlier ones taught them.', needs: [v114Note('It asks for your OK first, and needs browser storage that works')] },
   { id: 'strategy_lab', map: 'AI Strategy Lab', switches: [v114Sw('aiStrategyLabEnabled', v114T('AI Strategy Lab'))], sentence: 'Lets you change how much the AI values each part of a move when it scores its options.', needs: [] },
   { id: 'algorithm_builder', map: 'AI Algorithm Builder', switches: [v114Sw('aiAlgorithmBuilderEnabled', v114T(V114_TEAM_BRAIN))], sentence: 'Lets you build your own AI decision algorithm from safe, ready-made building blocks.', needs: [] },
@@ -222530,15 +222350,15 @@ export const V114_CARDS: readonly V114Card[] = [
   { id: 'classic_layout', map: 'Classic play-screen layout', switches: [v114Sw('classicPlayScreenLayout', v114T(V99_SETTINGS_HUB_SECTION_TITLE, 'true'), 'true')], sentence: 'Brings back the floating turn pill and floating quick-actions bar from before V9.9.', needs: [] },
   // Team Mode
   { id: 'team_mode_systems', map: 'Team Mode AI systems', switches: [v114Sw('teamModeAiSystemsEnabled', { via: 'set', label: 'Team Mode AI Systems', section: V114_UX_ASSIST })], sentence: 'Turns on the AI system profiles that exist only in Team Mode.', needs: [V114_NEED_TEAM] },
-  { id: 'team_competitive_ai', map: 'Team Competitive AI', switches: [v114Sw('teamCompetitiveAiEnabled', v114T(V114_TEAM_BRAIN))], sentence: 'Team Mode AI opponents and teammates coordinate and play harder, and the other team features become available.', needs: [V114_NEED_TEAM] },
-  { id: 'team_brain', map: 'Team Brain', switches: [v114Sw('teamBrainV63Enabled', { via: 'teamBrain' })], sentence: 'AI teammates coordinate better, support you, pressure the other team and plan comebacks.', needs: [V114_NEED_TEAM] },
+  { id: 'team_competitive_ai', map: 'Team Competitive AI', switches: [v114Sw('teamCompetitiveAiEnabled', v114T(V114_TEAM_BRAIN))], sentence: "Makes the other team features on this page available, while by itself it seldom changes what the AI players do.", needs: [V114_NEED_TEAM] },
+  { id: 'team_brain', map: 'Team Brain', switches: [v114Sw('teamBrainV63Enabled', { via: 'teamBrain' })], sentence: "Adds weight for teamwork, support, pressure and comebacks to the team AI's choices, though it seldom changes the move an AI makes.", needs: [V114_NEED_TEAM] },
   { id: 'team_os', map: 'Team Intelligence OS', switches: [v114Sw('teamIntelligenceOsEnabled', v114T('Team Intelligence 2.0', 'notFalse'), 'notFalse'), v114Sw('teamOsEnemyEnabled', v114T('Team Intelligence 2.0', 'notFalse'), 'notFalse')], sentence: 'An operating system for AI teams that plans their missions, roles and tasks.', needs: [V114_NEED_TEAM], window: { route: { kind: 'layer', layer: 'lab', anchor: '[data-testid="team-os-inspector"]' }, title: 'Team Intelligence inspector', needs: { match: true } } },
   { id: 'economy_governor', map: 'Team Economy Governor', switches: [v114Sw('teamEconomyGovernorEnabled', v114T(V114_TEAM_BRAIN))], sentence: 'Each AI teammate handles money carefully for the stage of the match, and risky spending needs a check first.', needs: [V114_NEED_TEAM] },
   { id: 'team_treasury', map: 'Team Treasury', switches: [v114Sw('teamTreasuryEnabled', v114T(V114_TEAM_BRAIN))], sentence: 'Each team gets a shared cash pool with contributions, a reserve and funding requests.', needs: [V114_NEED_TEAM] },
-  { id: 'team_overseer', map: 'Team AI Overseer', switches: [v114Sw('teamAiOverseerSystemEnabled', v114T(V114_TEAM_BRAIN)), v114Sw('teamAiOverseerDashboardEnabled', V114_RESET_ONLY)], sentence: 'An overseer coordinates what the AI team does and adjusts how boldly it plays.', needs: [V114_NEED_TEAM], window: v114Place('screen:overseer_dashboard') },
+  { id: 'team_overseer', map: 'Team AI Overseer', switches: [v114Sw('teamAiOverseerSystemEnabled', v114T(V114_TEAM_BRAIN)), v114Sw('teamAiOverseerDashboardEnabled', V114_RESET_ONLY)], sentence: "An overseer watches the AI team and reports on a page of its own, though it seldom changes the move an AI makes.", needs: [V114_NEED_TEAM], window: v114Place('screen:overseer_dashboard') },
   { id: 'ops_auditor', map: 'AI Operations Auditor', switches: [v114Sw('teamAiAuditorSystemEnabled', v114T(V114_TEAM_BRAIN)), v114Sw('teamAiAuditorDashboardEnabled', v114T(V114_TEAM_BRAIN))], sentence: "Checks the AI team's actions for problems, records incidents and can recover from them.", needs: [V114_NEED_TEAM], window: v114Place('screen:auditor_dashboard') },
   { id: 'governance', map: 'Governance control surface', switches: [v114Sw('governanceControlSurfaceEnabled', v114T('Governance'))], sentence: 'Teams vote on decisions with weighted votes and thresholds, and you can veto.', needs: [V114_NEED_TEAM] },
-  { id: 'strategic_command', map: 'Strategic command', switches: [v114Sw('teamAiStrategicCommandEnabled', v114T(V114_TEAM_BRAIN))], sentence: "Sets the AI team's objectives, who does what and where its money goes.", needs: [V114_NEED_TEAM], window: v114Place('screen:overseer_dashboard') },
+  { id: 'strategic_command', map: 'Strategic command', switches: [v114Sw('teamAiStrategicCommandEnabled', v114T(V114_TEAM_BRAIN))], sentence: "Writes objectives, roles and budgets for the AI team on the Overseer page, though they seldom change the move an AI makes.", needs: [V114_NEED_TEAM], window: v114Place('screen:overseer_dashboard') },
   { id: 'action_bank', map: 'Shared action bank', switches: [v114Sw('teamActionBankEnabled', v114T(V114_TEAM_BRAIN))], sentence: 'Teammates pool a few bonus actions each day so whoever needs one most can use it.', needs: [V114_NEED_TEAM] },
   { id: 'action_lending', map: 'Action lending', switches: [v114Sw('teamAiActionLendingEnabled', v114T(V114_TEAM_BRAIN))], sentence: 'A teammate can hand an unused action to another who has a clearly better use for it.', needs: [V114_NEED_TEAM] },
   { id: 'action_overrides', map: 'AI action overrides', switches: [v114Sw('teamAiActionOverridesEnabled', v114T(V114_TEAM_BRAIN))], sentence: 'AI players in Team Mode can buy extra actions, the way you can.', needs: [V114_NEED_TEAM] },
@@ -222981,7 +222801,7 @@ export function V114WhatsInTheGameView(p: V114ViewProps): React.ReactElement {
             </section>
           ))}
         </div>
-        <div className={V116_UI.foot}>{/* V11.0 (SECTION 20BT): the shared look */}Esc closes · ⚙️ Settings opens a feature's home · Nothing here changes how a match plays</div>
+        <div className={V116_UI.foot}>{/* V11.0 (SECTION 20BT): the shared look */}Esc closes · ⚙️ Settings opens a feature's home · Every switch is the same switch as in Settings</div>
       </div>
     </div>
   );
@@ -225716,10 +225536,510 @@ export function migrateSaveTo1110(data: SaveGameData): SaveMigrationStepResult {
 /** What's New: the current release's entry. */
 export const V111_CHANGELOG: readonly string[] = [
   'V11.1 - What it says is what it does',
-  // <<V111-CHANGELOG>>
+  'The Co-Pilot windows list the same moves as the play card, and a press does exactly what the line says.',
+  'Opening and reading windows never rolls the dice of the match, so looking around cannot change what happens next.',
+  'The Co-Pilot reports its own moves, with the real place, amount and result.',
+  'After "Let Co-Pilot take this turn" you get control back in the mode you had before.',
+  'Contracts, infrastructure projects, expeditions and relics now use your own cash, goods, actions and place. A press that cannot work says why and costs nothing. (New matches.)',
+  'A region alarm now means that a rival can really take the region next turn: they stand there and have the money.',
+  'A calm country no longer opens the match with alarms about crises that are not happening. (New matches.)',
+  'A decision that costs money now brings something back: each option says before you choose what it pays, when, and what raises it. (New matches.)',
+  'When you approve a move, that move runs. If it has become impossible you are told why and decide again. (New matches.)',
+  'A strategy such as "hold Queensland and avoid Tasmania" is stored the way you wrote it.',
+  'The question before the day ends names the actions you really have left. Three standing warnings are gone.',
+  'With no action left, selling goods is suggested before the day ends.',
+  'Help texts were checked against the rules one by one, and 39 statements were corrected.',
+  'Every entry of Find Anything leads somewhere, "View Plan" opens the plan and "Change Goal" opens the goal.',
+  'Developer tools have left the play page. They stay in the Lab.',
+  'Paying for one more action checks first that the trip or the stake can be paid as well, and a risky challenge still asks its question afterwards.',
+  'A match that ends early now books its last night: the income its messages announced is in the final account of both sides.',
 ];
 
-// <<V111-HELPERS>>
+// ---- V11.1: one move everywhere (repairs 1, 2 and 12) -----------------------------------------------------------------
+// The two Co-Pilot windows listed canned plans ("craft, then sell, 85% confidence") and ran whatever legal move ranked first. They now list the Play card's
+// own moves, in the card's order and with the card's cost, reason and button label, and a press takes the card's own path.
+
+export interface V111AdviceMove { id: string; icon: string; title: string; why: string; cost: string; helps: string | null; risk: string | null; buttonLabel: string }
+
+/** The card's recommended move, then its other useful options, then the remaining legal moves in rank order. */
+export function v111AdviceMoves(view: { ranked?: ContextualActionCandidate[] } | null | undefined, cohesion: Pick<V9Cohesion, 'recommended' | 'useful'> | null | undefined, limit = 8): V111AdviceMove[] {
+  const ranked = view?.ranked || [];
+  const byId = (id: string) => ranked.find(c => c.id === id);
+  const moves: V111AdviceMove[] = [];
+  const rec = cohesion?.recommended || null;
+  if (rec) moves.push({ id: rec.candidateId, icon: rec.icon, title: rec.label, why: rec.why, cost: rec.cost, helps: rec.helps, risk: rec.risk, buttonLabel: rec.doLabel || 'Do It' });
+  (cohesion?.useful || []).forEach(u => moves.push({ id: u.candidateId, icon: u.icon, title: u.label, why: u.why, cost: u.cost, helps: byId(u.candidateId)?.benefit || null, risk: byId(u.candidateId)?.risk || null, buttonLabel: u.doLabel || 'Do It' }));
+  ranked.filter(c => c.legal && c.execution?.kind !== 'end_turn').forEach(c => {
+    if (!moves.some(m => m.id === c.id)) moves.push({ id: c.id, icon: c.icon, title: c.label, why: c.reasons[0] || c.description, cost: v9CostOf(c), helps: c.benefit, risk: c.risk, buttonLabel: v99PrimaryButtonLabel(c) });
+  });
+  return moves.slice(0, limit);
+}
+
+/** One listed move: what it is, why, what it costs, and a button that does exactly that. */
+export const V111AdviceMoveRow: React.FC<{ move: V111AdviceMove; canAct: boolean; lead?: boolean; onDo: (id: string) => void }> = ({ move, canAct, lead, onDo }) => (
+  <div className={`rounded-xl p-4 space-y-2 border ${lead ? 'bg-gradient-to-r from-slate-800/90 to-sky-950/60 border-sky-500/40' : 'bg-slate-800/80 border-slate-700'}`} data-testid="v111-advice-move" data-move-id={move.id}>
+    {lead && <div className="text-xs font-bold text-sky-300 uppercase tracking-wider">Recommended move</div>}
+    <div className="font-bold text-white text-base">{move.icon} {move.title}</div>
+    <p className="text-xs text-gray-300">{move.why}</p>
+    <p className="text-xs text-gray-400">Cost: {move.cost}{move.helps ? ` · Helps: ${move.helps}` : ''}{move.risk ? ` · Risk: ${move.risk}` : ''}</p>
+    <button type="button" onClick={() => onDo(move.id)} disabled={!canAct} title={canAct ? undefined : 'Not available: it is not your turn (or the Co-Pilot is in control)'} className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white rounded-lg text-xs font-bold transition-colors shadow">{move.buttonLabel}</button>
+  </div>
+);
+
+/** A free move that brings money in for certain: a sale, never borrowing and never a wager. */
+export function v111EarnsForFree(a: ContextualActionCandidate): boolean {
+  if (!a.legal || a.execution?.kind !== 'copilot_candidate' || Number(a.apCost) !== 0) return false;
+  const c = a.execution.candidate as { expectedStateDelta?: { cashDelta?: number }; parameters?: Record<string, unknown> };
+  return Number(c.expectedStateDelta?.cashDelta || 0) > 0 && !/loan|credit|borrow/.test(a.actionType) && !v99IsRolledAction(a.actionType, c.parameters);
+}
+
+/** With no action left, free money comes before "End Turn" (it had 1,000 points, so the advice ended the day with the goods unsold). */
+export function v111FreeMoneyBeforeEndTurn(actionable: ContextualActionCandidate[]): void {
+  const end = actionable.find(a => a.id === 'end_turn');
+  if (!end) return;
+  const free = actionable.filter(a => v111EarnsForFree(a) && a.relevance <= end.relevance).sort((a, b) => a.relevance - b.relevance || (a.id < b.id ? 1 : -1));
+  free.forEach((a, i) => {
+    const to = end.relevance + (i + 1) / (free.length + 1); // between "End Turn" and the Tourist's free retry, in their own order
+    a.scoreBreakdown = [...(a.scoreBreakdown || []), { factor: 'Free money before the day ends', points: to - a.relevance }];
+    a.relevance = to;
+  });
+}
+
+// ---- V11.1: a borrowed turn is given back (repair 4) --------------------------------------------------------------------
+// "Let Co-Pilot take this turn" switched the match to Rescue mode and left it there. The mode the player had is kept with the session and comes back when
+// the session ends, however it ends; a save made meanwhile holds the player's own mode.
+
+export interface V111ControlModeBefore {
+  coPilot: { coPilotEnabled: boolean; authorityMode: CoPilotSettings['authorityMode']; automaticRescueEnabled: boolean };
+  profile: GameSettingsState['smartSettingsProfile'];
+  /** What the start switched to: a part that no longer reads like this was changed meanwhile, and that change stays. */
+  borrowed: { authority: CoPilotSettings['authorityMode']; profileMode: unknown };
+}
+
+export function v111ControlModeBefore(settings: GameSettingsState, borrowed: GameSettingsState): V111ControlModeBefore | null {
+  const before = settings.coPilotSettings || createDefaultCoPilotSettings(), after = borrowed.coPilotSettings || createDefaultCoPilotSettings();
+  if (before.coPilotEnabled && before.authorityMode === after.authorityMode) return null; // already in this mode: nothing to give back
+  return { coPilot: { coPilotEnabled: before.coPilotEnabled, authorityMode: before.authorityMode, automaticRescueEnabled: before.automaticRescueEnabled }, profile: settings.smartSettingsProfile, borrowed: { authority: after.authorityMode, profileMode: borrowed.smartSettingsProfile?.coPilotMode } };
+}
+
+export function v111GiveModeBack(settings: GameSettingsState, before: V111ControlModeBefore | null | undefined): GameSettingsState {
+  if (!before) return settings;
+  const authority = settings.coPilotSettings?.authorityMode === before.borrowed.authority, profile = settings.smartSettingsProfile?.coPilotMode === before.borrowed.profileMode;
+  if (!authority && !profile) return settings;
+  return { ...settings, ...(authority ? { coPilotSettings: { ...settings.coPilotSettings, ...before.coPilot } } : {}), ...(profile ? { smartSettingsProfile: before.profile } : {}) };
+}
+
+/** True while the session still has the player's turn (a paused one is waiting to go on). */
+export function v111SessionHoldsTurn(session: CoPilotTakeoverSession | null | undefined): boolean {
+  return Boolean(session && !['completed', 'terminated', 'interrupted', 'failed', 'disabled'].includes(session.status));
+}
+
+// ---- V11.1 repair 5: contracts, projects, expeditions and relics act for the real player ----
+export type V111WorldButton = 'accept' | 'deliver' | 'fulfil' | 'fund' | 'launch' | 'node' | 'beat' | 'equip';
+export interface V111WorldParams { contractId?: string; projectId?: string; amount?: number; targetId?: string; riskChoice?: ExpeditionRiskChoice; expeditionId?: string; choiceId?: string; relicId?: string; slot?: RelicSlot }
+/** V11.1: the engine action behind each world button and its entry in the action cost table; `help` opens the "why is this blocked" card. */
+export const V111_WORLD_BUTTONS: Readonly<Record<V111WorldButton, { type: string; ap: ActionPointActionId; label: string; help?: string; anyTurnBefore?: boolean }>> = {
+  accept: { type: 'accept_regional_contract', ap: 'contract_accept', label: 'Accepting a contract', help: 'contract_accept' },
+  deliver: { type: 'deliver_contract_objectives', ap: 'contract_objective', label: 'Contract delivery', help: 'contract_deliver' },
+  fulfil: { type: 'fulfill_regional_contract', ap: 'contract_objective', label: 'Contract fulfilment', help: 'contract_fulfil' },
+  fund: { type: 'invest_infrastructure_project', ap: 'infrastructure_project', label: 'Infrastructure funding' },
+  launch: { type: 'startExpedition', ap: 'expedition_begin', label: 'Launching an expedition' },
+  node: { type: 'resolve_expedition_node', ap: 'expedition_advance', label: 'Advancing an expedition', anyTurnBefore: true },
+  beat: { type: 'resolve_expedition_beat_choice', ap: 'expedition_choice', label: 'An expedition decision', anyTurnBefore: true },
+  equip: { type: 'equip_relic', ap: 'expedition_equipment', label: 'Equipping a relic', anyTurnBefore: true }
+};
+/** V11.1: said wherever an older match, which keeps its old rules, leaves the player's cash and goods alone. */
+export const V111_OLD_WORLD_NOTE = 'This match began before version 11.1, where this button does not touch your cash or goods.';
+/** V11.1: the only parts of the match these buttons may change; the rest of the engine's working copy never comes back. */
+const V111_WORLD_SLICES: readonly string[] = ['regionalContracts', 'activeContractsByActor', 'infrastructureProjects', 'regionalDevLevels', 'activeExpeditions', 'expeditionRun', 'relicInventoryByActor', 'equippedRelicsByActor'];
+
+/** V11.1: the match as an expedition rule reads it: with the real player and the known sites, neither of which the live match state holds. */
+export function v111ExpeditionView(gs: any, actor: any): any {
+  const id = String(actor?.id || 'player');
+  return { ...gs, player: actor, actorsById: { ...(gs?.actorsById || {}), [id]: actor }, expeditionTargets: gs?.expeditionTargets || getBuiltinExpeditionTargets() };
+}
+function v111Bag(items: unknown): Record<string, number> {
+  const bag: Record<string, number> = {};
+  (Array.isArray(items) ? items : []).forEach(x => { bag[String(x)] = (bag[String(x)] || 0) + 1; });
+  return bag;
+}
+
+/** V11.1: what a funding press really puts in: never more than the project still needs. */
+export function v111FundAmount(project: any, wanted: number): number {
+  return Math.min(Math.max(0, Math.floor(Number(wanted) || 0)), Math.max(0, Math.ceil(Number(project?.totalCost || 0) - Number(project?.totalInvestedMoney || 0))));
+}
+/** V11.1: the cash the next "Deliver / Progress" press pays in; the button names it, because it can be all the player has. */
+export function v111DeliveryCash(contract: any, actor: any): number {
+  const cash = Math.max(0, Math.floor(Number(actor?.money) || 0));
+  return Math.min(cash, (contract?.objectives || []).reduce((sum: number, o: any) => sum + (o && !o.completed && o.type === 'invest_capital' && (!o.targetRegion || o.targetRegion === actor?.currentRegion) ? Math.max(0, Number(o.targetValue || 0) - Number(o.currentProgress || 0)) : 0), 0));
+}
+/** V11.1: the cash a world button takes, so the fee for an extra action is never charged when the thing itself cannot be paid. */
+export function v111WorldPrice(button: V111WorldButton, p: V111WorldParams, gs: any, actor: any): number {
+  if (button === 'fund') return v111FundAmount(gs?.infrastructureProjects?.[String(p.projectId)], Number(p.amount));
+  const target = button === 'launch' ? v111ExpeditionView(gs, actor).expeditionTargets[String(p.targetId)] : null;
+  return target ? calculateExpeditionPrepCost(target) : 0;
+}
+
+/** V11.1: why this button cannot act for this player now (null = it can); asked before anything is charged, so a refusal is free. */
+export function v111WorldBlocker(button: V111WorldButton, p: V111WorldParams, gs: any, actor: any, settings: any): string | null {
+  const id = String(actor?.id || 'player'); const cash = Math.floor(Number(actor?.money) || 0);
+  if (button === 'accept' || button === 'deliver' || button === 'fulfil') {
+    const c = listRegionalContracts(gs).find((x: any) => x.id === p.contractId);
+    if (!c) return 'That contract is no longer offered.';
+    const title = c.title || c.id;
+    if (button === 'accept') return c.status !== 'available' ? `${title} is no longer open.` : v101WorldEntryGate(gs, settings, 'ask_accept_contract').reason || contractAcceptBlocker(c, actor, gs, settings);
+    if (c.status !== 'active' || c.assignedActorId !== id) return `${title} is not one of your running contracts.`;
+    if (button === 'fulfil') return contractObjectivesDone(c) ? null : 'Contract objectives are not complete yet.';
+    const probe = deliverContractObjectives(JSON.parse(JSON.stringify(c)), JSON.parse(JSON.stringify(actor)), gs);
+    const stay = (c.objectives || []).find((o: any) => o && !o.completed && o.type === 'maintain_presence');
+    return probe.changed ? null : probe.notes[0] || (stay ? `${title}: a day counts when you end it in ${stay.targetRegion} (${Number(stay.currentProgress || 0)} of ${stay.targetValue} so far).` : 'Nothing to deliver yet.');
+  }
+  if (button === 'fund') {
+    const gate = v101WorldEntryGate(gs, settings, 'faction_fund'); if (!gate.allowed) return gate.reason;
+    const q = gs?.infrastructureProjects?.[String(p.projectId)];
+    if (!q) return 'That project is not part of this match.';
+    if (q.status === 'locked') return `${q.title || q.id} is closed: ${q.lockedReason || 'not yet open for investment'}.`;
+    const price = v111WorldPrice(button, p, gs, actor);
+    if (q.status === 'active' || q.status === 'completed' || price <= 0) return `${q.title || q.id} needs no more money.`;
+    return cash < price ? `This takes ${fmtMoney(price)} and you have ${fmtMoney(cash)}. Nothing was spent.` : null;
+  }
+  if (button === 'launch') {
+    const target = v111ExpeditionView(gs, actor).expeditionTargets[String(p.targetId)];
+    if (!target) return 'That expedition site is not known in this match.';
+    const price = v111WorldPrice(button, p, gs, actor), here = String(actor?.currentRegion || '');
+    if (Object.values(gs?.activeExpeditions || {}).some((e: any) => e && e.actorId === id && e.expeditionTargetId === target.id && ['preparing', 'in_transit', 'exploring', 'fork_pending'].includes(e.status))) return `Your team is still out at ${target.name}.`;
+    if (target.externalTerritoryId && here !== target.externalTerritoryId && (here === 'SYD' || EXTERNAL_TERRITORIES[here])) return `An expedition to ${target.name} cannot leave from ${here}. Return to the mainland first.`;
+    return cash < price ? `The expedition to ${target.name} costs ${fmtMoney(price)} and you have ${fmtMoney(cash)}. Nothing was spent.` : null;
+  }
+  if (button === 'equip') return (gs?.relicInventoryByActor?.[id] || []).some((r: any) => r?.id === p.relicId) ? null : 'That relic is not in your collection.';
+  const e = gs?.activeExpeditions?.[String(p.expeditionId)];
+  if (!e) return 'That expedition is not part of this match.';
+  if (e.actorId && String(e.actorId) !== id) return 'That is not your expedition.';
+  if (button === 'node') return e.status === 'fork_pending' ? `The team waits for your decision: ${e.pendingBeat?.title || 'choose one of the options'}.` : ['preparing', 'in_transit', 'exploring'].includes(e.status) ? null : `This expedition is over (${e.status}).`;
+  const choice = (e.pendingBeat?.choices || []).find((x: any) => x.id === p.choiceId);
+  if (!choice) return 'There is nothing to decide on this expedition right now.';
+  const needs = checkExpeditionBeatChoiceRequirements(v111ExpeditionView(gs, actor), id, String(p.expeditionId), choice);
+  return needs.satisfied ? null : needs.unmetReasons[0] || 'This option is not open to you.';
+}
+
+/** V11.1: the message after a world button, read off what changed for this player and in the match, never off what was asked for. */
+export function v111WorldText(button: V111WorldButton, p: V111WorldParams, was: any, now: any, actor: any, after: any, settings: any): string {
+  const id = String(actor?.id || 'player'), cash = Math.round(Number(after?.money || 0) - Number(actor?.money || 0)), untouched = after === actor;
+  const num = (n: unknown) => (Number(n) || 0).toLocaleString('en-AU');
+  if (button === 'accept' || button === 'deliver' || button === 'fulfil') {
+    const c0 = was?.regionalContracts?.[String(p.contractId)] || {}, c = now?.regionalContracts?.[String(p.contractId)] || {}; const title = c.title || p.contractId;
+    if (button === 'accept') return `Contract accepted: ${title}. ${(c.objectives || []).map((o: any) => o.description).filter(Boolean).join('; ')}${c.turnsRemaining ? `, by the end of day ${Number(now.day || 1) + Number(c.turnsRemaining) - 1}` : ''}.`;
+    const had = v111Bag(actor?.inventory), has = v111Bag(after?.inventory);
+    const goods = Object.keys(had).filter(k => had[k] > (has[k] || 0)).map(k => `${had[k] - (has[k] || 0)} ${k}`).join(', ');
+    const paid = untouched ? 0 : (c.objectives || []).reduce((sum: number, o: any, i: number) => sum + (o.type === 'invest_capital' ? Number(o.currentProgress || 0) - Number(c0.objectives?.[i]?.currentProgress || 0) : 0), 0);
+    const gave = [goods && `Delivered ${goods}`, paid > 0 && `Paid in ${fmtMoney(paid)}`].filter(Boolean).join('. ');
+    const boost = Number(c.rewards?.regionalStandingBoost || 0);
+    if (c.status === 'completed') return `${gave ? `${gave}. ` : ''}Contract complete: ${title}. ${cash + paid > 0 ? `You were paid ${fmtMoney(cash + paid)}.` : 'Nothing was paid to you.'}${!untouched && boost > 0 && settings?.regionalStandingEnabled ? ` Standing in ${c.issuingRegionId} +${boost}.` : ''}`;
+    return `${gave || 'Nothing was taken from you'}. ${title}: ${(c.objectives || []).map((o: any) => `${num(Math.min(Number(o.targetValue || 0), Number(o.currentProgress || 0)))} of ${num(o.targetValue)}`).join(', ')} done.`;
+  }
+  if (button === 'fund') {
+    const q0 = was?.infrastructureProjects?.[String(p.projectId)] || {}, q = now?.infrastructureProjects?.[String(p.projectId)] || {}; const title = q.title || p.projectId;
+    return `${cash < 0 ? `You invested ${fmtMoney(-cash)} in ${title}` : `${fmtMoney(Number(q.totalInvestedMoney || 0) - Number(q0.totalInvestedMoney || 0))} was recorded for ${title}, nothing was taken from your cash`}: ${fmtMoney(q.totalInvestedMoney)} of ${fmtMoney(q.totalCost)}.${q.status === 'active' ? ' It is fully funded and running.' : ''}`;
+  }
+  const sites = now?.expeditionTargets || getBuiltinExpeditionTargets();
+  if (button === 'launch') return `Your expedition to ${sites[String(p.targetId)]?.name || p.targetId} has left. ${cash < 0 ? `It cost ${fmtMoney(-cash)}.` : 'It cost you nothing.'}`;
+  if (button === 'equip') return `${now?.equippedRelicsByActor?.[id]?.[String(p.slot)]?.name || 'The relic'} is now in your ${p.slot} slot.`;
+  const e0 = was?.activeExpeditions?.[String(p.expeditionId)] || {}, e = now?.activeExpeditions?.[String(p.expeditionId)] || {}; const name = sites[e.expeditionTargetId]?.name || e.expeditionTargetId;
+  const relics = (e.collectedRelics || []).slice((e0.collectedRelics || []).length).map((r: any) => r?.name).filter(Boolean).join(', ');
+  const money = `${cash > 0 ? ` You were paid ${fmtMoney(cash)}.` : cash < 0 ? ` It cost you ${fmtMoney(-cash)}.` : e.status === 'completed' ? ' Nothing was paid to you.' : ''}${relics ? ` Found: ${relics}.` : ''}`;
+  if (button === 'beat') { const picked = (e0.pendingBeat?.choices || []).find((x: any) => x.id === p.choiceId); return `${picked?.title || 'Decision made'}. ${e.logEntries?.[e.logEntries.length - 1]?.description || ''}${e.status === 'aborted' ? ' The team turned back.' : ''}${money}`.replace(/\s+/g, ' ').trim(); }
+  if (e.status === 'fork_pending') return `${name}: the team waits for your decision: ${e.pendingBeat?.title || 'choose one of the options'}.${money}`;
+  if (e.status === 'completed') return `The expedition to ${name} is home.${money}`;
+  const lost = cash <= 0 && Number(e.collectedMoney) > 0 ? ` The ${fmtMoney(e.collectedMoney)} it had found is lost.` : '';
+  if (e.status === 'failed') return `The expedition to ${name} failed.${lost || ' It brings nothing back.'}${money}`;
+  if (e.status === 'aborted') return `The expedition to ${name} turned back: its supplies ran out.${lost}${money}`;
+  return `The expedition to ${name} goes on: ${fmtMoney(e.collectedMoney)} found so far, paid out when it comes home.${money}`;
+}
+
+export interface V111WorldOutcome { ok: boolean; text: string; world: Record<string, unknown>; player: Record<string, unknown> | null; xp: number }
+/** V11.1: runs one world button through the engine for the real player and hands back only what changed. An older match keeps the bare state it always ran on. */
+export function v111RunWorldButton(button: V111WorldButton, p: V111WorldParams, gs: any, actor: any, rival: any, settings: any, apCost: number): V111WorldOutcome {
+  const def = V111_WORLD_BUTTONS[button], id = String(actor?.id || 'player'), teamId = actor?.teamId || 'team_player';
+  const real = isV111Match(gs) || (button === 'launch' && isCanonicalActionRoutingV97(settings));
+  const why = v111WorldBlocker(button, p, gs, actor, settings);
+  const refused = (text: string): V111WorldOutcome => ({ ok: false, text, world: {}, player: null, xp: 0 });
+  if (real && why) return refused(why);
+  // A beaten team retreats to where its owner stands; without an origin the engine would move the player to New South Wales.
+  const acting = real && (button === 'node' || button === 'beat') ? { ...actor, committedOriginRegion: actor?.committedOriginRegion || actor?.currentRegion } : actor;
+  const input: any = real ? { gameState: gs, player: acting, aiPlayer: rival, actorsById: { ...(gs?.actorsById || {}), [id]: acting, player: acting, ...(rival ? { ai: rival } : {}) }, gameSettings: settings }
+    : button === 'accept' ? { ...gs, gameSettings: settings } : gs;
+  const type = button === 'launch' && !real ? 'start_expedition' : def.type;
+  const amount = button === 'fund' ? (real ? v111WorldPrice(button, p, gs, actor) : p.amount) : undefined;
+  const was: any = canonicalStateFromLiveRuntime(input);
+  const res = reduceGameAction(input, { type, actorId: id, teamId, ...(p.contractId ? { item: p.contractId } : {}), ...(amount !== undefined ? { investmentAmount: amount } : {}), parameters: { ...p, ...(amount !== undefined ? { amount } : {}) } } as GameAction, { active: true, operation: type, actorId: id, teamId } as ActionExecutionContext);
+  if (!res?.success || !res.nextState) return refused(real ? 'Nothing happened: this is not possible right now.' : `${why || 'Nothing happened.'} ${V111_OLD_WORLD_NOTE}`);
+  const now: any = res.nextState;
+  if (!real) return { ok: true, text: `${v111WorldText(button, p, was, now, actor, actor, settings)}${button === 'equip' ? '' : ` ${V111_OLD_WORLD_NOTE}`}`, world: now, player: null, xp: 0 };
+  const world: Record<string, unknown> = {};
+  V111_WORLD_SLICES.forEach(k => { if (JSON.stringify(now[k]) !== JSON.stringify(was[k])) world[k] = now[k]; });
+  // The engine's working copy carries no standing, so what it shows there is the change alone; a contract's standing reward is added here.
+  let standing = gs?.standingPerActor;
+  Object.entries((now.standingPerActor || {}) as Record<string, Record<string, number>>).forEach(([who, map]) => Object.entries(map || {}).forEach(([region, d]) => { standing = modifyActorRegionalStanding(standing || {}, who, region, Number(d) - Number(was.standingPerActor?.[who]?.[region] || 0)); }));
+  const c0 = was.regionalContracts?.[String(p.contractId)], c1 = now.regionalContracts?.[String(p.contractId)];
+  if (c1?.status === 'completed' && c0?.status !== 'completed' && !now.standingPerActor && Number(c1.rewards?.regionalStandingBoost) > 0) standing = modifyActorRegionalStanding(standing || {}, id, c1.issuingRegionId, Number(c1.rewards.regionalStandingBoost));
+  if (standing !== gs?.standingPerActor) world.standingPerActor = standing;
+  const after = now.actorsById?.[id] || now.player;
+  const player = v99ProjectExecutorActor(acting, after);
+  const xp = Math.max(0, Number(after?.xp || 0) - Number(actor?.xp || 0));
+  // Actions are charged by the cost table, not by the engine's floor of one for a type it does not list; experience goes through the player's own level-up rule.
+  delete player.xp; delete player.actionsUsedThisTurn; delete player.actionPoints;
+  if (apCost > 0) { player.actionsUsedThisTurn = (Number(actor?.actionsUsedThisTurn) || 0) + apCost; if (typeof actor?.actionPoints === 'number') player.actionPoints = Math.max(0, actor.actionPoints - apCost); }
+  return { ok: true, text: v111WorldText(button, p, was, now, actor, after, settings), world, player, xp };
+}
+
+
+// ---- V11.1 repair 8: what the price of a decision brings back ----
+/** V11.1: per dollar paid, `back` comes back for certain and `perWin` for each challenge won in that region in the days after. Careful options are the safe ones, growth options need you to play there; each breaks even at about two wins (measured over 960 simulated matches). */
+export const V111_DILEMMA_RETURNS: ReadonlyArray<{ back: number; perWin: number; options: readonly string[] }> = [
+  { back: 0.9, perWin: 0.08, options: ['qld_export_capacity_crunch.partnership', 'net_extend_or_reinforce.reinforce', 'wa_diversify.diversify', 'vic_automation_employment.retrain', 'sa_energy_vs_water.water', 'drought_allocation.infrastructure', 'mining_vs_environment.mediate', 'cap_workforce_transition.transition', 'cap_compute_energy_demand.grid', 'cap_renewable_curtailment.store', 'tas_conservation_growth.eco_tourism', 'act_research_priorities.energy'] },
+  { back: 0.75, perWin: 0.13, options: ['ind_input_crunch.alternative', 'wa_diversify.hedge', 'vic_tech_power.grid_first', 'sa_energy_vs_water.split', 'nt_frontier_investment.logistics', 'green_transition_follow_up.follow'] },
+  { back: 0.6, perWin: 0.19, options: ['qld_export_capacity_crunch.automated', 'net_extend_or_reinforce.extend', 'ind_input_crunch.main_corridor', 'vic_automation_employment.automate', 'sa_energy_vs_water.renewables', 'nt_frontier_investment.commit', 'post_crisis_rebuild.fast', 'boom_overheat.capacity'] }
+];
+/** V11.1: the two options that promise cheaper access also halve the fare into their region for the same days. */
+export const V111_HALF_FARE_OPTIONS: readonly string[] = ['wa_diversify.hedge', 'nt_frontier_investment.logistics'];
+export const V111_DEAL_DAYS = 8, V111_DEAL_WINS = 5;
+/** V11.1: kept with the decision in the match (and so in its save); `paid` is written the moment it is paid, once. */
+export interface V111Deal { payDay: number; back: number; perWin: number; maxWins: number; winsBefore: number; paid?: number }
+
+const v111RegionName = (code: string): string => REGIONS[code]?.name || code || 'Australia';
+const v111WinsIn = (gs: any, region: string, actorId: string): number => (Array.isArray(gs?.challengeCompletions) ? gs.challengeCompletions : []).filter((e: any) => e && String(e.playerId) === actorId && e.region === region).length;
+const v111DealWins = (deal: V111Deal, region: string, gs: any, actorId: string): number => Math.max(0, Math.min(Number(deal.maxWins) || 0, v111WinsIn(gs, region, actorId) - (Number(deal.winsBefore) || 0)));
+export const v111ChoiceCost = (c: DilemmaChoiceDef): number => c.effects.reduce((sum, e) => sum + (e.k === 'cash' ? Math.max(0, -e.amount) : 0), 0);
+
+/** V11.1: what this paid option brings back, or null when nothing does: an older match, or no day left on which it could be paid. */
+export function v111DilemmaDeal(gs: any, settings: any, d: ActiveDilemma, c: DilemmaChoiceDef, actorId: string): V111Deal | null {
+  const cost = v111ChoiceCost(c); const day = Number(gs?.day || 1);
+  const payDay = Math.min(day + V111_DEAL_DAYS, matchLengthInDays(Number(settings?.totalDays || 0)));
+  const terms = V111_DILEMMA_RETURNS.find(t => t.options.includes(`${d.templateId}.${c.id}`));
+  if (!isV111Match(gs) || !terms || cost <= 0 || payDay <= day) return null;
+  const tens = (x: number) => Math.round(x / 10) * 10;
+  return { payDay, back: tens(cost * terms.back), perWin: tens(cost * terms.perWin), maxWins: V111_DEAL_WINS, winsBefore: v111WinsIn(gs, d.regionId, actorId) };
+}
+/** V11.1: the cheaper fares of a logistics option, as an ordinary regional event that runs out on the pay day. */
+export function v111HalfFares(d: ActiveDilemma, c: DilemmaChoiceDef, deal: V111Deal | null, day: number): any[] {
+  if (!deal || !V111_HALF_FARE_OPTIONS.includes(`${d.templateId}.${c.id}`)) return [];
+  return [{ id: `v111_${d.id}`, name: c.label, region: d.regionId, duration: deal.payDay - day, remainingDays: deal.payDay - day, effect: { travelCost: 0.5 }, description: `Trips to ${v111RegionName(d.regionId)} cost half, by your decision.` }];
+}
+
+/** V11.1: what choosing this option does in this match, in full. Side systems (standing, stability, contracts, projects) are named only where they are switched on; elsewhere the choice does not reach them. */
+export function v111ChoiceLines(gs: any, settings: any, d: ActiveDilemma, c: DilemmaChoiceDef, actorId: string): string[] {
+  const where = v111RegionName(d.regionId); const cost = v111ChoiceCost(c); const deal = v111DilemmaDeal(gs, settings, d, c, actorId);
+  const signed = (n: number) => `${n < 0 ? '−' : '+'}${Math.abs(n)}`; const lines: string[] = [];
+  if (deal) lines.push(`Pays back ${fmtMoney(deal.back)} on day ${deal.payDay}, plus ${fmtMoney(deal.perWin)} for each challenge you win in ${where} before then (up to ${deal.maxWins}).`);
+  if (v111HalfFares(d, c, deal, 0).length) lines.push(`Trips to ${where} cost ${settings?.challengeApproachesEnabled === true ? 'about ' : ''}half until then, for your rival too.`);
+  if (cost > 0 && !deal) lines.push(`This is a gift: it costs ${fmtMoney(cost)}, and no cash, goods, cheaper trips or better odds come back.`);
+  c.effects.forEach(e => {
+    if (e.k === 'standing' && settings?.regionalStandingEnabled) lines.push(`Your standing in ${where}: ${signed(e.delta)}.`);
+    else if (e.k === 'stability' && settings?.publicStabilityEnabled) lines.push(`Stability in ${where}: ${signed(e.delta)} a day for ${e.turns} days.`);
+    else if (e.k === 'offer_contract' && settings?.regionalContractsEnabled && CONTRACT_TEMPLATE_BY_ID[e.templateId]) lines.push(`Brings you a contract offer: ${CONTRACT_TEMPLATE_BY_ID[e.templateId].title}.`);
+    else if (e.k === 'lock_project' && settings?.stateInfrastructureEnabled && gs?.infrastructureProjects?.[e.projectId]?.status === 'unlocked') lines.push(`Rules out a project: ${gs.infrastructureProjects[e.projectId].title}.`);
+  });
+  return lines.length ? lines : ['Your cash, goods, trips and odds stay as they are.'];
+}
+
+/** V11.1: how an earlier paid decision stands ('' when nothing is owed or was paid). */
+export function v111DecisionNote(r: MatchContentState['resolved'][number], gs: any, actorId: string): string {
+  if (!r.deal) return '';
+  if (r.deal.paid !== undefined) return ` (paid you ${fmtMoney(r.deal.paid)} on day ${r.deal.payDay})`;
+  const wins = v111DealWins(r.deal, r.regionId, gs, actorId);
+  return ` (pays you ${fmtMoney(r.deal.back)} on day ${r.deal.payDay}, plus ${fmtMoney(wins * r.deal.perWin)} for ${wins} of ${r.deal.maxWins} challenges won in ${v111RegionName(r.regionId)} so far)`;
+}
+/** V11.1: the decisions that pay out today or should have by now, with the message that says how the sum came about. */
+export function v111DueDeals(gs: any, actorId: string): Array<{ id: string; pay: number; text: string }> {
+  const day = Number(gs?.day || 1);
+  return (Array.isArray(gs?.contentState?.resolved) ? gs.contentState.resolved as MatchContentState['resolved'] : []).flatMap(r => {
+    if (!r?.deal || r.deal.paid !== undefined || !(Number(r.deal.payDay) <= day)) return [];
+    const wins = v111DealWins(r.deal, r.regionId, gs, actorId); const back = Math.max(0, Number(r.deal.back) || 0); const extra = wins * Math.max(0, Number(r.deal.perWin) || 0);
+    const label = DILEMMA_TEMPLATE_BY_ID[r.templateId]?.choices.find(c => c.id === r.choiceId)?.label || 'Your decision';
+    return [{ id: String(r.id), pay: back + extra, text: wins ? `${label} paid you ${fmtMoney(back + extra)}: ${fmtMoney(back)} as agreed and ${fmtMoney(extra)} for ${wins} challenge${wins === 1 ? '' : 's'} won in ${v111RegionName(r.regionId)}.` : `${label} paid you ${fmtMoney(back)} as agreed. You won no challenge in ${v111RegionName(r.regionId)}, so nothing was added.` }];
+  });
+}
+/** V11.1: the match's content with these decisions marked as paid. */
+export function v111MarkPaid(contentState: any, due: Array<{ id: string; pay: number }>): any {
+  if (!contentState || !Array.isArray(contentState.resolved)) return contentState;
+  return { ...contentState, resolved: contentState.resolved.map((r: any) => { const x = due.find(y => y.id === r?.id); return x && r.deal && r.deal.paid === undefined ? { ...r, deal: { ...r.deal, paid: x.pay } } : r; }) };
+}
+
+/** True for a crisis that is happening now. Every match carries the four preset chains as "inactive", and the chains of a switched-off system stand still; neither is an emergency. */
+export function v111CrisisIsLive(chain: any, settings?: { dynamicCrisisChainsEnabled?: boolean } | null): boolean {
+  return Boolean(chain) && (!settings || Boolean(settings.dynamicCrisisChainsEnabled)) && ['active', 'triggered', 'escalated'].includes(String(chain.status || 'active').toLowerCase());
+}
+
+/** Where a crisis is: its chain names the regions in `affectedRegions` (the panels wrote "QLD" for every crisis). */
+export function v111CrisisRegions(chain: any, valid: ReadonlySet<string>): string[] {
+  const named: string[] = Array.isArray(chain?.affectedRegions) ? chain.affectedRegions.map(String) : [];
+  const regions = named.includes('ALL') ? [...valid] : named.filter(r => valid.has(r));
+  return regions.length ? regions : chain?.targetRegion && valid.has(String(chain.targetRegion)) ? [String(chain.targetRegion)] : ['QLD'];
+}
+
+/** Living Regions on the household scale. Every region opens at economy 36, development 12 and infrastructure 15; read raw, an untouched and quiet country was "stressed" with "scarce" jobs. Its opening level counts as ordinary here; 0 stays 0 and 100 stays 100. */
+export function v111RegionsForHouseholds(living: any): any {
+  if (!living?.regions) return living || null;
+  const scale = (score: unknown, opening: number, ordinary: number): number | undefined => (typeof score !== 'number' || !Number.isFinite(score) ? undefined
+    : score <= opening ? ordinary * Math.max(0, score) / opening : ordinary + (100 - ordinary) * (Math.min(100, score) - opening) / (100 - opening));
+  return { ...living, regions: Object.fromEntries(Object.entries<any>(living.regions).map(([code, r]) => {
+    const score = scale(r?.economy?.score, 36, 56);
+    const band = score === undefined ? r?.economy?.band : score < 33 ? 'depressed' : score < 48 ? 'weak' : score < 64 ? 'moderate' : score < 79 ? 'strong' : 'booming';
+    return [code, { ...r, economy: { ...r?.economy, score, band }, development: { ...r?.development, score: scale(r?.development?.score, 12, 54) }, infrastructure: { ...r?.infrastructure, quality: scale(r?.infrastructure?.quality, 15, 58) } }];
+  })) };
+}
+
+/** Where this match's rivals stake money: `regionId` null = in the region they stand in, a code = only in the region of an open Rival Race; null as a whole = nowhere. `keeps` = the cash they hold back. */
+export type V111RivalStakes = { regionId: string | null; keeps: number } | null;
+/** What a region the player holds risks. next_turn: a rival stands there and can pay. later: it has to travel or earn first (`short` = what it lacks of the price). unknown: hidden by fog of war. none: rivals do not go after it in this match. */
+export interface V111RegionRisk { code: string; when: 'next_turn' | 'later' | 'unknown' | 'none'; cost: number; short: number; rival: { id: string; name: string; money: number | null; location: string | null } | null }
+
+/** The rivals' own public rule. The solo rival has no stake on its menu unless the goal is regions (refineRivalCandidates) or a race is about one (rivalRaceRefine). Team rivals took 0 of 223 regions they stood in and could pay for on other goals, 90 of 99 on a regions goal. */
+export function v111RivalStakes(gameState: any, settings: any): V111RivalStakes {
+  const mode = gameState?.selectedMode, team = isTeamModeSelection(mode);
+  if (!isCompetitiveModeSelection(mode) || settings?.negotiationMode === true) return null;
+  if (mode !== 'grand_tour' && rivalGoalKind(settings?.winCondition) === 'regions' && (team || rivalDisciplineActive(gameState))) return { regionId: null, keeps: team ? 0 : AI_SAFETY_BUFFER };
+  const race = v100RivalRaceChooserContext(gameState, null, settings)?.race;
+  return race?.kind === 'stake_region' && race.regionId ? { regionId: race.regionId, keeps: AI_SAFETY_BUFFER } : null;
+}
+
+/** The one answer to "could this region change hands on the rivals' next turn", from what the player may know (null money or location = hidden). In 480 live states a rival that stood there and could keep its $600 took 101 of 102, one that could pay but not keep it 6 of 15, one that had to travel first 21 of 748. */
+export function v111RegionRisk(code: string, cost: number, rivals: ReadonlyArray<{ id: string; name: string; money: number | null; location: string | null }>, stakes: V111RivalStakes): V111RegionRisk {
+  const out = (when: V111RegionRisk['when'], rival: V111RegionRisk['rival'], short = 0): V111RegionRisk => ({ code, when, cost, short, rival });
+  if (!stakes || (stakes.regionId !== null && stakes.regionId !== code) || !rivals.length) return out('none', null);
+  const need = cost + stakes.keeps, known = rivals.filter(r => r.money !== null && r.location !== null).sort((a, b) => Number(b.money) - Number(a.money));
+  const here = known.find(r => r.location === code);
+  if (here && Number(here.money) >= need) return out('next_turn', here);
+  if (known.length < rivals.length) return out('unknown', rivals.find(r => !known.includes(r)) || null);
+  const nearest = here || known[0];
+  return out('later', nearest, Math.max(0, cost - Number(nearest.money)));
+}
+/** The same for a region of the adviser's world. `rivalStakes: 'cash'` is the rule before 11.1 (any rival with the money, wherever it is): only for what advice steers in a match that began before 11.1. */
+export function v111WorldRegionRisk(world: GIWorld, code: string): V111RegionRisk {
+  const r = world.regions[code], cashOnly = world.rivalStakes === 'cash';
+  const goal = world.win?.id === 'regions' && !world.negotiationMode ? { regionId: null, keeps: world.isTeamMode ? 0 : AI_SAFETY_BUFFER } : null;
+  const stakes = world.rivalStakes === 'cash' ? { regionId: null, keeps: 0 } : world.rivalStakes === undefined ? goal : world.rivalStakes;
+  const rivals = world.actors.filter(a => a.relation === 'rival').map(a => ({ id: a.id, name: a.name, money: a.visible ? a.money : null, location: a.visible ? (cashOnly ? code : a.location) : null }));
+  return v111RegionRisk(code, r?.rivalCostToControl ?? 0, rivals, r?.controlledByPlayer && r.rivalCostToControl !== null ? stakes : null);
+}
+/** A rival that stands there and has the price, but not yet its reserve on top: it took 6 of 15 such regions. */
+export const v111SoonAtRisk = (r: V111RegionRisk): boolean => r.when === 'later' && r.rival?.location === r.code && !r.short;
+/** The most urgent first, then the cheapest to take. */
+export function v111ByUrgency(a: V111RegionRisk, b: V111RegionRisk): number {
+  const rank = (r: V111RegionRisk) => ({ next_turn: 0, unknown: 1, later: r.rival?.location === r.code ? 2 : 3, none: 4 }[r.when]);
+  return rank(a) - rank(b) || a.cost - b.cost || a.code.localeCompare(b.code);
+}
+/** Every region the player holds, the most urgent first. */
+export function v111WorldRegionRisks(world: GIWorld): V111RegionRisk[] {
+  return Object.values(world.regions).filter(r => r.controlledByPlayer).map(r => v111WorldRegionRisk(world, r.code)).sort(v111ByUrgency);
+}
+/** The same for what Team Intelligence shows (its planner only asks whether an opponent has the cash, and is left alone: it plays the teammates). */
+export function v111TeamRegionRisks(inputs: TeamOSInputs): V111RegionRisk[] {
+  const stakes = inputs.rivalStakes !== undefined ? inputs.rivalStakes : inputs.win?.metric === 'regions' ? { regionId: null, keeps: 0 } : null;
+  const rivals = inputs.opponents.map(o => ({ id: o.id, name: o.name, money: o.visible ? o.money : null, location: o.visible ? o.location : null }));
+  return inputs.regions.filter(r => r.controlledByTeam && r.opponentCostToTake !== null).map(r => v111RegionRisk(r.code, r.opponentCostToTake as number, rivals, stakes)).filter(r => r.when !== 'none').sort(v111ByUrgency);
+}
+/** The sentence every adviser uses for it (no full stop). */
+export function v111RegionRiskText(risk: V111RegionRisk, name: string): string {
+  const who = risk.rival?.name || 'your rival', price = fmtMoney(risk.cost), cash = Number(risk.rival?.money), at = risk.rival?.location || '';
+  if (risk.when === 'next_turn') return `${name} could change hands on ${who}'s next turn: ${who} is there with ${fmtMoney(cash)} and needs ${price} to take it`;
+  if (risk.when === 'unknown') return `It is unknown whether ${name} could change hands next turn: ${who}'s cash and position are hidden, and taking it costs ${price}`;
+  if (risk.when === 'none') return `${name} is not at risk: rivals do not go after it in this match`;
+  if (at === risk.code) return risk.short ? `${name} cannot be taken yet: ${who} is there with ${fmtMoney(cash)}, and taking it costs ${price}`
+    : `${name} could change hands soon: ${who} is there with ${fmtMoney(cash)}, enough for the ${price} it costs, but it keeps ${fmtMoney(AI_SAFETY_BUFFER)} back and has to earn first`;
+  return `${name} is unlikely to change hands next turn: ${who} is in ${REGIONS[at]?.name || at}, so it has to travel first${risk.short ? `, and it cannot pay the ${price} yet` : ` (it has the ${price} this takes)`}`;
+}
+/** The amounts in that sentence, for the answer checker. */
+export const v111RegionRiskNumbers = (risk: V111RegionRisk): number[] => [risk.cost, Number(risk.rival?.money) || 0, AI_SAFETY_BUFFER];
+
+/** The words of a strategy sentence with each way of saying "leave it out" turned into one verb: "stay out of", "steer clear of", "leave X alone", "give X a miss" become "avoid"; "let go of", "give up on" become "drop"; the rest of the phrase becomes "". Read word by word, "stay" and "keep" in them meant "hold on to it". */
+export function v111AvoidWords(toks: ReadonlyArray<GIToken>): string[] {
+  const out = toks.map(t => t.t), inName = (j: number) => toks[j]?.entity?.kind === 'region' || /^(and|or|the)$/.test(toks[j]?.t || '');
+  const fold = (at: number, phrase: string, verb: string) => phrase.trim().split(' ').forEach((_w, k) => { out[at + k] = k ? '' : verb; });
+  toks.forEach((_, i) => {
+    const rest = `${out.slice(i).join(' ')} `;
+    const avoid = /^(?:(?:stay|staying|stays|keep|keeping|steer|steering|get|getting) (?:well |right |far )?(?:out of|away from|clear of|off)|hands off|(?:rule|ruling) out|do nothing (?:in|about|with|for)) /.exec(rest);
+    const drop = /^(?:(?:never|do not) mind|(?:give|giving) up(?: on)?|let go of|letting go of|(?:leave|leaving) out|pass on|stop caring about) /.exec(rest);
+    if (avoid || drop) { fold(i, (avoid || drop)![0], avoid ? 'avoid' : 'drop'); return; }
+    if (!/^(leave|leaving|keep|keeping|give|giving)$/.test(out[i]) || !inName(i + 1)) return;
+    let end = i + 1;
+    while (inName(end)) end += 1;
+    const after = (/^give?/.test(out[i]) ? /^(?:up|a (?:miss|pass|wide berth)) / : /^(?:alone|out|aside|be|for now|for the moment) /).exec(`${out.slice(end).join(' ')} `);
+    if (!after && !(end === toks.length && /^leav/.test(out[i]))) return; // "leave X alone", "keep X out of it", "give X a miss", "leave X"
+    out[i] = 'avoid';
+    if (after) fold(end, after[0], '');
+  });
+  return out;
+}
+/** A place ruled out without such a verb: "not X", "no X", "without touching X", "I don't want X", "stop chasing X", "X is off limits", "X must be avoided", "X can wait". `lead` = the clause up to the place, `tail` = after it, `listTail` = after the whole list it stands in. */
+export function v111RuledOut(lead: string, tail: string, listTail: string): boolean {
+  const small = '(?:the|to|in|into|for|at|on|near|any|about|with|after|want|wanting|need|care|caring|bother|bothering|interest|interested|travel|travelling|traveling|visit|visiting|enter|entering|touch|touching|invest|investing|spend|spending|waste|wasting|deposit|put|money|cash|time|anything|foot|set|setting|even|ever)';
+  if (new RegExp(` (?:not|no|never|without|except|excluding|neither|nor)(?: ${small})* $`).test(lead) && !/ (?:am|is|are|was|were) not (?:in|at) $/.test(lead)) return true;
+  const stopped = / (?:stop|quit|cease|no more|done with|enough of) (?:(\w+ing) )?(?:(?:the|to|in|at|on|about|with|for|after) )*$/.exec(lead);
+  if (stopped && !/ (?:not|never) (?:stop|quit|cease) /.test(lead) && !GI_STRAT_LOSS.test(stopped[1] || '') && !GI_STRAT_DROP.test(stopped[1] || '')) return true;
+  const be = '(?:(?:is|are|must|should|has|have|can|will|to|be|gets?|stays?|now|best|better) )*';
+  const over = new RegExp(`^ ${be}(?:avoided|dropped|skipped|ignored|abandoned|forgotten|excluded|sacrificed|off limits|off the table|not (?:worth it|important|an option|a (?:target|priority|goal))) |^ (?:is|are|stays?) out |^ (?:can|could|will|must|should|has to|have to) wait |^ (?:to )?(?:avoid|skip|ignore|drop|no|nope|never) $`);
+  return over.test(tail) || over.test(listTail);
+}
+/** A strategy that only holds regions has no finish line: with every region safe it goes on, and what it leaves alone stays left alone. */
+export const v111OnlyHolding = (goals: ReadonlyArray<Pick<GI3StrategyGoal, 'status'>>): boolean => goals.length > 0 && goals.every(g => g.status === 'maintained');
+/** "a, b and c". */
+export const v111AndList = (items: string[]): string => items.join(', ').replace(/, ([^,]*)$/, ' and $1');
+/** Region codes as names: "Tasmania and Victoria". */
+export const v111NameList = (codes: string[]): string => v111AndList(codes.map(c => getGILocationName(c) || c));
+
+// ---- V11.1: what Guardian is told ----
+/** Guardian may not make up a price, an upkeep or a duration. What it tells a person is right in every match; what it lets a helper do (Co-Pilot, automation) changes only in a match with the new rules. */
+export const v111GuardianKnowsOnlyFacts = (context: Pick<GuardianEvaluationContext, 'source' | 'gameState'>): boolean => context.source === 'human_direct' || isV111Match(context.gameState);
+/** The actions somebody can really still use: none while travelling, none when nobody is known. Without an action limit this is Infinity. */
+export const v111GuardianActions = (actor: any, settings: any): number => (actor && !isActorInTransit(actor) ? getRemainingActionPoints(actor, settings) : 0);
+/** What the play screen tells Guardian about the player, read from the match. A price, a destination or a duration that nobody has chosen is left out, not guessed. */
+export function v111GuardianContext(gameState: any, player: any, settings: GameSettingsState, actionType: string): GuardianEvaluationContext {
+  const actorId = String(player.id || 'player');
+  const mine = listRegionalContracts(gameState).filter(c => c.status === 'active' && c.assignedActorId === actorId && !contractObjectivesDone(c));
+  return {
+    settings: settings.guardianAiSettings || createDefaultGuardianAiSettings(), gameState, actorId, actionType, actionPayload: {}, source: 'human_direct',
+    day: gameState.day || 1, turn: gameState.turnCounter || 1, currentActionTokens: v111GuardianActions(player, settings), currentCash: player.money,
+    activeContracts: mine.map(c => String(c.id)), activeExpeditions: [], activePlans: [], isReplay: false
+  };
+}
+
+/** V11.1: where the rows of a settings section went that has no heading of its own any more: the first of them that is on the page, or the Teams gate. */
+function v111LocateSectionInPage(sectionId: string): HTMLElement | null {
+  for (const key of SETTINGS_HUB_SECTION_INDEX.find(s => s.id === sectionId)?.fieldKeys || []) {
+    const home = v110SettingRoute(key);
+    const row = document.getElementById(`settings-field-${key}`) || v116LocateRowInPage(key, home.kind === 'settings' ? home.section : sectionId);
+    if (row) return row;
+  }
+  return null;
+}
+
+/** V11.1: names a teammate's proposal by what it is about, without amounts or the adviser's notes, so a "no" still counts after the cash has changed. */
+export function v111ProposalMark(decision: unknown): string {
+  const d: Record<string, unknown> = v101IsRecord(decision) ? decision : {};
+  const data: Record<string, unknown> = v101IsRecord(d.data) ? d.data : {};
+  const named = Object.keys(data).filter(key => key !== 'reason' && typeof data[key] === 'string').sort().map(key => `${key}=${String(data[key])}`);
+  if (v101IsRecord(data.challenge)) named.push(`challenge=${String(data.challenge.name)}`);
+  if (Array.isArray(data.purchases)) named.push(`goods=${data.purchases.map(p => (v101IsRecord(p) ? String(p.resource) : '')).join('+')}`);
+  return `v111 ${String(d.type)} ${named.join(' ')}`.trim();
+}
+
+/** V11.1: in plain words, why an approved teammate action can no longer run as it was shown; null when it still can. */
+export function v111ApprovalProblem(c: { askedInRegion?: string | null; regionNow: string; cash: number; price: number | null; limit: number | null }): string | null {
+  const dollars = (n: number) => `$${Math.round(n).toLocaleString('en-AU')}`;
+  if (c.askedInRegion && c.askedInRegion !== c.regionNow) return `it was proposed in ${regionDisplayName(c.askedInRegion)} and the teammate is in ${regionDisplayName(c.regionNow)} now`;
+  if (c.price !== null && c.limit !== null && c.price > c.limit) return `it costs ${dollars(c.price)} now and you allowed ${dollars(c.limit)}`;
+  if (c.price !== null && c.cash < c.price) return `it needs ${dollars(c.price)} and only ${dollars(c.cash)} is left`;
+  return null;
+}
+
+/** V11.1: the approved action with the amounts the player lowered. A fixed price cannot be lowered: there the player's amount is a ceiling (v111ApprovalProblem). */
+export function v111WithEdits<T extends { data?: any }>(decision: T, edited?: { cost?: number; wager?: number }): T {
+  const data = { ...(decision.data || {}) };
+  if (edited?.wager !== undefined && typeof data.wager === 'number') data.wager = Math.max(MINIMUM_WAGER, Math.min(edited.wager, data.wager));
+  if (edited?.cost !== undefined && typeof data.amount === 'number') data.amount = Math.max(1, Math.min(edited.cost, data.amount));
+  return { ...decision, data };
+}
 
 // ============================================================================
 // SECTION 21: MAIN COMPONENT
@@ -226109,7 +226429,6 @@ function AustraliaGame() {
     activeGuardianWarningModalConfig: null as GuardianModalConfig | null,
     showAiCommandCenterModal: false,
     aiCommandCenterActiveTab: 'overview' as CommandCenterTab,
-    aiCommandCenterViewMode: 'simple' as CommandCenterViewMode,
     settingsSearchViewMode: 'results' as 'results' | 'focused',
     focusedSearchResultIndex: 0,
     pendingSettingsNavigation: null as PendingSettingsNavigation | null,
@@ -226559,6 +226878,14 @@ function AustraliaGame() {
   const takeoverSession = gameState?.takeoverSession ?? null;
   const takeoverSessionLiveRef = useRef(false);
   takeoverSessionLiveRef.current = Boolean(takeoverSession && !isCoPilotManuallyStopped(takeoverSession));
+  // V11.1: when a borrowed turn is over (played out, taken back, failed, or the match was left), the control mode the player had comes back.
+  const v111ModeBeforeRef = useRef<V111ControlModeBefore | null>(null);
+  useEffect(() => {
+    if (v111SessionHoldsTurn(takeoverSession)) { v111ModeBeforeRef.current = takeoverSession?.v111ModeBefore || null; return; }
+    const before = v111ModeBeforeRef.current;
+    v111ModeBeforeRef.current = null;
+    if (before) setGameSettings(prev => v111GiveModeBack(prev, before));
+  }, [takeoverSession]);
   const gameStateLiveRef = useRef(gameState);
   gameStateLiveRef.current = gameState;
   // V10.1 (SECTION 20BB): units bought in this tick that the state does not show yet (the AI buys several things in one action); forgotten when the state's purchase pressure changes.
@@ -228417,14 +228744,9 @@ function dispatchGameSettingsChange(
   // view merges the live player in, the same way the autonomous permission check already does.
   const coPilotViewState = useMemo(() => syncHumanPlayerIntoGameState(gameState, player), [gameState, player]);
 
-  // "Accept Top Move" (compact panel) and "Execute Move" (recommendations modal). A recommendation's
-  // plan step is abstract ('craft', 'invest', 'sell' with no item…); handing it straight to the executor
-  // with the bare reducer state failed in 1v1 modes with COPILOT_AUTHORITY_DENIED (no player / no
-  // Co-Pilot settings on that state) and, when it did pass, the engine no-op'd the abstract step. This
-  // resolves it to the best *legal* concrete candidate — the generator/validator the autonomous pump
-  // uses — preferring candidates that implement the recommended step, and executes it as a
-  // human-authorised action regardless of the advisory authority mode.
-  const executeCoPilotRecommendationAsHuman = useCallback((recommendation: any, v99Opts?: { exact?: boolean }) => {
+  // Carries out a card's own move as the player's action, or nothing. V11.1: the second way in, which replaced a canned plan ("craft, then sell") with the
+  // best-ranked legal move, went with the windows that used it.
+  const executeCoPilotRecommendationAsHuman = useCallback((recommendation: any) => {
     if (!recommendation) return;
     // V9.9 (SECTION 20AR): with no takeover session running it is the player who is acting, and the wording says so.
     const v99SessionActive = Boolean(takeoverSession && takeoverSession.status === 'active');
@@ -228444,21 +228766,11 @@ function dispatchGameSettingsChange(
       addNotification(apLeft <= 0 ? 'No Action Points left this turn — end your turn first.' : (v99SessionActive ? 'Co-Pilot found no legal action to take right now.' : 'There is no legal action to take right now.'), 'warning');
       return;
     }
-    const aligned = alignCoPilotRecommendationToLegalCandidate(
-      recommendation,
-      legal,
-      player?.id || 'player',
-      gameState.turnCounter || gameState.day || 1
-    );
-    const candidateStep = aligned?.multiTurnPlanSequence?.[0];
-    // V9.9 (SECTION 20AR): a card's own "Do It" (exact) carries out THAT action or nothing — never a substitute. The
-    // advisory "Accept Top Move" keeps resolving its abstract step to the best legal concrete candidate.
+    // V9.9 (SECTION 20AR): a card's own "Do It" carries out THAT action or nothing — never a substitute.
     const v99Wanted = v99DoItSignature(firstAction);
-    const candidate = v99Opts?.exact
-      ? legal.find(c => v99DoItSignature(c) === v99Wanted)
-      : (legal.find((c: any) => c.actionType === candidateStep?.actionType && (c.targetId || '') === (candidateStep?.targetId || '')) || legal[0]);
+    const candidate = legal.find(c => v99DoItSignature(c) === v99Wanted);
     if (!candidate) {
-      addNotification(v99Opts?.exact ? `${recommendation.title || 'That move'} is not available right now. Nothing was spent.` : 'Co-Pilot found no legal action to take right now.', 'warning');
+      addNotification(`${recommendation.title || 'That move'} is not available right now. Nothing was spent.`, 'warning');
       return;
     }
     if (shouldExplainCoPilotAction(gameSettings, candidate)) {
@@ -228658,9 +228970,11 @@ function dispatchGameSettingsChange(
         return;
       }
       let patchedSettings = gameSettings;
+      let modeBefore: V111ControlModeBefore | null = null;
       try {
         patchedSettings = applyHighRiskCoPilotSettingsPatch(gameSettings, plan);
         setGameSettings(patchedSettings);
+        if (plan.planId === 'v9_start_rescue') modeBefore = v111ControlModeBefore(gameSettings, patchedSettings); // V11.1: one turn only, so the mode comes back afterwards
         setCoPilotStartPhase('settings_applied');
       } catch (err) {
         console.error('[Start Co-Pilot] settings patch failed', err);
@@ -228690,13 +229004,16 @@ function dispatchGameSettingsChange(
               turnCounter: gameState?.turnCounter ?? gameState?.turn,
               sessionToken: newSession.sessionToken
             });
-            setTakeoverSession(newSession);
+            setTakeoverSession(modeBefore ? { ...newSession, v111ModeBefore: modeBefore } : newSession);
             setCoPilotArmedPendingStart(false);
             setCoPilotExplicitStartRequested(true);
             setCoPilotStartPhase('session_set');
+          } else {
+            setGameSettings(prev => v111GiveModeBack(prev, modeBefore));
           }
         } catch (err) {
           console.error('[Start Co-Pilot] takeover start failed', err);
+          setGameSettings(prev => v111GiveModeBack(prev, modeBefore));
         }
         afterNextPaint(() => {
           setCoPilotStartPhase('hold_released');
@@ -228756,7 +229073,8 @@ function dispatchGameSettingsChange(
       }
     }
 
-    const safeTakeoverSession = takeoverSession && (takeoverSession.status === 'active' || takeoverSession.status === 'active_player_turn' || takeoverSession.status === 'resuming' || takeoverSession.status === 'waiting_for_other_players' || takeoverSession.status === 'planning' || takeoverSession.status === 'executing')
+    const v111Borrowed = v111SessionHoldsTurn(takeoverSession) ? takeoverSession?.v111ModeBefore : undefined; // V11.1: a save made during a borrowed turn holds the player's own mode, and the turn is theirs when it is loaded
+    const safeTakeoverSession = v111Borrowed ? null : takeoverSession && (takeoverSession.status === 'active' || takeoverSession.status === 'active_player_turn' || takeoverSession.status === 'resuming' || takeoverSession.status === 'waiting_for_other_players' || takeoverSession.status === 'planning' || takeoverSession.status === 'executing')
       ? { ...takeoverSession, status: 'paused' as const }
       : (takeoverSession ? { ...takeoverSession } : null);
     const persistedGameState: GameStateSnapshot = {
@@ -228787,7 +229105,7 @@ function dispatchGameSettingsChange(
       actorsById,
       teamsById,
       gameState: persistedGameState,
-      gameSettings,
+      gameSettings: v111GiveModeBack(gameSettings, v111Borrowed),
       scenarioConfig: (() => {
         if (gameState.selectedMode === 'scenario' || gameSettings.scenarioModeEnabled) {
           const activeScenario = findActiveScenario(gameSettings.selectedScenarioId, gameState.customScenarioBuilder?.savedScenarios);
@@ -229119,10 +229437,10 @@ function dispatchGameSettingsChange(
   const v100LastConfirmationRef = useRef<{ type: unknown; data: unknown } | null>(null);
   const handleConfirm = useCallback(() => {
     v100ConfirmAcceptedRef.current = true;
-    if (confirmationDialog.onConfirm) {
-      confirmationDialog.onConfirm();
-    }
+    // V11.1: closed first. The answer may open the next question (a risky challenge after one more action was paid for), which used to be closed with this one: the money was gone and nothing happened.
+    const accept = confirmationDialog.onConfirm;
     closeConfirmation();
+    if (accept) accept();
   }, [confirmationDialog, closeConfirmation]);
   // V10.0 (SECTION 20AY, F4): a "Risky Challenge" question closed WITHOUT taking the challenge (Cancel, Escape, a click
   // outside) takes the teaching card it caused with it — "Do It" set that card before the question, so it said "What you
@@ -229143,7 +229461,7 @@ function dispatchGameSettingsChange(
       return kept === prev.intentTeaching ? prev : { ...prev, intentTeaching: kept };
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [confirmationDialog.isOpen]);
+  }, [confirmationDialog.isOpen, confirmationDialog.onConfirm]); // V11.1: a second question may follow the first without the box closing in between
 
   // SH3: Apply settings preset with structural equality comparison and shallow object merging for nested objects
   // V9.6 (SECTION 20AG): switch experience mode — immediate on the start screen, confirmed during a live match.
@@ -235136,6 +235454,12 @@ function dispatchGameSettingsChange(
 	        return;
 	      }
 
+	      if (e.altKey && (key === 's' || e.code === 'KeyS') && gameState.gameMode === 'game') { // V11.1: the Launcher names this key for the Strategy Planner; nothing listened to it
+	        e.preventDefault?.();
+	        updateUiState(uiState.showStrategyPlannerModal ? v101PlannerClosePatch() : { showStrategyPlannerModal: true });
+	        return;
+	      }
+
 	      // Escape backs out of the difficulty / scenario picker to the menu.
 	      if ((e.key === 'Escape' || e.key === 'Esc') && !e.shiftKey && !e.altKey && uiState.showCampaignSelect) {
 	        e.preventDefault?.();
@@ -235358,7 +235682,7 @@ function dispatchGameSettingsChange(
     const rec = typeof convertCandidateToRecommendation === 'function'
       ? convertCandidateToRecommendation(candidate, player?.id || 'player', gameState.turnCounter || gameState.day || 1)
       : { title: candidate.title, multiTurnPlanSequence: [{ actionType: candidate.actionType, targetId: candidate.targetId }], id: candidate.id };
-    executeCoPilotRecommendationAsHuman(rec, { exact: true }); // V9.9 (SECTION 20AR): the card's own action, or nothing
+    executeCoPilotRecommendationAsHuman(rec); // V9.9 (SECTION 20AR): the card's own action, or nothing
     if (shouldExplainCoPilotAction(gameSettings, candidate)) {
       const expl = summarizeActionImpact(candidate);
       updateUiState({ intentTeaching: expl });
@@ -235614,6 +235938,8 @@ function dispatchGameSettingsChange(
              document.getElementById(pending.sectionId) ||
              document.getElementById(`settings-section-${pending.sectionId}`);
       }
+      // V11.1: some sections in the search have no heading on the page any more, so their link opened the tab and stopped there
+      if (!el && pending.sectionId && !pending.fieldKey) el = v111LocateSectionInPage(pending.sectionId);
 
       if (el) {
         el.scrollIntoView({ behavior: v101ScrollBehavior(), block: 'start' }); // V10.1 (SECTION 20BF): was 'smooth' even with Reduce Motion on
@@ -236516,6 +236842,7 @@ function dispatchGameSettingsChange(
       return false;
     }
     v95MatchEpochRef.current += 1; // invalidates deferred callbacks scheduled by the previous match
+    setV111LoadCount(count => count + 1);
     // V9.9 (SECTION 20AT): nothing of the match that was running may act in the loaded one. A save made in the middle of
     // the rival's turn resumes that turn with the actions it had left (not a second full turn); a save that was waiting
     // for the rival is dropped; the previous match's replay recording stops receiving events (it is kept for Replay
@@ -236538,6 +236865,7 @@ function dispatchGameSettingsChange(
       teamAiTurnTimeoutRef.current = null;
     }
     closeConfirmation();
+    setPendingApprovalRequests([]); // V11.1: cleared a moment later, an open question opened once more as a dialog whose buttons did nothing
     soloAiTurnSessionTokenRef.current = null;
     // Invalidating the session token above makes any in-flight performAiTurn /
     // performTeamAiTurn bail at its next checkpoint, and a stale session is not
@@ -237502,6 +237830,20 @@ function dispatchGameSettingsChange(
     return { approved: true, reason: 'Action Requirements: approved.', failureBehavior: null, softViolations };
   }, [computeTeamNetWorth, gameSettings, gameState.day, gameState.resourcePrices, getActorState, getTeamActors]);
 
+  // V11.1: what a teammate's action costs right now (null: it has no price). Shown in the request and checked again before the approved action runs.
+  const v111PriceOfTeamAction = (actor: ActorState, decision: ScoredTeamAiDecision): number | null => {
+    const data: Record<string, any> = decision.data || {};
+    switch (decision.type as string) {
+      case 'challenge': return typeof data.wager === 'number' ? data.wager : null;
+      case 'travel': return calculateActorTravelCost(actor.currentRegion, String(data.region || ''), actor);
+      case 'buy_market': return (Array.isArray(data.purchases) ? data.purchases : []).reduce((sum: number, p: { resource: string; quantity: number }) => sum + v101QuotePurchaseFromState(p.resource, p.quantity, actor.id, actor.currentRegion, gameStateLiveRef.current, { buyer: actor, approachesEnabled: gameSettings.challengeApproachesEnabled === true, settings: gameSettings }).total, 0);
+      case 'invest': return REGIONAL_INVESTMENTS[String(data.region)]?.cost ?? null;
+      case 'buy_equipment': { const item = SHOP_ITEMS.find(i => i.id === data.itemId || i.name === data.itemId); return item ? getEffectiveItemCost(item, actor, gameStateLiveRef.current) : null; }
+      case 'sabotage': return SABOTAGE_ACTIONS.find(s => s.id === data.sabotageId)?.cost ?? null;
+      default: return typeof data.amount === 'number' ? data.amount : null;
+    }
+  };
+
   // V6.9 Phase F3: builds the player-facing ApprovalRequest card. Every field with a null/blank
   // fallback follows the same "auto-blank on missing data" convention Requirements already
   // established — no new normalization plumbing is added to ScoredTeamAiDecision this phase.
@@ -237523,7 +237865,8 @@ function dispatchGameSettingsChange(
       : undefined;
     if (existing) return existing;
     const spendableCash = getActorSpendableCash(actor, gameSettings.teamCashVaultEnabled);
-    const cost: number | null = typeof decision.data?.purchases?.[0]?.cost === 'number'
+    // V11.1: the price of a trip, a purchase or a deposit is shown (it read "n/a"), so that "approved" has a limit; a wager has its own line.
+    const cost: number | null = isV111Match(gameState) ? (decision.type === 'challenge' ? null : v111PriceOfTeamAction(actor, decision)) : typeof decision.data?.purchases?.[0]?.cost === 'number'
       ? decision.data.purchases[0].cost
       : (typeof decision.data?.wager === 'number' ? null : null);
     const wager: number | null = typeof decision.data?.wager === 'number' ? decision.data.wager : null;
@@ -237601,7 +237944,7 @@ function dispatchGameSettingsChange(
       createdAtTurn: gameState.day,
       sequenceId: sequenceContext?.sequenceId,
       sequenceStepId: sequenceContext?.stepId,
-      metadata: { sequenceId: sequenceContext?.sequenceId, stepId: sequenceContext?.stepId },
+      metadata: { sequenceId: sequenceContext?.sequenceId, stepId: sequenceContext?.stepId, askedInRegion: actor.currentRegion },
       status: 'pending',
       requestKind: 'ai_action'
     };
@@ -237631,7 +237974,7 @@ function dispatchGameSettingsChange(
   // later), so it reads the real function through a ref assigned right after that function's own
   // declaration — safe because the read only ever happens inside a later-invoked callback, never
   // as a bare synchronous statement during render.
-  const resumeAfterApprovalResolutionRef = useRef<((actorId: string, control: ApprovalControlAction, editedFields?: { cost?: number; wager?: number }) => Promise<void>) | null>(null);
+  const resumeAfterApprovalResolutionRef = useRef<((actorId: string, control: ApprovalControlAction, editedFields?: { cost?: number; wager?: number }, request?: ApprovalRequest) => Promise<void>) | null>(null);
   // Team Treasury Phase T2: same TDZ-safe ref-indirection pattern — resolveTreasuryFundingRequest
   // depends on contributeToTeamTreasury/getTreasuryAvailableAmount (declared much later), so it's
   // read through a ref assigned right after its own real declaration.
@@ -237723,7 +238066,13 @@ function dispatchGameSettingsChange(
       assertApprovalSessionInvariants(preSession, 'resolveApprovalRequest:pre');
     }
     if (['reject', 'reject_once', 'always_reject_similar'].includes(control)) {
-      if (preSession?.currentProposal) {
+      if (isV111Match(gameState) && request.requestKind === 'ai_action') {
+        // V11.1: the request says what was turned down; by its name, because the full signature changed with every dollar and the same thing was asked again at once.
+        const mark = v111ProposalMark(request.decision);
+        recordRejectedProposalSignature(reqActorId, gameState.day, null, mark);
+        const penalties = rejectionPenaltyLedgerRef.current[reqActorId] || (rejectionPenaltyLedgerRef.current[reqActorId] = {});
+        penalties[mark] = (penalties[mark] || 0) + 1;
+      } else if (preSession?.currentProposal) {
         const sig = typeof getDecisionSignature === 'function' ? getDecisionSignature(preSession.currentProposal) : String(preSession.currentProposal);
         recordRejectedProposalSignature(reqActorId, gameState.day, null, sig);
       }
@@ -237777,7 +238126,7 @@ function dispatchGameSettingsChange(
       resolver(control, editedFields);
       return;
     }
-    resumeAfterApprovalResolutionRef.current?.(request.actorId, control, editedFields);
+    resumeAfterApprovalResolutionRef.current?.(request.actorId, control, editedFields, request);
   }, [pendingApprovalRequests, confirmationDialog.data, closeConfirmation, appendAiOperationsEvent, buildAiOperationsEventBase, mapApprovalControlToAuditorOutcome, dispatchAuthoritativeGameActivityLedgerEvent]);
 
   // Team Treasury Phase T2 (GD1/GD2): a treasury_withdrawal request's own resolution dispatcher —
@@ -243919,6 +244268,8 @@ function dispatchGameSettingsChange(
     };
 
     if (!apValidation.allowed) {
+      const v111Short = isV111Match(gameState) ? v99OverrideCashShortfall(Number(player.money) || 0, apValidation, cost, 'the trip') : null; // V11.1: the trip was checked against the cash from before the extra action was paid
+      if (v111Short) { addNotification(v111Short, 'warning', true); return; }
       requestActionOverrideForAction('travel', apValidation, commitAuthorizedTravel);
       return;
     }
@@ -244424,6 +244775,8 @@ function dispatchGameSettingsChange(
     };
 
     if (challengeApCost > 0 && !apValidation.allowed) {
+      const v111Short = isV111Match(gameState) ? v99OverrideCashShortfall(Number(player.money) || 0, apValidation, Number(wager) + (approachPlan ? approachPlan.upfrontCost : 0), 'the stake on this challenge') : null; // V11.1: as for a trip
+      if (v111Short) { addNotification(v111Short, 'warning', true); return; }
       requestActionOverrideForAction('challenges', apValidation, () => {
         if (successChance < 0.5 && !hasCalculateOdds) {
           showConfirmation(
@@ -245351,6 +245704,8 @@ function dispatchGameSettingsChange(
     if (ai?.id !== undefined) positions[String(ai.id)] = ai.currentRegion;
     const next = advanceActiveRegionalContractsDay(rc, positions);
     if (next && next !== rc) dispatchGameState({ type: 'LOAD_STATE', payload: { regionalContracts: next } });
+    // V11.1: a missed deadline used to pass without a word; nothing is taken for it.
+    Object.values(next || {}).forEach((c: any) => { if (c?.status === 'expired' && rc[c.id]?.status === 'active' && String(c.assignedActorId) === String(pl?.id || 'player')) addNotification(`Contract missed: ${c.title || c.id} was not finished in time. There is no reward and no penalty.`, 'warning', true); });
   };
 
   const advanceDay = useCallback(() => {
@@ -245382,7 +245737,11 @@ function dispatchGameSettingsChange(
     };
     // V9.9 (SECTION 20AS, W3F1): the mercy countdown knows the day limit (no "ends in 4 more days" on the final days).
     const wpMfMercyTiming: MercyTiming = { day: newDay, totalDays: gameSettings.totalDays };
+    // V11.1: books the cash, loans and goods of the night once they are worked out. A match that ended early used to stop before that:
+    // its messages told of income that never reached the final account. An older match still ends on the account of the day before.
+    let v111BookNight: (() => void) | null = null;
     const wpMfEndMatch = (cause: MatchEndCause, winner: MatchEndWinner | null) => {
+      if (cause !== 'day_limit' && isV111Match(gameState)) v111BookNight?.();
       const record = buildMatchEndRecord(cause, winner, prevDay);
       dispatchGameState({ type: 'UPDATE_GAME_STATE', payload: { matchEnd: record } });
       dispatchGameState({ type: 'SET_GAME_MODE', payload: 'end' });
@@ -245934,6 +246293,17 @@ function dispatchGameSettingsChange(
       const wpRuOpponentGross = projectedActorList.filter(actor => actor.teamId === TEAM_OPPONENT_ID).reduce((sum, actor) => sum + actor.money, 0);
       const wpRuPlayerTestCash = v101TeamBankruptcyCash(gameState, wpRuPlayerGross, projectedPlayerTeamCash);
       const wpRuOpponentTestCash = v101TeamBankruptcyCash(gameState, wpRuOpponentGross, projectedOpponentTeamCash);
+      const bookNight = () => {
+        v111BookNight = null; // once
+        dispatchPlayer({ type: 'LOAD_STATE', payload: projectedPlayer });
+        playerRef.current = projectedPlayer;
+        setAiPlayer(projectedAi);
+        aiPlayerRef.current = projectedAi;
+        setAdditionalActors(projectedAdditionalActors);
+        additionalActorsRef.current = projectedAdditionalActors;
+        setAiActiveSpecialAbility(null);
+      };
+      v111BookNight = bookNight;
       const playerStreak = v101TeamBankruptcyStreak(gameState, wpRuPlayerGross, projectedPlayerTeamCash, gameState.bankruptcyTracker.player);
       const aiStreak = v101TeamBankruptcyStreak(gameState, wpRuOpponentGross, projectedOpponentTeamCash, gameState.bankruptcyTracker.ai);
       dispatchGameState({ type: 'SET_BANKRUPTCY_TRACKER', payload: { player: playerStreak, ai: aiStreak } });
@@ -246018,13 +246388,7 @@ function dispatchGameSettingsChange(
       }
       dispatchGameState({ type: 'SET_AI_MOOD', payload: newMood });
 
-      dispatchPlayer({ type: 'LOAD_STATE', payload: projectedPlayer });
-      playerRef.current = projectedPlayer;
-      setAiPlayer(projectedAi);
-      aiPlayerRef.current = projectedAi;
-      setAdditionalActors(projectedAdditionalActors);
-      additionalActorsRef.current = projectedAdditionalActors;
-      setAiActiveSpecialAbility(null);
+      bookNight();
 
       const controlSnapshot = projectedControlSnapshot;
       const previousTeams = teamsByIdRef.current;
@@ -247108,6 +247472,35 @@ function dispatchGameSettingsChange(
       }
     }
 
+    const bookNight = () => {
+      v111BookNight = null; // once
+      dispatchPlayer({
+        type: 'MERGE_STATE',
+        payload: {
+          actionsUsedThisTurn: projectedPlayer.actionsUsedThisTurn,
+          overridesUsedToday: projectedPlayer.overridesUsedToday,
+          overrideFatigue: projectedPlayer.overrideFatigue,
+          lentActionsUsedToday: projectedPlayer.lentActionsUsedToday,
+          receivedActionsUsedToday: projectedPlayer.receivedActionsUsedToday,
+          completedThisSeason: projectedPlayer.completedThisSeason,
+          advancedLoans: projectedPlayer.advancedLoans,
+          creditScore: projectedPlayer.creditScore,
+          loanHistory: projectedPlayer.loanHistory,
+          daysSinceLastBankruptcy: projectedPlayer.daysSinceLastBankruptcy,
+          // V9.9 (SECTION 20AU): the per-turn flags (a bought extra action, the free daily challenge) end with the day in
+          // every mode — Single Player has no rival hand-back to reset them — and a journey day lands in the live state.
+          ...v99PlayerDayPatch
+        }
+      });
+      dispatchPlayer({ type: 'SET_LOANS', payload: projectedPlayer.loans });
+      dispatchPlayer({ type: 'SET_INVENTORY', payload: projectedPlayer.inventory });
+      dispatchPlayer({ type: 'UPDATE_MONEY', payload: projectedPlayer.money - currentPlayer.money });
+
+      setAiPlayer(projectedAi);
+      aiPlayerRef.current = projectedAi;
+    };
+    v111BookNight = bookNight;
+
     // Bankruptcy tracking and mercy rule
     const updatedPlayerWorth = computeNetWorth(projectedPlayer);
     const updatedAiWorth = computeNetWorth(projectedAi);
@@ -247266,30 +247659,7 @@ function dispatchGameSettingsChange(
     }
 
     // Commit projected player state changes
-    dispatchPlayer({
-      type: 'MERGE_STATE',
-      payload: {
-        actionsUsedThisTurn: projectedPlayer.actionsUsedThisTurn,
-        overridesUsedToday: projectedPlayer.overridesUsedToday,
-        overrideFatigue: projectedPlayer.overrideFatigue,
-        lentActionsUsedToday: projectedPlayer.lentActionsUsedToday,
-        receivedActionsUsedToday: projectedPlayer.receivedActionsUsedToday,
-        completedThisSeason: projectedPlayer.completedThisSeason,
-        advancedLoans: projectedPlayer.advancedLoans,
-        creditScore: projectedPlayer.creditScore,
-        loanHistory: projectedPlayer.loanHistory,
-        daysSinceLastBankruptcy: projectedPlayer.daysSinceLastBankruptcy,
-        // V9.9 (SECTION 20AU): the per-turn flags (a bought extra action, the free daily challenge) end with the day in
-        // every mode — Single Player has no rival hand-back to reset them — and a journey day lands in the live state.
-        ...v99PlayerDayPatch
-      }
-    });
-    dispatchPlayer({ type: 'SET_LOANS', payload: projectedPlayer.loans });
-    dispatchPlayer({ type: 'SET_INVENTORY', payload: projectedPlayer.inventory });
-    dispatchPlayer({ type: 'UPDATE_MONEY', payload: projectedPlayer.money - currentPlayer.money });
-
-    setAiPlayer(projectedAi);
-    aiPlayerRef.current = projectedAi;
+    bookNight();
 
     if (!gameSettings.showDayTransition) {
       addNotification(`Market trend: ${nextTrend}`, 'market', true);
@@ -248232,85 +248602,13 @@ function dispatchGameSettingsChange(
           reason: action.data?.reason
         });
         break;
+      // V11.1: no step in the game lets an AI carry an expedition on, so these four never did anything. V11.1 matches no longer offer them; an older match spends the action, as before.
       case 'resolveExpeditionBeatChoice':
-      case 'resolve_expedition_beat_choice': {
-        const act = action as unknown as Record<string, any>;
-        const expId = act.data?.expeditionId || act.parameters?.expeditionId;
-        const beatId = act.data?.beatId || act.parameters?.beatId;
-        const choiceId = act.data?.choiceId || act.parameters?.choiceId;
-        const choice = act.data?.choice || act.parameters?.choice;
-        const riskChoiceOverride = act.data?.riskChoiceOverride || act.parameters?.riskChoiceOverride;
-        if (expId) {
-          const actionToDispatch = {
-            type: 'resolve_expedition_beat_choice',
-            parameters: {
-              expeditionId: expId,
-              beatId,
-              choiceId,
-              choice,
-              riskChoiceOverride
-            }
-          };
-          dispatchGameState(actionToDispatch);
-          actionSucceeded = true;
-        } else {
-          actionSucceeded = false;
-        }
-        break;
-      }
       case 'start_narrative_story_leg':
-      case 'startNarrativeStoryLeg': {
-        const act = action as unknown as Record<string, any>;
-        const campaignId = act.data?.campaignId || act.parameters?.campaignId || PRIMARY_3LEG_EXPEDITION_CAMPAIGN.id;
-        const targetId = act.data?.targetId || act.parameters?.targetId;
-        const riskChoice = act.data?.riskChoice || act.parameters?.riskChoice || 'balanced';
-        dispatchGameState({
-          type: 'start_narrative_story_leg',
-          parameters: {
-            actorId,
-            campaignId,
-            targetId,
-            riskChoice
-          }
-        });
-        actionSucceeded = true;
-        break;
-      }
       case 'launch_expedition':
-      case 'launchExpedition': {
-        const act = action as unknown as Record<string, any>;
-        const targetId = act.data?.targetId || act.parameters?.targetId;
-        const riskChoice = act.data?.riskChoice || act.parameters?.riskChoice || 'balanced';
-        if (targetId) {
-          dispatchGameState({
-            type: 'launch_expedition',
-            parameters: {
-              actorId,
-              targetId,
-              riskChoice
-            }
-          });
-          actionSucceeded = true;
-        } else {
-          actionSucceeded = false;
-        }
-        break;
-      }
       case 'buy_supplies':
-      case 'BUY_SUPPLIES': {
-        const act = action as unknown as Record<string, any>;
-        const amount = act.data?.amount || act.parameters?.amount || 20;
-        dispatchGameState({
-          type: 'buy_supplies',
-          parameters: {
-            actorId,
-            amount,
-            costPerUnit: act.data?.costPerUnit || act.parameters?.costPerUnit || 10
-          }
-        });
-        actionSucceeded = true;
+        actionSucceeded = !isV111Match(gameStateLiveRef.current);
         break;
-      }
       case 'wait': {
         dispatchAuthoritativeGameActivityLedgerEvent('action', { teamId: actor.teamId, actorId, actionType: 'wait', summary: `${getActorDisplayName(actorId)} waited.` });
         actionSucceeded = true;
@@ -248371,192 +248669,6 @@ function dispatchGameSettingsChange(
         } else {
           actionSucceeded = false;
         }
-        break;
-      }
-      case 'start_infrastructure_project':
-      case 'startInfrastructure': {
-        const act = action as unknown as Record<string, any>;
-        const projectId = act.data?.projectId || act.parameters?.projectId;
-        const regionId = act.data?.regionId || act.parameters?.regionId || actor.currentRegion;
-        if (projectId) {
-          dispatchGameState({
-            type: 'start_infrastructure_project',
-            actorId,
-            parameters: { projectId, regionId }
-          });
-          actionSucceeded = true;
-        } else {
-          actionSucceeded = false;
-        }
-        break;
-      }
-      case 'contribute_infrastructure_labor':
-      case 'contributeInfrastructureLabor': {
-        const act = action as unknown as Record<string, any>;
-        const projectId = act.data?.projectId || act.parameters?.projectId;
-        const capitalAmount = act.data?.capitalAmount || act.parameters?.capitalAmount || 100;
-        if (projectId) {
-          dispatchGameState({
-            type: 'contribute_infrastructure_labor',
-            actorId,
-            parameters: { projectId, capitalAmount }
-          });
-          actionSucceeded = true;
-        } else {
-          actionSucceeded = false;
-        }
-        break;
-      }
-      case 'equip_relic':
-      case 'equipRelic': {
-        const act = action as unknown as Record<string, any>;
-        const relicId = act.data?.relicId || act.parameters?.relicId;
-        const slot = act.data?.slot || act.parameters?.slot || 'accessory';
-        if (relicId) {
-          dispatchGameState({
-            type: 'equip_relic',
-            actorId,
-            parameters: { relicId, slot }
-          });
-          actionSucceeded = true;
-        } else {
-          actionSucceeded = false;
-        }
-        break;
-      }
-      case 'use_relic_ability':
-      case 'useRelicAbility': {
-        const act = action as unknown as Record<string, any>;
-        const relicId = act.data?.relicId || act.parameters?.relicId;
-        if (relicId) {
-          dispatchGameState({
-            type: 'use_relic_ability',
-            actorId,
-            parameters: { relicId }
-          });
-          actionSucceeded = true;
-        } else {
-          actionSucceeded = false;
-        }
-        break;
-      }
-      case 'resolve_crisis_choice':
-      case 'resolveCrisisChoice': {
-        const act = action as unknown as Record<string, any>;
-        const crisisId = act.data?.crisisId || act.parameters?.crisisId;
-        const choiceId = act.data?.choiceId || act.parameters?.choiceId;
-        if (crisisId && choiceId) {
-          dispatchGameState({
-            type: 'resolve_crisis_choice',
-            actorId,
-            parameters: { crisisId, choiceId }
-          });
-          actionSucceeded = true;
-        } else {
-          actionSucceeded = false;
-        }
-        break;
-      }
-      case 'mitigate_crisis':
-      case 'mitigateCrisis': {
-        const act = action as unknown as Record<string, any>;
-        const crisisId = act.data?.crisisId || act.parameters?.crisisId;
-        const cost = act.data?.cost || act.parameters?.cost || 5000;
-        dispatchGameState({
-          type: 'mitigate_crisis',
-          actorId,
-          parameters: { crisisId, cost }
-        });
-        actionSucceeded = true;
-        break;
-      }
-      case 'create_replay_branch':
-      case 'createReplayBranch': {
-        const act = action as unknown as Record<string, any>;
-        const parentBranchId = act.data?.parentBranchId || act.parameters?.parentBranchId || 'root';
-        const branchName = act.data?.branchName || act.parameters?.branchName || 'AI Branch';
-        dispatchGameState({
-          type: 'create_replay_branch',
-          actorId,
-          parameters: { parentBranchId, branchName }
-        });
-        actionSucceeded = true;
-        break;
-      }
-      case 'switch_replay_branch':
-      case 'switchReplayBranch':
-      case 'switch_active_timeline': {
-        const act = action as unknown as Record<string, any>;
-        const branchId = act.data?.branchId || act.parameters?.branchId || act.data?.timelineId || act.parameters?.timelineId;
-        if (branchId) {
-          dispatchGameState({
-            type: 'switch_replay_branch',
-            actorId,
-            parameters: { branchId }
-          });
-          actionSucceeded = true;
-        } else {
-          actionSucceeded = false;
-        }
-        break;
-      }
-      case 'simulate_alternative_action': {
-        const act = action as unknown as Record<string, any>;
-        const nodeId = act.data?.nodeId || act.parameters?.nodeId;
-        const alternativeAction = act.data?.alternativeAction || act.parameters?.alternativeAction;
-        if (nodeId && alternativeAction) {
-          dispatchGameState({
-            type: 'simulate_alternative_action',
-            actorId,
-            parameters: { nodeId, alternativeAction }
-          });
-          actionSucceeded = true;
-        } else {
-          actionSucceeded = false;
-        }
-        break;
-      }
-      case 'compute_branch_delta': {
-        const act = action as unknown as Record<string, any>;
-        const timelineAId = act.data?.timelineAId || act.parameters?.timelineAId;
-        const timelineBId = act.data?.timelineBId || act.parameters?.timelineBId;
-        if (timelineAId && timelineBId) {
-          dispatchGameState({
-            type: 'compute_branch_delta',
-            actorId,
-            parameters: { timelineAId, timelineBId }
-          });
-          actionSucceeded = true;
-        } else {
-          actionSucceeded = false;
-        }
-        break;
-      }
-      case 'prune_replay_branch': {
-        const act = action as unknown as Record<string, any>;
-        const branchId = act.data?.branchId || act.parameters?.branchId;
-        if (branchId) {
-          dispatchGameState({
-            type: 'prune_replay_branch',
-            actorId,
-            parameters: { branchId }
-          });
-          actionSucceeded = true;
-        } else {
-          actionSucceeded = false;
-        }
-        break;
-      }
-      case 'merge_timeline_outcomes': {
-        const act = action as unknown as Record<string, any>;
-        const sourceTimelineId = act.data?.sourceTimelineId || act.parameters?.sourceTimelineId;
-        const targetTimelineId = act.data?.targetTimelineId || act.parameters?.targetTimelineId;
-        dispatchGameState({
-          type: 'merge_timeline_outcomes',
-          actorId,
-          parameters: { sourceTimelineId, targetTimelineId }
-        });
-        actionSucceeded = true;
         break;
       }
       case 'end_turn': {
@@ -250884,7 +250996,7 @@ function dispatchGameSettingsChange(
     });
 
     // --- 1. Supply-Aware Expedition Leg Evaluation (Phase 6 AI Parity) ---
-    if (gameSettings.expeditionModeEnabled || gameSettings.expeditionsRelicsEnabled) {
+    if ((gameSettings.expeditionModeEnabled || gameSettings.expeditionsRelicsEnabled) && !isV111Match(gameState)) { // V11.1: an AI cannot carry an expedition on, so it no longer spends its day on one
       const campaigns = gameState.expeditionCampaigns || getBuiltinExpeditionCampaigns();
       const campaign = campaigns[PRIMARY_3LEG_EXPEDITION_CAMPAIGN.id] || PRIMARY_3LEG_EXPEDITION_CAMPAIGN;
       const activeExpeditionsList = Array.isArray(gameState.activeExpeditions)
@@ -253429,11 +253541,28 @@ function dispatchGameSettingsChange(
   // dedicated loop, since the outer performTeamAiTurn while loop already abandoned its local
   // actionBudget/actionsTaken state via `return` at the pause point) — this is the SAME fix
   // pattern the bugfix-round-1 override bug required, applied to the new Approval pause point.
+  // V11.1: why an approved teammate action can no longer run as it was shown; null when it can.
+  const v111WhyNotAsApproved = (actor: ActorState, decision: ScoredTeamAiDecision, request: ApprovalRequest, editedFields?: { cost?: number; wager?: number }): string | null => {
+    const shown = request.cost ?? request.wager;
+    const lowered = request.cost !== null ? editedFields?.cost : editedFields?.wager;
+    return v111ApprovalProblem({
+      askedInRegion: request.metadata?.askedInRegion, regionNow: actor.currentRegion, cash: actor.money,
+      price: v111PriceOfTeamAction(actor, decision), limit: shown === null ? null : Math.min(shown, lowered ?? shown)
+    }) || (revalidatePlannedTeamAiDecision(actor.id, decision) ? null : 'it is no longer possible');
+  };
+  // V11.1: says it, and keeps the same proposal from coming back today. The caller asks about another one; it never runs one unasked.
+  const v111SayNotAsApproved = (request: ApprovalRequest, decision: ScoredTeamAiDecision, why: string) => {
+    recordRejectedProposalSignature(request.actorId, gameState.day, null, v111ProposalMark(decision));
+    addNotification(`${getActorDisplayName(request.actorId)} could not do what you approved (${request.actionSummary}): ${why}. Nothing else was done in its place.`, 'warning', true, 'system');
+  };
   const resumeAfterApprovalResolution = useCallback(async (
     actorId: string,
     control: ApprovalControlAction,
-    editedFields?: { cost?: number; wager?: number }
+    editedFields?: { cost?: number; wager?: number },
+    request?: ApprovalRequest
   ) => {
+    // V11.1: in a V11.1 match a proposal is remembered by its name, not by a signature that changes with the teammate's cash.
+    const signatureOf = isV111Match(gameStateLiveRef.current) ? v111ProposalMark : getDecisionSignature;
     try {
       let actor = getActorState(actorId);
       if (!actor) return;
@@ -253443,7 +253572,7 @@ function dispatchGameSettingsChange(
         const ranked = getRankedTeamAiDecisions(aId);
         const persistentRejectedSigs = getRejectedProposalSignatures(aId, gameState.day);
         const penalizedRanked = ranked.map(c => {
-          const sig = getDecisionSignature(c);
+          const sig = signatureOf(c);
           const priorRejections = (rejectionPenaltyLedgerRef.current[aId]?.[sig]) || 0;
           if (priorRejections > 0) {
             return { ...c, score: c.score * Math.max(0.1, 1 - priorRejections * 0.15) };
@@ -253451,7 +253580,7 @@ function dispatchGameSettingsChange(
           return c;
         }).sort((a, b) => b.score - a.score);
         return penalizedRanked.find(c => {
-          const sig = getDecisionSignature(c);
+          const sig = signatureOf(c);
           return !persistentRejectedSigs.has(sig);
         }) || null;
       };
@@ -253468,8 +253597,12 @@ function dispatchGameSettingsChange(
       });
       const actionBudget = session.totalActionBudget;
       let actionsTaken = actor.actionsUsedThisTurn || 0;
-      let decision: ScoredTeamAiDecision | null = session.currentProposal || getNextResumedCandidate(actorId);
+      // V11.1: the action the player answered about comes with the request. The session's copy was cleared above, so whatever ranked first at this moment ran instead.
+      const v111Asked: ScoredTeamAiDecision | null = isV111Match(gameStateLiveRef.current) ? request?.decision || null : null;
+      let decision: ScoredTeamAiDecision | null = v111Asked || session.currentProposal || getNextResumedCandidate(actorId);
       let skipApprovalCheckOnce = ['approve', 'approve_once', 'always_approve_similar', 'edit_and_approve', 'approve_lower_wager'].includes(control);
+      let v111Approved = Boolean(v111Asked) && skipApprovalCheckOnce;
+      let v111AskAgain = false;
 
       const seqId = session.currentSequenceId;
       const stpId = session.currentSequenceStepId;
@@ -253564,6 +253697,8 @@ function dispatchGameSettingsChange(
         }
         decision = { type: 'think', description: 'Approval fallback', data: {} } as unknown as ScoredTeamAiDecision;
         skipApprovalCheckOnce = true;
+      } else if (v111Approved && decision) {
+        decision = v111WithEdits(decision, editedFields);
       } else if ((control === 'edit_and_approve' || control === 'approve_lower_wager') && decision) {
         const editedDecision: ScoredTeamAiDecision = { ...decision, data: { ...decision.data } };
         if (editedFields?.wager !== undefined && typeof (editedDecision as unknown as Record<string, any>).data.wager === 'number') {
@@ -253588,24 +253723,24 @@ function dispatchGameSettingsChange(
           const autoResolution = resolveAutomaticApprovalRules(actor, decision, getEffectiveGameSettingsForTeam(actor.teamId), gameState.day, { wager: decision.data?.wager, cost: decision.data?.purchases?.[0]?.cost });
           if (autoResolution.outcome === 'reject') {
             if (gameSettings.aiActionApprovalTransparencyEnabled) appendTeamAiTraceNote(actorId, `Auto-rejected: ${autoResolution.reason}`);
-            recordRejectedProposalSignature(actorId, gameState.day, null, getDecisionSignature(decision));
+            recordRejectedProposalSignature(actorId, gameState.day, null, signatureOf(decision));
 
             // AUDIT-BUG-011: Persist rejection penalty across days
             if (!rejectionPenaltyLedgerRef.current[actorId]) rejectionPenaltyLedgerRef.current[actorId] = {};
-            rejectionPenaltyLedgerRef.current[actorId][getDecisionSignature(decision)] = 
-              (rejectionPenaltyLedgerRef.current[actorId][getDecisionSignature(decision)] || 0) + 1;
+            rejectionPenaltyLedgerRef.current[actorId][signatureOf(decision)] = 
+              (rejectionPenaltyLedgerRef.current[actorId][signatureOf(decision)] || 0) + 1;
             resumedAttemptCount += 1;
             if (resumedAttemptCount >= MAX_RESUMED_ATTEMPTS) break;
             decision = getNextResumedCandidate(actorId);
             continue;
           }
           if (autoResolution.outcome === 'none' && alwaysRejectSimilarRef.current[actorId]?.has(decision.type as TeamModeActionCategory)) {
-            recordRejectedProposalSignature(actorId, gameState.day, null, getDecisionSignature(decision));
+            recordRejectedProposalSignature(actorId, gameState.day, null, signatureOf(decision));
 
             // AUDIT-BUG-011: Persist rejection penalty across days
             if (!rejectionPenaltyLedgerRef.current[actorId]) rejectionPenaltyLedgerRef.current[actorId] = {};
-            rejectionPenaltyLedgerRef.current[actorId][getDecisionSignature(decision)] = 
-              (rejectionPenaltyLedgerRef.current[actorId][getDecisionSignature(decision)] || 0) + 1;
+            rejectionPenaltyLedgerRef.current[actorId][signatureOf(decision)] = 
+              (rejectionPenaltyLedgerRef.current[actorId][signatureOf(decision)] || 0) + 1;
             resumedAttemptCount += 1;
             if (resumedAttemptCount >= MAX_RESUMED_ATTEMPTS) break;
             decision = getNextResumedCandidate(actorId);
@@ -253618,7 +253753,7 @@ function dispatchGameSettingsChange(
             teammateOverrides: gameSettings.aiActionApprovalTeammateOverrides
           };
           const needsPlayerApproval = autoResolution.outcome === 'none'
-            && needsApproval(actor, decision, policy, gameSettings, { wager: decision.data?.wager, cost: decision.data?.purchases?.[0]?.cost })
+            && (v111AskAgain || needsApproval(actor, decision, policy, gameSettings, { wager: decision.data?.wager, cost: decision.data?.purchases?.[0]?.cost }))
             && !alwaysApproveSimilarRef.current[actorId]?.has(decision.type as TeamModeActionCategory);
           if (needsPlayerApproval) {
             if (gameSettings.aiReplayRecordingEnabled) {
@@ -253651,9 +253786,12 @@ function dispatchGameSettingsChange(
           }
         }
         skipApprovalCheckOnce = false;
+        const v111AsApproved = v111Approved && request ? request : null;
+        v111Approved = false;
+        const v111Why = v111AsApproved ? v111WhyNotAsApproved(actor, decision, v111AsApproved, editedFields) : null;
         const baseActionBudget = getActorActionBudget(actorId);
         const isBonusConsumption = actionsTaken >= baseActionBudget;
-        const pendingTokenId = isBonusConsumption ? session.pendingTokenQueue.shift() : undefined;
+        const pendingTokenId = isBonusConsumption && !v111Why ? session.pendingTokenQueue.shift() : undefined;
         const revalidated = pendingTokenId
           ? redeemActionToken(actor.teamId, actorId, decision, pendingTokenId, isReservationHardBlocked)
           : true;
@@ -253661,7 +253799,7 @@ function dispatchGameSettingsChange(
         if (requirementsResult.softViolations.length && gameSettings.actionRequirementsTransparencyEnabled) {
           requirementsResult.softViolations.forEach(v => appendTeamAiTraceNote(actorId, `Soft requirement not met: ${v} (action proceeded).`));
         }
-        const success = (revalidated && requirementsResult.approved) ? await executeTeamAiAction(actorId, decision as unknown as AIAction) : false;
+        const success = (revalidated && requirementsResult.approved && !v111Why) ? await executeTeamAiAction(actorId, decision as unknown as AIAction) : false;
         const activeSeqId = session.currentSequenceId;
         const activeStpId = session.currentSequenceStepId;
         if (activeSeqId && activeStpId && actor.teamId) {
@@ -253681,6 +253819,12 @@ function dispatchGameSettingsChange(
           session.currentSequenceStepId = null;
           approvalRevisionCountRef.current[actorId] = 0;
         }
+        if (!success && v111AsApproved && revalidated) {
+          v111SayNotAsApproved(v111AsApproved, decision, v111Why || (requirementsResult.approved ? 'it is no longer possible' : requirementsResult.reason));
+          v111AskAgain = true;
+          decision = getNextResumedCandidate(actorId);
+          continue;
+        }
         if (!success) {
           if (!revalidated) {
             lastFailedOverrideActionRef.current[actorId] = buildOverrideDecisionSignature(decision as ScoredTeamAiDecision);
@@ -253691,7 +253835,7 @@ function dispatchGameSettingsChange(
           const dispatch = resolveRequirementFailureAction(requirementsResult.failureBehavior || 'reject', retryCount);
           if (dispatch === 'retry') {
             requirementRetryCountRef.current[actorId] = retryCount + 1;
-            recordRejectedProposalSignature(actorId, gameState.day, null, getDecisionSignature(decision));
+            recordRejectedProposalSignature(actorId, gameState.day, null, signatureOf(decision));
             resumedAttemptCount += 1;
             if (resumedAttemptCount >= MAX_RESUMED_ATTEMPTS) break;
             decision = getNextResumedCandidate(actorId);
@@ -253750,7 +253894,8 @@ function dispatchGameSettingsChange(
       const MAX_BONUS_ATTEMPTS = 10;
       const getNextBonusCandidate = (aId: string): ScoredTeamAiDecision | null => {
         const ranked = getRankedTeamAiDecisions(aId);
-        return ranked.find(c => !rejectedBonusSignatures.has(getDecisionSignature(c))) || null;
+        const turnedDown = isV111Match(gameStateLiveRef.current) ? getRejectedProposalSignatures(aId, gameState.day) : null; // V11.1: by name, see v111ProposalMark
+        return ranked.find(c => !rejectedBonusSignatures.has(getDecisionSignature(c)) && !turnedDown?.has(v111ProposalMark(c))) || null;
       };
 
       for (let i = 0; i < budget && decision && decision.type !== 'end_turn'; i += 1) {
@@ -253808,6 +253953,18 @@ function dispatchGameSettingsChange(
           }
           if (bonusControl === 'use_fallback') {
             decision = { type: 'think', description: 'Approval fallback', data: {} } as unknown as ScoredTeamAiDecision;
+          } else if (isV111Match(gameStateLiveRef.current) && decision) {
+            // V11.1: the approved bonus action is checked the same way as an approved ordinary one.
+            decision = v111WithEdits(decision, bonusEditedFields) as ScoredTeamAiDecision;
+            const why = v111WhyNotAsApproved(getActorState(actorId) || actorForAction, decision, bonusApprovalRequest, bonusEditedFields);
+            if (why) {
+              v111SayNotAsApproved(bonusApprovalRequest, decision, why);
+              bonusAttemptCount += 1;
+              if (bonusAttemptCount >= MAX_BONUS_ATTEMPTS) break;
+              decision = getNextBonusCandidate(actorId);
+              i -= 1;
+              continue;
+            }
           } else if ((bonusControl === 'edit_and_approve' || bonusControl === 'approve_lower_wager') && decision) {
             const editedDecision: ScoredTeamAiDecision = { ...decision, data: { ...decision.data } };
             if (bonusEditedFields?.wager !== undefined && typeof (editedDecision as unknown as Record<string, any>).data.wager === 'number') {
@@ -254205,7 +254362,12 @@ function dispatchGameSettingsChange(
       const MAX_DECISION_ATTEMPTS = 10;
 
       const getNextCandidate = (actorId: string): ScoredTeamAiDecision => {
-        return resolveTeamAiDecisionViaEngine(actorId, rejectedDecisionSignatures) as ScoredTeamAiDecision;
+        const next = resolveTeamAiDecisionViaEngine(actorId, rejectedDecisionSignatures) as ScoredTeamAiDecision;
+        // V11.1: a turn that starts again after a load keeps today's "no"s (they are in the save); the engines above do not read them.
+        const turnedDown = isV111Match(gameStateLiveRef.current) ? getRejectedProposalSignatures(actorId, gameState.day) : null;
+        if (!turnedDown?.size || !turnedDown.has(v111ProposalMark(next))) return next;
+        return getRankedTeamAiDecisions(actorId).find(c => !turnedDown.has(v111ProposalMark(c)) && !rejectedDecisionSignatures.has(getDecisionSignature(c)))
+          || AI_DECISION_ENGINE_SAFE_FALLBACK_DECISION as unknown as ScoredTeamAiDecision;
       };
 
       if (!copilotWaitingHandoff && gameSettings.teamCompetitiveAiEnabled && gameSettings.teamInitiativeEnabled && (actor.sabotageProtectionExpiresTurn || 0) >= gameState.turnCounter) {
@@ -255032,6 +255194,7 @@ function dispatchGameSettingsChange(
     }
   }, [addNotification, applyActorActionOverride, evaluateTeamActionBankDraw, evaluateTeamAiOverrideEligibility, evaluateTeamActionLendEligibility, lendAction, executeTeamAiAction, finishTeamAiTurn, findExecutableTeamPlanStepDecision, findExecutableSequenceStepDecision, advanceSequenceProgress, mintActionToken, redeemActionToken, isReservationHardBlocked, evaluateTeamEmergencyActionTrigger, triggerTeamEmergencyAction, evaluateGuaranteedRecoveryAction, searchProductiveRecoveryLadder, evaluateAiTeamExceptionPolicy, buildGovernorExceptionApprovalRequest, revalidatePlannedTeamAiDecision, appendTeamAiTraceNote, gainTeamInitiative, checkRoleFulfillment, evaluateTeamInitiativeSpendOpportunity, detectComboBonus, runApprovedOverrideBonusActions, evaluateActionRequirements, buildApprovalRequest, resolveApprovalRequest, createTreasuryFundingRequest, evaluateAiTeamFundingPolicy, resolveTreasuryFundingRequest, buildTreasuryApprovalRequest, getTeamActors, confirmationDialog.isOpen, gameSettings, gameSettings.teamActionBankEnabled, gameSettings.teamActionBankTransparencyEnabled, gameSettings.teamAiActionOverridesEnabled, gameSettings.teamAiActionLendingEnabled, gameSettings.teamAiActionLendingTransparencyEnabled, gameSettings.teamAiEmergencyActionsEnabled, gameSettings.teamCompetitiveAiEnabled, gameSettings.teammatePerformanceSync2Enabled, gameSettings.guaranteedRecoveryProtocolEnabled, gameSettings.teammatePerformanceSync2TransparencyEnabled, gameSettings.parallelAiPlanningEnabled, gameSettings.parallelAiPlanningTransparencyEnabled, gameSettings.teamModeAiSystemProfile, gameSettings.teamModeAiSystemsEnabled, gameSettings.actionRequirementsEnabled, gameSettings.actionRequirementsTransparencyEnabled, gameSettings.teamAiActionSequencesEnabled, gameState.currentActorId, gameState.day, gameState.gameMode, gameState.isAiThinking, gameState.roundNumber, gameState.selectedMode, getActorActionBudget, getActorDisplayName, getActorState, getRankedTeamAiDecisions, isTeamMode, resolveTeamAiDecisionViaEngine, postTeamMessage, reserveTeamTarget, showConfirmation, shouldTeamActorUseOverride, updateActorState, updateTeamState, refreshTeamLiquidityLedger, appendAiOperationsEvent, buildAiOperationsEventBase, dispatchAuthoritativeGameActivityLedgerEvent, appendPipelineStageRecord, capturePipelineExecutionDelta, gameSettings.aiPipelineInspectorEnabled, latestDecisionTraceByActor, appendReplayCheckpoint]);
 
+  const [v111LoadCount, setV111LoadCount] = useState(0); // V11.1: a save of this very teammate turn changes neither the actor nor the turn, so the turn below never started again and the match stood still
   const performTeamAiTurnRef = useRef(performTeamAiTurn);
   useEffect(() => { performTeamAiTurnRef.current = performTeamAiTurn; }, [performTeamAiTurn]);
   startReleasedTeamAiTurnRef.current = () => {
@@ -255081,7 +255244,7 @@ function dispatchGameSettingsChange(
       }
     };
     // performTeamAiTurn is deliberately absent -- see the solo scheduler above.
-  }, [gameState.autoplay?.enabled, gameState.autoplay?.paused, gameState.autoplay?.speed, gameState.currentActorId, gameState.turnCounter, gameState.gameMode, gameState.isAiThinking, gameState.selectedMode, gameState.takeoverSession?.status, getActorState, isTeamMode]);
+  }, [gameState.autoplay?.enabled, gameState.autoplay?.paused, gameState.autoplay?.speed, gameState.currentActorId, gameState.turnCounter, gameState.gameMode, gameState.isAiThinking, gameState.selectedMode, gameState.takeoverSession?.status, getActorState, isTeamMode, v111LoadCount]);
 
   // =========================================
   // THEME SYSTEM - Comprehensive Light/Dark Mode
@@ -256555,225 +256718,52 @@ function dispatchGameSettingsChange(
   ]);
 
   // MILESTONE 3 REMEDIATION: ACTION DISPATCH HANDLERS
-
-  const handleAcceptContract = useCallback((contractId: string) => {
-    if (v96BlockHumanAction('Accepting a contract')) return;
-    const actorId = player.id || 'player';
-    const teamId = player.teamId || 'team_player';
-    const execCtx: ActionExecutionContext = {
-      active: true,
-      operation: 'accept_regional_contract',
-      actorId,
-      teamId
-    };
-    const action: GameAction = {
-      type: 'accept_regional_contract',
-      actorId,
-      teamId,
-      item: contractId,
-      parameters: { contractId }
-    };
-    const res = reduceGameAction({ ...gameState, gameSettings } as any, action, execCtx);
-    if (res && res.success && res.nextState) {
-      dispatchGameState({ type: 'LOAD_STATE', payload: res.nextState });
-      if (addNotification) {
-        addNotification(`Accepted contract ${contractId}`, 'success', true);
+  /** V11.1: the one way a contract, project, expedition or relic button acts: the real player goes in, only what changed comes back, and a refusal costs nothing. */
+  const v111PressWorldButton = useCallback((button: V111WorldButton, p: V111WorldParams) => {
+    const def = V111_WORLD_BUTTONS[button], v111 = isV111Match(gameStateLiveRef.current);
+    if ((v111 || !def.anyTurnBefore) && v96BlockHumanAction(def.label)) return;
+    const refuse = (why: string) => { addNotification(why, 'warning', true); if (def.help) reportBlockedActionRef.current?.(def.help, why); };
+    const commit = () => {
+      const before: any = playerRef.current;
+      const out = v111RunWorldButton(button, p, gameStateLiveRef.current, before, aiPlayerRef.current, gameSettings, getActionPointCost(def.ap, gameSettings, false));
+      if (!out.ok) { refuse(out.text); return; }
+      // The refs move at once, so a second press in the same instant finds the money and goods already gone.
+      if (out.player) {
+        const paid = { type: 'MERGE_STATE' as const, payload: out.player }, learned = { type: 'GAIN_XP' as const, payload: { amount: out.xp } };
+        dispatchPlayer(paid); playerRef.current = playerReducer(playerRef.current, paid);
+        if (out.xp > 0) { dispatchPlayer(learned); playerRef.current = playerReducer(playerRef.current, learned); }
+        gameStateLiveRef.current = { ...gameStateLiveRef.current, ...out.world } as typeof gameStateLiveRef.current;
       }
-    } else if (addNotification) {
-      const c = listRegionalContracts(gameState).find((x: any) => x.id === contractId);
-      const blocker = contractAcceptBlocker(c, player, gameState, gameSettings) || v101WorldEntryGate(gameState, gameSettings, 'ask_accept_contract').reason || 'This contract cannot be accepted right now.'; // V10.1 (SECTION 20BI): a switched-off system says so
-      addNotification(blocker, 'warning', true);
-      reportBlockedActionRef.current?.('contract_accept', blocker);
-    }
-  }, [gameState, gameSettings, player, addNotification]);
+      dispatchGameState({ type: 'LOAD_STATE', payload: out.world });
+      addNotification(out.text, 'success', true);
+      appendGameActivityLedgerEvent('decision', { actorId: String(before?.id || 'player'), eventType: def.type, summary: out.text });
+    };
+    if (!v111) { commit(); return; }
+    const why = v111WorldBlocker(button, p, gameStateLiveRef.current, playerRef.current, gameSettings);
+    if (why) { refuse(why); return; }
+    const gate = validateActionPointRequest(playerRef.current, def.ap, gameSettings);
+    if (gate.allowed) { commit(); return; }
+    const short = v99OverrideCashShortfall(Number(playerRef.current?.money), gate, v111WorldPrice(button, p, gameStateLiveRef.current, playerRef.current), 'this');
+    if (short) { refuse(short); return; }
+    requestActionOverrideForAction(def.ap, gate, commit);
+  }, [gameSettings, addNotification, appendGameActivityLedgerEvent, requestActionOverrideForAction]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const handleAcceptContract = useCallback((contractId: string) => v111PressWorldButton('accept', { contractId }), [v111PressWorldButton]);
 
   /** V9.1: hand over whatever the active contract needs right now (resources here, capital, infrastructure). */
-  const handleDeliverContract = useCallback((contractId: string) => {
-    if (v96BlockHumanAction('Contract delivery')) return;
-    const actorId = player.id || 'player';
-    const teamId = player.teamId || 'team_player';
-    const before = listRegionalContracts(gameState).find((x: any) => x.id === contractId);
-    const res = reduceGameAction(gameState, { type: 'deliver_contract_objectives', actorId, teamId, item: contractId, parameters: { contractId } } as GameAction, { active: true, operation: 'deliver_contract_objectives', actorId, teamId });
-    if (res && res.success && res.nextState) {
-      dispatchGameState({ type: 'LOAD_STATE', payload: res.nextState });
-      const after = listRegionalContracts(res.nextState as any).find((x: any) => x.id === contractId);
-      addNotification(after?.status === 'completed' ? `Contract complete: ${after.title || contractId}. Rewards credited.` : `Delivered to ${before?.title || contractId}.`, 'success', true);
-    } else {
-      const probe = before ? deliverContractObjectives(JSON.parse(JSON.stringify(before)), JSON.parse(JSON.stringify(player)), gameState) : { notes: [] as string[] };
-      addNotification(probe.notes[0] || 'Nothing to deliver yet.', 'warning', true);
-      reportBlockedActionRef.current?.('contract_deliver', probe.notes[0] || 'Nothing to deliver yet — contract objective not ready.');
-    }
-  }, [gameState, player, addNotification]);
+  const handleDeliverContract = useCallback((contractId: string) => v111PressWorldButton('deliver', { contractId }), [v111PressWorldButton]);
 
-  const handleFulfillContract = useCallback((contractId: string) => {
-    if (v96BlockHumanAction('Contract fulfilment')) return;
-    const actorId = player.id || 'player';
-    const teamId = player.teamId || 'team_player';
-    const execCtx: ActionExecutionContext = {
-      active: true,
-      operation: 'fulfill_regional_contract',
-      actorId,
-      teamId
-    };
-    const action: GameAction = {
-      type: 'fulfill_regional_contract',
-      actorId,
-      teamId,
-      item: contractId,
-      parameters: { contractId }
-    };
-    const res = reduceGameAction(gameState, action, execCtx);
-    if (res && res.success && res.nextState) {
-      dispatchGameState({ type: 'LOAD_STATE', payload: res.nextState });
-      if (addNotification) {
-        addNotification(`Successfully fulfilled regional contract! Rewards credited.`, 'success', true);
-      }
-    } else if (addNotification) {
-      addNotification('Contract objectives are not complete yet.', 'warning', true);
-      reportBlockedActionRef.current?.('contract_fulfil', 'Contract objectives are not complete yet.');
-    }
-  }, [gameState, player.id, player.teamId, addNotification]);
+  const handleFulfillContract = useCallback((contractId: string) => v111PressWorldButton('fulfil', { contractId }), [v111PressWorldButton]);
 
-  const handleFundInfrastructure = useCallback((projectId: string, amount: number) => {
-    if (v96BlockHumanAction('Infrastructure funding')) return;
-    // V10.1 (SECTION 20BI): one gate for every way a player puts money into a project (faction "Fund now", the Infrastructure screen): a V10.1 match that switched infrastructure off says so and spends nothing.
-    const v101FundGate = v101WorldEntryGate(gameState, gameSettings, 'faction_fund');
-    if (!v101FundGate.allowed) { addNotification?.(v101FundGate.reason || '', 'warning', true); return; }
-    const target: any = (gameState.infrastructureProjects as any)?.[projectId];
-    if (target?.status === 'locked') {
-      // V9.3: competing projects share a site — the canonical action refuses a locked project; say why.
-      addNotification?.(`${target.title || projectId} is closed: ${target.lockedReason || 'not yet open for investment'}.`, 'warning', true);
-      return;
-    }
-    const actorId = player.id || 'player';
-    const teamId = player.teamId || 'team_player';
-    const execCtx: ActionExecutionContext = {
-      active: true,
-      operation: 'invest_infrastructure_project',
-      actorId,
-      teamId
-    };
-    const action: GameAction = {
-      type: 'invest_infrastructure_project',
-      actorId,
-      teamId,
-      investmentAmount: amount,
-      parameters: { projectId, amount }
-    };
-    const res = reduceGameAction(gameState, action, execCtx);
-    if (res && res.nextState) {
-      dispatchGameState({ type: 'LOAD_STATE', payload: res.nextState });
-      if (addNotification) {
-        addNotification(`Invested $${amount.toLocaleString('en-AU')} into project ${projectId}`, 'success', true);
-      }
-    }
-  }, [gameState, gameSettings.stateInfrastructureEnabled, player.id, player.teamId, addNotification]); // eslint-disable-line react-hooks/exhaustive-deps
+  const handleFundInfrastructure = useCallback((projectId: string, amount: number) => v111PressWorldButton('fund', { projectId, amount }), [v111PressWorldButton]);
 
-  const handleLaunchExpedition = useCallback((targetId: string, riskChoice: ExpeditionRiskChoice = 'balanced') => {
-    if (v96BlockHumanAction('Launching an expedition')) return;
-    const actorId = player.id || 'player';
-    const teamId = player.teamId || 'team_player';
-    const target = gameState.expeditionTargets?.[targetId];
-    const prepCost = target ? calculateExpeditionPrepCost(target) : 5000;
-    const execCtx: ActionExecutionContext = {
-      active: true,
-      operation: 'start_expedition',
-      actorId,
-      teamId
-    };
-    const action: GameAction = {
-      type: 'start_expedition',
-      actorId,
-      teamId,
-      parameters: { targetId, riskChoice }
-    };
-    // V9.7 (SECTION 20AO): with canonicalActionRoutingV97 on, the reducer works from the live actors and settings (the
-    // Co-Pilot's runtime bundle — the game state's own copies lag behind), so the launch reaches the expedition-target
-    // handler and pays from the real purse; the paid player is written back, as accepted Co-Pilot moves already are,
-    // and a refused launch says so. Off: V9.6's call exactly.
-    const routingOn = gameSettings.canonicalActionRoutingV97 === true;
-    const res = reduceGameAction(routingOn ? canonicalStateFromLiveRuntime(coPilotRuntimeContext) : gameState, action, execCtx);
-    if (res && res.nextState) {
-      dispatchGameState({ type: 'LOAD_STATE', payload: res.nextState });
-      const launched = !routingOn || res.success;
-      if (routingOn && res.success) {
-        const paidActor = res.nextState.actorsById?.[actorId];
-        if (paidActor) dispatchPlayer({ type: 'LOAD_STATE', payload: paidActor });
-      }
-      if (addNotification) {
-        if (launched) addNotification(`Expedition team departed for ${target?.name || targetId} (Cost: $${prepCost.toLocaleString('en-AU')})`, 'info', true);
-        else addNotification(`Failed to launch expedition to ${target?.name || targetId}. Required cost: $${prepCost.toLocaleString('en-AU')}`, 'error', true);
-      }
-    } else if (addNotification) {
-      addNotification(`Failed to launch expedition to ${target?.name || targetId}. Required cost: $${prepCost.toLocaleString('en-AU')}`, 'error', true);
-    }
-  }, [gameState, gameSettings, coPilotRuntimeContext, player.id, player.teamId, addNotification]);
+  const handleLaunchExpedition = useCallback((targetId: string, riskChoice: ExpeditionRiskChoice = 'balanced') => v111PressWorldButton('launch', { targetId, riskChoice }), [v111PressWorldButton]);
 
-  const handleResolveExpeditionNode = useCallback((expeditionId: string) => {
-    const actorId = player.id || 'player';
-    const teamId = player.teamId || 'team_player';
-    const execCtx: ActionExecutionContext = {
-      active: true,
-      operation: 'resolve_expedition_node',
-      actorId,
-      teamId
-    };
-    const action: GameAction = {
-      type: 'resolve_expedition_node',
-      actorId,
-      teamId,
-      parameters: { expeditionId }
-    };
-    const res = reduceGameAction(gameState, action, execCtx);
-    if (res && res.nextState) {
-      dispatchGameState({ type: 'LOAD_STATE', payload: res.nextState });
-    }
-  }, [gameState, player.id, player.teamId]);
+  const handleResolveExpeditionNode = useCallback((expeditionId: string) => v111PressWorldButton('node', { expeditionId }), [v111PressWorldButton]);
 
-  const handleResolveExpeditionBeatChoice = useCallback((expeditionId: string, choiceId: string) => {
-    const actorId = player.id || 'player';
-    const teamId = player.teamId || 'team_player';
-    const execCtx: ActionExecutionContext = {
-      active: true,
-      operation: 'resolve_expedition_beat_choice',
-      actorId,
-      teamId
-    };
-    const action: GameAction = {
-      type: 'resolve_expedition_beat_choice',
-      actorId,
-      teamId,
-      parameters: { expeditionId, choiceId }
-    };
-    const res = reduceGameAction(gameState, action, execCtx);
-    if (res && res.nextState) {
-      dispatchGameState({ type: 'LOAD_STATE', payload: res.nextState });
-    }
-  }, [gameState, player.id, player.teamId]);
+  const handleResolveExpeditionBeatChoice = useCallback((expeditionId: string, choiceId: string) => v111PressWorldButton('beat', { expeditionId, choiceId }), [v111PressWorldButton]);
 
-  const handleEquipRelic = useCallback((relicId: string, slot: RelicSlot) => {
-    const actorId = player.id || 'player';
-    const teamId = player.teamId || 'team_player';
-    const execCtx: ActionExecutionContext = {
-      active: true,
-      operation: 'equip_relic',
-      actorId,
-      teamId
-    };
-    const action: GameAction = {
-      type: 'equip_relic',
-      actorId,
-      teamId,
-      parameters: { relicId, slot }
-    };
-    const res = reduceGameAction(gameState, action, execCtx);
-    if (res && res.nextState) {
-      dispatchGameState({ type: 'LOAD_STATE', payload: res.nextState });
-      if (addNotification) {
-        addNotification(`Equipped relic in ${slot} slot`, 'success', true);
-      }
-    }
-  }, [gameState, player.id, player.teamId, addNotification]);
+  const handleEquipRelic = useCallback((relicId: string, slot: RelicSlot) => v111PressWorldButton('equip', { relicId, slot }), [v111PressWorldButton]);
 
   const handleUnequipRelic = useCallback((slot: RelicSlot) => {
     const actorId = player.id || 'player';
@@ -257862,6 +257852,8 @@ function dispatchGameSettingsChange(
       isTeamMode,
       isAiOnly: v9IsAiOnlyMatch,
       negotiationMode: Boolean(gameSettings.negotiationMode),
+      rivalStakes: v111RivalStakes(gameState, gameSettings),
+      olderMatch: !isV111Match(gameState),
       defaultDepositAmount: Number(regionDepositInput) || null,
       player: {
         id: playerId,
@@ -258053,6 +258045,7 @@ function dispatchGameSettingsChange(
         teamRegions: teamId === TEAM_PLAYER_ID ? playerControlledRegions : aiControlledRegions,
         opponentRegions: teamId === TEAM_PLAYER_ID ? aiControlledRegions : playerControlledRegions
       },
+      rivalStakes: v111RivalStakes(gs, gameSettings),
       scenarioObjectives: isFriendly ? ((gs.scenarioObjectives || gs.activeScenarioConfig?.objectives || []) as any[]).slice(0, 5).map(o => String(o?.label || o?.description || o?.id || '')).filter(Boolean) : [],
       playerPlan: plan && plan.status !== 'cancelled' && plan.status !== 'completed' ? { objective: String(plan.primaryObjective || plan.title || ''), secondary: plan.secondaryObjective ? String(plan.secondaryObjective) : null, regions: Array.isArray(plan.regions) ? plan.regions.map(String) : [], status: String(plan.status || 'active') } : null,
       brainGoal: (() => {
@@ -258138,7 +258131,7 @@ function dispatchGameSettingsChange(
       } as any));
       if (friendly && stored && !isolated) {
         const notable = teamOsLedgerEvents(stored, state).find(ev => ['major_replan', 'contingency_activated', 'contingency_resolved', 'objective_completed', 'strategy_completed'].includes(ev.kind));
-        if (notable) addNotification(`🧭 ${notable.summary}`.slice(0, 180), 'info', false, 'system');
+        if (notable) addNotification(`🧭 ${notable.summary.replace(/^Team Strategy rev \d+ \([^)]*\): /, 'Your team changed its plan. ')}`.slice(0, 180), 'info', false, 'system');
         const newProposal = state.proposals.find(p => p.status === 'open' && !(stored.proposals || []).some(q => q.id === p.id));
         if (newProposal) addNotification(`🧭 Team proposal: ${newProposal.reason}`.slice(0, 180), 'info', false, 'system');
       }
@@ -259207,6 +259200,8 @@ function dispatchGameSettingsChange(
   const lrPresentInputs = useMemo(() => v101WorldPresentLrInputs(lrInputs, v101WorldOffNow), [lrInputs, v101WorldOffNow]);
   lrViewRef.current = swrEnabled && lrState ? { state: lrPresentState || lrState, inputs: lrPresentInputs, viewerId: String(player?.id || 'player'), viewerKeys: lrViewerKeys, names: swrInputs.ownerNames, timeWord: v101TimeWordNow } : null;
   const lrInputsRef = useRef(lrInputs); lrInputsRef.current = lrInputs;
+  // V11.1: a crisis of a switched-off system stands still, so the national systems leave it out (they already skip dormant chains). An older match keeps counting it: these systems send events into its world.
+  const nationalCrises = useMemo(() => ((gameState.crisisChainState?.activeCrisisChains || []) as any[]).filter(c => gameSettings.dynamicCrisisChainsEnabled || !isV111Match(gameState) || !v111CrisisIsLive(c)), [gameState.crisisChainState, gameState.rulesVersion, gameSettings.dynamicCrisisChainsEnabled]); // eslint-disable-line react-hooks/exhaustive-deps
   // Rival AI: regional valuation as a bounded scoring input (uses only public regional state + the AI's own holdings).
   lrDecisionAdjustRef.current = swrEnabled && lrState ? (actorId: string, decisions: any[]) => {
     const a = dnAllActors.find(x => String(x.id) === actorId);
@@ -259507,8 +259502,8 @@ function dispatchGameSettingsChange(
   const nsInputs = useMemo<NationalSystemsInputs>(() => buildNationalSystemsInputs({
     // V10.1 (SECTION 20BI): a V10.1 match gives National Systems the same shared project list the other two world systems read.
     turn: lrInputs.turn, lr: lrState, projects: (isV101Match(gameState) ? v101WorldProjects(gameState, gameState.infrastructureProjects, V101_WORLD_PROJECT_CAP) : gameState.infrastructureProjects) as any,
-    crises: (gameState.crisisChainState?.activeCrisisChains || []) as any[], modifiers: nsModifiersLive
-  }), [lrInputs.turn, lrState, gameState.infrastructureProjects, gameState.rulesVersion, gameState.crisisChainState, nsModifiersLive]);
+    crises: nationalCrises, modifiers: nsModifiersLive
+  }), [lrInputs.turn, lrState, gameState.infrastructureProjects, gameState.rulesVersion, nationalCrises, nsModifiersLive]);
   const nsHash = useMemo(() => nationalSystemsInputHash(nsInputs), [nsInputs]);
   const nsState = useMemo<NationalSystemsState | null>(() => (nsEnabled ? computeNationalSystems(nsInputs, nsPersistedRef.current, { emit: false }).state : null),
     [nsEnabled, nsHash, nsPersisted?.revision]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -259884,8 +259879,8 @@ function dispatchGameSettingsChange(
   const srPersistedRef = useRef<SystemicRiskPersisted | null>(srPersisted); srPersistedRef.current = srPersisted;
   const srInputs = useMemo<SystemicRiskInputs | null>(() => (srEnabled && nsState ? buildSystemicRiskInputs({ turn: lrInputs.turn, national: nsState, industries: scState, networks: inState, megaprojects: mpEnabled ? mpPersisted : null,
     innovation: icEnabled ? icState : null, direction: ndProfile ? { primary: ndProfile.primaryDirection, secondary: ndProfile.secondaryDirection } : null, projects: gameState.infrastructureProjects as any,
-    crises: (gameState.crisisChainState?.activeCrisisChains || []) as any[], stability: gameState.publicStabilityState || null, viewer: player || null }) : null),
-    [srEnabled, nsState, lrInputs.turn, scState, inState, mpEnabled, mpPersisted, icEnabled, icState, ndProfile?.primaryDirection, ndProfile?.secondaryDirection, gameState.infrastructureProjects, gameState.crisisChainState, gameState.publicStabilityState, player?.money, player?.loans]); // eslint-disable-line react-hooks/exhaustive-deps
+    crises: nationalCrises, stability: gameState.publicStabilityState || null, viewer: player || null }) : null),
+    [srEnabled, nsState, lrInputs.turn, scState, inState, mpEnabled, mpPersisted, icEnabled, icState, ndProfile?.primaryDirection, ndProfile?.secondaryDirection, gameState.infrastructureProjects, nationalCrises, gameState.publicStabilityState, player?.money, player?.loans]); // eslint-disable-line react-hooks/exhaustive-deps
   const srHash = useMemo(() => (srInputs ? systemicRiskInputHash(srInputs) : ''), [srInputs]);
   const srState = useMemo<NationalSystemicRiskState | null>(() => (srInputs ? computeSystemicRisk(srInputs, srPersistedRef.current, { emit: false }).state : null),
     [srHash, srInputs, srPersisted?.revision]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -259950,8 +259945,8 @@ function dispatchGameSettingsChange(
   const npStrategyKey = JSON.stringify(gi3Live?.active ? [gi3Live.active.mission?.label, (gi3Live.active.goals || []).map((g: any) => [g.label, g.regionId])] : null);
   const npSr = useMemo<SystemicRiskInputs | null>(() => (npEnabled && nsState ? (srInputs || buildSystemicRiskInputs({ turn: lrInputs.turn, national: nsState, industries: scState, networks: inState, megaprojects: mpEnabled ? mpPersisted : null,
     innovation: icEnabled ? icState : null, direction: ndProfile ? { primary: ndProfile.primaryDirection, secondary: ndProfile.secondaryDirection } : null, projects: gameState.infrastructureProjects as any,
-    crises: (gameState.crisisChainState?.activeCrisisChains || []) as any[], stability: gameState.publicStabilityState || null, viewer: player || null })) : null),
-    [npEnabled, nsState, srInputs, lrInputs.turn, scState, inState, mpEnabled, mpPersisted, icEnabled, icState, ndProfile?.primaryDirection, ndProfile?.secondaryDirection, gameState.infrastructureProjects, gameState.crisisChainState, gameState.publicStabilityState]); // eslint-disable-line react-hooks/exhaustive-deps
+    crises: nationalCrises, stability: gameState.publicStabilityState || null, viewer: player || null })) : null),
+    [npEnabled, nsState, srInputs, lrInputs.turn, scState, inState, mpEnabled, mpPersisted, icEnabled, icState, ndProfile?.primaryDirection, ndProfile?.secondaryDirection, gameState.infrastructureProjects, nationalCrises, gameState.publicStabilityState]); // eslint-disable-line react-hooks/exhaustive-deps
   const npInputs = useMemo<NationalPriorityInputs | null>(() => {
     if (!npSr) return null; const c = gi3Live?.active;
     const strategy = c && c.status === 'active' ? { label: String(c.mission?.label || 'Your strategy'), text: [c.mission?.label || '', ...((c.goals || []) as any[]).map(g => String(g.label || ''))].join(' '), regionIds: Array.from(new Set(((c.goals || []) as any[]).map(g => g.regionId).filter((r: any) => typeof r === 'string' && REGIONS[r]))) as string[] } : null;
@@ -260112,6 +260107,7 @@ function dispatchGameSettingsChange(
       turn: lrInputs.turn,
       viewerId: npViewerId,
       gameState,
+      gameSettings,
       player,
       regionalFactions: rfState,
       nationalSystems: nsState,
@@ -260126,7 +260122,7 @@ function dispatchGameSettingsChange(
       workforce: wfEnabled ? wfState : null,
       persisted: sc11PersistedRef.current
     });
-  }, [sc11Enabled, nsState, lrInputs.turn, npViewerId, gameState.infrastructureProjects, gameState.crisisChainState, gameState.publicStabilityState, gameState.teamOperatingSystem?.governanceMode, player?.id, rfState, scState, inState, mpEnabled, mpPersisted, ndEnabled, ndProfile, icEnabled, icState, srEnabled, srState, npEnabled, npState, egEnabled, egState, wfEnabled, wfState, sc11Persisted?.revision]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [sc11Enabled, nsState, lrInputs.turn, npViewerId, gameState.infrastructureProjects, nationalCrises, gameState.publicStabilityState, gameState.teamOperatingSystem?.governanceMode, player?.id, rfState, scState, inState, mpEnabled, mpPersisted, ndEnabled, ndProfile, icEnabled, icState, srEnabled, srState, npEnabled, npState, egEnabled, egState, wfEnabled, wfState, sc11Persisted?.revision]); // eslint-disable-line react-hooks/exhaustive-deps
   const sc11InputsRef = useRef<StateCapacitySystemInputs | null>(sc11Inputs); sc11InputsRef.current = sc11Inputs;
   const sc11Hash = useMemo(() => (sc11Inputs ? stateCapacityInputHash(sc11Inputs, sc11PersistedRef.current) : ''), [sc11Inputs, sc11Persisted?.revision]);
   const sc11State = useMemo<NationalStateCapacityState | null>(() => (sc11Inputs ? computeNationalStateCapacity(sc11Inputs, sc11PersistedRef.current).state : null),
@@ -260187,6 +260183,7 @@ function dispatchGameSettingsChange(
       turn: lrInputs.turn,
       viewerId: npViewerId,
       gameState,
+      gameSettings,
       player,
       livingRegions: lrState,
       regionalFactions: rfState,
@@ -260203,7 +260200,7 @@ function dispatchGameSettingsChange(
       stateCapacity: sc11Enabled ? sc11State : null,
       persisted: pf12PersistedRef.current
     });
-  }, [pf12Enabled, nsState, lrInputs.turn, npViewerId, gameState.infrastructureProjects, gameState.crisisChainState, gameState.publicStabilityState, player?.id, lrState, rfState, scState, inState, mpEnabled, mpPersisted, ndEnabled, ndProfile, icEnabled, icState, srEnabled, srState, npEnabled, npState, egEnabled, egState, wfEnabled, wfState, sc11Enabled, sc11State, pf12Persisted?.revision]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [pf12Enabled, nsState, lrInputs.turn, npViewerId, gameState.infrastructureProjects, nationalCrises, gameState.publicStabilityState, player?.id, lrState, rfState, scState, inState, mpEnabled, mpPersisted, ndEnabled, ndProfile, icEnabled, icState, srEnabled, srState, npEnabled, npState, egEnabled, egState, wfEnabled, wfState, sc11Enabled, sc11State, pf12Persisted?.revision]); // eslint-disable-line react-hooks/exhaustive-deps
   const pf12Hash = useMemo(() => (pf12Inputs ? publicFinanceInputHash(pf12Inputs, pf12PersistedRef.current) : ''), [pf12Inputs, pf12Persisted?.revision]);
   const pf12State = useMemo<NationalPublicFinanceState | null>(() => (pf12Inputs ? computeNationalPublicFinance(pf12Inputs, pf12PersistedRef.current).state : null),
     [pf12Hash, pf12Inputs, pf12Persisted?.revision]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -260278,7 +260275,7 @@ function dispatchGameSettingsChange(
       stateCapacity: sc11Enabled ? sc11State : null,
       publicFinance: pf12Enabled ? pf12State : null
     });
-  }, [hh13Enabled, nsState, lrInputs.turn, gameState.infrastructureProjects, gameState.crisisChainState, gameState.publicStabilityState, gameSettings.selectedScenarioId, lrState, scState, inState, mpEnabled, mpPersisted, ndEnabled, ndProfile, icEnabled, icState, srEnabled, srState, npEnabled, npState, egEnabled, egState, wfEnabled, wfState, sc11Enabled, sc11State, pf12Enabled, pf12State, hh13Persisted?.revision]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [hh13Enabled, nsState, lrInputs.turn, gameState.infrastructureProjects, nationalCrises, gameState.publicStabilityState, gameSettings.selectedScenarioId, lrState, scState, inState, mpEnabled, mpPersisted, ndEnabled, ndProfile, icEnabled, icState, srEnabled, srState, npEnabled, npState, egEnabled, egState, wfEnabled, wfState, sc11Enabled, sc11State, pf12Enabled, pf12State, hh13Persisted?.revision]); // eslint-disable-line react-hooks/exhaustive-deps
   const hh13Hash = useMemo(() => (hh13Inputs ? householdEconomyInputHash(hh13Inputs) : ''), [hh13Inputs]);
   const hh13StateRef = useRef<NationalHouseholdEconomyState | null>(null);
   const hh13State = useMemo<NationalHouseholdEconomyState | null>(() => {
@@ -260595,6 +260592,17 @@ function dispatchGameSettingsChange(
     if (plan.startCrisis) appendGameActivityLedgerEvent('decision', { eventType: 'content_crisis', summary: `Crisis begins: ${plan.startCrisis.title}` } as any);
   }, [gameState.day, isLiveIntentMatch, contentEnabled, contentState?.revision]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // V11.1: a paid decision returns its cash on the day it named. It waits for the day's plan, because that step writes the whole content state back.
+  useEffect(() => {
+    if (!isLiveIntentMatch || !contentState || (contentEnabled && Number(contentState.lastPlannedDay || 0) < Number(gameState.day || 1))) return;
+    const gs: any = gameStateLiveRef.current || gameState; const due = v111DueDeals(gs, String(playerRef.current?.id || 'player'));
+    if (!due.length) return;
+    gameStateLiveRef.current = { ...gs, contentState: v111MarkPaid(gs.contentState, due) };
+    dispatchGameState({ type: 'APPLY_CONTENT_STEP', payload: (state: any) => ({ contentState: v111MarkPaid(state.contentState, due) }) });
+    dispatchPlayer({ type: 'UPDATE_MONEY', payload: due.reduce((sum, x) => sum + x.pay, 0) });
+    due.forEach(x => { addNotification(`⚖️ ${x.text}`, 'success', true); appendGameActivityLedgerEvent('decision', { actorId: String(playerRef.current?.id || 'player'), eventType: 'content_dilemma_return', summary: x.text } as any); });
+  }, [gameState.day, isLiveIntentMatch, contentEnabled, contentState]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Crisis stage changes (timer or a player response) keep the stage's canonical modifiers in step.
   useEffect(() => {
     const chains = (gameState.crisisChainState?.activeCrisisChains || []) as CrisisChain[];
@@ -260632,6 +260640,10 @@ function dispatchGameSettingsChange(
       else if (e.k === 'lock_project') locks.push(e.projectId);
       else if (e.k === 'unlock_project') unlocks.push(e.projectId);
     });
+    // V11.1: what the price brings back is fixed now and kept with the decision, so it is paid once, also after a save and a load.
+    const told = v111ChoiceLines(gs, gameSettings, d, res.choice, String(pl?.id || 'player')).join(' ');
+    const deal = v111DilemmaDeal(gs, gameSettings, d, res.choice, String(pl?.id || 'player'));
+    if (deal) { res.state.resolved = res.state.resolved.map(r => (r.id === d.id ? { ...r, deal } : r)); events.push(...v111HalfFares(d, res.choice, deal, day)); }
     if (cashDelta) dispatchPlayer({ type: 'UPDATE_MONEY', payload: cashDelta });
     const nextSt: MatchContentState = { ...res.state, offers: [...res.state.offers, ...offers.map(c => ({ contractId: c.id, templateId: c.v93.templateId, regionId: c.issuingRegionId, offeredDay: day, expiresDay: day + (CONTRACT_TEMPLATE_BY_ID[c.v93.templateId]?.offerDays || 5) }))] };
     dispatchGameState({
@@ -260661,9 +260673,10 @@ function dispatchGameSettingsChange(
       persistRegionalFactions(rfChooseDilemmaOption(sanitizeRegionalFactionsState(rfStateRef.current)!, rfD, res.choice.id, String(pl?.id || 'player'), dnRound));
     }
     appendGameActivityLedgerEvent('decision', { actorId: String(pl?.id || 'player'), eventType: 'content_dilemma_choice', summary: `${d.title}: ${res.choice.label}` } as any);
-    addNotification(`⚖️ ${d.title}: ${res.choice.label}`, 'success', true);
+    gameStateLiveRef.current = { ...gs, contentState: nextSt }; // V11.1: a second press in the same instant finds the decision taken
+    addNotification(`⚖️ ${d.title}: ${res.choice.label}. ${deal ? `You paid ${fmtMoney(v111ChoiceCost(res.choice))}. ` : ''}${told}`, 'success', true);
     return null;
-  }, [gameState, player, dispatchPlayer, dispatchGameState, addNotification, persistRegionalFactions, appendGameActivityLedgerEvent, dnRound, gameSettings.regionalContractsEnabled]);
+  }, [gameState, player, dispatchPlayer, dispatchGameState, addNotification, persistRegionalFactions, appendGameActivityLedgerEvent, dnRound, gameSettings]);
   const dismissContentOpportunity = useCallback((id: string) => {
     dispatchGameState({ type: 'APPLY_CONTENT_STEP', payload: (state: any) => { const st = sanitizeMatchContentState(state.contentState); return st ? { contentState: { ...st, opportunities: st.opportunities.filter(o => o.id !== id), revision: st.revision + 1 } } : {}; } });
   }, [dispatchGameState]);
@@ -261326,6 +261339,16 @@ function dispatchGameSettingsChange(
         return;
     }
   }, [v9ActionSet, requestManualAction, executeIntentRecommendation, handleEndTurn, openIntentNav, pushIntelAnswer, playerControlState, setExperienceLayer, setPlayerControlMode, requestCoPilotStart, handleTakeControl, handleResumeCoPilot, submitIntelligenceQuery, askAI, addNotification, applyTeamOsCommand, resolveTeamOsProposal, activateGI3Draft, controlGI3, dismissGI3Notice, persistGI3State, appendGameActivityLedgerEvent, gameState.turnCounter, player?.money, persistBackgroundAI, dismissBackgroundNotice, setBackgroundMode, updateUiState, wp8State, setV9IntelFeed]);
+
+  // V11.1: how the Play card carries out a move. The Co-Pilot panel and both Co-Pilot windows use the same function, so they always do what their card says.
+  const v111CanAct = playerControlState.isHumanTurn && !playerControlState.copilotHoldsControl && playerControlState.owner !== 'ai_only';
+  const v111DoMove = (id: string) => v94Once(`do_${id}`, () => {
+    const cand = (v9ActionSetView?.ranked || []).find(x => x.id === id);
+    if (!cand) return;
+    const buttons = buildContextualCandidateButtons(cand, playerControlState, { includeWhy: false });
+    const primary = buttons.find(b => b.kind === 'do' || b.kind === 'end_turn') || buttons.find(b => b.kind === 'open');
+    if (primary) handleV9Button(primary);
+  });
 
   const handleV9ControlStart = useCallback(() => {
     requestCoPilotStart(playerControlState.mode === 'rescue' ? 'rescue' : 'autonomous');
@@ -263331,7 +263354,7 @@ function dispatchGameSettingsChange(
                 id="home.dashboard"
                 tab="home"
                 title="🏠 Settings Dashboard & Quick Overview"
-                description="Welcome to the Antigravity Settings Hub. Select a category below or use search to configure rules, AI behavior, and UI options."
+                description="Welcome to the Settings Hub. Select a category below or use search to configure rules, AI behavior, and UI options."
               >
                 <div className="space-y-6">
                   {/* Top Settings Hub Metrics Bar */}
@@ -264989,25 +265012,6 @@ function dispatchGameSettingsChange(
                         {gameSettings.autoHideSettings?.alwaysShowEnabledWidgets ? 'ON' : 'OFF'}
                       </button>
                     </div>
-
-                    <div className="flex items-center justify-between gap-3 p-2 rounded bg-slate-900 border border-slate-800">
-                      <span className="font-medium">Notification Lane Anchor Position</span>
-                      <select
-                        value={gameSettings.notificationLaneSettings?.anchor || 'top_right'}
-                        onChange={(e) => {
-                          const current = gameSettings.notificationLaneSettings || createDefaultNotificationLaneSettings();
-                          const updated = { ...current, anchor: e.target.value as NotificationLaneAnchor };
-                          updateGameSetting('notificationLaneSettings', updated, { settingLabel: 'Notification Lane Anchor', section: 'Interface → Notifications', source: 'direct_player_change' });
-                        }}
-                        className="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-slate-100 text-xs"
-                      >
-                        <option value="top_right">Top Right</option>
-                        <option value="top_center">Top Center</option>
-                        <option value="bottom_right">Bottom Right</option>
-                        <option value="bottom_center">Bottom Center</option>
-                        <option value="dedicated_rail">Dedicated Rail</option>
-                      </select>
-                    </div>
                   </div>
                 </div>
               </SettingsSection>
@@ -265183,7 +265187,7 @@ function dispatchGameSettingsChange(
 	                    <V101RuleLockNote ruleKey="winCondition" settings={gameSettings} />
 	                  </div>)}{/* V11.0 (SECTION 20BN): in the layered view How to win is in ⭐ Essentials */}
 	                  <div className={`${themeStyles.border} border rounded-lg p-3 text-sm`}>
-	                    {WIN_METRIC_PROFILES[gameSettings.winCondition]?.description || 'Money mode: winner is based on raw cash only.'}
+	                    {WIN_METRIC_PROFILES[gameSettings.winCondition]?.description || 'Money mode: the most cash wins, after the loans still owed are taken off.'}
 	                  </div>
                     <div className={`${themeStyles.border} border rounded-lg p-3 space-y-3`}>
                       <div>
@@ -265665,7 +265669,7 @@ function dispatchGameSettingsChange(
                     </button>
                   </div>
                   {([
-                    ['expandedChallengeContentEnabled', 'Expanded Challenge Content (V9.6)', '128 more hand-written challenges on a rotating 4-slot board per region (scout the next rotation for 1 AP). Your V9.3 themes and opening choose the active pools.'],
+                    ['expandedChallengeContentEnabled', 'Expanded Challenge Content (V9.6)', '132 more hand-written challenges on a rotating 4-slot board per region (scout the next rotation for 1 AP). Your V9.3 themes and opening choose the active pools.'],
                     ['proceduralChallengesEnabled', 'Procedural Challenges (V9.6)', 'Deterministic template-generated challenges top up a board once its hand-written ones are used up this season. In a V10.1 match their challenge points can differ after you save and load, until that region\'s board is built again.']
                   ] as Array<['expandedChallengeContentEnabled' | 'proceduralChallengesEnabled', string, string]>).map(([key, label, desc]) => (
                     <div key={key} className="flex items-center justify-between" data-testid={`setting-${key}`}>
@@ -265855,17 +265859,17 @@ function dispatchGameSettingsChange(
                       {[
                         { key: 'scenarioEngineV73Enabled' as keyof GameSettingsState, label: 'Scenario Engine V7.3', desc: 'Core scenario evaluation & objective engine' },
                         { key: 'customScenarioBuilderEnabled' as keyof GameSettingsState, label: 'Custom Scenario Builder', desc: 'Interactive scenario creation & editing' },
-                        { key: 'campaignModeEnabled' as keyof GameSettingsState, label: 'Campaign Story Mode', desc: 'Multi-chapter narrative campaign mode' },
-                        { key: 'campaignEngineEnabled' as keyof GameSettingsState, label: 'Campaign Engine (5 Chapters)', desc: 'Multi-chapter campaign progression' },
+                        { key: 'campaignModeEnabled' as keyof GameSettingsState, label: 'Campaign Story Mode', desc: 'The first chapter of a story campaign and its objectives' },
+                        { key: 'campaignEngineEnabled' as keyof GameSettingsState, label: 'Campaign Engine (5 Chapters)', desc: 'Same switch as above; the later chapters do not open in this version' },
                         { key: 'narrativeEngineEnabled' as keyof GameSettingsState, label: 'Narrative Engine', desc: 'Story intros, outros & event choices' },
                         { key: 'dynamicCrisesEnabled' as keyof GameSettingsState, label: 'Dynamic Crises', desc: 'Escalating crisis events & stability management' },
                         { key: 'dynamicCrisisChainsEnabled' as keyof GameSettingsState, label: 'Dynamic Crisis Chains (4 Chains)', desc: 'Multi-turn escalating crisis events' },
                         { key: 'publicStabilityEnabled' as keyof GameSettingsState, label: 'Public Stability System', desc: 'National stability meter & unrest effects' },
                         { key: 'nationalEventsEnabled' as keyof GameSettingsState, label: 'National Events Engine', desc: 'Country-wide random & scripted events' },
-                        { key: 'careerProgressionEnabled' as keyof GameSettingsState, label: 'Career Progression', desc: 'Player level, XP & unlock progression' },
-                        { key: 'achievementsEnabled' as keyof GameSettingsState, label: 'Achievements System', desc: 'Career badges & achievement tracking' },
-                        { key: 'fogOfWarEnabled' as keyof GameSettingsState, label: 'Fog of War System', desc: 'Hides rival details from you (the one-on-one rival still reads your wealth)' }, // V10.1 (SECTION 20BC): honest text
-                        { key: 'aiRivalryEnabled' as keyof GameSettingsState, label: 'AI Rivalry System', desc: 'Dynamic rival attitudes & rivalry perks' }
+                        { key: 'careerProgressionEnabled' as keyof GameSettingsState, label: 'Career Progression', desc: 'A window with a career level; nothing in a match adds to it in this version' },
+                        { key: 'achievementsEnabled' as keyof GameSettingsState, label: 'Achievements System', desc: 'Achievements in the career window; nothing in a match unlocks them in this version' },
+                        { key: 'fogOfWarEnabled' as keyof GameSettingsState, label: 'Fog of War System', desc: 'INTELLIGENCE predicts the rival only from what you could have seen (the PLAY screen hides nothing, and the rival still reads your wealth)' }, // V10.1 (SECTION 20BC): honest text
+                        { key: 'aiRivalryEnabled' as keyof GameSettingsState, label: 'AI Rivalry System', desc: 'Nothing in a match uses this switch in this version' }
                       ].filter(sw => v113Keep(String(sw.key), 'gameplay.scenarioMode')).map(sw => ( // V11.0 (SECTION 20BN): switches with no effect wait behind Show inactive
                         <div key={String(sw.key)} className="flex items-center justify-between p-2 rounded bg-black/20 border border-white/10">
                           <div className="pr-2">
@@ -270957,7 +270961,7 @@ function dispatchGameSettingsChange(
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="font-semibold">Enable Adaptive AI</div>
-                      <div className="text-sm opacity-75">AI gets more aggressive when falling behind</div>
+                      <div className="text-sm opacity-75">In Team Mode, an AI team that falls behind takes bigger risks; the one-on-one rival plays the same moves</div>
                     </div>
                     <button
                       onClick={() => trackedSetGameSettings("direct_player_change", "🤖 Adaptive AI (Comeback Mode)", prev => ({ ...prev, adaptiveAiEnabled: !prev.adaptiveAiEnabled }))}
@@ -270971,7 +270975,7 @@ function dispatchGameSettingsChange(
                       <div className="flex items-center justify-between">
                         <div>
                           <div className="font-semibold">Pattern Learning</div>
-                          <div className="text-sm opacity-75">AI learns and adapts to your playstyle</div>
+                          <div className="text-sm opacity-75">No AI move uses this in this version; it only adds a line to the decision details</div>
                         </div>
                         <button
                           onClick={() => trackedSetGameSettings("direct_player_change", "🤖 Adaptive AI (Comeback Mode)", prev => ({ ...prev, adaptiveAiPatternLearning: !prev.adaptiveAiPatternLearning }))}
@@ -270983,7 +270987,7 @@ function dispatchGameSettingsChange(
                       <div className="flex items-center justify-between">
                         <div>
                           <div className="font-semibold">Rubber-Banding</div>
-                          <div className="text-sm opacity-75">AI gets stat boosts when far behind</div>
+                          <div className="text-sm opacity-75">Whoever is behind gets help: better odds and prices one on one, and sometimes $300</div>
                         </div>
                         <button
                           onClick={() => trackedSetGameSettings("direct_player_change", "🤖 Adaptive AI (Comeback Mode)", prev => ({ ...prev, adaptiveAiRubberBanding: !prev.adaptiveAiRubberBanding }))}
@@ -270995,7 +270999,7 @@ function dispatchGameSettingsChange(
                       <div className="flex items-center justify-between">
                         <div>
                           <div className="font-semibold">AI Taunts</div>
-                          <div className="text-sm opacity-75">Show AI messages when in comeback mode</div>
+                          <div className="text-sm opacity-75">Short messages from the rival after some of its turns, most often when it is well ahead</div>
                         </div>
                         <button
                           onClick={() => trackedSetGameSettings("direct_player_change", "🤖 Adaptive AI (Comeback Mode)", prev => ({ ...prev, adaptiveAiTauntsEnabled: !prev.adaptiveAiTauntsEnabled }))}
@@ -272627,7 +272631,7 @@ function dispatchGameSettingsChange(
 	                        { label: 'System Messages', key: 'system_messages' }
 	                      ].map(group => {
 	                        const groupTypes = NOTIFICATION_GROUPS[group.key];
-	                        const checked = groupTypes.every(typeKey => gameSettings.notificationSettings?.typeFilters?.[typeKey]);
+	                        const checked = groupTypes.every(typeKey => gameSettings.notificationSettings?.typeFilters?.[typeKey] !== false);
 	                        return (
 	                          <label key={group.key} className="flex items-start gap-2 text-sm cursor-pointer">
 	                            <input
@@ -274415,7 +274419,7 @@ function dispatchGameSettingsChange(
     // V9.9 (SECTION 20AU): toasts that have left the lane stay in the History but are not drawn again; "critical"
     // no longer includes every persistent toast unless classicStickyToasts is on.
     const classicSticky = gameSettings.classicStickyToasts === true;
-    let filtered = filterToastLane(notifications).filter(n => settings.typeFilters[n.notificationType || 'system']);
+    let filtered = filterToastLane(notifications).filter(n => settings.typeFilters[n.notificationType || 'system'] !== false); // V11.1: only what the player switched off is hidden
     // V10.1 (SECTION 20BE): while a tour step is on screen in the guided first match the welcome / unlock announcements wait in the History (the tour step is the one voice).
     if (v101FirstRunVoices(wp8State, glLearning.basicsStep !== null && glSelection.mode !== 'off').holdToasts) filtered = filtered.filter(n => !v101IsFirstRunAnnouncement(n));
     // V9.9 (SECTION 20AT): restored-from-save and end-screen-quiet notifications are history, not toasts
@@ -274760,7 +274764,6 @@ function dispatchGameSettingsChange(
     
     return (
       <div className={v99Pill.wrapper} style={v99Docked ? undefined : { marginTop: 'env(safe-area-inset-top, 0px)' }} data-testid="v96-turn-indicator" data-v99-placement={v99Docked ? 'docked' : v99OverBoard ? 'over-board' : 'floating'} aria-hidden={v99OverBoard ? true : undefined}>
-        {!isSoloRival && !v99OverBoard && <GuardianInlineWarning actionType="end_turn" evaluationResult={evaluateGuardianRiskPipeline({ settings: gameSettings.guardianAiSettings || createDefaultGuardianAiSettings(), gameState, actorId: player.id || 'player', actionType: 'end_turn', actionPayload: {}, source: 'human_direct', day: gameState.day || 1, turn: gameState.turn || 1, currentActionTokens: (player as any).actionPoints || 3, currentCash: player.money, activeContracts: [], activeExpeditions: [], activePlans: [], isReplay: false })} compact className={v99Pill.guardian} />}
         <div role="status" aria-live="polite" data-testid="v96-turn-pill" data-turn-owner={isPlayerTurn ? 'human' : 'ai'} data-ai-phase={isAiTurn ? soloAiPhase : 'idle'} className={`${isPlayerTurn ? v99YourTurnPillTone(themeStyles.success, v99Docked, resolveIsDarkSurface(uiState.theme, systemPrefersDark)) /* W4A (f1-04) */ : themeStyles.ai} ${themeStyles.shadow} ${v99Pill.pill} ${isSoloRival ? 'v96-turn-owner-pulse' : 'animate-pulse'}`}>
           <span className={v99Pill.icon}>{isPlayerTurn ? '👤' : '🤖'}</span>
           <div className={v99Pill.text || undefined}>
@@ -274776,7 +274779,6 @@ function dispatchGameSettingsChange(
         </div>
         {/* V9.9 (SECTION 20AS): "Rival speed: Normal / Fast / Instant" — while the rival plays, and on the player's turn once another pace than Normal is chosen. */}
         {rivalPaceControlShown({ soloRival: isSoloRival, isPlayerTurn, overBoard: v99OverBoard, pace: v99RivalPace, classicLayout: gameSettings.classicPlayScreenLayout === true }) && v99PaceControl(isPlayerTurn)}
-        {isSoloRival && isPlayerTurn && <GuardianInlineWarning actionType="end_turn" evaluationResult={evaluateGuardianRiskPipeline({ settings: gameSettings.guardianAiSettings || createDefaultGuardianAiSettings(), gameState, actorId: player.id || 'player', actionType: 'end_turn', actionPayload: {}, source: 'human_direct', day: gameState.day || 1, turn: gameState.turn || 1, currentActionTokens: (player as any).actionPoints || 3, currentCash: player.money, activeContracts: [], activeExpeditions: [], activePlans: [], isReplay: false })} compact className={v99Pill.guardian} />}
       </div>
     );
   };
@@ -276442,7 +276444,7 @@ function dispatchGameSettingsChange(
           <div style={{ maxWidth: 560 }}>
             <div style={{ fontSize: 20, fontWeight: 800, color: '#93c5fd' }}>Co-Pilot is waiting for other players</div>
             <p style={{ marginTop: 12, color: '#cbd5e1', lineHeight: 1.5 }}>
-              {actorName} is taking their turn. Adam’s turn will resume automatically. Do not refresh.
+              {actorName} is taking their turn. Yours starts by itself afterwards.
             </p>
           </div>
         </div>
@@ -276881,13 +276883,6 @@ function dispatchGameSettingsChange(
         label: 'Replay',
         onClick: () => navigateToSettings('replayDiag'),
         className: actionButtonSecondaryClass
-      },
-      diagnostics: {
-        id: 'diagnostics',
-        icon: '🔬',
-        label: 'Diagnostics',
-        onClick: () => updateUiState({ showSettings: true, settingsActiveTab: 'replayDiag', showAutoModeDiagnosticsDrawer: true }),
-        className: actionButtonSecondaryClass
       }
     };
     const renderActionDescriptor = (descriptor: ActionDescriptor) => {
@@ -276919,7 +276914,7 @@ function dispatchGameSettingsChange(
     };
     const renderContextualActionButtons = () => (
       <>
-        <GuardianInlineWarning actionType="travel" evaluationResult={evaluateGuardianRiskPipeline({ settings: gameSettings.guardianAiSettings || createDefaultGuardianAiSettings(), gameState, actorId: player.id || 'player', actionType: 'travel', actionPayload: {}, source: 'human_direct', day: gameState.day || 1, turn: gameState.turn || 1, currentActionTokens: (player as any).actionPoints || 3, currentCash: player.money, activeContracts: [], activeExpeditions: [], activePlans: [], isReplay: false })} compact />
+        <GuardianInlineWarning actionType="travel" evaluationResult={evaluateGuardianRiskPipeline(v111GuardianContext(gameState, player, gameSettings, 'travel'))} compact />
         {player?.character?.specialAbility && (
           <button
             onClick={activateSpecialAbility}
@@ -277026,7 +277021,6 @@ function dispatchGameSettingsChange(
           regionId: currentObjective.sourceType === 'travel' || currentObjective.sourceType === 'region_control' ? currentObjective.sourceId : undefined
         }, gameState, intentActor, gameSettings)
       : null;
-    const whyThese = uiState.showIntentWhyThese ? buildRecommendationWhyExplanation(recommendedNow, currentObjective) : null;
     const doObjectiveNextStep = () => {
       const next = currentObjective.recommendedNextStep || intentPath?.recommendedNext;
       const match = recommendedNow.find(r => next && (r.actionType === next.actionType || r.title.toLowerCase().includes(String(next.label || '').toLowerCase().slice(0, 12))));
@@ -277221,7 +277215,7 @@ function dispatchGameSettingsChange(
               <div className="mt-1 text-xs opacity-80">Why: {uiState.intentTeaching.why}</div>
               <div className="flex gap-2 mt-2">
                 <button type="button" className="text-xs underline" onClick={() => updateUiState({ intentTeaching: null })}>Got it</button>
-                <button type="button" className="text-xs underline" onClick={() => updateUiState({ showIntentWhyThese: true })}>Explain More</button>
+                <button type="button" className="text-xs underline" onClick={() => { v110ScrollTo('#v9-intel-ranked'); }}>Explain More</button>
               </div>
             </div>
           )}
@@ -277302,7 +277296,7 @@ function dispatchGameSettingsChange(
 
                   {/* Authority Mode Badge */}
                   <span className="px-2 py-0.5 rounded bg-gray-800 text-gray-300 border border-gray-700 text-[11px]">
-                    Mode: {coPilotSettings.authorityMode}
+                    Mode: {playerControlState.modeLabel}
                   </span>
                 </div>
 
@@ -277396,6 +277390,11 @@ function dispatchGameSettingsChange(
     // V9 layer renderers (PLAY / INTELLIGENCE / LAB). They only compose existing surfaces and the
     // V9 adapters defined at component level; no gameplay logic lives here.
     // =========================================================================
+    // V11.1: View Plan and Change Goal both only switched the tab; the plan is far down that page
+    const v111OpenPlan = (part: { showIntentPath: boolean; showIntentChangeGoal: boolean }) => {
+      updateUiState({ ...part, experienceLayer: 'intelligence' });
+      v110AfterPaint(() => { v110ScrollTo('#v9-intel-plan'); });
+    };
     const showAllActions = () => {
       updateUiState({ showIntentAllActions: true, simplifiedMoreOpen: true, experienceLayer: 'play' });
       if (typeof window !== 'undefined') {
@@ -277445,18 +277444,13 @@ function dispatchGameSettingsChange(
     const v9EndTurn = () => { v94Once('end_turn', () => handleV9Button({ id: 'v9_header_end_turn', label: 'End Turn', kind: 'end_turn' })); };
     // V9.6 (SECTION 20AM): one handler-object identity (methods run this render's closures) so V9CohesionPlay can memoise.
     const v9PlayHandlers: V9PlayHandlers = wp7Kit.handlers('v9PlayHandlers', {
-      onDo: id => v94Once(`do_${id}`, () => {
-        const cand = (v9ActionSetView?.ranked || []).find(x => x.id === id);
-        if (!cand) return;
-        const buttons = buildContextualCandidateButtons(cand, playerControlState, { includeWhy: false });
-        const primary = buttons.find(b => b.kind === 'do' || b.kind === 'end_turn') || buttons.find(b => b.kind === 'open');
-        if (primary) handleV9Button(primary);
-      }),
+      onDo: v111DoMove,
       onWhyAction: id => handleV9Button({ id: `why_${id}`, label: 'Why?', kind: 'why', candidateId: id }),
       onWhatIf: label => void submitIntelligenceQuery(`What if I ${label.charAt(0).toLowerCase()}${label.slice(1)}?`),
       onAsk: q => void submitIntelligenceQuery(q),
       onWhyEvent: id => showWorldExplanation(id),
-      onViewPlan: () => setExperienceLayer('intelligence'),
+      onViewPlan: () => v111OpenPlan({ showIntentPath: true, showIntentChangeGoal: false }),
+      onChangeGoal: () => v111OpenPlan({ showIntentPath: false, showIntentChangeGoal: true }),
       onAllActions: showAllActions,
       onDecision: (kind, optionId, refId) => {
         if (kind === 'faction_dilemma') {
@@ -277503,7 +277497,10 @@ function dispatchGameSettingsChange(
       onNav: (t, label) => openIntentNav(navAction(t, label)),
       onAsk: q => void submitIntelligenceQuery(q),
       onTrack: t => { trackIntentGoal(t); addNotification(`🎯 Tracking: ${t.title || t.sourceId}`, 'info', true); },
-      onDismissOpportunity: dismissContentOpportunity
+      onDismissOpportunity: dismissContentOpportunity,
+      effectLines: (d, c) => v111ChoiceLines(gameState, gameSettings, d, c, String(player?.id || 'player')),
+      decisionNote: r => v111DecisionNote(r, gameState, String(player?.id || 'player')),
+      lastDay: matchLengthInDays(Number(gameSettings.totalDays || 0))
     };
     const contentMoment = contentEnabled && isLiveIntentMatch ? selectContentMoment(contentState, gameState.activeEvents || [], (gameState.regionalContracts || {}) as any, Number(gameState.day || 1), Boolean(v9Cohesion.decision)) : null;
 
@@ -277565,7 +277562,6 @@ function dispatchGameSettingsChange(
             c={v9Cohesion}
             theme={themeStyles}
             onEndTurn={v9HumanCanAct ? wp7Kit.fn('v9EndTurn', v9EndTurn) : null}
-            endTurnExtra={wp7Kit.value('v9EndTurnGuardian', [gameSettings.guardianAiSettings, gameState, player.id, (player as { actionPoints?: unknown }).actionPoints, player.money], () => <GuardianInlineWarning actionType="end_turn" evaluationResult={evaluateGuardianRiskPipeline({ settings: gameSettings.guardianAiSettings || createDefaultGuardianAiSettings(), gameState, actorId: player.id || 'player', actionType: 'end_turn', actionPayload: {}, source: 'human_direct', day: gameState.day || 1, turn: gameState.turn || 1, currentActionTokens: (player as { actionPoints?: number }).actionPoints || 3, currentCash: player.money, activeContracts: [], activeExpeditions: [], activePlans: [], isReplay: false })} compact />)}
             onStanding={wp7Kit.fn('v9Standing', () => void submitIntelligenceQuery('Who is winning and why?'))}
             coachNode={glInHeader ? glCoachNode : null}
             cashDelta={v94CashDelta}
@@ -277922,12 +277918,12 @@ function dispatchGameSettingsChange(
               </div>
             )}
 
-            <section aria-label="Recommended">
+            <section aria-label="Recommended" id="v9-intel-ranked">
               <div className="text-[11px] font-semibold uppercase tracking-wider opacity-70 mb-1">All ranked actions · with reasons</div>
               <ContextualActionPanel actionSet={v9ActionSetView} control={playerControlState} theme={themeStyles} onButton={handleV9Button} onShowAllActions={showAllActions} />
             </section>
 
-            <section aria-label="Plan">
+            <section aria-label="Plan" id="v9-intel-plan">
               <div className="text-[11px] font-semibold uppercase tracking-wider opacity-70 mb-1">Plan · current goal and path</div>
               {renderPlayerIntentStrip()}
             </section>
@@ -278848,7 +278844,7 @@ function dispatchGameSettingsChange(
               <div className="flex items-center justify-between gap-3 mb-3">
                 <div>
                   <h3 className="text-lg font-bold">🤝 Team Overview</h3>
-                  <div className="text-xs opacity-75">Actor order, compact AI decisions, sync source, and contribution leaders at a glance.</div>
+                  <div className="text-xs opacity-75">Who is in each team, what they have and who contributed most.</div>
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-1.5">
@@ -278927,9 +278923,9 @@ function dispatchGameSettingsChange(
                             ⚔️ Diff: {(gameState.aiDifficulty || 'medium').toUpperCase()}
                           </span>
                         )}
-                        <span className={`px-1.5 py-0.5 rounded border text-[10px] font-semibold ${gameSettings.teammatePerformanceSyncAssistScope !== 'off' ? 'bg-emerald-900/60 text-emerald-200 border-emerald-500/40' : 'bg-gray-800/60 text-gray-400 border-gray-700/40 opacity-60'}`}>
-                          🎯 AssistScope: {ASSIST_SCOPE_LABELS[gameSettings.teammatePerformanceSyncAssistScope] || 'Off'}
-                        </span>
+                        {gameSettings.teammatePerformanceSyncAssistScope !== 'off' && <span className="px-1.5 py-0.5 rounded border text-[10px] font-semibold bg-emerald-900/60 text-emerald-200 border-emerald-500/40">
+                          🎯 AI assist: {ASSIST_SCOPE_LABELS[gameSettings.teammatePerformanceSyncAssistScope]}
+                        </span>}
                       </div>
                       <div className="text-xs opacity-75">
                         {getWinMetricDisplayLabel(gameSettings.winCondition, { isTeam: true })}: {formatWinMetricValue(gameSettings.winCondition, teamPrimaryValue)}
@@ -279028,7 +279024,7 @@ function dispatchGameSettingsChange(
                                 </div>
                               )
                             )}
-                            {actor.kind === 'ai' && gameSettings.teammatePerformanceSyncEnabled && (
+                            {actor.kind === 'ai' && gameSettings.teammatePerformanceSyncEnabled && actorSyncDetails.affected && (
                               <div className={`${isCompactOverview ? 'mt-1 text-[10px]' : 'mt-2 text-[11px]'} font-medium ${actorSyncClass}`}>
                                 {actorSyncLabel}
                               </div>
@@ -279299,7 +279295,7 @@ function dispatchGameSettingsChange(
                     </div>
                     {uiState.showIntentAllActions && (
                       <div className="mt-2 pt-2 border-t border-gray-700 text-[10px] opacity-70 px-1">
-                        All systems are listed here. Advanced AI, replay, and diagnostics stay available without leaving this menu.
+                        Everything you can do is in this row and this menu. AI tools and diagnostics are in 🧪 LAB.
                       </div>
                     )}
               </V101MorePopover>
@@ -279325,7 +279321,6 @@ function dispatchGameSettingsChange(
             {renderActionDescriptor(actionDescriptors.history)}
             {renderActionDescriptor(actionDescriptors.negotiations)}
             {renderActionDescriptor(actionDescriptors.replay)}
-            {renderActionDescriptor(actionDescriptors.diagnostics)}
             {renderActionDescriptor(actionDescriptors.help)}
             {renderActionDescriptor(actionDescriptors.settings)}
             {v114Whats.on && <V114MoreEntry className={actionButtonSecondaryClass} onOpen={() => v114Whats.open()} testId="v114-bar-entry" />}{/* V11.0 (SECTION 20BP): What's in the game (this bar has no More menu) */}
@@ -279775,11 +279770,12 @@ function dispatchGameSettingsChange(
                       >
                         {selectedPreviewRegionCode === player.currentRegion ? 'You are here' : 'Travel Here'}
                       </button>
-                      <button
+                      {/* V11.1: with recording off (the default) there is no log to open */}
+                      {(gameSettings.gameActivityLedgerEnabled || Boolean(gameState.gameActivityLedger?.events?.length)) && <button
                         onClick={(e) => {
                           e.stopPropagation();
                           openLedgerWithFilter({
-                            search: selectedPreviewRegionCode,
+                            search: REGIONS[selectedPreviewRegionCode]?.name || selectedPreviewRegionCode,
                             category: 'all',
                             tab: 'overview'
                           });
@@ -279787,7 +279783,7 @@ function dispatchGameSettingsChange(
                         className={`${themeStyles.buttonSecondary} ${v99ThemeAccent(themeStyles, 'infoText', 'text-cyan-400')} px-3 py-1.5 rounded text-xs font-semibold flex items-center justify-center gap-1`}
                       >
                         <span>🗺️ Region Ledger Log</span>
-                      </button>
+                      </button>}
                     </div>
                   </div>
                   {nsState && (
@@ -280243,22 +280239,6 @@ function dispatchGameSettingsChange(
 	                  className={`${themeStyles.buttonSecondary} px-2 py-2 rounded text-xs font-bold transition flex items-center justify-center gap-1`}
 	                >
 	                  🤝 Diplomacy
-	                </button>
-	              </div>
-	              <div className="grid grid-cols-2 gap-2 mt-2">
-	                <button
-	                  type="button"
-	                  onClick={() => updateUiState({ showSaveMigrationModal: true })}
-	                  className={`${themeStyles.buttonSecondary} px-2 py-2 rounded text-xs font-bold transition flex items-center justify-center gap-1`}
-	                >
-	                  💾 Migration
-	                </button>
-	                <button
-	                  type="button"
-	                  onClick={() => updateUiState({ showDeterminismAuditModal: true })}
-	                  className={`${themeStyles.buttonSecondary} px-2 py-2 rounded text-xs font-bold transition flex items-center justify-center gap-1`}
-	                >
-	                  🔍 Determinism
 	                </button>
 	              </div>
 	              <div className="grid grid-cols-2 gap-2 mt-2 pt-2 border-t border-gray-700/50">
@@ -280907,7 +280887,7 @@ function dispatchGameSettingsChange(
               {/* Fixed Header */}
               <div className={`flex justify-between items-center p-6 pb-4 border-b ${themeStyles.border} shrink-0`}>
 	                <h3 id={v101DialogTitleId('sell')} className="text-xl font-bold">💰 Sell Market</h3>
-                  <GuardianInlineWarning actionType="sell_resource" evaluationResult={evaluateGuardianRiskPipeline({ settings: gameSettings.guardianAiSettings || createDefaultGuardianAiSettings(), gameState, actorId: player.id || 'player', actionType: 'sell_resource', actionPayload: {}, source: 'human_direct', day: gameState.day || 1, turn: gameState.turn || 1, currentActionTokens: (player as any).actionPoints || 3, currentCash: player.money, activeContracts: [], activeExpeditions: [], activePlans: [], isReplay: false })} />
+                  <GuardianInlineWarning actionType="sell_resource" evaluationResult={evaluateGuardianRiskPipeline(v111GuardianContext(gameState, player, gameSettings, 'sell_resource'))} />
                 <button
                   onClick={() => updateUiState({ showMarket: false })}
                   className={`${themeStyles.buttonSecondary} px-3 py-1 rounded`}
@@ -281995,6 +281975,10 @@ function dispatchGameSettingsChange(
           <p className={`mb-6 ${confirmationDialog.type === 'enablePersistentMemory' || confirmationDialog.type === 'disablePersistentMemory' || confirmationDialog.type === 'deletePersistentMemory' || confirmationDialog.type === 'importPersistentMemory' ? 'whitespace-pre-wrap text-sm' : ''}`}>{confirmationDialog.message}</p>
           {confirmationNeedsAnAnswer(confirmationDialog.type) && <p className="text-xs opacity-75 -mt-4 mb-4" data-testid="v99-approval-needs-answer">{APPROVAL_NEEDS_ANSWER_NOTE}</p> /* V9.9 (SECTION 20AT, W3S — q3-03) */}
           
+          {/* V11.1: Guardian speaks about ending the turn when the player does end it, with the actions really left; it stood beside the button all day and said 3. */}
+          {(confirmationDialog.type === 'endDay' || confirmationDialog.type === 'endTurnLiquidation') && (
+            <GuardianInlineWarning actionType="end_turn" evaluationResult={evaluateGuardianRiskPipeline(v111GuardianContext(gameState, player, gameSettings, 'end_turn'))} />
+          )}
           {/* Show relevant data */}
           {confirmationDialog.data && confirmationDialog.type === 'travel' && (
             <div className={`${themeStyles.border} border rounded p-3 mb-4 text-sm`}>
@@ -282083,7 +282067,7 @@ function dispatchGameSettingsChange(
                 )}
                 {request.cost !== null && (
                   <div className="flex justify-between items-center">
-                    <span>Edit cost to:</span>
+                    <span>Pay at most:</span>
                     <input
                       type="number"
                       value={editedCostInput ?? request.cost}
@@ -282399,9 +282383,9 @@ function dispatchGameSettingsChange(
                 <button onClick={() => resolveApprovalRequest(confirmationDialog.data.requestId, 'edit_and_approve', { wager: editedWagerInput ?? undefined, cost: editedCostInput ?? undefined })} className={`${themeStyles.buttonSecondary} px-3 py-2 rounded-lg`}>Edit &amp; Approve</button>
                 <button onClick={() => resolveApprovalRequest(confirmationDialog.data.requestId, 'approve_lower_wager', { wager: editedWagerInput ?? undefined })} className={`${themeStyles.buttonSecondary} px-3 py-2 rounded-lg`}>Approve Lower Wager</button>
                 <button onClick={() => resolveApprovalRequest(confirmationDialog.data.requestId, 'approve_once')} className={`${themeStyles.buttonSecondary} px-3 py-2 rounded-lg`}>Approve Once</button>
-                <button onClick={() => resolveApprovalRequest(confirmationDialog.data.requestId, 'always_approve_similar')} className={`${themeStyles.buttonSecondary} px-3 py-2 rounded-lg`}>Always Approve Similar</button>
+                <button onClick={() => resolveApprovalRequest(confirmationDialog.data.requestId, 'always_approve_similar')} className={`${themeStyles.buttonSecondary} px-3 py-2 rounded-lg`}>Approve Similar This Turn</button>
                 <button onClick={() => resolveApprovalRequest(confirmationDialog.data.requestId, 'reject_once')} className={`${themeStyles.buttonSecondary} px-3 py-2 rounded-lg`}>Reject Once</button>
-                <button onClick={() => resolveApprovalRequest(confirmationDialog.data.requestId, 'always_reject_similar')} className={`${themeStyles.buttonSecondary} px-3 py-2 rounded-lg`}>Always Reject Similar</button>
+                <button onClick={() => resolveApprovalRequest(confirmationDialog.data.requestId, 'always_reject_similar')} className={`${themeStyles.buttonSecondary} px-3 py-2 rounded-lg`}>Reject Similar This Turn</button>
                 <button onClick={() => resolveApprovalRequest(confirmationDialog.data.requestId, 'use_fallback')} className={`${themeStyles.buttonSecondary} px-3 py-2 rounded-lg col-span-2`}>Use Fallback Action</button>
               </div>
               {(() => {
@@ -283116,6 +283100,8 @@ function dispatchGameSettingsChange(
     const ledger = gameState.gameActivityLedger;
     const allEvents = ledger?.events || [];
     const searchLower = ledgerDashboardSearch.trim().toLowerCase();
+    // V11.1: a region is found by its name and its code, also in what an event did ("QLD" found nothing: the events say "Queensland")
+    const v111Region = Object.keys(REGIONS).find(code => searchLower === code.toLowerCase() || searchLower === String(REGIONS[code].name).toLowerCase());
     
     // Known actors & teams
     const knownActorIds = Array.from(new Set(allEvents.map((ev: any) => ev.actorId).filter((id: any): id is string => Boolean(id)))).sort();
@@ -283139,7 +283125,7 @@ function dispatchGameSettingsChange(
           ev.summary, ev.category, ev.actionType, ev.settingKey, ev.actorId, ev.teamId,
           ev.decisionId, ev.planId, ev.configId, ev.approvalRequestId, ev.treasuryRequestId, ev.auditorIncidentId
         ].filter(Boolean).join(' ').toLowerCase();
-        if (!haystack.includes(searchLower)) return false;
+        if (v111Region ? !haystack.includes(String(REGIONS[v111Region].name).toLowerCase()) && !new RegExp(`\\b${v111Region}\\b`).test(`${ev.summary} ${JSON.stringify(ev.payload || {})}`) : !haystack.includes(searchLower)) return false;
       }
       return true;
     }).slice().sort((a: any,b: any) => ledgerDashboardSortOrder === 'newest' ? b.timestamp - a.timestamp : a.timestamp - b.timestamp);
@@ -283284,6 +283270,13 @@ function dispatchGameSettingsChange(
 
           {/* Modal Main Body */}
           <div className={`flex-1 overflow-y-auto p-4 ${themeStyles.scrollbar}`} style={{ minHeight: 0 }}>
+            {/* V11.1: the log was simply empty with recording off, which is the default */}
+            {(!gameSettings.gameActivityLedgerEnabled || gameSettings.gameActivityLedgerRecordingPaused) && (
+              <div role="note" data-testid="v111-ledger-off" className={`${themeStyles.border} border rounded-lg p-3 mb-4 text-sm flex flex-wrap items-center justify-between gap-3`}>
+                <span>Recording is {gameSettings.gameActivityLedgerEnabled ? 'paused' : 'off'}, so nothing new is written down here.</span>
+                <button type="button" className={`${themeStyles.button} text-white px-3 py-1.5 rounded text-xs font-semibold`} onClick={() => trackedSetGameSettings('direct_player_change', '📜 Game Activity Ledger', prev => ({ ...prev, gameActivityLedgerEnabled: true, gameActivityLedgerRecordingPaused: false }))}>Start recording</button>
+              </div>
+            )}
 
             {/* Tab 1: Activity Overview */}
             {activeLedgerTab === 'overview' && (
@@ -286505,7 +286498,7 @@ function dispatchGameSettingsChange(
 	    if (!uiState.showNotifications) return null;
 	    
 	    const filteredNotifications = notifications
-	      .filter(n => gameSettings.notificationSettings?.typeFilters?.[n.notificationType || 'system'])
+	      .filter(n => gameSettings.notificationSettings?.typeFilters?.[n.notificationType || 'system'] !== false)
 	      .filter(n => uiState.notificationFilter === 'all' || n.type === uiState.notificationFilter);
 	    const orderedNotifications = (gameSettings.notificationSettings?.stackOrder || "newest-first") === 'newest-first'
 	      ? [...filteredNotifications].reverse()
@@ -287311,7 +287304,7 @@ function dispatchGameSettingsChange(
           <div className="flex justify-between items-center pb-4 border-b border-gray-700">
             <div>
               <h2 className="text-2xl font-bold flex items-center gap-2">👑 Career Progression & Achievements</h2>
-              <p className="text-xs text-gray-400">Track player level, unlock cosmetic rewards, and complete match milestones.</p>
+              <p className="text-xs text-gray-400">A career level and achievements. Nothing in a match adds to them in this version.</p>
             </div>
             <button onClick={() => updateUiState({ showCareerProgressionModal: false })} className="px-3 py-1 rounded bg-gray-700 hover:bg-gray-600 text-white font-bold">✕</button>
           </div>
@@ -287354,16 +287347,8 @@ function dispatchGameSettingsChange(
             </div>
           </div>
 
-          <div className="pt-4 border-t border-gray-700 flex justify-between items-center mt-4">
-            <button
-              onClick={() => {
-                dispatchGameState({ type: 'GAIN_CAREER_XP', payload: { amount: 100, source: 'manual_claim', description: 'Claimed Test Career XP' } });
-                addNotification('Claimed +100 Career XP!', 'success', true);
-              }}
-              className="px-3 py-1.5 bg-yellow-600 hover:bg-yellow-500 text-black text-xs font-bold rounded"
-            >
-              ⭐ Claim +100 Test XP
-            </button>
+          {/* V11.1: a developer's button stood here ("Claim +100 Test XP"); it announced experience that nothing added */}
+          <div className="pt-4 border-t border-gray-700 flex justify-end items-center mt-4">
             <button onClick={() => updateUiState({ showCareerProgressionModal: false })} className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded text-white text-sm font-semibold">
               Close
             </button>
@@ -287724,7 +287709,7 @@ function dispatchGameSettingsChange(
     // Living Regions ranks relevance only (the contract system still decides what exists and what it pays).
     // Faction priorities (issuer influence, open requests) add to the regional relevance — ranking only.
     const availableContracts = contracts.filter((c: any) => c.status === 'available').map((c: any, i: number) => ({ c, i, rel: lrContractRelevance(lrState, c).score + rfContractRelevance(rfState, c, rfPlayerId, { relationshipTerm: isV101Match(gameState) }).score, /* V10.1 (SECTION 20BI): a V10.1 match adds the bounded relationship term */ sel: lrFocusRegion && (c.issuingRegionId || c.regionId) === lrFocusRegion ? 1 : 0 })).sort((a: any, b: any) => b.sel - a.sel || b.rel - a.rel || a.i - b.i).map((x: any) => x.c); // V9: the selected region's contracts first (selection context carries across screens)
-    const completedContracts = contracts.filter((c: any) => c.status === 'completed' || c.status === 'failed');
+    const completedContracts = contracts.filter((c: any) => c.status === 'completed' || c.status === 'failed' || (c.status === 'expired' && c.assignedActorId)); // V11.1: an accepted contract that ran out used to vanish
 
     return (
       <div className="fixed inset-0 bg-black/75 flex items-center justify-center p-4" style={{ zIndex: globalUISurfaceManager.getZIndex("regional_contracts_modal") }} onClick={() => updateUiState({ showRegionalContractsModal: false })}>
@@ -287735,7 +287720,7 @@ function dispatchGameSettingsChange(
               <h2 className="text-xl font-bold text-emerald-400 flex items-center gap-2">
                 📜 Regional Contracts & Agreements
               </h2>
-              <GuardianInlineWarning actionType="fulfill_contract" evaluationResult={evaluateGuardianRiskPipeline({ settings: gameSettings.guardianAiSettings || createDefaultGuardianAiSettings(), gameState, actorId: player.id || 'player', actionType: 'fulfill_contract', actionPayload: {}, source: 'human_direct', day: gameState.day || 1, turn: gameState.turn || 1, currentActionTokens: (player as any).actionPoints || 3, currentCash: player.money, activeContracts: [], activeExpeditions: [], activePlans: [], isReplay: false })} />
+              <GuardianInlineWarning actionType="fulfill_contract" evaluationResult={evaluateGuardianRiskPipeline(v111GuardianContext(gameState, player, gameSettings, 'fulfill_contract'))} />
               <p className="text-xs text-gray-400">Fulfill regional economic demands and private sector contracts for capital & prestige bonuses.</p>
             </div>
             <button onClick={() => updateUiState({ showRegionalContractsModal: false })} className="px-3 py-1 bg-gray-800 hover:bg-gray-700 rounded text-gray-300 text-sm font-semibold">
@@ -287790,7 +287775,7 @@ function dispatchGameSettingsChange(
                         className="flex-1 mt-2 py-1.5 bg-sky-700 hover:bg-sky-600 rounded text-xs font-bold text-white transition-colors disabled:opacity-40"
                         data-testid="contract-deliver"
                       >
-                        Deliver / Progress
+                        Deliver / Progress{isV111Match(gameState) && v111DeliveryCash(c, player) > 0 ? ` (pays ${fmtMoney(v111DeliveryCash(c, player))})` : ''}{/* V11.1: the press takes real cash now, up to all of it */}
                       </button>
                       <button
                         onClick={() => handleFulfillContract(c.id)}
@@ -287915,7 +287900,7 @@ function dispatchGameSettingsChange(
               <h2 className="text-xl font-bold text-amber-400 flex items-center gap-2">
                 🏗️ Infrastructure & Mega-Projects
               </h2>
-              <GuardianInlineWarning actionType="fund_infrastructure" evaluationResult={evaluateGuardianRiskPipeline({ settings: gameSettings.guardianAiSettings || createDefaultGuardianAiSettings(), gameState, actorId: player.id || 'player', actionType: 'fund_infrastructure', actionPayload: {}, source: 'human_direct', day: gameState.day || 1, turn: gameState.turn || 1, currentActionTokens: (player as any).actionPoints || 3, currentCash: player.money, activeContracts: [], activeExpeditions: [], activePlans: [], isReplay: false })} />
+              <GuardianInlineWarning actionType="fund_infrastructure" evaluationResult={evaluateGuardianRiskPipeline(v111GuardianContext(gameState, player, gameSettings, 'fund_infrastructure'))} />
               <p className="text-xs text-gray-400">Fund regional public works, transport grids, and industrial installations for permanent structural passive perks.</p>
             </div>
             <button onClick={() => updateUiState({ showInfrastructureProjectsModal: false })} className="px-3 py-1 bg-gray-800 hover:bg-gray-700 rounded text-gray-300 text-sm font-semibold">
@@ -288045,7 +288030,7 @@ function dispatchGameSettingsChange(
               <h2 className="text-xl font-bold text-purple-400 flex items-center gap-2">
                 🧭 Expeditions & Ancient Relics
               </h2>
-              <GuardianInlineWarning actionType="launch_expedition" evaluationResult={evaluateGuardianRiskPipeline({ settings: gameSettings.guardianAiSettings || createDefaultGuardianAiSettings(), gameState, actorId: player.id || 'player', actionType: 'launch_expedition', actionPayload: {}, source: 'human_direct', day: gameState.day || 1, turn: gameState.turn || 1, currentActionTokens: (player as any).actionPoints || 3, currentCash: player.money, activeContracts: [], activeExpeditions: [], activePlans: [], isReplay: false })} />
+              <GuardianInlineWarning actionType="launch_expedition" evaluationResult={evaluateGuardianRiskPipeline(v111GuardianContext(gameState, player, gameSettings, 'launch_expedition'))} />
               <p className="text-xs text-gray-400">Dispatch outback survey teams to unearth rare artifacts and equip relics into loadout slots.</p>
             </div>
             <button onClick={() => updateUiState({ showExpeditionsRelicsModal: false })} className="px-3 py-1 bg-gray-800 hover:bg-gray-700 rounded text-gray-300 text-sm font-semibold">
@@ -288125,7 +288110,7 @@ function dispatchGameSettingsChange(
                           </p>
                           <div className="flex flex-wrap gap-2 pt-2">
                             {exp.pendingBeat.choices?.map((choice: any) => {
-                              const reqCheck = checkExpeditionBeatChoiceRequirements(gameState, actorId, exp.id, choice);
+                              const reqCheck = checkExpeditionBeatChoiceRequirements(isV111Match(gameState) ? v111ExpeditionView(gameState, player) : gameState, actorId, exp.id, choice); // V11.1: the live match state holds no player, so every option was greyed out
                               const isDisabled = !reqCheck.satisfied;
                               const beatBlocker = isDisabled
                                 ? explainUnavailableAction('expedition', { actor: player, state: gameState, settings: gameSettings, expeditionId: exp.id, choice })
@@ -289769,7 +289754,7 @@ function dispatchGameSettingsChange(
               onOpenStrategyPlanner={() => updateUiState({ showStrategyPlannerModal: true })}
               onOpenNotifications={() => updateUiState({ showNotifications: true })} // V10.1 (SECTION 20BF): was showNotificationDrawer, a flag no drawer reads: the entry opened an invisible blocking surface
               onOpenQuickActions={() => updateUiState({ quickActionsOpen: true })}
-              onOpenTools={() => updateUiState({ showDeveloperDiagnostics: true })}
+              onOpenTools={() => setExperienceLayer('lab')}
             />
 
             {/* Milestone 5: Floating Widget Dock */}
@@ -289780,17 +289765,7 @@ function dispatchGameSettingsChange(
               onOpenAiCommand={isCommandCenterSystemEnabled ? () => updateUiState({ showAiCommandCenterModal: true }) : undefined}
               onOpenStrategyPlanner={() => updateUiState({ showStrategyPlannerModal: true })}
               onOpenQuickActions={() => updateUiState({ quickActionsOpen: true })}
-              onOpenDevDiagnostics={() => updateUiState({ showDeveloperDiagnostics: true })}
-            />
-
-            {/* Milestone 5: Notification Lane Manager */}
-            <NotificationLaneManager
-              settings={gameSettings.notificationLaneSettings || createDefaultNotificationLaneSettings()}
-              notifications={gameState?.activeToasts || []}
-              onDismiss={(id) => {
-                dispatchGameState({ type: 'DISMISS_TOAST', payload: id });
-              }}
-              uiState={uiState}
+              onOpenDevDiagnostics={() => updateUiState({ showAutoModeDiagnosticsDrawer: true })}
             />
           </>
         );
@@ -289854,9 +289829,7 @@ function dispatchGameSettingsChange(
         activeTab={uiState.guardianStatusPanelTab || 'overview'}
         onTabChange={(tab) => updateUiState({ guardianStatusPanelTab: tab })}
         gameState={gameState}
-        onUpdateGameState={(updater) => {
-          dispatchGameState({ type: 'UPDATE_GAME_STATE_PARTIAL', payload: updater(gameState) });
-        }}
+        onUpdateGameState={(updater) => dispatchGameState({ type: 'UPDATE_GAME_STATE', payload: updater })}
       />
 
       <QuickActionsCustomizerModal
@@ -289897,9 +289870,7 @@ function dispatchGameSettingsChange(
         activeTab={uiState.guardianStatusPanelTab || 'overview'}
         onTabChange={(tab) => updateUiState({ guardianStatusPanelTab: tab })}
         gameState={gameState}
-        onUpdateGameState={(updater) => {
-          dispatchGameState({ type: 'UPDATE_GAME_STATE_PARTIAL', payload: updater(gameState) });
-        }}
+        onUpdateGameState={(updater) => dispatchGameState({ type: 'UPDATE_GAME_STATE', payload: updater })}
       />
 
       {uiState.showGuardianWarningModal && uiState.activeGuardianWarningModalConfig && (
@@ -289924,16 +289895,10 @@ function dispatchGameSettingsChange(
             updateUiState({ showGuardianWarningModal: false, activeGuardianWarningModalConfig: null });
           }}
           onCreateSessionOverride={(override) => {
-            dispatchGameState({
-              type: 'UPDATE_GAME_STATE_PARTIAL',
-              payload: addGuardianSessionOverride(gameState, override)
-            });
+            dispatchGameState({ type: 'UPDATE_GAME_STATE', payload: addGuardianSessionOverride(gameState, override) });
           }}
           onReportFalsePositive={(cat, actType) => {
-            dispatchGameState({
-              type: 'UPDATE_GAME_STATE_PARTIAL',
-              payload: recordGuardianFalsePositiveFeedback(gameState, cat, actType)
-            });
+            dispatchGameState({ type: 'UPDATE_GAME_STATE', payload: recordGuardianFalsePositiveFeedback(gameState, cat, actType) });
           }}
           onClose={() => {
             updateUiState({ showGuardianWarningModal: false, activeGuardianWarningModalConfig: null });
@@ -289962,15 +289927,17 @@ function dispatchGameSettingsChange(
             commandCenterState={liveCommandCenterState}
             commandCenterSettings={gameSettings.commandCenterSettings || createDefaultCommandCenterSettings()}
             onUpdateSettings={(newSettings) => {
-              dispatchGameState({
-                type: 'UPDATE_SETTINGS',
-                payload: {
-                  commandCenterSettings: {
-                    ...(gameSettings.commandCenterSettings || createDefaultCommandCenterSettings()),
-                    ...newSettings
-                  }
-                }
-              });
+              if (Object.keys(newSettings).length === 0) { // V11.1: Clear Cache and Force Re-Evaluate
+                commandCenterEvaluationCache.clear();
+                dispatchGameState({ type: 'UPDATE_GAME_STATE', payload: { _lastCCResult: undefined } });
+                return;
+              }
+              const { enabled, ...rest } = newSettings; // V11.1: this window's on/off box is the switch in Settings, so it can be turned on again there
+              trackedSetGameSettings('direct_player_change', 'AI Command Center Settings', prev => ({
+                ...prev,
+                ...(enabled === undefined ? {} : { aiCommandCenterUiEnabled: enabled }),
+                commandCenterSettings: { ...(prev.commandCenterSettings || createDefaultCommandCenterSettings()), ...rest }
+              }));
             }}
             onSelectTab={(tab) => updateUiState({ aiCommandCenterActiveTab: tab })}
             onSelectViewMode={(mode) => updateUiState({ aiCommandCenterViewMode: mode })}
@@ -289995,16 +289962,10 @@ function dispatchGameSettingsChange(
         matchActionLimitsEnabled={gameSettings?.actionLimitsEnabled !== false}
         matchIsV101={isV101Match(gameState)}
         onUpdateSettings={(newSettings) => {
-          const currentCp = gameSettings?.coPilotSettings || createDefaultCoPilotSettings();
-          const updated = { ...currentCp, ...newSettings };
-          dispatchGameState({
-            type: 'UPDATE_SETTINGS',
-            payload: {
-              coPilotSettings: updated,
-              coPilotEnabled: updated.coPilotEnabled,
-              coPilotAuthorityMode: updated.authorityMode
-            }
-          });
+          const mode = newSettings.authorityMode;
+          // V11.1: the mode goes through the same switch as Change control; the limits are the ones the Co-Pilot reads before it spends or acts.
+          if (mode) setPlayerControlMode(mapConceptualModeToPlayerControlMode(mapTechnicalSettingsToConceptualMode(mode !== 'off', mode)));
+          else trackedSetGameSettings('direct_player_change', 'Spending and action limits', prev => ({ ...prev, coPilotSettings: { ...(prev.coPilotSettings || createDefaultCoPilotSettings()), ...newSettings } }));
         }}
         takeoverSession={takeoverSession}
         onInterruptTakeover={() => {
@@ -290016,39 +289977,18 @@ function dispatchGameSettingsChange(
             addNotification('🛑 Takeover interrupted. Full manual control restored.', 'info');
           }
         }}
-        onAcceptRecommendation={(rec) => {
-          // "Apply This Move" was close-only.
-          updateUiState({ showCoPilotModal: false });
-          setCoPilotManualOverride(false);
-          executeCoPilotRecommendationAsHuman(rec);
-        }}
-        isPlayerTurn={isHumanPlayerTurn(gameState)}
+        moves={uiState.showCoPilotModal ? v111AdviceMoves(v9ActionSetView, v9Cohesion) : []}
+        onDoMove={id => { updateUiState({ showCoPilotModal: false }); v111DoMove(id); }}
+        isPlayerTurn={v111CanAct}
       />
 
       {/* Co-Pilot Recommendations Modal */}
       <CoPilotRecommendationsModal
         isOpen={Boolean(uiState.showCoPilotRecommendationsModal)}
         onClose={() => updateUiState({ showCoPilotRecommendationsModal: false })}
-        recommendations={(() => {
-          if (!uiState.showCoPilotRecommendationsModal) return [];
-          try {
-            const cond = evaluateHumanStrategicCondition(coPilotViewState, 'player');
-            const probs = detectCoPilotProblems(coPilotViewState, cond);
-            const intCtx = evaluateCoPilotIntentContext(coPilotViewState, probs);
-            return generateCoPilotRecommendations(coPilotViewState, cond, probs, intCtx);
-          } catch (err) {
-            console.error('[CoPilotRecommendationsModal] generate failed', err);
-            return [];
-          }
-        })()}
-        onExecuteRecommendation={(rec) => {
-          // Was close-only: the "Execute Move" button did nothing.
-          updateUiState({ showCoPilotRecommendationsModal: false });
-          setCoPilotManualOverride(false);
-          executeCoPilotRecommendationAsHuman(rec);
-        }}
-        isPlayerTurn={isHumanPlayerTurn(gameState)}
-        gameState={gameState}
+        moves={uiState.showCoPilotRecommendationsModal ? v111AdviceMoves(v9ActionSetView, v9Cohesion) : []}
+        onDoMove={id => { updateUiState({ showCoPilotRecommendationsModal: false }); v111DoMove(id); }}
+        isPlayerTurn={v111CanAct}
       />
 
       {/* Co-Pilot Ask-Before-Acting Proposal Modal */}

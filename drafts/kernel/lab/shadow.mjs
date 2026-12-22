@@ -30,8 +30,6 @@ onNight = (before, now) => {
   // The live match empties these when the human ends the turn or as the day turns; the kernel does the same in kernelEndTurn and kernelNight.
   g.kernelNight(s, g.kernelMatchDice(dice));
   const live = read(now); if (now.gameState.gameMode !== 'game') { const w = now.gameState.gameResult?.winner ?? now.gameState.winner; live.over = s.over ? { ...s.over, winner: w === 'ai' || w === 'rose' ? 1 : w ? 0 : s.over.winner } : { reason: String(now.gameState.gameResult?.reason ?? 'ended'), winner: -1 }; count.endings[s.over?.reason ?? 'not by the kernel'] = (count.endings[s.over?.reason ?? 'not by the kernel'] ?? 0) + 1; }
-  // A match that ends early (five times ahead, or out of money) shows the cash from before its last night in V11.1; the kernel counts that night. Only the result is compared then.
-  if (now.gameState.gameMode !== 'game' && s.over && s.over.reason !== 'days') { compare({ ...live, over: s.over }, live, `end on day ${now.gameState.day}`, dice); return; }
   compare(s, live, `night to day ${now.gameState.day}`, dice, ['0.retry']);
 };
 async function move(m, press, note = '') {
@@ -67,10 +65,10 @@ for (const seed of seeds.split(',').map(Number)) {
       const l = t.L(), s = read(l), me = s.sides[0], r = rnd(), left = g.kernelActionsLeft(s, 0);
       if (left === 0 && rnd() > 0.25) break;
       const bag = me.goods.map((n, i) => [n, i]).filter(([n]) => n > 0), open = T.sitesIn[me.region].filter(k => !me.closed[k]);
-      const stake = Math.max(50, Math.min(Math.floor(me.cash * (0.1 + rnd() * 0.4) / 10) * 10, 900));
+      const stake = Math.max(50, Math.min(Math.floor(me.cash * (0.1 + rnd() * 0.4) / 10) * 10, g.kernelStakeLimit(s, 0))); // the screen's slider ends at this limit
       if (me.retry && rnd() < 0.7) { const m = { t: 'challenge', site: me.retry.site, stake: me.retry.stake, retry: true }; if (g.kernelRefusal(s, 0, m) === null) { await move(m, x => x.retryFailedChallenge()); continue; } }
       if (r < 0.42 && open.length && me.cash >= 60) {
-        const site = open[Math.floor(rnd() * open.length)], ability = (me.who.tourist || me.who.scientist) && me.abilityLeft > 0 && rnd() < 0.3;
+        const site = open[Math.floor(rnd() * open.length)], ability = (me.who.talents.second > 0 || me.who.talents.sure > 0) && me.abilityLeft > 0 && rnd() < 0.3;
         if (ability) await t.act(x => x.activateSpecialAbility());
         const active = Boolean(t.L().activeSpecialAbility);
         await move({ t: 'challenge', site, stake, ...(active ? { ability: true } : {}) }, x => x.takeChallenge(t.challenges(T.regions[me.region]).find(c => c.name === T.sites[site].name), stake));

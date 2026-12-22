@@ -3,7 +3,7 @@
 // cannot disagree.
 
 export type KernelMove =
-  | { readonly t: 'challenge'; readonly site: number; readonly stake: number; /** The character's own ability, used on this attempt. */ readonly ability?: boolean; /** The Tourist's second chance. */ readonly retry?: boolean }
+  | { readonly t: 'challenge'; readonly site: number; readonly stake: number; /** The character's own ability, used on this attempt. */ readonly ability?: boolean; /** The Tourist's second chance. */ readonly retry?: boolean; /** Match shape: the trailing side rolls once more when the first roll fails. */ readonly spare?: boolean }
   | { readonly t: 'travel'; readonly to: number }
   | { readonly t: 'sell'; readonly good: number; readonly units: number }
   | { readonly t: 'buy'; readonly good: number; readonly units: number }
@@ -38,6 +38,8 @@ export interface KernelOutcome {
   free?: 'free-try' | 'retry' | 'expert' | 'tourism' | 'stride';
   chance?: number;
   won?: boolean;
+  /** The underdog's second roll was used. */
+  spare?: boolean;
   prize?: number;
   xp?: number;
   levels?: number;
@@ -359,9 +361,11 @@ export function kernelCarryOut(s: KernelState, seat: KernelSeat, move: KernelMov
       const prize = kernelPrize(s, seat, move.site, move.stake, shown, handicap);
       // The ability changes the chance, not the pay: "Calculate Odds" makes an easy challenge certain, "Tourist Luck" adds 20 points to the second try.
       const chance = kernelAttempt(side.who.talents, shown, site.difficulty, move.ability === true, move.retry === true);
-      const won = dice('attempt', seat) < chance;
+      let won = dice('attempt', seat) < chance;
+      if (!won && move.spare) { out.spare = true; won = dice('attempt', seat) < chance; }
       out.chance = chance; out.won = won; out.prize = prize;
-      out.expected = chance * prize - (1 - chance) * move.stake;
+      const wins = move.spare ? chance + (1 - chance) * chance : chance;
+      out.expected = wins * prize - (1 - wins) * move.stake;
       side.tired = side.tired >= V101_FATIGUE_MAX ? side.tired : Math.min(V101_FATIGUE_MAX, side.tired + V101_FATIGUE_PER_CHALLENGE);
       if (actions === 0 && s.rules.limited) { if (move.retry) out.free = 'retry'; else { out.free = 'free-try'; side.freeTryUsed = true; } } else kernelSpend(side, seat, actions, dice, out);
       if (move.retry || move.ability) side.abilityLeft--;

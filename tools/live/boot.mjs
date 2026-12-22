@@ -6,8 +6,8 @@ import { installDom } from './dom.mjs';
 
 const TIMER_SCALE = 0.03; // real clock: the rival's pauses, 33 times shorter. Both clocks take a test's waits in these short milliseconds
 
-/** `clock: 'virtual'` (or LIVE_CLOCK=virtual) runs on a clock that waits for the game (see clock.mjs); `cost` is then the game time one step of work takes. */
-export async function boot({ file, env = 'production', timerScale = TIMER_SCALE, width = 1440, height = 900, storage = {}, quiet = true, clock = process.env.LIVE_CLOCK || 'real', cost = Number(process.env.LIVE_COST) || 0 } = {}) {
+/** The game runs on a clock that waits for it (see clock.mjs), so a busy computer changes nothing; `cost` is the game time one step of work takes. `clock: 'real'` (or LIVE_CLOCK=real) uses the computer's own clock. */
+export async function boot({ file, env = 'production', timerScale = TIMER_SCALE, width = 1440, height = 900, storage = {}, quiet = true, clock = process.env.LIVE_CLOCK || 'virtual', cost = Number(process.env.LIVE_COST) || 0 } = {}) {
   const bundle = await liveBundle({ file, env });
   installDom({ width, height, storage });
   const realTimeout = globalThis.setTimeout, own = clock === 'virtual' ? virtualClock({ cost }) : null;

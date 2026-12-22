@@ -312,9 +312,10 @@ export function kernelRules(change: Partial<KernelRules> = {}): KernelRules {
 /** A fresh match between two characters (tests, tuning and the benchmark; the live match is read with kernelRead). */
 export function kernelNewMatch(player: string, rival: string, rules: KernelRules = kernelRules(), start: readonly [string, string] = ['QLD', 'NSW'], talents: Readonly<Record<string, Partial<KernelTalents>>> = {}): KernelState {
   const t = rules.tables;
+  const side = (name: string, region: string): KernelSide => { const fresh = kernelNewSide(t, name, region, talents[name]); return rules.contest ? fresh : { ...fresh, influence: [] }; };
   return {
     rules, day: 1, season: 0, weather: 0, trend: 'stable', prices: t.basePrice.slice(0, t.priced), sold: kernelZeros(t.goods.length), bought: kernelZeros(t.goods.length), push: kernelZeros(t.priced),
-    events: [], stakes: kernelZeros(2 * t.regions.length), chapter: 0, star: -1, owners: rules.contest ? t.regions.map(() => -1) : [], levels: rules.contest ? kernelZeros(t.regions.length) : [], skies: [], sides: [kernelNewSide(t, player, start[0], talents[player]), kernelNewSide(t, rival, start[1], talents[rival])], turn: 0, over: null
+    events: [], stakes: kernelZeros(2 * t.regions.length), chapter: 0, star: -1, owners: rules.contest ? t.regions.map(() => -1) : [], levels: rules.contest ? kernelZeros(t.regions.length) : [], skies: [], sides: [side(player, start[0]), side(rival, start[1])], turn: 0, over: null
   };
 }
 
