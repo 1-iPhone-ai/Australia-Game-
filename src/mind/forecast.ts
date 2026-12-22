@@ -40,8 +40,9 @@ export const MIND_PACES: Readonly<Record<'cash' | 'points', MindPace>> = {
  * How far a result lies from the forecast. `dice`: how much more the dice count than they do in a run on averages.
  * `play`: how far a player's gains stray from the pace of the kind, as a share of them; `daily`: how far one day's gains stray
  * from that player's usual day. `stranger`: the doubt about somebody whose play is not known yet; after `known` days half of it is left.
+ * `fade`: people learn, so what a day says about its player counts a tenth less every day after it.
  */
-export const MIND_WIDTH = { dice: 1, play: 0.09, daily: 0.3, stranger: 0.5, known: 1 };
+export const MIND_WIDTH = { dice: 1, play: 0.09, daily: 0.3, stranger: 0.5, known: 1, fade: 0.9 };
 /**
  * A match for regions is not a race but a contest over eight things, so it has numbers of its own. A stranger is taken to be
  * `trust` as good as the adviser until about `known` dollars of play have been seen, and to win regions as planned until about
@@ -101,8 +102,8 @@ export class MindHabits implements KernelReader {
     const land = step.state.rules.goal === 'regions', out = step.outcome;
     if (out?.seat === 0) this.luck += land ? (out.move.t === 'challenge' && out.ok ? out.cash - out.expected : 0) : luck;
     if (!step.night) return;
-    const gain = (land ? mindWealth(step.state) : kernelGoalValue(step.state, 0, step.state.rules.goal)) - this.from - this.luck, fade = land ? MIND_LAND.fade : 1;
-    this.days++;
+    const gain = (land ? mindWealth(step.state) : kernelGoalValue(step.state, 0, step.state.rules.goal)) - this.from - this.luck, fade = land ? MIND_LAND.fade : MIND_WIDTH.fade;
+    this.days = this.days * fade + 1;
     if (!land || this.steady > 100) { this.made = this.made * fade + gain; this.could = this.could * fade + this.steady; } // a day meant for buying regions says little about earning
     else { this.made *= fade; this.could *= fade; }
     this.dawn(step.state);

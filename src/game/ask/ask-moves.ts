@@ -22,8 +22,8 @@ import {
 import { type AskRequest } from './ask-request';
 import {
   askA, askAttempted, askButton, askCountsMoney, askDo, askFacts, askFails, askHead, askLate, askLower, askMapped, askMoved, askOffer, askOffers,
-  askOutcome, type AskOutcome, askPlayed, askPriceIn, askRanked, askRanking, askRow, type AskSaid, askShort, askSite, askStanding, type AskTable, askText,
-  askTrial, type AskTrial, askTries, askTrip, askVerdict,
+  askOutcome, type AskOutcome, askPlayed, askPriceIn, askRanked, askRanking, askRow, type AskSaid, askSaleIn, askShort, askSite, askStanding,
+  type AskTable, askText, askTrial, type AskTrial, askTries, askTrip, askVerdict,
 } from './ask-parts';
 import { askLines, askSayWhy } from './ask-match';
 import { askSayGoods, askSayRegion, askSaySite } from './ask-map';
@@ -119,7 +119,12 @@ export function askSayDo(c: AskTable, r: AskRequest): AskSaid {
       return askReady(c, askButton(c, { t: 'travel', to }), `${atlasMany(atlasOpen(s, to).length, 'site')} ${atlasOpen(s, to).length === 1 ? 'is' : 'are'} open for you there.`);
     }
     case 'sell': {
-      const units = r.good === null ? 0 : Math.floor(side.goods[r.good]);
+      const units = r.good === null ? 0 : Math.floor(side.goods[r.good]), but = r.goods.length > 0 && / (except|excluding|besides|apart from|other than|but) /.test(` ${r.words} `), kept = but ? r.goods.filter(g => side.goods[g] >= 1) : [];
+      if (but && kept.length === 0) return askSayDo(c, { ...r, words: 'sell everything', goods: [], good: null });
+      if (kept.length > 0) { // "sell everything except the gold"
+        const rows = side.goods.flatMap((n, good) => (n >= 1 && !kept.includes(good) ? [askRow(atlasGoods(s, [[good, Math.floor(n)]]), `${atlasCash(askSaleIn(s, side.region, good))} here`, { ...askSaleButton(c, { t: 'sell', good, units: Math.floor(n) }), title: 'Sell' })] : [])), left = atlasList(kept.map(g => t.goods[g]));
+        return rows.length === 0 ? { title: `You carry nothing but ${left}.`, blocks: [askText('So there is nothing else to sell.')], next: [`Should I sell ${t.goods[kept[0]]} now?`, 'Where should I go?', 'What should I do now?'] } : { title: `Everything but ${left}: one press for each.`, blocks: [askFacts(rows), askText('Selling uses no action.')], offers: askOffers(rows), next: [`Should I sell ${t.goods[kept[0]]} now?`, 'What else could I do?', 'What should I do now?'] };
+      }
       if (atlasSales(s).length === 0 || (r.good !== null && units < 1)) return { title: r.good === null ? 'You have nothing to sell.' : `You carry no ${t.goods[r.good]}.`, blocks: [askText('Every trip finds something to sell.')], next: ['What am I carrying?', 'Where should I go?', 'What should I do now?'] };
       return askReady(c, r.good === null ? askButton(c, { t: 'sell', good: 0, units: 1 }) : askSaleButton(c, { t: 'sell', good: r.good, units: r.count !== null && r.count >= 1 ? Math.min(units, Math.floor(r.count)) : units }), 'Selling uses no action.');
     }
@@ -170,7 +175,7 @@ function askCanWait({ s, scene, best, bet }: AskTable): string {
   return own && top.move.t === 'travel' && top.rate > own.rate ? `the trip to ${atlasRegionName(s, top.move.to)}` : '';
 }
 /** What a move is good for in one line, when it takes no action. */
-const askFree = (best: KernelMove): boolean => best.t === 'sell' || best.t === 'repay';
+const askFree = (best: KernelMove): boolean => best.t === 'sell' || best.t === 'repay' || best.t === 'borrow';
 
 /** "Why?" about the answer before, and everything else about the advice itself. */
 export function askSayBecause(c: AskTable, r: AskRequest): AskSaid {
@@ -188,7 +193,7 @@ export function askSayBecause(c: AskTable, r: AskRequest): AskSaid {
   if (['standing', 'why', 'money', 'plan', 'recover', 'compare'].includes(of)) return askSayWhy(c, { ...r, about: '' });
   if (!best) return { title: atlasTitle(s, best), blocks: [askText(atlasReason(scene, best))], next: ['What is the plan for the next five days?', 'Am I winning?', 'How do you work this out?'] };
   const other = atlasOptions(s, c.bet, best, '', scene.rival)[0], waits = askCanWait(c);
-  return { title: best.t === 'sell' ? `Because selling uses no action and brings ${atlasCash(atlasBagWorth(s))} here.` : best.t === 'repay' ? 'Because the loan costs you money every night.' : waits !== '' ? `Because ${askButton(c, best).title} is open here, and ${waits} can wait.` : `Because ${askButton(c, best).title} is worth most now.`, blocks: [askText(best.t === 'sell' ? 'The money can be staked today. Goods in the bag bring nothing.' : atlasReason(scene, best)), ...(other ? [askText('The runner-up:'), askFacts([other])] : []), askText('I compare what every move brings on average for each action it takes, trips and the days that are left included.')], offers: [askButton(c, best), ...(other ? askOffers([other]) : [])], next: ['How sure are you?', 'What else could I do?', 'Am I winning?'] };
+  return { title: best.t === 'sell' ? `Because selling uses no action and brings ${atlasCash(atlasBagWorth(s))} here.` : best.t === 'repay' ? 'Because the loan costs you money every night.' : best.t === 'borrow' ? 'Because you have too little left to stake.' : waits !== '' ? `Because ${askButton(c, best).title} is open here, and ${waits} can wait.` : `Because ${askButton(c, best).title} is worth most now.`, blocks: [askText(best.t === 'sell' ? 'The money can be staked today. Goods in the bag bring nothing.' : atlasReason(scene, best)), ...(other ? [askText('The runner-up:'), askFacts([other])] : []), askText('I compare what every move brings on average for each action it takes, trips and the days that are left included.')], offers: [askButton(c, best), ...(other ? askOffers([other]) : [])], next: ['How sure are you?', 'What else could I do?', 'Am I winning?'] };
 }
 
 /** How sure the recommended move is, and what can go wrong with it. */
@@ -225,7 +230,7 @@ function askSayMethod(c: AskTable): AskSaid {
   return {
     title: 'I work out what every move brings on average.',
     blocks: [
-      askText('For each open site, trip and sale I take today\'s odds, prizes, fares and prices, and the days until the sites open again. What brings most for each action comes first. It is worked out again after every move, so only the newest advice counts.'),
+      askText(`For each open site, trip and sale I take today\'s odds, prizes, fares and prices, and the days until the sites open again. What brings most for each action comes first. It is worked out again after every move, so only the newest advice counts.${c.old ? '' : ' The Plan tab uses the same calculation, and its first step is the advice.'}`),
       askText(`The forecast then plays ${alone ? 'your match' : 'both sides'} on to the last day with average luck. I use only what you can see, too: never the dice${alone ? '' : `, never ${foe}'s plan`}.`),
       askText(`So the advice is right on average, not every time: of ten attempts at 70%, three fail.${tries.length > 0 ? ` So far you won ${won} of ${atlasMany(tries.length, 'attempt')}; the odds promised ${atlasTenths(hoped)}.` : ''}`)
     ],
@@ -311,7 +316,7 @@ export function askSayWhatIf(c: AskTable, r: AskRequest): AskSaid {
     if (s.rules.goal !== 'regions' && !s.rules.contest) blocks.push(askText(`This match counts ${atlasGoalWords(s)}. Holding ${name} pays nothing by itself, and ${s.rules.cashOut ? 'half of the stake comes back when you give it up' : 'the stake does not come back'}.`));
   } else if (r.about === 'nothing') blocks.push(askText(`${s.rules.limited ? `You would leave ${atlasMany(Math.round(Math.min(99, kernelActionsLeft(s, 0))), 'action')} unused, and they are lost overnight. ` : ''}${best ? `${askButton(c, best).title} is still worth doing.` : 'Nothing is left that pays today.'}`));
   else if (r.about === 'extra') blocks.push(askText(`It costs ${atlasCash(kernelExtraPrice(s, 0))} now, and the price rises each time. It pays when a good site is open and no action is left.`));
-  else if (r.about === 'work') blocks.push(askText(`Work brings ${atlasCash(V101_WORK_WAGE)} for one action.${best && best.t !== 'work' ? ` ${askButton(c, best).title} is worth more on average.` : ''}`));
+  else if (r.about === 'work') blocks.push(askText(`Work brings ${atlasCash(V101_WORK_WAGE)} for one action.${best && best.t !== 'work' ? ` ${askButton(c, best).title} is worth more on average.` : ''} It is for days with too little cash for a stake, or with nothing left to try.`));
   else if (r.about === 'sell') blocks.push(askText(`You would have ${atlasCash(cash)}. Selling uses no action, so the money can be staked today.`));
   else if (r.about === 'borrow') return askSayLoan(c, { ...r, kind: 'loan' });
   else if (r.about === 'travel' && r.region !== null) return askSayRegion(c, { ...r, kind: 'region', about: 'go' });
@@ -564,7 +569,7 @@ export function askSayLoan(c: AskTable, r: AskRequest): AskSaid {
   if (r.about === 'explain') return askExplain(c, 'loan');
   if (r.about === 'end') return {
     title: askCountsMoney(s) ? 'What you still owe is taken off your score.' : 'Nothing happens: this match does not count money.',
-    blocks: [askText(`${open > 0 ? `You owe ${atlasCash(due)} now. ` : ''}Nobody forces you to pay a loan back before the end.${askCountsMoney(s) ? ` ${atlasCash(LOAN_AMOUNT)} that you owe on the last evening counts as ${atlasCash(LOAN_AMOUNT)} less.` : ''} The last night still charges interest, so pay it back on the last day if you can; borrowing on that day only costs.`)],
+    blocks: [askText(`${open > 0 ? `You owe ${atlasCash(due)} now. ` : ''}Nobody forces you to pay a loan back before the end.${askCountsMoney(s) ? ` ${atlasCash(LOAN_AMOUNT)} that you owe on the last evening counts as ${atlasCash(LOAN_AMOUNT)} less.` : ''} The last night still charges interest, so pay it back on the last day if you can. A loan taken on that day costs its ${atlasCash(night)}, too.`)],
     next: ['Should I pay off my loan?', 'How much do I owe?', 'What should I do now?']
   };
   if (r.about === 'more') return {
@@ -590,7 +595,7 @@ export function askSayLoan(c: AskTable, r: AskRequest): AskSaid {
   const trial = askTrial(c, { ...r, about: 'borrow' })!, button = askButton(c, trial.moves[0]), advised = c.best?.t === 'borrow';
   if (!trial.said) return { title: 'You cannot borrow now.', blocks: [askText(trial.why), askText(`A loan costs ${atlasCash(night)} every night.`)], next: ['How do I get more money fast?', 'What should I do now?', 'Am I winning?'] };
   return {
-    title: advised ? 'I would: it gets you back into play.' : side.cash < 300 ? 'Only to get back into play.' : 'I would not: you can stake without it.',
+    title: advised ? 'I would: it gets you back into play.' : side.cash < MINIMUM_WAGER * 2 ? 'Only to get back into play.' : 'I would not: you can stake without it.',
     blocks: [askText(`${atlasChange(scene, scene.ahead, trial.said)} That is with the loan paid back as soon as you have twice its price. ${atlasCash(LOAN_AMOUNT)} costs ${atlasCash(night)} every night, so it only pays when it lets you try sites you could not afford.`), askDo([button])],
     offers: [button], next: ['What should I do now?', 'How do I get more money fast?', 'How can I recover?']
   };

@@ -1,11 +1,12 @@
 // <imports> written by `npm run imports`: do not edit this block
-import { MINIMUM_WAGER } from '../game/data/regions-challenges-goods';
+import { LOAN_AMOUNT, LOAN_INTEREST_RATE, MINIMUM_WAGER } from '../game/data/regions-challenges-goods';
 import { V101_WORK_WAGE } from '../game/advice/advice-you-can-trust';
 import { type KernelSeat, type KernelSide, type KernelState, PERK_FREE_TRY } from '../kernel/state';
 import { kernelActionsLeft, kernelChance, kernelExtraPrice, kernelFare, kernelLoanDue, type KernelMove, kernelStakeLimit } from '../kernel/play';
 import { kernelMeanFind, kernelMeanPrize } from '../kernel/expect';
 import { mindPointWorth, mindRegionOffer, mindRegionStake } from './goal';
 import { MIND_REACH, type MindReach, mindStillThere, mindSurveyMap } from './contend';
+import { MIND_TUNE } from './tour';
 // </imports>
 // A fast, sensible player: it always takes the move that brings the most per action, counting what waits elsewhere.
 // Forecasts use it for both sides, because a forecast has to play thousands of moves; the planner (plan.ts) looks further.
@@ -48,6 +49,18 @@ export function mindRepay(s: KernelState, seat: KernelSeat): KernelMove | null {
   side.loans.forEach((loan, i) => { const cost = kernelLoanDue(loan); if (cost < due) { due = cost; at = i; } });
   const over = s.day >= s.rules.totalDays - 1 && kernelActionsLeft(s, seat) < 1;
   return at >= 0 && side.cash >= (over ? due : due * 2) ? { t: 'repay', loan: at } : null;
+}
+
+/**
+ * A loan, for a side with nothing to sell and too little cash to play with. On the same matches with and without it (tools/lab/broke.mjs)
+ * it wins 1.8 ±0.4 of 100 matches more below $100; from $140 up it brings nothing. On the last day it has to pay at once.
+ */
+export function mindBorrow(s: KernelState, seat: KernelSeat): KernelMove | null {
+  const side = s.sides[seat];
+  if (side.cash >= MIND_TUNE.broke || side.loans.length > 0 || kernelActionsLeft(s, seat) < 1) return null;
+  if (s.day < s.rules.totalDays - 1) return { t: 'borrow' };
+  const stake = LOAN_AMOUNT / 2, pays = s.rules.tables.sitesIn[side.region].some(site => { const p = kernelChance(s, seat, site); return side.closed[site] < 0.5 && p * kernelMeanPrize(s, seat, site, stake, p) - (1 - p) * stake > LOAN_AMOUNT * LOAN_INTEREST_RATE; });
+  return pays ? { t: 'borrow' } : null;
 }
 
 /** The stake a player of this style puts on a challenge: a share of the cash that grows with the odds, in round tens. */
@@ -108,7 +121,7 @@ export const mindChallenge = (s: KernelState, side: KernelSide, site: number, su
 export function mindForage(s: KernelState, seat: KernelSeat, style: MindStyle = MIND_STEADY, noise?: () => number, reach: MindReach = MIND_REACH): KernelMove | null {
   const t = s.rules.tables, contest = s.rules.contest, side = s.sides[seat], here = side.region, lastDay = s.day >= s.rules.totalDays - 1;
   for (let g = 0; g < side.goods.length; g++) if (side.goods[g] >= 1) return { t: 'sell', good: g, units: Math.floor(side.goods[g]) };
-  const owed = mindRepay(s, seat);
+  const owed = mindRepay(s, seat) ?? mindBorrow(s, seat);
   if (owed) return owed;
   const left = kernelActionsLeft(s, seat), freeTry = (side.perks & PERK_FREE_TRY) !== 0 && !side.freeTryUsed && s.rules.limited;
   const mayBuy = style.extra > 0 && s.rules.extraAllowed && side.bought < s.rules.extraMax;

@@ -35,7 +35,7 @@ export const adviserMoveOf = (candidate: unknown): AdviserCandidate | null => (t
 /** Under which heading the older pages file a move. */
 const ADVISER_SHELVES: Readonly<Partial<Record<KernelMove['t'], readonly [category: string, index: number, name: string]>>> = {
   challenge: ['challenges', 5, 'Challenge / Quest Execution'], travel: ['travel', 1, 'Movement / Travel'], sell: ['resource_trading', 4, 'Resource Management / Trade'],
-  work: ['resource_trading', 4, 'Resource Management / Trade'], stake: ['region_control', 9, 'Policy / Governance'], repay: ['loans_and_credit', 3, 'Financial / Banking']
+  work: ['resource_trading', 4, 'Resource Management / Trade'], stake: ['region_control', 9, 'Policy / Governance'], repay: ['loans_and_credit', 3, 'Financial / Banking'], borrow: ['loans_and_credit', 3, 'Financial / Banking']
 };
 const ADVISER_SHELF = ['turn_management', 12, 'Turn Management'] as const;
 

@@ -198,6 +198,29 @@ test('the evening that is kept is the match before the night changed it', () => 
   }
 });
 
+test('a fare between any two places, the weather at a site, and a sale that leaves something out', () => {
+  const city = { NSW: 'sydney', VIC: 'melbourne', QLD: 'brisbane', WA: 'perth', SA: 'adelaide', TAS: 'hobart', NT: 'darwin', ACT: 'canberra' }, codes = Object.keys(city), scenes = SCENES.filter(x => !x.s.over && !x.wait), price = n => (n > 0 ? g.atlasCash(n) : 'free');
+  let routes = 0, sales = 0;
+  for (const [i, scene] of scenes.entries()) {
+    const { s } = scene, name = code => g.atlasRegionName(s, at(code)), fare = (a, b) => { const there = g.kernelCopy(s); there.sides[0].region = at(a); return g.kernelFare(there, 0, at(b)); };
+    for (let k = 0; k < 8; k++) {
+      const a = codes[k], b = codes[(k + 1 + i % 7) % 8], { r, said } = ask(scene, `how much is it from ${city[a]} to ${city[b]}`); routes++;
+      assert.equal(kind(r), 'region/fare', `${a} to ${b}`); assert.ok(said.title.includes(price(fare(a, b))), `${a} to ${b}: ${said.title}`);
+      if (at(a) !== s.sides[0].region) assert.ok(said.title.startsWith(`From ${name(a)} to ${name(b)}: `), said.title);
+      const c = codes[(k + 2 + i % 5) % 8]; if (c === a || c === b) continue;
+      const over = ask(scene, `is it cheaper to go from ${city[a]} to ${city[b]} over ${city[c]}`).said, long = fare(a, c) + fare(c, b), straight = fare(a, b);
+      assert.ok(over.title.includes(price(straight)) && over.title.includes(price(long)), `${a} to ${b} over ${c}: ${over.title}`); assert.equal(/^Over /.test(over.title), long < straight, over.title);
+    }
+    const site = (i * 7) % T.sites.length, rain = ask(scene, `what does the weather do to ${T.sites[site].name}`); assert.equal(rain.r.site, site);
+    for (const [w, label] of T.weathers.entries()) { const row = rain.said.blocks.flatMap(b => (b.kind === 'facts' ? b.rows : [])).find(x => x.label === label); assert.ok(row?.text.startsWith(g.atlasPercent(g.kernelChance({ ...s, weather: w }, 0, site))), `${T.sites[site].name}, ${label}: ${row?.text}`); }
+    const goods = s.sides[0].goods.flatMap((n, good) => (n >= 1 ? [good] : [])); if (goods.length < 2) continue;
+    const kept = goods[i % goods.length], keys = buttons(ask(scene, `sell everything except the ${T.goods[kept]}`).said).map(b => b.key); sales++;
+    assert.deepEqual(keys.filter(key => key.startsWith('sell:')).sort(), goods.filter(x => x !== kept).map(x => `sell:${x}:${s.sides[0].goods[x]}`).sort());
+  }
+  assert.ok(routes > 150 && sales >= 1, `${routes} routes, ${sales} sales`);
+  const scene = scenes.find(x => x.s.sides[0].region !== at('VIC') && x.best !== null), stuck = ask(scene, 'i tapped on victoria but nothing happens').said; assert.match(stuck.title, /only shows a region/); assert.equal(buttons(stuck)[0].key, `travel:${at('VIC')}`);
+});
+
 test('while the Co-Pilot plays the way back is one press away', () => {
   const scene = { ...position(g, { day: 16, who: 3, foe: 0, n: 5 }), wait: 'Co-Pilot is playing for you' };
   for (const text of ['what should i do now', 'why do you recommend that', 'how sure are you', 'go to victoria', 'how much can i lose today']) { const { said } = ask(scene, text); assert.deepEqual(said.offers.map(x => x.key), ['take-over'], `"${text}": ${said.title}`); }

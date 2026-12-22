@@ -55,9 +55,10 @@ test('"Why?", "Show alternatives" and "What if?" give reasons, not points', asyn
   assert.doesNotMatch(tidy(document.body.textContent.replace(/<style.*?<\/style>/gs, '')), /\d+% Confidence/); assert.deepEqual(t.errors, []);
 });
 
-test('a loan is paid back as soon as twice its price is there, and nothing asks to borrow', async () => {
+test('the adviser lends only to somebody who is nearly broke, and a loan is paid back as soon as twice its price is there', async () => {
   const l = () => t.L(); await toMenu(t); await t.act(x => x.updateUiState({ selectedCharacter: 1 })); await t.start({ seed: 613, settings: { atlasPlayScreen: false } });
-  await t.act(x => { x.kernelGame.press({ t: 'borrow' }, true); }); await agree(t); assert.equal(l().player.loans.length, 1);
+  await t.act(x => x.dispatchPlayer({ type: 'MERGE_STATE', payload: { money: 40 } })); await t.settle(12); assert.equal(named(), 'Borrow $500'); assert.match(tidy(card().textContent), /Cash is \$40\..*\$125 a day interest until repaid \(uses no action\)/); // the older page explains it with its own warning
+  await press(card().querySelector('[data-testid="v9-rec-do"]')); await agree(t); assert.equal(l().player.loans.length, 1); assert.equal(l().player.money, 540); assert.doesNotMatch(named(), /loan|borrow/i);
   await t.act(x => x.dispatchPlayer({ type: 'MERGE_STATE', payload: { money: 1000 } })); await t.settle(12); assert.doesNotMatch(named(), /loan|borrow/i);
   await t.act(x => x.dispatchPlayer({ type: 'MERGE_STATE', payload: { money: 1300 } })); await t.settle(12); assert.equal(named(), 'Repay the loan'); assert.match(tidy(card().textContent), /\$125 every night/);
   await press(card().querySelector('[data-testid="v9-rec-do"]')); assert.equal(l().player.loans.length, 0); assert.equal(l().player.money, 675); assert.doesNotMatch(named(), /loan|borrow/i);

@@ -217,7 +217,7 @@ export function askSayRival(c: AskTable, r: AskRequest): AskSaid {
   if (r.about === 'threat') {
     const chance = scene.ahead.chance ?? 0.5, holds = t.regions.map((_, i) => i).filter(i => kernelHolder(s, i) === 0);
     const text = s.rules.contest ? `${foe} can win sites before you do and take regions from you.` : `${foe} cannot take your money or your sites: each side can win every site once a season.${holds.length > 0 ? ` It can only take a region from you by staking more there than you did.` : ''} The match is decided by who ends with more ${atlasGoalWords(s)}.`;
-    return { title: `${chance >= 0.45 && chance <= 0.55 ? 'It is too close to call: ' : ''}${foe} wins ${atlasChance(1 - chance)} of the time from here.`, blocks: [askText(text), askText(askStanding(c))], next: [next[0], chance < 0.5 ? 'How can I recover?' : 'What should I do now?', `How does ${foe} earn so much?`] };
+    return { title: `${chance >= 0.45 && chance <= 0.55 ? 'It is too close to call: ' : ''}${foe} wins ${atlasChance(1 - chance)} of the time from here.`, blocks: [askText(text), askText(`Its ability: ${askTalentsOf(s.sides[1].who, false)}`), askText(askStanding(c))], next: [next[0], chance < 0.5 ? 'How can I recover?' : 'What should I do now?', `How does ${foe} earn so much?`] };
   }
   if (r.about === 'how') {
     const rows = askMoney(scene.past, s, 1).filter(([, n]) => Math.round(n) !== 0).sort((a, b) => b[1] - a[1]), won = its.filter(x => x.won), prizes = atlasSum(won.map(x => x.cash)), luck = scene.past.luck[1], few = s.rules.goal === 'challenges' ? Math.abs(luck) < 1 : Math.abs(luck) < 100;

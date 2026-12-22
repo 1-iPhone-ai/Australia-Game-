@@ -193,6 +193,7 @@ export function atlasReason(scene: AtlasGrounds, move: KernelMove | null): strin
       const loan = s.sides[0].loans[move.loan], night = (loan.principal ?? loan.amount) * LOAN_INTEREST_RATE * s.sides[0].mods.interest;
       return `The loan costs ${atlasCash(night)} every night. Paying it back takes no action and leaves you ${atlasCash(Math.floor(s.sides[0].cash) - kernelLoanDue(loan))}.`;
     }
+    case 'borrow': return `${atlasCash(Math.floor(s.sides[0].cash))} is too little to stake. A loan brings ${atlasCash(LOAN_AMOUNT)} at once, takes no action and costs ${atlasCash(LOAN_AMOUNT * LOAN_INTEREST_RATE * s.sides[0].mods.interest)} every night. Pay it back as soon as you have twice its price.`;
     case 'extra': return s.rules.goal === 'challenges' ? `This match counts points: ${atlasCash(kernelExtraPrice(s, 0))} buys one more attempt today.` : `Another ${s.rules.goal === 'regions' ? 'move' : 'attempt'} here brings more on average than the ${atlasCash(kernelExtraPrice(s, 0))} it costs to go on today.`;
     case 'stake': {
       const holder = kernelHolder(s, move.region), name = atlasRegionName(s, move.region), need = atlasTake(s, move.region), counts = s.rules.goal === 'regions' ? 'This match counts regions. ' : '';

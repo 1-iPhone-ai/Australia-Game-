@@ -1,5 +1,5 @@
 // The adviser's moves as the older pages draw them: each can be played as it stands, costs what it says and brings what it says on average.
-// The adviser also knows what a loan costs: it pays back as soon as that leaves enough to go on with, and never asks to borrow.
+// The adviser also knows what a loan costs: it borrows only when next to nothing is left to stake, and pays back as soon as that leaves enough to go on with.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { game } from '../../tools/lab/game.mjs';
@@ -40,17 +40,22 @@ test('moves of the optional systems stand between the adviser\'s own, never befo
   assert.ok(names[0].startsWith('adviser_') && names[1].startsWith('adviser_') && names[2] === 'contract'); assert.equal(list.length, own.length + 3); list.forEach((x, i) => assert.ok(i === 0 || x.settled < list[i - 1].settled, 'the order is kept'));
 });
 
-test('a loan is paid back as soon as that leaves as much again, and nobody is told to borrow', () => {
+test('a loan is paid back as soon as that leaves as much again, and only somebody who is nearly broke is told to borrow', () => {
   let paid = 0, kept = 0;
   for (let k = 0; k < 40; k++) {
     const { s } = position(g, { day: 1 + (k * 5) % 29, who: k % 4, foe: (k + 2) % 4, n: 300 + k, spent: k % 3, loans: 1 + k % 2 }); if (s.over || s.sides[0].loans.length === 0) continue;
     s.sides[0].goods.fill(0); s.sides[0].held = 0; s.sides[0].retry = null;
     const due = Math.min(...s.sides[0].loans.map(g.kernelLoanDue)), last = s.day >= s.rules.totalDays - 1, advice = cash => { const now = g.kernelCopy(s); now.sides[0].cash = cash; return g.atlasBest(now, g.atlasStakes(now, null).bet); };
     assert.equal(advice(due * 2)?.t, 'repay', `day ${s.day}`); paid++;
-    if (!(last && g.kernelActionsLeft(s, 0) < 1)) { const poor = advice(due * 2 - 1); assert.notEqual(poor?.t, 'repay'); assert.notEqual(poor?.t, 'borrow'); kept++; }
+    if (!(last && g.kernelActionsLeft(s, 0) < 1)) { const poor = advice(due * 2 - 1); assert.notEqual(poor?.t, 'repay'); assert.notEqual(poor?.t, 'borrow', 'one loan is enough'); kept++; }
   }
-  for (const { s } of SCENES) if (!s.over) for (const cash of [60, 200, 900]) { const now = g.kernelCopy(s); now.sides[0].cash = cash; assert.notEqual(g.atlasBest(now, g.atlasStakes(now, null).bet)?.t, 'borrow'); }
-  assert.ok(paid > 15 && kept > 15, JSON.stringify({ paid, kept }));
+  let lent = 0;
+  for (const { s } of SCENES) if (!s.over && s.sides[0].loans.length === 0) for (const cash of [0, 60, 99, 100, 200, 900]) {
+    const now = g.kernelCopy(s); now.sides[0].cash = cash; now.sides[0].goods.fill(0); now.sides[0].held = 0; now.sides[0].retry = null;
+    const move = g.atlasBest(now, g.atlasStakes(now, null).bet), acts = g.kernelActionsLeft(now, 0) >= 1;
+    if (cash >= 100 || !acts) assert.notEqual(move?.t, 'borrow', `$${cash} on day ${now.day}`); else if (now.day < now.rules.totalDays - 1) { assert.equal(move?.t, 'borrow', `$${cash} on day ${now.day}`); lent++; assert.match(g.atlasReason({ s: now, rival: '' }, move), /^\$\d+ is too little to stake\. .* \$500 at once, .* \$125 every night/); }
+  }
+  assert.ok(paid > 15 && kept > 15 && lent > 60, JSON.stringify({ paid, kept, lent }));
   // On the last day, with nothing else to do, it goes as soon as it can be paid at all: what is owed counts against you at the end.
   const { s } = position(g, { day: 29, who: 1, foe: 3, n: 5, spent: 0, loans: 1 }); s.sides[0].goods.fill(0); s.sides[0].held = 0; s.sides[0].used = 9; s.sides[0].cash = g.kernelLoanDue(s.sides[0].loans[0]) + 1;
   assert.equal(g.atlasBest(s, 50)?.t, 'repay'); s.sides[0].cash -= 2; assert.notEqual(g.atlasBest(s, 50)?.t, 'repay');

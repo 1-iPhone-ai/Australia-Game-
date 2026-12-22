@@ -146,7 +146,7 @@ export function askSayHere(c: AskTable): AskSaid {
 }
 
 /** Something does not work: the reason that the match itself knows, and what helps in general. */
-export function askSayStuck(c: AskTable): AskSaid {
+export function askSayStuck(c: AskTable, r: AskRequest): AskSaid {
   const { s, scene, best, old } = c, side = s.sides[0], cash = Math.floor(side.cash), open = atlasOpen(s, side.region).length, next = ['What should I do now?', 'Where do I press to do something?', 'How do I save the match?'];
   const found = ((): readonly [string, string, AtlasMove | null] => {
     if (s.over) return ['The match is over, so nothing can be played any more.', 'You can look at every day once more, or start another match.', { key: 'new-match', title: 'New match' }];
@@ -154,6 +154,7 @@ export function askSayStuck(c: AskTable): AskSaid {
     if (scene.wait !== '') return [`${scene.wait}, so your buttons wait.`, 'They come back by themselves.', { key: 'skip', title: 'Skip its turn' }];
     if (s.rules.limited && kernelActionsLeft(s, 0) < 1) return ['You have no actions left today.', `You can still sell and pay back loans. Everything else waits for tomorrow${s.rules.extraAllowed ? ', or for one more action that you buy' : ''}.`, best ? askButton(c, best) : ASK_END_DAY];
     if (cash < MINIMUM_WAGER) return [`You have ${atlasCash(cash)}: too little for a stake or a trip.`, `The smallest stake is ${atlasCash(MINIMUM_WAGER)}. Selling takes no action, work brings ${atlasCash(V101_WORK_WAGE)}, and a loan brings ${atlasCash(LOAN_AMOUNT)} at once.`, best ? askButton(c, best) : null];
+    if (!old && r.region !== null && r.region !== side.region) return ['A tap on the map only shows a region.', 'The trip itself is the button "Travel here" in its tab, below the sites.', askButton(c, { t: 'travel', to: r.region })];
     if (open === 0) return [`You have won every site in ${atlasRegionName(s, side.region)}, so there is nothing left to try here.`, 'Travel to another region.', best ? askButton(c, best) : null];
     return ['It is your turn, and I see nothing that blocks you.', `You have ${s.rules.limited ? `${atlasMany(Math.floor(kernelActionsLeft(s, 0)), 'action')} and ` : ''}${atlasCash(cash)}.`, best ? askButton(c, best) : ASK_END_DAY];
   })(), [title, text, move] = found;

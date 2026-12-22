@@ -8,6 +8,7 @@ import { kernelActionsLeft, kernelChance, kernelDebt, kernelFare, kernelGoalValu
 import { kernelExpectNight } from '../../kernel/expect';
 import { atlasCash, atlasMany, atlasOffer, atlasPlus, atlasSales, atlasValue } from '../play/atlas-quotes';
 import { atlasAbout, atlasBagWorth, atlasBetween, atlasChance, atlasFinish, atlasGoods, atlasLead, atlasRegionName, atlasSum } from '../play/atlas-view';
+import { askNamesIn, askRead } from './ask-words';
 import { type AskRequest } from './ask-request';
 import {
   askButton, askCountsMoney, askDo, askEventName, askFacts, askHead, askMapped, askMoneyOf, askNextSeason, askPoints, askRow, type AskSaid, askSite,
@@ -152,7 +153,7 @@ export function askSayChanged(c: AskTable, r: AskRequest): AskSaid {
 
 /** How a fare is made up, and what it was yesterday. */
 export function askSayFares(c: AskTable, r: AskRequest): AskSaid {
-  const { s, scene, best } = c, t = s.rules.tables, side = s.sides[0], here = side.region, { evening } = scene.past, to = r.region !== null && r.region !== here ? r.region : r.region === null && best?.t === 'travel' ? best.to : null;
+  const { s, scene, best } = c, t = s.rules.tables, side = s.sides[0], here = side.region, { evening } = scene.past, to = r.regions.find(i => i !== here) ?? (r.region === null && best?.t === 'travel' ? best.to : null);
   const yesterday = evening ? kernelCopy(evening) : null, own = side.who.talents.fare, perks = side.who.masteries.filter(([, perk]) => (perk & (PERK_GLOBE | PERK_NEGOTIATOR)) !== 0 && kernelHas(side, perk)).map(([, , name]) => name), weather = t.weathers[s.weather] ?? 'The weather';
   if (yesterday) yesterday.sides[0].region = here;
   const was = (region: number): number | null => (yesterday ? kernelFare(yesterday, 0, region) : null), near = askMapped(s).find(i => i !== here && t.near[here][i] && !t.island[i]), far = askMapped(s).find(i => i !== here && !t.near[here][i] && !t.island[i]), isle = askMapped(s).find(i => i !== here && t.island[i]);
@@ -174,6 +175,20 @@ export function askSayFares(c: AskTable, r: AskRequest): AskSaid {
       ]), askText(flat ? 'Weather and season do not change this fare. A trip also takes an action, and it finds something to sell.' : tail), ...(s.over || scene.wait !== '' ? [] : [askDo([button])])
     ],
     offers: s.over || scene.wait !== '' ? [] : [button], next
+  };
+}
+
+/** "I am in Darwin and want to Sydney: is it cheaper over Brisbane?": straight, and with one stop. Null when it is a plain trip from here. */
+export function askSayWay(c: AskTable, r: AskRequest): AskSaid | null {
+  const { s, scene } = c, words = ` ${r.words} `, here = s.sides[0].region, names = askNamesIn(s, scene.rival), after = (start: RegExp): number | undefined => { const rest = words.match(start); return rest ? askRead(rest[1].split(/ (?:to|from|via|over|through|and|or|then|but|is) /)[0], names).regions[0] : undefined; }; // the place named next, not the first one on the map
+  const from = after(/ (?:from|in|at) (.+)/) ?? here, over = after(/ (?:via|over|through) (.+)/), to = [after(/ to (.+)/), ...r.regions].find(i => i !== undefined && i !== from && i !== over);
+  if (to === undefined || (from === here && over === undefined) || over === from) return null;
+  const start = kernelCopy(s), fare = (a: number, b: number): number => { start.sides[0].region = a; return kernelFare(start, 0, b); }, straight = fare(from, to), way = (stop: number): number => fare(from, stop) + fare(stop, to);
+  const stop = over ?? askMapped(s).filter(i => i !== from && i !== to).sort((a, b) => way(a) - way(b))[0], long = way(stop), name = (i: number): string => atlasRegionName(s, i), price = (n: number): string => (n > 0 ? atlasCash(n) : 'free');
+  return {
+    title: over === undefined && (r.about !== 'cheap' || long >= straight) ? `From ${name(from)} to ${name(to)}: ${price(straight)} today.` : long < straight ? `Over ${name(stop)} it is cheaper: ${price(long)} instead of ${price(straight)}.` : long > straight ? `Straight is cheaper: ${price(straight)}, and ${price(long)} over ${name(stop)}.` : `Both ways cost ${price(straight)}.`,
+    blocks: [askFacts([askRow('Straight', `${price(straight)}, 1 action`), over !== undefined || long < straight ? askRow(`Over ${name(stop)}`, `${price(fare(from, stop))} + ${price(fare(stop, to))} = ${price(long)}, 2 actions`) : null]), askText(`${over !== undefined || long < straight ? 'A stop takes one more action, but you find something to sell there, too, and its sites come within reach.' : 'Every trip costs a fare, also between neighbours, and takes an action.'} Weather and season change the fares.`)],
+    next: ['Which trip is the cheapest?', `What is there in ${name(to)}?`, 'What should I do now?']
   };
 }
 
