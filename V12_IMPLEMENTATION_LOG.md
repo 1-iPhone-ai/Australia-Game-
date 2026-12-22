@@ -122,7 +122,23 @@ Newest milestone last. Each entry says what changed, where, and how it was check
 - The rival's memory never learns the player's ordinary moves in a match for one player (beta 1).
 - Older windows say "day N of 30", the Atlas says "of 29" (beta 2).
 
-## V11.4, Foresight (in progress)
+## V11.4, Foresight
+
+**One forecast** (`src/mind/outlook.ts`, `src/mind/forecast.ts`). It plays the rest of the match once on average values, for both sides, and widens the result by what dice, play and single days usually change. It returns a chance, a range for every evening and the likely finish. It reads the position, the difficulty and the moves already made, nothing else: no future roll, no plan or memory of the rival. A test swaps every hidden value and gets the same screen. The days after today are worked out once each morning, so that the chance moves with what happens and not with every new route.
+
+**Where it is shown.** The Atlas (win chance, day-by-day chart, five-day outlook, "Which plan is best?", "What if ...?"), the old play page, the match settings, the Command Center and the Live Control Center show the same number. Two of the older windows had shown fixed texts such as "+14.5 pts" as if they were estimates.
+
+**One adviser** (`src/game/play/adviser-moves.ts`). The old play page, the Co-Pilot windows, the Ask drawer and the background analysis show the planner's moves with its order and its reasons, in every match the Atlas can show. A pressed card plays exactly what it showed or nothing. Over 1,600 matches in the mounted game it beats the old card for three characters and equals it for the fourth (`V12_TEST_RESULTS.md`).
+
+**Loans.** The planner pays a loan back as soon as twice its price is in hand, and lends to somebody who has less than $100 and nothing to sell. Both rules were measured with the same matches played with and without them.
+
+**The rival's arrows** (`src/mind/heading.ts`). A small model of public facts whose weights were measured on played matches, one set per difficulty. The first version, copied from the shape of the rival's own scoring, was far too sure of itself.
+
+**"Ask" is a new engine** (`src/game/ask`, `tools/ask`). It compares a question with counted examples of 173 kinds of question, understands every region, good and site by name (also misspelled), follow-ups ("why?", "do that", "the second one", "what about Perth?"), amounts, days and plans of several steps. Every number in an answer comes from the rulebook, the journal or the forecast. When a question can mean two things it answers both in short; when it does not recognise one it says so and offers three it can answer. Nothing leaves the computer.
+
+- The first version had word rules only and answered 33 of 120 questions from an independent writer in full. Questions of the V11.0 audit had been much easier than what people ask. It was rebuilt to learn from examples (eleven writers, about 9,900 sentences).
+- Tried and left out, all on questions nobody had counted: a second classifier (complement naive Bayes 62%, linear support vector machine 68 to 71%, the reader itself 73%), word vectors (54% alone, 72% with everything), and both together with the reader (75%). Two points were not worth several megabytes.
+- Showing the likely second meaning helped more than any of them: the right topic is on the screen for 84% of free questions instead of 73%.
 
 **The real places.** "What is Uluru in real life?" gets a few sentences on any of the 32 sites and 8 regions (`src/game/ask/ask-story.ts`). Every date, number and distance was checked against a web page in December 2026; what the pages did not support was left out or worded more carefully. They change nothing in a match.
 
@@ -135,3 +151,21 @@ Newest milestone last. Each entry says what changed, where, and how it was check
 - Victoria: Great Ocean Road ([building it](https://www.awm.gov.au/articles/blog/building-the-great-ocean-road), [Twelve Apostles](https://en.wikipedia.org/wiki/The_Twelve_Apostles_(Victoria))), [Phar Lap](https://museumsvictoria.com.au/melbournemuseum/whats-on/phar-lap), [Yarra Valley](https://en.wikipedia.org/wiki/Yarra_Valley_wine_region), Grampians ([park](https://www.parks.vic.gov.au/places-to-see/parks/grampians-national-park/attractions/southern-grampians), [rock art](https://www.visitgrampians.com.au/blog/rock-art-in-the-grampians))
 - Western Australia: [Pinnacles](https://exploreparks.dbca.wa.gov.au/site/pinnacles-desert-lookout-and-drive), [whale sharks](https://www.dbca.wa.gov.au/wildlife-and-ecosystems/marine/whale-shark-management-western-australia), Margaret River ([town](https://www.westernaustralia.com/au/places-to-visit/margaret-river-and-the-south-west/margaret-river), [first vineyard](https://en.wikipedia.org/wiki/Vasse_Felix)), Lake Hillier ([lake](https://en.wikipedia.org/wiki/Lake_Hillier), [colour](https://www.worldatlas.com/articles/why-is-lake-hillier-pink.html))
 - Areas and people of all states: [Geoscience Australia](https://ga.gov.au/scientific-topics/national-location-information/dimensions/area-of-australia-states-and-territories), [States and territories](https://en.wikipedia.org/wiki/States_and_territories_of_Australia)
+
+**The lab's copy of V11.0's rival** (`tools/lab/match.mjs`) was corrected twice. It did not know that its match has a seed and never bought an extra action; and it used the Tourist's second try, which the live rival leaves alone, and ranked its sites with the older odds. It is now compared with the live rival move by move and over whole matches. The forecast's numbers were fitted again afterwards.
+
+**The recorded matches for the shared rulebook were recorded again.** What they hold of cash, prices, weather, goods, places and dice is the same on every day. What changed is stored advice: the background analysis keeps the adviser's moves instead of its own and no longer names a region as an opportunity where holding one brings nothing, four repeated hints of day 28 are gone, and with them the running numbers in a few ids.
+
+**Repairs found on the way**
+
+- "Expand into New South Wales" and "Consolidate Regional ..." were recommended in matches for money, where a region brings nothing.
+- The Command Center and the Live Control Center showed fixed texts as if they were estimates ("Win Probability", "+14.5 pts delta").
+- "Ask" said a region pays 15 or 20% more for everything it does not make itself. It does so only for certain goods; the answer now reads the market's own table.
+- The rival's arrows were wrong most often on the day before a season turns, when all sites are about to open again.
+
+**Seen and left for later**
+
+- Regions alone have a forecast that is less sure than the limit asks for (0.17 against 0.10). It is fitted again with the new rival (beta 1).
+- "Ask" on sites of one kind ("only beach stuff"), two questions in one sentence, and how long a match takes in minutes.
+- Hard is hardly easier than Expert: the adviser wins 81.6% and 78.1% against them (beta 1).
+- With action limits switched off, the adviser could recommend plain work without end.

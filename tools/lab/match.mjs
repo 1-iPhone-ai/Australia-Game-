@@ -45,7 +45,7 @@ export async function lab(options) {
   const player = (name, how) => chooser(g, name, how);
 
   const refused = new Map();
-  /** One match. `players[seat](state, seat)` names the next move or null to end the turn. A failed site is tried again when the second chance is there. */
+  /** One match. `players[seat](state, seat)` names the next move or null to end the turn. A failed site is tried again when the second chance is there; a player with `plain` set leaves it. */
   const play = ({ seed, who, players, rules: r, talents, watch }) => {
     const s = g.kernelNewMatch(who[0], who[1], r, undefined, talents), dice = new g.KernelFutureDice(seed), roll = dice.roll;
     dice.at(0, 2, 0); g.kernelOpen(s, roll);
@@ -53,7 +53,7 @@ export async function lab(options) {
       for (const seat of [0, 1]) {
         for (let n = 0; n < 60 && !s.over; n++) {
           dice.at(s.day, seat, n);
-          const side = s.sides[seat]; let move = side.retry ? { t: 'challenge', site: side.retry.site, stake: Math.min(side.retry.stake, Math.floor(side.cash)), retry: true } : null;
+          const side = s.sides[seat]; let move = side.retry && !players[seat].plain ? { t: 'challenge', site: side.retry.site, stake: Math.min(side.retry.stake, Math.floor(side.cash)), retry: true } : null;
           if (!move || g.kernelRefusal(s, seat, move)) move = players[seat](s, seat);
           if (!move) break;
           const before = watch?.before?.(s, seat, move), out = g.kernelPlay(s, seat, move, roll);
@@ -108,8 +108,8 @@ function casual(g, rnd) {
   };
 }
 
-/** V11.0's rival (its candidate list, its scores, its live rules, its bought actions) on states of the rulebook, in either seat. */
-export function oldRival(g, difficulty, seed = 1) {
+/** V11.0's rival (its candidate list, its scores, its live rules, its bought actions) on states of the rulebook, in either seat. `seen` collects every ranked list it picks from. */
+export function oldRival(g, difficulty, seed = 1, seen = null) {
   const t = g.kernelTables(false), base = g.createDefaultGameSettings(), fresh = JSON.parse(JSON.stringify(g.initialGameState)), rng = g.createSeededRng(seed * 31 + 7), tried = new WeakMap();
   const actor = (side, id) => {
     const character = g.CHARACTERS.find(c => c.name === side.who.name), kind = id === 'player' ? 'human' : 'ai';
@@ -123,21 +123,21 @@ export function oldRival(g, difficulty, seed = 1) {
     };
   };
   const key = c => `${c.type}:${c.data?.region ?? c.data?.resource ?? c.data?.challenge?.name ?? c.data?.recipeId ?? ''}`;
-  return (s, seat) => {
+  const next = (s, seat) => {
     const me = s.sides[seat], spent = g.kernelActionsLeft(s, seat) < 1;
     // Out of actions: it buys one more only when it is behind, on a roll of 60%, and when the best move is worth the price.
     if (spent && (g.kernelRefusal(s, seat, { t: 'extra' }) !== null || g.kernelGoalValue(s, seat, 'netWorth') >= g.kernelGoalValue(s, 1 - seat, 'netWorth') || rng.next() >= 0.6)) return null;
     const today = tried.get(me)?.day === s.day ? tried.get(me).set : new Set(); tried.set(me, { day: s.day, set: today });
     const player = actor(s.sides[1 - seat], 'player'), ai = actor(me, 'ai'), n = t.regions.length, mine = seat * n, theirs = (1 - seat) * n, settings = { ...base, winCondition: s.rules.goal, totalDays: s.rules.totalDays };
-    const gameState = { // without a match seed it would play as in V9.8
-      ...fresh, gameMode: 'game', selectedMode: 'ai', turnOrder: ['player', 'ai'], aiDifficulty: difficulty, rulesVersion: 1110, matchSeed: seed, day: s.day, turnCounter: s.day * 2, currentTurn: 'ai',
+    const gameState = { // without a match seed it would play as in V9.8; without the rulebook's stamp its odds would leave out weather and season
+      ...fresh, gameMode: 'game', selectedMode: 'ai', turnOrder: ['player', 'ai'], aiDifficulty: difficulty, rulesVersion: g.V113_RULES_VERSION, matchSeed: seed, day: s.day, turnCounter: s.day * 2, currentTurn: 'ai',
       regionDeposits: Object.fromEntries(t.regions.map((code, r) => [code, { ...(s.stakes[theirs + r] ? { player: s.stakes[theirs + r] } : {}), ...(s.stakes[mine + r] ? { ai: s.stakes[mine + r] } : {}) }])),
       weather: t.weathers[Math.min(3, s.weather)], season: t.seasons[s.season], resourcePrices: Object.fromEntries(s.prices.map((p, i) => [t.goods[i], p])),
       supplyDemand: Object.fromEntries(s.sold.map((x, i) => [t.goods[i], x]).filter(([, x]) => x)), activeEvents: s.events.map(e => ({ ...e.source, remainingDays: e.left }))
     };
     const isRejected = c => c.type === 'special_ability' || today.has(key(c));
     if (spent) return g.rivalOverrideWorthBuying({ gameState, player, aiPlayer: ai, settings, weights: g.gameSettingsToWeights(settings), specialAbilityActive: false, isRejected, fareBoost: 1, cost: g.kernelExtraPrice(s, seat) }) ? { t: 'extra' } : null;
-    const live = g.rivalLiveHooksFor({ options: { isRejected, paidSlot: me.bought > 0 }, aiState: ai, gameState, playerState: player, settings, difficultyKey: difficulty });
+    const live = g.rivalLiveHooksFor({ options: { isRejected, paidSlot: me.bought > 0, ...(seen ? { onRanked: list => seen.push(list) } : {}) }, aiState: ai, gameState, playerState: player, settings, difficultyKey: difficulty });
     for (let tries = 0; tries < 8; tries++) {
       const state = g.canonicalStateFromLiveRuntime({ gameState, player, aiPlayer: ai, gameSettings: settings, actorsById: { player, ai } });
       const pick = g.chooseAction(state, 'ai', g.gameSettingsToWeights(settings), rng, { difficultyKey: difficulty, settings, live });
@@ -150,4 +150,6 @@ export function oldRival(g, difficulty, seed = 1) {
     }
     return null;
   };
+  next.plain = true; // the live rival uses no special ability unless the setting for it is switched on, so it has no second try
+  return next;
 }

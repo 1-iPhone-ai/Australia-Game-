@@ -33,8 +33,8 @@ interface MindPace {
 }
 /** In the order of MIND_PEOPLE. Money and net worth share the first table. */
 export const MIND_PACES: Readonly<Record<'cash' | 'points', MindPace>> = {
-  cash: { you: [0.96, 1.14, 1.13, 1.11], rival: { easy: [0.62, 0.69, 0.75, 0.61], medium: [0.82, 0.93, 0.93, 0.78], hard: [0.84, 0.99, 1.06, 0.86], expert: [0.83, 1.04, 1.03, 0.85] }, day: [0.85, 0.91, 0.92, 0.98] },
-  points: { you: [1.06, 1.08, 1.12, 1.12], rival: { easy: [0.57, 0.55, 0.6, 0.59], medium: [0.69, 0.63, 0.66, 0.69], hard: [0.7, 0.66, 0.67, 0.72], expert: [0.69, 0.65, 0.69, 0.73] }, day: [0.87, 0.98, 0.98, 0.91] }
+  cash: { you: [0.96, 1.14, 1.15, 1.12], rival: { easy: [0.49, 0.71, 0.76, 0.59], medium: [0.67, 0.92, 0.96, 0.78], hard: [0.73, 0.98, 1.06, 0.86], expert: [0.69, 1.05, 1.07, 0.91] }, day: [0.84, 0.92, 0.91, 1] },
+  points: { you: [1.06, 1.07, 1.11, 1.12], rival: { easy: [0.5, 0.53, 0.59, 0.57], medium: [0.6, 0.65, 0.67, 0.69], hard: [0.63, 0.66, 0.68, 0.72], expert: [0.6, 0.69, 0.66, 0.73] }, day: [0.87, 0.95, 0.95, 0.89] }
 };
 /**
  * How far a result lies from the forecast. `dice`: how much more the dice count than they do in a run on averages.

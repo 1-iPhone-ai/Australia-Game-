@@ -19,7 +19,7 @@ The game is one page that runs in the browser: no server, no account, no network
 
 ```
 src/order.json ──► tools/build/join.mjs ──► .build/game.tsx            dev server and self-tests
-  over 140 modules    + the stylesheet  └─► .build/game.delivery.tsx   build, golden matches, mounted tests
+  about 160 modules   + the stylesheet  └─► .build/game.delivery.tsx   build, golden matches, mounted tests
 tests/selftest/order.json (development only)          │
                                                       └─► tools/build/release.mjs ──► (V…) australia-game-with-ai.tsx
                                                                                   └─► release/australia-game.html
@@ -47,8 +47,9 @@ tests/selftest/order.json (development only)          │
 | `src/game/app` | `australia-game.tsx`, the main component that ties everything together, and `root.tsx`, the error boundary around it |
 | `src/atlas` | the Atlas play screen: map, panels, layout, theme. It draws plain data and reports key strings; it knows no rule |
 | `src/kernel` | the rulebook: every rule of a match for one player, as pure functions over a small numeric state. No React, no text except refusals and stories |
-| `src/mind` | what thinks with the rulebook: the adviser's planner, the value of a goal, where the rival is heading |
-| `src/game/play` | the bridge between the live match and the rulebook (`kernel-*.ts`) and between the match and the Atlas (`atlas-*.ts`) |
+| `src/mind` | what thinks with the rulebook: the adviser's planner, the value of a goal, where the rival is heading, the forecast |
+| `src/game/play` | the bridge between the live match and the rulebook (`kernel-*.ts`), between the match and the Atlas (`atlas-*.ts`), and between the adviser and the older pages (`adviser-moves.ts`, `match-outlook.tsx`) |
+| `src/game/ask` | "Ask": reads a typed question and answers it from the rulebook, the journal and the forecast |
 | `src/attic` | code that nothing uses, kept until the retire list of V12.1 is settled. Not part of any build |
 
 The main component is still very large (4.2 MB). It holds the handlers of the live match and the old screens. New live code goes into its own modules and is called from there.
@@ -72,6 +73,36 @@ KernelPlay (src/game/play/kernel-play.ts)
 - **Advice never throws the match's dice.** It works with averages (`expect.ts`) or with dice of its own.
 - **The Atlas knows no rule.** `atlas-view.ts` turns a state into plain data with the texts and one key per button (`try:12:350`); `atlas-host.tsx` turns a pressed key back into a move, and refuses it when the price or the odds on the button are no longer true.
 
+## Where a chance to win comes from (V11.4)
+
+```
+this morning's position ─► outlook.ts   the rest of the match on averages, both sides, four ways to go on
+today's position        ─► outlook.ts   what today still brings
+moves already made      ─► forecast.ts  MindHabits: how well does this player play?
+                                 │
+                                 ▼
+                           mindForecast   chance · range for every evening · likely finish
+                                 │
+   Atlas · old page · Command Center · Live Control Center · "Ask" · comparison of plans · "what if"
+```
+
+- `mindForecast` is the only place that estimates how a match ends. A screen that wants a chance asks `KernelPlay.outlook()` (the match as it stands) or `foresee()` (another position or another way of playing).
+- Nobody plays exactly like the average player, so what is worked out is scaled by `MIND_PACES`, measured per character and difficulty with `tools/lab/calibrate.mjs`. **After a change of the rules, of the planner or of the rival these numbers must be fitted again** on one set of matches and judged on another.
+- It reads a `KernelState`, the difficulty and the journal. The state holds nothing that the player cannot see, so there is nothing to hide from it.
+
+## How a question is answered (V11.4)
+
+```
+question ─► ask-words.ts      words, regions, goods, sites, amounts, days (misspelled ones too)
+         ─► ask-reader.ts     compares with the counted examples (ask-cards.ts) ─► the likeliest topics
+         ─► ask-request.ts    one request: topic, details, "that", "the second one", steps of a plan
+         ─► ask-answers.ts    the topic's speaker (ask-moves, -match, -map, -rules, -days, -screen, -story)
+```
+
+- A topic is one kind of question (`move`, `region/go`, `whatif/stake` ...). `tools/ask/cards.txt` lists the 173 topics with their standing question; `tools/ask/examples/` holds the sentences they are learned from. `node tools/ask/build.mjs` writes `src/game/ask/ask-cards.ts` from them; `node tools/ask/judge.mjs` measures the reader with one writer left out at a time.
+- To teach it a new way of asking, add a line to `tools/ask/examples/short.json` or `asked.json` and build. To add a topic, add it to `cards.txt`, write examples for it (the present ones have 57 on average) and give it a speaker in `ask-answers.ts`.
+- A speaker takes every number from the rulebook, the journal or the forecast and returns plain blocks; it never writes to the match. The Atlas and the old page draw the same answer.
+
 ## Two rules that keep old matches safe
 
 1. **A match is played to its end under the rules it started with.** Every match carries `rulesVersion`: 1000 Classic (V10.0), 1010 (V10.1 and V11.0), 1110 (V11.1 and V11.2, and team matches), 1130 (the shared rulebook, for one player). A repair that changes what happens in a match asks for the stamp first (`isV111Match`, `isKernelMatch`).
@@ -82,14 +113,14 @@ KernelPlay (src/game/play/kernel-play.ts)
 | Folder | What it checks |
 |---|---|
 | `tests/selftest` | the 3,216 self-tests the game used to carry in its own file, unchanged. They are joined to the game only for development and testing |
-| `tests/unit` | the rulebook, the journal, the planner and the Atlas's texts on their own, on thousands of positions, without the page |
+| `tests/unit` | the rulebook, the journal, the planner, the forecast, "Ask" and the Atlas's texts on their own, on thousands of positions, without the page |
 | `tests/live` | the real buttons: the whole game is mounted in Node, a test presses a button and then reads the real player. `tests/live/README.md` explains the harness |
 | `tests/golden` | recorded matches: every day's cash, places, goods, weather, prices, dice and messages. 14 with the rules of V11.1, recorded from V11.1, and 11 with the shared rulebook, whose journals are replayed as well. A release may change one only where the log says why |
 | `tests/saves` | eight save files made by V11.0, V11.1 and V11.2, with the days those versions played on from there. The current version has to play exactly the same days |
 | `tests/browser` | Chromium: a whole match with the keyboard only, and the one-page build without a network. Skipped, and reported as skipped, where Playwright is not installed |
 | `tests/atlas` | pictures of the Atlas at ten sizes, compared with the concept and with the last accepted pictures |
 
-Measurements that are not tests are in `tools/lab`: players against each other on the rulebook alone (`duel.mjs`), the adviser against the live rival (`advice.mjs`), the Co-Pilot against the same moves by hand (`autopilot.mjs`).
+Measurements that are not tests are in `tools/lab`: players against each other on the rulebook alone (`duel.mjs`), the adviser against the live rival (`advice.mjs`), the Co-Pilot against the same moves by hand (`autopilot.mjs`), the forecast against what really happened (`calibrate.mjs`), the rival's arrows (`heading.mjs`), positions with little cash (`broke.mjs`) and the contested rules (`gate.mjs`).
 
 The game never names a test. Its developer screens call `gameSelfTests.<name>()` in `src/game/core/self-tests-door.ts`; in the delivered game that answers "The self-tests are not part of the delivered game."
 
