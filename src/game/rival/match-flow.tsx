@@ -31,6 +31,8 @@ import { rivalRaceDebriefLine, rivalRaceRefine, v100RivalRaceChooserContext } fr
 import { v101RivalBoardChallenges, v101RivalFinalDayCandidates, v101RivalLadderRescore, v101RivalRollOdds, v101RivalRulesActive, v101RivalTravelCost } from './parity-and-recap';
 import { v101BankruptcyCashAfterLoans } from '../rules/match-rules-and-endings';
 import { type V101DailyChallengeRecord } from '../rules/content-and-daily';
+import { isKernelMatch } from '../data/foundations-v113';
+import { KernelQuotes } from '../play/kernel-quotes';
 // </imports>
 // ============================================================================
 // SECTION 20AS: V9.9 MATCH FLOW — SEEDS, HONEST ENDINGS, THE RIVAL'S TURN
@@ -1179,13 +1181,14 @@ export function endScreenActions(input: { selectedMode: unknown; hasReplay: bool
 
 /** The end screen's replay and rematch buttons. `layout` only changes the classes (the debrief's action bar or the plain end card). */
 export const V99EndScreenActions: React.FC<{
-  actions: EndScreenActions; onRematch: () => void; onWatchReplay: () => void; onRecordNext: () => void; layout: 'bar' | 'stack'; onOpenEarlierReplay?: () => void;
-}> = ({ actions, onRematch, onWatchReplay, onRecordNext, layout, onOpenEarlierReplay }) => {
-  const size = layout === 'bar' ? 'px-6 py-3 w-full sm:w-auto' : 'w-full py-3';
+  actions: EndScreenActions; onRematch: () => void; onWatchReplay: () => void; onRecordNext: () => void; layout: 'bar' | 'stack'; onOpenEarlierReplay?: () => void; onBackToMap?: () => void;
+}> = ({ actions, onRematch, onWatchReplay, onRecordNext, layout, onOpenEarlierReplay, onBackToMap }) => {
+  const size = layout === 'bar' ? 'px-6 py-3 w-full sm:w-auto' : 'w-full py-3', main = `${size} rounded-lg font-bold bg-emerald-600 hover:bg-emerald-500 text-white`;
   return (
     <>
+      {onBackToMap && <button type="button" onClick={onBackToMap} className={main} data-testid="atlas-back-to-map">Back to the map</button>}
       {actions.rematch && (
-        <button type="button" onClick={onRematch} className={`${size} rounded-lg font-bold bg-emerald-600 hover:bg-emerald-500 text-white`} data-testid="v99-rematch" title="Same mode, character and difficulty — on a new seed.">
+        <button type="button" onClick={onRematch} className={main} data-testid="v99-rematch" title="Same mode, character and difficulty — on a new seed.">
           🔁 Rematch
         </button>
       )}
@@ -1889,6 +1892,8 @@ export interface RivalDisciplineInput {
   /** V10.1 (SECTION 20BC): a match started on V10.1 (classic rules off): journeys are priced by `travelCost` and the final day has its own rule. Missing = V10.0. */
   v101?: boolean;
   travelCost?: (fromRegion: string, toRegion: string, actor: unknown) => number;
+  /** V11.3: the odds the roll will use, in a match on the shared rulebook. Missing = v101RivalRollOdds. */
+  challengeChance?: (challenge: unknown) => number;
 }
 /** The solo rival's key in regionDeposits and in the Grand Tour progress — the one executeAiAction validates and books with. */
 export const RIVAL_OWNER_KEY = 'ai';
@@ -2055,12 +2060,15 @@ export interface RivalDecisionOptions {
  * turn loop's "already failed" filter and the R2 rules. Undefined for a match without a seed (W4A, F4-01): then the
  * chooser is exactly V9.8's, also after a refused move.
  */
-export function rivalLiveHooksFor(input: { options: RivalDecisionOptions | null | undefined; aiState: unknown; gameState: unknown; playerState: unknown; settings: GameSettingsState; difficultyKey: string; onRuleError?: (error: unknown) => void; themes?: readonly ContentTheme[] | null }): ClassicAiLiveHooks | undefined {
+export function rivalLiveHooksFor(input: { options: RivalDecisionOptions | null | undefined; aiState: unknown; gameState: unknown; playerState: unknown; settings: GameSettingsState; difficultyKey: string; onRuleError?: (error: unknown) => void; /** V11.3: what the match shape takes off the rival's fares (1 = nothing). */ fareBoost?: number; themes?: readonly ContentTheme[] | null }): ClassicAiLiveHooks | undefined {
   // V10.1 (SECTION 20BC): a match started on V10.1 (classic rules off) — the rival pays the player's fares and sees the player's challenge board.
   const v101 = v101RivalRulesActive(input.gameState, input.settings);
-  const v101TravelCost = v101 ? (from: string, to: string, actor: unknown): number => v101RivalTravelCost(from, to, actor, input.gameState, input.settings) : undefined;
+  // V11.3: in a match on the shared rulebook fares and odds are the rulebook's own numbers for this seat.
+  const quotes = isKernelMatch(input.gameState) ? new KernelQuotes(() => ({ gameState: input.gameState, player: input.playerState, ai: input.aiState, settings: input.settings, boosts: [{ fare: 1, interest: 1 }, { fare: input.fareBoost ?? 1, interest: 1 }] })) : null;
+  const v101TravelCost = v101 ? (from: string, to: string, actor: unknown): number => quotes?.fare(1, from, to) ?? v101RivalTravelCost(from, to, actor, input.gameState, input.settings) : undefined;
+  const v113Chance = (challenge: unknown): number => quotes?.chance(1, challenge) ?? v101RivalRollOdds(challenge, input.aiState);
   const discipline: RivalDisciplineInput | null = rivalDisciplineActive(input.gameState)
-    ? { actor: input.aiState, gameState: input.gameState, settings: input.settings, difficultyKey: input.difficultyKey, ownerKey: RIVAL_OWNER_KEY, ...(v101 ? { v101: true, travelCost: v101TravelCost } : {}) } : null;
+    ? { actor: input.aiState, gameState: input.gameState, settings: input.settings, difficultyKey: input.difficultyKey, ownerKey: RIVAL_OWNER_KEY, ...(v101 ? { v101: true, travelCost: v101TravelCost, challengeChance: v113Chance } : {}) } : null;
   const isRejected = input.options?.isRejected;
   if (!discipline) return undefined; // W4A (F4-01): no match seed = V9.8's chooser, also after a refused move (it re-proposed it once, then re-decided)
   const hooks = buildRivalLiveHooks(isRejected || (() => false), {
@@ -2074,7 +2082,7 @@ export function rivalLiveHooksFor(input: { options: RivalDecisionOptions | null 
   if (v101) {
     hooks.v101Rules = true;
     hooks.travelCost = v101TravelCost;
-    hooks.challengeChance = (challenge: unknown) => v101RivalRollOdds(challenge, input.aiState); // V10.1 (SECTION 20BC): ranked, staked and recapped at the odds the roll uses
+    hooks.challengeChance = v113Chance; // V10.1 (SECTION 20BC): ranked, staked and recapped at the odds the roll uses
     if (isChallengeBoardActive(input.settings)) hooks.challengesFor = actor => v101RivalBoardChallenges({ actor, gameState: input.gameState, settings: input.settings, themes: input.themes });
   }
   // V10.0 (SECTION 20AZ): while a Rival Race is open the rival favours the moves that advance it — weighed against the
@@ -2095,7 +2103,7 @@ export function reportRivalRuleError(error: unknown): void {
 
 export interface RivalPreviewInput {
   gameState: unknown; player: unknown; aiPlayer: unknown; settings: GameSettingsState; weights: Record<string, number>;
-  specialAbilityActive: boolean; isRejected?: (candidate: RivalCandidate) => boolean;
+  specialAbilityActive: boolean; isRejected?: (candidate: RivalCandidate) => boolean; fareBoost?: number;
   /** V10.1 (SECTION 20BC): the live content themes the challenge board is drawn with (the component's wp3LiveThemesRef). */
   themes?: readonly ContentTheme[] | null;
 }
@@ -2113,7 +2121,7 @@ export function previewRivalCandidates(input: RivalPreviewInput, ranked: boolean
   const aiId = String(ai.id || 'ai');
   const difficultyKey = rivalDifficultyKey(input.gameState);
   const state = canonicalStateFromLiveRuntime({ gameState: input.gameState, player: input.player, aiPlayer: input.aiPlayer, gameSettings: input.settings, actorsById: { player: input.player, [aiId]: input.aiPlayer } });
-  const live = rivalLiveHooksFor({ options: { isRejected: input.isRejected }, aiState: input.aiPlayer, gameState: input.gameState, playerState: input.player, settings: input.settings, difficultyKey, themes: input.themes });
+  const live = rivalLiveHooksFor({ options: { isRejected: input.isRejected }, aiState: input.aiPlayer, gameState: input.gameState, playerState: input.player, settings: input.settings, difficultyKey, fareBoost: input.fareBoost, themes: input.themes });
   const ctx: ClassicAiRuntimeContext = { settings: weightsToGameSettings(input.settings, input.weights), weights: input.weights, rng: { next: () => 0 }, difficultyKey, specialAbilityActive: input.specialAbilityActive, travelCost: live?.travelCost, challengesFor: live?.challengesFor, challengeChance: live?.challengeChance }; // V10.1 (SECTION 20BC): the preview prices, lists and rates exactly as the chooser does
   const list = classicAiProposable(enumerateLegalActions(state, aiId, ctx), live);
   if (!ranked) return list;

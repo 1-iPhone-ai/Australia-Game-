@@ -1,7 +1,9 @@
+// <imports> written by `npm run imports`: do not edit this block
+import { type AtlasRegionId, type AtlasVisitor } from './types';
+import { ATLAS_HUBS, atlasPoint } from './geo';
+// </imports>
 // Where markers and odds labels go when they would cover each other. Pure geometry in map units; the same input always gives the
 // same picture. A marker stays at its usual place as long as nothing important is under it.
-import { ATLAS_HUBS, atlasPoint } from './geo';
-import type { AtlasRegionId, AtlasVisitor } from './types';
 
 export interface AtlasBox { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 export interface AtlasSitePoint { readonly key: string; readonly region: AtlasRegionId; readonly at: readonly [number, number]; readonly open: boolean; readonly chance: number | null }
@@ -9,9 +11,12 @@ export interface AtlasTag extends AtlasBox { readonly key: string; readonly chan
 /** The part of the map that is always on screen, in map units. */
 export const ATLAS_CLEAR_SPACE: Readonly<Record<'narrow' | 'wide', AtlasBox>> = { narrow: { x: -14, y: -40, w: 1088, h: 988 }, wide: { x: -68, y: -90, w: 1334, h: 1068 } };
 
-const overlap = (a: AtlasBox, b: AtlasBox, gap = 0): number => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) + gap) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) + gap);
-const outside = (a: AtlasBox, room: AtlasBox): number => Math.max(0, room.x - a.x) + Math.max(0, a.x + a.w - room.x - room.w) + Math.max(0, room.y - a.y) + Math.max(0, a.y + a.h - room.y - room.h);
-const around = ([x, y]: readonly [number, number], r: number): AtlasBox => ({ x: x - r, y: y - r, w: r * 2, h: r * 2 });
+/** A share as whole percent. */
+export const atlasPercent = (share: number): string => `${Math.round(Math.max(0, Math.min(1, share)) * 100)}%`;
+
+const atlasOverlap = (a: AtlasBox, b: AtlasBox, gap = 0): number => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) + gap) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) + gap);
+const atlasOutside = (a: AtlasBox, room: AtlasBox): number => Math.max(0, room.x - a.x) + Math.max(0, a.x + a.w - room.x - room.w) + Math.max(0, room.y - a.y) + Math.max(0, a.y + a.h - room.y - room.h);
+const atlasAround = ([x, y]: readonly [number, number], r: number): AtlasBox => ({ x: x - r, y: y - r, w: r * 2, h: r * 2 });
 
 /** A visitor's marker: at the middle of the region, beside a companion, or a little aside when it would hide sites. */
 export function atlasMarkerSpot(visitor: AtlasVisitor, all: readonly AtlasVisitor[], sites: readonly AtlasSitePoint[], labels: readonly AtlasBox[], grow: number, act: { readonly x: number; readonly y: number; readonly r: number }, clear: AtlasBox): { readonly x: number; readonly y: number; readonly r: number } {
@@ -22,14 +27,37 @@ export function atlasMarkerSpot(visitor: AtlasVisitor, all: readonly AtlasVisito
   const near = sites.filter(s => Math.hypot(s.at[0] - base.x, s.at[1] - base.y) < 260);
   let best = base, least = Infinity;
   for (const ring of [0, 30, 54, 78, 104]) for (let turn = 0; turn < (ring ? 16 : 1); turn++) {
-    const angle = turn / 16 * Math.PI * 2, at = { x: base.x + Math.cos(angle) * ring, y: base.y + Math.sin(angle) * ring }, box = around([at.x, at.y], r * 0.86);
+    const angle = turn / 16 * Math.PI * 2, at = { x: base.x + Math.cos(angle) * ring, y: base.y + Math.sin(angle) * ring }, box = atlasAround([at.x, at.y], r * 0.86);
     let cost = ring * 9;
-    for (const s of near) cost += overlap(box, around(s.at, 10 * grow)) * (s.open ? 6 : 4);
-    for (const l of labels) cost += overlap(box, l) * 1.5;
-    cost += outside(around([at.x, at.y], r), clear) * 200;
+    for (const s of near) cost += atlasOverlap(box, atlasAround(s.at, 10 * grow)) * (s.open ? 6 : 4);
+    for (const l of labels) cost += atlasOverlap(box, l) * 1.5;
+    cost += atlasOutside(atlasAround([at.x, at.y], r), clear) * 200;
     if (cost < least - 1e-6) { least = cost; best = at; }
   }
   return { ...best, r };
+}
+
+/** The curve of an arrow between two regions, in map units: its two ends and the point that bends it. */
+export function atlasArrowCurve(from: AtlasRegionId, to: AtlasRegionId): { readonly x1: number; readonly y1: number; readonly x2: number; readonly y2: number; readonly mx: number; readonly my: number } {
+  const [x1, y1] = atlasPoint(ATLAS_HUBS[from]), [x2, y2] = atlasPoint(ATLAS_HUBS[to]);
+  return { x1, y1, x2, y2, mx: (x1 + x2) / 2 + (y2 - y1) * 0.22, my: (y1 + y2) / 2 - (x2 - x1) * 0.22 };
+}
+
+/** Where the percentage on each arrow goes: halfway along, or at the nearest place that covers no name, odds label, marker or other percentage. */
+export function atlasArrowTags(arrows: readonly { readonly from: AtlasRegionId; readonly to: AtlasRegionId }[], taken: readonly AtlasBox[], grow: number): readonly (readonly [number, number])[] {
+  const w = 54 * grow, h = 30 * grow, done: AtlasBox[] = [];
+  return arrows.map(({ from, to }) => {
+    const { x1, y1, x2, y2, mx, my } = atlasArrowCurve(from, to);
+    let best: readonly [number, number] = [0, 0], least = Infinity;
+    for (const t of [0.5, 0.45, 0.55, 0.4, 0.6, 0.35, 0.65, 0.3, 0.7, 0.25, 0.75, 0.8, 0.2]) {
+      const u = 1 - t, x = u * u * x1 + 2 * u * t * mx + t * t * x2, y = u * u * y1 + 2 * u * t * my + t * t * y2, box = { x: x - w / 2, y: y - h / 2, w, h };
+      let cost = Math.abs(t - 0.5) * 100;
+      for (const other of [...taken, ...done]) cost += atlasOverlap(box, other, 2);
+      if (cost < least - 1e-6) { least = cost; best = [x, y]; }
+    }
+    done.push({ x: best[0] - w / 2, y: best[1] - h / 2, w, h });
+    return best;
+  });
 }
 
 /** Odds labels for the open sites of the selected region: to the right if there is room, else wherever they cover least. */
@@ -42,11 +70,11 @@ export function atlasLayoutTags(shown: readonly AtlasSitePoint[], sites: readonl
     places.forEach(([px, py], i) => {
       const box = { x: px, y: py, w, h };
       let cost = i * 14;
-      for (const other of sites) if (other.key !== site.key) cost += overlap(box, around(other.at, 11 * step), 2) * 3;
-      for (const tag of done) cost += overlap(box, tag, 3) * 5;
-      for (const v of visitors) cost += overlap(box, v) * 5;
-      for (const l of labels) cost += overlap(box, l) * 1.2;
-      cost += outside(box, clear) * 200;
+      for (const other of sites) if (other.key !== site.key) cost += atlasOverlap(box, atlasAround(other.at, 11 * step), 2) * 3;
+      for (const tag of done) cost += atlasOverlap(box, tag, 3) * 5;
+      for (const v of visitors) cost += atlasOverlap(box, v) * 5;
+      for (const l of labels) cost += atlasOverlap(box, l) * 1.2;
+      cost += atlasOutside(box, clear) * 200;
       if (cost < least - 1e-6) { least = cost; best = box; }
     });
     done.push({ ...best, key: site.key, chance: site.chance ?? 0, size });

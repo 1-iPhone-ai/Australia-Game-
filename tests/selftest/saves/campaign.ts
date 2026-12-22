@@ -119,9 +119,10 @@ export function runV98CampaignStateSelfTests(): V9SelfTestResult[] {
   const offerOf = (choiceId: string, ...optionIds: string[]): CampaignBranchOffer => ({ kind: 'offer', choiceId, optionIds });
 
   // ---- The 'Campaign' RNG stream ---------------------------------------------------------------------------------------
-  check('v98c1_01_stream_registered', "'Campaign' is the newest RNG stream; every V9.7 stream keeps its place", () => {
+  // V11.3: 'RivalLuck' (the dice of the rival's own tries) follows 'Campaign'; both are left out of a save while unused.
+  check('v98c1_01_stream_registered', "'Campaign' follows the V9.7 streams, which keep their places; only V11.3's 'RivalLuck' comes after it", () => {
     const names: readonly string[] = RNG_STREAM_NAMES;
-    return (names[names.length - 1] === 'Campaign' && names.length === V97_RNG_STREAM_NAMES.length + 1 && V97_RNG_STREAM_NAMES.every((n, i) => names[i] === n)) || names.join(',');
+    return (names[V97_RNG_STREAM_NAMES.length] === 'Campaign' && names.slice(V97_RNG_STREAM_NAMES.length + 1).join() === 'RivalLuck' && V97_RNG_STREAM_NAMES.every((n, i) => names[i] === n)) || names.join(',');
   });
   check('v98c1_02_stream_audited', 'Campaign draws are counted and hashed exactly like every other stream', () => {
     const a = new GameplayRngRegistry(99), b = new GameplayRngRegistry(99);

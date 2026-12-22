@@ -8,7 +8,10 @@ after(() => setTimeout(() => process.exit(process.exitCode ?? 0), 50));
 const P = () => t.L().player, G = () => t.L().gameState, C = () => G().contentState;
 const priceOf = c => c.effects.reduce((sum, e) => sum + (e.k === 'cash' ? Math.max(0, -e.amount) : 0), 0);
 const money = text => Number(text.replace(/[$,]/g, ''));
-const give = sum => t.act(l => l.dispatchPlayer({ type: 'UPDATE_MONEY', payload: sum - P().money }));
+/** Cash for the player, and as much for the rival: a lead of five to one would end the match early. */
+const give = sum => t.act(l => { l.dispatchPlayer({ type: 'UPDATE_MONEY', payload: sum - P().money }); l.setAiPlayer(p => ({ ...p, money: Math.max(p.money, sum) })); });
+/** Plays on to a day; a match that ends before it is a mistake of the test. */
+const until = async day => { while (G().day < day) { assert.ok(!t.over(), `the match ended on day ${G().day}`); await t.endDay(); } };
 let count = 0;
 /** Puts a decision on the table the way the day's plan does. */
 const table = (templateId, regionId) => t.act(l => l.dispatchGameState({ type: 'APPLY_CONTENT_STEP', payload: s => ({ contentState: { ...s.contentState, activeDilemma: { id: `v93d_${templateId}_${regionId}_d${s.day}_${count++}`, templateId, regionId, openedDay: s.day, expiresDay: s.day + 3, evidence: [] } } }) }));
@@ -52,7 +55,7 @@ test('a decision that came up in play: what the card promises is what the player
   await reload();
 
   const owed = money(back) + wins * money(each);
-  while (G().day < Number(payDay) - 1) await t.endDay();
+  await until(Number(payDay) - 1);
   const before = P().money, paidWords = await messagesOf(() => t.endDay());
   assert.equal(G().day, Number(payDay));
   assert.equal(P().money, before + owed, `${back} and ${wins} x ${each}`);
@@ -81,7 +84,7 @@ test('every option with a price brings something back, and none is a free win', 
       await choose(c.id);
       assert.equal(P().money, 9000 - priceOf(c)); owed += back;
     }
-    while (G().day < 8) await t.endDay();
+    await until(8);
     const before = P().money; await t.endDay();
     assert.equal(P().money, before + owed, 'all of them were paid on day 9');
   }
@@ -101,7 +104,7 @@ test('options that promise cheaper access halve the fare until the pay day', asy
   const before = P().money, fare = fareTo('WA');
   await t.act(l => l.travelToRegion('WA', { confirmed: true }), 40);
   assert.equal(P().money, before - fare, 'and that is the fare the trip charges');
-  while (G().day < 9) await t.endDay();
+  await until(9);
   assert.deepEqual(G().activeEvents.filter(e => String(e.id).startsWith('v111')), []);
 });
 

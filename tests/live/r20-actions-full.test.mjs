@@ -14,7 +14,7 @@ test('no message disagrees with its result: Full', async () => {
   report(t, 'full', out);
   assert.ok(out.actions >= 340, `${out.actions} actions were played`);
   for (const kind of ['challenge', 'trip', 'sale', 'purchase', 'craft', 'region stake', 'loan', 'investment', 'equipment', 'decision', 'project', 'contract', 'expedition']) assert.ok(out.kinds[kind] >= 2, `${kind} was played`);
-  assert.ok(out.rival >= 100, `${out.rival} messages of the rival were checked`);
+  assert.ok(out.rival >= 70, `${out.rival} messages of the rival were checked`); // 28 nights with three moves; since V11.3 it sells all units of a good at once, in one message
   assert.deepEqual([...new Set(out.unknown)], [], 'texts with an amount that the check does not know yet: add them to auditor.mjs');
   assert.equal(out.wrong.length, 0, `${out.wrong.length} messages disagree with what happened, first: ${out.wrong.slice(0, 3).join('\n')}`);
   assert.deepEqual(t.errors, []);

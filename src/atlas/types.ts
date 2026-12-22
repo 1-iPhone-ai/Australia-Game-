@@ -1,3 +1,5 @@
+// <imports> written by `npm run imports`: do not edit this block
+// </imports>
 // What the Atlas screen shows, as plain data. The screen never works out a rule, a price or a chance itself: the host hands it
 // finished values and gets back the key of the button that was pressed. Looking at anything therefore cannot change a match.
 
@@ -87,13 +89,14 @@ export interface AtlasRegionPanel {
   readonly stake?: AtlasSegments;
   readonly sites: readonly AtlasSite[];
   readonly moves: readonly AtlasMove[];
-  /** Less common tools, folded away under one heading each. */
-  readonly more: readonly { readonly key: string; readonly title: string; readonly note?: string; readonly rows: readonly AtlasRow[] }[];
+  /** Less common moves and tools, folded away behind one button. */
+  readonly more: readonly { readonly key: string; readonly title: string; readonly note?: string; readonly rows: readonly AtlasRow[]; readonly rest?: { readonly title: string; readonly rows: readonly AtlasRow[] } }[];
 }
 export interface AtlasRow { readonly key: string; readonly label: string; readonly text?: string; readonly move?: AtlasMove }
 
 /** The parts an answer is made of. Every number in one comes from the match record or from the forecast. */
 export type AtlasBlock =
+  | { readonly kind: 'title'; readonly text: string }
   | { readonly kind: 'text'; readonly text: string }
   | { readonly kind: 'bars'; readonly rows: readonly { readonly label: string; readonly value: number; readonly text: string }[] }
   | { readonly kind: 'odds'; readonly rows: readonly { readonly label: string; readonly share: number; readonly text: string }[] }
@@ -109,6 +112,8 @@ export interface AtlasAdviser {
   readonly title: string;
   readonly reason: string;
   readonly move?: AtlasMove;
+  /** Other ways to go on, after the match: the full results, the main menu. */
+  readonly others?: readonly AtlasMove[];
   readonly questions: readonly { readonly key: string; readonly label: string }[];
   readonly answer: AtlasAnswer | null;
 }
@@ -123,15 +128,23 @@ export interface AtlasChart {
   readonly label: string;
   /** One sentence for each day, in the same order as the days. */
   readonly notes: readonly string[];
+  /** What is counted: dollars unless it says something else. */
+  readonly unit?: 'count';
+  /** The word at the zero line, "Level" unless it says something else. */
+  readonly zero?: string;
 }
-export interface AtlasPlan { readonly title: string; readonly steps: readonly AtlasStep[]; readonly empty: string; readonly blocks: readonly AtlasBlock[]; readonly chartTitle: string; readonly chart: AtlasChart | null }
+/** `about` is one text on the steps, drawn right under them; the blocks follow the chart. */
+export interface AtlasPlan { readonly title: string; readonly steps: readonly AtlasStep[]; readonly empty: string; readonly about?: string; readonly blocks: readonly AtlasBlock[]; readonly chartTitle: string; readonly chart: AtlasChart | null }
 
 export interface AtlasDock {
+  /** Actions left and actions a day. A total of 0 = the match has no limit, and no dots are drawn. */
   readonly left: number;
   readonly total: number;
   readonly move: AtlasMove | null;
   /** Shown in place of the move, for example "No actions left today." */
   readonly status: string;
+  /** Small buttons before the last one: the day before and the day after, while somebody looks back. */
+  readonly others?: readonly AtlasMove[];
   readonly end: AtlasMove;
 }
 
@@ -139,8 +152,12 @@ export interface AtlasBriefing { readonly title: string; readonly lines: readonl
 /** The result of a site, as something to watch: a bar split at the odds and a marker that stops where the dice fell. */
 export interface AtlasReveal { readonly key: string; readonly title: string; readonly chance: number; readonly roll: number; readonly won: boolean; readonly text: string }
 
+export interface AtlasNotice { readonly key: string; readonly text: string; readonly tone: 'good' | 'plain' | 'bad' }
+export interface AtlasMenuList { readonly title: string; readonly rows: readonly AtlasMove[]; readonly close: string }
+
 export interface AtlasView {
   readonly summary: AtlasSummary;
+  /** Empty when the player is alone: the map then has no filter for a rival. */
   readonly rivalName: string;
   readonly map: AtlasMapView;
   readonly region: AtlasRegionPanel;
@@ -149,6 +166,10 @@ export interface AtlasView {
   readonly dock: AtlasDock;
   readonly briefing: AtlasBriefing | null;
   readonly reveal: AtlasReveal | null;
+  /** What a move did, when it needs no card of its own: "Found Wool." It leaves by itself. */
+  readonly notice: AtlasNotice | null;
+  /** The list behind the menu button, while it is open. */
+  readonly menu: AtlasMenuList | null;
   /** The match is finished. The map stays, nothing can be played. */
   readonly over: boolean;
 }
@@ -167,5 +188,7 @@ export interface AtlasCommands {
   readonly choose: (key: string, value: string) => void;
   readonly closeBriefing: () => void;
   readonly closeReveal: () => void;
+  readonly closeNotice?: () => void;
   readonly openMenu?: () => void;
+  readonly closeMenu?: () => void;
 }

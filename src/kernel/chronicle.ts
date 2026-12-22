@@ -1,0 +1,79 @@
+// <imports> written by `npm run imports`: do not edit this block
+import { type KernelSeat, type KernelState } from './state';
+import { kernelGoalValue, type KernelOutcome } from './play';
+import { type KernelJournal, KernelReplayer, type KernelStep } from './journal';
+// </imports>
+// What the journal of a match tells: the lead after every day, who won which site and when, and what both sides' results
+// came from. It plays the journal again and only adds up, so it cannot disagree with the match. Every screen that looks
+// back asks here: the lead chart, "Why am I behind?", the recap.
+
+/** One move as it went. `day` is the day it was made on. */
+export interface KernelPast { readonly day: number; readonly out: KernelOutcome }
+
+export class KernelChronicle {
+  private replayer: KernelReplayer | null = null;
+  /** Both sides' value on the match goal: at the start, then at the end of every day played. */
+  readonly values: Array<readonly [number, number]> = [];
+  readonly moves: KernelPast[] = [];
+  /** Per side, on the match goal: what its attempts were worth when they were made, and what the dice added to that. */
+  readonly tried: [number, number] = [0, 0];
+  readonly luck: [number, number] = [0, 0];
+  /** True while every night of the replay landed where the match did. */
+  agrees = true;
+
+  /** Brings the chronicle up to the end of this journal. Another match starts it anew; the same match only adds what is new. */
+  follow(journal: KernelJournal | null): this {
+    if (!journal) { if (this.replayer) this.clear(null); return this; }
+    if (!this.replayer?.follows(journal)) this.clear(new KernelReplayer(journal));
+    try { this.replayer!.play(journal, step => { this.note(step); }); }
+    catch { this.agrees = false; } // a journal somebody edited: what was read so far stays
+    return this;
+  }
+
+  /** The last win at a site, by either side or by one. */
+  winner(site: number, seat?: KernelSeat): { readonly seat: KernelSeat; readonly day: number } | null {
+    for (let i = this.moves.length - 1; i >= 0; i--) {
+      const { day, out } = this.moves[i];
+      if (out.won === true && out.move.t === 'challenge' && out.move.site === site && (seat === undefined || out.seat === seat)) return { seat: out.seat, day };
+    }
+    return null;
+  }
+
+  private clear(replayer: KernelReplayer | null): void {
+    this.replayer = replayer;
+    this.values.length = 0; this.moves.length = 0;
+    this.tried[0] = this.tried[1] = this.luck[0] = this.luck[1] = 0;
+    this.agrees = true;
+    if (replayer) this.values.push(kernelStanding(replayer.state));
+  }
+
+  private note(step: KernelStep): void {
+    const { state: s, outcome: out, night } = step;
+    if (out?.ok) {
+      this.moves.push({ day: s.day, out });
+      if (out.move.t === 'challenge') {
+        const [worth, paid] = kernelAttemptOn(s, out);
+        this.tried[out.seat] += worth;
+        this.luck[out.seat] += paid - worth;
+      }
+    }
+    if (night) { this.values.push(kernelStanding(s)); if (step.agrees === false) this.agrees = false; }
+  }
+}
+
+const kernelStanding = (s: KernelState): readonly [number, number] => [kernelGoalValue(s, 0, s.rules.goal), kernelGoalValue(s, 1, s.rules.goal)];
+
+/** What an attempt was worth before the dice fell, and what it brought, in the unit the match is decided on. */
+function kernelAttemptOn(s: KernelState, out: KernelOutcome): readonly [number, number] {
+  if (s.rules.goal === 'regions' || out.move.t !== 'challenge') return [0, 0];
+  if (s.rules.goal === 'challenges') { const points = s.rules.tables.sites[out.move.site].points; return [(out.chance ?? 0) * points, out.won ? points : 0]; }
+  return [out.expected, out.cash];
+}
+
+export interface KernelReasons { readonly lead: number; readonly luck: number; readonly tried: number; /** Everything else: trips, goods, wages, loans, regions. */ readonly rest: number }
+
+/** Why the human leads or trails. The three parts add up to the lead exactly. */
+export function kernelReasons(past: KernelChronicle, s: KernelState): KernelReasons {
+  const [mine, theirs] = kernelStanding(s), lead = mine - theirs, luck = past.luck[0] - past.luck[1], tried = past.tried[0] - past.tried[1];
+  return { lead, luck, tried, rest: lead - luck - tried };
+}

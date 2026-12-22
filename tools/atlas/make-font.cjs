@@ -21,7 +21,9 @@ const WORDS = 'Day 12 of 29, Autumn. You hold it: +$120 a day. 74% win $599, los
   const pc = v => `${(v * 100).toFixed(1)}%`;
   const face = (weight, [o, a]) => { const s = o[0] / a[0]; return `@font-face{font-family:'Overpass Fallback';font-weight:${weight};src:local('Arial${weight === '400' ? '' : ' Bold'}'),local('Liberation Sans${weight === '400' ? '' : ' Bold'}'),local('Helvetica Neue${weight === '400' ? '' : ' Bold'}');size-adjust:${pc(s)};ascent-override:${pc(o[1] / 100 / s)};descent-override:${pc(o[2] / 100 / s)};line-gap-override:0%}`; };
   const css = face('400', found.regular) + face('600 800', found.bold);
-  const text = `// Made by tools/atlas/make-font.cjs from assets/fonts/overpass-latin-wght-normal.woff2. Do not edit by hand.
+  const text = `// <imports> written by \`npm run imports\`: do not edit this block
+// </imports>
+// Made by tools/atlas/make-font.cjs from assets/fonts/overpass-latin-wght-normal.woff2. Do not edit by hand.
 // Overpass, SIL Open Font Licence 1.1 (assets/fonts/OVERPASS-OFL.txt), under the name "Overpass Atlas".
 export const ATLAS_FONT_CSS = \`@font-face{font-family:'Overpass Atlas';font-style:normal;font-weight:100 900;font-display:block;src:url(data:font/woff2;base64,${data}) format('woff2')}${css}\`;
 `;

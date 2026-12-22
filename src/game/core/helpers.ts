@@ -3,9 +3,9 @@ import { ALL_CHALLENGE_DIFFICULTIES, GRAND_TOUR_FINAL_CHALLENGE, GRAND_TOUR_FINA
 import {
   type AiFairnessPreference, type AiIntelligencePreference, type AssistanceLevel, type AutomationPreference, deriveDomainSeed, type DirectiveStrength,
   type EconomySpendCategory, type EmergencyReasonTag, type ExperienceStyle, type GameComplexityPreference, type GameModeSelection,
-  type GamePacePreference, type GuidancePreference, mulberry32Next, type RandomnessPreference, RNG_STREAM_NAMES, type RngAuditPolicy,
-  type RngAuditSnapshot, type RngScopeDomain, type RngStreamState, type SmartSettingsCategory, type TeamCoordinationPreference, type UnscopedRngIncident,
-  type WinMetric, xoshiro256starstarNext,
+  type GamePacePreference, type GuidancePreference, mulberry32Next, type RandomnessPreference, RNG_STREAM_NAMES, RNG_STREAMS_WHEN_USED,
+  type RngAuditPolicy, type RngAuditSnapshot, type RngScopeDomain, type RngStreamState, type SmartSettingsCategory, type TeamCoordinationPreference,
+  type UnscopedRngIncident, type WinMetric, xoshiro256starstarNext,
 } from '../data/types';
 import {
   createDefaultAccessibilitySettings, createDefaultAutoHideSettings, createDefaultConflictControlSettings, createDefaultDiagnosticsSettings,
@@ -459,6 +459,7 @@ export function sanitizeGameSettings(input: unknown): GameSettingsState {
     whatsInTheGameEnabled: typeof src.whatsInTheGameEnabled === 'boolean' ? src.whatsInTheGameEnabled : defaults.whatsInTheGameEnabled, // V11.0 (SECTION 20BP): only a real boolean switches it on
     dockedPanelEnabled: typeof src.dockedPanelEnabled === 'boolean' ? src.dockedPanelEnabled : defaults.dockedPanelEnabled, // V11.0 (SECTION 20BR): only a real boolean switches it on
     classicLayoutV101: typeof src.classicLayoutV101 === 'boolean' ? src.classicLayoutV101 : defaults.classicLayoutV101, // V11.0 (SECTION 20BU): only a real boolean switches it on
+    atlasPlayScreen: typeof src.atlasPlayScreen === 'boolean' ? src.atlasPlayScreen : defaults.atlasPlayScreen,
     rememberCategoryNavigationState: typeof src.rememberCategoryNavigationState === 'boolean' ? src.rememberCategoryNavigationState : defaults.rememberCategoryNavigationState,
     rememberCategoryNavigationMode: typeof src.rememberCategoryNavigationMode === 'boolean' ? src.rememberCategoryNavigationMode : defaults.rememberCategoryNavigationMode,
     autoCollapseCategoriesOnNarrow: typeof src.autoCollapseCategoriesOnNarrow === 'boolean' ? src.autoCollapseCategoriesOnNarrow : defaults.autoCollapseCategoriesOnNarrow,
@@ -623,9 +624,9 @@ export class GameplayRngRegistry {
     const exported: Record<string, RngStreamState> = {};
     for (const domain of RNG_STREAM_NAMES) {
       const s = this.streams[domain];
-      // V9.8 (SECTION 20AP): an untouched Campaign stream is not exported, so a registry that never ran a campaign
+      // V9.8 (SECTION 20AP): an untouched Campaign stream (V11.3: or RivalLuck stream) is not exported, so a registry that never ran a campaign
       // exports exactly what V9.7 exported (saves, replay files, branch nodes). Once drawn it is exported like every other.
-      if (domain === 'Campaign' && s && s.drawCount === 0) continue;
+      if (RNG_STREAMS_WHEN_USED.includes(domain) && s && s.drawCount === 0) continue;
       if (s) {
         const item: RngStreamState = {
           domain: s.domain,
@@ -673,8 +674,8 @@ export class GameplayRngRegistry {
           state: st,
           xoshiroState: src.xoshiroState ? [...src.xoshiroState] as [number, number, number, number] : undefined
         };
-      } else if (domain === 'Campaign') {
-        // V9.8 (SECTION 20AP): exports leave an untouched Campaign stream out, so absent means untouched.
+      } else if (RNG_STREAMS_WHEN_USED.includes(domain)) {
+        // V9.8 (SECTION 20AP): exports leave an untouched stream of this kind out, so absent means untouched.
         const seed = deriveDomainSeed(this.masterSeed, domain);
         this.streams[domain] = { domain, streamSeed: seed, drawCount: 0, rollingHash: 0, currentState: seed, xoshiroState: [seed, (seed ^ 0x9E3779B9) >>> 0, Math.imul(seed, 31) >>> 0, Math.imul(seed, 17) >>> 0] };
       }
@@ -3255,7 +3256,7 @@ export const SMART_CONTROLLABLE_SETTINGS_REGISTRY: SmartControllableSettingDefin
     label: 'Autosave & Resume',
     description: 'Keeps a recovery copy of the match in this browser at each turn and offers Resume match on the main menu.',
     valueType: 'boolean',
-    defaultValue: false,
+    defaultValue: true, // V11.3
     validate: (v: unknown) => typeof v === 'boolean',
     isLiveSafe: true,
     affectsFairness: false,
@@ -3440,6 +3441,18 @@ export const SMART_CONTROLLABLE_SETTINGS_REGISTRY: SmartControllableSettingDefin
     category: 'interface',
     label: 'Classic layout (V10.1)',
     description: "On = the game looks and works as V10.1 did: no Find Anything, Settings opens on the Simple view and its 11 tabs, no What's in the game page and no side panel. Those four switches keep your choices and bring them back when you turn this off. Nothing about how a match plays changes.",
+    valueType: 'boolean',
+    defaultValue: false,
+    validate: (v: unknown) => typeof v === 'boolean',
+    isLiveSafe: true,
+    affectsFairness: false,
+  },
+  // V11.3: the Atlas (new, off by default, profile).
+  {
+    key: 'atlasPlayScreen',
+    category: 'interface',
+    label: 'Atlas play screen',
+    description: 'Play on one large map with a single panel beside it, instead of the old play page. For ordinary matches, alone or against one rival. Nothing about how a match plays changes.',
     valueType: 'boolean',
     defaultValue: false,
     validate: (v: unknown) => typeof v === 'boolean',

@@ -54,6 +54,9 @@ import { pickV100RivalDecision, v100RivalDifficulty } from '../data/foundations-
 import { V101_RIVAL_LADDER } from '../rival/parity-and-recap';
 import { v101ScrollBehavior } from '../screens/play-screen-v101';
 import { v101GuardianKeyApplies, v101GuardianStateKey } from './advice-you-can-trust';
+import { isKernelMatch, V113_RULES_VERSION } from '../data/foundations-v113';
+import { KernelQuotes } from '../play/kernel-quotes';
+import { kernelReduceTurnEnd } from '../play/kernel-reduce';
 // </imports>
 // ============================================================================
 // SECTION 12: ASK THE GAME AI
@@ -3343,6 +3346,17 @@ export interface ClassicAiRuntimeContext {
   challengeChance?: (challenge: unknown, actor: unknown) => number;
 }
 
+/** V11.3: in a match on the shared rulebook a player without hooks of its own (the Tuning LAB, the reference bots) chooses by the numbers the rulebook will use. */
+function rulebookHooks(state: CanonicalGameState, actorId: string): Pick<ClassicAiRuntimeContext, 'travelCost' | 'challengeChance'> {
+  const world: unknown = state.gameState;
+  if (!isKernelMatch(world)) return {};
+  const seat = actorId === 'player' ? 0 : 1, quotes = new KernelQuotes(() => ({ gameState: world, player: state.player, ai: state.aiPlayer, settings: state.gameSettings }));
+  return {
+    travelCost: (from, to, actor) => quotes.fare(seat, from, to) ?? classicTravelCost(from, to, actor as never),
+    challengeChance: (challenge, actor) => quotes.chance(seat, challenge) ?? classicSuccessChance(challenge as never, actor as never)
+  };
+}
+
 let tuningGenomeIdCounter = 0;
 
 export function createSeededRng(seed: number): SeededRng {
@@ -3915,6 +3929,7 @@ export function chooseAction(
 ): (AIAction & { score: number }) | null {
   const baseSettings = options?.settings || state.gameSettings || state.settings || createDefaultGameSettings();
   const settings = weightsToGameSettings(baseSettings, weights);
+  const rulebook = options?.live?.travelCost && options.live.challengeChance ? {} : rulebookHooks(state, actorId); // V11.3
   const ctx: ClassicAiRuntimeContext = {
     settings,
     weights,
@@ -3922,9 +3937,9 @@ export function chooseAction(
     difficultyKey: options?.difficultyKey || 'expert',
     specialAbilityActive: Boolean(options?.specialAbilityActive),
     // V10.1 (SECTION 20BC): the live rival's V10.1 pricing and board (undefined for everything else).
-    travelCost: options?.live?.travelCost,
+    travelCost: options?.live?.travelCost ?? rulebook.travelCost,
     challengesFor: options?.live?.challengesFor,
-    challengeChance: options?.live?.challengeChance // V10.1 (SECTION 20BC)
+    challengeChance: options?.live?.challengeChance ?? rulebook.challengeChance // V10.1 (SECTION 20BC)
   };
   const profile = AI_DIFFICULTY_PROFILES[ctx.difficultyKey] || AI_DIFFICULTY_PROFILES.expert;
   // V9.9 (SECTION 20AS): the roll is always drawn; only the live rival's paid-for action (live.suppressMistake) ignores it.
@@ -4018,7 +4033,8 @@ export function chooseReferenceBotAction(
     weights,
     rng,
     difficultyKey: 'expert',
-    specialAbilityActive: false
+    specialAbilityActive: false,
+    ...rulebookHooks(state, actorId)
   };
   const legal = enumerateLegalActions(state, actorId, ctx);
   if (!legal.length) return null;
@@ -4106,6 +4122,7 @@ export function createTuningMatchState(seed: number, positionSwap: boolean): Can
   gameState.day = 1;
   gameState.aiDifficulty = 'expert';
   gameState.resourcePrices = gameState.resourcePrices || {};
+  gameState.rulesVersion = V113_RULES_VERSION; // V11.3: a LAB match is played by the shared rulebook, like a real one
   const live = canonicalStateFromLiveRuntime({
     gameState,
     player,
@@ -4173,6 +4190,7 @@ function runMatchBody(config: MatchConfig): MatchResult {
         actionSequence.push(`${actorId}:${action.type}`);
         acted = true;
       }
+      kernelReduceTurnEnd(state, actorId === 'player' ? 0 : 1, state.gameSettings); // V11.3: the turn's end and, after the second one, the night
       const metricNow = scoreGoalForActor(config.goal, state, idA) + scoreGoalForActor(config.goal, state, idB);
       if (!acted || Math.abs(metricNow - lastMetric) < 0.5) stalemateStreak += 1;
       else stalemateStreak = 0;

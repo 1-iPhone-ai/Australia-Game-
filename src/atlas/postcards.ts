@@ -1,5 +1,7 @@
+// <imports> written by `npm run imports`: do not edit this block
+import { type AtlasRegionId } from './types';
+// </imports>
 // Region postcards: a few flat shapes each, light from the upper left. Plain SVG markup written for this game; the ids are prefixed so they cannot meet others.
-import type { AtlasRegionId } from './types';
 
 export const ATLAS_POSTCARD_DEFS = '<linearGradient id="atlas-sk0" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a9d6e8"/><stop offset=".7" stop-color="#fdf3d6"/></linearGradient><linearGradient id="atlas-sk1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7b27a"/><stop offset=".7" stop-color="#fde6bd"/></linearGradient><linearGradient id="atlas-sk2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5c4a86"/><stop offset=".7" stop-color="#f39a5c"/></linearGradient><linearGradient id="atlas-sk3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#79c7dc"/><stop offset=".7" stop-color="#e8f6ea"/></linearGradient><linearGradient id="atlas-sk4" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9fd0dd"/><stop offset=".7" stop-color="#fbeec4"/></linearGradient><linearGradient id="atlas-sk5" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9db9cc"/><stop offset=".7" stop-color="#eef3f1"/></linearGradient><linearGradient id="atlas-sk6" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ef9f6b"/><stop offset=".7" stop-color="#fbe2b0"/></linearGradient><linearGradient id="atlas-sk7" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3f86b8"/><stop offset=".7" stop-color="#bfe0ea"/></linearGradient><linearGradient id="atlas-wt3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#43b5b9"/><stop offset="1" stop-color="#0f5f7d"/></linearGradient>';
 export const ATLAS_POSTCARDS: Readonly<Record<AtlasRegionId, string>> = {

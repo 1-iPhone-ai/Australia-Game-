@@ -236,7 +236,7 @@ export function v101RivalLadderRescore(candidates: RivalCandidate[], input: Riva
     let best = 0;
     for (const challenge of rivalRegionInfo(code)?.challenges || []) {
       if (done.includes(challenge.name)) continue;
-      const chance = v101RivalRollOdds(challenge, actor);
+      const chance = input.challengeChance ? input.challengeChance(challenge) : v101RivalRollOdds(challenge, actor);
       const wager = rivalWagerFor(money, chance, Number(challenge.reward) || 2);
       const truth = v101RivalChallengeTruth({ type: 'challenge', description: '', data: { challenge, wager, successChance: chance }, score: 0, plan: AI_TUNING_LAB_DEFAULT_PLAN } as RivalCandidate, actor, input.gameState);
       if (truth && truth.truth > best) best = truth.truth;

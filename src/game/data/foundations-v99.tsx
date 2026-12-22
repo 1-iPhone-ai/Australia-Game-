@@ -6,6 +6,7 @@ import { migrateSaveTo1000 } from './foundations-v100';
 import { migrateSaveTo1010 } from './foundations-v101';
 import { migrateSaveTo1100 } from './foundations-v110';
 import { migrateSaveTo1110 } from './foundations-v111';
+import { migrateSaveTo1130 } from './foundations-v113';
 // </imports>
 // ============================================================================
 // SECTION 20AQ: V9.9 FOUNDATIONS — VERSION LADDER, SETTINGS, SHARED HELPERS
@@ -23,7 +24,7 @@ import { migrateSaveTo1110 } from './foundations-v111';
 // (all stamped 9.6.0) loads silently. A save stamped older than 9.6.0 keeps both messages, exactly as V9.8 showed them.
 //
 // Settings (all seven PROFILE-scoped: never stored in or restored from a save; read flags with `=== true`):
-//   matchRecoveryEnabled     boolean, false   NEW feature (SECTION 20AV): autosave to this browser + Resume match
+//   matchRecoveryEnabled     boolean, false (true since V11.3)   NEW feature (SECTION 20AV): autosave to this browser + Resume match
 //   matchJournalEnabled      boolean, false   NEW feature (SECTION 20AW): results history, personal bests, daily seed, Rematch, scenario ticks
 //   turnDigestEnabled        boolean, false   NEW feature (SECTION 20AX): one "Since your last turn" card
 //   warnBeforeUnloadEnabled  boolean, false   NEW (SECTION 20AT, W4A): the browser asks before a reload / closed tab mid-match
@@ -270,6 +271,12 @@ export function runSaveMigrationLadder(data: SaveGameData, sourceVersion: string
   // V11.1 (SECTION 20BX): a save written before V11.1 never carries V11.1 rules (migrateSaveTo1110).
   if (compareSemVer(sourceVersion, '11.1.0') < 0) {
     const step = migrateSaveTo1110(current);
+    current = step.data;
+    changed = changed || step.changed;
+  }
+  // V11.3: a save written before V11.3 never carries the shared rulebook's stamp (migrateSaveTo1130).
+  if (compareSemVer(sourceVersion, '11.3.0') < 0) {
+    const step = migrateSaveTo1130(current);
     current = step.data;
     changed = changed || step.changed;
   }

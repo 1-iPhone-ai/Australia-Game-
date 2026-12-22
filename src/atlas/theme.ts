@@ -1,3 +1,5 @@
+// <imports> written by `npm run imports`: do not edit this block
+// </imports>
 // Every colour, text size and radius of the Atlas, once. The rest of the interface refers to these names only.
 
 /** Overpass under a name of its own, so that a copy installed on the computer cannot change the layout. */

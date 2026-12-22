@@ -1,5 +1,7 @@
 {
  "buttonStyles": 964,
  "textSizes": 13,
- "fixedColours": 7504
+ "fixedColours": 7501,
+ "atlasTextSizes": 7,
+ "atlasLooseColours": 24
 }

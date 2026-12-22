@@ -933,7 +933,7 @@ export const DEFAULT_GAME_SETTINGS: GameSettingsState = {
   /** V9.8 Campaign Mode (SECTION 20AP) — off by default. */
   rivalryCampaignEnabled: false,
   /** V9.9 (SECTION 20AQ): the three new features are off by default; the pace and the two "classic" switches default to the V9.9 behaviour. */
-  matchRecoveryEnabled: false,
+  matchRecoveryEnabled: true, // V11.3: on (off until V11.2). The profile store keeps only what differs from the default, so every profile that never touched the switch gets it.
   matchJournalEnabled: false,
   turnDigestEnabled: false,
   rivalTurnPace: 'normal' as RivalTurnPace,
@@ -961,6 +961,8 @@ export const DEFAULT_GAME_SETTINGS: GameSettingsState = {
   dockedPanelEnabled: true,
   /** V11.0 (SECTION 20BU): the classic layout — on = the four switches above read as off (their values are kept) and the game looks and works as V10.1 did. New, off by default (profile). */
   classicLayoutV101: false,
+  /** V11.3: the Atlas, the play screen with the map in the middle (profile). Off by default until it replaces the old play page. */
+  atlasPlayScreen: false,
   v93StartingPackage: 'standard',
   v93RegionalOpening: 'auto',
   v93ContentThemes: [] as string[],

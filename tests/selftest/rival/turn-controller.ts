@@ -70,17 +70,19 @@ export async function runV96HumanVsAiFidelitySelfTests(): Promise<V9SelfTestResu
       let world = createTuningMatchState(96, false);
       const money0 = Number((world as any).actorsById.ai.money);
       const rt = createSoloAiTurnRuntime('canon', 3, 0);
-      const regions = ['NSW', 'VIC', 'QLD', 'SA'];
+      // V11.3: the play screen's rules hold here too: a stake is placed where the side stands, and the first one must take the region
+      // ($300). The test used to put $10 into three regions from one place.
+      const here = String((world as any).actorsById.ai.currentRegion), amounts = [300, 10, 10, 10];
       let n = 0;
       const reason = await runSoloAiTurnLoop({
         runtime: rt,
-        decide: () => ({ type: 'region_deposit', description: `Invest in ${regions[n]}`, data: { region: regions[n++], amount: 10 } }),
-        execute: async (a) => { const res = reduceGameAction(world, { type: 'region_deposit', actorId: 'ai', targetRegion: a.data.region, investmentAmount: 10 } as unknown as GameAction); if (res?.success && res.nextState) { world = res.nextState; return true; } return false; },
+        decide: () => ({ type: 'region_deposit', description: `Stake ${amounts[n]} in ${here}`, data: { region: here, amount: amounts[n++] } }),
+        execute: async (a) => { const res = reduceGameAction(world, { type: 'region_deposit', actorId: 'ai', targetRegion: a.data.region, investmentAmount: a.data.amount } as unknown as GameAction); if (res?.success && res.nextState) { world = res.nextState; return true; } return false; },
         fingerprint: () => soloAiProgressFingerprint((world as any).actorsById.ai, (world as any).gameState),
         isStale: () => false, ownsTurn: () => true, isGameOver: () => false
       });
       const money1 = Number((world as any).actorsById.ai.money);
-      return (rt.successfulActions === 3 && reason === 'budget_exhausted' && money0 - money1 === 30) || `${rt.successfulActions} ${reason} Δ$${money0 - money1}`;
+      return (rt.successfulActions === 3 && reason === 'budget_exhausted' && money0 - money1 === 320) || `${rt.successfulActions} ${reason} Δ$${money0 - money1}`;
     });
   });
   await check('t01_one_action_budget', 'Budget 1 performs exactly one action', async () => { const x = await v96RunScripted(1, [legal(1), legal(2)]); return (x.rt.successfulActions === 1 && x.executed.length === 1) || `${x.rt.successfulActions}`; });

@@ -74,7 +74,7 @@ export function v116RealSaves(): Readonly<Record<string, string>> {
 }
 
 /** The map's counts after UX-6: what the walk visits. */
-export const V116_MAP_COUNTS = { settings: 604, v101Settings: 599, indexedSections: 91, sections: 92, windowIds: 91, unused: 8, shortcuts: 17, labCards: 48, cards: 101 } as const;
+export const V116_MAP_COUNTS = { settings: 605 /* V11.3: + the Atlas switch */, v101Settings: 599, indexedSections: 92, sections: 93, windowIds: 91, unused: 8, shortcuts: 17, labCards: 48, cards: 101 } as const;
 
 /** The ids only the new layout has (Find Anything's box, What's in the game, the side panel): with the classic layout on, none of them is in use, as in V10.1. */
 export const V116_NEW_LAYOUT_IDS: readonly string[] = ['find_anything', 'whats_in_the_game', 'docked_panel'];
@@ -120,9 +120,9 @@ export function runV116SwitchOverSelfTests(): V9SelfTestResult[] {
   check('v116so_02_no_other_default_changes', "No other default changes: V10.1's 599 defaults keep their fingerprint, and the only keys V10.1 did not have are the four switches and the classic switch", () => {
     const mapKeys = V110_MAP_SETTING_KEYS.slice().sort();
     const values = new Map<string, unknown>(Object.entries(DEFAULT_GAME_SETTINGS));
-    const fingerprint = v113Fingerprint(json(mapKeys.map(k => [k, values.get(k)])));
+    const fingerprint = v113Fingerprint(json(mapKeys.map(k => [k, k === 'matchRecoveryEnabled' ? values.get(k) !== true : values.get(k)]))); // V11.3: the autosave is on by default, the one changed default
     const extra = keys.filter(k => !V110_MAP_SETTING_KEYS.includes(k)).sort();
-    return (fingerprint === V113_V101_FINGERPRINTS.defaults && json(extra) === json(['classicLayoutV101', 'dockedPanelEnabled', 'findAnythingEnabled', 'settingsLayersEnabled', 'whatsInTheGameEnabled'])
+    return (fingerprint === V113_V101_FINGERPRINTS.defaults && json(extra) === json(['atlasPlayScreen' /* V11.3 */, 'classicLayoutV101', 'dockedPanelEnabled', 'findAnythingEnabled', 'settingsLayersEnabled', 'whatsInTheGameEnabled'])
       && keys.length === V116_MAP_COUNTS.settings && DEFAULT_GAME_SETTINGS.classicLayoutV101 === false) || json({ fingerprint, extra });
   });
 

@@ -1,5 +1,7 @@
+// <imports> written by `npm run imports`: do not edit this block
+import { type AtlasRegionId } from './types';
+// </imports>
 // The outline of Australia and where things sit on it. Outlines from the MIT-licensed Datamaps project (see CREDITS at the end).
-import type { AtlasRegionId } from './types';
 
 /** Regions in the order the keyboard visits them. */
 export const ATLAS_REGION_IDS: readonly AtlasRegionId[] = ['ACT', 'NSW', 'NT', 'QLD', 'SA', 'TAS', 'VIC', 'WA'];
@@ -7,6 +9,18 @@ export const ATLAS_REGION_NAMES: Readonly<Record<AtlasRegionId, string>> = { ACT
 
 /** Latitude and longitude to map units (1,000 units from the west coast to the east coast). */
 export const atlasPoint = ([lat, lon]: readonly [number, number]): readonly [number, number] => [(lon - 112.9) / 41.1 * 1000, -(lat + 10) * 27.307];
+
+/** Where the sites lie, by name: latitude and longitude, moved a little where two markers would touch. */
+export const ATLAS_PLACES: Readonly<Record<string, readonly [number, number]>> = {
+  'Surf at Gold Coast': [-27.9, 153.2], 'Feed kangaroos': [-25, 147.6], 'Tour Great Barrier Reef': [-19, 148.4], 'Explore Daintree Rainforest': [-15.9, 145.2],
+  'Visit Sydney Opera House': [-33.6, 151.3], 'Make a rock carving': [-31.2, 142.9], 'Tour the Blue Mountains': [-32.6, 149.6], 'Surf at Bondi Beach': [-34.7, 150.8],
+  'Tour Great Ocean Road': [-38.7, 143.2], 'Visit Melbourne Museum': [-37.8, 145.3], 'Wine tasting tour': [-36.4, 146.6], 'Explore Grampians National Park': [-36.7, 142],
+  'Hike Cradle Mountain': [-41.6, 145.6], 'Visit Port Arthur': [-43.2, 147.8], 'Spot Tasmanian Devils': [-41.2, 147.9], 'Tour MONA Art Museum': [-42.8, 146.7],
+  'Wine tour in Barossa Valley': [-33.4, 139.6], 'Explore Adelaide Central Market': [-35.2, 139.4], 'Visit Kangaroo Island': [-35.8, 137.2], 'Dive with Great White Sharks': [-33.4, 135.2],
+  'Explore Pinnacles Desert': [-29.8, 115.6], 'Swim with whale sharks': [-22.8, 114], 'Tour Margaret River': [-33.8, 115.6], 'Visit the pink Lake Hillier': [-33.4, 122.6],
+  'Visit Uluru': [-25.3, 131], 'Crocodile spotting': [-15.4, 134.6], 'Explore Kakadu National Park': [-13.1, 132.9], 'Swim at Florence Falls': [-14.2, 130.4],
+  'Tour Parliament House': [-35.3, 149.1], 'Visit Australian War Memorial': [-35.3, 149.1], 'Explore Tidbinbilla Nature Reserve': [-35.3, 149.1], 'Hot air ballooning over Canberra': [-35.3, 149.1]
+};
 
 /** Where a visitor's marker stands in each region. */
 export const ATLAS_HUBS: Readonly<Record<AtlasRegionId, readonly [number, number]>> = { ACT: [-35.3, 149.1], NSW: [-32.6, 147.6], NT: [-19.6, 133.5], QLD: [-22.4, 146.2], SA: [-31.2, 137.4], TAS: [-42.2, 146.7], VIC: [-36.9, 144.2], WA: [-27.6, 121.2] };

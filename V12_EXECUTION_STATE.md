@@ -20,7 +20,7 @@ Carry out the whole Transformational roadmap of `V12.0_MASTER_PLAN.md` (section 
 |---|---|---|
 | 1 | V11.1 Correctness | done, all checks passed (see `V12_TEST_RESULTS.md`) |
 | 2 | V11.2 Architecture | done, all checks passed |
-| 3 | V11.3 One rulebook | the rulebook, journal and sentences are finished in `drafts/kernel`; being connected to the game |
+| 3 | V11.3 One rulebook | in progress and committed as it stands: new one-player matches play every move of both sides through `src/kernel`, keep a journal, and can be played on the Atlas; measurements, unit tests, records and the release files are still missing |
 | 4 | V11.4 Foresight | not started |
 | 5 | V11.5 Contested Australia | rules drafted and pre-tuned in `drafts/kernel` |
 | 6 | V12.0 beta 1, Rival | not started |
@@ -30,7 +30,13 @@ Carry out the whole Transformational roadmap of `V12.0_MASTER_PLAN.md` (section 
 
 ## Exact next step
 
-V11.3: move `drafts/kernel/src` (arithmetic, tables, state, play, night, dice, live, journal, story) to `src/kernel` and into `src/order.json`, before the main component. New one-player matches get the stamp 1130 and play every move of both sides through it; older and team matches keep the old code. Then the replay, the autosave switched on, and the first Atlas on current rules.
+V11.3 (the source is ahead of the built files, which are still V11.2):
+
+1. unit tests in `tests/unit` for the rulebook, the journal and the Atlas texts; the picture, keyboard and offline checks as a group of `npm test`;
+2. autopilot against the same choices by hand (60 seeds per character, within five points), Co-Pilot and scenario matches on the new rules, loading a save file in the middle of a match;
+3. `npm test`, `npm run release`, then the records, the changelog, README and `docs/ARCHITECTURE.md`; remove `drafts/` (its lab tools move to `tools/lab`).
+
+What works already is checked by `tests/live/a0*.test.mjs` (the Atlas), `tests/live/r*.test.mjs`, and `tools/live/golden.mjs` with its two sets: `older` (rules before the shared rulebook, must stay identical to V11.1) and `rulebook`.
 
 ## Open defects
 

@@ -644,6 +644,8 @@ export interface ReplayCheckpoint {
   expectedState?: { moneyByTeam: Record<string, number>; day: number; turn: number };
   expectedStateHash?: string;
   fullStateSnapshot?: SaveGameData;
+  /** V11.3: what the viewer shows of that moment, for a checkpoint whose complete snapshot was dropped. A match cannot be continued from it. */
+  view?: Record<string, unknown>;
   timestamp?: number;
 }
 
@@ -1496,12 +1498,44 @@ export const applyReplayEventToIsolatedRuntime = (runtime: IsolatedReplayRuntime
   return next;
 };
 
-export function findNearestReplayCheckpoint(file: ReplayFile, targetSequence: number): ReplayCheckpoint | null {
+export function findNearestReplayCheckpoint(file: ReplayFile, targetSequence: number, orView = false): ReplayCheckpoint | null {
   const eligible = file.checkpoints
     .filter(cp => cp.sequence <= targetSequence)
     .sort((a, b) => b.sequence - a.sequence);
-  const withSnap = eligible.find(cp => Boolean(cp.fullStateSnapshot));
+  const withSnap = eligible.find(cp => Boolean(cp.fullStateSnapshot || (orView && cp.view)));
   return withSnap || eligible[0] || null;
+}
+
+/** V11.3: the parts of a snapshot that extractIsolatedRuntimeFromSnapshot reads, a hundredth of the whole. */
+function replaySnapshotView(snapshot: SaveGameData): Record<string, unknown> {
+  const snap = snapshot as unknown as Record<string, unknown>, game = (snap.gameState ?? {}) as Record<string, unknown>;
+  const pick = (from: Record<string, unknown>, keys: string): Record<string, unknown> => Object.fromEntries(keys.split(' ').filter(k => from[k] !== undefined).map(k => [k, from[k]]));
+  return {
+    ...pick(snap, snap.actorsById && Object.keys(snap.actorsById as object).length > 0 ? 'actorsById teamsById' : 'player aiPlayer teamsById'),
+    gameState: pick(game, 'day turnCounter turn weather marketTrend season selectedMode currentTurn activeEvents regions territoryStateMap completedContracts contracts activeContracts completedInfrastructure infrastructure infrastructureProjects activeExpeditions expeditions completedExpeditions publicStabilityState publicStability aiStatus campaignStatus campaignModeEnabled scenarioOutcome victoryProgress')
+  };
+}
+
+/**
+ * Adds a checkpoint to a recording. V11.3: every checkpoint carries an id of its own. They all had the same one before,
+ * so each one replaced the one before it and a replay showed the starting cash on every day but the last. The complete
+ * snapshot (about 400 KB) stays for the start, the end, the last days, every fifth day and the last moves, where a match
+ * can be continued from; the other checkpoints keep what the viewer shows.
+ */
+export function retainReplayCheckpoints(checkpoints: ReplayCheckpoint[], incoming: ReplayCheckpoint, max = 200): ReplayCheckpoint[] {
+  const taken = new Set(checkpoints.map(cp => cp.id));
+  let id = incoming.id;
+  for (let n = 2; taken.has(id); n++) id = `${incoming.id}.${n}`;
+  const next = [...checkpoints, id === incoming.id ? incoming : { ...incoming, id }].map((cp, i, all) => {
+    if (!cp.fullStateSnapshot || cp.kind === 'match_start' || cp.kind === 'match_end' || all.length - i <= 3 || (cp.kind === 'day' && (cp.day % 5 === 0 || incoming.day - cp.day < 3))) return cp;
+    const { fullStateSnapshot, ...rest } = cp;
+    return { ...rest, view: replaySnapshotView(fullStateSnapshot) };
+  });
+  const starts = next.filter(cp => cp.kind === 'match_start').slice(0, 1);
+  const ends = next.filter(cp => cp.kind === 'match_end').slice(-1);
+  const rest = next.filter(cp => cp.kind !== 'match_start' && cp.kind !== 'match_end');
+  const budget = Math.max(8, max - starts.length - ends.length);
+  return [...starts, ...rest.slice(-budget), ...ends];
 }
 
 export function seekReplayToSequence(file: ReplayFile, targetSequence: number): IsolatedReplayRuntime {
@@ -1522,10 +1556,10 @@ export function seekReplayToSequenceWithPolicy(
   targetSequence: number,
   policy: ReplayPolicy = 'adaptive_fallback'
 ): { runtime: IsolatedReplayRuntime; error?: string } {
-  const checkpoint = findNearestReplayCheckpoint(file, targetSequence);
+  const checkpoint = findNearestReplayCheckpoint(file, targetSequence, true), snapshot = checkpoint?.fullStateSnapshot ?? checkpoint?.view;
   let runtime: IsolatedReplayRuntime;
-  if (checkpoint?.fullStateSnapshot) {
-    runtime = extractIsolatedRuntimeFromSnapshot(checkpoint.fullStateSnapshot, checkpoint.sequence);
+  if (checkpoint && snapshot) {
+    runtime = extractIsolatedRuntimeFromSnapshot(snapshot, checkpoint.sequence);
     runtime.lastCheckpointId = checkpoint.id;
   } else {
     runtime = hydrateIsolatedReplayRuntimeFromConfig(file.initialConfig, 0);
@@ -4684,6 +4718,8 @@ export type GameSettingsState = {
   dockedPanelEnabled?: boolean;
   /** V11.0 (SECTION 20BU): the classic layout — true = the four V11.0 layout switches read as off (their stored values are kept) and the game looks and works as V10.1 did. Off (default) = each switch decides. Profile-scoped. */
   classicLayoutV101?: boolean;
+  /** V11.3: true = a match is played on the Atlas, the map with one panel beside it; matches it cannot show yet keep the old play page. Profile-scoped. */
+  atlasPlayScreen?: boolean;
   /** V10.1 Daily Challenge with fixed rules (SECTION 20BJ): true = the Daily Seed match runs on pinned rules. Off (default) = the Daily Seed is as in V9.9. Match-scoped. */
   dailyFixedRulesEnabled?: boolean;
   /** V10.1 (SECTION 20BA): true = a match started now plays by the V10.0 rules (no Resource Market spread, no V10.1 rival costs, rules editable mid-match, …).

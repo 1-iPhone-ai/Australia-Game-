@@ -1,5 +1,5 @@
 // Plays whole matches with random but legal presses of every kind and holds every message against the result (see auditor.mjs).
-import { disagreements, read, readCopilot, rivalWatch, snap } from './auditor.mjs';
+import { disagreements, goodsIn, headline, isCopilotMove, read, readCopilot, rivalWatch, snap } from './auditor.mjs';
 import { chooseControl } from './control.mjs';
 
 const dice = seed => { let v = seed * 7919 + 13; return () => { v = (v + 0x6D2B79F5) | 0; let x = Math.imul(v ^ (v >>> 15), 1 | v); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; };
@@ -38,8 +38,8 @@ export async function playAndAudit(t, { mode, actions, seed = 1, settings = {}, 
           const recipe = pick(g.CRAFTING_RECIPES), need = Object.entries(recipe.inputs).flatMap(([k, n]) => Array.from({ length: n }, () => k));
           if (!L().canCraftRecipe(recipe, p.inventory)) await t.act(l => l.dispatchPlayer({ type: 'MERGE_STATE', payload: { inventory: [...p.inventory, ...need].slice(-45) } }));
           const before = look(), from = t.messages.length; await t.act(l => l.craftItem(recipe)); await agree();
-          const said = t.messages.slice(from).map(m => m.text), after = look(), c = read(said.filter(x => !/^(Crafted|Successfully crafted|Crafting failed)/.test(x)), out.unknown), main = said.find(x => /^(Crafted|Successfully crafted|Crafting failed)/.test(x));
-          if (main) { for (const k of need) c.goods[k] = (c.goods[k] || 0) - 1; if (!main.startsWith('Crafting failed')) c.goods[recipe.output] = (c.goods[recipe.output] || 0) + 1; const back = /got (.+) back\.$/.exec(main); if (back) c.goods[back[1]] = (c.goods[back[1]] || 0) + 1; }
+          const said = t.messages.slice(from).map(m => m.text), after = look(), c = read(said.filter(x => !/^(Crafted|Successfully crafted|Crafting failed)/.test(x)), out.unknown), main = said.map(headline).find(x => /^(Crafted|Successfully crafted|Crafting failed)/.test(x));
+          if (main) { for (const k of need) c.goods[k] = (c.goods[k] || 0) - 1; if (!main.startsWith('Crafting failed')) c.goods[recipe.output] = (c.goods[recipe.output] || 0) + 1; const back = /[Gg]ot (.+) back\.$/.exec(main); for (const g of back ? goodsIn(back[1]) : []) c.goods[g] = (c.goods[g] || 0) + 1; }
           const diff = disagreements(before, after, c); out.actions++; out.kinds.craft = (out.kinds.craft || 0) + 1;
           if (diff.length) out.wrong.push(`${mode} day ${G().day} craft ${recipe.name}: ${diff.join('; ')} «${said.join(' | ').slice(0, 300)}»`);
         }
@@ -78,10 +78,11 @@ export async function watchCopilot(t, { mode = 'full', actions, seed = 1, settin
     const book = {}, from = t.messages.length, next = globalThis.__onLive;
     globalThis.__onLive = l => { // the player's state while it is the player's turn, day by day
       next(l); if (!l.player || l.gameState.currentTurn !== 'player' || l.gameState.gameMode !== 'game') return;
-      const b = book[l.gameState.day] ||= {}, now = snap(l.player, g.REGIONS); if (!now.used && !b.acted) b.start = now; else b.acted = true; b.end = now;
+      const day = l.gameState.day, told = t.messages.slice(from).some(m => m.day === day && isCopilotMove(m.text)); // a sale uses no action, and a day can begin with one
+      const b = book[day] ||= {}, now = snap(l.player, g.REGIONS); if (!now.used && !told && !b.acted) b.start = now; else b.acted = true; b.end = now;
     };
     await t.press(/Start Co-Pilot/);
-    const enough = () => t.messages.slice(from).filter(m => m.text.startsWith('🤖 Co-Pilot: You ')).length;
+    const enough = () => t.messages.slice(from).filter(m => isCopilotMove(m.text)).length;
     await t.waitFor(() => t.over() || out.actions + enough() >= actions + 3, 90000);
     globalThis.__onLive = next;
     const lastDay = t.L().gameState.day, said = t.messages.slice(from);

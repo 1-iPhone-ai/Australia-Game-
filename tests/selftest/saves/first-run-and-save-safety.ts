@@ -211,9 +211,9 @@ export function runV101FirstRunSelfTests(): V9SelfTestResult[] {
     return (defaults.equipmentShopEnabled === false && defaults.sabotageEnabled === false && defaults.negotiationMode === false && /optional switches in Settings/.test(explorer.description) && !/trade, craft, shop, borrow, sabotage/.test(explorer.description)
       && !explorer.includes.some(l => /^Crafting, shop, loans and sabotage/.test(l)) && !nation.includes.some(l => /V10\.0–V10\.13/.test(l))) || json({ d: explorer.description });
   });
-  check('v101fr_20_old_behaviour_is_unchanged', 'Regression guard for V10.0 and older matches: Autosave and the leave-site warning are still off by default, the Save / Load dialog still shows no autosave line while it is off, no first run means nothing is hidden, and a V10.0 stamp is not a V10.1 match', () => {
+  check('v101fr_20_old_behaviour_is_unchanged', 'Regression guard for V10.0 and older matches: the leave-site warning is still off by default (the autosave is on since V11.3), the Save / Load dialog still shows no autosave line while it is off, no first run means nothing is hidden, and a V10.0 stamp is not a V10.1 match', () => {
     const d = createDefaultGameSettings();
-    return (d.matchRecoveryEnabled === false && d.warnBeforeUnloadEnabled === false && unloadGuardPlan(true, { matchRecoveryEnabled: false, warnBeforeUnloadEnabled: false }) === 'none' && autosaveLineShown({ state: 'off' }) === false
+    return (d.matchRecoveryEnabled === true && d.warnBeforeUnloadEnabled === false && unloadGuardPlan(true, { matchRecoveryEnabled: false, warnBeforeUnloadEnabled: false }) === 'none' && autosaveLineShown({ state: 'off' }) === false
       && isFirstRunVisible(null, 'advanced') && isFirstRunVisible(null, 'sell') && !isV101Match({ rulesVersion: V100_RULES_VERSION }) && !isV101Match({})
       && !v101SafetyNudgeDue(idle({ recoveryOn: true })) && v101FirstRunChrome(undefined).showLayerNav && !v101FirstRunVoices(null, true).oneVoice && V101_SAFETY_LESSON_ID === 'save_safety') || 'a default or an old behaviour changed';
   });

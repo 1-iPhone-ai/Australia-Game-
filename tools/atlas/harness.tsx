@@ -1,7 +1,8 @@
 // A page that shows the Atlas with data from `window.__view` instead of a match. Used by the picture checks only.
 import { createRoot } from 'react-dom/client';
 import { useMemo, useState } from 'react';
-import { Atlas, type AtlasCommands, type AtlasUi, type AtlasView } from '../../src/atlas';
+import { Atlas } from '../../src/atlas';
+import { type AtlasCommands, type AtlasUi, type AtlasView } from '../../src/atlas/types';
 
 declare global { interface Window { __show: (view: AtlasView, ui: AtlasUi) => void; __pressed: string[] } }
 let update: (next: { view: AtlasView; ui: AtlasUi }) => void = () => undefined;

@@ -89,6 +89,7 @@ import { v99IsRolledAction, v99ProjectExecutorStateOntoMatchState } from '../adv
 import { isV101Match } from '../data/foundations-v101';
 import { V100_PLANNER_POOLS, V101_PLAN_FALLBACK_ACTION, V101_WORK_WAGE, v101PlannerPools } from '../advice/advice-you-can-trust';
 import { v111GuardianActions } from '../data/foundations-v111';
+import { type KernelDone } from '../play/kernel-play';
 // </imports>
 // ============================================================================
 // SECTION 15: AI COMMAND CENTER
@@ -536,6 +537,8 @@ export function executeCoPilotEndTurn(
   dispatchPlayer: (action: PlayerAction) => void,
   dispatchGameState: (action: GameStateAction) => void,
   helpers?: {
+    /** V11.3: the player's turn is over: a match on the shared rulebook notes it in its journal. */
+    closeTurn?: () => void;
     setActiveSpecialAbility?: (ability: any) => void;
     setFailedChallengeData?: (data: any) => void;
     setUsedFreeChallengeThisTurn?: (used: boolean) => void;
@@ -614,6 +617,7 @@ export function executeCoPilotEndTurn(
     setTakeoverSession(workingSession);
   }
 
+  helpers?.closeTurn?.();
   if (typeof dispatchPlayer === 'function') {
     dispatchPlayer({ type: 'RESET_SPECIAL_ABILITY' });
   }
@@ -695,6 +699,7 @@ export function useAutonomousRuntimeController(
     coPilotDeduplicationSet?: Set<string>;
     manualStopLatched?: boolean;
     pauseExecution?: boolean;
+    playMove?: CoPilotPlayMove;
   }
 ) {
   const loopActiveRef = useRef<boolean>(false);
@@ -928,6 +933,7 @@ export function useAutonomousRuntimeController(
           manualStopLatched: Boolean(callbacksRef.current?.manualStopLatched),
           dispatchGameState: dispatchGameState || undefined,
           dispatchPlayer: callbacksRef.current?.dispatchPlayer,
+          playMove: callbacksRef.current?.playMove,
           callbacks: callbacksRef.current
         });
         workingRef.current = { gameState: result.gameState, player: result.player, session: result.session };
@@ -3722,6 +3728,9 @@ export function executeCanonicalGameplayActionIntent<T extends GameState | Exten
   return updatedState;
 }
 
+/** V11.3: plays one move on the play screen and says what became of it. */
+export type CoPilotPlayMove = (type: string, data: Readonly<Record<string, unknown>>) => KernelDone | null;
+
 export function executeCoPilotActionIntent<T extends GameState | ExtendedGameState = GameState | ExtendedGameState>(
   stateOrContext: CoPilotRuntimeContext | T,
   intent: {
@@ -3749,6 +3758,8 @@ export function executeCoPilotActionIntent<T extends GameState | ExtendedGameSta
     context?: CoPilotRuntimeContext;
     currentTurnSpend?: number;
     executionGeneration?: number;
+    /** V11.3: the play screen plays the move itself, in a match on the shared rulebook (null = not a rulebook move, or an older match). */
+    playMove?: CoPilotPlayMove;
     [key: string]: any;
   }
 ): {
@@ -3905,6 +3916,29 @@ export function executeCoPilotActionIntent<T extends GameState | ExtendedGameSta
         timestamp: Date.now()
       }
     };
+  }
+
+  // V11.3: in a match on the shared rulebook the move is made on the play screen, by the same step as a press of the player's own: it is written, told and
+  // noted in the journal there, and what comes back is the match afterwards.
+  const played = options?.playMove?.(intent.actionType, { ...(intent.parameters || {}), ...(intent.targetId !== undefined ? { targetId: intent.targetId } : {}) }) ?? null;
+  if (played) {
+    const updatedState = (played.ok ? { ...(gameState as any), ...(played.live.gameState as Record<string, unknown>), player: played.live.player } : gameState) as T;
+    const updatedPlayer = played.ok ? played.live.player as any : playerObj;
+    const executionResult: CoPilotActionExecutionResult = {
+      actionId: actionTokenToValidate || `action_${Date.now()}_${intent.actionType}`, actionType: intent.actionType, target: intent.targetId || intent.parameters?.region,
+      status: played.ok ? 'verified' : 'failed', success: played.ok, byRulebook: true,
+      stateHashBefore: hashCoPilotLiveState(gameState), stateHashAfter: hashCoPilotLiveState(updatedState),
+      verifiedDeltas: played.ok ? { cashDelta: played.cash, apDelta: -played.actions } : undefined,
+      error: played.why, failureReason: played.why, validationResult: { isValid: played.ok, reason: played.why },
+      beforeSnapshot: { money: playerObj?.money, location: playerObj?.currentRegion }, afterSnapshot: { money: updatedPlayer?.money, location: updatedPlayer?.currentRegion },
+      verifiedPostconditions: played.ok, actualCost: Math.max(0, -played.cash), APSpent: played.actions, planId: intent.planId, recommendationId: intent.recommendationId,
+      turn: typeof (gameState as any).turnCounter === 'number' ? (gameState as any).turnCounter : (gameState as any).turn, timestamp: Date.now()
+    };
+    if (played.ok && session) {
+      if (actionTokenToValidate && !session.executedActionTokens?.includes(actionTokenToValidate)) session.executedActionTokens = [...(session.executedActionTokens || []), actionTokenToValidate];
+      session.lastExecutionResult = executionResult;
+    }
+    return { updatedState, updatedPlayer, executionResult };
   }
 
   let expectedLocation = intent.expectedLocation;

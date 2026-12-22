@@ -598,12 +598,12 @@ export function runV99MatchRecoverySelfTests(): V9SelfTestResult[] {
       && switchOffMatchRecovery(createMatchRecoverySession(), null) === false && switchOffMatchRecovery(createMatchRecoverySession(), hostile) === false
       && describeRecoverySwitchedOff(true).includes('copy of this match was removed') && describeRecoverySwitchedOff(true).includes('Save / Load') && describeRecoverySwitchedOff(false).includes('autosaved match was removed') && !describeRecoverySwitchedOff(false).includes('Save / Load')) || json({ stored, had, again, keys: Object.keys(store.data), session });
   });
-  check('v99mr_26_defaults_and_scope', 'The feature is off by default, profile-scoped (never in a save) and the flush a component starts with does nothing', () => {
+  check('v99mr_26_defaults_and_scope', 'The feature is on by default (since V11.3), profile-scoped (never in a save) and the flush a component starts with does nothing', () => {
     const defaults = DEFAULT_GAME_SETTINGS as unknown as { readonly [key: string]: unknown };
     const bundle = fx(5);
     const validated = prepareSaveLoadTransaction(JSON.stringify({ ...bundle, gameSettings: { ...bundle.gameSettings, matchRecoveryEnabled: true } }));
     const carried = validated.data ? (validated.data.gameSettings as unknown as { readonly [key: string]: unknown }).matchRecoveryEnabled : 'no data';
-    return (defaults.matchRecoveryEnabled === false && V95_PROFILE_SCOPED_SETTING_KEYS.includes('matchRecoveryEnabled') && V99_PERSISTED_PROFILE_SETTING_KEYS.includes('matchRecoveryEnabled')
+    return (defaults.matchRecoveryEnabled === true && V95_PROFILE_SCOPED_SETTING_KEYS.includes('matchRecoveryEnabled') && V99_PERSISTED_PROFILE_SETTING_KEYS.includes('matchRecoveryEnabled')
       && carried === undefined && matchRecoveryNoFlush('unload') === false && MATCH_RECOVERY_SPECTATOR_DELAY_MS < 180 && MATCH_RECOVERY_TURN_DELAY_MS >= 200) || json({ carried });
   });
 

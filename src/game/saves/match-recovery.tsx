@@ -9,10 +9,10 @@ import { isSpectatorMatch, readMatchEnd } from '../rival/match-flow';
 import { type LeaveMatchPrompt, loadedMatchScreen, matchProgressMarker, rememberEmergencySave, V99_EMERGENCY_SAVE, v99IsPlainObject } from './session-safety';
 // </imports>
 // ============================================================================
-// SECTION 20AV: V9.9 MATCH RECOVERY — AUTOSAVE AND RESUME (new feature, off by default)
+// SECTION 20AV: V9.9 MATCH RECOVERY — AUTOSAVE AND RESUME (on by default since V11.3)
 // ----------------------------------------------------------------------------
 // A recovery copy of the match, kept in this browser at each turn, and a "Resume match" entry on the main menu.
-// Gating: matchRecoveryEnabled (default OFF, profile-scoped; read with `=== true`). Off: nothing is written to
+// Gating: matchRecoveryEnabled (default ON since V11.3, profile-scoped; read with `=== true`). Off: nothing is written to
 // storage and the menu is unchanged. A resumed match goes through the normal load transaction
 // (prepareSaveLoadTransaction → applyLoadedState), never straight into the reducers.
 //

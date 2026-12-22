@@ -185,6 +185,7 @@ export const V113_SECTION_GROUP: Readonly<Record<string, V113GroupId>> = {
   "interface.settingsLayers": 'help',
   "interface.whatsInTheGame": 'help', // V11.0 (SECTION 20BP): What's in the game's switch, beside Settings Layout
   "interface.dockedPanel": 'help', // V11.0 (SECTION 20BR): the side panel's switch, beside What's in the game
+  "interface.atlas": 'help',
   "interface.classicLayout": 'help' // V11.0 (SECTION 20BU): the classic switch's section (dissolved in the layered view: the switch is in ⭐ Essentials)
 };
 /** The single home of every setting (map §7, "V11.0 home"): a section id, or one of the layered view's own blocks (v113.*). */
@@ -239,6 +240,7 @@ export const V113_HOME_KEYS: Readonly<Record<string, readonly string[]>> = {
   "interface.settingsLayers": ['settingsLayersEnabled'],
   "interface.whatsInTheGame": ['whatsInTheGameEnabled'], // V11.0 (SECTION 20BP)
   "interface.dockedPanel": ['dockedPanelEnabled'], // V11.0 (SECTION 20BR)
+  "interface.atlas": ['atlasPlayScreen'],
   "interface.startScreen": ['startScreenConflictProtection', 'showFloatingControlsOnStartScreen', 'startScreenFloatingLayout', 'restoreEligibleFloatingControlsAfterMatchStarts', 'hideGameplaySidePanelsOnStartScreen'],
   "interface.uiRescue": ['uiRescueSettings', 'rescueSettings'],
   "interface.uxAssist": ['uxAssistPackEnabled', 'simplifiedActionBarEnabled', 'disabledActionFeedbackEnabled', 'interactiveMapEnabled', 'winConditionCoachEnabled', 'settingsPresetsEnabled', 'groupedInventoryCardsEnabled'],

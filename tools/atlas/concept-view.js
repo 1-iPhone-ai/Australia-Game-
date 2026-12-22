@@ -39,6 +39,7 @@ function describe() {
       dock: { left: g.ap, total: AP, move: m && !g.over ? { key: 'best', title: say(m), detail } : null, status: g.over ? (a.m > b.m ? 'You won the match.' : FOE + ' won the match.') : 'No actions left today.', end: { key: 'end-day', title: 'End day', blocked: g.over ? 'The match is over' : undefined } },
       briefing: ui.brief ? { title: `Morning, day ${g.day}`, lines: ui.brief.map(text), close: 'Start the day' } : null,
       reveal: rv ? { key: 'r', title: SITES[rv.m.k].n, chance: rv.p, roll: rv.roll, won: rv.won, text: rv.won ? `Won ${plus(rv.d)}` : `Lost ${cash(-rv.d)}` } : null,
+      notice: null, menu: null,
     },
     ui: { region: R[r], tab: ui.tab, layer: ui.layer, question: q },
   };

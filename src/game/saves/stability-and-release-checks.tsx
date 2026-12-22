@@ -97,6 +97,7 @@ import { sanitizePurchasePressure } from '../rules/pay-and-challenge-balance';
 import { sanitizeRivalRecapState } from '../rival/parity-and-recap';
 import { sanitizeV101DailyChallenge } from '../rules/content-and-daily';
 import { v101RestoreGlobals, v101SnapshotGlobals } from '../core/engine-integrity';
+import { kernelReduceTurnEnd } from '../play/kernel-reduce';
 // </imports>
 // ============================================================================
 // SECTION 20Q: V9.5 STABILITY, PERFORMANCE & RELEASE READINESS — HARDEN • STRESS • LOSE NOTHING
@@ -194,6 +195,7 @@ export const V95_PROFILE_SCOPED_SETTING_KEYS: readonly string[] = [
   'whatsInTheGameEnabled', // V11.0 (SECTION 20BP): an interface preference, remembered between visits, never in a save
   'dockedPanelEnabled', // V11.0 (SECTION 20BR): an interface preference, remembered between visits, never in a save
   'classicLayoutV101', // V11.0 (SECTION 20BU): an interface preference, remembered between visits, never in a save
+  'atlasPlayScreen', // V11.3: an interface preference, remembered between visits, never in a save
   'allowSettingsCategoryCollapse',
   'startSettingsCategoryCollapsed',
   'settingsCategoryNavigationMode',
@@ -2495,6 +2497,7 @@ export function runV95LongMatchStress(opts: { seed?: number; turns?: number; sam
           }
         }
       }
+      kernelReduceTurnEnd(state, actorId === 'player' ? 0 : 1, state.gameSettings); // V11.3: the turn's end and, after the second one, the night
       const v = validateCriticalGameInvariants({ player: (state as any).player || state.actorsById?.player, aiPlayer: (state as any).aiPlayer || state.actorsById?.ai, gameState: state.gameState, gameSettings: state.gameSettings, actorsById: state.actorsById as any });
       v.forEach(x => { if (res.violations.length < 20) res.violations.push({ ...x, message: `turn ${turn}: ${x.message}` }); });
       if (turn % every === 0) { try { res.sizes.push({ turn, bytes: JSON.stringify(state).length }); } catch { res.errors.push(`turn ${turn}: state not serializable`); } }

@@ -5,12 +5,19 @@ const num = s => Number(String(s).replace(/[$,]/g, ''));
 const bag = list => { const out = {}; for (const x of list || []) out[x] = (out[x] || 0) + 1; return out; };
 const newClaim = () => ({ money: 0, goods: {}, region: null, won: [], record: [], spoken: false });
 const add = (c, name, n) => { c.goods[name] = (c.goods[name] || 0) + n; };
+/** "2 × Coral and Sugar" as a list of names. */
+export const goodsIn = text => text.split(/, | and /).flatMap(x => { const m = /^(\d+) × (.+)$/.exec(x); return m ? Array.from({ length: Number(m[1]) }, () => m[2]) : [x]; });
 
 /** What the player's messages claim. The text decides the sign; anything that names an amount but is not listed here is reported, so a new message has to be added on purpose. */
 const CLAIMS = [
-  [/^(.+) completed! Won \$([\d,]+)( \(\+50% XP\))?$/, (c, m) => { c.money += num(m[2]); c.won.push(m[1]); }],
+  [/^(.+) completed! Won \$([\d,]+)( \((?:\+50% XP|(?:(?:Mastered|Expert|Legendary|\d+ wins in a row) \+\d+%(?:, )?)+)\))?$/, (c, m) => { c.money += num(m[2]); c.won.push(m[1]); }],
   [/^(.+) failed\. Lost \$([\d,]+)$/, (c, m) => { c.money -= num(m[2]); }],
-  [/^Traveled to (.+) for \$([\d,]+)$/, (c, m) => { c.money -= num(m[2]); c.region = m[1]; }],
+  [/^Traveled to (.+?) for \$([\d,]+)(?:\.? (?:Found (.+?)!)?)?\.?(?: ?Inventory full .+)?$/, (c, m) => { c.money -= num(m[2]); c.region = m[1]; if (m[3]) for (const g of goodsIn(m[3])) add(c, g, 1); }],
+  [/^Worked for \$([\d,]+)\.$/, (c, m) => { c.money += num(m[1]); }],
+  [/^Paid \$([\d,]+) for one more action today\.$/, (c, m) => { c.money -= num(m[1]); }],
+  [/^Cashed out of (.+) for \$([\d,]+)\.$/, (c, m) => { c.money += num(m[2]); }],
+  [/^Backed (.+) for \$([\d,]+)\.$/, (c, m) => { c.money -= num(m[2]); }],
+  [/^Expanded (.+) to step \d for \$([\d,]+)\.$/, (c, m) => { c.money -= num(m[2]); }],
   [/^Found (.+)!$/, (c, m) => add(c, m[1], 1)],
   [/^Explorer perk: Discovered bonus (.+)!$/, (c, m) => add(c, m[1], 1)],
   [/^💎 Treasure Hunter perk: Discovered bonus rare (.+)!$/, (c, m) => add(c, m[1], 1)],
@@ -30,6 +37,11 @@ const CLAIMS = [
   [/^New record! Highest challenge reward: \$([\d,]+)$/, (c, m) => c.record.push(num(m[1]))],
   [/^New record! Most valuable sale: (.+) for \$([\d,]+)$/, (c, m) => c.record.push(num(m[2]))],
 ];
+/** What can follow the result in the same message ("… Level 2! Every ability +1."): no cash and no goods in these sentences. */
+const MORE = / (?:Level \d+! Every ability \+\d+\.|Mastery Unlocked: [^!]+!|⚔️ Master of Challenges! Free challenge attempt!|Efficiency Expert: this move used no action\.|First trip of the day: no action used\.|Tourist bonus: No action cost for tourism crafting!|[A-Z][\w' ]+: you may try [^.]+ once more, with better odds\.|You now (?:control|hold) [^!]+!)$/u;
+/** The sentence with the result alone. */
+export const headline = text => { let x = text; while (MORE.test(x)) x = x.replace(MORE, ''); return x; };
+const claimOf = text => { for (const x of [text, headline(text), headline(text).replace(/\.$/, '')]) for (const [r, book] of CLAIMS) { const m = r.exec(x); if (m) return c => book(c, m); } return null; };
 /** Parts that can stand inside a longer message (contracts, expeditions). */
 const PARTS = [
   [/Delivered ((?:\d+ [^,.]+(?:, )?)+)/, (c, m) => { for (const x of m[1].split(', ')) { const y = /^(\d+) (.+)$/.exec(x); if (y) add(c, y[2], -Number(y[1])); } }],
@@ -38,15 +50,15 @@ const PARTS = [
   [/It cost you \$([\d,]+)\./, (c, m) => { c.money -= num(m[1]); }],
 ];
 /** Messages with an amount that speak about something other than the player's cash, or about a press that was refused. */
-const ASIDE = [/^Not enough/, /Nothing was (spent|taken)/, /needed\)\.$/, /and you have \$/, /you need that much cash/, /cannot afford/, /^Double or Nothing/, /^💡/, /to take control of/, /Contract accepted/, /found so far, paid out when it comes home/, /it had found is lost/,
+const ASIDE = [/^Not enough/, /; you have \$[\d,]+\.$/, /^No actions left: one more costs/, /Nothing was (spent|taken)/, /needed\)\.$/, /and you have \$/, /you need that much cash/, /cannot afford/, /^Double or Nothing/, /^💡/, /to take control of/, /Contract accepted/, /found so far, paid out when it comes home/, /it had found is lost/,
   /^You need \$/, /^That takes \$/, /costs \$[\d,]+ .*you (only )?have/i, /^The extra action/, /^Contract requires \$/, /^This takes \$/];
 
 /** Reads the messages of one stretch of play. `unknown` collects texts with an amount that nobody has classified yet. */
 export function read(texts, unknown = []) {
   const c = newClaim();
   for (const text of texts) {
-    const hit = CLAIMS.find(([r]) => r.test(text));
-    if (hit) { hit[1](c, hit[0].exec(text)); c.spoken = true; continue; }
+    const claim = claimOf(text);
+    if (claim) { claim(c); c.spoken = true; continue; }
     const parts = PARTS.filter(([r]) => r.test(text));
     if (parts.length) { for (const [r, f] of parts) f(c, r.exec(text)); c.spoken = true; continue; }
     if (/\$\d/.test(text) && !ASIDE.some(r => r.test(text))) unknown.push(text);
@@ -66,6 +78,10 @@ export function disagreements(before, after, c) {
   return out;
 }
 
+const COPILOT_SAYS = '🤖 Co-Pilot: ', OLD_COPILOT = `${COPILOT_SAYS}You `;
+/** A message about a move that the Co-Pilot made: "You won …" in older matches, the rulebook's own sentence in newer ones. */
+export const isCopilotMove = text => text.startsWith(COPILOT_SAYS) && (text.startsWith(OLD_COPILOT) || claimOf(text.slice(COPILOT_SAYS.length)) !== null || /^(Successfully crafted|Crafting failed)/.test(text.slice(COPILOT_SAYS.length)));
+
 /** What the Co-Pilot says about its own moves, after "🤖 Co-Pilot: You ". */
 const COPILOT = [
   [/^won (.+): \+\$([\d,]+)\.$/, (c, m) => { c.money += num(m[2]); c.won.push(m[1]); }],
@@ -82,9 +98,14 @@ const COPILOT = [
 export function readCopilot(texts, regions, unknown = []) {
   const c = newClaim(); c.moves = 0;
   for (const text of texts) {
+    if (isCopilotMove(text) && !text.startsWith(OLD_COPILOT)) { // a match on the shared rulebook: the same sentence as for the player's own move
+      const body = text.slice(COPILOT_SAYS.length), claim = claimOf(body), made = /^Successfully crafted (.+?)!(?: Got (.+) back\.)?$/.exec(headline(body)); c.moves++;
+      if (claim) { claim(c); c.spoken = true; } else if (made) { add(c, made[1], 1); for (const g of made[2] ? goodsIn(made[2]) : []) add(c, g, 1); }
+      continue;
+    }
     const found = /^(?:Found|Explorer perk: Discovered bonus|💎 Treasure Hunter perk: Discovered bonus rare) (.+)!$/.exec(text); if (found) { add(c, found[1], 1); continue; }
-    if (!text.startsWith('🤖 Co-Pilot: You ')) continue;
-    const body = text.slice('🤖 Co-Pilot: You '.length), hit = COPILOT.find(([r]) => r.test(body)); c.moves++;
+    if (!text.startsWith(OLD_COPILOT)) continue;
+    const body = text.slice(OLD_COPILOT.length), hit = COPILOT.find(([r]) => r.test(body)); c.moves++;
     if (hit) { hit[1](c, hit[0].exec(body), regions); c.spoken = true; } else unknown.push(text);
   }
   return c;
@@ -94,13 +115,19 @@ export function readCopilot(texts, regions, unknown = []) {
 const RIVAL = [
   [/^completed (.+) and won \$([\d,]+)!$/, m => ({ money: num(m[2]) })],
   [/^failed (.+) and lost \$([\d,]+)$/, m => ({ money: -num(m[2]) })],
-  [/^sold (.+) for \$([\d,]+)$/, m => ({ money: num(m[2]), less: m[1] })],
+  [/^sold (?:\d+ × )?(.+) for \$([\d,]+)$/, m => ({ money: num(m[2]), less: m[1] })],
   [/^bought (\d+)x (.+?) for \$([\d,]+)\./, m => ({ money: -num(m[3]), more: [m[2]] })],
+  [/^traveled to (.+?) for \$([\d,]+)(?: and found (.+?))?(?: \(inventory full.*)?$/, m => ({ money: -num(m[2]), region: m[1], more: m[3] ? goodsIn(m[3]) : [] })],
   [/^traveled to (.+) and found (.+)$/, m => ({ region: m[1], more: m[2].split(', ') })],
   [/^traveled to (.+?)( \(inventory full.*)?$/, m => ({ region: m[1] })],
   [/^took an emergency loan \(\$([\d,]+)\)\.$/, m => ({ money: num(m[1]), night: true })],
   [/^liquidated inventory for \$([\d,]+) to stay afloat\.$/, m => ({ money: num(m[1]), night: true })],
-  [/^crafted (.+?)!/, m => ({ more: [m[1]] })],
+  [/^crafted (.+?)(?:!.*)?$/, m => ({ more: [m[1]] })],
+  [/^worked for \$([\d,]+)\.$/, m => ({ money: num(m[1]) })],
+  [/^deposited \$([\d,]+) in /, m => ({ money: -num(m[1]) })],
+  [/^repaid a loan \(\$([\d,]+)\)\.$/, m => ({ money: -num(m[1]) })],
+  [/^paid \$([\d,]+) for one more action\.$/, m => ({ money: -num(m[1]) })],
+  [/^earned \$([\d,]+) overnight\.$/, m => ({ money: num(m[1]), night: true })],
   [/^paid \$([\d,]+) for extra actions$/, m => ({ money: -num(m[1]) })],
   [/^earned \$([\d,]+) from (investments|Mogul passive income)$/, m => ({ money: num(m[1]), night: true })],
 ];

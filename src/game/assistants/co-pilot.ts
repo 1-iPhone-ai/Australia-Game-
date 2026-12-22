@@ -17,7 +17,7 @@ import {
   validateCoPilotActionPermissions,
 } from './guardian';
 import {
-  evaluateControlReturnRules, executeCoPilotActionIntent, interruptCoPilotTakeover, transitionTakeoverStatus, updateTakeoverSession,
+  type CoPilotPlayMove, evaluateControlReturnRules, executeCoPilotActionIntent, interruptCoPilotTakeover, transitionTakeoverStatus, updateTakeoverSession,
   validateTakeoverActionWith10PointPass,
 } from './command-center';
 import { applyBackgroundHandoffToCoPilotCandidates } from '../advice/background-ai';
@@ -1969,6 +1969,7 @@ export interface CoPilotRuntimeStepInput {
   dispatchGameState?: (action: GameStateAction) => void;
   dispatchPlayer?: (action: PlayerAction) => void;
   executeIntent?: typeof executeCoPilotActionIntent;
+  playMove?: CoPilotPlayMove;
   generateCandidates?: typeof generateCoPilotPlayerActionCandidates;
   validatePass?: typeof validateTakeoverActionWith10PointPass;
   callbacks?: {
@@ -2259,6 +2260,7 @@ export function runCoPilotAutonomousStep(input: CoPilotRuntimeStepInput): CoPilo
       mode: settings.authorityMode,
       dispatchPlayer: input.dispatchPlayer,
       dispatchGameState: input.dispatchGameState,
+      playMove: input.playMove,
       currentTurnSpend
     }
   );
@@ -2316,7 +2318,7 @@ export function runCoPilotAutonomousStep(input: CoPilotRuntimeStepInput): CoPilo
     actionsExecutedCount: session.actionsExecutedCount
   });
 
-  if (input.callbacks?.addNotification && shouldEmitCoPilotNotification(settings, 'info')) {
+  if (input.callbacks?.addNotification && !executionResult.byRulebook && shouldEmitCoPilotNotification(settings, 'info')) { // V11.3: the shared rulebook told it already
     const alreadyNotified = token && session.notifiedActionTokens?.includes(token);
     if (!alreadyNotified) {
       if (!session.notifiedActionTokens) session.notifiedActionTokens = [];

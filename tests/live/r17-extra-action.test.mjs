@@ -16,7 +16,7 @@ test('a trip that the cash left after the extra action cannot pay is not offered
   const before = state(), said = await t.act(l => l.travelToRegion('WA', { confirmed: true }));
   if (t.buttons('Pay & Continue').length) await t.press('Pay & Continue');
   assert.deepEqual(state(), before, 'nothing was paid and nobody moved');
-  assert.match(said.join(' '), /going over the limit costs \$500 and the trip costs/);
+  assert.match(said.join(' '), /(going over the limit|one more) costs \$500 and the trip costs/);
   await broke(500 + fare);
   await t.act(l => l.travelToRegion('WA', { confirmed: true })); await t.press('Pay & Continue');
   assert.deepEqual(state(), { cash: 0, region: 'WA', used: 4, bought: 1 }, 'with enough for both, both are paid');
@@ -29,7 +29,7 @@ test('a stake that the cash left after the extra action cannot pay is not offere
   const before = state(), said = await t.act(l => l.takeChallenge(c, 100));
   for (const b of ['Pay & Continue', 'Take Challenge']) if (t.buttons(b).length) await t.press(b);
   assert.deepEqual(state(), before);
-  assert.match(said.join(' '), /going over the limit costs \$500 and the stake on this challenge costs \$100/);
+  assert.match(said.join(' '), /(going over the limit|one more) costs \$500 and the stake on this challenge costs \$100/);
 });
 
 test('after the extra action is paid, a risky challenge still asks its question', async () => {

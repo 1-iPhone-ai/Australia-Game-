@@ -75,6 +75,7 @@ import { v99ResourceBasePrice } from '../screens/play-screen-v99';
 import { v101ExplicitPurchaseTotal, v101ExplicitSaleTotal, v101RecordCanonicalMarketPurchase } from '../rules/pay-and-challenge-balance';
 import { v101DebtIsCleared } from '../rules/match-rules-and-endings';
 import { v101WorldReducerBlock } from '../world/world-layer-honesty';
+import { kernelReduce } from '../play/kernel-reduce';
 // </imports>
 // ============================================================================
 // SECTION 3: CORE TYPES AND INTERFACES
@@ -3622,8 +3623,13 @@ export const RNG_STREAM_NAMES = [
   'System',
   'Guardian',
   // V9.8 (SECTION 20AP): every campaign-level draw. Appended, so no existing stream moves (seeds derive from names).
-  'Campaign'
+  'Campaign',
+  // V11.3: what happens to the rival (its attempts, finds and crafts), apart from how it thinks.
+  'RivalLuck'
 ] as const;
+
+/** Streams that are written out only once they were used: a match that never rolls them saves exactly what it saved before they existed. */
+export const RNG_STREAMS_WHEN_USED: readonly string[] = ['Campaign', 'RivalLuck'];
 
 export type RngStreamName = typeof RNG_STREAM_NAMES[number];
 export type RngScopeDomain = RngStreamName;
@@ -4509,9 +4515,12 @@ export function reduceGameAction(
 
       let actionExecuted = false;
 
+      // V11.3: in a match on the shared rulebook the core moves are the rulebook's (kernel-reduce.ts); null = not one of them.
+      const byRulebook = kernelReduce(nextState, state, action, actor, actorId, gameSettings);
+      if (byRulebook !== null) actionExecuted = byRulebook;
       // V9.7 (SECTION 20AO): with canonicalActionRoutingV97 off this is action.type itself (V9.6 routing). With it
       // on, the three formerly shadowed types reach their richer handlers when the payload is in their shape.
-      switch (resolveV97ReducerCaseLabel(nextState, action, gameSettings)) {
+      else switch (resolveV97ReducerCaseLabel(nextState, action, gameSettings)) {
         case 'copilot_telemetry_noop':
         case 'copilot_event':
         case 'copilot_recommendation_accepted':
@@ -6455,7 +6464,7 @@ export function reduceGameAction(
         }
       }
 
-      if (actionExecuted && typeof applyExecutedGameplayActionPointSpend === 'function') {
+      if (actionExecuted && byRulebook === null && typeof applyExecutedGameplayActionPointSpend === 'function') {
         applyExecutedGameplayActionPointSpend(actor, action.type as string, gameSettings, usedAtStart);
       }
 

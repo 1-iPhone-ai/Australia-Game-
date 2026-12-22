@@ -2471,13 +2471,17 @@ export type PlayerActionType =
   | 'CONSUME_ACTION_POINTS' | 'USE_ACTION_OVERRIDE' | 'GAIN_XP' | 'USE_SPECIAL_ABILITY' | 'RESET_SPECIAL_ABILITY' | 'UNLOCK_MASTERY' | 'MARK_FREE_CHALLENGE_USED' | 'RESET_DAILY_STATE'
   | 'RESET_SEASONAL_CHALLENGES' | 'SET_LOANS' | 'SET_INVENTORY' | 'MERGE_STATE' | 'RESET_PLAYER' | 'EVALUATE_ACTIVITY_LEDGER_EXPECTATIONS' | 'UPDATE_GAME_STATE_PARTIAL' | 'LOAD_STATE'
   | 'BUY_SUPPLIES' | 'buy_supplies' | 'buySupplies' | 'CONSUME_SUPPLIES' | 'consume_supplies' | 'consumeSupplies' | 'SET_CONDITION' | 'set_condition' | 'setCondition' | 'TRIGGER_FORCED_RETREAT'
-  | 'trigger_forced_retreat' | 'triggerForcedRetreat' | 'RESTOCK_SUPPLIES' | 'restock_supplies' | 'restockSupplies';
+  | 'trigger_forced_retreat' | 'triggerForcedRetreat' | 'RESTOCK_SUPPLIES' | 'restock_supplies' | 'restockSupplies'
+  | 'KERNEL_PATCH';
 export type PlayerAction = { [K in PlayerActionType]: { type: K; payload?: any } }[PlayerActionType];
 
 export function playerReducer(state: any, action: PlayerAction) {
   switch (action.type) {
     case 'UPDATE_MONEY':
       return { ...state, money: Math.max(0, state.money + action.payload) };
+    // V11.3: what the shared rulebook changed: the new values of its fields, and the cash as a difference.
+    case 'KERNEL_PATCH':
+      return { ...state, ...action.payload.fields, money: Math.max(0, state.money + action.payload.cash) };
     case 'SET_ACTIVE_JOURNEY':
       return { ...state, activeJourney: action.payload };
     case 'SET_REGION':

@@ -1,6 +1,8 @@
+// <imports> written by `npm run imports`: do not edit this block
+import { ATLAS_FONT, atlasVariables } from './theme';
+// </imports>
 // The Atlas stylesheet. Sizes, spacing and shadows are those of the approved concept (V12.0_UI_CONCEPTS.html, "Atlas").
 // Colours and text sizes come from theme.ts. Every class starts with `atlas-`, so nothing here can touch another screen.
-import { ATLAS_FONT, atlasVariables } from './theme';
 
 export const ATLAS_CSS = `
 .atlas-frame{${atlasVariables()};container-type:inline-size;container-name:atlas;width:100%;color:var(--atlas-ink);font:400 var(--atlas-t-body)/1.5 ${ATLAS_FONT};-webkit-text-size-adjust:100%;text-align:left}
@@ -85,17 +87,22 @@ export const ATLAS_CSS = `
 .atlas-moves{display:grid;gap:8px;margin-top:14px}
 .atlas-moves button{width:100%}
 .atlas-more{border-top:1px solid var(--atlas-rule);margin-top:14px}
-.atlas-more+.atlas-more{margin-top:0}
+.atlas-more section{margin-bottom:18px}
+.atlas-more section h4{margin-bottom:4px}
+.atlas-more section>p{margin-bottom:6px;line-height:1.35}
 .atlas-more>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-weight:700;font-size:var(--atlas-t-line);cursor:pointer;list-style:none}
 .atlas-more>summary::-webkit-details-marker{display:none}
 .atlas-more>summary::after{content:'';width:9px;height:9px;border:solid var(--atlas-ink);border-width:0 2.5px 2.5px 0;rotate:45deg;translate:0 -3px;flex:none;margin-right:4px}
 .atlas-more[open]>summary::after{rotate:225deg;translate:0 2px}
+.atlas-more .atlas-more{margin-top:0}
+.atlas-more .atlas-more>summary{font-weight:400}
 .atlas-facts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--atlas-rule);font-size:var(--atlas-t-line)}
 .atlas-facts li>span:nth-child(2){grid-column:1}
 .atlas-facts li>button{grid-column:2;grid-row:1/3}
 .atlas-facts button{border:0;border-radius:9px;background:var(--atlas-ink);color:var(--atlas-on-dark);font-weight:700;min-height:44px;padding:0 14px;font-size:var(--atlas-t-line)}
 
 .atlas-reason{margin:6px 0 12px}
+.atlas-choice{display:flex;flex-wrap:wrap;gap:8px}
 .atlas-questions{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
 .atlas-questions button{border:0;background:var(--atlas-chip);border-radius:22px;min-height:44px;padding:4px 14px;font-size:var(--atlas-t-line);font-weight:600;text-align:left}
 .atlas-questions [aria-pressed=true]{background:var(--atlas-ink);color:var(--atlas-on-dark)}
@@ -130,7 +137,7 @@ export const ATLAS_CSS = `
 .atlas-steps li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:8px;padding:9px 0;border-top:1px solid var(--atlas-rule);font-size:var(--atlas-t-line)}
 .atlas-steps span,.atlas-steps small{color:var(--atlas-ink-soft);font-size:var(--atlas-t-small)}
 .atlas-chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
-.atlas-chart text{font-size:13px;fill:var(--atlas-ink-soft);font-variant-numeric:tabular-nums}
+.atlas-chart text{font-size:var(--atlas-t-tiny);fill:var(--atlas-ink-soft);font-variant-numeric:tabular-nums}
 .atlas-chart figcaption{font-size:var(--atlas-t-small);color:var(--atlas-ink-soft);min-height:3em;margin:4px 0 14px}
 
 .atlas-dock{position:absolute;left:18px;bottom:18px;display:flex;gap:12px;align-items:center;background:var(--atlas-surface);border-radius:16px;padding:10px 10px 10px 18px;box-shadow:0 8px 26px #0005}
@@ -143,6 +150,15 @@ export const ATLAS_CSS = `
 .atlas-brief{position:absolute;left:18px;bottom:104px;width:min(380px,calc(100% - 36px));background:var(--atlas-surface);border-radius:16px;padding:18px 20px;box-shadow:0 10px 30px #0006}
 .atlas-brief li{padding:6px 0;border-top:1px solid var(--atlas-rule);font-size:var(--atlas-t-line)}
 .atlas-brief ul{margin:10px 0 14px}
+.atlas-news{position:absolute;left:18px;bottom:104px;max-width:min(380px,calc(100% - 36px));z-index:2;pointer-events:none}
+.atlas-notice{display:block;pointer-events:auto;text-align:left;border:0;border-left:6px solid var(--atlas-you);border-radius:10px;background:var(--atlas-surface);padding:10px 16px 10px 12px;font-size:var(--atlas-t-line);font-weight:600;line-height:1.35;box-shadow:0 8px 26px #0005}
+.atlas-notice[data-tone=bad]{border-left-color:var(--atlas-foe-ink)}
+.atlas-brief+.atlas-news{display:none}
+.atlas-menu-card ul{margin:14px 0 16px;text-align:left}
+.atlas-menu-card li button{display:grid;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--atlas-rule);min-height:48px;padding:8px 4px;align-content:center;line-height:1.25}
+.atlas-menu-card li b{margin:0;font-size:var(--atlas-t-body);line-height:1.25;animation:none}
+.atlas-menu-card li small{color:var(--atlas-ink-soft)}
+@media (hover:hover){.atlas-menu-card li button:hover:enabled{background:var(--atlas-note)}}
 .atlas-reveal{position:absolute;inset:0;display:grid;place-items:center;background:var(--atlas-shade)}
 .atlas-reveal>div{background:var(--atlas-surface);border-radius:16px;padding:24px 26px;width:min(420px,90%);text-align:center}
 .atlas-wheel{position:relative;height:30px;border-radius:8px;background:var(--atlas-foe-wheel);margin:18px 0 6px}
@@ -155,6 +171,7 @@ export const ATLAS_CSS = `
 .atlas-summary,.atlas-strip,.atlas-sheet,.atlas-dock{z-index:1}
 .atlas-brief{z-index:2}
 .atlas-reveal{z-index:3}
+.atlas-reveal>.atlas-menu-card{max-height:calc(100% - 24px);overflow:auto;text-align:center}
 
 @container atlas (max-width:1080px){.atlas-sheet{width:330px}.atlas-map{right:346px}}
 @container atlas (max-width:979px){
@@ -177,8 +194,12 @@ export const ATLAS_CSS = `
 .atlas-dock{position:sticky;left:0;bottom:0;border-radius:0;padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom));gap:10px;box-shadow:0 -4px 16px #0003}
 .atlas-dock .atlas-go{flex:1;padding-inline:12px}
 .atlas-dock .atlas-dark{padding-inline:12px}
+.atlas-dock[data-days=true] button{flex:1;padding-inline:8px}
+.atlas-dock[data-days=true] .atlas-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .atlas-status{flex:1}
 .atlas-brief{position:static;width:auto;border-radius:0;box-shadow:none;background:var(--atlas-note)}
+.atlas-news{position:sticky;left:auto;bottom:calc(84px + env(safe-area-inset-bottom));order:9;height:0;max-width:none;display:grid;align-content:end;padding-inline:12px}
+.atlas-dock{order:10}
 .atlas-reveal{position:fixed}
 }
 @container atlas (max-width:459px){.atlas-summary[data-tight=true] .atlas-outlook{display:block;text-align:right}.atlas-summary[data-tight=true] .atlas-outlook .atlas-track{display:none}}

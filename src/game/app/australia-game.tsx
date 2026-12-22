@@ -99,13 +99,13 @@ import {
   type LedgerTabId, mapActionAttemptToReplayRecord, mapAutoModeOutcomeToReplayCategory, mapLedgerCategoryToReplay, migrateReplayFileWithReport,
   normalizeLedgerEvent, normalizeReplayEvent, type Phase19SettingsSubTab, pruneLedgerEvents, reexecuteReplayMatch, REPLAY_CRITICAL_LEDGER_CATEGORIES,
   REPLAY_PLAYBACK_SPEEDS, REPLAY_POLICIES, REPLAY_SCHEMA_VERSION, REPLAY_STUDIO_PRESETS, replayActionAttemptAlreadyRecorded, type ReplayBookmark,
-  type ReplayBranchExperimentPlan, type ReplayBranchMetadata, replayCategoryToCheckpointKind, type ReplayCheckpoint, type ReplayCheckpointKind,
-  type ReplayCompatibilityReport, type ReplayEvent, type ReplayEventCategory, replayEventImportance, type ReplayExecutionReport, type ReplayFile,
-  type ReplayFinalResult, replayPlaybackDelayMs, type ReplayPlaybackSpeed, type ReplayPlaybackStatus, type ReplayPolicy, type ReplayReconstructionMode,
+  type ReplayBranchExperimentPlan, type ReplayBranchMetadata, replayCategoryToCheckpointKind, type ReplayCheckpointKind, type ReplayCompatibilityReport,
+  type ReplayEvent, type ReplayEventCategory, replayEventImportance, type ReplayExecutionReport, type ReplayFile, type ReplayFinalResult,
+  replayPlaybackDelayMs, type ReplayPlaybackSpeed, type ReplayPlaybackStatus, type ReplayPolicy, type ReplayReconstructionMode,
   type ReplaySimulationStateContext, replaySnapshotHasPendingContract, replaySnapshotHasSabotage, type ReplayStateDelta, replayWatchFailureIsFatal,
-  type SaveGameData, scanLedgerIntegrity, seekReplayToSequence, seekReplayToSequenceDeterministic, seekReplayToSequenceWithPolicy,
-  type SettingsCategoryNavigationMode, shouldThrottleReplayDetail, simulateBalanceAdjustment, spawnMatchBranchFromCheckpoint, TEAM_PLAN_TYPE_TO_GOAL_KIND,
-  updateReplayBookmark,
+  retainReplayCheckpoints, type SaveGameData, scanLedgerIntegrity, seekReplayToSequence, seekReplayToSequenceDeterministic,
+  seekReplayToSequenceWithPolicy, type SettingsCategoryNavigationMode, shouldThrottleReplayDetail, simulateBalanceAdjustment,
+  spawnMatchBranchFromCheckpoint, TEAM_PLAN_TYPE_TO_GOAL_KIND, updateReplayBookmark,
 } from '../saves/save-load-replay';
 import {
   ACTION_TOKEN_PRUNE_TURN_WINDOW, type ActorState, ALLY_AI_ID, appendDecisionScoreStageV63, applyAiStrategyLabPresetV63, applyExpertiseDecayToSamples,
@@ -155,9 +155,9 @@ import {
   type GameActivityLedgerEventCategory, type GameActivityLedgerParticipants, type GameActivityLedgerPayload, type GameStateSnapshot,
   generateLedgerAnalyticsReport, generateMatchStoryTimeline, getRejectedProposalSignatures, globalGameActivityLedgerEvents,
   globalRejectedProposalSignatures, GOVERNANCE_OVERRIDE_MODES, initialGameState, mapConceptualModeToTechnicalSettings,
-  mapTechnicalSettingsToConceptualMode, playerReducer, recordRejectedProposalSignature, sanitizeAutoModeGlobalSettings, sanitizeAutoModeRuntimeState,
-  sanitizeGameActivityLedgerState, sanitizeGuardianAiSettings, setReplayGameplayAttemptRecorder, type SettingChangeMetadata, type SettingsChangeSource,
-  type StrategyPlannerState, TEAM_GOVERNANCE_MODES, type TeamGovernanceOverrideMode, unpackDiagnosticBundle, useAskGameAIState,
+  mapTechnicalSettingsToConceptualMode, type PlayerAction, playerReducer, recordRejectedProposalSignature, sanitizeAutoModeGlobalSettings,
+  sanitizeAutoModeRuntimeState, sanitizeGameActivityLedgerState, sanitizeGuardianAiSettings, setReplayGameplayAttemptRecorder, type SettingChangeMetadata,
+  type SettingsChangeSource, type StrategyPlannerState, TEAM_GOVERNANCE_MODES, type TeamGovernanceOverrideMode, unpackDiagnosticBundle, useAskGameAIState,
 } from '../rival/decision-systems';
 import { recordGuardianFalsePositiveFeedback } from '../rival/governance';
 import { applySmartSettingsPlan, flushDeferredTransactionsOnBoundary, undoSmartSettingsTransaction } from '../screens/automation-and-advanced';
@@ -202,7 +202,7 @@ import {
   convertCandidateToRecommendation, COPILOT_COMMITTED_ACTION_TOKENS, createCoPilotRuntimeContext, evaluateCoPilotIntentContext,
   evaluateCoPilotRescueTriggers, generateCoPilotPlayerActionCandidates, initiateCoPilotTakeover, isCoPilotAuthorityExecutable, isCoPilotHumanTurnOwner,
   isCoPilotManuallyStopped, isCoPilotSessionExecutable, isNonExecutorAdvanceBlocked, listLegalCoPilotCandidates, resolveCanonicalCoPilotSettings,
-  resolveCoPilotTurnOrder, resolveNextNonHumanActorId, resumeCoPilotTakeoverSession, syncHumanPlayerIntoGameState,
+  resolveCoPilotTurnOrder, resolveNextNonHumanActorId, resumeCoPilotTakeoverSession, shouldEmitCoPilotNotification, syncHumanPlayerIntoGameState,
 } from '../assistants/co-pilot';
 import {
   calculateRegionalTariffRate, computeRegionControlStats, createDefaultCareerProfile, createDefaultScenarioBuilderState, evaluateAiCrisisMitigation,
@@ -558,8 +558,8 @@ import {
   v99WrapResetHandlers, v99YourTurnPillTone,
 } from '../screens/play-screen-v99';
 import {
-  autosaveLineShown, describeAutosaveLine, describeLeaveMatchWithRecovery, describeMatchSavesNote, matchChoiceWaitsForTurn, matchRecoveryNoFlush,
-  type RecoveryFlushReason, recoveryMatchParts, useV99MatchRecovery, V99AutosaveLine, V99ResumeMatchCard,
+  autosaveLineShown, describeAutosaveLine, describeLeaveMatchWithRecovery, describeMatchSavesNote, describeRecoverySlots, matchChoiceWaitsForTurn,
+  matchRecoveryNoFlush, type RecoveryFlushReason, recoveryMatchParts, useV99MatchRecovery, V99AutosaveLine, V99ResumeMatchCard,
 } from '../saves/match-recovery';
 import {
   buildMatchJournalDraft, clearMatchJournal, emptyMatchJournal, fileFinishedMatch, matchJournalDateKeyOf, matchJournalEndViewFor,
@@ -658,9 +658,16 @@ import { v116LocateRowInPage, v116NegotiationRepeat } from '../screens/clean-ups
 import {
   isV111Match, V111_CHANGELOG, V111_WORLD_BUTTONS, v111AdviceMoves, v111ApprovalProblem, v111ChoiceCost, v111ChoiceLines, v111ControlModeBefore,
   type V111ControlModeBefore, v111CrisisIsLive, v111DecisionNote, v111DeliveryCash, v111DilemmaDeal, v111DueDeals, v111ExpeditionView, v111GiveModeBack,
-  v111GuardianContext, v111HalfFares, v111LocateSectionInPage, v111MarkPaid, v111ProposalMark, v111RivalStakes, v111RulesVersionForNewMatch,
-  v111RunWorldButton, v111SessionHoldsTurn, v111WithEdits, v111WorldBlocker, type V111WorldButton, type V111WorldParams, v111WorldPrice, V112_CHANGELOG,
+  v111GuardianContext, v111HalfFares, v111LocateSectionInPage, v111MarkPaid, v111ProposalMark, v111RivalStakes, v111RunWorldButton, v111SessionHoldsTurn,
+  v111WithEdits, v111WorldBlocker, type V111WorldButton, type V111WorldParams, v111WorldPrice, V112_CHANGELOG,
 } from '../data/foundations-v111';
+import { isKernelMatch, V113_CHANGELOG, v113RulesVersionForNewMatch } from '../data/foundations-v113';
+import { kernelExtraPrice, kernelRefusal } from '../../kernel/play';
+import { kernelNightStory } from '../../kernel/story';
+import { KERNEL_NOTE_TYPES, KERNEL_READY_ABILITIES, type KernelHands, KernelPlay } from '../play/kernel-play';
+import { kernelChangedFields, kernelOptionalNight } from '../play/kernel-extras';
+import { KernelQuotes } from '../play/kernel-quotes';
+import { atlasAnswersKey, AtlasDesk, type AtlasHands, atlasMenuEntries, atlasMisfit, AtlasPlay, AtlasSettingRow } from '../play/atlas-host';
 // </imports>
 // ============================================================================
 // SECTION 21: MAIN COMPONENT
@@ -1732,7 +1739,7 @@ export function AustraliaGame() {
     v99RivalPaceRef.current = v99RivalPace;
   }, [v99RivalPace]);
   const v99RivalWait = useCallback((kind: RivalTurnWaitKind, baseMs: number) => rivalTurnWait(kind, baseMs, {
-    pace: () => v99RivalPaceRef.current,
+    pace: () => (atlasDesk.read().skipping ? 'instant' : v99RivalPaceRef.current), // V11.3: "Skip" on the Atlas shows the rest of this one turn at once
     sleep: ms => (v99RivalSleeperRef.current ? v99RivalSleeperRef.current.sleep(ms) : Promise.resolve()),
     settle: () => awaitRivalTurnSettle({ read: () => v99RivalSettleProbeRef.current, tick: rivalSettleTick, now: () => Date.now() })
   }), []);
@@ -1752,6 +1759,15 @@ export function AustraliaGame() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const playerRef = useRef(player);
   const aiPlayerRef = useRef(aiPlayer);
+  // V11.3: one object plays every move of a match on the shared rulebook (kernel-play.ts). What the screen does for it is written down as kernelHandsRef, below, and renewed with every drawing.
+  const kernelHandsRef = useRef<KernelHands | null>(null);
+  const [kernelGame] = useState(() => new KernelPlay(() => kernelHandsRef.current as KernelHands));
+  useEffect(() => { if (gameState.gameMode === 'end') kernelGame.settle(); }, [gameState, kernelGame]); // the journal ends where the match does, world events of the last night included
+  // V11.3: the Atlas. The desk remembers what is open on it for as long as the game runs; what its buttons need from the rest of the game is written down as atlasHandsRef, below.
+  const [atlasDesk] = useState(() => new AtlasDesk(kernelGame));
+  const atlasHandsRef = useRef<AtlasHands | null>(null);
+  const [atlasHands] = useState(() => (): AtlasHands => atlasHandsRef.current as AtlasHands);
+  const [atlasEndView, setAtlasEndView] = useState<{ round: number; map: boolean } | null>(null); // the page somebody chose at the end of a match: the map, or the full results
   const additionalActorsRef = useRef<Record<string, ActorState>>(additionalActors);
   const teamsByIdRef = useRef<Record<string, TeamState>>(teamsById);
   // Team AI Overseer System Phase O3: the "effective value" read-time accessor — configured
@@ -1846,12 +1862,13 @@ export function AustraliaGame() {
   const negotiationCenterRef = useRef<NegotiationCenterState>(initialGameState.negotiationCenter || createDefaultNegotiationCenterState());
   const challengeCompletionsRef = useRef<ChallengeCompletionLogEntry[]>(initialGameState.challengeCompletions || []);
 
-  // Keep aiPlayerRef in sync with aiPlayer state
-  useEffect(() => {
+  // Keep both mirrors in sync with the drawn state. V11.3: before the browser paints. As ordinary effects they ran later, and the effect of an
+  // older drawing could put an older state back over a move that had been written in between.
+  useLayoutEffect(() => {
     playerRef.current = player;
   }, [player]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     aiPlayerRef.current = aiPlayer;
   }, [aiPlayer]);
 
@@ -2404,15 +2421,6 @@ export function AustraliaGame() {
   // appendAiOperationsEvent's (AA2) own no-op-when-off guard shape — never dispatches (zero
   // state-churn cost) whenever the master toggle is off. GL3's detail-level tier only ever gates
   // the optional diagnostics payload; every other field is always recorded regardless of tier.
-  const retainReplayCheckpoints = (checkpoints: ReplayCheckpoint[], incoming: ReplayCheckpoint, max = 200): ReplayCheckpoint[] => {
-    const next = [...checkpoints.filter(cp => cp.id !== incoming.id), incoming];
-    const starts = next.filter(cp => cp.kind === 'match_start').slice(0, 1);
-    const ends = next.filter(cp => cp.kind === 'match_end').slice(-1);
-    const rest = next.filter(cp => cp.kind !== 'match_start' && cp.kind !== 'match_end');
-    const budget = Math.max(8, max - starts.length - ends.length);
-    return [...starts, ...rest.slice(-budget), ...ends];
-  };
-
   const commitReplayRecordingEvent = useCallback((category: ReplayEventCategory, fields: {
     actorId?: string | null;
     teamId?: string | null;
@@ -3156,6 +3164,7 @@ function dispatchGameSettingsChange(
       dispatchPlayer,
       dispatchGameState,
       {
+        closeTurn: () => { if (kernelGame.on) kernelGame.endTurn(0); }, // V11.3: the journal notes that this turn is over
         setActiveSpecialAbility,
         setFailedChallengeData,
         setUsedFreeChallengeThisTurn,
@@ -3431,7 +3440,7 @@ function dispatchGameSettingsChange(
         sessionToken: takeoverSession?.sessionToken,
         takeoverSession
       },
-      { forceExecution: true }
+      { forceExecution: true, playMove: (type, data) => kernelGame.automatic(type, data) }
     );
     if (executionResult.success) {
       commitMatchMemory({
@@ -3456,7 +3465,11 @@ function dispatchGameSettingsChange(
     });
 
     const v99Line = v99DoItAnnouncement(candidate.title, v99SessionActive, executionResult.success ? Number(executionResult.verifiedDeltas?.cashDelta) : null);
-    if (executionResult.success && postState) {
+    if (executionResult.success && executionResult.byRulebook) { // V11.3: the shared rulebook wrote and told it already
+      if (takeoverSession && takeoverSession.status === 'active') {
+        setTakeoverSession(updateTakeoverSession(takeoverSession, costEstimate, gameState.turnCounter, actionType, postState, undefined, true));
+      }
+    } else if (executionResult.success && postState) {
       addNotification(v99Line, 'info'); // V9.9 (SECTION 20AR): announced once the move has really happened (it used to be announced before the result was known)
       // V9.9 (SECTION 20AR): bring back only what the action changed. The whole canonical state used to be merged in
       // (twice): ~36 foreign keys — a nested copy of the game, stale copies of the player, the rival and the settings —
@@ -3543,8 +3556,9 @@ function dispatchGameSettingsChange(
     setCoPilotDeduplicationSet,
     coPilotDeduplicationSet,
     manualStopLatched: coPilotManualOverride,
-    pauseExecution: Boolean(uiState.showSettings) || coPilotArmedPendingStart || coPilotPumpHold
-  }), [appendGameActivityLedgerEvent, dispatchAuthoritativeGameActivityLedgerEvent, dispatchPlayer, addNotification, setCoPilotDeduplicationSet, coPilotDeduplicationSet, coPilotManualOverride, uiState.showSettings, coPilotArmedPendingStart, coPilotPumpHold]);
+    pauseExecution: Boolean(uiState.showSettings) || coPilotArmedPendingStart || coPilotPumpHold,
+    playMove: (type: string, data: Readonly<Record<string, unknown>>) => kernelGame.automatic(type, data) // V11.3: the shared rulebook
+  }), [kernelGame, appendGameActivityLedgerEvent, dispatchAuthoritativeGameActivityLedgerEvent, dispatchPlayer, addNotification, setCoPilotDeduplicationSet, coPilotDeduplicationSet, coPilotManualOverride, uiState.showSettings, coPilotArmedPendingStart, coPilotPumpHold]);
 
   const canStartCoPilot = Boolean(
     !uiState.showSettings
@@ -4162,7 +4176,8 @@ function dispatchGameSettingsChange(
   // PERSONAL RECORDS TRACKING
   // =========================================
 
-  const updatePersonalRecords = useCallback((type: string, value: any) => {
+  /** `quiet` (V11.3, matches on the shared rulebook): kept for the statistics, not announced. They begin anew with every match, so each first win was a "record", and three messages about one move pushed its result off the screen. */
+  const updatePersonalRecords = useCallback((type: string, value: any, quiet = false) => {
     setPersonalRecords(prev => {
       const updated = { ...prev };
       
@@ -4170,19 +4185,19 @@ function dispatchGameSettingsChange(
         case 'challenge':
           if (value > updated.highestChallenge) {
             updated.highestChallenge = value;
-            addNotification(`New record! Highest challenge reward: ${fmtMoney(Number(value))}`, 'success', false);
+            if (!quiet) addNotification(`New record! Highest challenge reward: ${fmtMoney(Number(value))}`, 'success', false);
           }
           break;
         case 'resource':
           if (value.price > updated.mostExpensiveResourceSold.price) {
             updated.mostExpensiveResourceSold = value;
-            addNotification(`New record! Most valuable sale: ${value.resource} for ${fmtMoney(Number(value.price))}`, 'success', false);
+            if (!quiet) addNotification(`New record! Most valuable sale: ${value.resource} for ${fmtMoney(Number(value.price))}`, 'success', false);
           }
           break;
         case 'consecutiveWins':
           if (value > updated.consecutiveWins) {
             updated.consecutiveWins = value;
-            if (value >= 3) {
+            if (value >= 3 && !quiet) {
               addNotification(`${value} challenges won in a row! 🔥`, 'success', false);
             }
           }
@@ -8018,7 +8033,7 @@ function dispatchGameSettingsChange(
           settings: gameSettings,
           // V9.9 (SECTION 20AS): the turn loop's "this already failed" filter reaches the chooser (it was only read by the unreachable code below),
           // and a match started on V9.9 gets the R2 rules (stakes, region claims, Grand Tour, paid-for actions). Undefined = V9.8's chooser.
-          live: rivalLiveHooksFor({ options: decisionOptions, aiState, gameState, playerState, settings: gameSettings, difficultyKey: difficulty, onRuleError: reportRivalRuleError, themes: wp3LiveThemesRef.current /* V10.1 (SECTION 20BC): the challenge board's themes */ })
+          live: rivalLiveHooksFor({ options: decisionOptions, aiState, gameState, playerState, settings: gameSettings, difficultyKey: difficulty, onRuleError: reportRivalRuleError, fareBoost: wp6TravelMultRef.current?.('ai') ?? 1, themes: wp3LiveThemesRef.current /* V10.1 (SECTION 20BC): the challenge board's themes */ })
         }
       );
       return tuningChoice || {
@@ -8708,6 +8723,40 @@ function dispatchGameSettingsChange(
     const v101Live = gameStateLiveRef.current;
     const v101Rival = v101RivalRulesActive(v101Live, gameSettings);
     v101RivalFreeCommitRef.current = false;
+    const rememberMove = () => commitMatchMemory({
+      actionType: typeof action.data?.memoryActionType === 'string' ? action.data.memoryActionType : action.type,
+      actorId: currentAi.id || 'ai',
+      targetId: action.data?.targetActorId || (action.type === 'sabotage' ? 'player' : undefined),
+      regionId: action.data?.region,
+      magnitude: typeof action.data?.amount === 'number' ? action.data.amount : action.data?.wager,
+      success: true,
+      turn: gameState.turnCounter,
+      summary: action.description,
+      stableKey: `solo-${gameState.turnCounter}-${currentAi.id || 'ai'}-${action.type}-${action.data?.region || action.data?.targetActorId || ''}`
+    });
+
+    // V11.3: in a match on the shared rulebook the rival's move goes the player's way: the same check, price, dice, message and books. Only what the
+    // rulebook has no move for (an optional system, a challenge approach) is still carried out by the code below; the journal notes what it changed.
+    if (kernelGame.on && !(gameSettings.challengeApproachesEnabled === true && typeof actionData.approachId === 'string')) {
+      if (action.type === 'special_ability') {
+        // Getting an ability ready is free, as it is for the player; the attempt it helps uses it up.
+        const name = String(actionData.ability?.name || '');
+        if (!gameSettings.aiSpecialAbilitiesEnabled || !KERNEL_READY_ABILITIES.includes(name) || currentAi.specialAbilityUses <= 0) return false;
+        aiActiveSpecialAbilityRef.current = name;
+        setAiActiveSpecialAbility(name);
+        addNotification(`🤖 ${currentAi.name} activated ${name}!`, 'ai', false);
+      }
+      const done = action.type === 'special_ability' ? { ok: true, free: true, abilityUsed: false } : kernelGame.rival(action.type, actionData, aiActiveSpecialAbilityRef.current);
+      if (done) {
+        if (!done.ok) return false;
+        if (done.abilityUsed) { aiActiveSpecialAbilityRef.current = null; setAiActiveSpecialAbility(null); }
+        v101RivalFreeCommitRef.current = done.free;
+        rememberMove();
+        await new Promise(resolve => setTimeout(resolve, 10)); // React settles before the next decision
+        lastActorActionTimeRef.current = Date.now();
+        return true;
+      }
+    }
 
     // Validate action before execution
     try {
@@ -9515,17 +9564,7 @@ function dispatchGameSettingsChange(
     }
     v101RivalFreeCommitRef.current = v101Rival && !consumeAp; // V10.1 (SECTION 20BC): the turn loop does not count a free commit against the day's actions
 
-    commitMatchMemory({
-      actionType: typeof action.data?.memoryActionType === 'string' ? action.data.memoryActionType : action.type,
-      actorId: currentAi.id || 'ai',
-      targetId: action.data?.targetActorId || (action.type === 'sabotage' ? 'player' : undefined),
-      regionId: action.data?.region,
-      magnitude: typeof action.data?.amount === 'number' ? action.data.amount : action.data?.wager,
-      success: true,
-      turn: gameState.turnCounter,
-      summary: action.description,
-      stableKey: `solo-${gameState.turnCounter}-${currentAi.id || 'ai'}-${action.type}-${action.data?.region || action.data?.targetActorId || ''}`
-    });
+    rememberMove();
 
     // Wait for React state to settle before returning
     await new Promise(resolve => setTimeout(resolve, 10));
@@ -9633,13 +9672,16 @@ function dispatchGameSettingsChange(
   soloAiOverrideRef.current = (isRejected) => {
     // Canonical Action Override: same eligibility as before (behind + can pay + daily cap), now granting the
     // canonical +1 action per override (V9.6) instead of a whole extra day of actions.
-    if (!gameSettings.allowActionOverride) return false;
-    if (getActorOverridesRemaining('ai') <= 0 || !getUnderdogBonus('ai', 'behavior').isUnderdog) return false;
-    if ((aiPlayerRef.current?.money || 0) < calculateActorOverrideCost('ai') || aiRandom() >= 0.6) return false;
+    // V11.3: in a match on the shared rulebook the price and the limit of an extra action are the player's own.
+    const kernelLook = kernelGame.on ? kernelGame.look() : null;
+    if (kernelLook ? kernelRefusal(kernelLook, 1, { t: 'extra' }) !== null : !gameSettings.allowActionOverride) return false;
+    if ((!kernelLook && getActorOverridesRemaining('ai') <= 0) || !getUnderdogBonus('ai', 'behavior').isUnderdog) return false;
+    const extraCost = kernelLook ? kernelExtraPrice(kernelLook, 1) : calculateActorOverrideCost('ai');
+    if ((aiPlayerRef.current?.money || 0) < extraCost || aiRandom() >= 0.6) return false;
     // V9.9 (SECTION 20AS): in a match started on V9.9 the extra action must also be worth its price and leave a reserve
     // (the roll above is drawn first, as always; a match from an older save buys exactly as V9.8 did).
-    if (!rivalOverrideWorthBuying({ gameState: gameStateLiveRef.current, player: playerRef.current, aiPlayer: aiPlayerRef.current, settings: gameSettings, weights: resolveLiveAiGenomeWeights(gameSettings, tuningArchiveRef.current, aiPlayerRef.current?.id), specialAbilityActive: Boolean(aiActiveSpecialAbilityRef.current), isRejected, cost: calculateActorOverrideCost('ai') })) return false;
-    return applyActorActionOverride('ai');
+    if (!rivalOverrideWorthBuying({ gameState: gameStateLiveRef.current, player: playerRef.current, aiPlayer: aiPlayerRef.current, settings: gameSettings, weights: resolveLiveAiGenomeWeights(gameSettings, tuningArchiveRef.current, aiPlayerRef.current?.id), specialAbilityActive: Boolean(aiActiveSpecialAbilityRef.current), isRejected, fareBoost: wp6TravelMultRef.current?.('ai') ?? 1, cost: extraCost })) return false;
+    return kernelLook ? kernelGame.play(1, { t: 'extra' }, 'rival').ok : applyActorActionOverride('ai');
   };
 
   // V9.9 (SECTION 20AS): the hand-back itself, every step on its own (runGuardedSteps) so that no failure can keep the
@@ -9744,7 +9786,7 @@ function dispatchGameSettingsChange(
   const v101RivalPreviewRef = useRef<(isRejected: (candidate: AIAction & { score: number }) => boolean) => Array<AIAction & { score: number }>>(() => []);
   v101RivalPreviewRef.current = (isRejected) => previewRivalCandidates({
     gameState: gameStateLiveRef.current, player: playerRef.current, aiPlayer: aiPlayerRef.current, settings: gameSettings,
-    weights: resolveLiveAiGenomeWeights(gameSettings, tuningArchiveRef.current, aiPlayerRef.current?.id), specialAbilityActive: Boolean(aiActiveSpecialAbilityRef.current), isRejected, themes: wp3LiveThemesRef.current
+    weights: resolveLiveAiGenomeWeights(gameSettings, tuningArchiveRef.current, aiPlayerRef.current?.id), specialAbilityActive: Boolean(aiActiveSpecialAbilityRef.current), isRejected, fareBoost: wp6TravelMultRef.current?.('ai') ?? 1, themes: wp3LiveThemesRef.current
   }, true);
 
   const performAiTurn = useCallback(async () => {
@@ -10012,7 +10054,12 @@ function dispatchGameSettingsChange(
   // V11.0 (SECTION 20BR): the side panel's mode ('off' = every window as before; 'windows' = on, but a narrow screen or no match; 'docked' = the six
   // open as tabs beside the map). updateUiState, the keys, Escape, the rescue and the surface sync read it; useV115DockedPanel draws it.
   const v115Wide = useV115WideScreen(v115DockOn(gameSettings));
-  const v115Mode = v115DockMode(gameSettings, gameState.gameMode === 'game', v115Wide);
+  // V11.3: whether this match is played on the Atlas. It stays on the screen when the match ends, until the full results are opened.
+  const atlasFits = atlasMisfit(gameState, gameSettings, wp8State?.active === true) === '';
+  const atlasOn = gameSettings.atlasPlayScreen === true && atlasFits;
+  const showOnAtlas = (day: number | null): void => { atlasDesk.lay(v95MatchEpochRef.current, String(playerRef.current.currentRegion || '')); atlasDesk.back(day); setAtlasEndView({ round: v95MatchEpochRef.current, map: true }); }; // the finished match: that day, or how it ended
+  const atlasShown = atlasFits && (gameState.gameMode === 'game' ? atlasOn : gameState.gameMode === 'end' && (atlasEndView?.round === v95MatchEpochRef.current ? atlasEndView.map : atlasOn));
+  const v115Mode = v115DockMode(gameSettings, gameState.gameMode === 'game' && !atlasOn, v115Wide); // the Atlas has a panel of its own
   const v115DockRef = useRef<V115DockMode>('off');
   v115DockRef.current = v115Mode;
 	  // V9.9 (SECTION 20AU): the handler is built once per render through the stable kit, so the listener always runs the
@@ -10108,6 +10155,7 @@ function dispatchGameSettingsChange(
 	        addNotification(v101ShortcutOk.message, 'info');
 	        return;
 	      }
+	      if (atlasOn && atlasAnswersKey(atlasDesk, shortcutDecision.action, String(playerRef.current.currentRegion || ''))) return; // V11.3: on the Atlas these are places on the screen, not windows
 
       switch (shortcutDecision.action) {
         case 'endTurn':
@@ -10844,7 +10892,8 @@ function dispatchGameSettingsChange(
         matchEnd: undefined, // V9.9 (SECTION 20AS): a new match has not ended
         dailyChallenge: wpMfOverrides?.dailyChallenge, // V10.1 (SECTION 20BJ): explicit, so the previous match's Daily cannot survive the LOAD_STATE merge
         rivalRecap: undefined, // V10.1 (SECTION 20BC): a new match has no rival turns to recap
-        rulesVersion: v111RulesVersionForNewMatch(wpMfSettings), // V11.1 (SECTION 20BX): 1110 unless the classic rules are on. V10.0 (SECTION 20AY): a match carries the rules it started with; V10.1 (SECTION 20BA): V10.1's unless the classic rules are on
+        rulesVersion: v113RulesVersionForNewMatch(wpMfSettings, mode), // V11.3: the shared rulebook for one player (1130). V11.1 (SECTION 20BX): 1110 unless the classic rules are on. V10.0 (SECTION 20AY): a match carries the rules it started with; V10.1 (SECTION 20BA): V10.1's unless the classic rules are on
+        journal: undefined, // V11.3: the journal begins with the first move
         rivalRaces: undefined, // V10.0 (SECTION 20AZ): no race has run in a new match
         purchasePressure: undefined, // V10.1 (SECTION 20BB): nothing has been bought in a new match (explicit, so the previous match's pressure cannot survive the LOAD_STATE merge)
         regionDeposits: {},
@@ -12065,7 +12114,15 @@ function dispatchGameSettingsChange(
   };
   v101GuardRef.current = v101GuardedStart;
 
+  // V11.3: in a match on the shared rulebook the fares, odds and prices on the screen are the rulebook's own, so a card says exactly what the move will do.
+  const kernelQuotes = useMemo(() => (isKernelMatch(gameState) ? new KernelQuotes(() => ({
+    gameState, player, ai: aiPlayer, settings: gameSettings,
+    boosts: [{ fare: wp6TravelMultRef.current?.('player') ?? 1, interest: 1 }, { fare: wp6TravelMultRef.current?.('ai') ?? 1, interest: 1 }]
+  })) : null), [gameState, player, aiPlayer, gameSettings]);
+
   const calculateTravelCost = useCallback((fromRegion: any,toRegion: any) => {
+    const kernelFareNow = kernelQuotes?.fare(0, fromRegion, toRegion);
+    if (typeof kernelFareNow === 'number') return kernelFareNow;
     // V9.1: the canonical formula lives in computeTravelCostCore (shared with balance simulation).
     const weatherModifier = WEATHER_EFFECTS[gameState.weather]?.travelCostModifier || 1.0;
     const seasonModifier = SEASON_EFFECTS[gameState.season]?.travelCostModifier || 1.0;
@@ -12092,9 +12149,11 @@ function dispatchGameSettingsChange(
     // V9.6 (SECTION 20AL): the underdog boost makes travel cheaper (multiplier 1 — exactly V9.5 — when inactive).
     const wp6TravelMult = wp6TravelMultRef.current ? wp6TravelMultRef.current(String(player.id || 'player')) : 1;
     return wp6TravelMult < 1 ? Math.floor(wp6TravelCost * wp6TravelMult) : wp6TravelCost;
-  }, [player.character, player.masteryUnlocks, player.equipment, player.debuffs, player.regionalReputation, gameSettings.equipmentShopEnabled, gameSettings.sabotageEnabled, gameSettings.challengeApproachesEnabled, gameState.weather, gameState.season, gameState.activeEvents, getUnderdogBonus, getWealthState]);
+  }, [kernelQuotes, player.character, player.masteryUnlocks, player.equipment, player.debuffs, player.regionalReputation, gameSettings.equipmentShopEnabled, gameSettings.sabotageEnabled, gameSettings.challengeApproachesEnabled, gameState.weather, gameState.season, gameState.activeEvents, getUnderdogBonus, getWealthState]);
 
   const calculateSuccessChance = useCallback((challenge: any, mode?: 'situational') => {
+    const kernelChanceNow = mode === 'situational' ? null : kernelQuotes?.chance(0, challenge);
+    if (typeof kernelChanceNow === 'number') return kernelChanceNow;
     const baseChance = 0.5;
     const playerStats = getActorStats(player);
     const statValue = challenge.type === 'finale'
@@ -12139,7 +12198,7 @@ function dispatchGameSettingsChange(
     // V9.6 (SECTION 20AH): the modifier sum without the stat/difficulty/level terms (approach odds add their own).
     if (mode === 'situational') return weatherEffect + seasonEffect + eventBonus + equipmentBonus + underdogBonus - leaderPenalty - fatiguePenalty - sabotagePenalty;
     return computeChallengeSuccessChanceCore({ difficulty: challenge.difficulty, type: challenge.type, stats: playerStats, characterName: player?.character?.name, level: player.level, weatherEffect, seasonEffect, eventBonus, equipmentBonus, underdogBonus, leaderPenalty, fatiguePenalty, sabotagePenalty, oddsCeiling: v101OddsCeilingFor(gameState) }); // V10.1 (SECTION 20BB): 85% in a V10.1 match
-  }, [player.stats, player.character, player.level, player.currentRegion, player.overrideFatigue, player.equipment, player.debuffs, gameSettings.equipmentShopEnabled, gameSettings.sabotageEnabled, gameState.weather, gameState.season, gameState.activeEvents, gameState.rulesVersion, getUnderdogBonus, getWealthState]);
+  }, [kernelQuotes, player.stats, player.character, player.level, player.currentRegion, player.overrideFatigue, player.equipment, player.debuffs, gameSettings.equipmentShopEnabled, gameSettings.sabotageEnabled, gameState.weather, gameState.season, gameState.activeEvents, gameState.rulesVersion, getUnderdogBonus, getWealthState]);
 
   const getInventoryValue = useMemo(() => {
     return calculateInventoryMarketValue(player.inventory, gameState.resourcePrices);
@@ -13962,15 +14021,17 @@ function dispatchGameSettingsChange(
       return;
     }
     const lastSequence = recording.events.length > 0 ? recording.events[recording.events.length - 1].sequence : 0;
+    // V11.3: the match as it stands now, not as it was drawn last: the night has just been written and nothing has been drawn since.
+    const match = kernelGame.on ? gameStateLiveRef.current : gameState, me = kernelGame.on ? playerRef.current : player, rival = kernelGame.on ? aiPlayerRef.current : aiPlayer;
     const built = createMatchCheckpoint({
-      ...gameState,
-      player,
-      aiPlayer,
-      actorsById,
+      ...match,
+      player: me,
+      aiPlayer: rival,
+      actorsById: kernelGame.on ? { ...actorsById, ...(actorsById.player ? { player: { ...actorsById.player, ...me } } : {}), ...(actorsById.ai ? { ai: { ...actorsById.ai, ...rival } } : {}) } : actorsById,
       teamsById,
       gameSettings,
-      day: gameState.day,
-      turnCounter: gameState.turnCounter
+      day: match.day,
+      turnCounter: match.turnCounter
     }, options?.kind ?? 'day', label, options?.relatedId);
     built.sequence = lastSequence;
     if (options?.expectedState) built.expectedState = options.expectedState;
@@ -15484,7 +15545,9 @@ function dispatchGameSettingsChange(
 
   const handleTurnTransition = useCallback((_sourcePlayer: 'player' | 'ai') => {
     const activeRegs = Object.keys(REGIONS || {});
-    const dynamicEvt = generateDynamicEvent(gameState, gameState.day || 1, activeRegs, mergeRegionalCrisisContext(worldCrisisContext(swrStateRef.current), lrStateRef.current));
+    // V11.3: not in a match on the shared rulebook. This event came every day, always in Queensland (its region is 8 × the day modulo 8 regions), nobody was told of it,
+    // and it kept the three places for the events that are announced (kernelNight) occupied.
+    const dynamicEvt = kernelGame.on ? null : generateDynamicEvent(gameState, gameState.day || 1, activeRegs, mergeRegionalCrisisContext(worldCrisisContext(swrStateRef.current), lrStateRef.current));
     if (dynamicEvt && dynamicEvt.name) {
       dispatchGameState({ type: 'SET_DYNAMIC_EVENT', payload: dynamicEvt });
     }
@@ -16106,6 +16169,8 @@ function dispatchGameSettingsChange(
     }
     // Diplomacy 2.0: a human deposit that would break an active agreement shows a notice first (never a lock).
     if (getActorState(actorId)?.kind === 'human' && dnPreActionRef.current?.({ actorId, actionType: 'region_deposit', regionId: regionCode, amount: rawAmount }, () => depositInRegionRef.current?.(regionCode, actorId, rawAmount, options))) return false;
+    const staked = actorId === 'player' && options?.consumeAction !== false ? kernelGame.button('region_deposit', { region: regionCode, amount: rawAmount }) : null; // V11.3: the shared rulebook
+    if (staked !== null) return staked;
 
     const amount = Math.max(1, Math.floor(Number(rawAmount) || 0));
     const actorState = getActorState(actorId);
@@ -16281,6 +16346,8 @@ function dispatchGameSettingsChange(
       return false;
     }
     if (!gameSettings.allowCashOut || !REGIONS[regionCode]) return false;
+    const cashedOut = actorId === 'player' && options?.consumeAction !== false ? kernelGame.button('cashout_region', { region: regionCode }) : null; // V11.3: the shared rulebook
+    if (cashedOut !== null) return cashedOut;
 
     const currentDeposits = sanitizeRegionDeposits(regionDepositsRef.current);
     const regionEntry = { ...(currentDeposits[regionCode] || {}) };
@@ -18748,7 +18815,11 @@ function dispatchGameSettingsChange(
       'Pay & Continue',
       () => {
         const currentValidation = v99RequiredCost === undefined ? validateActionPointRequest(player, actionId, gameSettings) : v99ValidateActionCost(player, actionId, v99RequiredCost, gameSettings);
-        if (!currentValidation.allowed && player.money >= apValidation.overrideCost) {
+        if (!currentValidation.allowed && kernelGame.on) {
+          // V11.3: the shared rulebook sells the action, tells it and writes it down.
+          if (kernelGame.play(0, { t: 'extra', actions: apValidation.missing }, 'hand').ok) onAuthorizedCommit();
+          else addNotification('Could not override action limit', 'error');
+        } else if (!currentValidation.allowed && player.money >= apValidation.overrideCost) {
           const v99Override = v99ActionOverrideAction(apValidation);
           dispatchPlayer(v99Override);
           playerRef.current = playerReducer(playerRef.current, v99Override); // V9.9 (SECTION 20AU): a commit through updateActorState('player') merges the whole ref — without this the purchase or stake undid the payment
@@ -18765,6 +18836,9 @@ function dispatchGameSettingsChange(
   v99ActionOverrideRef.current = requestActionOverrideForAction; // V9.9 (SECTION 20AU): for depositInRegion, which is defined above this
 
   const travelToRegion = useCallback((region: any, v99Opts?: { confirmed?: boolean }) => {
+    // V11.3: a trip in a match on the shared rulebook. A journey of several days and a stay one has committed to (external territories) go on below.
+    const severalDays = isActorInTransit(player) || (player.committedStayTurnsLeft ?? 0) > 0 || (isExternalTerritory(region) && (gameSettings.territoryTravelMode === 'committed' || gameSettings.multiTurnJourneyEnabled));
+    if (!severalDays && kernelGame.button('travel', { region }, v99Opts?.confirmed === true) !== null) return;
     if (v96BlockHumanAction('Travel')) return;
     if (isActorInTransit(player)) {
       addNotification('Travel blocked: You are currently en route in transit.', 'warning', true);
@@ -19180,7 +19254,80 @@ function dispatchGameSettingsChange(
       return buildChallengeAdvisorAnswer(query, topic, { actor: player, region: String(player.currentRegion || ''), world: { weather: gameState.weather, season: gameState.season, activeEvents: gameState.activeEvents }, wager: Math.max(MINIMUM_WAGER, Math.min(Number(uiState.wagerAmount) || 100, Number(player.money) || 0)), settings: gameSettings, day: Number(gameState.day) || 1, seed: resolveEffectiveMatchSeed(gameState, Number(gameSettings.worldRngSeed) || 1) /* V9.9 (SECTION 20AS): the match's seed */, themes: wp3LiveThemesRef.current || undefined });
     };
 
+    // V11.3: what the shared rulebook needs from this screen (kernel-play.ts): the match as it is this very moment, where to write a move, how to tell it and how
+    // to ask. Renewed with every drawing. The match-shape helpers (SECTION 20AL) are the ones assigned above.
+    kernelHandsRef.current = {
+      live: () => ({
+        gameState: { ...gameStateLiveRef.current, worldReaction: swrStateRef.current }, player: playerRef.current, ai: aiPlayerRef.current, settings: gameSettings,
+        boosts: [
+          { fare: wp6TravelMultRef.current?.('player') ?? 1, interest: wp6LoanMultRef.current?.('player') ?? 1 },
+          { fare: wp6TravelMultRef.current?.('ai') ?? 1, interest: wp6LoanMultRef.current?.('ai') ?? 1 }
+        ]
+      }),
+      dice: () => globalRngRegistry,
+      write: ({ player: mine, ai: theirs, cash, match }) => {
+        // Every mirror is written at once, so the next step of the same moment already sees this one; React's own copy follows with the next drawing.
+        if (cash[0] !== 0 || Object.keys(mine).length > 0) {
+          const patch: PlayerAction = { type: 'KERNEL_PATCH', payload: { fields: mine, cash: cash[0] } };
+          playerRef.current = playerReducer(playerRef.current, patch);
+          dispatchPlayer(patch);
+        }
+        if (cash[1] !== 0 || Object.keys(theirs).length > 0) {
+          const rewrite = (prev: PlayerStateSnapshot): PlayerStateSnapshot => ({ ...prev, ...theirs, money: Math.max(0, prev.money + cash[1]) });
+          aiPlayerRef.current = rewrite(aiPlayerRef.current);
+          setAiPlayer(rewrite);
+        }
+        if (Object.keys(match).length > 0) {
+          if (match.regionDeposits) regionDepositsRef.current = match.regionDeposits as RegionDeposits;
+          if (match.regionControlStats) regionControlHistoryRef.current = (match.regionControlStats as RegionControlStats).controlHistory;
+          gameStateLiveRef.current = { ...gameStateLiveRef.current, ...match };
+          dispatchGameState({ type: 'UPDATE_GAME_STATE', payload: match });
+        }
+      },
+      say: note => {
+        const copilot = note.by === 'copilot';
+        if (copilot && !shouldEmitCoPilotNotification(resolveCanonicalCoPilotSettings(gameSettings?.coPilotSettings || gameState?.coPilotSettings, gameState, gameSettings), note.kind === 'warning' ? 'warning' : 'info')) return;
+        addNotification(note.text, KERNEL_NOTE_TYPES[note.kind], note.loud === true, copilot ? 'copilot' : undefined);
+      },
+      ask: (question, go) => showConfirmation(question.type, question.title, question.text, question.button, go, question.data),
+      blocked: label => v96BlockHumanAction(label),
+      refused: (move, why) => {
+        addNotification(why, 'warning', true);
+        if (move.t === 'stake') reportBlockedActionRef.current?.('region_deposit', why);
+      },
+      ledger: line => dispatchAuthoritativeGameActivityLedgerEvent('action', line),
+      record: (kind, value) => updatePersonalRecords(kind, value, true),
+      remember: event => commitMatchMemory(event),
+      spare: seat => {
+        const id = seat === 0 ? 'player' : 'ai';
+        return wp6Live && wp6RerollUsedRef.current[id] !== `${v95MatchEpochRef.current}:${wp6Turn}` && canUseComebackReroll(wp6State, id, wp6Turn, wp6Tuning);
+      },
+      spared: (seat, won) => {
+        const id = seat === 0 ? 'player' : 'ai';
+        if (wp6RerollRef.current?.(id)) wp6RerollDoneRef.current?.(id, won);
+      },
+      attempted: (seat, site, won) => {
+        const id = seat === 0 ? 'player' : 'ai', region = String((seat === 0 ? playerRef.current : aiPlayerRef.current).currentRegion || '');
+        wp6AttemptRef.current?.(id, site, region, won);
+        if (won) applyGrandTourChallengeProgress(id, region, site.name);
+      },
+      retry: failed => setFailedChallengeData(failed ? { challenge: (v101PlayRegionData(gameStateLiveRef.current, playerRef.current.currentRegion, gameSettings).challenges || []).find((c: { name: string }) => c.name === failed.name) || { name: failed.name }, wager: failed.stake, approachPlan: null } : null),
+      done: move => {
+        if (move.t === 'challenge') updateUiState({ showChallenges: false });
+        if (move.t === 'travel') updateUiState({ showTravelModal: false });
+        if (move.t === 'challenge' && (move.ability || move.retry)) setActiveSpecialAbility(null);
+      },
+      checkpoint: label => {
+        const day = gameStateLiveRef.current.day;
+        if (!gameSettings.aiReplayRecordingEnabled || replayPreRiskyActionLoggedRef.current[`player_${day}`] === day) return;
+        replayPreRiskyActionLoggedRef.current[`player_${day}`] = day;
+        appendReplayCheckpoint(label, { kind: 'pre_risky_action' });
+      }
+    };
+
     const takeChallenge = useCallback((challengeInput: any, wager: any, approachPlan?: ChallengeApproachPlan | null, v99AbilityOverride?: string | null) => {
+      // V11.3: in a match on the shared rulebook kernel-play.ts asks, plays, tells and writes down. An approach and a finale challenge are no part of the rulebook and go on below.
+      if (!approachPlan && kernelGame.button('challenge', { challenge: challengeInput, wager, ability: !v99AbilityOverride && KERNEL_READY_ABILITIES.includes(activeSpecialAbility ?? ''), retry: v99AbilityOverride === 'Tourist Luck' }) !== null) return;
       if (v96BlockHumanAction('Challenge')) return;
     const challengeName = typeof challengeInput === 'object' ? challengeInput.name : challengeInput;
     // V10.1 (SECTION 20BJ): in a V10.1 match a challenge named by text is looked up in the territory-aware region data (a territory's own list); an older match keeps the mainland-table lookup.
@@ -19455,6 +19602,8 @@ function dispatchGameSettingsChange(
   // V9.9 (SECTION 20AU): what the Sell Market pays the player for the next `units` of an item, unit by unit — the row,
   // the confirmation and the sale read this one quote (v99QuoteBulkSale over the one sale price, v99ComputeSellPrice).
   const v99QuotePlayerSale = useCallback((resource: string, listPrice: number, units: number): V99BulkSaleQuote => {
+    const kernelSaleNow = kernelQuotes?.sale(0, resource, units);
+    if (kernelSaleNow) return kernelSaleNow;
     const { isUnderdog, leader } = getUnderdogBonus('player');
     return v99QuoteBulkSale({
       resource, listPrice, region: player.currentRegion, unitsAlreadySold: gameState.supplyDemand[resource] || 0,
@@ -19462,9 +19611,10 @@ function dispatchGameSettingsChange(
       isUnderdog, leaderTax: leader === 'player' && getWealthState().ratio > 2,
       approachesEnabled: gameSettings.challengeApproachesEnabled === true, sabotageEnabled: Boolean(gameSettings.sabotageEnabled)
     }, units);
-  }, [player, gameState.supplyDemand, gameState.activeEvents, gameState.season, gameSettings.challengeApproachesEnabled, gameSettings.sabotageEnabled, getUnderdogBonus, getWealthState]);
+  }, [kernelQuotes, player, gameState.supplyDemand, gameState.activeEvents, gameState.season, gameSettings.challengeApproachesEnabled, gameSettings.sabotageEnabled, getUnderdogBonus, getWealthState]);
 
     const sellResource = useCallback((resource: any, price: any, v99Opts?: { confirmed?: boolean; quantity?: number }) => {
+      if (kernelGame.button('sell', { resource, quantity: v99SaleUnits(playerRef.current.inventory, resource, v99Opts?.quantity) }, v99Opts?.confirmed === true) !== null) return; // V11.3: the shared rulebook
       if (v96BlockHumanAction('Selling')) return;
     const apValidation = validateActionPointRequest(player, 'sell_resources', gameSettings);
     const sellApCost = apValidation.cost;
@@ -19562,6 +19712,8 @@ function dispatchGameSettingsChange(
     options?: { consumeAction?: boolean; reason?: string; silent?: boolean }
   ) => {
     if (!RESOURCE_CATEGORIES[resource]) return false;
+    const bought = actorId === 'player' && options?.consumeAction !== false ? kernelGame.button('buy_market', { resource, quantity: rawQuantity }) : null; // V11.3: the shared rulebook
+    if (bought !== null) return bought;
     if (v96BlockHumanAction('Buying resources', actorId, Boolean(options?.silent))) return false;
 
     const quantity = Math.max(1, Math.floor(Number(rawQuantity) || 0));
@@ -19890,6 +20042,7 @@ function dispatchGameSettingsChange(
   }, []);
 
   const craftItem = useCallback((recipeId: string) => {
+    if (kernelGame.button('craft', { recipeId }) !== null) return; // V11.3: the shared rulebook
     if (!isHumanPlayerTurn(gameState)) return;
 
     const recipe = CRAFTING_RECIPES.find(r => r.id === recipeId);
@@ -20063,6 +20216,7 @@ function dispatchGameSettingsChange(
     if (!isHumanPlayerTurn(gameState) || humanAutomationExecutingRef.current) return;
 
     const confirmEndTurn = () => {
+      if (kernelGame.on) kernelGame.endTurn(0); // V11.3: the journal notes that this turn is over
       if (gameSettings && (gameSettings as any).deferredTransactions?.length) {
         flushDeferredTransactionsOnBoundary(gameSettings, 'turn_end', (newSet) => {
           setGameSettings(newSet);
@@ -20353,6 +20507,7 @@ function dispatchGameSettingsChange(
     // V11.1: books the cash, loans and goods of the night once they are worked out. A match that ended early used to stop before that:
     // its messages told of income that never reached the final account. An older match still ends on the account of the day before.
     let v111BookNight: (() => void) | null = null;
+    const byRulebook = kernelGame.on; // V11.3: a one-player match on the shared rulebook
     const wpMfEndMatch = (cause: MatchEndCause, winner: MatchEndWinner | null) => {
       if (cause !== 'day_limit' && isV111Match(gameState)) v111BookNight?.();
       const record = buildMatchEndRecord(cause, winner, prevDay);
@@ -21864,7 +22019,7 @@ function dispatchGameSettingsChange(
       setTimeout(() => {
         updateUiState({ showDayTransition: false });
       }, 2000);
-    } else {
+    } else if (!byRulebook) { // V11.3: the rulebook's story of the night opens with this line
       // Show brief notification instead
       addNotification(`Day ${newDay} begins`, 'info', true);
     }
@@ -21873,246 +22028,273 @@ function dispatchGameSettingsChange(
     advanceLiveContractsForDay();
     dispatchAuthoritativeGameActivityLedgerEvent('match_lifecycle', { summary: `Day ${newDay} begins.` });
 
-    // Build projected states for daily maintenance before committing
+    // V11.3: in a match on the shared rulebook the rulebook turns the day; an older match keeps the arithmetic it was started with. What follows both (endings,
+    // the rival's mood, the recording) is one and the same.
     let projectedPlayer = { ...currentPlayer };
     let projectedAi = { ...currentAi };
-
-    // V9.9 (SECTION 20AU): journeys and committed stays move on in solo modes too (only the team branch did this, so an
-    // expedition in Single Player / AI Opponent / Grand Tour / Scenario stayed "in transit" for the rest of the match).
-    const v99JourneyNotify = (msg: string, type?: string, sys?: boolean) => addNotification(msg, type as Parameters<typeof addNotification>[1], sys);
-    const v99PlayerBeforeJourney = projectedPlayer;
-    projectedPlayer = v99AdvanceActorJourney(projectedPlayer, gameSettings, v99JourneyNotify);
-    projectedAi = v99AdvanceActorJourney(projectedAi, gameSettings, v99JourneyNotify);
-    const v99PlayerDayPatch = v99SoloPlayerDayPatch(v99PlayerBeforeJourney, projectedPlayer);
-
-    projectedPlayer.actionsUsedThisTurn = 0;
-    projectedPlayer.overridesUsedToday = 0;
-    projectedPlayer.overrideFatigue = Math.max(0, (projectedPlayer.overrideFatigue || 0) * OVERRIDE_FATIGUE_DECAY);
-    projectedPlayer.lentActionsUsedToday = 0;
-    projectedPlayer.receivedActionsUsedToday = 0;
-    projectedAi.actionsUsedThisTurn = 0;
-    projectedAi.usedFreeChallengeThisTurn = false;
-    projectedAi.overridesUsedToday = 0;
-    projectedAi.overrideFatigue = Math.max(0, (projectedAi.overrideFatigue || 0) * OVERRIDE_FATIGUE_DECAY);
-    projectedAi.lentActionsUsedToday = 0;
-    projectedAi.receivedActionsUsedToday = 0;
-    projectedAi.specialAbilityUses = projectedAi.character?.specialAbility?.usesLeft ?? projectedAi.specialAbilityUses;
-    setAiActiveSpecialAbility(null);
-    projectedAi.debuffs = tickDebuffs(projectedAi.debuffs || []);
-
-    if (seasonChanged) {
-      // V9.9 (SECTION 20AU): a new season re-opens the challenges but no longer wipes challengesCompleted. Here only the
-      // rival's list was really wiped (the human's commit below never carried it), so in "Most Challenge Points" the
-      // rival restarted from 0 every 7 days while the human kept counting.
-      projectedPlayer = applySeasonRolloverToActor(projectedPlayer, true);
-      projectedAi = applySeasonRolloverToActor(projectedAi, true);
-      addNotification(`Season changed to ${newSeason}. Challenges have refreshed with mastery tiers.`, 'info', true);
-    }
-
-    // Update weather
-    const weatherOptions = ["Sunny", "Cloudy", "Rainy", "Stormy"];
-    const newWeather = drawGameplayRandomChoice('RandomEvents', weatherOptions);
-    dispatchGameState({ type: 'UPDATE_WEATHER', payload: newWeather });
-
-    // Market trend & price updates
-    const { nextTrend, nextPrices } = computeDailyMarketUpdate(newDay, gameState.resourcePrices, gameState.marketTrend, worldMarketPressure(swrStateRef.current));
-    dispatchGameState({ type: 'UPDATE_MARKET_TREND', payload: nextTrend });
-    dispatchGameState({ type: 'UPDATE_RESOURCE_PRICES', payload: nextPrices });
-
-    // Process active events - decrease remaining days and remove expired ones
-    const updatedEvents = gameState.activeEvents
-      .map((event: any) => ({ ...event, remainingDays: event.remainingDays - 1 }))
-      .filter((event: any) => event.remainingDays > 0);
-
-    // Chance to spawn new event (20% chance per day)
-    if (drawGameplayRandom('RandomEvents') < 0.2 && updatedEvents.length < 3) {
-      const availableEvents = REGIONAL_EVENTS.filter(
-        e => !updatedEvents.some((active: any) => active.id === e.id)
-      );
-      if (availableEvents.length > 0) {
-        const newEvent = drawGameplayRandomChoice('RandomEvents', availableEvents);
-        const activeEvent = { ...newEvent, remainingDays: newEvent.duration };
-        updatedEvents.push(activeEvent);
-        addNotification(`Event: ${newEvent.name} in ${REGIONS[newEvent.region]?.name || newEvent.region}!`, 'event', true);
-      }
-    }
-    dispatchGameState({ type: 'UPDATE_ACTIVE_EVENTS', payload: updatedEvents });
-
-    // Apply loan interest ticks (simple loans)
-    const playerLoanTick = applyLoanTick(projectedPlayer, wp6LoanMultRef.current ? wp6LoanMultRef.current(String(projectedPlayer.id || 'player')) : 1);
-    projectedPlayer.money = playerLoanTick.money;
-    projectedPlayer.loans = playerLoanTick.loans;
-
-    const aiLoanTick = applyLoanTick(projectedAi, wp6LoanMultRef.current ? wp6LoanMultRef.current(String(projectedAi.id || 'ai')) : 1);
-    projectedAi.money = aiLoanTick.money;
-    projectedAi.loans = aiLoanTick.loans;
-
-    // Process advanced loans if enabled
-    if (isAdvancedLoansEnabledForActor(projectedPlayer)) {
-      const playerAdvancedLoanResult = processAdvancedLoans(projectedPlayer, gameSettings, newDay);
-      projectedPlayer = playerAdvancedLoanResult.updatedPlayer;
-      playerAdvancedLoanResult.notifications.forEach(notif => {
-        addNotification(notif.message, notif.type as Parameters<typeof addNotification>[1], true);
+    let newWeather = gameState.weather, nextTrend = gameState.marketTrend;
+    let bookNight: () => void = () => {};
+    if (byRulebook) {
+      const hands = kernelHandsRef.current as KernelHands;
+      const journeyNotify = (msg: string, type?: string, sys?: boolean) => addNotification(msg, type as Parameters<typeof addNotification>[1], sys);
+      // Not in the rulebook, so they come first and the journal notes them: a journey of several days moves on, sabotage wears off.
+      const rested = v99AdvanceActorJourney(aiPlayerRef.current, gameSettings, journeyNotify);
+      const mine = kernelChangedFields(playerRef.current, v99AdvanceActorJourney(playerRef.current, gameSettings, journeyNotify));
+      const theirs = kernelChangedFields(aiPlayerRef.current, (rested.debuffs || []).length > 0 ? { ...rested, debuffs: tickDebuffs(rested.debuffs || []) } : rested);
+      hands.write({ player: mine.fields, ai: theirs.fields, cash: [mine.cash, theirs.cash], match: {} });
+      // Optional systems pay and take in the middle of the night, after the loan interest.
+      const optional = kernelOptionalNight(gameSettings, [playerRef.current, aiPlayerRef.current], [isAdvancedLoansEnabledForActor(playerRef.current), isAdvancedLoansEnabledForActor(aiPlayerRef.current)]);
+      const turned = kernelGame.night(optional?.extras, () => {
+        const more = optional?.more() ?? {}, reopened = seasonChanged ? { completedThisSeason: [] } : {};
+        return { player: { ...reopened, ...more.player }, ai: { ...reopened, ...more.ai } };
       });
-    }
+      setAiActiveSpecialAbility(null);
+      aiActiveSpecialAbilityRef.current = null;
+      projectedPlayer = playerRef.current;
+      projectedAi = aiPlayerRef.current;
+      const story = kernelNightStory(turned.before, turned.after, turned.night, String(projectedAi.name || 'The rival'));
+      [...(gameSettings.showDayTransition ? story.slice(1) : story), ...(optional?.notes ?? [])].forEach(note => hands.say(note));
+    } else {
+      // Build projected states for daily maintenance before committing
 
-    if (isAdvancedLoansEnabledForActor(projectedAi)) {
-      const aiAdvancedLoanResult = processAdvancedLoans(projectedAi, gameSettings, newDay);
-      projectedAi = aiAdvancedLoanResult.updatedPlayer;
-      aiAdvancedLoanResult.notifications.forEach(notif => {
-        addNotification(`🤖 ${notif.message}`, 'ai', false);
-      });
-    }
+      // V9.9 (SECTION 20AU): journeys and committed stays move on in solo modes too (only the team branch did this, so an
+      // expedition in Single Player / AI Opponent / Grand Tour / Scenario stayed "in transit" for the rest of the match).
+      const v99JourneyNotify = (msg: string, type?: string, sys?: boolean) => addNotification(msg, type as Parameters<typeof addNotification>[1], sys);
+      const v99PlayerBeforeJourney = projectedPlayer;
+      projectedPlayer = v99AdvanceActorJourney(projectedPlayer, gameSettings, v99JourneyNotify);
+      projectedAi = v99AdvanceActorJourney(projectedAi, gameSettings, v99JourneyNotify);
+      const v99PlayerDayPatch = v99SoloPlayerDayPatch(v99PlayerBeforeJourney, projectedPlayer);
 
-    if (gameSettings.investmentsEnabled) {
-      const activeEventsList = updatedEvents || gameState.activeEvents || [];
-      const currentDayWeather = newWeather || gameState.weather;
-      const currentDaySeason = newSeason || gameState.season;
+      projectedPlayer.actionsUsedThisTurn = 0;
+      projectedPlayer.overridesUsedToday = 0;
+      projectedPlayer.overrideFatigue = Math.max(0, (projectedPlayer.overrideFatigue || 0) * OVERRIDE_FATIGUE_DECAY);
+      projectedPlayer.lentActionsUsedToday = 0;
+      projectedPlayer.receivedActionsUsedToday = 0;
+      projectedAi.actionsUsedThisTurn = 0;
+      projectedAi.usedFreeChallengeThisTurn = false;
+      projectedAi.overridesUsedToday = 0;
+      projectedAi.overrideFatigue = Math.max(0, (projectedAi.overrideFatigue || 0) * OVERRIDE_FATIGUE_DECAY);
+      projectedAi.lentActionsUsedToday = 0;
+      projectedAi.receivedActionsUsedToday = 0;
+      projectedAi.specialAbilityUses = projectedAi.character?.specialAbility?.usesLeft ?? projectedAi.specialAbilityUses;
+      setAiActiveSpecialAbility(null);
+      projectedAi.debuffs = tickDebuffs(projectedAi.debuffs || []);
 
-      const playerInvestmentIncome = (projectedPlayer.investments || []).reduce((sum: any, regionCode: any) => {
-        const inv = REGIONAL_INVESTMENTS[regionCode];
-        if (!inv) return sum;
-        return sum + getActorScaledInvestmentReturn(
-          inv.dailyIncome,
-          projectedPlayer,
-          newDay,
-          currentDayWeather,
-          currentDaySeason,
-          activeEventsList
+      if (seasonChanged) {
+        // V9.9 (SECTION 20AU): a new season re-opens the challenges but no longer wipes challengesCompleted. Here only the
+        // rival's list was really wiped (the human's commit below never carried it), so in "Most Challenge Points" the
+        // rival restarted from 0 every 7 days while the human kept counting.
+        projectedPlayer = applySeasonRolloverToActor(projectedPlayer, true);
+        projectedAi = applySeasonRolloverToActor(projectedAi, true);
+        addNotification(`Season changed to ${newSeason}. Challenges have refreshed with mastery tiers.`, 'info', true);
+      }
+
+      // Update weather
+      const weatherOptions = ["Sunny", "Cloudy", "Rainy", "Stormy"];
+      newWeather = drawGameplayRandomChoice('RandomEvents', weatherOptions);
+      dispatchGameState({ type: 'UPDATE_WEATHER', payload: newWeather });
+
+      // Market trend & price updates
+      const market = computeDailyMarketUpdate(newDay, gameState.resourcePrices, gameState.marketTrend, worldMarketPressure(swrStateRef.current));
+      nextTrend = market.nextTrend;
+      dispatchGameState({ type: 'UPDATE_MARKET_TREND', payload: nextTrend });
+      dispatchGameState({ type: 'UPDATE_RESOURCE_PRICES', payload: market.nextPrices });
+
+      // Process active events - decrease remaining days and remove expired ones
+      const updatedEvents = gameState.activeEvents
+        .map((event: any) => ({ ...event, remainingDays: event.remainingDays - 1 }))
+        .filter((event: any) => event.remainingDays > 0);
+
+      // Chance to spawn new event (20% chance per day)
+      if (drawGameplayRandom('RandomEvents') < 0.2 && updatedEvents.length < 3) {
+        const availableEvents = REGIONAL_EVENTS.filter(
+          e => !updatedEvents.some((active: any) => active.id === e.id)
         );
-      }, 0);
-      if (playerInvestmentIncome > 0) {
-        projectedPlayer.money += playerInvestmentIncome;
-        addNotification(`Investment income: +${fmtMoney(Number(playerInvestmentIncome))}`, 'money', true);
+        if (availableEvents.length > 0) {
+          const newEvent = drawGameplayRandomChoice('RandomEvents', availableEvents);
+          const activeEvent = { ...newEvent, remainingDays: newEvent.duration };
+          updatedEvents.push(activeEvent);
+          addNotification(`Event: ${newEvent.name} in ${REGIONS[newEvent.region]?.name || newEvent.region}!`, 'event', true);
+        }
+      }
+      dispatchGameState({ type: 'UPDATE_ACTIVE_EVENTS', payload: updatedEvents });
+
+      // Apply loan interest ticks (simple loans)
+      const playerLoanTick = applyLoanTick(projectedPlayer, wp6LoanMultRef.current ? wp6LoanMultRef.current(String(projectedPlayer.id || 'player')) : 1);
+      projectedPlayer.money = playerLoanTick.money;
+      projectedPlayer.loans = playerLoanTick.loans;
+
+      const aiLoanTick = applyLoanTick(projectedAi, wp6LoanMultRef.current ? wp6LoanMultRef.current(String(projectedAi.id || 'ai')) : 1);
+      projectedAi.money = aiLoanTick.money;
+      projectedAi.loans = aiLoanTick.loans;
+
+      // Process advanced loans if enabled
+      if (isAdvancedLoansEnabledForActor(projectedPlayer)) {
+        const playerAdvancedLoanResult = processAdvancedLoans(projectedPlayer, gameSettings, newDay);
+        projectedPlayer = playerAdvancedLoanResult.updatedPlayer;
+        playerAdvancedLoanResult.notifications.forEach(notif => {
+          addNotification(notif.message, notif.type as Parameters<typeof addNotification>[1], true);
+        });
       }
 
-      const aiInvestmentIncome = (projectedAi.investments || []).reduce((sum, regionCode) => {
-        const inv = REGIONAL_INVESTMENTS[regionCode];
-        if (!inv) return sum;
-        return sum + getActorScaledInvestmentReturn(
-          inv.dailyIncome,
-          projectedAi,
-          newDay,
-          currentDayWeather,
-          currentDaySeason,
-          activeEventsList
-        );
-      }, 0);
-      if (aiInvestmentIncome > 0) {
-        projectedAi.money += aiInvestmentIncome;
-        addNotification(`🤖 ${projectedAi.name} earned ${fmtMoney(aiInvestmentIncome)} from investments`, 'ai', false);
+      if (isAdvancedLoansEnabledForActor(projectedAi)) {
+        const aiAdvancedLoanResult = processAdvancedLoans(projectedAi, gameSettings, newDay);
+        projectedAi = aiAdvancedLoanResult.updatedPlayer;
+        aiAdvancedLoanResult.notifications.forEach(notif => {
+          addNotification(`🤖 ${notif.message}`, 'ai', false);
+        });
       }
-    }
 
-    // Businessman Mogul mastery passive income ($100 per turn)
-    if (projectedPlayer.masteryUnlocks?.includes("Mogul")) {
-      projectedPlayer.money += 100;
-      addNotification('Mogul passive income: +$100', 'money', true);
-    }
-    if (projectedAi.masteryUnlocks?.includes("Mogul")) {
-      projectedAi.money += 100;
-      addNotification(`🤖 ${projectedAi.name} earned $100 from Mogul passive income`, 'ai', false);
-    }
+      if (gameSettings.investmentsEnabled) {
+        const activeEventsList = updatedEvents || gameState.activeEvents || [];
+        const currentDayWeather = newWeather || gameState.weather;
+        const currentDaySeason = newSeason || gameState.season;
 
-    if (projectedAi.money < BANKRUPTCY_THRESHOLD && projectedAi.loans.length < MAX_ACTIVE_LOANS) {
-      projectedAi.loans = [...projectedAi.loans, { id: Math.floor(globalRngRegistry.draw('Replay') * 1e12).toString(), amount: LOAN_AMOUNT, accrued: 0 }];
-      projectedAi.money += LOAN_AMOUNT;
-      addNotification(`🤖 ${projectedAi.name} grabbed an emergency ${fmtMoney(LOAN_AMOUNT)} loan.`, 'ai', true);
-    }
+        const playerInvestmentIncome = (projectedPlayer.investments || []).reduce((sum: any, regionCode: any) => {
+          const inv = REGIONAL_INVESTMENTS[regionCode];
+          if (!inv) return sum;
+          return sum + getActorScaledInvestmentReturn(
+            inv.dailyIncome,
+            projectedPlayer,
+            newDay,
+            currentDayWeather,
+            currentDaySeason,
+            activeEventsList
+          );
+        }, 0);
+        if (playerInvestmentIncome > 0) {
+          projectedPlayer.money += playerInvestmentIncome;
+          addNotification(`Investment income: +${fmtMoney(Number(playerInvestmentIncome))}`, 'money', true);
+        }
 
-    // Asset liquidation safety net
-    if (projectedPlayer.money < BANKRUPTCY_THRESHOLD && projectedPlayer.inventory.length > 0) {
-      const { cash, remaining } = liquidateInventoryForCash(projectedPlayer);
-      if (cash > 0) {
-        projectedPlayer.money += cash;
-        projectedPlayer.inventory = remaining;
-        addNotification(buildLiquidationNotice(cash, remaining.length), 'warning', true);   // V9.9 (SECTION 20AU): says how much was kept
+        const aiInvestmentIncome = (projectedAi.investments || []).reduce((sum, regionCode) => {
+          const inv = REGIONAL_INVESTMENTS[regionCode];
+          if (!inv) return sum;
+          return sum + getActorScaledInvestmentReturn(
+            inv.dailyIncome,
+            projectedAi,
+            newDay,
+            currentDayWeather,
+            currentDaySeason,
+            activeEventsList
+          );
+        }, 0);
+        if (aiInvestmentIncome > 0) {
+          projectedAi.money += aiInvestmentIncome;
+          addNotification(`🤖 ${projectedAi.name} earned ${fmtMoney(aiInvestmentIncome)} from investments`, 'ai', false);
+        }
       }
-    }
 
-    if (projectedAi.money < BANKRUPTCY_THRESHOLD && projectedAi.inventory.length > 0) {
-      const { cash, remaining } = liquidateInventoryForCash(projectedAi);
-      if (cash > 0) {
-        projectedAi.money += cash;
-        projectedAi.inventory = remaining;
-        addNotification(`🤖 ${projectedAi.name} liquidated inventory for ${fmtMoney(cash)} to stay afloat.`, 'ai', false);
+      // Businessman Mogul mastery passive income ($100 per turn)
+      if (projectedPlayer.masteryUnlocks?.includes("Mogul")) {
+        projectedPlayer.money += 100;
+        addNotification('Mogul passive income: +$100', 'money', true);
       }
-    }
+      if (projectedAi.masteryUnlocks?.includes("Mogul")) {
+        projectedAi.money += 100;
+        addNotification(`🤖 ${projectedAi.name} earned $100 from Mogul passive income`, 'ai', false);
+      }
 
-    // AI emergency stipend
-    projectedAi.stipendCooldown = Math.max(0, (projectedAi.stipendCooldown || 0) - 1);
-    if (projectedAi.money < 100 && projectedAi.stipendCooldown <= 0) {
-      if (allowsAdaptiveHandicap(gameSettings)) {
-        projectedAi.money += AI_STIPEND_AMOUNT;
-        projectedAi.stipendCooldown = AI_STIPEND_COOLDOWN;
-        addNotification(`🤖 Emergency fund: ${projectedAi.name} received ${fmtMoney(AI_STIPEND_AMOUNT)}`, 'ai', true);
-      } else if ((projectedAi.loans || []).length < MAX_ACTIVE_LOANS) {
-        // V9.1 parity: the same emergency loan (and interest) the human can take — never free money.
+      if (projectedAi.money < BANKRUPTCY_THRESHOLD && projectedAi.loans.length < MAX_ACTIVE_LOANS) {
+        projectedAi.loans = [...projectedAi.loans, { id: Math.floor(globalRngRegistry.draw('Replay') * 1e12).toString(), amount: LOAN_AMOUNT, accrued: 0 }];
         projectedAi.money += LOAN_AMOUNT;
-        projectedAi.loans = [...(projectedAi.loans || []), { id: `ai_loan_${newDay}_${(projectedAi.loans || []).length}`, amount: LOAN_AMOUNT, accrued: 0 }];
-        projectedAi.stipendCooldown = AI_STIPEND_COOLDOWN;
-        addNotification(`🤖 ${projectedAi.name} took an emergency loan (${fmtMoney(LOAN_AMOUNT)}).`, 'ai', true);
-      }
-    }
-
-    // Catch-up comeback events & leader penalties — V9.1: only with opted-in adaptive handicaps (hidden
-    // rubber-banding otherwise). Recovery must come from decisions, not automatic cash.
-    if (gameState.selectedMode === 'ai' && allowsAdaptiveHandicap(gameSettings)) {
-      const updatedPlayerWorth = computeNetWorth(projectedPlayer);
-      const updatedAiWorth = computeNetWorth(projectedAi);
-      const playerBehind = updatedPlayerWorth < updatedAiWorth * 0.5;
-      const aiBehind = updatedAiWorth < updatedPlayerWorth * 0.5;
-
-      if (playerBehind && drawGameplayRandom('RandomEvents') < COMEBACK_EVENT_CHANCE) {
-        projectedPlayer.money += 300;
-        addNotification('Investor Interest! Backers toss you $300 to fight back.', 'money', true);
-      } else if (aiBehind && drawGameplayRandom('RandomEvents') < COMEBACK_EVENT_CHANCE) {
-        projectedAi.money += 300;
-        addNotification(`🤖 Investor Interest! ${projectedAi.name} received $300 to catch up.`, 'ai', true);
+        addNotification(`🤖 ${projectedAi.name} grabbed an emergency ${fmtMoney(LOAN_AMOUNT)} loan.`, 'ai', true);
       }
 
-      if (!playerBehind && !aiBehind) {
-        // Mild correction for runaway leads
-        if (updatedPlayerWorth > updatedAiWorth * 2) {
-          const correction = Math.floor(projectedPlayer.money * 0.1);
-          projectedPlayer.money = Math.max(0, projectedPlayer.money - correction);
-          addNotification(`Market correction trims ${fmtMoney(correction)} from your coffers.`, 'warning', true);
-        } else if (updatedAiWorth > updatedPlayerWorth * 2) {
-          const correction = Math.floor(projectedAi.money * 0.1);
-          projectedAi.money = Math.max(0, projectedAi.money - correction);
-          addNotification(`🤖 Market correction hit the AI for ${fmtMoney(correction)}.`, 'ai', false);
+      // Asset liquidation safety net
+      if (projectedPlayer.money < BANKRUPTCY_THRESHOLD && projectedPlayer.inventory.length > 0) {
+        const { cash, remaining } = liquidateInventoryForCash(projectedPlayer);
+        if (cash > 0) {
+          projectedPlayer.money += cash;
+          projectedPlayer.inventory = remaining;
+          addNotification(buildLiquidationNotice(cash, remaining.length), 'warning', true);   // V9.9 (SECTION 20AU): says how much was kept
         }
       }
-    }
 
-    const bookNight = () => {
-      v111BookNight = null; // once
-      dispatchPlayer({
-        type: 'MERGE_STATE',
-        payload: {
-          actionsUsedThisTurn: projectedPlayer.actionsUsedThisTurn,
-          overridesUsedToday: projectedPlayer.overridesUsedToday,
-          overrideFatigue: projectedPlayer.overrideFatigue,
-          lentActionsUsedToday: projectedPlayer.lentActionsUsedToday,
-          receivedActionsUsedToday: projectedPlayer.receivedActionsUsedToday,
-          completedThisSeason: projectedPlayer.completedThisSeason,
-          advancedLoans: projectedPlayer.advancedLoans,
-          creditScore: projectedPlayer.creditScore,
-          loanHistory: projectedPlayer.loanHistory,
-          daysSinceLastBankruptcy: projectedPlayer.daysSinceLastBankruptcy,
-          // V9.9 (SECTION 20AU): the per-turn flags (a bought extra action, the free daily challenge) end with the day in
-          // every mode — Single Player has no rival hand-back to reset them — and a journey day lands in the live state.
-          ...v99PlayerDayPatch
+      if (projectedAi.money < BANKRUPTCY_THRESHOLD && projectedAi.inventory.length > 0) {
+        const { cash, remaining } = liquidateInventoryForCash(projectedAi);
+        if (cash > 0) {
+          projectedAi.money += cash;
+          projectedAi.inventory = remaining;
+          addNotification(`🤖 ${projectedAi.name} liquidated inventory for ${fmtMoney(cash)} to stay afloat.`, 'ai', false);
         }
-      });
-      dispatchPlayer({ type: 'SET_LOANS', payload: projectedPlayer.loans });
-      dispatchPlayer({ type: 'SET_INVENTORY', payload: projectedPlayer.inventory });
-      dispatchPlayer({ type: 'UPDATE_MONEY', payload: projectedPlayer.money - currentPlayer.money });
+      }
 
-      setAiPlayer(projectedAi);
-      aiPlayerRef.current = projectedAi;
-    };
-    v111BookNight = bookNight;
+      // AI emergency stipend
+      projectedAi.stipendCooldown = Math.max(0, (projectedAi.stipendCooldown || 0) - 1);
+      if (projectedAi.money < 100 && projectedAi.stipendCooldown <= 0) {
+        if (allowsAdaptiveHandicap(gameSettings)) {
+          projectedAi.money += AI_STIPEND_AMOUNT;
+          projectedAi.stipendCooldown = AI_STIPEND_COOLDOWN;
+          addNotification(`🤖 Emergency fund: ${projectedAi.name} received ${fmtMoney(AI_STIPEND_AMOUNT)}`, 'ai', true);
+        } else if ((projectedAi.loans || []).length < MAX_ACTIVE_LOANS) {
+          // V9.1 parity: the same emergency loan (and interest) the human can take — never free money.
+          projectedAi.money += LOAN_AMOUNT;
+          projectedAi.loans = [...(projectedAi.loans || []), { id: `ai_loan_${newDay}_${(projectedAi.loans || []).length}`, amount: LOAN_AMOUNT, accrued: 0 }];
+          projectedAi.stipendCooldown = AI_STIPEND_COOLDOWN;
+          addNotification(`🤖 ${projectedAi.name} took an emergency loan (${fmtMoney(LOAN_AMOUNT)}).`, 'ai', true);
+        }
+      }
+
+      // Catch-up comeback events & leader penalties — V9.1: only with opted-in adaptive handicaps (hidden
+      // rubber-banding otherwise). Recovery must come from decisions, not automatic cash.
+      if (gameState.selectedMode === 'ai' && allowsAdaptiveHandicap(gameSettings)) {
+        const updatedPlayerWorth = computeNetWorth(projectedPlayer);
+        const updatedAiWorth = computeNetWorth(projectedAi);
+        const playerBehind = updatedPlayerWorth < updatedAiWorth * 0.5;
+        const aiBehind = updatedAiWorth < updatedPlayerWorth * 0.5;
+
+        if (playerBehind && drawGameplayRandom('RandomEvents') < COMEBACK_EVENT_CHANCE) {
+          projectedPlayer.money += 300;
+          addNotification('Investor Interest! Backers toss you $300 to fight back.', 'money', true);
+        } else if (aiBehind && drawGameplayRandom('RandomEvents') < COMEBACK_EVENT_CHANCE) {
+          projectedAi.money += 300;
+          addNotification(`🤖 Investor Interest! ${projectedAi.name} received $300 to catch up.`, 'ai', true);
+        }
+
+        if (!playerBehind && !aiBehind) {
+          // Mild correction for runaway leads
+          if (updatedPlayerWorth > updatedAiWorth * 2) {
+            const correction = Math.floor(projectedPlayer.money * 0.1);
+            projectedPlayer.money = Math.max(0, projectedPlayer.money - correction);
+            addNotification(`Market correction trims ${fmtMoney(correction)} from your coffers.`, 'warning', true);
+          } else if (updatedAiWorth > updatedPlayerWorth * 2) {
+            const correction = Math.floor(projectedAi.money * 0.1);
+            projectedAi.money = Math.max(0, projectedAi.money - correction);
+            addNotification(`🤖 Market correction hit the AI for ${fmtMoney(correction)}.`, 'ai', false);
+          }
+        }
+      }
+
+      bookNight = () => {
+        v111BookNight = null; // once
+        dispatchPlayer({
+          type: 'MERGE_STATE',
+          payload: {
+            actionsUsedThisTurn: projectedPlayer.actionsUsedThisTurn,
+            overridesUsedToday: projectedPlayer.overridesUsedToday,
+            overrideFatigue: projectedPlayer.overrideFatigue,
+            lentActionsUsedToday: projectedPlayer.lentActionsUsedToday,
+            receivedActionsUsedToday: projectedPlayer.receivedActionsUsedToday,
+            completedThisSeason: projectedPlayer.completedThisSeason,
+            advancedLoans: projectedPlayer.advancedLoans,
+            creditScore: projectedPlayer.creditScore,
+            loanHistory: projectedPlayer.loanHistory,
+            daysSinceLastBankruptcy: projectedPlayer.daysSinceLastBankruptcy,
+            // V9.9 (SECTION 20AU): the per-turn flags (a bought extra action, the free daily challenge) end with the day in
+            // every mode — Single Player has no rival hand-back to reset them — and a journey day lands in the live state.
+            ...v99PlayerDayPatch
+          }
+        });
+        dispatchPlayer({ type: 'SET_LOANS', payload: projectedPlayer.loans });
+        dispatchPlayer({ type: 'SET_INVENTORY', payload: projectedPlayer.inventory });
+        dispatchPlayer({ type: 'UPDATE_MONEY', payload: projectedPlayer.money - currentPlayer.money });
+
+        setAiPlayer(projectedAi);
+        aiPlayerRef.current = projectedAi;
+      };
+      v111BookNight = bookNight;
+    }
 
     // Bankruptcy tracking and mercy rule
     const updatedPlayerWorth = computeNetWorth(projectedPlayer);
@@ -22124,10 +22306,11 @@ function dispatchGameSettingsChange(
     const aiStreak = aiBroke ? gameState.bankruptcyTracker.ai + 1 : 0;
     dispatchGameState({ type: 'SET_BANKRUPTCY_TRACKER', payload: { player: playerStreak, ai: aiStreak } });
 
+    // V11.3: the rulebook's story of the night has counted the nights below $50 already.
     if (playerStreak === 1) {
-      addNotification('⚠️ Funds critically low. Three days under $50 triggers bankruptcy.', 'warning', true);
+      if (!byRulebook) addNotification('⚠️ Funds critically low. Three days under $50 triggers bankruptcy.', 'warning', true);
     } else if (playerStreak === 2) {
-      addNotification('⚠️ One day until bankruptcy! Improve cash above $50.', 'warning', true);
+      if (!byRulebook) addNotification('⚠️ One day until bankruptcy! Improve cash above $50.', 'warning', true);
     } else if (playerStreak >= BANKRUPTCY_STREAK_DAYS) {
       wpMfEndMatch('player_bankrupt', 'opponent'); // V9.9 (SECTION 20AS)
       // V9.9 (SECTION 20AS): Single Player has no AI to win.
@@ -22137,9 +22320,9 @@ function dispatchGameSettingsChange(
 
     if (gameState.selectedMode === 'ai') {
       if (aiStreak === 1) {
-        addNotification('🤖 AI is broke. Three days under $50 will end the game.', 'ai', true);
+        if (!byRulebook) addNotification('🤖 AI is broke. Three days under $50 will end the game.', 'ai', true);
       } else if (aiStreak === 2) {
-        addNotification('🤖 AI has one day to avoid bankruptcy!', 'ai', true);
+        if (!byRulebook) addNotification('🤖 AI has one day to avoid bankruptcy!', 'ai', true);
       } else if (aiStreak >= BANKRUPTCY_STREAK_DAYS) {
         wpMfEndMatch('rival_bankrupt', 'player'); // V9.9 (SECTION 20AS)
         wpMfAnnounceEnd('rival_bankrupt', 'player'); // V9.9 (SECTION 20AS, W3F1): the end line, with the rival by name
@@ -22274,7 +22457,7 @@ function dispatchGameSettingsChange(
     // Commit projected player state changes
     bookNight();
 
-    if (!gameSettings.showDayTransition) {
+    if (!gameSettings.showDayTransition && !byRulebook) {
       addNotification(`Market trend: ${nextTrend}`, 'market', true);
       addNotification(`Weather: ${newWeather} - ${WEATHER_EFFECTS[newWeather]?.description || ''}`, 'info', true);
     }
@@ -22479,6 +22662,8 @@ function dispatchGameSettingsChange(
     const toKey = toData?.id || (typeof toRegion === 'string' ? toRegion.trim().toUpperCase() : '');
 
     if (fromKey === toKey) return 0;
+    const kernelFareNow = kernelQuotes && (actorState?.id === 'player' || actorState?.id === aiPlayerRef.current?.id) ? kernelQuotes.fare(actorState.id === 'player' ? 0 : 1, fromKey, toKey) : null; // V11.3: the shared rulebook
+    if (kernelFareNow !== null) return kernelFareNow;
 
     let weatherModifier = WEATHER_EFFECTS[gameState.weather]?.travelCostModifier || 1.0;
     let seasonModifier = SEASON_EFFECTS[gameState.season]?.travelCostModifier || 1.0;
@@ -22532,7 +22717,7 @@ function dispatchGameSettingsChange(
     }
     // V9.6 (SECTION 20AL): underdog travel discount (× 1 while inactive).
     return Math.max(0, Math.floor(baseCost * (wp6TravelMultRef.current ? wp6TravelMultRef.current(String(actorState?.id || '')) : 1)));
-  }, [gameSettings.equipmentShopEnabled, gameSettings.sabotageEnabled, gameState.activeEvents, gameState.season, gameState.weather]);
+  }, [kernelQuotes, gameSettings.equipmentShopEnabled, gameSettings.sabotageEnabled, gameState.activeEvents, gameState.season, gameState.weather]);
 
   const sellActorResource = useCallback((actorId: string, resource: string) => {
     const actor = getActorState(actorId);
@@ -23111,6 +23296,11 @@ function dispatchGameSettingsChange(
     // V6.8 Phase D: Teammate Performance Sync 2.0's realized-value tracking snapshots net worth
     // before/after this one action, rather than instrumenting every individual action function —
     // a single chokepoint, computed unconditionally but only ever consumed when Sync 2.0 is on.
+    const byRulebook = actorId === 'player' ? kernelGame.automatic(action.type, action.data || {}) : null; // V11.3: the shared rulebook plays, tells and notes it
+    if (byRulebook) {
+      if (byRulebook.ok) await new Promise(resolve => setTimeout(resolve, Math.max(120, 450 / (gameState.autoplay?.speed || 1))));
+      return byRulebook.ok;
+    }
     const netWorthBeforeAction = calculateNetWorth(actor, gameState.resourcePrices);
     const stateBeforeSnapshot = captureGameStateSnapshot(actor, teamsByIdRef.current?.[actor.teamId]);
 
@@ -30289,7 +30479,8 @@ function dispatchGameSettingsChange(
         label: `Emergency Loan (${fmtMoney(LOAN_AMOUNT)})`,
         icon: '💳',
         // V9.9 (SECTION 20AU): one click used to take the loan (25% a day); it now states the real numbers and asks.
-        action: () => showConfirmation('emergencyLoan', 'Take an emergency loan?', buildEmergencyLoanConfirmMessage(LOAN_AMOUNT, LOAN_INTEREST_RATE), `Borrow ${fmtMoney(LOAN_AMOUNT)}`, () => {
+        // V11.3: in a match on the shared rulebook the rulebook asks the same question and lends the money.
+        action: () => kernelGame.button('emergency_loan', {}) !== null ? undefined : showConfirmation('emergencyLoan', 'Take an emergency loan?', buildEmergencyLoanConfirmMessage(LOAN_AMOUNT, LOAN_INTEREST_RATE), `Borrow ${fmtMoney(LOAN_AMOUNT)}`, () => {
           const newLoan = { id: Math.floor(globalRngRegistry.draw('Replay') * 1e12).toString(), amount: LOAN_AMOUNT, accrued: 0 };
           dispatchPlayer({ type: 'SET_LOANS', payload: [...player.loans, newLoan] });
           dispatchPlayer({ type: 'UPDATE_MONEY', payload: LOAN_AMOUNT });
@@ -30313,6 +30504,7 @@ function dispatchGameSettingsChange(
         label: `Repay Loan (${fmtMoney(owed)})`,
         icon: '🏦',
         action: () => {
+          if (kernelGame.button('repay_emergency_loan', {}, true) !== null) return; // V11.3: the shared rulebook
           if (player.money < owed) return;
           dispatchPlayer({ type: 'SET_LOANS', payload: (player.loans || []).filter((l: any) => l !== repayableLoan) });
           dispatchPlayer({ type: 'UPDATE_MONEY', payload: -owed });
@@ -30343,10 +30535,12 @@ function dispatchGameSettingsChange(
               overridesRemaining > 0 ? 'Pay & Continue' : 'Close',
               () => {
                 if (overridesRemaining <= 0) return;
-                if (player.money >= overrideCost && gameSettings.allowActionOverride) {
-                  dispatchPlayer({ type: 'USE_ACTION_OVERRIDE', payload: overrideCost });
-                  // Action limit override capacity granted without resetting turn usage
-                  addNotification(`💸 Paid ${fmtMoney(overrideCost)} to override action limit`, 'warning');
+                if (kernelGame.on ? kernelGame.play(0, { t: 'extra' }, 'hand').ok : player.money >= overrideCost && gameSettings.allowActionOverride) { // V11.3: the shared rulebook sells the action, tells it and writes it down
+                  if (!kernelGame.on) {
+                    dispatchPlayer({ type: 'USE_ACTION_OVERRIDE', payload: overrideCost });
+                    // Action limit override capacity granted without resetting turn usage
+                    addNotification(`💸 Paid ${fmtMoney(overrideCost)} to override action limit`, 'warning');
+                  }
                   updateUiState({ showMarket: true });
                 } else {
                   addNotification('Not enough money for override', 'error');
@@ -30448,10 +30642,12 @@ function dispatchGameSettingsChange(
               overridesRemaining > 0 ? 'Pay & Continue' : 'Close',
               () => {
                 if (overridesRemaining <= 0) return;
-                if (player.money >= overrideCost && gameSettings.allowActionOverride) {
-                  dispatchPlayer({ type: 'USE_ACTION_OVERRIDE', payload: overrideCost });
-                  // Action limit override capacity granted without resetting turn usage
-                  addNotification(`💸 Paid ${fmtMoney(overrideCost)} to override action limit`, 'warning');
+                if (kernelGame.on ? kernelGame.play(0, { t: 'extra' }, 'hand').ok : player.money >= overrideCost && gameSettings.allowActionOverride) { // V11.3: the shared rulebook sells the action, tells it and writes it down
+                  if (!kernelGame.on) {
+                    dispatchPlayer({ type: 'USE_ACTION_OVERRIDE', payload: overrideCost });
+                    // Action limit override capacity granted without resetting turn usage
+                    addNotification(`💸 Paid ${fmtMoney(overrideCost)} to override action limit`, 'warning');
+                  }
                   updateUiState({ showChallenges: true });
                 } else {
                   addNotification('Not enough money for override', 'error');
@@ -30494,10 +30690,12 @@ function dispatchGameSettingsChange(
                 overridesRemaining > 0 ? 'Pay & Continue' : 'Close',
                 () => {
                     if (overridesRemaining <= 0) return;
-                    if (player.money >= overrideCost && gameSettings.allowActionOverride) {
-                      dispatchPlayer({ type: 'USE_ACTION_OVERRIDE', payload: overrideCost });
-                      // Action limit override capacity granted without resetting turn usage
-                      addNotification(`💸 Paid ${fmtMoney(overrideCost)} to override action limit`, 'warning');
+                    if (kernelGame.on ? kernelGame.play(0, { t: 'extra' }, 'hand').ok : player.money >= overrideCost && gameSettings.allowActionOverride) { // V11.3: the shared rulebook sells the action, tells it and writes it down
+                      if (!kernelGame.on) {
+                        dispatchPlayer({ type: 'USE_ACTION_OVERRIDE', payload: overrideCost });
+                        // Action limit override capacity granted without resetting turn usage
+                        addNotification(`💸 Paid ${fmtMoney(overrideCost)} to override action limit`, 'warning');
+                      }
                       updateUiState({ showTravelModal: true });
                     } else {
                       addNotification('Not enough money for override', 'error');
@@ -35451,7 +35649,8 @@ function dispatchGameSettingsChange(
     wp8LaunchCheckedRef.current = true;
     const record = readFirstRunRecord(firstRunStorage());
     if (record) { setGameSettings(prev => (prev.guidedFirstRunEnabled === false ? prev : { ...prev, guidedFirstRunEnabled: false })); return; }
-    if (shouldStartFirstRun(gameSettings, record) && gameState.gameMode === 'menu') wp8StartFirstRun();
+    // V11.3: a stored match comes first. Somebody who left the guided match, started another one and closed the tab found the tour again, and no way back to the match.
+    if (shouldStartFirstRun(gameSettings, record) && gameState.gameMode === 'menu' && !(gameSettings.matchRecoveryEnabled && describeRecoverySlots(v99BrowserStorage()))) wp8StartFirstRun();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!wp8State || !wp8State.active || gameState.gameMode !== 'game') return;
@@ -35667,7 +35866,8 @@ function dispatchGameSettingsChange(
     v99CleanedEpochRef.current = v95MatchEpochRef.current;
     setUiState(prev => withoutMatchScopedUi(prev));
     setPendingApprovalRequests(prev => (prev.length === 0 ? prev : []));
-    setFailedChallengeData(null);
+    // V11.3: a second chance that was open when the match was saved is offered again: its journal knows it.
+    if (kernelGame.on && kernelGame.journal()) kernelHandsRef.current?.retry(kernelGame.secondChance()); else setFailedChallengeData(null);
     setUsedFreeChallengeThisTurn(false);
     setActiveSpecialAbility(null);
     setWp2PickerChallengeId(null);
@@ -38457,8 +38657,12 @@ function dispatchGameSettingsChange(
               <SettingsSection id="interface.changelog" tab="interfaceAcc" title="What's New" chips={['UX only']}>
                 {/* V10.1 (SECTION 20BA): the current release leads the list (its label derives from VERSION_CONSTANTS); V10.0 and V9.9 follow. */}
                 {/* V11.0 (SECTION 20BL): V11.0 now leads the list; V10.1's entry keeps its own version written out. */}
+                <div className="mb-3 pb-3 border-b border-current border-opacity-10" data-testid="v113-whats-new">
+                  <div className="text-sm font-semibold mb-1">{V113_CHANGELOG[0]} <span className="text-xs font-normal opacity-60">· v{VERSION_CONSTANTS.GAME_VERSION}</span></div>
+                  <div className="text-xs opacity-80">{V113_CHANGELOG.slice(1).map(item => <div key={item}>- {item}</div>)}</div>
+                </div>
                 <div className="mb-3 pb-3 border-b border-current border-opacity-10" data-testid="v112-whats-new">
-                  <div className="text-sm font-semibold mb-1">{V112_CHANGELOG[0]} <span className="text-xs font-normal opacity-60">· v{VERSION_CONSTANTS.GAME_VERSION}</span></div>
+                  <div className="text-sm font-semibold mb-1">{V112_CHANGELOG[0]} <span className="text-xs font-normal opacity-60">· v11.2.0</span></div>
                   <div className="text-xs opacity-80">{V112_CHANGELOG.slice(1).map(item => <div key={item}>- {item}</div>)}</div>
                 </div>
                 <div className="mb-3 pb-3 border-b border-current border-opacity-10" data-testid="v111-whats-new">
@@ -38943,6 +39147,15 @@ function dispatchGameSettingsChange(
                     telemetry keep running, so nothing about the match changes.
                   </div>
                 </div>
+              </SettingsSection>
+
+              <SettingsSection id="interface.atlas" tab="interfaceAcc" title="🗺️ Atlas play screen" chips={['Off by default']} fieldKeys={['atlasPlayScreen']}>
+                <AtlasSettingRow
+                  on={gameSettings.atlasPlayScreen === true}
+                  misfit={gameState.gameMode === 'game' ? atlasMisfit(gameState, gameSettings, wp8State?.active === true) : ''}
+                  onToggle={() => updateGameSetting('atlasPlayScreen', gameSettings.atlasPlayScreen !== true, { settingLabel: 'Atlas play screen', section: 'Interface → Atlas play screen', source: 'direct_player_change' })}
+                  onClassName={`${themeStyles.success} text-white`} offClassName={themeStyles.buttonSecondary}
+                />
               </SettingsSection>
 
               {/* V11.0 (SECTION 20BU): the classic switch, filed with the four V11.0 switches (the classic view draws it here; the layered view draws it in ⭐ Essentials). */}
@@ -39745,8 +39958,8 @@ function dispatchGameSettingsChange(
                   offClassName={themeStyles.buttonSecondary}
                 />
               </SettingsSection>
-              {/* V9.9 (SECTION 20AQ): the new features (off by default), the rival turn pace and the two "classic" presentation switches. W4A (f1-03): first on the Gameplay tab. */}
-              <SettingsSection id="gameplay.v99" tab="gameplay" title="✨ New in V9.9" chips={['Off by default']} fieldKeys={SETTINGS_HUB_SECTION_INDEX.find(s => s.id === 'gameplay.v99')!.fieldKeys}>
+              {/* V9.9 (SECTION 20AQ): the new features (off by default; the autosave on since V11.3), the rival turn pace and the two "classic" presentation switches. W4A (f1-03): first on the Gameplay tab. */}
+              <SettingsSection id="gameplay.v99" tab="gameplay" title="✨ New in V9.9" chips={['Autosave on, the rest off by default']} fieldKeys={SETTINGS_HUB_SECTION_INDEX.find(s => s.id === 'gameplay.v99')!.fieldKeys}>
                 <V99SettingsHubBody
                   settings={gameSettings}
                   onToggle={key => trackedSetGameSettings("direct_player_change", "✨ New in V9.9", prev => ({ ...prev, [key]: prev[key] !== true }))}
@@ -49036,6 +49249,7 @@ function dispatchGameSettingsChange(
     // no longer includes every persistent toast unless classicStickyToasts is on.
     const classicSticky = gameSettings.classicStickyToasts === true;
     let filtered = filterToastLane(notifications).filter(n => settings.typeFilters[n.notificationType || 'system'] !== false); // V11.1: only what the player switched off is hidden
+    if (atlasShown) filtered = filtered.filter(atlasDesk.showsToast); // V11.3: the Atlas tells what a move did itself
     // V10.1 (SECTION 20BE): while a tour step is on screen in the guided first match the welcome / unlock announcements wait in the History (the tour step is the one voice).
     if (v101FirstRunVoices(wp8State, glLearning.basicsStep !== null && glSelection.mode !== 'off').holdToasts) filtered = filtered.filter(n => !v101IsFirstRunAnnouncement(n));
     // V9.9 (SECTION 20AT): restored-from-save and end-screen-quiet notifications are history, not toasts
@@ -51043,7 +51257,8 @@ function dispatchGameSettingsChange(
   // Main Game Screen (keeping existing with minor additions)
   const renderGame = () => {
     const waitingHandoff = Boolean(
-      isCoPilotWaitingShellEnabled(gameSettings)
+      !atlasOn // V11.3: the Atlas says itself who is playing
+      && isCoPilotWaitingShellEnabled(gameSettings)
       && takeoverSession
       && !isCoPilotManuallyStopped(takeoverSession)
       && (
@@ -52047,6 +52262,11 @@ function dispatchGameSettingsChange(
             lastDeltas={takeoverSession?.lastExecutionResult?.verifiedDeltas || null}
           />
         </div>
+        {atlasFits && (
+          <div className="shrink-0 self-start">{/* V11.3: the new play screen; its menu leads back here */}
+            <button type="button" data-testid="atlas-open" onClick={() => updateGameSetting('atlasPlayScreen', true, { settingLabel: 'Atlas play screen', section: 'Interface → Atlas play screen', source: 'direct_player_change' })} className={`${themeStyles.buttonSecondary} px-3 py-2 rounded text-sm font-semibold`}>🗺️ Try the Atlas</button>
+          </div>
+        )}
         {v110Find.on && (
           <div className="shrink-0 self-start">{/* V11.0 (SECTION 20BM): Find Anything's button (Ctrl/⌘+K) */}
             <V110FindButton onOpen={v110Find.open} className={`${themeStyles.buttonSecondary} px-3 py-2 rounded-lg text-sm font-semibold`} />
@@ -52786,7 +53006,7 @@ function dispatchGameSettingsChange(
     };
 
     return (
-      <div className={`min-h-screen ${themeStyles.background} ${themeStyles.text} p-4`} style={v115Dock.rootStyle /* V11.0 (SECTION 20BR): beside the open side panel (undefined: no style, as before) */}>
+      <div className={atlasOn ? themeStyles.text : `min-h-screen ${themeStyles.background} ${themeStyles.text} p-4`} style={v115Dock.rootStyle /* V11.0 (SECTION 20BR): beside the open side panel (undefined: no style, as before) */}>
         {/* Notification Bar */}
         {renderNotificationBar()}
         {/* V9.6 (SECTION 20AJ): money pop-ups, turn wipe, roll card and sound triggers. */}
@@ -52797,7 +53017,7 @@ function dispatchGameSettingsChange(
           actorName={String(aiPlayer?.name || 'Rival')}
           eventKey={(gameState.activeEvents || []).map((e: { region?: string }) => String(e.region || '')).filter(Boolean).sort().join(',')}
           region={String(player.currentRegion || '')}
-          visualMode={wp4Mode}
+          visualMode={atlasOn ? 'classic' : wp4Mode /* V11.3: the Atlas shows its own results; the sounds stay */}
           motion={wp4Motion}
           soundEnabled={gameSettings.soundEnabled !== false}
           soundVolume={sanitizeSoundVolume(gameSettings.soundVolume)}
@@ -52805,6 +53025,8 @@ function dispatchGameSettingsChange(
         />
         {V96_RENDER_STATS.enabled && <RenderDiagnosticsPanel tick={V96_RENDER_STATS.byName.AustraliaGame?.renders || 0} onReset={wp7Kit.fn('renderReset', resetRenderStats)} />}
         
+        {/* V11.3: on the Atlas none of the old play page is drawn, only the windows further down. */}
+        {!atlasOn && (<>
         {/* Turn Indicator / Transit banner — in PLAY the unified Match Header carries both (no duplicate floating pill). */}
         {/* V9.9 (SECTION 20AU): in PLAY the pill is docked in the turn row; the classic layout floats it under the V9.8 rule. */}
         {v99TurnPill === 'floating' && renderTurnIndicator()}
@@ -55003,6 +55225,7 @@ function dispatchGameSettingsChange(
           </div>
         </div>
         
+        </>)}
         </>)}
 
         {/* Modals — rendered on every layer so deep links from INTELLIGENCE / LAB open in place. */}
@@ -63609,7 +63832,7 @@ function dispatchGameSettingsChange(
         selectedMode: gameState.selectedMode,
         // "Ready" means THIS match: the ref is null for a match started with recording off and holds the finalised file
         // otherwise. A replay of an earlier match that is still loaded is offered separately, under its own name.
-        hasReplay: Boolean(replayRecordingRef.current),
+        hasReplay: Boolean(replayRecordingRef.current) || atlasFits, // V11.3: a match on the shared rulebook always keeps its journal; the Atlas plays it back
         earlierReplay: Boolean(loadedReplayFile),
         recordingEnabled: gameSettings.aiReplayRecordingEnabled === true,
         // Decided by the match, not by the campaign slot: only the match the campaign launched is a chapter.
@@ -63617,17 +63840,9 @@ function dispatchGameSettingsChange(
         scenario: false,
         journalEnabled: gameSettings.matchJournalEnabled === true // V9.9 (SECTION 20AS, W4A — f2-03): Rematch and "Record my next match" come with the Match Journal
       });
-      const wpMfRematch = () => {
-        const mode = gameState.selectedMode as GameModeSelection;
-        const difficulty = (Object.prototype.hasOwnProperty.call(AI_DIFFICULTY_PROFILES, String(gameState.aiDifficulty)) ? gameState.aiDifficulty : 'medium') as keyof typeof AI_DIFFICULTY_PROFILES;
-        // Reset now, start the match once the reset has rendered (the layout effect on wpMfPendingRematch).
-        handleRestartGame();
-        dispatchGameState({ type: 'SET_GAME_MODE', payload: 'menu' });
-        setWpMfPendingRematch({ mode, difficulty });
-      };
       const wpMfRecordNext = () => trackedSetGameSettings('direct_player_change', 'AI Difficulty', prev => ({ ...prev, aiReplayRecordingEnabled: true }));
       const wpMfActionsNode = (layout: 'bar' | 'stack') => (
-        <V99EndScreenActions actions={wpMfActions} layout={layout} onRematch={wpMfRematch} onWatchReplay={() => { if (replayRecordingRef.current) openReplayStudio(replayRecordingRef.current, 'watch'); }} onRecordNext={wpMfRecordNext} onOpenEarlierReplay={() => openReplayStudio(loadedReplayFile, 'watch')} />
+        <V99EndScreenActions actions={wpMfActions} layout={layout} onRematch={startRematch} onBackToMap={atlasOn ? () => showOnAtlas(null) : undefined} onWatchReplay={() => { if (atlasFits) showOnAtlas(1); else if (replayRecordingRef.current) openReplayStudio(replayRecordingRef.current, 'watch'); }} onRecordNext={wpMfRecordNext} onOpenEarlierReplay={() => openReplayStudio(loadedReplayFile, 'watch')} />
       );
 	    
       // V9.9 (SECTION 20AT): handleReturnToMenu is now a component-level callback (declared after handleRestartGame); it
@@ -63893,6 +64108,40 @@ function dispatchGameSettingsChange(
   }, [gameState.turnCounter, gameState.currentActorId, takeoverSession?.status]);
 
   // =========================================
+  // THE ATLAS (V11.3)
+  // =========================================
+
+  /** Another match with the same mode and difficulty. */
+  const startRematch = () => {
+    const mode = gameState.selectedMode as GameModeSelection;
+    const difficulty = (Object.prototype.hasOwnProperty.call(AI_DIFFICULTY_PROFILES, String(gameState.aiDifficulty)) ? gameState.aiDifficulty : 'medium') as keyof typeof AI_DIFFICULTY_PROFILES;
+    // Reset now, start the match once the reset has rendered (the layout effect on wpMfPendingRematch).
+    handleRestartGame();
+    dispatchGameState({ type: 'SET_GAME_MODE', payload: 'menu' });
+    setWpMfPendingRematch({ mode, difficulty });
+  };
+  atlasHandsRef.current = {
+    endDay: () => { if (gameState.day < gameSettings.totalDays) handleEndTurn(); },
+    skip: () => v99RivalSleeperRef.current?.wake(),
+    takeOver: handleTakeControl,
+    newMatch: startRematch,
+    results: () => setAtlasEndView({ round: v95MatchEpochRef.current, map: false }),
+    leave: handleReturnToMenu,
+    menu: () => atlasMenuEntries({
+      over: gameState.gameMode === 'end', settings: gameSettings, open: patch => updateUiState(patch), find: v110Find.on ? v110Find.open : null,
+      oldPage: () => updateGameSetting('atlasPlayScreen', false, { settingLabel: 'Atlas play screen', section: 'Interface → Atlas play screen', source: 'direct_player_change' }),
+      results: () => setAtlasEndView({ round: v95MatchEpochRef.current, map: false }), leave: v99OpenLeaveMatch, toMenu: handleReturnToMenu
+    })
+  };
+  const drawAtlas = () => (
+    <AtlasPlay
+      desk={atlasDesk} game={kernelGame} match={gameState} you={player} foe={aiPlayer} settings={gameSettings} round={v95MatchEpochRef.current} ended={gameState.gameMode === 'end'}
+      turn={playerControlState.copilotHoldsControl ? 'copilot' : isHumanPlayerTurn(gameState, player) ? 'you' : 'rival'}
+      calm={resolveFeelMotion(gameSettings, wp4OsReduced) === 'reduced'} textSize={v101TextScale} hands={atlasHands}
+    />
+  );
+
+  // =========================================
   // MAIN RENDER
   // =========================================
 
@@ -63937,8 +64186,9 @@ function dispatchGameSettingsChange(
       {/* V9.9 (SECTION 20AT): the settings hub outside a match (a match mounts it inside renderGame). */}
       {gameState.gameMode === "menu" && renderSettingsModal()}
       {gameState.gameMode === "menu" && renderDependencyAutoFixModal()}
+      {atlasShown && drawAtlas()}
       {gameState.gameMode === "game" && renderGame()}
-      {gameState.gameMode === "end" && renderGameOver()}
+      {gameState.gameMode === "end" && !atlasShown && renderGameOver()}
       {/* V9.9 (SECTION 20AS): the Replay Studio was only mounted inside a match, so "Watch Replay" on the end screen showed nothing and the studio then opened over the next match. */}
       {replayStudioDrawnAtTopLevel(gameState.gameMode) && renderReplayDashboard() /* W3S: … and on the main menu, where "Open Replay Studio" (Save / Load) opened nothing */}
       {renderSaveLoadModal()}
@@ -64273,7 +64523,7 @@ function dispatchGameSettingsChange(
       {(() => {
         const { isStartScreenActive, shouldShowFloatingControls, isDockedSafeArea } = evaluateStartScreenFloatingControlsVisibility(gameState, uiState, gameSettings);
 
-        if (!shouldShowFloatingControls) return null;
+        if (!shouldShowFloatingControls || atlasShown) return null; // V11.3: nothing floats over the Atlas; its menu leads to these
 
         const currentPhase = resolveCurrentGamePhase(gameState, uiState, surfaceState);
         const activePreset = gameSettings.presetSettings?.activePreset || 'Current/Custom';

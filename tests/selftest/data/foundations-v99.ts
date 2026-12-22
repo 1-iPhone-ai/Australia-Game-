@@ -135,14 +135,14 @@ export function runV99FoundationsSelfTests(): V9SelfTestResult[] {
   });
 
   // ---- Settings ---------------------------------------------------------------------------------------------------------
-  check('v99fx_11_settings_defaults', 'The three features and the two classic switches default OFF; the rival turn pace defaults to normal', () => {
+  check('v99fx_11_settings_defaults', 'The features and the two classic switches default OFF, the autosave ON (since V11.3); the rival turn pace defaults to normal', () => {
     const fresh = createDefaultGameSettings() as unknown as Record<string, unknown>;
-    const wrong = [...booleanKeys.filter(k => defaults[k] !== false || fresh[k] !== false), ...(defaults.rivalTurnPace === 'normal' && fresh.rivalTurnPace === 'normal' && DEFAULT_RIVAL_TURN_PACE === 'normal' ? [] : ['rivalTurnPace'])];
+    const wrong = [...booleanKeys.filter(k => defaults[k] !== (k === 'matchRecoveryEnabled') || fresh[k] !== (k === 'matchRecoveryEnabled')), ...(defaults.rivalTurnPace === 'normal' && fresh.rivalTurnPace === 'normal' && DEFAULT_RIVAL_TURN_PACE === 'normal' ? [] : ['rivalTurnPace'])];
     return (wrong.length === 0 && V99_SETTING_KEYS.length === 7 && booleanKeys.length === 6) || `wrong default: ${wrong.join(', ')}`; // W4A: + warnBeforeUnloadEnabled
   });
   check('v99fx_12_settings_registry', 'Each of the six settings has a registry entry whose type, default, validator and wording match', () => {
     const rows = [...V99_FEATURE_TOGGLE_ROWS, ...V99_CLASSIC_TOGGLE_ROWS];
-    const badBool = rows.filter(row => { const e = registryEntry(row.key); return !e || e.valueType !== 'boolean' || e.defaultValue !== false || e.label !== row.label || e.description !== row.description || !e.validate || !e.validate(true) || !e.validate(false) || e.validate('yes') || e.validate(1) || e.affectsFairness !== false; }).map(r => r.key);
+    const badBool = rows.filter(row => { const e = registryEntry(row.key); return !e || e.valueType !== 'boolean' || e.defaultValue !== (row.key === 'matchRecoveryEnabled' /* V11.3 */) || e.label !== row.label || e.description !== row.description || !e.validate || !e.validate(true) || !e.validate(false) || e.validate('yes') || e.validate(1) || e.affectsFairness !== false; }).map(r => r.key);
     const pace = registryEntry('rivalTurnPace');
     const paceOk = Boolean(pace && pace.valueType === 'string' && pace.defaultValue === 'normal' && json(pace.allowedValues) === json(RIVAL_TURN_PACES) && pace.label === RIVAL_TURN_PACE_LABEL && pace.description === RIVAL_TURN_PACE_DESCRIPTION
       && pace.validate && RIVAL_TURN_PACES.every(p => pace.validate ? pace.validate(p) : false) && !pace.validate('turbo') && !pace.validate(5) && pace.affectsFairness === false);
@@ -160,7 +160,7 @@ export function runV99FoundationsSelfTests(): V9SelfTestResult[] {
     const keywords = String(s.keywords || '');
     const missingWords = ['autosave', 'resume', 'recovery', 'journal', 'history', 'records', 'daily seed', 'digest', 'recap', 'speed', 'fast', 'skip rival', 'toasts', 'notifications', 'layout'].filter(w => !keywords.includes(w));
     const elsewhere = V99_SETTING_KEYS.filter(k => SETTINGS_HUB_SECTION_INDEX.some(x => x.id !== V99_SETTINGS_HUB_SECTION_ID && (x.fieldKeys as readonly string[]).includes(k)));
-    return (s.tab === 'gameplay' && s.title === V99_SETTINGS_HUB_SECTION_TITLE && json(s.chips) === json(['Off by default']) && json(s.fieldKeys) === json(V99_SETTING_KEYS) && missingWords.length === 0 && elsewhere.length === 0)
+    return (s.tab === 'gameplay' && s.title === V99_SETTINGS_HUB_SECTION_TITLE && json(s.chips) === json(['Autosave on, the rest off by default']) && json(s.fieldKeys) === json(V99_SETTING_KEYS) && missingWords.length === 0 && elsewhere.length === 0)
       || json({ tab: s.tab, title: s.title, fieldKeys: s.fieldKeys, missingWords, elsewhere });
   });
   check('v99fx_15_settings_sanitiser', "The sanitiser keeps good values and rejects bad ones ('yes', 5, 'turbo') back to the defaults", () => {
