@@ -1,0 +1,15 @@
+{
+ "default": 0.005,
+ "desktop-1360": 0.005,
+ "tablet-820": 0.004,
+ "tablet-820-x-final-tas-adviser": 0.014,
+ "phone-390": 0.024,
+ "phone-390-8-action-result": 0.52,
+ "phone-430": 0.018,
+ "phone-430-x-final-tas-adviser": 0.032,
+ "phone-320": 0.22,
+ "landscape-844": 0.004,
+ "landscape-667": 0.004,
+ "desktop-1000": 0.004,
+ "desktop-1920": 0.004
+}
