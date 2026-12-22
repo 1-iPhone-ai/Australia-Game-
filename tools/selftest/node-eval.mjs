@@ -5,6 +5,7 @@ import { build } from 'esbuild';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { currentGameFile } from '../current-file.mjs';
 import { pathToFileURL } from 'node:url';
 
 const args = process.argv.slice(2);
@@ -13,7 +14,7 @@ const script = args.find((a, i) => !a.startsWith('--') && (fileIdx < 0 || i !== 
 if (!script) { console.error('usage: node tools/selftest/node-eval.mjs <script.mjs> [--file game.tsx]'); process.exit(2); }
 const fi = args.indexOf('--file');
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
-const gameFile = path.resolve(fi >= 0 ? args[fi + 1] : path.join(root, '(V9.9) australia-game-with-ai.tsx'));
+const gameFile = path.resolve(fi >= 0 ? args[fi + 1] : currentGameFile());
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'aussie-eval-'));
 const bundle = path.join(tmp, 'game.mjs');
 await build({

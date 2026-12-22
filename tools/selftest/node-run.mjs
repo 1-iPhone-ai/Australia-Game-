@@ -5,12 +5,13 @@ import { build } from 'esbuild';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { currentGameFile } from '../current-file.mjs';
 import { pathToFileURL } from 'node:url';
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf(`--${name}`); return i >= 0 && args[i + 1] ? args[i + 1] : dflt; };
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
-const gameFile = path.resolve(opt('file', path.join(root, '(V9.9) australia-game-with-ai.tsx')));
+const gameFile = path.resolve(opt('file', currentGameFile()));
 const wanted = opt('suites', 'all');
 const outFile = opt('out', '');
 const withExtras = args.includes('--extras');
