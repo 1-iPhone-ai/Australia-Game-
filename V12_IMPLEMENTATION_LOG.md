@@ -184,7 +184,13 @@ Newest milestone last. Each entry says what changed, where, and how it was check
 
 **The forecast knows the rules it is used for.** One set of fitted numbers for each of the three rule sets. How well somebody plays is judged by the quality of the moves (`src/mind/judge.ts`: what a move was worth beside the best one at hand), no longer by the points or the money made so far. On a contested map the days after today are this morning's plan, but the map is counted as it stands tonight, so a gift never makes the chance look worse. For today the player's road is the adviser's own, and the rival's is averaged over four ways to travel.
 
-**On the screen.** The setup offers both rule sets side by side. The region tab shows both sides' influence as two bars, what the region pays and its business; the map marks the star region; the morning card tells what the map paid and which decision is coming; the Plan tab lists the weather and the events ahead; the decision of the day stands in the Adviser tab with the win chance after each answer. "Ask" explains all of it (six new kinds of question), and the Co-Pilot plays the adviser's moves in these matches.
+**In matches for points by the older rules whole days are compared** (`src/mind/pace.ts`). The adviser's day is played on averages from every morning, the player's own moves are carried out on averages beside it, and the ratio says how well somebody plays. Single moves cannot say that there: a player who sees one step takes a good move nearly every time and still makes only half of the adviser's points.
+
+**Backing became cheaper after the first evaluation.** With the numbers first chosen (backing $500 to $1,250) the best move was something else than a challenge or a trip in 19.8% ±2.0 of positions on fresh seeds; the plan asks for 20%. The threshold stayed and the rule changed: $400, $550, $750 and $1,000 a season, and the Businessman, who backs for free and so gains nothing from it, earns 60% instead of 50% more. Everything was then measured again on tuning seeds and evaluated on seeds that had not been used.
+
+**Previews count whole actions.** The Scientist's "Efficiency Expert" makes three of ten actions free. Previews counted such an action as 0.7 of one, so that one of them said "This needs 1 actions; 0.2999999999999998 left today". They now count it as used, like the player has to.
+
+**On the screen.** The setup offers both rule sets side by side. The region tab shows both sides' influence as two bars, what the region pays and its business; the map marks the star region; the morning card tells what the map paid and which decision is coming, with the weather in one line and repeated failures at a site in one line; the Plan tab lists the weather and the events ahead; the decision of the day stands in the Adviser tab with the win chance after each answer. "Ask" explains all of it (six new kinds of question), and the Co-Pilot plays the adviser's moves in these matches.
 
 **What was tried and dropped**
 
@@ -193,6 +199,8 @@ Newest milestone last. Each entry says what changed, where, and how it was check
 - A plan of its own for every answer to a decision: it did not choose better answers than this morning's plan with the change added (+4.46 against +4.51 per decision, in thousands, ±0.27) and was far more nervous.
 - Deciding which plan is best by the worst case over several recorded plans: worse than one average plan.
 - Counting where one stands when the season turns: no gain.
+- Comparing whole days with the adviser's day in matches for money: 0.089 against 0.086 for comparing single moves. It is used in matches for points by the older rules, where it helps.
+- Higher incomes (+10%) or better businesses (x1.8) instead of cheaper backing: the first hardly changed what the best move is, the second made the Businessman win 59%.
 
 **Repairs found on the way**
 

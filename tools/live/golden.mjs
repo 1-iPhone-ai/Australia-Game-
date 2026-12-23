@@ -1,10 +1,13 @@
-// Golden matches: whole matches played through the real component, with a fingerprint of every day. There are two sets:
-//   older     the rules before the shared rulebook (stamp 1110 and lower), as a match from an older save plays them: tests/golden/golden.json, recorded from V11.1
-//   rulebook  the same matches with the rules a new match gets now; the journal is replayed too, and must have the live cash every day: tests/golden/rulebook.json
-//   node tools/live/golden.mjs                                play both sets and compare with the stored fingerprints
+// Golden matches: whole matches played through the real component, with a fingerprint of every day. There is one set for every set of rules:
+//   older      the rules before the shared rulebook (stamp 1110 and lower), as a match from an older save plays them: tests/golden/golden.json, recorded from V11.1
+//   rulebook   the same matches by the shared rulebook as V11.3 and V11.4 started them (stamp 1130): tests/golden/rulebook.json
+//   balanced   matches as they start now (stamp 1150: balanced characters, three days of weather and events known): tests/golden/balanced.json
+//   contested  matches on the contested map (stamp 1200): tests/golden/contested.json
+// From the shared rulebook on the journal of every match is replayed, too, and must have the live cash every day.
+//   node tools/live/golden.mjs                                play all sets and compare with the stored fingerprints
 //   node tools/live/golden.mjs --set rulebook --record        play one set and store it
 //   node tools/live/golden.mjs --against "<other game .tsx>"  play both files now and name every state key and day that differs
-// Options: --set older|rulebook  --only name,name  --jobs 4  --file "<game .tsx>"  --verbose
+// Options: --set older|rulebook|balanced|contested  --only name,name  --jobs 4  --file "<game .tsx>"  --verbose
 // A day's fingerprint has a readable core (cash, places, levels, weather, prices, dice drawn) and one hash per top-level state key,
 // so a difference can be traced to the system that caused it. Clock times are left out, and the rules stamp is reported apart; nothing else is left out. The matches run on the
 // harness's virtual clock (clock.mjs), so a busy computer cannot change the order in which the actors' pauses end.
@@ -21,11 +24,16 @@ const opt = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 && args[
 /** The newest stamp of the rules before the shared rulebook. */
 const OLDER = 1110;
 const SETS = {
-  older: { store: path.join(ROOT, 'tests', 'golden', 'golden.json'), rules: OLDER, has: () => true },
-  rulebook: { store: path.join(ROOT, 'tests', 'golden', 'rulebook.json'), rules: 0, has: spec => !/^team/.test(spec.mode ?? '') && !spec.settings?.classicRulesV100 }, // one-player matches only
+  older: { store: path.join(ROOT, 'tests', 'golden', 'golden.json'), rules: OLDER, has: spec => !spec.set },
+  rulebook: { store: path.join(ROOT, 'tests', 'golden', 'rulebook.json'), rules: 1130, has: spec => !spec.set && !/^team/.test(spec.mode ?? '') && !spec.settings?.classicRulesV100 }, // one-player matches only
+  balanced: { store: path.join(ROOT, 'tests', 'golden', 'balanced.json'), rules: 1150, has: spec => spec.set === 'balanced' },
+  contested: { store: path.join(ROOT, 'tests', 'golden', 'contested.json'), rules: 1200, has: spec => spec.set === 'contested' },
 };
 
-/** The matches. `play` is the human's policy: "idle" ends every day at once; "mixed" uses many of the player's own actions. */
+/**
+ * The matches. `play` is the human's policy: "idle" ends every day at once; "mixed" uses many of the player's own actions; "map" follows
+ * the adviser and now and then does something else the rulebook allows. `who` = the character, where it is not the first one.
+ */
 export const MATCHES = {
   explorer: { experience: 'explorer', seed: 4242, play: 'mixed' },
   nation: { experience: 'nation', seed: 4242, play: 'mixed' },
@@ -41,24 +49,36 @@ export const MATCHES = {
   commodity: { scenario: 'v93_commodity_boom', experience: 'nation', play: 'mixed' },
   export: { scenario: 'v93_export_economy', experience: 'nation', play: 'mixed' },
   classic: { experience: 'explorer', seed: 908, settings: { classicRulesV100: true }, play: 'mixed' },
+  tourist: { set: 'balanced', who: 0, experience: 'explorer', seed: 921, play: 'mixed' },
+  businessman: { set: 'balanced', who: 1, experience: 'full', difficulty: 'hard', seed: 922, play: 'mixed' },
+  traveller: { set: 'balanced', who: 2, experience: 'nation', difficulty: 'easy', seed: 923, settings: { winCondition: 'regions' }, play: 'mixed' },
+  scientist: { set: 'balanced', who: 3, experience: 'explorer', difficulty: 'expert', seed: 924, settings: { winCondition: 'challenges' }, play: 'map' },
+  mapTourist: { set: 'contested', who: 0, experience: 'explorer', seed: 931, settings: { contestedRules: true, winCondition: 'challenges' }, play: 'map' },
+  mapBusinessman: { set: 'contested', who: 1, experience: 'full', difficulty: 'hard', seed: 932, settings: { contestedRules: true }, play: 'map' },
+  mapTraveller: { set: 'contested', who: 2, experience: 'nation', difficulty: 'easy', seed: 933, settings: { contestedRules: true, winCondition: 'regions' }, play: 'map' },
+  mapScientist: { set: 'contested', who: 3, experience: 'explorer', difficulty: 'expert', seed: 934, settings: { contestedRules: true, winCondition: 'netWorth' }, play: 'map' },
 };
 
 const CLOCK = /^(timestamp|timestampMs|createdAt|updatedAt|at|lastUpdated|lastUpdatedAt|startedAt|endedAt|capturedAt|generatedAt|completedAt|recordedAt|exportedAt|savedAt|createdAtMs|updatedAtMs|expiresAt|matchStartedAt|time|lastSavedAt|computeMs|lastMs|ms|matchId)$/; // the last five: save clock, three stopwatch readings, and a random label for the memory file
 export const hash = v => crypto.createHash('sha1').update(JSON.stringify(v, (k, x) => (CLOCK.test(k) ? undefined : typeof x === 'function' ? undefined : x)) ?? 'undefined').digest('hex').slice(0, 10);
 
+/** State keys that came with later rules. An older match does not have them, so they only count where they hold something. */
+const LATER = new Set(['journal', 'matchTerms', 'matchBoard']);
+
 export function fingerprint(t, s = t.L()) {
   const gs = s.gameState, who = a => (a ? [a.money, a.currentRegion, a.level, a.xp, (a.inventory || []).length, hash(a.inventory)] : null);
   const keys = {};
   const inside = (name, set) => Object.entries(set || {}).map(([id, v]) => [`${name}.${id}`, v]);
-  for (const [name, obj] of [['match', gs], ['you', s.player], ['rival', s.aiPlayer], ...inside('team', s.teamsById), ...inside('other', s.additionalActors)]) for (const k of Object.keys(obj || {}).sort()) if (!CLOCK.test(k) && k !== 'rulesVersion' && (k !== 'journal' || obj[k])) keys[`${name}.${k}`] = hash(obj[k]); // only matches on the shared rulebook have a journal
+  for (const [name, obj] of [['match', gs], ['you', s.player], ['rival', s.aiPlayer], ...inside('team', s.teamsById), ...inside('other', s.additionalActors)]) for (const k of Object.keys(obj || {}).sort()) if (!CLOCK.test(k) && k !== 'rulesVersion' && (!LATER.has(k) || obj[k])) keys[`${name}.${k}`] = hash(obj[k]); // only matches on the shared rulebook have a journal
   return { day: gs.day, core: { you: who(s.player), rival: who(s.aiPlayer), weather: gs.weather, season: gs.season, prices: hash(gs.resourcePrices), events: hash((gs.activeEvents || []).map(e => e.id ?? e.name)), draws: t.draws() }, keys };
 }
 
 /** A human who tries many things. Its choices come from its own small generator, never from the game's dice. */
 export async function playDay(t, spec) {
-  if (spec.play !== 'mixed') return;
   const { L } = t, day = L().gameState.day;
   let v = (spec.seed || 1) * 7919 + day * 104729; const rnd = () => { v = (v + 0x6D2B79F5) | 0; let x = Math.imul(v ^ (v >>> 15), 1 | v); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+  if (spec.play === 'map') return playOnTheMap(t, rnd);
+  if (spec.play !== 'mixed') return;
   const near = ['QLD', 'NSW', 'VIC', 'SA', 'NT', 'WA', 'TAS', 'ACT'];
   const odds = c => Number(L().calculateSuccessChance(c)) || 0, edge = c => odds(c) * (Number(c.rewardMultiplier ?? c.reward ?? 1.5)) - (1 - odds(c)), free = (p, r) => t.challenges(r).filter(c => !(p.completedThisSeason || []).includes(c.name) && !(p.challengesCompleted || []).includes(c.name));
   for (let step = 0; step < 7 && !t.over() && t.myTurn(); step++) {
@@ -72,6 +92,19 @@ export async function playDay(t, spec) {
     else if (roll < 0.93) { const r = t.g.CRAFTING_RECIPES.find(x => L().canCraftRecipe?.(x, bag)); if (r) await t.act(l => l.craftItem(r.id)); }
     else if (roll < 0.965 && p.money > 2500) await t.act(l => l.buyInvestment(p.currentRegion));
     else await t.act(l => l.activateSpecialAbility());
+  }
+}
+
+/** The adviser's moves, and in between a decision, a backing, a business, a trip, a purchase or another thing the rulebook allows just then. */
+async function playOnTheMap(t, rnd) {
+  const { L, g } = t;
+  for (let step = 0; step < 14 && !t.over() && t.myTurn(); step++) {
+    const s = L().kernelGame.look(), here = s.sides[0].region, to = Math.floor(rnd() * 8), good = Math.floor(rnd() * s.rules.tables.priced.length), roll = rnd(), day = s.day;
+    const other = [{ t: 'decide', option: Math.floor(rnd() * 3) }, { t: 'back', region: here }, { t: 'invest', region: here }, { t: 'travel', to }, { t: 'buy', good, units: 1 }, { t: 'extra' }, { t: 'stake', region: here, amount: 300 }, { t: 'work' }].filter(move => g.kernelRefusal(s, 0, move) === null);
+    const move = roll < 0.3 && other.length && s.sides[0].cash > 900 ? other[Math.floor(rnd() * other.length)] : L().kernelGame.advice();
+    if (move === null) return;
+    await t.act(l => { l.kernelGame.press(move, true); });
+    if (L().gameState.day !== day) return;
   }
 }
 
@@ -90,12 +123,13 @@ function replayFault(t, cash) {
 
 async function worker(name, file, out, rules) {
   const { boot } = await import('./boot.mjs');
-  if (rules) globalThis.__newestRules = rules; // new matches begin as they did before the shared rulebook
+  if (rules) globalThis.__newestRules = rules; // new matches begin by the rules of this set, whatever is the newest by now
   const spec = MATCHES[name], started = Date.now(), t = await boot({ file, clock: process.env.LIVE_CLOCK || 'virtual' }), days = [], watching = spec.mode === 'team_ai_vs_ai';
   if (watching) { // nobody to press a button: each day is read on the first screen that shows it
     const next = globalThis.__onLive;
     globalThis.__onLive = l => { next(l); const day = l.gameState.day; if (l.gameState.gameMode === 'game' && day > (days.at(-1)?.day || 0) && day <= spec.days) days.push(fingerprint(t, l)); };
   }
+  if (spec.who) await t.act(l => l.updateUiState({ selectedCharacter: spec.who }));
   await t.start({ mode: spec.mode, difficulty: spec.difficulty, seed: spec.seed, experience: spec.experience, settings: spec.settings, scenario: spec.scenario });
   const cash = {}, note = () => { const l = t.L(); cash[l.gameState.day] = [l.player?.money, l.aiPlayer?.money]; };
   if (watching) {
@@ -104,7 +138,7 @@ async function worker(name, file, out, rules) {
     days.push(fingerprint(t)); note();
     while (!t.over() && t.L().gameState.day < (spec.days || 99)) { await playDay(t, spec); if (!await t.endDay(60000)) throw new Error(`stuck on day ${t.L().gameState.day}`); days.push(fingerprint(t)); if (!t.over()) note(); }
   }
-  const fault = !rules && t.g.isKernelMatch?.(t.L().gameState) ? replayFault(t, cash) : '';
+  const fault = t.g.isKernelMatch?.(t.L().gameState) ? replayFault(t, cash) : '';
   if (fault) t.errors.push(`the replay does not agree: ${fault}`);
   fs.writeFileSync(out, JSON.stringify({ name, ms: Math.round(process.uptime() * 1000), errors: t.errors, end: t.L().gameState.gameMode, rules: t.L().gameState.rulesVersion ?? null, messages: hash(t.messages.map(m => m.text)), days }));
   process.exit(0);
@@ -143,7 +177,7 @@ if (args[0] === '--worker') await worker(args[1], args[2], args[3], Number(args[
 else if (process.argv[1] && path.resolve(process.argv[1]) === self) {
   const file = path.resolve(opt('file', currentGameFile())), jobs = Number(opt('jobs', Math.min(4, os.cpus().length))), against = opt('against', ''), chosen = opt('set', '');
   if (chosen && !SETS[chosen]) { console.log(`no set called ${chosen}: ${Object.keys(SETS).join(', ')}`); process.exit(2); }
-  if (args.includes('--record') && !chosen) { console.log('say which set is recorded: --set older or --set rulebook'); process.exit(2); }
+  if (args.includes('--record') && !chosen) { console.log(`say which set is recorded: ${Object.keys(SETS).map(name => `--set ${name}`).join(', ')}`); process.exit(2); }
   let failed = 0;
   for (const set of chosen ? [chosen] : Object.keys(SETS)) failed += await check(set, file, jobs, against);
   process.exit(failed ? 1 : 0);
@@ -179,6 +213,6 @@ async function check(set, file, jobs, against) {
     wrong++; const day = got.days.findIndex((d, i) => JSON.stringify(d) !== JSON.stringify(want.days[i]));
     console.log(`${set} ${n}: differs${day >= 0 ? ` from day ${got.days[day][0]}` : ''}; keys: ${[...new Set([...Object.keys(want.keys), ...Object.keys(got.keys)])].filter(k => want.keys[k] !== got.keys[k]).slice(0, 25).join(', ') || 'none'}${want.messages !== got.messages ? '; messages' : ''}`);
   }
-  console.log(`${set}: ${path.basename(file)} against the stored fingerprints of ${stored.file}: ${names.length - wrong} of ${names.length} matches identical${stamps.size ? ` apart from the rules stamp (${[...stamps].join(', ')})` : ''}${set === 'rulebook' && !bad ? ', every replay has the live cash each day' : ''}, ${seconds()}`);
+  console.log(`${set}: ${path.basename(file)} against the stored fingerprints of ${stored.file}: ${names.length - wrong} of ${names.length} matches identical${stamps.size ? ` apart from the rules stamp (${[...stamps].join(', ')})` : ''}${set !== 'older' && !bad ? ', every replay has the live cash each day' : ''}, ${seconds()}`);
   return wrong + bad;
 }

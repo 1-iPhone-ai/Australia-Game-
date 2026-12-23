@@ -396,7 +396,7 @@ function askBrief(c: AskTable, moves: readonly KernelMove[]): string {
 
 /** The day of the other side and the night, on average: for a plan that goes on tomorrow. */
 function askSleep(x: KernelState): void {
-  const spread: KernelSpread = { v: [0, 0] }, style = x.rules.goal === 'regions' && !x.rules.contest ? MIND_GRABBER : MIND_STEADY;
+  const spread: KernelSpread = { v: [0, 0], strict: true }, style = x.rules.goal === 'regions' && !x.rules.contest ? MIND_GRABBER : MIND_STEADY;
   if (x.rules.duel) for (let n = 0; n < 60; n++) { const move = mindForage(x, 1, style); if (move === null) break; kernelExpect(x, 1, move, spread); }
   kernelExpectNight(x);
 }
@@ -407,7 +407,7 @@ function askSayOwn(c: AskTable, r: AskRequest): AskSaid {
   const { s, scene, best } = c, t = s.rules.tables, last = s.rules.totalDays - 1, next = ['What should I do now?', 'Which plan is best?', 'What is the plan for the next five days?'];
   if (scene.wait !== '') return askWaiting(c);
   if (r.options.length === 0) return { title: 'Tell me the steps, and I work them out.', blocks: [askText(`For example: "sell everything, go to Victoria, then try the museum". I play them with average luck, up to ${ASK_NIGHTS} nights ahead, and compare them with what I would do.`)], next };
-  const x = kernelCopy(s), spread: KernelSpread = { v: [0, 0] }, days = new Map<number, string[]>(), today: KernelMove[] = [];
+  const x = kernelCopy(s), spread: KernelSpread = { v: [0, 0], strict: true }, days = new Map<number, string[]>(), today: KernelMove[] = [];
   let nights = 0, stop = '', anew = false;
   const note = (text: string): void => { days.set(x.day, [...(days.get(x.day) ?? []), text]); };
   const sleep = (): boolean => { if (nights >= ASK_NIGHTS || x.day >= last) { stop = x.day >= last ? 'The match ends before the rest of it.' : `I look ${ASK_NIGHTS} nights ahead at most, so the rest is not counted.`; return false; } askSleep(x); nights++; return true; };

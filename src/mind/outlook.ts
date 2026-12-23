@@ -60,10 +60,15 @@ function mindLastNight(s: KernelState): void {
   if (s.rules.contest && s.day + 1 >= s.rules.totalDays) kernelLandPay(s).forEach((pay, seat) => { s.sides[seat].cash += pay; });
 }
 
+/** Finishes the player's own day on averages, as the adviser says. */
+export function mindOwnDay(s: KernelState, style: MindStyle = MIND_STEADY, spread: KernelSpread = { v: [0, 0], strict: true }): void {
+  mindDay(s, 0, () => (s.rules.contest ? mindForage(s, 0, style) : mindTour(s, 0, style)), spread);
+}
+
 /** Finishes today on averages: the player as the adviser says, the other side in the style of `foe`. `s` is used up (pass a copy). */
 export function mindToday(s: KernelState, style: MindStyle = MIND_STEADY, foe: MindStyle = MIND_STEADY): MindToday {
   const goal = s.rules.goal, now = [kernelGoalValue(s, 0, goal), kernelGoalValue(s, 1, goal)], spread: KernelSpread = { v: [0, 0], strict: true };
-  if (s.turn === 0) { mindDay(s, 0, () => (s.rules.contest ? mindForage(s, 0, style) : mindTour(s, 0, style)), spread); s.turn = 1; }
+  if (s.turn === 0) { mindOwnDay(s, style, spread); s.turn = 1; }
   // On a contested map every move of the player can send the other side somewhere else today, so its ways are averaged from tonight on.
   const ways = s.rules.contest && s.rules.duel ? MIND_WAYS : [1], part = 1 / ways.length, gain: [number, number] = [-now[0], -now[1]], dice: [number, number] = [spread.v[0], 0];
   const dusks = ways.map(way => {

@@ -527,7 +527,7 @@ export function atlasEnding({ s, rival }: AtlasScene): string {
 
 /** What the planner would do now and on the next days, played on average: `days` counted from today, at most `most` steps, and what they bring by then. `answer` = the recommended option of today's decision. */
 export function atlasSteps(s: KernelState, stake: number | null, days = 3, most = 7, style: MindStyle = MIND_STEADY, answer: KernelMove | null = null): { readonly steps: readonly AtlasStep[]; readonly brings: number; readonly until: number } {
-  const c = kernelCopy(s), spread: KernelSpread = { v: [0, 0] }, start = kernelGoalValue(s, 0, s.rules.goal === 'netWorth' ? 'money' : s.rules.goal), last = Math.min(s.day + days - 1, s.rules.totalDays - 1), out: Array<{ key: string; when: string; title: string; detail: string }> = [];
+  const c = kernelCopy(s), spread: KernelSpread = { v: [0, 0], strict: true }, start = kernelGoalValue(s, 0, s.rules.goal === 'netWorth' ? 'money' : s.rules.goal), last = Math.min(s.day + days - 1, s.rules.totalDays - 1), out: Array<{ key: string; when: string; title: string; detail: string }> = [];
   if (s.turn !== 0) { kernelExpectNight(c); c.turn = 0; }
   for (let n = 0; n < 4 * most && out.length < most; n++) {
     const next = atlasBest(c, atlasStakes(c, stake).bet, c.day === s.day ? undefined : 0, style), move = answer && atlasAsked(c) && c.day === s.day && !(next && atlasBeforeAll.has(next.t)) ? answer : next;
@@ -657,11 +657,19 @@ export function atlasRivalLine(after: KernelState, out: KernelOutcome, rival: st
   }
 }
 
-/** One side's moves of a day. Several sales are told in one line. */
+/** One side's moves of a day. Several sales are told in one line, and so are several tries that failed at one site. */
 export function atlasDayLines(moves: readonly { readonly out: KernelOutcome; readonly after: KernelState }[], who: string): string[] {
-  const lines: string[] = [];
+  const lines: string[] = [], failed = new Map<number, { readonly at: number; readonly times: number; readonly cash: number }>();
   let sales = 0;
-  for (const { out, after } of moves) { if (out.move.t === 'sell') { sales += out.cash; continue; } const line = atlasRivalLine(after, out, who); if (line) lines.push(line); }
+  for (const { out, after } of moves) {
+    if (out.move.t === 'sell') { sales += out.cash; continue; }
+    const line = atlasRivalLine(after, out, who), was = out.move.t === 'challenge' && !out.won ? failed.get(out.move.site) : undefined;
+    if (out.move.t === 'challenge' && !out.won) {
+      const now = { at: was?.at ?? lines.length, times: (was?.times ?? 0) + 1, cash: (was?.cash ?? 0) + out.cash }; failed.set(out.move.site, now);
+      if (was) { lines[now.at] = `${who} lost ${now.times === 2 ? 'twice' : `${now.times} times`} at ${after.rules.tables.sites[out.move.site].name}: ${atlasPlus(now.cash)}`; continue; }
+    }
+    if (line) lines.push(line);
+  }
   if (sales > 0) lines.push(`${who} sold goods for ${atlasCash(sales)}`);
   return lines;
 }
@@ -686,10 +694,11 @@ export const atlasNamed = (s: KernelState, text: string): string => s.rules.tabl
 /** The morning card: what the rival did, then what the night changed (`story` = kernelNightStory), then the days in sight. */
 export function atlasMorningCard(before: KernelState, after: KernelState, story: readonly KernelNote[], moves: readonly { readonly out: KernelOutcome; readonly after: KernelState }[], rival: string, night?: KernelNight): AtlasBriefing {
   const lines = atlasDayLines(moves, rival), paid = night?.land && night.sides.every((side, i) => side.income === night.land![i]) ? atlasPaidLastNight(night, rival) : ''; // one line for both sides' regions
-  if (before.weather !== after.weather) lines.push(`${after.rules.tables.weathers[after.weather]} today: odds and fares have changed`);
+  const sky = atlasSkies(after); // what is coming belongs to what is there
+  if (before.weather !== after.weather) lines.push(`${after.rules.tables.weathers[after.weather]} today${sky === '' ? ': odds and fares have changed' : `; ${sky.replace(/^./, letter => letter.toLowerCase())}`}`);
   if (paid !== '') lines.push(paid);
   for (const note of story.slice(1)) if ((note.kind !== 'rival' || rival !== '') && (paid === '' || !/^Overnight income|overnight\.$/.test(note.text))) lines.push(note.text.replace(/^🤖 /, '').replace(/[.!]$/, ''));
-  for (const line of [atlasSkies(after), atlasEventAhead(after)]) if (line !== '') lines.push(line);
+  for (const line of [before.weather === after.weather ? sky : '', atlasEventAhead(after)]) if (line !== '') lines.push(line);
   return { title: `Morning, day ${after.day}`, lines: lines.length > 0 ? lines.map(line => atlasNamed(after, line)) : ['A quiet night'], close: 'Start the day' };
 }
 

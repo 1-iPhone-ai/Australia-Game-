@@ -124,7 +124,7 @@ function askSayBroke(c: AskTable): AskSaid {
 
 /** The most today can cost when every attempt fails, and how likely that is. */
 function askSayWorst(c: AskTable): AskSaid {
-  const { s, scene, alone } = c, x = kernelCopy(s), spread: KernelSpread = { v: [0, 0] }, tries: Array<{ name: string; times: number; lost: number }> = [], start = s.sides[0].cash, next = ['What is the safest option?', 'Could I still win after two losses?', 'How much should I stake?'];
+  const { s, scene, alone } = c, x = kernelCopy(s), spread: KernelSpread = { v: [0, 0], strict: true }, tries: Array<{ name: string; times: number; lost: number }> = [], start = s.sides[0].cash, next = ['What is the safest option?', 'Could I still win after two losses?', 'How much should I stake?'];
   if (scene.wait !== '') return askWaiting(c);
   let all = 1, lost = 0; // the same site again counts together
   for (let n = 0; n < 12; n++) {

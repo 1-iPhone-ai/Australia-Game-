@@ -154,9 +154,9 @@ export const askOutcome = (f: MindForecast): AskOutcome => ({ chance: f.chance, 
 /** Ending the day is one of the ways to go on, so it is never told as better than going on. */
 const askNoBetter = (c: AskTable, said: AskOutcome): AskOutcome => (c.scene.ahead.chance !== null && said.chance !== null && said.chance > c.scene.ahead.chance ? { ...said, chance: c.scene.ahead.chance } : said);
 
-/** Plays the moves on average in a copy and asks the forecast. `anew` = money is put away or borrowed. */
+/** Plays the moves on average in a copy and asks the forecast; an action that may turn out to be free is counted. `anew` = money is put away or borrowed. */
 export function askPlayed(c: AskTable, label: string, moves: readonly KernelMove[], anew = false): AskTrial {
-  const after = kernelCopy(c.s), spread: KernelSpread = { v: [0, 0] };
+  const after = kernelCopy(c.s), spread: KernelSpread = { v: [0, 0], strict: true };
   for (const move of moves) {
     const why = kernelRefusal(after, 0, move);
     if (why !== null) return { label, moves, why: atlasNamed(c.s, why), said: null, after: null };

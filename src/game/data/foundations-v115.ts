@@ -3,7 +3,8 @@ import { V115_CONTESTED_LABEL } from './default-settings';
 import { type SaveGameData } from '../saves/save-load-replay';
 import { type SaveMigrationStepResult } from './foundations-v99';
 import { readRulesVersion } from './foundations-v100';
-import { isKernelMatch, V113_RULES_VERSION, v113RulesVersionForNewMatch } from './foundations-v113';
+import { V111_CHANGELOG, V112_CHANGELOG } from './foundations-v111';
+import { isKernelMatch, V113_CHANGELOG, V113_RULES_VERSION, v113RulesVersionForNewMatch, V114_CHANGELOG } from './foundations-v113';
 import { type KernelTalents, type KernelTerms, kernelTermsOf } from '../../kernel/state';
 import { CONTEST_AUSTRALIA } from '../../kernel/contest';
 import { kernelNewTalents, kernelNewTerms } from '../../kernel/terms';
@@ -64,7 +65,7 @@ const V115_CHARACTER_TEXTS: Readonly<Record<string, V115CharacterText>> = {
 /** What a contested match adds or changes. */
 const V115_CONTESTED_TEXTS: Readonly<Record<string, Partial<V115CharacterText>>> = {
   Tourist: { perk: 'The second try takes no action, and its odds are 15 points better', special: 'Once per day, a failed challenge can be tried again, with odds 15 points better' },
-  Businessman: { perk: 'Earns 50% more from every win and every sale. Backs regions for free and buys businesses at half price' },
+  Businessman: { perk: 'Earns 60% more from every win and every sale. Backs regions for free and buys businesses at half price' },
   Scientist: { description: 'Once a day a challenge of difficulty 1 is certain', perk: 'Gains 10% more experience' }
 };
 
@@ -99,4 +100,8 @@ export const V115_CHANGELOG: readonly string[] = [
   'The win chance looks at how good your moves are, not at how lucky they were, and has its own measured numbers for every kind of match.',
   'The Co-Pilot starts and stops in its own window, so you can also let it play on the Atlas. In a contested match it plays the adviser\'s moves.',
   '"Play this seed again" keeps the rules of that match, and your best results are kept apart by rules.'
+];
+/** What's New since V11.1, newest first. */
+export const V115_RELEASES: readonly (readonly [version: string, lines: readonly string[]])[] = [
+  ['11.5.0', V115_CHANGELOG], ['11.4.0', V114_CHANGELOG], ['11.3.0', V113_CHANGELOG], ['11.2.0', V112_CHANGELOG], ['11.1.0', V111_CHANGELOG]
 ];

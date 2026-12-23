@@ -95,6 +95,24 @@ test('backing costs less than a region pays in a night, and the Businessman noth
   for (let who = 0; who < 4; who++) { const { s } = fresh('australia', 3, [who, (who + 1) % 4]), plain = (s.star + 1) % 8; assert.equal(g.kernelBackingPrice(s, 0), CHARACTERS[who] === 'Businessman' ? 0 : contest.backing[s.chapter]); assert.equal(g.kernelIncome(s, s.star), 2 * g.kernelIncome(s, plain)); }
 });
 
+test('a save from before V11.5 cannot smuggle in the new rules, and one of V11.5 keeps them', () => {
+  const terms = g.v115TermsForNewMatch(g.CONTESTED_RULES_VERSION, 'Tourist', 'Explorer'), save = (version, more) => ({ gameState: { day: 4, rulesVersion: version, journal: { v: 1 }, ...more } });
+  const plain = save(1130, {}), older = g.migrateSaveTo1150(plain); assert.equal(older.changed, false); assert.equal(older.data, plain, 'an ordinary older save is not touched');
+  for (const version of [g.V115_RULES_VERSION, g.CONTESTED_RULES_VERSION]) {
+    const stray = save(version, { matchTerms: terms, matchBoard: { skies: [] } }), was = JSON.stringify(stray), { data, changed } = g.migrateSaveTo1150(stray);
+    assert.equal(changed, true); assert.deepEqual(data.gameState, { day: 4, rulesVersion: 1130 }); assert.equal(JSON.stringify(stray), was, 'the file that was read stays as it is'); assert.equal(g.isContestedMatch(data.gameState), false);
+    assert.equal(g.runSaveMigrationLadder(stray, '11.5.0').data, stray, 'a file of V11.5 keeps its rules');
+    assert.equal(g.runSaveMigrationLadder(stray, '11.4.0').data.gameState.rulesVersion, 1130, 'a file of V11.4 cannot have them');
+  }
+  const loose = g.migrateSaveTo1150(save(1110, { matchBoard: { star: 3 } })); assert.deepEqual(loose.data.gameState, { day: 4, rulesVersion: 1110, journal: { v: 1 } });
+  assert.equal(g.isContestedMatch({ rulesVersion: g.CONTESTED_RULES_VERSION, matchTerms: terms, mode: 'ai' }), true);
+});
+
+test("What's New leads with this release, and no release is missing", () => {
+  assert.equal(g.V115_RELEASES[0][0], g.VERSION_CONSTANTS.GAME_VERSION);
+  for (const [version, lines] of g.V115_RELEASES) { assert.ok(lines[0].startsWith(`V${version.replace(/\.0$/, '')} - `), lines[0]); assert.equal(new Set(lines).size, lines.length); }
+});
+
 test('influence fades to whole points, and parts of points in a forecast lie between them', () => {
   for (let n = 0; n <= 60; n++) { assert.equal(g.kernelFaded(n, 2 / 3), Math.floor((2 * n) / 3)); assert.equal(g.kernelFaded(n, 0.5), Math.floor(n / 2)); assert.equal(g.kernelFaded(n, 1), n); const half = g.kernelFaded(n + 0.5, 2 / 3); assert.ok(Math.abs(half - (g.kernelFaded(n, 2 / 3) + g.kernelFaded(n + 1, 2 / 3)) / 2) < 1e-9); }
   assert.deepEqual([0.5, 2 / 3, 0.75, 0].map(g.kernelFadingShare), ['half', 'a third', '25%', '100%']);

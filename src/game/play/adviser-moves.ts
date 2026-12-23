@@ -60,7 +60,7 @@ function adviserCard(s: KernelState, move: KernelMove, why: string, worth: numbe
   const shown = atlasMoveOf(s, move, ''), moves = atlasMoves(s, shown.key);
   if (shown.blocked !== undefined || !moves) return null;
   const after = kernelCopy(s), actions = moves.reduce((sum, one) => sum + kernelMoveActions(s, 0, one), 0), cost = moves.reduce((sum, one) => sum + kernelMoveCost(s, 0, one), 0);
-  for (const one of moves) kernelExpect(after, 0, one, { v: [0, 0] });
+  for (const one of moves) kernelExpect(after, 0, one, { v: [0, 0], strict: true });
   const [category, categoryIndex, categoryName] = ADVISER_SHELVES[move.t] ?? ADVISER_SHELF, { targetId, data } = adviserOrder(s, move), actionType = KERNEL_ACTION_TYPES[move.t];
   const chance = move.t === 'challenge' ? atlasOffer(s, move.site, move.stake).chance : 1, detail = shown.detail ?? '';
   const candidate: AdviserCandidate = {

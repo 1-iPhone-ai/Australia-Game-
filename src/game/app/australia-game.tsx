@@ -657,13 +657,13 @@ import {
 } from '../screens/switch-over';
 import { v116LocateRowInPage, v116NegotiationRepeat } from '../screens/clean-ups-v110';
 import {
-  isV111Match, V111_CHANGELOG, V111_WORLD_BUTTONS, v111AdviceMoves, v111ApprovalProblem, v111ChoiceCost, v111ChoiceLines, v111ControlModeBefore,
+  isV111Match, V111_WORLD_BUTTONS, v111AdviceMoves, v111ApprovalProblem, v111ChoiceCost, v111ChoiceLines, v111ControlModeBefore,
   type V111ControlModeBefore, v111CrisisIsLive, v111DecisionNote, v111DeliveryCash, v111DilemmaDeal, v111DueDeals, v111ExpeditionView, v111GiveModeBack,
   v111GuardianContext, v111HalfFares, v111LocateSectionInPage, v111MarkPaid, v111ProposalMark, v111RivalStakes, v111RunWorldButton, v111SessionHoldsTurn,
-  v111WithEdits, v111WorldBlocker, type V111WorldButton, type V111WorldParams, v111WorldPrice, V112_CHANGELOG,
+  v111WithEdits, v111WorldBlocker, type V111WorldButton, type V111WorldParams, v111WorldPrice,
 } from '../data/foundations-v111';
-import { isKernelMatch, V113_CHANGELOG, V114_CHANGELOG } from '../data/foundations-v113';
-import { isContestedMatch, V115_RETRY_LABEL, v115CharacterFor, v115RulesVersionForNewMatch, v115TermsForNewMatch } from '../data/foundations-v115';
+import { isKernelMatch } from '../data/foundations-v113';
+import { isContestedMatch, V115_RELEASES, V115_RETRY_LABEL, v115CharacterFor, v115RulesVersionForNewMatch, v115TermsForNewMatch } from '../data/foundations-v115';
 import { kernelReadRules, kernelTalentsOf } from '../../kernel/state';
 import { kernelExtraPrice, kernelGoalValue, kernelHolder, kernelRefusal } from '../../kernel/play';
 import { kernelMatchDice } from '../../kernel/dice';
@@ -38734,24 +38734,13 @@ function dispatchGameSettingsChange(
                 </div>
               </SettingsSection>
               <SettingsSection id="interface.changelog" tab="interfaceAcc" title="What's New" chips={['UX only']}>
-                {/* V10.1 (SECTION 20BA): the current release leads the list (its label derives from VERSION_CONSTANTS); V10.0 and V9.9 follow. */}
-                {/* V11.0 (SECTION 20BL): V11.0 now leads the list; V10.1's entry keeps its own version written out. */}
-                <div className="mb-3 pb-3 border-b border-current border-opacity-10" data-testid="v114-whats-new">
-                  <div className="text-sm font-semibold mb-1">{V114_CHANGELOG[0]} <span className="text-xs font-normal opacity-60">· v{VERSION_CONSTANTS.GAME_VERSION}</span></div>
-                  <div className="text-xs opacity-80">{V114_CHANGELOG.slice(1).map(item => <div key={item}>- {item}</div>)}</div>
-                </div>
-                <div className="mb-3 pb-3 border-b border-current border-opacity-10" data-testid="v113-whats-new">
-                  <div className="text-sm font-semibold mb-1">{V113_CHANGELOG[0]} <span className="text-xs font-normal opacity-60">· v11.3.0</span></div>
-                  <div className="text-xs opacity-80">{V113_CHANGELOG.slice(1).map(item => <div key={item}>- {item}</div>)}</div>
-                </div>
-                <div className="mb-3 pb-3 border-b border-current border-opacity-10" data-testid="v112-whats-new">
-                  <div className="text-sm font-semibold mb-1">{V112_CHANGELOG[0]} <span className="text-xs font-normal opacity-60">· v11.2.0</span></div>
-                  <div className="text-xs opacity-80">{V112_CHANGELOG.slice(1).map(item => <div key={item}>- {item}</div>)}</div>
-                </div>
-                <div className="mb-3 pb-3 border-b border-current border-opacity-10" data-testid="v111-whats-new">
-                  <div className="text-sm font-semibold mb-1">{V111_CHANGELOG[0]} <span className="text-xs font-normal opacity-60">· v11.1.0</span></div>
-                  <div className="text-xs opacity-80">{V111_CHANGELOG.slice(1).map(item => <div key={item}>- {item}</div>)}</div>
-                </div>
+                {/* The present release leads the list; V11.0 and older follow with entries of their own. */}
+                {V115_RELEASES.map(([version, lines]) => (
+                  <div key={version} className="mb-3 pb-3 border-b border-current border-opacity-10" data-testid="whats-new">
+                    <div className="text-sm font-semibold mb-1">{lines[0]} <span className="text-xs font-normal opacity-60">· v{version}</span></div>
+                    <div className="text-xs opacity-80">{lines.slice(1).map(item => <div key={item}>- {item}</div>)}</div>
+                  </div>
+                ))}
                 <div className="mb-3 pb-3 border-b border-current border-opacity-10" data-testid="v110-whats-new">
                   <div className="text-sm font-semibold mb-1">{V116_CHANGELOG[0] /* V11.0 (SECTION 20BU): V11.0's entry for the whole round (was UX-2's V110_CHANGELOG) */} <span className="text-xs font-normal opacity-60">· v11.0.0</span></div>
                   <div className="text-xs opacity-80">

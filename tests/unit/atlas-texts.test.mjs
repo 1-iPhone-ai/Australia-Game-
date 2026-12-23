@@ -4,6 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { game } from '../../tools/lab/game.mjs';
+import { position } from './scenes.mjs';
 import { CHARACTERS, generator } from './sides.mjs';
 
 const g = await game(), T = g.kernelTables(false);
@@ -89,6 +90,22 @@ test('screens of whole matches: nothing changes, keys are moves, prices hold, re
   for (let n = 0; n < 4; n++) watch(40 + n, seen, { alone: true });
   t.diagnostic(`${seen.nights} days, ${seen.buttons} buttons read, ${seen.played} moves tried on a copy, ${seen.bars} explanations; kinds: ${[...seen.keys].filter(k => !/^\d+$/.test(k)).sort().join(', ')}`);
   for (const kind of ['try', 'travel', 'sell', 'shop', 'stake', 'work', 'extra', 'borrow', 'repay', 'day', 'now', 'new-match', 'end-day', 'skip']) assert.ok(seen.keys.has(kind), `${kind} was among them`);
+});
+
+test('a day in lines: tries that failed at one site are one line, and so are the sales', () => {
+  const { s } = position(g, { day: 9, n: 77, kind: 'contested' }), site = 6, name = s.rules.tables.sites[site].name, at = (move, cash, more = {}) => ({ after: s, out: { ok: true, seat: 1, move, cash, expected: 0, actions: 1, ...more } });
+  const lost = at({ t: 'challenge', site, stake: 400 }, -400, { won: false }), won = at({ t: 'challenge', site, stake: 400 }, 860, { won: true }), sale = at({ t: 'sell', good: 3, units: 1 }, 150);
+  assert.deepEqual(g.atlasDayLines([lost, sale, lost], 'Explorer'), [`Explorer lost twice at ${name}: ${g.atlasPlus(-800)}`, 'Explorer sold goods for $150']);
+  assert.deepEqual(g.atlasDayLines([lost, lost, lost, won, sale, sale], 'You'), [`You lost 3 times at ${name}: ${g.atlasPlus(-1200)}`, `You won ${name}: +$860`, 'You sold goods for $300']);
+  assert.deepEqual(g.atlasDayLines([lost, won], 'You'), [`You lost at ${name}: ${g.atlasPlus(-400)}`, `You won ${name}: +$860`]);
+});
+
+test('the morning card tells the weather once: what it is, and what is coming', () => {
+  for (let n = 0; n < 8; n++) {
+    const { s } = position(g, { day: 5 + n, n: 80 + n, kind: n % 2 ? 'contested' : 'balanced' }), before = g.kernelCopy(s), after = g.kernelCopy(s); before.weather = (s.weather + n) % 4;
+    const { lines } = g.atlasMorningCard(before, after, [{ text: 'Day' }], [], 'Explorer'), told = lines.filter(line => /sunny|rainy|cloudy|stormy/i.test(line));
+    assert.equal(told.length, 1, lines.join(' | ')); assert.equal(/ today; /.test(told[0]), before.weather !== after.weather, told[0]); assert.ok(/omorrow|for the next/.test(told[0]), told[0]);
+  }
 });
 
 test('keys that name nothing are refused', () => {

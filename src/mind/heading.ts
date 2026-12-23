@@ -60,7 +60,7 @@ function mindShares(facts: readonly MindTripFacts[], level: MindLevel): number[]
  * `blur`: how large the errors are. `slip`: how many trips go anywhere. Measured with tools/lab/arrows.mjs.
  */
 export const MIND_GUESS: Readonly<Record<MindLevel, { readonly far: boolean; readonly blur: number; readonly slip: number }>> = {
-  easy: { far: false, blur: 0.7, slip: 0.28 }, medium: { far: false, blur: 0.5, slip: 0.22 }, hard: { far: true, blur: 0.4, slip: 0.12 }, expert: { far: true, blur: 0.4, slip: 0.15 }
+  easy: { far: false, blur: 0.9, slip: 0.36 }, medium: { far: false, blur: 0.6, slip: 0.33 }, hard: { far: true, blur: 0.5, slip: 0.28 }, expert: { far: true, blur: 0.5, slip: 0.28 }
 };
 const MIND_GUESSES = 16;
 

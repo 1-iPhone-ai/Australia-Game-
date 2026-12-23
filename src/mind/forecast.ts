@@ -8,6 +8,7 @@ import { MIND_STEADY, type MindStyle } from './forage';
 import { MIND_DECIDE, mindAbilityWorth, mindMapPays, mindTriesLeft } from './contend';
 import { mindCourse, type MindCourse, mindLater, type MindLater, mindNormal, mindToday, type MindToday } from './outlook';
 import { MindJudge } from './judge';
+import { MindPace } from './pace';
 // </imports>
 // The one forecast. Every screen, every answer and every comparison that looks ahead reads it, so they cannot disagree.
 //
@@ -59,15 +60,15 @@ export interface MindRace {
 export const MIND_RACES: Readonly<Record<MindEra, Readonly<Record<'cash' | 'points', MindRace>>>> = {
   classic: {
     cash: { you: [0.85, 1.03, 1.04, 1.03], rival: { easy: [0.47, 0.68, 0.76, 0.56], medium: [0.67, 0.94, 0.98, 0.77], hard: [0.69, 1.03, 1.03, 0.84], expert: [0.68, 1.05, 1.06, 0.85] }, lapse: 1, bend: 0.85, leaves: 0, stranger: 1, known: 1.5, dice: 0.7, play: 0.06, daily: 0.3, doubt: 0.3 },
-    points: { you: [0.94, 0.85, 0.89, 0.97], rival: { easy: [0.48, 0.51, 0.56, 0.54], medium: [0.58, 0.6, 0.65, 0.65], hard: [0.59, 0.61, 0.64, 0.67], expert: [0.59, 0.59, 0.65, 0.68] }, lapse: 2, bend: 1.2, leaves: 0.45, stranger: 1, known: 0.7, dice: 2.1, play: 0.14, daily: 0.3, doubt: 0.3 }
+    points: { you: [1.01, 0.97, 0.99, 1.05], rival: { easy: [0.43, 0.47, 0.49, 0.49], medium: [0.52, 0.54, 0.59, 0.58], hard: [0.55, 0.55, 0.6, 0.61], expert: [0.54, 0.54, 0.62, 0.63] }, lapse: 0.8, bend: 1, leaves: 0.6, stranger: 0.85, known: 0.2, dice: 2.1, play: 0.03, daily: 0.3, doubt: 0.5 }
   },
   balanced: {
     cash: { you: [0.91, 1.01, 1.08, 1.05], rival: { easy: [0.61, 0.66, 0.85, 0.7], medium: [0.86, 0.9, 1, 0.93], hard: [0.9, 0.98, 1.02, 1], expert: [0.88, 0.98, 1.07, 1] }, lapse: 0.8, bend: 1, leaves: 0.15, stranger: 0.95, known: 0.4, dice: 1, play: 0.03, daily: 0.3, doubt: 0.4 },
-    points: { you: [0.9, 0.86, 0.94, 0.98], rival: { easy: [0.57, 0.48, 0.65, 0.59], medium: [0.68, 0.59, 0.69, 0.69], hard: [0.68, 0.59, 0.7, 0.71], expert: [0.69, 0.59, 0.7, 0.72] }, lapse: 1.7, bend: 1.2, leaves: 0.3, stranger: 1, known: 0.4, dice: 2.1, play: 0.1, daily: 0.3, doubt: 0.4 }
+    points: { you: [0.98, 0.97, 1.01, 1], rival: { easy: [0.49, 0.47, 0.6, 0.55], medium: [0.61, 0.56, 0.64, 0.62], hard: [0.63, 0.55, 0.65, 0.62], expert: [0.64, 0.54, 0.66, 0.66] }, lapse: 0.6, bend: 0.85, leaves: 0.6, stranger: 0.85, known: 0.1, dice: 1, play: 0.1, daily: 0.3, doubt: 0.5 }
   },
   contested: {
-    cash: { you: [1.16, 1.14, 1.45, 1.28], rival: { easy: [0.3, 0.31, 0.32, 0.29], medium: [0.8, 0.92, 1.01, 0.89], hard: [0.93, 0.97, 1.16, 1], expert: [0.92, 0.98, 1.2, 1.04] }, lapse: 1.7, bend: 1.2, leaves: 1.3, stranger: 0.85, known: 2.5, dice: 1.3, play: 0.1, daily: 0.1, doubt: 0.65 },
-    points: { you: [1.09, 1.07, 1.19, 1.12], rival: { easy: [0.9, 0.84, 1, 0.92], medium: [0.98, 0.86, 1.08, 1.04], hard: [1.17, 1.22, 1.26, 1.25], expert: [1.18, 1.27, 1.31, 1.22] }, lapse: 2.4, bend: 1.2, leaves: 0.3, stranger: 0.85, known: 1.5, dice: 1.3, play: 0.1, daily: 0.3, doubt: 0.5 }
+    cash: { you: [1.18, 1.15, 1.42, 1.3], rival: { easy: [0.32, 0.34, 0.35, 0.32], medium: [0.86, 0.95, 1.02, 0.93], hard: [0.98, 1.02, 1.21, 1.07], expert: [0.97, 1.03, 1.21, 1.07] }, lapse: 1.7, bend: 1.2, leaves: 1, stranger: 0.85, known: 1.5, dice: 1.7, play: 0.14, daily: 0.1, doubt: 0.65 },
+    points: { you: [1.05, 1.02, 1.15, 1.09], rival: { easy: [0.87, 0.81, 0.95, 0.92], medium: [0.95, 0.82, 1.03, 0.98], hard: [1.12, 1.19, 1.21, 1.2], expert: [1.14, 1.21, 1.25, 1.18] }, lapse: 2.4, bend: 1.4, leaves: 0.8, stranger: 0.9, known: 2.5, dice: 0.7, play: 0.1, daily: 0.3, doubt: 0.5 }
   }
 };
 /**
@@ -92,9 +93,9 @@ export interface MindLand {
 }
 /** Regions held by the money staked on them (classic, balanced) or by influence (contested). */
 export const MIND_LANDS: Readonly<Record<MindEra, MindLand>> = {
-  classic: { level: { easy: 4.25, medium: 5, hard: 5.75, expert: 6 }, skill: 10, plan: 0.2, near: 0, long: 29, bend: 0.57, spread: 1.4, grow: 0.23, most: 2.6, stranger: 1, known: 0.55, doubt: 4.5 },
-  balanced: { level: { easy: 5, medium: 6.13, hard: 6, expert: 6 }, skill: 10, plan: 0.2, near: 0, long: 29, bend: 0.7, spread: 1.18, grow: 0.55, most: 2.7, stranger: 0.88, known: 0.45, doubt: 4.5 },
-  contested: { level: { easy: 6.25, medium: 6.38, hard: 0, expert: 0.13 }, skill: 26.13, plan: 1, near: 0.34, long: 26, bend: 1.76, spread: 0.65, grow: 0.5, most: 3.45, stranger: 0.87, known: 0.1, doubt: 5.1 }
+  classic: { level: { easy: 3, medium: 4, hard: 4.75, expert: 5 }, skill: 8.5, plan: 0.25, near: 0.08, long: 20, bend: 1.08, spread: 1.48, grow: 0.23, most: 2.9, stranger: 0.92, known: 0.05, doubt: 4.1 },
+  balanced: { level: { easy: 3.75, medium: 4.5, hard: 4.75, expert: 4.5 }, skill: 10, plan: 0.25, near: 0, long: 24, bend: 1.45, spread: 1.29, grow: 0.62, most: 2.7, stranger: 0.84, known: 0.25, doubt: 3.5 },
+  contested: { level: { easy: 5.38, medium: 6.63, hard: -0.37, expert: -0.5 }, skill: 23.88, plan: 1.02, near: 0.21, long: 26, bend: 2.01, spread: 0.65, grow: 0.5, most: 3.45, stranger: 0.87, known: 0.1, doubt: 5 }
 };
 /** People learn, so what a day says about its player counts a tenth less every day after it. */
 const MIND_FADE = 0.9;
@@ -117,33 +118,41 @@ export interface MindForecast {
 
 const mindFoe = (s: KernelState): MindStyle => (s.rules.goal === 'regions' && !s.rules.contest ? MIND_GRABBER : MIND_STEADY);
 
-/** What a forecast knows beyond the position: how good the player's moves have been so far, and this morning's outlook. */
+/**
+ * What a forecast knows beyond the position: how well the player has played so far, and this morning's outlook. Every move is
+ * judged by itself (judge.ts). Only in a match for points by the older rules the finished days say more (pace.ts): there it is the
+ * number of sites a day that counts, and somebody who sees one step ahead makes good moves but far fewer points.
+ */
 export class MindHabits implements KernelReader {
   /** The days finished so far; older ones count less. */
   days = 0;
-  /** What the player's moves on those days were worth beside the best ones at hand, 0 to 1. It stays the same all day, so the chance after a move is the one that was shown for it. */
+  /** What the player made of those days, or of the moves on them, beside the best that was to be had, 0 to 1. It stays the same all day, so the chance after a move is the one that was shown for it. */
   quality = 1;
   private readonly judge = new MindJudge();
+  private readonly pace = new MindPace();
+  private points = false;
   private morning: KernelState | null = null;
   private usual: MindCourse | null = null;
 
   start(s: KernelState | null): void {
     this.days = 0; this.quality = 1; this.morning = null;
-    this.judge.clear();
+    this.judge.clear(); this.pace.clear();
+    this.points = s !== null && !s.rules.contest && s.rules.goal === 'challenges';
     if (s) this.dawn(s);
   }
 
   read({ state, outcome: out, entry, night }: KernelStep): void {
-    if (out?.ok && out.seat === 0) { this.judge.weigh(state, out); this.judge.look(state); }
-    if (entry[0] === 'e' && entry[1] === 0) this.judge.rest(kernelActionsLeft(state, 0));
+    if (out?.ok && out.seat === 0) { if (this.points) this.pace.weigh(out.move); else { this.judge.weigh(state, out); this.judge.look(state); } }
+    if (entry[0] === 'e' && entry[1] === 0) { if (this.points) this.pace.dusk(); else this.judge.rest(kernelActionsLeft(state, 0)); }
     if (!night) return;
+    const seen = this.points ? this.pace : this.judge;
     this.days = this.days * MIND_FADE + 1;
-    this.quality = this.judge.best > 0 ? Math.max(0, Math.min(1, this.judge.made / this.judge.best)) : 1;
-    this.judge.fade(MIND_FADE);
+    this.quality = seen.best > 0 ? Math.max(0, Math.min(1, seen.made / seen.best)) : 1;
+    seen.fade(MIND_FADE);
     this.dawn(state);
   }
 
-  private dawn(s: KernelState): void { this.morning = kernelCopy(s); this.usual = null; this.judge.look(s); }
+  private dawn(s: KernelState): void { this.morning = kernelCopy(s); this.usual = null; if (this.points) this.pace.dawn(s); else this.judge.look(s); }
   /** Before the first move there is no journal: the match as it stands is its own morning. */
   begins(s: KernelState): void { if (!this.morning || kernelPrint(this.morning) !== kernelPrint(s)) this.dawn(s); }
 

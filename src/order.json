@@ -134,6 +134,7 @@
  "mind/tour.ts",
  "mind/outlook.ts",
  "mind/judge.ts",
+ "mind/pace.ts",
  "mind/forecast.ts",
  "mind/heading.ts",
  "mind/rival.ts",

@@ -23,6 +23,7 @@ test('every topic is answered in a contested match, and with nothing that only h
     if ((i + k) % 2 !== 0) continue;
     const q = g.askStandsFor(table(x), topic, g.ASK_NO_REQUEST); if (q === null) continue;
     const { r, said } = ask(x, q); asked++;
+    assert.doesNotMatch(lines(said), /\d\.\d{3}|\b1 actions\b/, `"${q}": no parts of an action, and no number longer than anybody reads`);
     if (x.s.rules.contest) assert.doesNotMatch(lines(said), CLASSIC, `"${q}"`);
     for (const next of said.next) if (g.askUnderstand(next, about(x).names, r).kind === 'unknown') odd.add(next);
   }
@@ -47,7 +48,7 @@ test('influence, the star region, backing and businesses are told as the ruleboo
     const business = lines(ask(x, `Should I buy the business in ${g.atlasRegionName(s, here)}?`).said); assert.ok(business.startsWith(T.business[here].name), business); assert.ok(!business.includes('$0 a night'), business);
     for (let r = 0; r < T.regions.length; r++) {
       const who = lines(ask(x, `who holds ${g.atlasRegionName(s, r)}`).said), holder = g.kernelHolder(s, r); assert.ok(who.includes(holder === 0 ? 'you hold it' : holder === 1 ? `${rival} holds it` : 'nobody holds it') && who.includes(of(r)), who);
-      if (holder !== 0) { const take = lines(ask(x, `how do I take ${g.atlasRegionName(s, r)}`).said), more = 2 - (s.sides[0].influence[r] - s.sides[1].influence[r]); assert.ok(take.includes(`takes ${more} more influence`) && take.includes(more > 2 ? `on ${Math.ceil(more / 2)} days` : 'back it once'), take); }
+      if (holder !== 0) { const take = lines(ask(x, `how do I take ${g.atlasRegionName(s, r)}`).said), more = 2 - (s.sides[0].influence[r] - s.sides[1].influence[r]), late = Math.ceil(more / 2) > 29 - s.day; assert.ok(take.includes(`takes ${more} more influence`) && take.includes(late ? 'Too late for' : more > 2 ? `on ${Math.ceil(more / 2)} days` : 'back it once'), take); }
     }
   }
 });
