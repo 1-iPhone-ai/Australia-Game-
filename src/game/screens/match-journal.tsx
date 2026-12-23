@@ -2,6 +2,7 @@
 import React, { useMemo, useState } from 'react';
 import { AI_DIFFICULTY_PROFILES, CHARACTERS } from '../data/regions-challenges-goods';
 import { type GameModeSelection, type WinMetric } from '../data/types';
+import { V115_CONTESTED_LABEL } from '../data/default-settings';
 import { GameplayRngRegistry, WIN_METRIC_LABELS, WIN_METRIC_OPTIONS } from '../core/helpers';
 import { EXPERIENCE_MODES, type ExperienceMode } from '../advice/experience-modes';
 import { matchShapeHash } from '../rules/match-shape';
@@ -10,7 +11,9 @@ import {
   GRAND_TOUR_METRIC_LABEL, MATCH_END_CAUSES, MATCH_SEED_MAX, type MatchEndCause, type MatchEndRecord, matchLengthInDays, matchTurnsPlayed,
   readScenarioRecords, recordScenarioCompletion, sanitizeMatchSeed, SCENARIO_RECORD_STORAGE_KEY, type ScenarioRecordEntry,
 } from '../rival/match-flow';
+import { sanitizeRulesVersion } from '../data/foundations-v100';
 import { dailyRulesForDate, describeV101DailyRules, isV101DailyCode, type V101DailyChallengeRecord, type V101DailyRules, v101DailyStartFor } from '../rules/content-and-daily';
+import { CONTESTED_RULES_VERSION, V115_RULES_VERSION } from '../data/foundations-v115';
 // </imports>
 // ============================================================================
 // SECTION 20AW: V9.9 MATCH JOURNAL & DAILY SEED (new feature, off by default)
@@ -86,6 +89,8 @@ export interface MatchJournalEntry {
   campaign: boolean;
   /** V10.1 (SECTION 20BD): the player's actions per day when the match was filed; absent in an entry filed before V10.1 (its own bucket for bests). */
   actionsPerDay?: number;
+  /** V11.5: the stamp of the rules the match was played by; absent in an entry filed before V11.5. */
+  rules?: number;
 }
 /** An entry before it is filed: everything but the id and the display timestamp. */
 export type MatchJournalDraft = Omit<MatchJournalEntry, 'id' | 'at'>;
@@ -193,6 +198,7 @@ export function sanitizeMatchJournalEntry(raw: unknown): MatchJournalEntry | nul
   const daysPlayed = matchJournalFinite(r.daysPlayed);
   const matchLength = matchJournalFinite(r.matchLength);
   const actionsPerDay = matchJournalFinite(r.actionsPerDay); // V10.1 (SECTION 20BD)
+  const rules = sanitizeRulesVersion(r.rules);
   const scenarioId = matchJournalText(r.scenarioId, 80);
   return {
     id,
@@ -214,7 +220,8 @@ export function sanitizeMatchJournalEntry(raw: unknown): MatchJournalEntry | nul
     dailyKey: isMatchJournalDateKey(r.dailyKey) ? r.dailyKey : null,
     ...(isV101DailyCode(r.dailyCode) && isMatchJournalDateKey(r.dailyKey) ? { dailyCode: r.dailyCode } : {}), // V10.1 (SECTION 20BJ): optional; only kept with a real date key
     campaign: r.campaign === true,
-    ...(actionsPerDay !== null && actionsPerDay >= 1 ? { actionsPerDay: Math.min(50, Math.floor(actionsPerDay)) } : {})
+    ...(actionsPerDay !== null && actionsPerDay >= 1 ? { actionsPerDay: Math.min(50, Math.floor(actionsPerDay)) } : {}),
+    ...(rules !== null ? { rules } : {})
   };
 }
 
@@ -258,15 +265,16 @@ export function clearMatchJournal(storage: V99StorageLike | null): boolean {
 
 // ---- Bests, the cap, filing an entry --------------------------------------------------------------------------------------
 /**
- * What a score is comparable with: the same mode, rival difficulty, character, win metric and match length. Null for
+ * What a score is comparable with: the same mode, rival difficulty, character, win metric and match length, and since V11.5 the same rules. Null for
  * results that hold no personal best: a simulation the player only watched, and scenarios (their records are the
  * scenario records of SECTION 20AS).
  */
-export function matchJournalBestKey(entry: Pick<MatchJournalEntry, 'mode' | 'difficulty' | 'character' | 'winMetric' | 'matchLength' | 'outcome'> & { actionsPerDay?: number }): string | null {
+export function matchJournalBestKey(entry: Pick<MatchJournalEntry, 'mode' | 'difficulty' | 'character' | 'winMetric' | 'matchLength' | 'outcome'> & { actionsPerDay?: number; rules?: number }): string | null {
   if (entry.outcome === 'watched' || entry.mode === 'scenario' || entry.mode === 'team_ai_vs_ai') return null;
   // V10.1 (SECTION 20BD): a 2-action match and a 10-action match are not comparable; an entry filed before V10.1 has no figure and keeps its own bucket.
   const actions = typeof entry.actionsPerDay === 'number' && entry.actionsPerDay >= 1 ? [`a${entry.actionsPerDay}`] : [];
-  return [entry.mode, entry.mode === 'single' ? '' : entry.difficulty, entry.character, entry.winMetric, entry.matchLength, ...actions].join('|');
+  const rules = (entry.rules ?? 0) >= V115_RULES_VERSION ? [`r${entry.rules}`] : []; // the characters were balanced anew, and a contested match pays more
+  return [entry.mode, entry.mode === 'single' ? '' : entry.difficulty, entry.character, entry.winMetric, entry.matchLength, ...actions, ...rules].join('|');
 }
 
 export interface MatchJournalBest { key: string; best: MatchJournalEntry; plays: number; lastId: number }
@@ -363,6 +371,8 @@ export interface MatchJournalDraftInput {
   dailyChallenge?: V101DailyChallengeRecord | null;
   /** V10.1 (SECTION 20BD): the player's actions per day (optional; the bests are kept apart by it). */
   actionsPerDay?: number | null;
+  /** V11.5: the match's rules stamp (the bests are kept apart by it too). */
+  rules?: unknown;
 }
 
 /** The journal entry of a finished match, without id and timestamp. Null when the mode is unknown. */
@@ -375,7 +385,7 @@ export function buildMatchJournalDraft(input: MatchJournalDraftInput): MatchJour
   const winMetric: MatchJournalMetric = mode === 'grand_tour' ? 'stamps' : (WIN_METRIC_OPTIONS.find(m => m === input.winCondition) ?? 'money');
   const difficulty = solo ? '' : matchJournalText(input.difficulty, 24);
   const seed = sanitizeMatchSeed(input.seed);
-  const scenarioId = mode === 'scenario' ? matchJournalText(input.scenarioId, 80) : '';
+  const scenarioId = mode === 'scenario' ? matchJournalText(input.scenarioId, 80) : '', rules = sanitizeRulesVersion(input.rules);
   return {
     mode,
     experienceMode: EXPERIENCE_MODES.find(m => m === input.experienceMode) ?? null,
@@ -395,7 +405,8 @@ export function buildMatchJournalDraft(input: MatchJournalDraftInput): MatchJour
     dailyKey: input.dailyChallenge ? input.dailyChallenge.dateKey : resolveMatchJournalDailyKey({ seed, mode, difficulty }, input.dailyCandidateKeys),
     ...(input.dailyChallenge ? { dailyCode: input.dailyChallenge.code } : {}),
     campaign: input.campaignChapter === true,
-    ...(typeof input.actionsPerDay === 'number' && Number.isFinite(input.actionsPerDay) && input.actionsPerDay >= 1 ? { actionsPerDay: Math.min(50, Math.floor(input.actionsPerDay)) } : {})
+    ...(typeof input.actionsPerDay === 'number' && Number.isFinite(input.actionsPerDay) && input.actionsPerDay >= 1 ? { actionsPerDay: Math.min(50, Math.floor(input.actionsPerDay)) } : {}),
+    ...(rules !== null ? { rules } : {})
   };
 }
 
@@ -488,14 +499,15 @@ export function matchJournalDailySummary(entries: readonly MatchJournalEntry[], 
 
 // ---- Starting a match from the journal ------------------------------------------------------------------------------------
 /** A match the journal can start: a mode, a rival, an exact seed, and (for "play it again") the character it was played with. */
-export interface MatchJournalStart { mode: GameModeSelection; difficulty: string; seed: number; character: string | null; dailyRules?: V101DailyRules } // V10.1 (SECTION 20BJ): dailyRules = the fixed-rules Daily (the match runs on those rules)
+export interface MatchJournalStart { mode: GameModeSelection; difficulty: string; seed: number; character: string | null; dailyRules?: V101DailyRules; contested?: true; asChosen?: true } // V10.1 (SECTION 20BJ): dailyRules = the fixed-rules Daily (the match runs on those rules)
+/** (V11.5: contested = it was a contested match; asChosen = by the rules chosen at the setup. Neither = Classic, which today's match is for everybody.) */
 /** The modes a seed can be started in from the journal (a scenario starts from Scenario Mode, on its authored seed). */
 export const MATCH_JOURNAL_START_MODES: readonly GameModeSelection[] = ['single', 'ai', 'grand_tour', 'team_human_ai_vs_ai_ai', 'team_ai_vs_ai'];
 
 /** "Play this seed again" for an entry: the same mode, rival, character and seed. Null without a seed and for scenarios. */
-export function matchJournalReplayStart(entry: Pick<MatchJournalEntry, 'mode' | 'difficulty' | 'seed' | 'character'>): MatchJournalStart | null {
+export function matchJournalReplayStart(entry: Pick<MatchJournalEntry, 'mode' | 'difficulty' | 'seed' | 'character' | 'rules'>): MatchJournalStart | null {
   if (entry.seed === null || !MATCH_JOURNAL_START_MODES.includes(entry.mode)) return null;
-  return { mode: entry.mode, difficulty: entry.difficulty || 'medium', seed: entry.seed, character: entry.character || null };
+  return { mode: entry.mode, difficulty: entry.difficulty || 'medium', seed: entry.seed, character: entry.character || null, ...((entry.rules ?? 0) >= CONTESTED_RULES_VERSION ? { contested: true as const } : {}) };
 }
 
 /** Today's daily match as a start: the daily mode and rival on the date's seed, with whichever character is selected. */
@@ -505,7 +517,7 @@ export function matchJournalDailyStart(dateKey: unknown): MatchJournalStart | nu
 }
 
 /** What initializeGameMode is called with for a start: a known mode and difficulty, a valid seed, and the character's index (null = keep the selected one). */
-export function resolveMatchJournalStart(start: MatchJournalStart | null | undefined, characterNames: readonly string[] = CHARACTERS.map(c => c.name), difficultyKeys: readonly string[] = Object.keys(AI_DIFFICULTY_PROFILES)): { mode: GameModeSelection; difficulty: string; seed: number; characterIndex: number | null; dailyRules?: V101DailyRules } | null {
+export function resolveMatchJournalStart(start: MatchJournalStart | null | undefined, characterNames: readonly string[] = CHARACTERS.map(c => c.name), difficultyKeys: readonly string[] = Object.keys(AI_DIFFICULTY_PROFILES)): { mode: GameModeSelection; difficulty: string; seed: number; characterIndex: number | null; dailyRules?: V101DailyRules; contested?: true; asChosen?: true } | null {
   if (!start) return null;
   const mode = MATCH_JOURNAL_START_MODES.find(m => m === start.mode);
   const seed = sanitizeMatchSeed(start.seed);
@@ -516,7 +528,7 @@ export function resolveMatchJournalStart(start: MatchJournalStart | null | undef
   if (daily && daily.seed === seed && daily.code === start.dailyRules?.code && mode === 'ai') {
     return { mode, difficulty: daily.difficulty, seed, characterIndex: characterNames.indexOf(daily.character) >= 0 ? characterNames.indexOf(daily.character) : null, dailyRules: daily };
   }
-  return { mode, difficulty: difficultyKeys.includes(start.difficulty) ? start.difficulty : 'medium', seed, characterIndex: index >= 0 ? index : null };
+  return { mode, difficulty: difficultyKeys.includes(start.difficulty) ? start.difficulty : 'medium', seed, characterIndex: index >= 0 ? index : null, ...(start.contested && mode === 'ai' ? { contested: true as const } : start.asChosen ? { asChosen: true as const } : {}) };
 }
 
 // ---- Wording -------------------------------------------------------------------------------------------------------------
@@ -554,13 +566,14 @@ export function matchJournalEndCauseLabel(cause: MatchEndCause | null): string {
   }
 }
 /** "AI Opponent · Medium · Tourist · Most Money · 29-day match" — what a personal best is a best OF. */
-export function matchJournalSetupLabel(entry: Pick<MatchJournalEntry, 'mode' | 'difficulty' | 'character' | 'winMetric' | 'matchLength'>): string {
+export function matchJournalSetupLabel(entry: Pick<MatchJournalEntry, 'mode' | 'difficulty' | 'character' | 'winMetric' | 'matchLength' | 'rules'>): string {
+  const rules = entry.rules ?? 0;
   return [
-    matchJournalModeLabel(entry.mode),
+    matchJournalModeLabel(entry.mode), rules >= CONTESTED_RULES_VERSION ? V115_CONTESTED_LABEL : '',
     entry.mode === 'single' || !entry.difficulty ? '' : matchJournalDifficultyLabel(entry.difficulty),
     entry.character,
     matchJournalMetricLabel(entry.winMetric),
-    entry.matchLength > 0 ? `${entry.matchLength}-day match` : ''
+    entry.matchLength > 0 ? `${entry.matchLength}-day match` : '', rules >= V115_RULES_VERSION && rules < CONTESTED_RULES_VERSION ? 'V11.5 rules' : ''
   ].filter(Boolean).join(' · ');
 }
 /** "$5,200 vs $3,100" (or the score alone when there was no rival). */
@@ -677,7 +690,7 @@ export interface MatchJournalMenuCardViewProps {
 export const V99MatchJournalMenuCardView: React.FC<MatchJournalMenuCardViewProps> = ({ view, isDark, selectedCharacter, seedText, seedMode, seedDifficulty, difficultyKeys, showAllBests, onSeedText, onSeedMode, onSeedDifficulty, onToggleBests, onStart, onClear }) => {
   const typedSeed = parseMatchJournalSeedInput(seedText);
   const seedInvalid = seedText.trim() !== '' && typedSeed === null;
-  const startTypedSeed = () => { if (typedSeed !== null) onStart({ mode: seedMode, difficulty: seedDifficulty, seed: typedSeed, character: null }); };
+  const startTypedSeed = () => { if (typedSeed !== null) onStart({ mode: seedMode, difficulty: seedDifficulty, seed: typedSeed, character: null, asChosen: true }); };
   const panel = isDark ? 'bg-gray-800/80 border border-gray-700 text-gray-200' : 'bg-white/90 border border-gray-200 text-gray-700';
   const field = isDark ? 'bg-gray-900 border border-gray-600 text-gray-100' : 'bg-white border border-gray-300 text-gray-800';
   const startButton = 'w-full text-left rounded-lg px-3 py-2 font-semibold text-white disabled:opacity-50 disabled:cursor-not-allowed';

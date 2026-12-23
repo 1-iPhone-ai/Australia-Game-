@@ -291,7 +291,7 @@ export const SIMPLE_SETTINGS: readonly SimpleSettingDescriptor[] = [
   { key: 'matchShapeEnabled', group: 'Gameplay', label: 'Secret objectives & Final Stretch', help: 'Hidden goals, an underdog boost and a high-stakes finale.', kind: 'toggle' },
   { key: 'opponentPersonalityEnabled', group: 'Rival', label: 'Rival personality', help: 'Your rival talks from what it remembers.', kind: 'toggle' },
   { key: 'adaptiveAiTauntsEnabled', group: 'Rival', label: 'Rival taunts', help: 'Occasional lines from the rival as the match swings.', kind: 'toggle' },
-  { key: 'aiSpecialAbilitiesEnabled', group: 'Rival', label: 'Rival special abilities', help: 'The rival can use its character’s ability.', kind: 'toggle' },
+  { key: 'aiSpecialAbilitiesEnabled', group: 'Rival', label: 'Rival special abilities', help: 'In team matches the rivals can use their characters’ abilities. A single rival always does.', kind: 'toggle' },
   { key: 'visualMode', group: 'Look & sound', label: 'Look', help: 'Enhanced map and motion, or the classic look.', kind: 'select', options: [{ value: 'enhanced', label: 'Enhanced' }, { value: 'classic', label: 'Classic' }] },
   { key: 'reducedMotion', group: 'Look & sound', label: 'Reduce motion', help: 'Follow your system, or force motion on or off.', kind: 'select', options: [{ value: 'system', label: 'Follow system' }, { value: 'on', label: 'Reduce' }, { value: 'off', label: 'Full motion' }] },
   { key: 'soundEnabled', group: 'Look & sound', label: 'Sound', help: 'Short synthesised sound effects.', kind: 'toggle' },

@@ -1,4 +1,5 @@
 // <imports> written by `npm run imports`: do not edit this block
+import { V115_CONTESTED_LABEL } from './default-settings';
 import { type SaveGameData } from '../saves/save-load-replay';
 import { type SaveMigrationStepResult } from './foundations-v99';
 import { readRulesVersion } from './foundations-v100';
@@ -19,11 +20,6 @@ import { kernelNewTalents, kernelNewTerms } from '../../kernel/terms';
 export const V115_RULES_VERSION = 1150;
 /** The contested rules (a trial the player chooses). */
 export const CONTESTED_RULES_VERSION = 1200;
-
-/** The contested rules where they are switched on: the settings row, its section, Find Anything and the feature page. */
-export const V115_CONTESTED_LABEL = 'Contested Australia (trial)';
-export const V115_CONTESTED_TITLE = '⚔️ Contested Australia (trial)';
-export const V115_CONTESTED_DESCRIPTION = 'Your next match against the AI is played on one map for both of you: sites either side can take, regions that pay every night, stakes that rise. Off = Classic. A match in progress keeps the rules it started with.';
 
 /** The stamp a new match gets. The contested rules are for an ordinary match against one rival; `classicOnly` = a match that is never contested (the guided first match, a campaign chapter). */
 export function v115RulesVersionForNewMatch(settings: { classicRulesV100?: unknown; contestedRules?: unknown } | null | undefined, mode: unknown, classicOnly = false): number {
@@ -67,9 +63,9 @@ const V115_CHARACTER_TEXTS: Readonly<Record<string, V115CharacterText>> = {
 };
 /** What a contested match adds or changes. */
 const V115_CONTESTED_TEXTS: Readonly<Record<string, Partial<V115CharacterText>>> = {
-  Tourist: { perk: 'The second try takes no action, and its odds are 10 points better', special: 'Once per day, a failed challenge can be tried again, with odds 10 points better' },
+  Tourist: { perk: 'The second try takes no action, and its odds are 15 points better', special: 'Once per day, a failed challenge can be tried again, with odds 15 points better' },
   Businessman: { perk: 'Earns 50% more from every win and every sale. Backs regions for free and buys businesses at half price' },
-  Scientist: { description: 'Once a day a challenge of difficulty 1 is certain' }
+  Scientist: { description: 'Once a day a challenge of difficulty 1 is certain', perk: 'Gains 10% more experience' }
 };
 
 type V115Character = { readonly name: string; readonly talents?: KernelTalents; readonly ability: string; readonly description: string; readonly perk: string; readonly specialAbility: { readonly name: string; readonly description: string; readonly usesLeft: number } };
@@ -99,5 +95,8 @@ export const V115_CHANGELOG: readonly string[] = [
   'A new way to play, to try out: Contested Australia. You and the rival share one map, fight for its sites and hold regions that pay every night. Choose it beside Classic when you start a match against the AI.',
   'Once a season both sides of a contested match answer the same question: a harbour to repair, a film crew in town, a host for the national games. You see it coming, and every answer changes something.',
   'Four characters, four strengths of equal weight. The Tourist gets a second chance, the Businessman earns more, the Explorer travels for less, the Scientist has one sure win a day. (New one-player matches; matches you have already started stay as they are.)',
-  'Three days ahead: you and the rival both see the weather and the regional events of the next three days.'
+  'Three days ahead: you and the rival both see the weather and the regional events of the next three days.',
+  'The win chance looks at how good your moves are, not at how lucky they were, and has its own measured numbers for every kind of match.',
+  'The Co-Pilot starts and stops in its own window, so you can also let it play on the Atlas. In a contested match it plays the adviser\'s moves.',
+  '"Play this seed again" keeps the rules of that match, and your best results are kept apart by rules.'
 ];

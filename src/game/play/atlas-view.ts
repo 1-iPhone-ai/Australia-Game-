@@ -433,7 +433,7 @@ export function atlasCompare({ s, rival, ahead, foresee }: AtlasScene): AtlasAns
   const [first, second] = rows, close = second !== undefined && (alone ? first.rank - second.rank < 0.02 * Math.max(1, first.rank) : first.rank - second.rank < ATLAS_NOTABLE);
   const best = alone ? `about ${atlasAbout(s, first.rank)}` : atlasChance(first.rank);
   return {
-    title: close ? `Too close to call: ${first.name.toLowerCase()} or ${second.name.replace(/^[A-Z]/, letter => letter.toLowerCase())}.` : alone ? `${first.name} brings most: ${best}.` : `${first.name} wins most often: ${best}.`,
+    title: close ? `Too close to call: ${[first, second].map(({ name }) => name.replace(/^[A-Z]/, letter => letter.toLowerCase())).join(' or ')}.` : alone ? `${first.name} brings most: ${best}.` : `${first.name} wins most often: ${best}.`,
     blocks: [
       { kind: 'plans', rows: rows.map(({ name, said, last }) => ({ label: name, text: alone ? `about ${atlasAbout(s, said.end[0])}` : `${atlasChance(said.chance!)} to win`, low: last[0], mid: last[1], high: last[2], note: `Likely finish ${atlasFinish(s, last[1], !alone)}. 8 in 10 land ${atlasBetween(s, last, !alone)}.` })) },
       { kind: 'text', text: alone ? 'Each plan is worked out to the last day, with average luck.' : `Each plan is worked out to the last day, with average luck, against ${rival} as it plays at this level.${s.rules.contest ? ' “Sites only” puts nothing into regions and businesses.' : ''} The thin line marks level.` }

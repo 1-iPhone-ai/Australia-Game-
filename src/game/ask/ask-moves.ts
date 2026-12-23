@@ -19,17 +19,17 @@ import {
   atlasImagine, atlasLead, atlasMoveOf, atlasMoveRow, atlasNamed, atlasNext, atlasOdds, atlasOpen, atlasOptions, type AtlasPaying, atlasPoints,
   atlasReason, atlasRecipes, atlasRegionName, atlasSameMove, atlasSteps, atlasStepsOf, atlasSum, atlasTake, atlasTenths, atlasTitle, atlasWorth,
 } from '../play/atlas-view';
-import { atlasByInfluence } from '../play/atlas-contest';
+import { atlasAsked, atlasBeforeAll, atlasByInfluence } from '../play/atlas-contest';
 import { type AskRequest } from './ask-request';
 import {
-  askA, askAttempted, askButton, askCountsMoney, askDo, askFacts, askFails, askHead, askLate, askLower, askMapped, askMoved, askOffer, askOffers,
-  askOutcome, type AskOutcome, askPlayed, askPriceIn, askRanked, askRanking, askRow, type AskSaid, askSaleIn, askShort, askSite, askStanding,
+  askA, askAttempted, askButton, askCountsMoney, askDo, askFacts, askFails, askHead, askLastDay, askLate, askLower, askMapped, askMoved, askOffer,
+  askOffers, askOutcome, type AskOutcome, askPlayed, askPriceIn, askRanked, askRanking, askRow, type AskSaid, askSaleIn, askShort, askSite, askStanding,
   type AskTable, askText, askTrial, type AskTrial, askTries, askTrip, askVerdict,
 } from './ask-parts';
 import { askLines, askSayWhy } from './ask-match';
 import { askSayGoods, askSayRegion, askSaySite } from './ask-map';
 import { askExplain, askGoal } from './ask-rules';
-import { askSayBacking } from './ask-contest';
+import { askOtherAnswers, askSayBacking, askSayWhyAnswer } from './ask-contest';
 // </imports>
 // ============================================================================
 // ASK: WHAT TO DO, WHAT IF, WHICH PLAN, LOANS
@@ -68,14 +68,14 @@ export function askSayMove(c: AskTable, r: AskRequest): AskSaid {
       offers: [...(best?.t === 'travel' ? button : []), ...askOffers(trips)], next: ['Why?', 'Which trip is the cheapest?', 'What should I do now?']
     };
   }
-  const second = options.slice(0, r.about === '' ? 1 : 2), offers = [...button, ...askOffers(second)];
+  const answers = askOtherAnswers(c), second = answers.length > 0 ? answers : options.slice(0, r.about === '' ? 1 : 2), offers = [...button, ...askOffers(second)];
   const later = atlasStepsOf(scene).steps.slice(best ? 1 : 0, best ? 3 : 2).map(step => `${step.title}${step.when === `Day ${s.day}` ? '' : ` (${step.when.toLowerCase()})`}`);
   const blocks: AtlasBlock[] = [askText(atlasReason(scene, best))];
   if (button.length > 0) blocks.push(askDo(button));
   if (r.about === 'spend') blocks.push(askText(`Stakes on open sites, trips to new sites${atlasByInfluence(s) ? ', regions and businesses that pay every night,' : ''} and one more action a day are what pays money back here.${s.rules.goal === 'money' && !s.rules.contest ? ' A region you hold pays nothing by itself in this match.' : ''}`));
   if (r.about === '' && later.length > 0) blocks.push(askText(`After that I would go on with ${atlasList(later)}. ${askStanding(c)}`));
-  if (second.length > 0) blocks.push(askHead(second.length > 1 ? 'What pays next best' : 'The runner-up'), askFacts(second));
-  return { title: r.about === 'earn' && best ? askFree(best) ? `${askButton(c, best).title} first: that takes no action.` : `${askButton(c, best).title} ${askCanWait(c) === '' ? 'brings most now' : 'first'}.` : atlasTitle(s, best), blocks, offers, next: ['Why?', second.length > 0 ? 'What else could I do?' : 'Which plan is best?', best?.t === 'challenge' ? 'What happens if I lose?' : 'What is the plan for the next five days?'] };
+  if (second.length > 0) blocks.push(askHead(answers.length > 0 ? 'The other answers' : second.length > 1 ? 'What pays next best' : 'The runner-up'), askFacts(second));
+  return { title: r.about === 'earn' && best && best.t !== 'decide' ? askFree(best) ? `${askButton(c, best).title} first: that takes no action.` : `${askButton(c, best).title} ${askCanWait(c) === '' ? 'brings most now' : 'first'}.` : atlasTitle(s, best), blocks, offers, next: ['Why?', second.length > 0 ? 'What else could I do?' : 'Which plan is best?', best?.t === 'challenge' ? 'What happens if I lose?' : 'What is the plan for the next five days?'] };
 }
 
 /** Whether anything is still worth an action today. */
@@ -89,10 +89,10 @@ function askSayLeft(c: AskTable): AskSaid {
 
 export function askSayOthers(c: AskTable, r: AskRequest): AskSaid {
   if (r.about === 'best' && r.of?.kind === 'compare') return askSayCompare(c, r.of);
-  const rows = c.scene.wait === '' ? atlasOptions(c.s, c.bet, c.best, '', c.scene.rival).slice(0, 3) : [];
+  const answers = c.scene.wait === '' ? askOtherAnswers(c) : [], rows = answers.length > 0 ? answers : c.scene.wait === '' ? atlasOptions(c.s, c.bet, c.best, '', c.scene.rival).slice(0, 3) : [];
   if (c.scene.wait === '' && c.best?.t === 'work' && / (work\w*|jobs?|wages?) /.test(` ${r.words} `)) return { title: 'I only say "work" when nothing else pays.', blocks: [askText(atlasReason(c.scene, c.best)), ...(rows.length > 0 ? [askHead('What comes closest'), askFacts(rows)] : [])], offers: askOffers(rows), next: ['Is anything still worth doing today?', 'Where should I go?', 'What is the plan for the next five days?'] };
   if (r.about === 'best' || rows.length === 0) return askSayMove(c, { ...r, about: '' });
-  return { title: `Instead of ${c.best ? askButton(c, c.best).title : 'ending the day'}, you could do this.`, blocks: [askFacts(rows)], offers: askOffers(rows), next: ['Which plan is best?', 'What is the safest option?', 'What happens if I do nothing?'] };
+  return { title: answers.length > 0 ? `Instead of “${askButton(c, c.best!).title}”, you could give one of these answers.` : `Instead of ${c.best ? askButton(c, c.best).title : 'ending the day'}, you could do this.`, blocks: [askFacts(rows)], offers: askOffers(rows), next: ['Which plan is best?', 'What is the safest option?', 'What happens if I do nothing?'] };
 }
 
 /** A move shown with its button: nothing is played by a word alone. */
@@ -194,6 +194,7 @@ export function askSayBecause(c: AskTable, r: AskRequest): AskSaid {
   }
   if (['standing', 'why', 'money', 'plan', 'recover', 'compare'].includes(of)) return askSayWhy(c, { ...r, about: '' });
   if (!best) return { title: atlasTitle(s, best), blocks: [askText(atlasReason(scene, best))], next: ['What is the plan for the next five days?', 'Am I winning?', 'How do you work this out?'] };
+  if (best.t === 'decide') return askSayWhyAnswer(c, best.option);
   const other = atlasOptions(s, c.bet, best, '', scene.rival)[0], waits = askCanWait(c);
   return { title: best.t === 'sell' ? `Because selling uses no action and brings ${atlasCash(atlasBagWorth(s))} here.` : best.t === 'repay' ? 'Because the loan costs you money every night.' : best.t === 'borrow' ? 'Because you have too little left to stake.' : waits !== '' ? `Because ${askButton(c, best).title} is open here, and ${waits} can wait.` : `Because ${askButton(c, best).title} is worth most now.`, blocks: [askText(best.t === 'sell' ? 'The money can be staked today. Goods in the bag bring nothing.' : atlasReason(scene, best)), ...(other ? [askText('The runner-up:'), askFacts([other])] : []), askText('I compare what every move brings on average for each action it takes, trips and the days that are left included.')], offers: [askButton(c, best), ...(other ? askOffers([other]) : [])], next: ['How sure are you?', 'What else could I do?', 'Am I winning?'] };
 }
@@ -201,6 +202,7 @@ export function askSayBecause(c: AskTable, r: AskRequest): AskSaid {
 /** How sure the recommended move is, and what can go wrong with it. */
 function askSaySure(c: AskTable): AskSaid {
   const { s, scene, best, bet, foe, alone } = c, next = ['What else could I do?', 'What is the safest option?', 'How do you work this out?'];
+  if (best?.t === 'decide') return { ...askSayWhyAnswer(c, best.option), title: `The answer does exactly what it says${alone ? '' : `; what ${foe} will answer, nobody knows`}.` };
   if (!best) return { title: 'As sure as I can be: nothing that is left pays today.', blocks: [askText('Every open site, every trip and every sale was looked at. None brings more than it costs.')], next };
   const other = atlasOptions(s, bet, best, '', scene.rival)[0], button = askButton(c, best), second = other ? [askHead('The runner-up'), askFacts([other])] : [], offers = [button, ...(other ? askOffers([other]) : [])];
   if (best.t === 'challenge') {
@@ -215,7 +217,7 @@ function askSaySure(c: AskTable): AskSaid {
   }
   const say: Partial<Record<KernelMove['t'], readonly [string, string]>> = {
     travel: ['The trip itself is certain, what you find there is not.', `${atlasReason(scene, best)} The sites there stay open for you.`],
-    sell: [`Certain: selling here brings ${atlasCash(atlasBagWorth(s))}.`, 'The money can work for you today. Prices tomorrow are a guess.'],
+    sell: [`Certain: selling here brings ${atlasCash(atlasBagWorth(s))}.`, `The money can work for you today. ${askLastDay(s) ? 'There is no later day for a better price.' : 'Prices tomorrow are a guess.'}`],
     work: [`Certain: ${atlasCash(V101_WORK_WAGE)} for one action.`, 'Nothing better is open within reach today, so it is small but sure.'],
     extra: ['The extra action is certain, what you win with it is not.', atlasReason(scene, best)],
     stake: ['Certain for now: the stake takes the region at once.', alone ? 'Nobody can take it from you.' : `${foe} can still take it back by staking more.`],
@@ -317,7 +319,7 @@ export function askSayWhatIf(c: AskTable, r: AskRequest): AskSaid {
     const cannot = [cash < MINIMUM_WAGER ? 'any site' : cash < c.bet ? `a stake of ${atlasCash(c.bet)}` : '', cash < RULE_FARE_NEAR ? 'a trip' : '', cash < s.rules.extraPrice ? 'one more action' : ''].filter(x => x !== '');
     blocks.push(askFacts([askRow('Region', `${kernelHolder(after, stake.region) === 0 ? 'yours' : 'still not yours'} with ${atlasCash(after.stakes[stake.region])} staked`), askRow('Cash left', `${atlasCash(cash)}${cannot.length > 0 ? `: too little for ${cannot.length > 1 ? `${cannot.slice(0, -1).join(', ')} or ${cannot[cannot.length - 1]}` : cannot[0]}` : ''}`), Number.isFinite(left) ? askRow('Actions left', String(Math.round(left))) : null]));
     if (s.rules.goal !== 'regions' && !s.rules.contest) blocks.push(askText(`This match counts ${atlasGoalWords(s)}. Holding ${name} pays nothing by itself, and ${s.rules.cashOut ? 'half of the stake comes back when you give it up' : 'the stake does not come back'}.`));
-  } else if (r.about === 'nothing') blocks.push(askText(`${s.rules.limited ? `You would leave ${atlasMany(Math.round(Math.min(99, kernelActionsLeft(s, 0))), 'action')} unused, and they are lost overnight. ` : ''}${best ? `${askButton(c, best).title} is still worth doing.` : 'Nothing is left that pays today.'}`));
+  } else if (r.about === 'nothing') blocks.push(askText(`${s.rules.limited && kernelActionsLeft(s, 0) >= 1 ? `You would leave ${atlasMany(Math.round(Math.min(99, kernelActionsLeft(s, 0))), 'action')} unused, and they are lost overnight. ` : ''}${best ? `${askButton(c, best).title} is still worth doing.` : 'Nothing is left that pays today.'}`));
   else if (r.about === 'extra') blocks.push(askText(`It costs ${atlasCash(kernelExtraPrice(s, 0))} now, and the price rises each time. It pays when a good site is open and no action is left.`));
   else if (r.about === 'work') blocks.push(askText(`Work brings ${atlasCash(V101_WORK_WAGE)} for one action.${best && best.t !== 'work' ? ` ${askButton(c, best).title} is worth more on average.` : ''} It is for days with too little cash for a stake, or with nothing left to try.`));
   else if (r.about === 'sell') blocks.push(askText(`You would have ${atlasCash(cash)}. Selling uses no action, so the money can be staked today.`));
@@ -451,7 +453,7 @@ function askSayOwn(c: AskTable, r: AskRequest): AskSaid {
   if (nights === 0) said = askOutcome(atlasImagine(scene, x, anew));
   else { // the same nights with my own moves, and the difference put on the chance that is on the screen
     const y = kernelCopy(s);
-    for (let n = 0; n < nights; n++) { for (let k = 0; k < 30; k++) { const move = atlasBest(y, atlasStakes(y, scene.stake).bet, n === 0 ? undefined : 0); if (!move) break; for (const one of move.t === 'sell' ? atlasSales(y) : [move]) kernelExpect(y, 0, one, spread); } askSleep(y); }
+    for (let n = 0; n < nights; n++) { for (let k = 0; k < 30; k++) { const then = atlasBest(y, atlasStakes(y, scene.stake).bet, n === 0 ? undefined : 0), move = n === 0 && best?.t === 'decide' && atlasAsked(y) && !(then && atlasBeforeAll.has(then.t)) ? best : then; if (!move) break; for (const one of move.t === 'sell' ? atlasSales(y) : [move]) kernelExpect(y, 0, one, spread); } askSleep(y); }
     const is = askOutcome(scene.foresee(x, MIND_STEADY, true)), was = askOutcome(scene.foresee(y, MIND_STEADY, true)), now = askOutcome(scene.ahead), by = (i: number): number => now.last[i] + is.last[i] - was.last[i];
     said = { chance: now.chance === null ? null : Math.max(0, Math.min(1, now.chance + is.chance! - was.chance!)), end: [now.end[0] + is.end[0] - was.end[0], now.end[1] + is.end[1] - was.end[1]], last: [by(0), by(1), by(2)] };
   }
@@ -617,5 +619,5 @@ export function askSayHandover(c: AskTable, r: AskRequest): AskSaid {
     return { title: 'The Co-Pilot is playing for you now.', blocks: [...(own.length > 0 ? [askHead(`Your moves on day ${day}`), { kind: 'log' as const, rows: askLines(c.s, own, 'You') }] : []), askText('You can take back control at any time.'), askDo([ASK_TAKE_OVER])], offers: [ASK_TAKE_OVER], next: ['Am I winning?', 'What happened last?'] };
   }
   const open: AtlasMove = { key: 'menu:copilot', title: 'Open the Co-Pilot' };
-  return { title: 'The Co-Pilot can play for you.', blocks: [askText('The Adviser only says what to do; the Co-Pilot does it. You choose how much it may do, from one move that you confirm to whole days. It keeps to the limits you set, and you can take back control at any time.'), askDo([open])], offers: [open], next: ['What should I do now?', 'What is the plan for the next five days?', 'Am I winning?'] };
+  return { title: 'The Co-Pilot can play for you.', blocks: [askText(`The Adviser only says what to do; the Co-Pilot does it${c.s.rules.contest ? ', and in this match it plays what the Adviser recommends' : ''}. Open it, choose “Full Co-Pilot” under “Mode & Limits” and press “Start Co-Pilot”. It keeps to the limits you set, and you can take back control at any time.`), askDo([open])], offers: [open], next: ['What should I do now?', 'What is the plan for the next five days?', 'Am I winning?'] };
 }

@@ -12,6 +12,7 @@ import {
   createDefaultDockSettings, createDefaultGameSettings, createDefaultGrandTourProgress, createDefaultGrandTourState, createDefaultLauncherSettings,
   createDefaultModalSizeSettings, createDefaultNotificationLaneSettings, createDefaultPresetSettings, createDefaultSafeAreaPreviewSettings,
   createDefaultSmartSettingsProfile, createDefaultUiRescueSettings, DEFAULT_FLOATING_UI_PRIORITY_MATRIX, DEFAULT_GAME_SETTINGS,
+  V115_CONTESTED_DESCRIPTION, V115_CONTESTED_LABEL,
 } from '../data/default-settings';
 import { type GameSettingsState, type ReplayEventCategory, type ReplayFile, type SettingsCategoryNavigationMode } from '../saves/save-load-replay';
 import { type ActorState } from '../rules/actions-and-reducer';
@@ -3464,8 +3465,8 @@ export const SMART_CONTROLLABLE_SETTINGS_REGISTRY: SmartControllableSettingDefin
   {
     key: 'contestedRules',
     category: 'fairness',
-    label: 'Contested Australia (trial)', // V115_CONTESTED_LABEL and V115_CONTESTED_DESCRIPTION (foundations-v115.ts, further down the file)
-    description: 'Your next match against the AI is played on one map for both of you: sites either side can take, regions that pay every night, stakes that rise. Off = Classic. A match in progress keeps the rules it started with.',
+    label: V115_CONTESTED_LABEL,
+    description: V115_CONTESTED_DESCRIPTION,
     valueType: 'boolean',
     defaultValue: false,
     validate: (v: unknown) => typeof v === 'boolean',

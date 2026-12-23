@@ -469,13 +469,13 @@ export function runV115DockedPanelSelfTests(): V9SelfTestResult[] {
       ...V115_WINDOWS.filter(w => !UI_SURFACE_REGISTRY[w.surfaceId] || !targets.has(w.surfaceId)).map(w => w.surfaceId),
       ...['c', 't', 'r', 'm', 'w'].filter(k => !Object.keys(KEYBOARD_SHORTCUTS).includes(k)),
     ];
-    return (json(counts) === json([61, 28, 87, 599, 17, 48, 101]) && registry.length === 61 + 28 + 1 + 1 && sectionIds.length === 87 + 2 + 1 + 1 + 1 + 1 && keys.length === 599 + 5 + 1 /* V11.3: + the Atlas's section and switch */ /* V11.0 (SECTION 20BU): + the classic switch's section and key */ && targets.has(V115_SURFACE_ID) && lost.length === 0)
+    return (json(counts) === json([61, 28, 87, 599, 17, 48, 101]) && registry.length === 61 + 28 + 1 + 1 && sectionIds.length === 87 + 2 + 1 + 1 + 1 + 1 + 1 && keys.length === 599 + 5 + 1 + 1 /* V11.3: + the Atlas's section and switch; V11.5: + the contested rules' */ /* V11.0 (SECTION 20BU): + the classic switch's section and key */ && targets.has(V115_SURFACE_ID) && lost.length === 0)
       || json({ counts, registry: registry.length, sections: sectionIds.length, keys: keys.length, lost: lost.slice(0, 10) });
   });
-  check('v115dp_34_labels_unique', 'The switch has its own label, and no two of the 604 settings share one' /* V11.0 (SECTION 20BU): UX-6 */, () => {
+  check('v115dp_34_labels_unique', 'The switch has its own label, and no two of the 606 settings share one' /* V11.0 (SECTION 20BU): UX-6 */, () => {
     const labels = keys.map(v113SettingLabel);
     const dup = labels.filter((l, i) => labels.indexOf(l) !== i);
-    return (dup.length === 0 && v113SettingLabel('dockedPanelEnabled') === V115_LABEL && labels.length === 605) || json({ dup: dup.slice(0, 6) }); // V11.0 (SECTION 20BU): 604 labels; V11.3: + the Atlas switch
+    return (dup.length === 0 && v113SettingLabel('dockedPanelEnabled') === V115_LABEL && labels.length === 606) || json({ dup: dup.slice(0, 6) }); // V11.0 (SECTION 20BU): 604 labels; V11.3: + the Atlas switch; V11.5: + the contested rules
   });
   check('v115dp_35_no_clock_no_random', 'The panel reads no clock and draws no random number: its functions name none, and building views, normalising and searching leave every random stream where it was', () => {
     const fns: Array<(...args: never[]) => unknown> = [v115DockNormalize, v115DockMode, v115WindowAvailability, v115TabTarget, v115BuildPanelView, v115NextIndex, v115DialogChildren, v115SurfaceFlagTable, v115SyncState, v115RescuePatch, v115ShortcutOpenFlags, v115IndexFor, v115FindEntry, V115DockedPanelView, V115DockedPanel, useV115DockedPanel, useV115WideScreen, v115InvestmentsWhere];

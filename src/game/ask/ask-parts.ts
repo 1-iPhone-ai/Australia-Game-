@@ -87,6 +87,8 @@ export function askStanding({ s, scene, alone, foe }: AskTable): string {
 }
 /** The region a question is about, or the one where the player stands. */
 export const askWhere = (c: AskTable, r: AskRequest): number => r.region ?? c.s.sides[0].region;
+/** The match has no day after this one. */
+export const askLastDay = (s: KernelState): boolean => s.day + 1 >= s.rules.totalDays;
 export const askNextSeason = (s: KernelState): number | null => { const day = Math.floor((s.day - 1) / 7) * 7 + 8; return day < s.rules.totalDays ? day : null; };
 /** What the whole bag, or one good, sells for in a region today. */
 export function askSaleIn(s: KernelState, region: number, good: number | null): number {

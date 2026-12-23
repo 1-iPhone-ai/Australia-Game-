@@ -470,7 +470,7 @@ export function kernelReadRules(gameState: unknown, settings: unknown): KernelRu
     // A contested match is played on the eight regions, and to its last day: the finale may turn it.
     version: kernelNumber(live.rulesVersion), tables: kernelTables(Boolean(set.externalTerritoriesEnabled) && contest === null), totalDays: Math.max(2, Math.floor(kernelNumber(set.totalDays, 30))),
     goal, ties, duel: mode === 'ai',
-    mercy: contest === null && mercyRuleSuspension({ selectedMode: mode, scenarioActive: mode === 'scenario' || Boolean(set.scenarioModeEnabled), matchShapeEnabled: set.matchShapeEnabled === true }) === null,
+    mercy: mercyRuleSuspension({ selectedMode: mode, scenarioActive: mode === 'scenario' || Boolean(set.scenarioModeEnabled), matchShapeEnabled: set.matchShapeEnabled === true, contested: contest !== null }) === null,
     limited: set.actionLimitsEnabled !== false, actions: [kernelNumber(set.playerActionsPerDay, 3) || 3, kernelNumber(set.aiActionsPerDay, 3) || 3], costs: [costs(false), costs(true)],
     extraAllowed: set.allowActionOverride !== false, extraPrice: kernelNumber(set.overrideCost ?? set.actionOverrideCost, 250), extraMax: kernelNumber(set.maxDailyOverrides, 3) || 3, stakeCap: set.dynamicWagerEnabled ? null : 500,
     ceiling: v101OddsCeilingFor(live) ?? 0.95, payCurve: isV101Match(live), handicap: mode === 'ai' && allowsAdaptiveHandicap(set), cashOut: set.allowCashOut === true,

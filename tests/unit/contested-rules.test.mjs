@@ -90,9 +90,9 @@ test('a region is backed once a day by each side, and again the next morning', (
   for (const seat of [0, 1]) { s.turn = seat; g.kernelEndTurn(s, seat); } g.kernelNight(s, dice); assert.equal(g.kernelRefusal(s, 0, back), null);
 });
 
-test('backing costs what a region pays in a night, and the Businessman nothing', () => {
-  const { contest } = newRules(g, 'contested').rules; assert.deepEqual(contest.backing, contest.income);
-  for (let who = 0; who < 4; who++) { const { s } = fresh('australia', 3, [who, (who + 1) % 4]), plain = (s.star + 1) % 8; assert.equal(g.kernelBackingPrice(s, 0), CHARACTERS[who] === 'Businessman' ? 0 : g.kernelIncome(s, plain)); assert.equal(g.kernelIncome(s, s.star), 2 * g.kernelIncome(s, plain)); }
+test('backing costs less than a region pays in a night, and the Businessman nothing', () => {
+  const { contest } = newRules(g, 'contested').rules; assert.ok(contest.backing.every((price, i) => price < contest.income[i]));
+  for (let who = 0; who < 4; who++) { const { s } = fresh('australia', 3, [who, (who + 1) % 4]), plain = (s.star + 1) % 8; assert.equal(g.kernelBackingPrice(s, 0), CHARACTERS[who] === 'Businessman' ? 0 : contest.backing[s.chapter]); assert.equal(g.kernelIncome(s, s.star), 2 * g.kernelIncome(s, plain)); }
 });
 
 test('influence fades to whole points, and parts of points in a forecast lie between them', () => {

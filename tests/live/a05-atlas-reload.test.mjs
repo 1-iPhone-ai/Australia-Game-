@@ -19,10 +19,10 @@ async function play(t, cash, stop = () => false) {
   }
 }
 const pages = {
-  async whole(t, { who, seed, mode }) { const cash = {}; await toMenu(t); await startOnAtlas(t, { who, seed, mode, settings: SETTINGS }); await play(t, cash); replayAgrees(t, cash); return { now: matchNow(t), cash }; },
+  async whole(t, { who, seed, mode, contested = false }) { const cash = {}; await toMenu(t); await startOnAtlas(t, { who, seed, mode, settings: { ...SETTINGS, contestedRules: contested } }); await play(t, cash); replayAgrees(t, cash); return { now: matchNow(t), cash }; },
   /** Plays until the moment asked for, then the tab is gone. */
-  async until(t, { who, seed, mode, moment }) {
-    await toMenu(t); await startOnAtlas(t, { who, seed, mode, settings: SETTINGS });
+  async until(t, { who, seed, mode, moment, contested = false }) {
+    await toMenu(t); await startOnAtlas(t, { who, seed, mode, settings: { ...SETTINGS, contestedRules: contested } });
     let used = 0;
     await play(t, {}, when => {
       const day = t.L().gameState.day;
@@ -50,8 +50,9 @@ const pages = {
 
 if (inPage) await playPage(pages);
 else {
-  const MATCHES = [{ who: 0, seed: 611, mode: 'ai', moment: 'second chance' }, { who: 2, seed: 612, mode: 'ai', moment: 'middle of a day' }, { who: 1, seed: 613, mode: 'ai', moment: 'rival plays' }, { who: 3, seed: 614, mode: 'single', moment: 'middle of a day' }];
-  test('a closed tab loses nothing', { concurrency: 2 }, async all => { await Promise.all(MATCHES.map(given => all.test(`${['Tourist', 'Businessman', 'Explorer', 'Scientist'][given.who]}${given.mode === 'single' ? ' alone' : ''}: the tab closes (${given.moment}) and the match ends as if it had not`, async () => {
+  const MATCHES = [{ who: 0, seed: 611, mode: 'ai', moment: 'second chance' }, { who: 2, seed: 612, mode: 'ai', moment: 'middle of a day' }, { who: 1, seed: 613, mode: 'ai', moment: 'rival plays' }, { who: 3, seed: 614, mode: 'single', moment: 'middle of a day' },
+    { who: 0, seed: 615, mode: 'ai', moment: 'second chance', contested: true }, { who: 3, seed: 616, mode: 'ai', moment: 'rival plays', contested: true }];
+  test('a closed tab loses nothing', { concurrency: 2 }, async all => { await Promise.all(MATCHES.map(given => all.test(`${['Tourist', 'Businessman', 'Explorer', 'Scientist'][given.who]}${given.mode === 'single' ? ' alone' : given.contested ? ' on a contested map' : ''}: the tab closes (${given.moment}) and the match ends as if it had not`, async () => {
     const [whole, shut] = await Promise.all([openPage(import.meta.url, 'whole', { given }), openPage(import.meta.url, 'until', { given })]);
     const again = await openPage(import.meta.url, 'again', { storage: shut.storage });
     const { first } = again.result;

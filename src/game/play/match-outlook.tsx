@@ -2,7 +2,7 @@
 import React from 'react';
 import { type KernelPlay } from './kernel-play';
 import { atlasStakes, atlasValue } from './atlas-quotes';
-import { atlasAbout, atlasBest, atlasBetween, atlasChance, atlasFinish, atlasLead, atlasMoveOf, atlasOptions } from './atlas-view';
+import { atlasAbout, atlasBetween, atlasChance, atlasFinish, atlasLead, atlasMoveOf, atlasOptions } from './atlas-view';
 import { atlasRivalOf } from './atlas-host';
 // </imports>
 // ============================================================================
@@ -29,7 +29,7 @@ export interface MatchOutlook {
 export function matchOutlook(game: KernelPlay, canPlay: boolean, stake: number | null = null): MatchOutlook | null {
   if (!game.on) return null;
   const s = game.look(), rival = atlasRivalOf(s), ahead = game.outlook(), alone = rival === '', lead = Math.round(atlasLead(s, rival)), last = ahead.ahead[ahead.ahead.length - 1];
-  const bet = atlasStakes(s, stake).bet, best = canPlay && !s.over ? atlasBest(s, bet) : null, named = best ? atlasMoveOf(s, best, '') : null;
+  const bet = atlasStakes(s, stake).bet, best = canPlay && !s.over ? game.advice(stake) : null, named = best ? atlasMoveOf(s, best, '') : null;
   const side = (name: string, i: 0 | 1) => ({ name, now: atlasValue(s, Math.floor(ahead.now[i])), end: atlasAbout(s, ahead.end[i]) });
   return {
     chance: alone || ahead.chance === null ? '' : atlasChance(ahead.chance),

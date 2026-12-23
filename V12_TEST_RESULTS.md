@@ -203,6 +203,8 @@ No rule and no save format changed: new matches keep the stamp 1130.
 
 What it said and what came true, in the mounted game: 10-20% 17%, 20-30% 26%, 30-40% 38%, 40-50% 44%, 50-60% 55%, 60-70% 68%, 70-80% 82%, 80-90% 92%. For somebody who plays much worse than the adviser it is too hopeful in the first days (said 40-50%, came true 32% in the lab), because it takes a stranger for a good player until it has seen some days. Regions alone are above 0.10: who holds a region at the end hangs on a few late stakes. Both are fitted again when the new rival comes (beta 1).
 
+**A second, wider live check, made after the release.** 768 mounted matches with all four goals, four difficulties, four characters and three kinds of player (follows the adviser, sees one step, plays at random; `tools/lab/advice.mjs`, `--from` 401 to 434), 20,108 positions. All goals together score **0.110, above the limit of 0.10: FAIL on this mix.** Points 0.082, money 0.082, net worth 0.081, regions 0.198 (whoever leads: 0.216). By player 0.050 / 0.121 / 0.157. The first live check had only matches for money. The reason is in the matches for regions: somebody who does not follow the adviser gained only 0.56 of the regions the forecast expected. V11.5 repairs this (see there).
+
 **The adviser against V11.0's rival, by difficulty** (`tools/lab/duel.mjs --a tour --b old:<level> --mercy --matches 80 --from 100000`, the same character on both sides, both seats, 640 matches per level).
 
 | Difficulty | All | Tourist | Businessman | Explorer | Scientist | Cash, adviser : rival |

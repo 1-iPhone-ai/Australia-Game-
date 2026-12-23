@@ -1,7 +1,7 @@
 // Builds what is delivered, all from the files in src/:
 //   (V…) australia-game-with-ai.tsx     the whole game as one source file, styles and font inside, no self-tests
 //   release/australia-game.html         the same game as one page: open it with a double-click, no server and no internet needed
-//   npm run release            writes both, and checks that a second run gives exactly the same files
+//   npm run release            writes both, and checks that a second run gives exactly the same files and that the source file starts as it stands
 //   npm run release -- --check writes nothing, fails when the files in the repository are not what src/ gives
 //   npm run release -- --page <file>  only the one page, to that file: for a look at work in progress and for the browser checks
 import { build } from 'esbuild';
@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './modules.mjs';
 import { joinGame } from './join.mjs';
+import { loads } from './loads.mjs';
 
 const check = process.argv.includes('--check'), sha = t => crypto.createHash('sha256').update(t).digest('hex'), started = Date.now();
 const text = await joinGame({ tests: false });
@@ -35,6 +36,8 @@ if (only >= 0) {
   process.exit(0);
 }
 if (sha(html) !== sha(await page())) throw new Error('two builds of the same source differ');
+const stops = await loads(tsx);
+if (stops) throw new Error(`the source file does not start as it stands: ${stops}`);
 
 const files = [[path.join(ROOT, `(${label}) australia-game-with-ai.tsx`), tsx], [path.join(ROOT, 'release', 'australia-game.html'), html]];
 for (const [file, content] of files) {

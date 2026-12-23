@@ -8,9 +8,12 @@ import { type KernelState } from '../../kernel/state';
 import { kernelActionsLeft, kernelFare } from '../../kernel/play';
 import { atlasCash, atlasMany, atlasOffer, atlasPlus, atlasSales, atlasStakes, atlasValue } from '../play/atlas-quotes';
 import { atlasGoalWords, atlasGoods, atlasOpen, atlasRegionName, atlasStepsOf } from '../play/atlas-view';
-import { atlasByInfluence } from '../play/atlas-contest';
+import { atlasByInfluence, atlasInSight } from '../play/atlas-contest';
 import { type AskRequest } from './ask-request';
-import { askButton, askCountsMoney, askDo, askFacts, askFails, askHead, askMapped, type AskReply, askRow, type AskSaid, type AskTable, askText, askTries } from './ask-parts';
+import {
+  askButton, askCountsMoney, askDo, askFacts, askFails, askHead, askLastDay, askMapped, type AskReply, askRow, type AskSaid, type AskTable, askText,
+  askTries,
+} from './ask-parts';
 import { ASK_END_DAY, ASK_PILOT, ASK_TAKE_OVER } from './ask-moves';
 import { ASK_MENU } from './ask-rules';
 // </imports>
@@ -81,7 +84,7 @@ export function askSayPlanTab(c: AskTable): AskSaid {
     blocks: [
       askFacts([
         s.over ? null : askRow(days, 'the moves I would make, day by day, played with average luck'), askRow('The chart', `${alone ? 'what you had' : `your lead over ${foe}`} after every day${s.over ? '' : ', and the range it is likely to end in'}`),
-        s.over ? null : askRow('The outlook', `where ${alone ? 'you are' : 'both sides are'} likely to stand ${left < 5 ? 'at the end' : 'in five days'}`), s.over ? null : askRow('Other good moves', 'what else pays now'), s.over || s.rules.forecast < 1 ? null : askRow('Weather and events ahead', `what the next ${atlasMany(s.rules.forecast, 'day')} bring`), askRow('Look back', 'every earlier day as it was that morning')
+        s.over ? null : askRow('The outlook', `where ${alone ? 'you are' : 'both sides are'} likely to stand ${left < 5 ? 'at the end' : 'in five days'}`), s.over ? null : askRow('Other good moves', 'what else pays now'), atlasInSight(s).length === 0 ? null : askRow('Weather and events ahead', atlasInSight(s).length === 1 ? 'what tomorrow brings' : `what the next ${atlasInSight(s).length} days bring`), askRow('Look back', 'every earlier day as it was that morning')
       ]), askText(s.over ? 'Point at a day of the chart, or tap it, to read what happened then.' : 'It is worked out again after every move, so it changes when something succeeds or fails. It plays nothing by itself.')
     ],
     next: [s.over ? 'What does the chart show?' : 'What is the plan for the next five days?', 'Which plan is best?', 'What does the chart show?']
@@ -156,7 +159,7 @@ export function askSayStuck(c: AskTable, r: AskRequest): AskSaid {
     if (s.over) return ['The match is over, so nothing can be played any more.', 'You can look at every day once more, or start another match.', { key: 'new-match', title: 'New match' }];
     if (scene.wait === ASK_PILOT) return ['The Co-Pilot plays for you, so your own buttons wait.', 'Take over, and it stops at once.', ASK_TAKE_OVER];
     if (scene.wait !== '') return [`${scene.wait}, so your buttons wait.`, 'They come back by themselves.', { key: 'skip', title: 'Skip its turn' }];
-    if (s.rules.limited && kernelActionsLeft(s, 0) < 1) return ['You have no actions left today.', `You can still sell and pay back loans. Everything else waits for tomorrow${s.rules.extraAllowed ? ', or for one more action that you buy' : ''}.`, best ? askButton(c, best) : ASK_END_DAY];
+    if (s.rules.limited && kernelActionsLeft(s, 0) < 1) return ['You have no actions left today.', `You can still sell and pay back loans. ${askLastDay(s) ? (s.rules.extraAllowed ? 'Everything else takes one more action, which you can buy.' : 'Then end the day, and with it the match.') : `Everything else waits for tomorrow${s.rules.extraAllowed ? ', or for one more action that you buy' : ''}.`}`, best ? askButton(c, best) : ASK_END_DAY];
     if (cash < MINIMUM_WAGER) return [`You have ${atlasCash(cash)}: too little for a stake or a trip.`, `The smallest stake is ${atlasCash(MINIMUM_WAGER)}. Selling takes no action, work brings ${atlasCash(V101_WORK_WAGE)}, and a loan brings ${atlasCash(LOAN_AMOUNT)} at once.`, best ? askButton(c, best) : null];
     if (!old && r.region !== null && r.region !== side.region) return ['A tap on the map only shows a region.', 'The trip itself is the button "Travel here" in its tab, below the sites.', askButton(c, { t: 'travel', to: r.region })];
     if (open === 0) return [`${s.rules.contest?.shared ? 'Every site is closed' : 'You have won every site'} in ${atlasRegionName(s, side.region)}, so there is nothing left to try here.`, 'Travel to another region.', best ? askButton(c, best) : null];

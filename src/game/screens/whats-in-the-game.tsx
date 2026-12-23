@@ -1,6 +1,6 @@
 // <imports> written by `npm run imports`: do not edit this block
 import React, { useCallback, useEffect, useRef } from 'react';
-import { createDefaultAutoModeGlobalSettings, DEFAULT_GAME_SETTINGS } from '../data/default-settings';
+import { createDefaultAutoModeGlobalSettings, DEFAULT_GAME_SETTINGS, V115_CONTESTED_LABEL } from '../data/default-settings';
 import { type TeamBrainModeV63, type UISurfaceDefinition } from '../core/helpers';
 import { type GameSettingsState } from '../saves/save-load-replay';
 import { getTeamBrainPresetSettingsV63, normalizeTeamBrainModeV63 } from '../rules/actions-and-reducer';
@@ -21,7 +21,6 @@ import {
 import { V113_TEAMS_MASTER_KEY, V113_TEAMS_SOLO_SECTIONS, type V113GroupId, v113GroupMeta, v113GroupOfKey, v113HomeOf, v113LayersOn, v113TeamsOpen } from './settings-layers';
 import { v113LayeredEntry, v113SettingLabel } from './find-anything-words';
 import { V116_UI, v116OnClass } from './one-look';
-import { V115_CONTESTED_LABEL, V115_CONTESTED_TITLE } from '../data/foundations-v115';
 // </imports>
 // ============================================================================
 // SECTION 20BP: V11.0 WHAT'S IN THE GAME — ONE CARD FOR EVERY OPTIONAL FEATURE, WITH ITS REAL SWITCH (UX-4)
@@ -242,7 +241,7 @@ export const V114_CARDS: readonly V114Card[] = [
   { id: 'scenario_mode', map: 'Scenario mode', switches: [v114Sw('scenarioModeEnabled', v114T(V114_SCENARIO))], sentence: 'Plays a preset scenario with a fixed seed, set starting cash and objectives of its own.', needs: [], window: v114Place('screen:campaign_select_modal') },
   { id: 'dynamic_situations', map: 'Dynamic situations', switches: [v114Sw('v93ContentEnabled', { via: 'checkbox', title: '🎲 Match Variety' }, 'notFalse')], sentence: 'Contracts, decisions, events and crises turn up as the match goes on.', needs: [], window: v114Place('screen:intel_situations') },
   { id: 'match_shape', map: 'Secret objectives & Final Stretch', switches: [v114Sw('matchShapeEnabled', { via: 'checkbox', title: '🎯 Match Shape' }, 'true')], sentence: 'Each side draws two secret objectives worth points at the end, the side behind gets a boost, and the match ends with a high-stakes Final Stretch.', needs: [V114_NEED_RIVAL, V114_NEED_START] },
-  { id: 'contested_rules', map: V115_CONTESTED_LABEL, switches: [v114Sw('contestedRules', v114T(V115_CONTESTED_TITLE, 'true'), 'true')], sentence: 'You and the rival share one map, fight for its sites and hold regions that pay every night.', needs: [V114_NEED_RIVAL, V114_NEED_START] },
+  { id: 'contested_rules', map: V115_CONTESTED_LABEL, switches: [v114Sw('contestedRules', { via: 'set', label: V115_CONTESTED_LABEL, section: 'Gameplay → Contested Australia' })], sentence: 'You and the rival share one map, fight for its sites and hold regions that pay every night.', needs: [V114_NEED_RIVAL, V114_NEED_START] },
   { id: 'long_rivalry', map: 'The Long Rivalry (campaign)', switches: [v114Sw('rivalryCampaignEnabled', v114T('🗺️ The Long Rivalry'))], sentence: 'An eight-chapter campaign against one rival who remembers every chapter.', needs: [v114Note('Start it from the main menu with New Campaign')] },
   { id: 'rival_races', map: 'Rival Races', switches: [v114Sw('rivalRacesEnabled', v114T(V100_SETTINGS_HUB_SECTION_TITLE, 'true'), 'true')], sentence: 'Every few days a public race opens, such as first to win a challenge in a named state, and whoever wins it, you or the rival, takes the prize.', needs: [V114_NEED_RIVAL] },
   { id: 'daily_fixed', map: 'Daily Challenge (fixed rules)', switches: [v114Sw('dailyFixedRulesEnabled', v114T(V101_SETTINGS_HUB_SECTION_TITLE, 'true'), 'true')], sentence: "Today's Daily Seed match always uses the same character, length, goal and rival, so best scores compare fairly.", needs: [{ kind: 'switch', key: 'matchJournalEnabled', read: 'true', gates: [] }, V114_NEED_START] },
@@ -250,7 +249,7 @@ export const V114_CARDS: readonly V114Card[] = [
   // Your rival
   { id: 'rival_personality', map: 'Rival personality', switches: [v114Sw('opponentPersonalityEnabled', { via: 'checkbox', title: '🗣️ Opponent Personality' }, 'true')], sentence: 'The rival talks from what it remembers about you and shows what it is thinking in an Opponent panel.', needs: [V114_NEED_RIVAL] },
   { id: 'rival_taunts', map: 'Rival taunts', switches: [v114Sw('adaptiveAiTauntsEnabled', v114T(V114_ADAPTIVE))], sentence: "The rival sends you a short message after some of its turns, most often when it is well ahead.", needs: [V114_NEED_RIVAL] },
-  { id: 'special_abilities', map: 'Rival special abilities', switches: [v114Sw('aiSpecialAbilitiesEnabled', v114T('AI Difficulty'))], sentence: "The rival may use its own character's special ability, as you can use yours.", needs: [V114_NEED_RIVAL] },
+  { id: 'special_abilities', map: 'Rival special abilities', switches: [v114Sw('aiSpecialAbilitiesEnabled', v114T('AI Difficulty'))], sentence: "In team matches the rivals may use their characters' special abilities, as a single rival always does.", needs: [V114_NEED_RIVAL] },
   { id: 'rival_recap', map: 'Rival Recap', switches: [v114Sw('rivalRecapEnabled', v114T(V101_SETTINGS_HUB_SECTION_TITLE, 'true'), 'true')], sentence: "After the rival's turn, a card lists what it did and why, with the cash each move made or lost.", needs: [V114_NEED_RIVAL] },
   { id: 'adaptive_ai', map: 'Adaptive AI', switches: [v114Sw('adaptiveAiEnabled', v114T(V114_ADAPTIVE))], sentence: "In Team Mode an AI team that falls behind takes bigger risks, while the one-on-one rival announces the change and plays the same moves.", needs: [V114_NEED_RIVAL] },
   { id: 'ai_memory', map: 'AI memory', switches: [v114Sw('aiMemoryEnabled', v114T('🧠 AI Memory'))], sentence: "In Team Mode the AI players remember what happened in this match and let it nudge their choices, while a one-on-one rival plays the same without it.", needs: [] },

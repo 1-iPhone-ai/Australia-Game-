@@ -150,12 +150,12 @@ function mindBestAverage(s: KernelState, seat: KernelSeat, style: MindStyle, rea
   return best;
 }
 
-/** What better abilities bring in one later attempt: the sites a side would choose from, when all are open, before and after. */
-export function mindAbilityWorth(s: KernelState, seat: KernelSeat, style: MindStyle, more: readonly number[]): number {
-  const c = kernelCopy(s), side = c.sides[seat], sure = side.who.talents.sure;
+/** What better abilities bring in one later attempt, in dollars or in points: the sites a side would choose from, when all are open, before and after. */
+export function mindAbilityWorth(s: KernelState, seat: KernelSeat, style: MindStyle, more: readonly number[], points = false): number {
+  const c = kernelCopy(s), side = c.sides[seat], sure = side.who.talents.sure, { sites } = c.rules.tables;
   const best = (): number => {
     mindSurvey(c, seat, style, sure); mindSurveyMap(c, seat, style, MIND_SOLITARY);
-    return Array.from(mindWorth.subarray(0, c.rules.tables.sites.length)).sort((x, y) => y - x).slice(0, MIND_DECIDE.sites).reduce((sum, x) => sum + x, 0) / MIND_DECIDE.sites;
+    return sites.map((_, k) => k).sort((x, y) => mindWorth[y] - mindWorth[x]).slice(0, MIND_DECIDE.sites).reduce((sum, k) => sum + (points ? mindWins[k] * sites[k].points : mindWorth[k]), 0) / MIND_DECIDE.sites;
   };
   side.closed.fill(0);
   const before = best();
@@ -163,9 +163,9 @@ export function mindAbilityWorth(s: KernelState, seat: KernelSeat, style: MindSt
   return best() - before;
 }
 
-/** The actions still to come, each counted as many times as the stakes will have grown by then. */
+/** The actions still to come, each counted as many times as the stakes will have grown by then. Points do not grow with the stakes. */
 export function mindTriesLeft(s: KernelState, seat: KernelSeat): number {
-  const cap = s.rules.contest!.cap, now = kernelRise(s.rules, cap, s.chapter);
+  const cap = s.rules.goal === 'challenges' ? [1] : s.rules.contest!.cap, now = kernelRise(s.rules, cap, s.chapter);
   let left = kernelActionsLeft(s, seat);
   for (let day = s.day + 1; day < s.rules.totalDays; day++) left += s.rules.actions[seat] * kernelRise(s.rules, cap, kernelChapterOn(s.rules, day)) / now;
   return left;

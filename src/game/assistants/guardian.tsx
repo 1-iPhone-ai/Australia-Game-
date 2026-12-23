@@ -8271,6 +8271,8 @@ export interface CoPilotModalProps {
   moves?: V111AdviceMove[];
   onDoMove?: (id: string) => void;
   isPlayerTurn?: boolean;
+  /** V11.5: the button that starts it or lets it go on, while that is possible. */
+  go?: React.ReactNode;
   /** V10.1 (SECTION 20BG): the match's actions per day, and whether the match plays by V10.1 rules, so the cap slider can say how the two numbers relate. */
   matchActionsPerDay?: number;
   matchIsV101?: boolean;
@@ -8294,6 +8296,7 @@ export const CoPilotModal: React.FC<CoPilotModalProps> = ({
   moves = [],
   onDoMove,
   isPlayerTurn = true,
+  go = null,
   matchActionsPerDay,
   matchIsV101 = false,
   matchActionLimitsEnabled = true
@@ -8594,7 +8597,8 @@ export const CoPilotModal: React.FC<CoPilotModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="pt-3 border-t border-gray-700 flex justify-end">
+        <div className="pt-3 border-t border-gray-700 flex items-center justify-end gap-2">
+          {go}
           <button
             type="button"
             onClick={onClose}

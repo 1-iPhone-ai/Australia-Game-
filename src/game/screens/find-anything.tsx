@@ -1069,6 +1069,8 @@ export interface V110FindContext {
   facts?: Readonly<Partial<Record<V110FindFact, boolean>>>;
   /** isFirstRunActionVisible for the guided first match (a button it still hides is not offered either). */
   firstRunVisible?: (actionId: string) => boolean;
+  /** V11.5: the match is on the Atlas now ('contested': by rules of its own, which only the Atlas knows). */
+  atlas?: 'on' | 'contested';
   /** The live LAB card's availability (its own available / unavailableReason). */
   lab?: (cardId: string) => { available: boolean; reason: string } | null;
 }
@@ -1079,6 +1081,8 @@ export const V110_FIND_REASONS = {
   humanTurn: 'Wait for your turn.',
   settingsHost: 'Settings open from the main menu or a match.',
   firstRun: 'The guided first match shows this later.',
+  atlas: 'On the old play page: Menu › Old play page.',
+  contested: 'Not in a contested match, which is played on the Atlas.',
   none: 'Nothing to open.',
 } as const;
 const V110_FACT_REASONS: Readonly<Record<V110FindFact, string>> = {
@@ -1088,6 +1092,10 @@ const V110_FACT_REASONS: Readonly<Record<V110FindFact, string>> = {
   allChallengesCompleted: 'Appears once every challenge is done.',
   teamMode: 'Team Mode matches only.',
 };
+/** V11.5: what a contested match offers beside the Atlas. Every other window shows a match, or changes it, by the older rules. */
+const V115_CONTESTED_WINDOWS: readonly string[] = ['showNotifications', 'showProgress', 'showHelp', 'showSaveLoadModal', 'showSettings', 'settingsActiveTab', 'showSettingsViewFiltersPanel', 'showCoPilotModal', 'showShop', 'showSabotage', 'showAutoModeDiagnosticsDrawer'];
+const V115_OLD_CALLS: readonly V110FindCall[] = ['toggleMap', 'openNegotiations', 'openTuningLab', 'openPipelineInspector', 'openReplayStudio', 'openAskDrawer'];
+const v115FitsContested = (route: V110FindRoute): boolean => (route.kind === 'ui' ? Object.keys(route.patch).every(flag => V115_CONTESTED_WINDOWS.includes(flag)) : route.kind === 'call' ? !V115_OLD_CALLS.includes(route.call) : route.kind !== 'lab' && route.kind !== 'layer');
 /** Whether a result can open now, and if not why (and, for a switch that is off, a route to that switch). */
 export function v110FindAvailability(entry: V110FindEntry, ctx: V110FindContext): V110FindAvailability {
   const no = (reason: string, fallback: V110FindRoute | null = null, fallbackLabel: string = ''): V110FindAvailability => ({ available: false, reason, fallback, fallbackLabel });
@@ -1097,6 +1105,8 @@ export function v110FindAvailability(entry: V110FindEntry, ctx: V110FindContext)
   const matchOnly = needs.match || entry.route.kind === 'layer' || entry.route.kind === 'ask' || entry.route.kind === 'lab';
   if (matchOnly && ctx.gameMode !== 'game') return no(V110_FIND_REASONS.match);
   if (entry.route.kind === 'settings' && ctx.gameMode !== 'game' && ctx.gameMode !== 'menu') return no(V110_FIND_REASONS.settingsHost);
+  if (ctx.atlas === 'contested' && !v115FitsContested(entry.route)) return no(V110_FIND_REASONS.contested);
+  if (ctx.atlas === 'on' && entry.route.kind === 'layer') return no(V110_FIND_REASONS.atlas);
   for (const path of needs.on || []) {
     if (!v110SettingOn(ctx.settings, path)) {
       const key = path.split('.')[0];

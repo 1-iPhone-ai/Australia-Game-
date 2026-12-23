@@ -1693,4 +1693,8 @@ export function sanitizeTeamAutoModePolicy(input: unknown): TeamAutoModePolicy {
   } as TeamAutoModePolicy;
 }
 
-
+// Up here, because lists that are made while the game loads name them (Settings, Find Anything, What's in the game).
+/** The contested rules where they are switched on: the settings row, its section, Find Anything and the feature page. */
+export const V115_CONTESTED_LABEL = 'Contested Australia (trial)';
+export const V115_CONTESTED_TITLE = '⚔️ Contested Australia (trial)';
+export const V115_CONTESTED_DESCRIPTION = 'Your next match against the AI is played on one map for both of you: sites either side can take, regions that pay every night, stakes that rise. Off = Classic. A match in progress keeps the rules it started with.';

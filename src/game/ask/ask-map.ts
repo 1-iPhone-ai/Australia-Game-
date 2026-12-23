@@ -23,7 +23,7 @@ import {
 } from './ask-parts';
 import { askSaleButton, askSayMove } from './ask-moves';
 import { askSayFacts, askTalentsOf } from './ask-rules';
-import { askClosedBy, askContestRegion, askHeld, askLandRows, askOnce, askSecond } from './ask-contest';
+import { askClosedBy, askContestRegion, askEasy, askHeld, askLandRows, askOnce, askSecond } from './ask-contest';
 import { askSayStory } from './ask-story';
 import { askSayChanged, askSayFares, askSaySold, askSayWait, askSayWay } from './ask-days';
 // </imports>
@@ -147,7 +147,7 @@ export function askSaySite(c: AskTable, r: AskRequest): AskSaid {
     const rows = shown.map(offer => { const at = t.sites[offer.site].region; return askRow(t.sites[offer.site].name, `${only !== null ? '' : `${at === here ? 'here' : atlasRegionName(s, at)}: `}${tell(offer)}`, at === here ? askShort(c, offer.move, 'Try it') : askShort(c, { t: 'travel', to: at }, 'Travel')); });
     return {
       title: r.about === 'easy' ? `${place.name}${where}: ${atlasPercent(first.chance)} to win.` : r.about === 'prize' ? `${place.name}${where} pays most: ${atlasCash(first.prize)}.` : `${place.name}${where}, worth ${points ? `${atlasTenths(worth(first))} points` : atlasPlus(first.worth)} on average.`,
-      blocks: [askFacts(rows), askText(`${r.about === 'prize' ? `Prizes for a stake of ${atlasCash(first.move.stake)}. A large prize mostly means poor odds. ` : ''}${only === here ? '' : 'Fares are not counted here. '}${s.rules.contest?.shared ? 'A closed site' : 'A site you have won'} opens again when the season turns.`)],
+      blocks: [askFacts(rows), askText(`${r.about === 'prize' ? `Prizes for a stake of ${atlasCash(first.move.stake)}. A large prize mostly means poor odds. ` : ''}${only === here ? '' : 'Fares are not counted here. '}${s.rules.contest?.shared ? 'A closed site' : 'A site you have won'} ${askNextSeason(s) === null ? 'stays closed until the end' : 'opens again when the season turns'}.`)],
       offers: askOffers(rows), next: ['What should I do now?', r.about === 'best' ? 'Which site is the easiest?' : 'Which site is best?', only === here ? 'Where should I go?' : 'What are my odds here?']
     };
   }
@@ -214,10 +214,10 @@ function askSayStake(c: AskTable, r: AskRequest): AskSaid {
     }
   }
   const cash = has && two.length === 1 ? two[0] : Math.floor(side.cash), rich = kernelCopy(s); rich.sides[0].cash = cash;
-  const at = site ?? t.sitesIn[side.region][0], rows = [0.5, 0.65, 0.8].map(p => askRow(`At ${Math.round(p * 100)}%`, atlasCash(Math.max(MINIMUM_WAGER, mindStake(rich, 0, at, p, MIND_STEADY))))), offer = site === null || side.closed[site] ? null : atlasOffer(s, site, c.bet);
+  const at = site ?? t.sitesIn[side.region][0], sums = [0.5, 0.65, 0.8].map(p => ({ p, sum: Math.max(MINIMUM_WAGER, mindStake(rich, 0, at, p, MIND_STEADY)) })), rows = sums.map(({ p, sum }) => askRow(`At ${Math.round(p * 100)}%`, atlasCash(sum))), full = cash >= MINIMUM_WAGER && sums.every(({ sum }) => sum === limit), offer = site === null || side.closed[site] ? null : atlasOffer(s, site, c.bet);
   return {
     title: cash < MINIMUM_WAGER ? `The smallest stake is ${atlasCash(MINIMUM_WAGER)}.` : offer && cash === Math.floor(side.cash) ? `${atlasCash(offer.move.stake)} on ${t.sites[offer.site].name}.` : `With ${atlasCash(cash)}: ${atlasCash(Math.max(MINIMUM_WAGER, mindStake(rich, 0, at, 0.65, MIND_STEADY)))} at fair odds.`,
-    blocks: [askFacts(rows), askText(`These are stakes for ${atlasCash(cash)} in cash: more when the odds are good, never more than about half of it.${s.rules.totalDays - s.day > 7 ? ' The match is long enough for the average to work for you.' : ''} One site takes ${atlasCash(limit)} at most.`), ...(c.old ? [] : [askText('You can choose the most you will stake in the tab of the region.')])], next
+    blocks: full ? [askText(`With ${atlasCash(cash)} in cash I would stake the most a site takes, ${atlasCash(limit)}, at any odds worth trying: a loss of that size does not hurt you.`), ...(c.old ? [] : [askText('You can choose the most you will stake in the tab of the region.')])] : [askFacts(rows), askText(`These are stakes for ${atlasCash(cash)} in cash: more when the odds are good, never more than about half of it.${s.rules.totalDays - s.day > 7 ? ' The match is long enough for the average to work for you.' : ''} One site takes ${atlasCash(limit)} at most.`), ...(c.old ? [] : [askText('You can choose the most you will stake in the tab of the region.')])], next
   };
 }
 
@@ -247,9 +247,9 @@ function askSayAgain(c: AskTable, r: AskRequest): AskSaid {
 function askSaySureWin(c: AskTable): AskSaid {
   const { s, bet, best } = c, t = s.rules.tables, side = s.sides[0], { ability, talents } = side.who, here = side.region, left = side.abilityLeft >= 1, next = ['How does my ability work?', 'What should I do now?', 'Which site is best?'];
   if (talents.sure > 0) {
-    if (!left) return { title: `${ability} is used up today. It is back tomorrow.`, blocks: [askText(`It makes one site of difficulty ${talents.sure} or less a day a certain win.`)], next };
+    if (!left) return { title: `${ability} is used up today. It is back tomorrow.`, blocks: [askText(`It makes one site of ${askEasy(talents.sure)} a day a certain win.`)], next };
     const easy = t.sites.flatMap((site, k) => (side.closed[k] || site.difficulty > talents.sure || !atlasRegionKnown(t.regions[site.region]) ? [] : [atlasOffer(s, k, bet)])).sort((a, b) => b.prize - a.prize), mine = easy.filter(o => t.sites[o.site].region === here), shown = [...mine.slice(0, 3), ...easy.filter(o => t.sites[o.site].region !== here).slice(0, mine.length > 0 ? 1 : 3)];
-    if (shown.length === 0) return { title: 'No easy site is open for you now.', blocks: [askText(`${ability} only works at sites of difficulty ${talents.sure} or less.`)], next };
+    if (shown.length === 0) return { title: 'No easy site is open for you now.', blocks: [askText(`${ability} only works at sites of ${askEasy(talents.sure)}.`)], next };
     const rows = shown.map(o => { const at = t.sites[o.site].region; return askRow(t.sites[o.site].name, `${at === here ? '' : `${atlasRegionName(s, at)}: `}certain to win ${atlasCash(o.prize)}`, at === here ? askShort(c, o.move, 'Try it') : askShort(c, { t: 'travel', to: at }, 'Travel')); });
     return { title: `${t.sites[shown[0].site].name}: ${atlasCash(shown[0].prize)} for certain.`, blocks: [askFacts(rows), askText(`Use it where the prize is largest, and with the largest stake: nothing is at risk. It works once a day, and an unused one is lost overnight.`)], offers: askOffers(rows), next };
   }
@@ -341,9 +341,9 @@ export function askSayGoods(c: AskTable, r: AskRequest): AskSaid {
   if (r.about === 'trend') {
     const { word, until, share } = askTrend(s), shown = (good !== null ? [good] : bag.map(([g]) => g)).filter(g => g < t.priced).slice(0, 4), last = until > s.rules.totalDays - 1, tonight = until === s.day + 1;
     return {
-      title: tonight && !last ? 'Nobody can know: a new trend is drawn tonight.' : share > 0 ? `Prices are rising until day ${until - 1}.` : share < 0 ? `Prices are falling until day ${until - 1}.` : `Nobody can tell: prices are ${word}.`,
-      blocks: [...(shown.length === 0 ? [] : [askFacts(shown.map(g => { const usual = t.basePrice[g], tomorrow = s.prices[g] + 0.12 * (usual - s.prices[g]) + (until === s.day + 1 ? 0 : share * usual); return askRow(t.goods[g], `${atlasCash(s.prices[g])} today, usually ${atlasCash(usual)}, about ${atlasCash(tomorrow)} tomorrow`); }))]),
-        askText(`${last ? 'This trend lasts to the end of the match. ' : tonight ? `Prices are ${word} now. ` : `A new trend is drawn on day ${until}, and nobody can know it. `}Prices always drift back towards their usual level. Money in your hand can be staked today, which is nearly always worth more than waiting for a better price.`)],
+      title: tonight && !last ? 'Nobody can know: a new trend is drawn tonight.' : share !== 0 ? `Prices are ${share > 0 ? 'rising' : 'falling'} until ${last ? 'the end of the match' : `day ${until - 1}`}.` : `Nobody can tell: prices are ${word}.`,
+      blocks: [...(shown.length === 0 ? [] : [askFacts(shown.map(g => { const usual = t.basePrice[g], tomorrow = s.prices[g] + 0.12 * (usual - s.prices[g]) + (until === s.day + 1 ? 0 : share * usual); return askRow(t.goods[g], `${atlasCash(s.prices[g])} today, usually ${atlasCash(usual)}${s.day + 1 < s.rules.totalDays ? `, about ${atlasCash(tomorrow)} tomorrow` : ''}`); }))]),
+        askText(`${last ? '' : tonight ? `Prices are ${word} now. ` : `A new trend is drawn on day ${until}, and nobody can know it. `}Prices always drift back towards their usual level. Money in your hand can be staked today, which is nearly always worth more than waiting for a better price.`)],
       next: ['Should I sell now?', ...next.slice(0, 1), next[2]]
     };
   }
@@ -370,10 +370,12 @@ function askSayMake(c: AskTable, r: AskRequest): AskSaid {
     const good = r.good, name = t.goods[good], uses = new Set(t.recipes.flatMap(recipe => (recipe.inputs.some(([input]) => input === good) ? [t.goods[recipe.output]] : []))), rows = all.filter(x => uses.has(x.row.label)).slice(0, 3).map(x => x.row);
     return rows.length === 0 ? { title: `Nothing is made out of ${name}.`, blocks: [askText('It can only be sold. Selling uses no action.')], next: [`Where can I sell ${name}?`, 'What is worth making?', 'What should I do now?'] } : { title: `${atlasList([...uses].slice(0, 4))}${uses.size > 4 ? ` and ${uses.size - 4} more` : ''}.`, blocks: [askFacts(rows), ...(s.sides[0].goods[good] >= 1 ? [askText(`Sold as it is, your ${name} brings ${atlasCash(askSaleIn(s, here, good))} here, and selling uses no action.`)] : [])], offers: askOffers(rows), next: ['How does crafting work?', `Where can I sell ${name}?`, 'What should I do now?'] };
   }
-  const paying = all.filter(x => x.ready || x.rate > V101_WORK_WAGE).slice(0, 3), rows = (paying.length > 0 ? paying : all.slice(0, 2)).map(x => x.row), site = Math.max(0, ...atlasOpen(s, here).map(k => atlasOffer(s, k, bet).worth)), buying = r.about === 'buy';
+  const bag = s.sides[0].goods.flatMap((units, g) => (units >= 1 ? [g] : [])), mine = r.about === 'with', fits = mine && bag.length > 0 ? new Set(t.recipes.flatMap(recipe => (recipe.inputs.some(([input]) => bag.includes(input)) ? [t.goods[recipe.output]] : []))) : null;
+  if (fits?.size === 0) return { title: `Nothing: ${atlasList(bag.slice(0, 4).map(g => t.goods[g]))} can only be sold.`, blocks: [askText(`Sold here ${bag.length > 1 ? 'they bring' : 'it brings'} ${atlasCash(askSaleIn(s, here, null))}, and selling uses no action.`)], next: ['Should I sell now?', 'What is worth making?', 'What should I do now?'] };
+  const list = all.filter(x => !fits || fits.has(x.row.label)), paying = list.filter(x => x.ready || x.rate > V101_WORK_WAGE).slice(0, 3), rows = (paying.length > 0 ? paying : list.slice(0, 2)).map(x => x.row), site = Math.max(0, ...atlasOpen(s, here).map(k => atlasOffer(s, k, bet).worth)), buying = r.about === 'buy';
   return {
-    title: buying ? `Buying pays only to make something${paying.length > 0 ? `. Best now: ${paying[0].row.label}` : ', and nothing pays today'}.` : paying.length > 0 ? `${paying[0].row.label} pays best.` : 'No recipe pays more than plain work today.',
-    blocks: [askText(`${buying ? 'Goods cost more than they sell for, and you find some on every trip. Parts for something you make are the exception.' : 'A recipe takes one action for every good you buy and one to make it.'}${paying.length > 0 ? ` ${paying[0].row.label} brings about ${atlasPlus(paying[0].rate)} for each action.${paying[0].rate < site ? ` The best site here brings ${atlasPlus(site)}.` : ''}` : ''}`), askFacts(rows)], offers: askOffers(rows), next
+    title: buying ? `Buying pays only to make something${paying.length > 0 ? `. Best now: ${paying[0].row.label}` : ', and nothing pays today'}.` : mine && bag.length === 0 ? 'Nothing yet: your bag is empty.' : paying.length > 0 ? `${paying[0].row.label} pays best.` : `${mine ? 'Nothing that pays' : 'No recipe pays'} more than plain work today.`,
+    blocks: [askText(`${mine && bag.length === 0 ? 'You would have to buy every part first. ' : ''}${buying ? 'Goods cost more than they sell for, and you find some on every trip. Parts for something you make are the exception.' : 'A recipe takes one action for every good you buy and one to make it.'}${paying.length > 0 ? ` ${paying[0].row.label} brings about ${atlasPlus(paying[0].rate)} for each action.${paying[0].rate < site ? ` The best site here brings ${atlasPlus(site)}.` : ''}` : ''}`), askFacts(rows)], offers: askOffers(rows), next
   };
 }
 

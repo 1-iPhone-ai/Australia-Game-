@@ -486,7 +486,7 @@ export function runV99MatchJournalSelfTests(): V9SelfTestResult[] {
     click(good, 'v99-journal-seed-start'); click(good, 'v99-journal-daily'); click(good, 'v99-journal-replay-last');
     const solo = nodeTestIds(V99MatchJournalMenuCardView(cardProps(view, { seedMode: 'single' })));
     return (nodeTestIds(bad).includes('v99-journal-seed-error') && nodeTestIds(bad).includes('v99-journal-seed-start:disabled') && !nodeTestIds(good).includes('v99-journal-seed-error')
-      && json(started) === json([{ mode: 'grand_tour', difficulty: 'hard', seed: 4242, character: null }, view.daily?.start]) && !solo.includes('v99-journal-seed-difficulty') && nodeTestIds(good).includes('v99-journal-seed-difficulty')) || json(started);
+      && json(started) === json([{ mode: 'grand_tour', difficulty: 'hard', seed: 4242, character: null, asChosen: true /* V11.5: by the rules chosen at the setup */ }, view.daily?.start]) && !solo.includes('v99-journal-seed-difficulty') && nodeTestIds(good).includes('v99-journal-seed-difficulty')) || json(started);
   });
   check('v99mj_44_menu_bests_toggle', 'More than three bests are folded behind "Show all"', () => {
     const record = fileAll(['Tourist', 'Businessman', 'Explorer', 'Scientist'].flatMap(c => [draft({ character: c }), draft({ character: c, difficulty: 'hard' })]));

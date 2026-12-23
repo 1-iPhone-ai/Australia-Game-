@@ -29,6 +29,16 @@ test('every topic is answered in a contested match, and with nothing that only h
   assert.deepEqual([...odd], [], 'every question offered is understood'); assert.ok(asked > 1400, `${asked}`);
 });
 
+test('on the last day nothing is said about a day after it, by every set of rules', () => {
+  const last = [scene(0, { day: 29 }), scene(2, { day: 29 }), scene(3, { day: 29 }), scene(1, { kind: 'balanced', day: 29 }), scene(6, { kind: 'classic', day: 29, goal: 'money' })]; let asked = 0;
+  for (const x of last) for (const [topic] of g.ASK_CARDS) {
+    const q = g.askStandsFor(table(x), topic, g.ASK_NO_REQUEST); if (q === null) continue;
+    const { said } = ask(x, q); asked++;
+    if (!topic.startsWith('explain/')) for (const line of texts({ ...said, next: [] })) assert.doesNotMatch(line.replace('There is no tomorrow', ''), /tomorrow|another day|leave 0 actions|(closed|won) opens again when/i, `"${q}": ${line}`);
+  }
+  assert.ok(asked > 700, `${asked}`);
+});
+
 test('influence, the star region, backing and businesses are told as the rulebook has them', () => {
   for (const x of CONTESTED.filter(y => !y.s.over && !y.wait)) {
     const { s, rival } = x, star = s.star, side = s.sides[0], here = side.region, price = g.kernelBackingPrice(s, 0), of = r => `you ${s.sides[0].influence[r]}, ${rival} ${s.sides[1].influence[r]}`;
@@ -77,4 +87,21 @@ test('rules without businesses or without influence are answered, too', () => {
     const x = scene(1, { day: 8 }), s = g.kernelCopy(x.s), now = { ...x, s }; s.rules = { ...s.rules, contest: rules };
     for (const q of ['What are investments?', 'How does influence work?', 'What does the star on the map mean?', 'Should I buy the business in this region?', 'Which region should I take next?', 'Is my region safe?']) assert.ok(ask(now, q).said.title.length > 0, `${rules.name}: ${q}`);
   }
+});
+
+test('a decision is told as what it is: its three answers, the best one first, and what was chosen afterwards', () => {
+  const seen = new Map();
+  for (let n = 1; n < 260 && seen.size < g.KERNEL_DECISIONS.length; n++) {
+    const x = scene(n % 16, { day: 3 + 7 * (n % 4) + (n >> 2) % 3, n: 700 + n, spent: n % 2 }), { s } = x; if (!g.atlasAsked(s) || seen.has(s.asked.kind)) continue;
+    seen.set(s.asked.kind, n);
+    const { best } = about(x), names = g.kernelDecision(s.asked).options.map((_, i) => g.atlasOptionName(s, i)), today = ask(x, 'What should I decide today?').said;
+    assert.deepEqual(today.blocks[0].rows.map(row => row.label), names, 'all three answers'); for (const row of today.blocks[0].rows) assert.match(row.text, x.ahead.chance === null ? /./ : /Win chance (<?>?\d+%)/);
+    if (best?.t === 'decide') for (const q of ['What should I do now?', 'Why?', 'How sure are you?', 'What else could I do?']) {
+      const { said } = ask(x, q), rest = said.blocks.find(b => b.kind === 'facts').rows.map(row => row.label);
+      assert.deepEqual(rest, names.filter((_, i) => i !== best.option), `"${q}": the other two`); assert.doesNotMatch(lines(said), /runner-up/, q);
+    }
+    assert.match(lines(ask(x, 'How do the decisions work?').said), /three to choose from/);
+    x.ahead = x.play({ t: 'decide', option: 1 }); assert.match(ask(x, 'What should I decide today?').said.title, new RegExp(`You have decided for today: “${names[1]}”`));
+  }
+  assert.equal(seen.size, g.KERNEL_DECISIONS.length, `every kind was asked: ${[...seen.keys()]}`);
 });

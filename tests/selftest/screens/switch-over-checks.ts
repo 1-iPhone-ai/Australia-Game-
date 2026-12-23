@@ -74,7 +74,7 @@ export function v116RealSaves(): Readonly<Record<string, string>> {
 }
 
 /** The map's counts after UX-6: what the walk visits. */
-export const V116_MAP_COUNTS = { settings: 605 /* V11.3: + the Atlas switch */, v101Settings: 599, indexedSections: 92, sections: 93, windowIds: 91, unused: 8, shortcuts: 17, labCards: 48, cards: 101 } as const;
+export const V116_MAP_COUNTS = { settings: 606 /* V11.3: + the Atlas switch; V11.5: + the contested rules */, v101Settings: 599, indexedSections: 93, sections: 94, windowIds: 91, unused: 8, shortcuts: 17, labCards: 48, cards: 102 } as const;
 
 /** The ids only the new layout has (Find Anything's box, What's in the game, the side panel): with the classic layout on, none of them is in use, as in V10.1. */
 export const V116_NEW_LAYOUT_IDS: readonly string[] = ['find_anything', 'whats_in_the_game', 'docked_panel'];
@@ -122,7 +122,7 @@ export function runV116SwitchOverSelfTests(): V9SelfTestResult[] {
     const values = new Map<string, unknown>(Object.entries(DEFAULT_GAME_SETTINGS));
     const fingerprint = v113Fingerprint(json(mapKeys.map(k => [k, k === 'matchRecoveryEnabled' ? values.get(k) !== true : values.get(k)]))); // V11.3: the autosave is on by default, the one changed default
     const extra = keys.filter(k => !V110_MAP_SETTING_KEYS.includes(k)).sort();
-    return (fingerprint === V113_V101_FINGERPRINTS.defaults && json(extra) === json(['atlasPlayScreen' /* V11.3 */, 'classicLayoutV101', 'dockedPanelEnabled', 'findAnythingEnabled', 'settingsLayersEnabled', 'whatsInTheGameEnabled'])
+    return (fingerprint === V113_V101_FINGERPRINTS.defaults && json(extra) === json(['atlasPlayScreen' /* V11.3 */, 'classicLayoutV101', 'contestedRules' /* V11.5 */, 'dockedPanelEnabled', 'findAnythingEnabled', 'settingsLayersEnabled', 'whatsInTheGameEnabled'])
       && keys.length === V116_MAP_COUNTS.settings && DEFAULT_GAME_SETTINGS.classicLayoutV101 === false) || json({ fingerprint, extra });
   });
 
@@ -393,7 +393,7 @@ export function runV116SwitchOverSelfTests(): V9SelfTestResult[] {
   });
 
   // ---- 8. The map walk, in the new layout and in classic --------------------------------------------------------------------------------------------
-  check('v116so_32_walk_new_layout', 'Walk, new layout: every window id (the 8 unused aside), section, setting (604), shortcut (17), LAB card (48) and card (101) is a Find Anything result, and the classic switch\'s result can open now', () => {
+  check('v116so_32_walk_new_layout', 'Walk, new layout: every window id (the 8 unused aside), section, setting (606), shortcut (17), LAB card (48) and card (102) is a Find Anything result, and the classic switch\'s result can open now', () => {
     const merged = v115IndexFor(v114IndexWithFeatures(base), defaults());
     const registry = Object.keys(UI_SURFACE_REGISTRY);
     const sections = [...SETTINGS_HUB_SECTION_INDEX.map(s => s.id), V110_BALANCE_LAB_SECTION.id];
@@ -407,7 +407,7 @@ export function runV116SwitchOverSelfTests(): V9SelfTestResult[] {
     ];
     const classic = v110FindResults(base, 'classic layout', ctxFor(defaults(), 'menu'), 3)[0];
     return (lost.length === 0 && registry.length === V116_MAP_COUNTS.windowIds && sections.length === V116_MAP_COUNTS.sections && keys.length === V116_MAP_COUNTS.settings
-      && V110_MAP_SHORTCUT_IDS.length === 17 && V110_MAP_LAB_CARD_IDS.length === 48 && merged.filter(e => e.kind === 'feature').length === 101 && classic?.availability.available === true) || json({ lost: lost.slice(0, 8), registry: registry.length, sections: sections.length });
+      && V110_MAP_SHORTCUT_IDS.length === 17 && V110_MAP_LAB_CARD_IDS.length === 48 && merged.filter(e => e.kind === 'feature').length === V116_MAP_COUNTS.cards && classic?.availability.available === true) || json({ lost: lost.slice(0, 8), registry: registry.length, sections: sections.length });
   });
   check('v116so_33_walk_classic', 'Walk, classic: every V10.1 id keeps its V10.1 row in the surface manager\'s table, every one of the 604 settings keeps a classic home (a hub section, its window, the LAB) or is named as having no control, the 17 shortcut groups and 48 LAB cards are all there, and only the three new-layout ids go unused', () => {
     const c = withClassic();

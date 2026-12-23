@@ -38,7 +38,7 @@ const CLAIMS = [
   [/^New record! Most valuable sale: (.+) for \$([\d,]+)$/, (c, m) => c.record.push(num(m[2]))],
 ];
 /** What can follow the result in the same message ("… Level 2! Every ability +1."): no cash and no goods in these sentences. */
-const MORE = / (?:Level \d+! Every ability \+\d+\.|Mastery Unlocked: [^!]+!|⚔️ Master of Challenges! Free challenge attempt!|Efficiency Expert: this move used no action\.|First trip of the day: no action used\.|Tourist bonus: No action cost for tourism crafting!|[A-Z][\w' ]+: you may try [^.]+ once more, with better odds\.|You now (?:control|hold) [^!]+!)$/u;
+const MORE = / (?:Level \d+! Every ability \+\d+\.|Mastery Unlocked: [^!]+!|⚔️ Master of Challenges! Free challenge attempt!|Efficiency Expert: this move used no action\.|First trip of the day: no action used\.|Tourist bonus: No action cost for tourism crafting!|[A-Z][\w' ]+: you may try [^.]+ once more, (?:with better odds|at the same odds and without an action)\.|You now (?:control|hold) [^!]+!)$/u;
 /** The sentence with the result alone. */
 export const headline = text => { let x = text; while (MORE.test(x)) x = x.replace(MORE, ''); return x; };
 const claimOf = text => { for (const x of [text, headline(text), headline(text).replace(/\.$/, '')]) for (const [r, book] of CLAIMS) { const m = r.exec(x); if (m) return c => book(c, m); } return null; };

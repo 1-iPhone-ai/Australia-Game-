@@ -8,6 +8,7 @@ const node = process.execPath, jobs = process.env.JOBS || '3', only = process.ar
 const unit = path.join(ROOT, 'tests', 'unit');
 const CHECKS = [
   ['imports', 'the import blocks of the source files are up to date', [node, 'tools/build/imports.mjs', '--check']],
+  ['starts', 'the joined file starts as it stands: every constant is defined before it is read', [node, 'tools/build/loads.mjs']],
   ['types', 'strict type check of the source files and the self-tests', [node, '--max-old-space-size=8192', 'node_modules/typescript/bin/tsc', '-p', 'tsconfig.json', '--pretty', 'false']],
   ['actions', 'no action type without a handler', [node, 'tools/check-action-types.mjs']],
   ['styles', 'no more styles than before', [node, 'tools/build/style-census.mjs']],

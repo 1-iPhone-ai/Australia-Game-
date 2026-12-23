@@ -9,7 +9,7 @@ const LEVELS = ['easy', 'medium', 'hard', 'expert'], PLAYERS = ['adviser', 'fast
 
 /** One match, with the forecast the game would show: on every morning, and before and after every move of the player if wanted. Under the contested rules against the rival's own brain, otherwise against V11.0's. */
 function watched({ seed, goal, level, name, set = 'classic', moves = false }, look) {
-  const rnd = generator(seed), pick = () => PEOPLE[Math.floor(rnd() * 4)], who = [pick(), pick()], habits = new g.MindHabits(), mine = player(name, { seed }), say = s => g.mindForecast(s, level, habits);
+  const rnd = generator(seed), pick = () => PEOPLE[Math.floor(rnd() * 4)], who = [pick(), pick()], habits = new g.MindHabits(), mine = player(name === 'adviser' ? `adviser:${level}` : name, { seed, habits }), say = s => g.mindForecast(s, level, habits);
   let begun = false;
   const dawn = s => { if (!s.over) look({ when: 'morning', s, said: say(s), habits, level }); };
   let before = null;
@@ -52,6 +52,19 @@ for (const [set, most] of [['classic', 0.02], ['balanced', 0.02], ['australia', 
   });
   t.diagnostic(`${moves} moves, the chance fell after ${falls} (${(100 * falls / moves).toFixed(2)}%), at worst by ${-worst} points`);
   assert.ok(moves > 500); assert.ok(falls / moves <= most, `${falls} of ${moves}`); assert.ok(worst >= (set === 'australia' ? -6 : -3), `${worst}`);
+});
+
+test('on a contested map no plan is told as much better than the adviser\'s own, and a worse one is told as worse', t => {
+  let better = 0, asked = 0, most = 0, worse = 0;
+  for (let i = 0; i < 8; i++) watched({ seed: 521000 + i, goal: [...GOALS, 'regions'][i % 4], level: 'hard', name: 'adviser', set: 'australia' }, ({ when, s, said, habits, level }) => {
+    if (when !== 'morning' || s.day % 4 !== 2) return;
+    for (const way of [{ home: s.sides[0].region }, { land: 0 }, { extra: 0.8 }, { low: 0.1, high: 0.1, cap: 200 }]) {
+      const told = g.mindForecast(s, level, habits, { ...g.MIND_STEADY, ...way }), change = told.chance - said.chance; asked++; if (change > 0.02) better++; if (change < -0.1) worse++; most = Math.max(most, change);
+      if (change > 0) assert.ok(told.end[0] - told.end[1] > said.end[0] - said.end[1] - 1 || told.ahead.at(-1)[2] - told.ahead.at(-1)[0] !== said.ahead.at(-1)[2] - said.ahead.at(-1)[0], 'the finish told with it fits the chance');
+    }
+  });
+  t.diagnostic(`${asked} plans: ${better} told as more than two points better, at most by ${(100 * most).toFixed(1)}; ${worse} as more than ten worse`);
+  assert.ok(asked > 150); assert.ok(most < 0.08, `${most}`); assert.ok(worse > asked / 10, `${worse}`);
 });
 
 test('on a contested map a gift never makes the chance look worse', t => {

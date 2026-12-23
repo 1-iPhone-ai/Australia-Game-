@@ -98,10 +98,10 @@ const HABITS = {
   careful: { nerve: 0.4, low: 0.04, high: 0.2, extra: 0 }, bold: { nerve: 1.6, low: 0.3, high: 1 }, // stakes little, stakes much
   settled: { leave: 0.35 }, thrifty: { extra: 0, land: 0 } // stays where it is as long as anything pays, puts no money into the map or into extra actions
 };
-export function chooser(g, name, { style = {}, reach = {}, seed = 1 } = {}) {
+export function chooser(g, name, { style = {}, reach = {}, seed = 1, habits = null } = {}) {
   const how = { ...g.MIND_STEADY, ...style }, far = { ...g.MIND_REACH, ...reach }, [kind, level] = name.split(':');
-  const fresh = kind === 'adviser' ? new g.MindHabits() : null;
-  if (kind === 'adviser') return (s, seat) => { if (seat !== 0) throw new Error('The adviser speaks to the player: use "tour" for the other seat.'); if (!g.atlasAsked(s)) return g.atlasBest(s, g.atlasStakes(s, null).bet); const foresee = state => g.mindForecast(state, level ?? 'expert', fresh); return g.atlasAdvice({ s, stake: null, ahead: foresee(s), foresee }); };
+  const own = kind === 'adviser' ? new g.MindHabits() : null; let day = 0; // without `habits` the adviser knows this morning's plan, but not how the player has done so far
+  if (kind === 'adviser') return (s, seat) => { if (seat !== 0) throw new Error('The adviser speaks to the player: use "tour" for the other seat.'); if (!habits && s.day !== day) { day = s.day; own.start(s); } if (!g.atlasAsked(s)) return g.atlasBest(s, g.atlasStakes(s, null).bet); const foresee = state => g.mindForecast(state, level ?? 'expert', habits ?? own); return g.atlasAdvice({ s, stake: null, ahead: foresee(s), foresee }); };
   if (kind === 'fast') return (s, seat) => g.mindForage(s, seat, how, undefined, far);
   if (HABITS[kind]) { const habit = { ...how, ...HABITS[kind] }, noise = generator(seed); return (s, seat) => claim(g, s, seat) ?? g.mindForage(s, seat, habit, habit.blur ? noise : undefined, g.MIND_SOLITARY); }
   if (kind === 'tour') return (s, seat) => g.mindTour(s, seat, how, far);

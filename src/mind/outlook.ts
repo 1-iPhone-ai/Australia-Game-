@@ -16,9 +16,10 @@ export interface MindToday {
   /** What each side adds to its value on the match goal, and how far the dice may carry it from that (a variance, in the same unit). */
   readonly gain: readonly [number, number];
   readonly dice: readonly [number, number];
-  /** The match when the player's own turn is over, and when the other side has finished the day too. */
+  /** The match when the player's own turn is over. */
   readonly evening: KernelState;
-  readonly dusk: KernelState;
+  /** And when the other side has finished the day too: on a contested map in every way to travel, by the older rules in one. */
+  readonly dusks: readonly KernelState[];
 }
 /** The same for the days after today, added up: one entry per evening, from tonight (nothing yet) to the last. */
 export interface MindLater { readonly gains: ReadonlyArray<readonly [number, number]>; readonly dice: ReadonlyArray<readonly [number, number]> }
@@ -62,20 +63,26 @@ function mindLastNight(s: KernelState): void {
 /** Finishes today on averages: the player as the adviser says, the other side in the style of `foe`. `s` is used up (pass a copy). */
 export function mindToday(s: KernelState, style: MindStyle = MIND_STEADY, foe: MindStyle = MIND_STEADY): MindToday {
   const goal = s.rules.goal, now = [kernelGoalValue(s, 0, goal), kernelGoalValue(s, 1, goal)], spread: KernelSpread = { v: [0, 0], strict: true };
-  if (s.turn === 0) { mindDay(s, 0, () => (s.rules.contest ? mindSteadily(s, 0, style) : mindTour(s, 0, style)), spread); s.turn = 1; }
-  const evening = kernelCopy(s);
-  if (s.rules.duel) mindDay(s, 1, () => mindSteadily(s, 1, foe), spread);
-  mindLastNight(s);
-  return { gain: [mindValue(s, 0, 1) - now[0], mindValue(s, 1, 1) - now[1]], dice: spread.v, evening, dusk: s };
+  if (s.turn === 0) { mindDay(s, 0, () => (s.rules.contest ? mindForage(s, 0, style) : mindTour(s, 0, style)), spread); s.turn = 1; }
+  // On a contested map every move of the player can send the other side somewhere else today, so its ways are averaged from tonight on.
+  const ways = s.rules.contest && s.rules.duel ? MIND_WAYS : [1], part = 1 / ways.length, gain: [number, number] = [-now[0], -now[1]], dice: [number, number] = [spread.v[0], 0];
+  const dusks = ways.map(way => {
+    const c = kernelCopy(s), own: KernelSpread = { v: [0, 0], strict: true };
+    if (s.rules.duel) mindDay(c, 1, () => mindSteadily(c, 1, { ...foe, leave: foe.leave * way }), own);
+    mindLastNight(c);
+    gain[0] += part * mindValue(c, 0, 1); gain[1] += part * mindValue(c, 1, 1); dice[1] += part * own.v[1];
+    return c;
+  });
+  return { gain, dice, evening: s, dusks };
 }
 
-/** Plays from the evening of today to the end of the match, in every way to travel, and averages what each side adds. */
-export function mindLater(evening: KernelState, style: MindStyle = MIND_STEADY, foe: MindStyle = MIND_STEADY): MindLater {
+/** Plays from the end of today to the end of the match, in every way to travel, and averages what each side adds. */
+export function mindLater({ evening, dusks }: MindToday, style: MindStyle = MIND_STEADY, foe: MindStyle = MIND_STEADY): MindLater {
   const seats: readonly KernelSeat[] = evening.rules.duel ? [0, 1] : [0], part = 1 / MIND_WAYS.length;
   const gains: Array<[number, number]> = [[0, 0]], dice: Array<[number, number]> = [[0, 0]];
-  for (const way of MIND_WAYS) {
-    const c = kernelCopy(evening), styles = [{ ...style, leave: style.leave * way }, { ...foe, leave: foe.leave * way }], spread: KernelSpread = { v: [0, 0] };
-    if (seats.length > 1) mindDay(c, 1, () => mindSteadily(c, 1, styles[1]), { v: [0, 0] });
+  for (const [i, way] of MIND_WAYS.entries()) {
+    const done = dusks.length > 1, c = kernelCopy(done ? dusks[i] : evening), styles = [{ ...style, leave: style.leave * way }, { ...foe, leave: foe.leave * way }], spread: KernelSpread = { v: [0, 0] };
+    if (seats.length > 1 && !done) mindDay(c, 1, () => mindSteadily(c, 1, styles[1]), { v: [0, 0] });
     const from = [mindValue(c, 0, 1), mindValue(c, 1, 1)];
     for (let day = 1; c.day + 1 < c.rules.totalDays; day++) {
       kernelExpectNight(c);
@@ -91,7 +98,7 @@ export function mindLater(evening: KernelState, style: MindStyle = MIND_STEADY, 
 /** The rest of the match from a position on (`s` is not changed). */
 export function mindCourse(s: KernelState, style: MindStyle = MIND_STEADY, foe: MindStyle = MIND_STEADY): MindCourse {
   const today = mindToday(kernelCopy(s), style, foe);
-  return { today, later: mindLater(today.evening, style, foe) };
+  return { today, later: mindLater(today, style, foe) };
 }
 
 /** The chance that a normally distributed number with mean `x` and spread 1 lies above zero. */

@@ -1528,6 +1528,17 @@ export interface PlayerControlStatusBarProps {
   firstRunCompact?: boolean;
 }
 
+/** Hands the turns over to the Co-Pilot, or lets it go on (V11.5). It stands wherever its mode can be chosen, and is not there while neither is possible. */
+export function CoPilotGo({ control, onStart, onResume }: { control: PlayerControlState; onStart: () => void; onResume: () => void }) {
+  const resume = control.canResume; if (!resume && !(control.canStart && control.startLabel)) return null;
+  return (
+    <button type="button" onClick={resume ? onResume : onStart} data-testid={resume ? 'copilot-resume-button' : 'copilot-start-button'}
+      className={`px-3 py-1.5 rounded-lg ${resume ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-sky-600 hover:bg-sky-500'} text-white text-xs font-bold`}>
+      {resume ? '▶️ Resume Co-Pilot' : `▶ ${control.startLabel}`}
+    </button>
+  );
+}
+
 /** The persistent "who controls my player" indicator. Exactly one headline — never contradictory. */
 const PlayerControlStatusBarView: React.FC<PlayerControlStatusBarProps> = ({ control, theme, onTakeControl, onStart, onResume, onOpenControl, onReviewApproval, lastDeltas, firstRunCompact }) => {
   const tone = V9_TONE_CLASSES[control.tone] || V9_TONE_CLASSES.neutral;
@@ -1588,16 +1599,7 @@ const PlayerControlStatusBarView: React.FC<PlayerControlStatusBarProps> = ({ con
             🛑 Take Control
           </button>
         )}
-        {control.canResume && (
-          <button type="button" onClick={onResume} data-testid="copilot-resume-button" className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
-            ▶️ Resume Co-Pilot
-          </button>
-        )}
-        {control.canStart && control.startLabel && !control.canResume && (
-          <button type="button" onClick={onStart} data-testid="copilot-start-button" className="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">
-            ▶ {control.startLabel}
-          </button>
-        )}
+        <CoPilotGo control={control} onStart={onStart} onResume={onResume} />
         {onOpenControl && control.owner !== 'ai_only' && (
           <button type="button" onClick={onOpenControl} className={`${theme.buttonSecondary} px-2.5 py-1.5 rounded-lg text-xs font-semibold`}>
             Change control

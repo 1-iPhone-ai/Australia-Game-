@@ -75,7 +75,7 @@ export type MatchSeedSettingsView = Partial<Pick<GameSettingsState, 'worldRngMod
  * seed, a campaign chapter's seed, "play this seed again"); `settings` are the settings the new match starts with when
  * they are not the live ones yet (a scenario applies its settings in the same tick it starts the match).
  */
-export interface MatchStartOverrides { seed?: number | null; settings?: GameSettingsState; dailyChallenge?: V101DailyChallengeRecord; /** V11.5: never by the contested rules (a campaign chapter) */ classic?: boolean } // V10.1 (SECTION 20BJ): dailyChallenge = the fixed-rules Daily the match is started as
+export interface MatchStartOverrides { seed?: number | null; settings?: GameSettingsState; dailyChallenge?: V101DailyChallengeRecord; /** V11.5: by the contested rules or never by them (a campaign chapter), whatever is chosen at the setup */ contested?: boolean } // V10.1 (SECTION 20BJ): dailyChallenge = the fixed-rules Daily the match is started as
 /** The versioned record behind MATCH_SERIAL_STORAGE_KEY. */
 export interface MatchSerialRecord { version: 1; serial: number }
 
@@ -492,7 +492,7 @@ export function soloMoneyMetricValue(actor: { money?: unknown; protectedCash?: u
 // ---- The mercy rule ----------------------------------------------------------------------------------------------------
 export const MERCY_STREAK_DAYS = 5;
 export const MERCY_RATIO = 5;
-export type MercySuspension = 'no_rival' | 'grand_tour' | 'scenario' | 'match_shape';
+export type MercySuspension = 'no_rival' | 'grand_tour' | 'scenario' | 'match_shape' | 'contested';
 export interface MercyTracker { player: number; ai: number }
 export interface MercyRuleInput {
   selectedMode: unknown;
@@ -500,6 +500,8 @@ export interface MercyRuleInput {
   scenarioActive: boolean;
   /** Secret objectives & Final Stretch is on (that flag owns the comeback and the finale). */
   matchShapeEnabled: boolean;
+  /** V11.5: a match under the contested rules is played to the last day. */
+  contested?: boolean;
   /** True when the win condition counts regions (then the rule is "majority and four ahead", not a ratio). */
   regionsGoal: boolean;
   playerValue: number; rivalValue: number;
@@ -515,7 +517,8 @@ export interface MercyRuleInput {
 export interface MercyRuleResult { suspended: MercySuspension | null; tracker: MercyTracker; ended: 'player' | 'rival' | null }
 
 /** Why the mercy rule does not run in this match, or null when it does. */
-export function mercyRuleSuspension(input: Pick<MercyRuleInput, 'selectedMode' | 'scenarioActive' | 'matchShapeEnabled'>): MercySuspension | null {
+export function mercyRuleSuspension(input: Pick<MercyRuleInput, 'selectedMode' | 'scenarioActive' | 'matchShapeEnabled' | 'contested'>): MercySuspension | null {
+  if (input.contested) return 'contested';
   if (input.selectedMode === 'single') return 'no_rival';
   if (input.selectedMode === 'grand_tour') return 'grand_tour';
   if (input.selectedMode === 'scenario' || input.scenarioActive) return 'scenario';

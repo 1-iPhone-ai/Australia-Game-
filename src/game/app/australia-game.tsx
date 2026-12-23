@@ -63,7 +63,7 @@ import {
   createDefaultLauncherSettings, createDefaultModalSizeSettings, createDefaultNegotiationCenterState, createDefaultNegotiationOptions,
   createDefaultNegotiationStats, createDefaultNotificationSettings, createDefaultRegionControlStats, createDefaultRescueSettings,
   createDefaultSafeAreaPreviewSettings, createDefaultSmartSettingsProfile, createDefaultUiRescueSettings, DEFAULT_FLOATING_UI_PRIORITY_MATRIX,
-  DEFAULT_GAME_SETTINGS, SETTINGS_HUB_FIELD_META,
+  DEFAULT_GAME_SETTINGS, SETTINGS_HUB_FIELD_META, V115_CONTESTED_DESCRIPTION, V115_CONTESTED_LABEL, V115_CONTESTED_TITLE,
 } from '../data/default-settings';
 import {
   type ActionTokenSource, type ActionTokenStatus, type ActorAdaptiveEffectState, type ActorAdaptiveModifierEntry, type ActorAiPlan,
@@ -261,10 +261,10 @@ import {
 import {
   applyPlayerControlModeToSettings, buildActivityIntelligenceAnswer, buildAlternativesIntelligenceAnswer, buildAskEngineIntelligenceAnswer,
   buildContextualActionSet, buildContextualCandidateButtons, buildWhyActionIntelligenceAnswer, ContextualActionPanel, type ContextualSurfaceInput,
-  derivePlayerControlState, type ExperienceLayer, ExperienceLayerNav, findContextualCandidate, type GameIntelligenceAnswer, GameIntelligenceAnswerCard,
-  type GameIntelligenceButton, isPlayerControlAuthorityIncrease, type LabEntry, type LabGroupId, LabWorkspace, mapConceptualModeToPlayerControlMode,
-  PLAYER_CONTROL_MODE_META, type PlayerControlMode, PlayerControlModeSelector, PlayerControlStatusBar, resolveHumanCoPilotSettings,
-  resolvePlayerControlMode, sanitizeExperienceLayer, type V9SelfTestResult,
+  CoPilotGo, derivePlayerControlState, type ExperienceLayer, ExperienceLayerNav, findContextualCandidate, type GameIntelligenceAnswer,
+  GameIntelligenceAnswerCard, type GameIntelligenceButton, isPlayerControlAuthorityIncrease, type LabEntry, type LabGroupId, LabWorkspace,
+  mapConceptualModeToPlayerControlMode, PLAYER_CONTROL_MODE_META, type PlayerControlMode, PlayerControlModeSelector, PlayerControlStatusBar,
+  resolveHumanCoPilotSettings, resolvePlayerControlMode, sanitizeExperienceLayer, type V9SelfTestResult,
 } from '../screens/play-experience';
 import {
   buildGIDomainFingerprints, composeGIFingerprint, createGIConversationContext, type GIActorView, type GIContractView, type GIConversationContext,
@@ -635,8 +635,8 @@ import {
 } from '../core/engine-integrity';
 import { V110_ESCAPE_FLAGS, V110_FIND_LABEL, V110_FIND_SECTION_ID, V110_FIND_SECTION_TITLE, v110SyncState, v110WindowSurfaceId } from '../data/foundations-v110';
 import {
-  useV110FindAnything, v110AfterPaint, v110AskDrawerKeyActive, type V110FindAnythingProps, V110FindButton, type V110FindContext, V110FindSettingsBody,
-  v110ScrollTo,
+  useV110FindAnything, V110_FIND_REASONS, v110AfterPaint, v110AskDrawerKeyActive, type V110FindAnythingProps, V110FindButton, type V110FindContext,
+  V110FindSettingsBody, v110ScrollTo,
 } from '../screens/find-anything';
 import { V113_LABEL, V113_SECTION_ID, V113_SECTION_TITLE, v113GroupForNav, V113LayoutSettingsBody, v113LearningModeSettings, v113SettingsLayers } from '../screens/settings-layers';
 import { RulesChoice, SettingSwitch, SetupChoice } from '../screens/setup-choices';
@@ -663,12 +663,9 @@ import {
   v111WithEdits, v111WorldBlocker, type V111WorldButton, type V111WorldParams, v111WorldPrice, V112_CHANGELOG,
 } from '../data/foundations-v111';
 import { isKernelMatch, V113_CHANGELOG, V114_CHANGELOG } from '../data/foundations-v113';
-import {
-  isContestedMatch, V115_CONTESTED_DESCRIPTION, V115_CONTESTED_LABEL, V115_CONTESTED_TITLE, V115_RETRY_LABEL, v115CharacterFor,
-  v115RulesVersionForNewMatch, v115TermsForNewMatch,
-} from '../data/foundations-v115';
+import { isContestedMatch, V115_RETRY_LABEL, v115CharacterFor, v115RulesVersionForNewMatch, v115TermsForNewMatch } from '../data/foundations-v115';
 import { kernelReadRules, kernelTalentsOf } from '../../kernel/state';
-import { kernelExtraPrice, kernelRefusal } from '../../kernel/play';
+import { kernelExtraPrice, kernelGoalValue, kernelHolder, kernelRefusal } from '../../kernel/play';
 import { kernelMatchDice } from '../../kernel/dice';
 import { kernelNewBoard } from '../../kernel/live';
 import { kernelNightStory } from '../../kernel/story';
@@ -10137,6 +10134,12 @@ function dispatchGameSettingsChange(
 	        return;
 	      }
 
+	      if (contested && atlasOn && e.altKey && !e.ctrlKey && !e.metaKey && (key === 'c' || key === 's' || e.code === 'KeyS')) { // V11.5: the Command Center and the Strategy Planner think by the older rules
+	        e.preventDefault?.();
+	        if (key !== 'c' || gameSettings.aiCommandCenterUiEnabled) addNotification(V110_FIND_REASONS.contested, 'info');
+	        return;
+	      }
+
 	      if (e.altKey && key === 'c') {
 	        e.preventDefault?.();
 	        if (gameSettings.aiCommandCenterUiEnabled ?? false) {
@@ -10186,6 +10189,8 @@ function dispatchGameSettingsChange(
 	        return;
 	      }
 	      if (atlasOn && atlasAnswersKey(atlasDesk, shortcutDecision.action, String(playerRef.current.currentRegion || ''))) return; // V11.3: on the Atlas these are places on the screen, not windows
+
+      if (contested && atlasOn && shortcutDecision.action === 'openNegotiations') { addNotification(V110_FIND_REASONS.contested, 'info'); return; } // V11.5: deals belong to the older rules
 
       switch (shortcutDecision.action) {
         case 'endTurn':
@@ -10766,7 +10771,7 @@ function dispatchGameSettingsChange(
     // V9.6 (SECTION 20AN): the guided first run brings its own character and start region.
     const wp8CharacterIndex = wp8Start ? wp8Start.characterIndex : uiState.selectedCharacter;
     // V11.5: the rules this match plays by, once and for all: 1150 for one player, 1200 where the contested rules were chosen, 1110 for a team, 1000 with the classic V10.0 rules.
-    const newRules = v115RulesVersionForNewMatch(wpMfSettings, mode, wp8Start?.firstRun === true || wpMfOverrides?.classic === true);
+    const newRules = v115RulesVersionForNewMatch({ ...wpMfSettings, contestedRules: wpMfOverrides?.contested ?? wpMfSettings.contestedRules }, mode, wp8Start?.firstRun === true);
     const selectedCharacter = v115CharacterFor(CHARACTERS[wp8CharacterIndex] || CHARACTERS[0], newRules);
     const aiCharacters = pickRandomCharacters(3, [wp8CharacterIndex]).map(one => v115CharacterFor(one, newRules));
     const newTerms = v115TermsForNewMatch(newRules, selectedCharacter.name, aiCharacters[0].name);
@@ -11965,7 +11970,7 @@ function dispatchGameSettingsChange(
   const wp98LaunchChapter = useCallback((state: CampaignState) => {
     const epochBefore = v95MatchEpochRef.current;
     // V9.9 (SECTION 20AS): each chapter runs on its own seed, derived from the campaign seed (all eight used to share one).
-    initializeGameMode('ai', 'medium', undefined, { seed: campaignChapterSeed(state.seed, state.chapterIndex), classic: true }); // V11.5: a chapter is always played by the classic rules
+    initializeGameMode('ai', 'medium', undefined, { seed: campaignChapterSeed(state.seed, state.chapterIndex), contested: false }); // V11.5: a chapter is always played by the classic rules
     // initializeGameMode bumps the match epoch synchronously; if a prompt deferred it, the match takes the next epoch.
     const epoch = v95MatchEpochRef.current === epochBefore ? epochBefore + 1 : v95MatchEpochRef.current;
     wp98ChapterBindingRef.current = { campaignId: state.campaignId, chapterIndex: state.chapterIndex, epoch };
@@ -12295,17 +12300,20 @@ function dispatchGameSettingsChange(
 
   const playerControlKey = isTeamMode ? TEAM_PLAYER_ID : 'player';
   const opponentControlKey = isTeamMode ? TEAM_OPPONENT_ID : 'ai';
-  const playerControlledRegions = regionControlStats.totalControlled[playerControlKey] || 0;
-  const aiControlledRegions = regionControlStats.totalControlled[opponentControlKey] || 0;
+  // V11.5: in a contested match influence decides who holds a region, and the rulebook counts every way to win.
+  const contestedNow = isContestedMatch(gameState) ? kernelGame.look() : null;
+  const playerControlledRegions = contestedNow ? kernelGoalValue(contestedNow, 0, 'regions') : regionControlStats.totalControlled[playerControlKey] || 0;
+  const aiControlledRegions = contestedNow ? kernelGoalValue(contestedNow, 1, 'regions') : regionControlStats.totalControlled[opponentControlKey] || 0;
   const playerRegionInvested = regionControlStats.totalInvested[playerControlKey] || 0;
   const aiRegionInvested = regionControlStats.totalInvested[opponentControlKey] || 0;
   const playerControlledRegionCodes = useMemo(() => {
+    if (contestedNow) return contestedNow.rules.tables.regions.filter((_, r) => kernelHolder(contestedNow, r) === 0);
     const deposits = sanitizeRegionDeposits(gameState.regionDeposits);
     return Object.keys(REGIONS).filter(regionCode => {
       const snapshot = getRegionControlSnapshot(deposits[regionCode] || {});
       return snapshot.controllerId === playerControlKey;
     });
-  }, [gameState.regionDeposits, playerControlKey]);
+  }, [contestedNow, gameState.regionDeposits, playerControlKey]);
 
   const getTeamActors = useCallback((teamId: string) => {
     return (teamsById[teamId]?.actorIds || [])
@@ -13707,6 +13715,7 @@ function dispatchGameSettingsChange(
     teamMode?: boolean;
   }) => {
     const teamMode = options.teamMode ?? isTeamMode;
+    if (contestedNow && !teamMode) return kernelGoalValue(contestedNow, options.side === 'player' ? 0 : 1, metric);
     const vaultExclusionActive = gameSettings.teamCompetitiveAiEnabled && gameSettings.teamCashVaultEnabled && !gameSettings.vaultCountProtectedCashTowardVictory;
     const treasuryInclusionActive = gameSettings.teamCompetitiveAiEnabled && gameSettings.teamTreasuryEnabled && gameSettings.countTeamTreasuryTowardVictory;
     return WIN_METRIC_PROFILES[metric]?.getValue({
@@ -13725,7 +13734,7 @@ function dispatchGameSettingsChange(
       treasuryInclusionActive,
       v101Points: isV101Match(gameState) // V10.1 (SECTION 20BJ)
     }) ?? 0;
-  }, [gameState.rulesVersion, aiControlledRegions, aiPlayer, computeNetWorth, computeTeamMoney, computeTeamNetWorth, gameSettings.countTeamTreasuryTowardVictory, gameSettings.teamCashVaultEnabled, gameSettings.teamCompetitiveAiEnabled, gameSettings.teamTreasuryEnabled, gameSettings.vaultCountProtectedCashTowardVictory, getTeamActors, isTeamMode, player, playerControlledRegions, teamsById]);
+  }, [contestedNow, gameState.rulesVersion, aiControlledRegions, aiPlayer, computeNetWorth, computeTeamMoney, computeTeamNetWorth, gameSettings.countTeamTreasuryTowardVictory, gameSettings.teamCashVaultEnabled, gameSettings.teamCompetitiveAiEnabled, gameSettings.teamTreasuryEnabled, gameSettings.vaultCountProtectedCashTowardVictory, getTeamActors, isTeamMode, player, playerControlledRegions, teamsById]);
   // AUDIT-BUG-009: Move ref pointer assignment out of render body into useLayoutEffect
 
   useLayoutEffect(() => {
@@ -14705,7 +14714,7 @@ function dispatchGameSettingsChange(
   const v101DailyRestoreRef = useRef<{ values: Partial<GameSettingsState>; armed: boolean } | null>(null); // V10.1 (SECTION 20BJ): the player's own rules while the fixed-rules Daily runs
   const wpMjFiledRef = useRef<MatchJournalFiledMark | null>(null);
   const wpMjLiveEpochRef = useRef(-1);
-  const [wpMjPendingStart, setWpMjPendingStart] = useState<{ mode: GameModeSelection; difficulty: string; seed: number; dailyRules?: V101DailyRules } | null>(null); // V10.1 (SECTION 20BJ): dailyRules = the fixed-rules Daily
+  const [wpMjPendingStart, setWpMjPendingStart] = useState<{ mode: GameModeSelection; difficulty: string; seed: number; dailyRules?: V101DailyRules; contested?: boolean } | null>(null); // V10.1 (SECTION 20BJ): dailyRules = the fixed-rules Daily
   const wpMjOnMenu = gameState.gameMode === 'menu';
   // V10.1 (SECTION 20BJ): today's fixed-rules Daily, computed once per date key (the clock is read here, in the UI layer, only), not rebuilt on every menu render.
   const v101DailyDateKey = matchJournalDateKeyOf(new Date());
@@ -14740,7 +14749,8 @@ function dispatchGameSettingsChange(
     dailyCandidateKeys: recentMatchJournalDateKeys(matchJournalDateKeyOf(new Date())), // the clock is read here, in the UI layer, only
     campaignChapter: gameSettings.rivalryCampaignEnabled === true && wpMfCampaignEpochRef.current === v95MatchEpochRef.current,
     dailyChallenge: readV101DailyChallenge(gameState), // V10.1 (SECTION 20BJ): a match started as the fixed-rules Daily files under its rules code
-    actionsPerDay: Number(gameSettings.playerActionsPerDay) // V10.1 (SECTION 20BD): bests compare like with like
+    actionsPerDay: Number(gameSettings.playerActionsPerDay), // V10.1 (SECTION 20BD): bests compare like with like
+    rules: gameState.rulesVersion
   }) : null;
   const wpMjDraftText = wpMjDraft ? JSON.stringify(wpMjDraft) : '';
   useEffect(() => {
@@ -14764,7 +14774,7 @@ function dispatchGameSettingsChange(
       if (resolved.dailyRules && resolved.characterIndex !== null && v101DailyCharacterRef.current === null) v101DailyCharacterRef.current = uiState.selectedCharacter;
       if (resolved.characterIndex !== null && resolved.characterIndex !== uiState.selectedCharacter) updateUiState({ selectedCharacter: resolved.characterIndex });
       if (gameState.gameMode !== 'menu') { handleRestartGame(); dispatchGameState({ type: 'SET_GAME_MODE', payload: 'menu' }); }
-      setWpMjPendingStart({ mode: resolved.mode, difficulty: resolved.difficulty, seed: resolved.seed, ...(resolved.dailyRules ? { dailyRules: resolved.dailyRules } : {}) });
+      setWpMjPendingStart({ mode: resolved.mode, difficulty: resolved.difficulty, seed: resolved.seed, ...(resolved.dailyRules ? { dailyRules: resolved.dailyRules } : {}), ...(resolved.asChosen ? {} : { contested: resolved.contested === true }) });
     });
   }, [gameState.gameMode, handleRestartGame, uiState.selectedCharacter, updateUiState]);
   useLayoutEffect(() => {
@@ -14784,7 +14794,10 @@ function dispatchGameSettingsChange(
       initializeGameMode(wpMjPendingStart.mode, wpMjPendingStart.difficulty, undefined, { seed: wpMjPendingStart.seed, settings: { ...gameSettings, ...patch }, dailyChallenge: v101DailyChallengeRecordOf(v101Daily) });
       return;
     }
-    initializeGameMode(wpMjPendingStart.mode, wpMjPendingStart.difficulty, undefined, { seed: wpMjPendingStart.seed });
+    // V11.5: a match from the journal is played by the rules it had, today's match by Classic; a typed seed by the rules chosen at the setup.
+    const rules = wpMjPendingStart.contested ?? gameSettings.contestedRules === true;
+    if (rules !== (gameSettings.contestedRules === true)) updateGameSetting('contestedRules', rules, { settingLabel: V115_CONTESTED_LABEL, section: 'Match Journal', source: 'direct_player_change' });
+    initializeGameMode(wpMjPendingStart.mode, wpMjPendingStart.difficulty, undefined, { seed: wpMjPendingStart.seed, contested: rules });
   }, [wpMjPendingStart]); // eslint-disable-line react-hooks/exhaustive-deps
   // V10.1 (SECTION 20BJ): the player's own rules come back once the Daily's match is over and they are at the menu (armed when the match was seen running). A reload mid-Daily
   // leaves the snapshot in storage; it is restored the next time the menu shows.
@@ -22387,8 +22400,9 @@ function dispatchGameSettingsChange(
       sanitizeRegionDeposits(gameState.regionDeposits),
       gameState.regionControlStats?.controlHistory || []
     );
-    const playerSoloRegions = soloControlSnapshot.totalControlled.player || 0;
-    const aiSoloRegions = soloControlSnapshot.totalControlled.ai || 0;
+    const soloContested = isContestedMatch(gameState) ? kernelGame.look() : null; // V11.5: the match after its night, as the rulebook has it
+    const playerSoloRegions = soloContested ? kernelGoalValue(soloContested, 0, 'regions') : soloControlSnapshot.totalControlled.player || 0;
+    const aiSoloRegions = soloContested ? kernelGoalValue(soloContested, 1, 'regions') : soloControlSnapshot.totalControlled.ai || 0;
     const playerSoloChallenges = computeActorChallengeScore(projectedPlayer, isV101Match(gameState)); // V10.1 (SECTION 20BJ): points by challengePointsFor in a V10.1 match
     const aiSoloChallenges = computeActorChallengeScore(projectedAi, isV101Match(gameState));
     const wpMfVaultExclusion = Boolean(gameSettings.teamCompetitiveAiEnabled && gameSettings.teamCashVaultEnabled && !gameSettings.vaultCountProtectedCashTowardVictory);
@@ -22409,7 +22423,7 @@ function dispatchGameSettingsChange(
     // Grand Tour (stamps decide), in a scenario (its objectives decide) or while Secret objectives & Final Stretch is on;
     // there both counts stay at 0. Every day of the count is announced, in both directions.
     const wpMfMercy = evaluateMercyRule({
-      selectedMode: gameState.selectedMode, scenarioActive: wpMfScenarioActive, matchShapeEnabled: gameSettings.matchShapeEnabled === true,
+      selectedMode: gameState.selectedMode, scenarioActive: wpMfScenarioActive, matchShapeEnabled: gameSettings.matchShapeEnabled === true, contested: isContestedMatch(gameState),
       regionsGoal: wpMfEndNames.regionsGoal, playerValue: soloPrimaryPlayerValue, rivalValue: soloPrimaryAiValue,
       playerRegions: playerSoloRegions, rivalRegions: aiSoloRegions, tracker: gameState.dominanceTracker,
       currencyGoal: gameSettings.winCondition === 'money' || gameSettings.winCondition === 'netWorth'
@@ -33970,7 +33984,8 @@ function dispatchGameSettingsChange(
   // Detection runs only when a domain hash changes; every consumer below is the receiving system's OWN path.
   const swrStoredRaw = gameState.worldReaction as WorldReactionState | undefined;
   const swrState = useMemo(() => sanitizeWorldReactionState(swrStoredRaw), [swrStoredRaw]);
-  const swrEnabled = Boolean(isLiveIntentMatch && !gameState.isolatedReplayRuntime);
+  // V11.5: not in a contested match. These systems read who holds a region from the money staked on it, and what changes there changes by the one rulebook alone.
+  const swrEnabled = Boolean(isLiveIntentMatch && !gameState.isolatedReplayRuntime && !isContestedMatch(gameState));
   const swrInputs = useMemo<SWRInputs>(() => {
     const deposits = sanitizeRegionDeposits(gameState.regionDeposits);
     const ownerNames: Record<string, string> = {}; const ownerTeams: Record<string, string | null> = {};
@@ -40801,7 +40816,7 @@ function dispatchGameSettingsChange(
                     <div className="font-semibold">{V115_CONTESTED_LABEL}</div>
                     <div className="text-sm opacity-75">{V115_CONTESTED_DESCRIPTION}</div>
                   </div>
-                  <SettingSwitch on={gameSettings.contestedRules === true} styles={themeStyles} onPress={() => updateGameSetting('contestedRules', gameSettings.contestedRules !== true, { settingLabel: V115_CONTESTED_LABEL, section: 'Gameplay → Contested Australia', source: 'direct_player_change' })} />
+                  <SettingSwitch on={gameSettings.contestedRules === true} styles={themeStyles} onPress={() => updateGameSetting('contestedRules', !gameSettings.contestedRules, { settingLabel: 'Contested Australia (trial)', section: 'Gameplay → Contested Australia', source: 'direct_player_change' })} />
                 </div>
               </SettingsSection>
               {/* V9.8 (SECTION 20AP): The Long Rivalry — off by default; on adds New / Continue Campaign to the main menu. */}
@@ -52853,12 +52868,7 @@ function dispatchGameSettingsChange(
                       🛟 Let Co-Pilot take this turn
                     </button>
                   )}
-                  {playerControlState.mode === 'autonomous' && playerControlState.canStart && !playerControlState.canResume && (
-                    <button type="button" onClick={handleV9ControlStart} className="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">▶ Start Co-Pilot</button>
-                  )}
-                  {playerControlState.canResume && (
-                    <button type="button" onClick={handleResumeCoPilot} className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">▶️ Resume Co-Pilot</button>
-                  )}
+                  {(playerControlState.canResume || playerControlState.mode === 'autonomous') && <CoPilotGo control={playerControlState} onStart={handleV9ControlStart} onResume={handleResumeCoPilot} />}
                 </div>
               )}
               <div className="space-y-1">
@@ -64096,6 +64106,7 @@ function dispatchGameSettingsChange(
           teamMode: Boolean(isTeamMode),
         },
         firstRunVisible: (actionId: string) => isFirstRunActionVisible(wp8State, actionId),
+        atlas: gameState.gameMode === 'game' && atlasOn ? (contested ? 'contested' : 'on') : undefined,
         lab: (cardId: string) => {
           labs = labs || buildV9LabEntries();
           const card = labs.find(entry => entry.id === cardId);
@@ -64915,6 +64926,8 @@ function dispatchGameSettingsChange(
           }
         }}
         moves={uiState.showCoPilotModal ? v111AdviceMoves(v9ActionSetView, v9Cohesion) : []}
+        go={playerControlState.canResume || playerControlState.mode === 'autonomous' // V11.5: on the Atlas this window is the only place where it can be started
+          ? <CoPilotGo control={playerControlState} onStart={() => { updateUiState({ showCoPilotModal: false }); handleV9ControlStart(); }} onResume={() => { updateUiState({ showCoPilotModal: false }); handleResumeCoPilot(); }} /> : null}
         onDoMove={id => { updateUiState({ showCoPilotModal: false }); v111DoMove(id); }}
         isPlayerTurn={v111CanAct}
       />

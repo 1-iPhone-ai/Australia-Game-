@@ -4,7 +4,6 @@ import { kernelCopy, type KernelSeat, type KernelState } from '../kernel/state';
 import { kernelActionsLeft, kernelGoalValue, type KernelMove, kernelPlay } from '../kernel/play';
 import { kernelPrint, type KernelStep } from '../kernel/journal';
 import { type KernelReader } from '../kernel/chronicle';
-import { MIND_GOAL } from './goal';
 import { MIND_STEADY, type MindStyle } from './forage';
 import { MIND_DECIDE, mindAbilityWorth, mindMapPays, mindTriesLeft } from './contend';
 import { mindCourse, type MindCourse, mindLater, type MindLater, mindNormal, mindToday, type MindToday } from './outlook';
@@ -67,8 +66,8 @@ export const MIND_RACES: Readonly<Record<MindEra, Readonly<Record<'cash' | 'poin
     points: { you: [0.9, 0.86, 0.94, 0.98], rival: { easy: [0.57, 0.48, 0.65, 0.59], medium: [0.68, 0.59, 0.69, 0.69], hard: [0.68, 0.59, 0.7, 0.71], expert: [0.69, 0.59, 0.7, 0.72] }, lapse: 1.7, bend: 1.2, leaves: 0.3, stranger: 1, known: 0.4, dice: 2.1, play: 0.1, daily: 0.3, doubt: 0.4 }
   },
   contested: {
-    cash: { you: [0.89, 0.94, 1.05, 0.99], rival: { easy: [0.23, 0.24, 0.28, 0.25], medium: [0.76, 0.84, 1.02, 0.85], hard: [0.9, 0.99, 1.02, 0.99], expert: [0.91, 0.98, 1.04, 0.97] }, lapse: 1.2, bend: 1.4, leaves: 0.45, stranger: 0.9, known: 1, dice: 1, play: 0.1, daily: 0.3, doubt: 0.5 },
-    points: { you: [1.01, 1.07, 1.16, 1.13], rival: { easy: [0.83, 1.02, 1.01, 0.99], medium: [1, 1.05, 1.16, 1.13], hard: [1.09, 1.06, 1.2, 1.22], expert: [1.11, 1.12, 1.26, 1.21] }, lapse: 2, bend: 1.2, leaves: 0.3, stranger: 0.95, known: 0.7, dice: 1, play: 0.1, daily: 0.3, doubt: 0.5 }
+    cash: { you: [1.16, 1.14, 1.45, 1.28], rival: { easy: [0.3, 0.31, 0.32, 0.29], medium: [0.8, 0.92, 1.01, 0.89], hard: [0.93, 0.97, 1.16, 1], expert: [0.92, 0.98, 1.2, 1.04] }, lapse: 1.7, bend: 1.2, leaves: 1.3, stranger: 0.85, known: 2.5, dice: 1.3, play: 0.1, daily: 0.1, doubt: 0.65 },
+    points: { you: [1.09, 1.07, 1.19, 1.12], rival: { easy: [0.9, 0.84, 1, 0.92], medium: [0.98, 0.86, 1.08, 1.04], hard: [1.17, 1.22, 1.26, 1.25], expert: [1.18, 1.27, 1.31, 1.22] }, lapse: 2.4, bend: 1.2, leaves: 0.3, stranger: 0.85, known: 1.5, dice: 1.3, play: 0.1, daily: 0.3, doubt: 0.5 }
   }
 };
 /**
@@ -93,9 +92,9 @@ export interface MindLand {
 }
 /** Regions held by the money staked on them (classic, balanced) or by influence (contested). */
 export const MIND_LANDS: Readonly<Record<MindEra, MindLand>> = {
-  classic: { level: { easy: 4, medium: 5, hard: 5.5, expert: 6 }, skill: 8.5, plan: 0.2, near: 0, long: 29, bend: 0.7, spread: 1.4, grow: 0.26, most: 2.7, stranger: 1, known: 0.3, doubt: 5.3 },
-  balanced: { level: { easy: 5, medium: 5.75, hard: 5.75, expert: 5.75 }, skill: 10.75, plan: 0.15, near: 0, long: 29, bend: 0.7, spread: 1.36, grow: 0.35, most: 2.3, stranger: 0.88, known: 0.8, doubt: 4.7 },
-  contested: { level: { easy: 5, medium: 3.88, hard: -0.37, expert: -0.87 }, skill: 17.88, plan: 0.93, near: 0.19, long: 13, bend: 1.26, spread: 0.74, grow: 0.53, most: 2.95, stranger: 0.88, known: 0.05, doubt: 3.6 }
+  classic: { level: { easy: 4.25, medium: 5, hard: 5.75, expert: 6 }, skill: 10, plan: 0.2, near: 0, long: 29, bend: 0.57, spread: 1.4, grow: 0.23, most: 2.6, stranger: 1, known: 0.55, doubt: 4.5 },
+  balanced: { level: { easy: 5, medium: 6.13, hard: 6, expert: 6 }, skill: 10, plan: 0.2, near: 0, long: 29, bend: 0.7, spread: 1.18, grow: 0.55, most: 2.7, stranger: 0.88, known: 0.45, doubt: 4.5 },
+  contested: { level: { easy: 6.25, medium: 6.38, hard: 0, expert: 0.13 }, skill: 26.13, plan: 1, near: 0.34, long: 26, bend: 1.76, spread: 0.65, grow: 0.5, most: 3.45, stranger: 0.87, known: 0.1, doubt: 5.1 }
 };
 /** People learn, so what a day says about its player counts a tenth less every day after it. */
 const MIND_FADE = 0.9;
@@ -225,14 +224,22 @@ function mindEvenings(s: KernelState, level: MindLevel, habits: MindHabits | nul
   });
 }
 
+/**
+ * In a contested match for points the other side's plan for today strays at most this share from what it was this morning (counted as
+ * this many points at least): every site the player wins sends it down another road, and measured on matches played on, that says
+ * nothing about who will win.
+ */
+const MIND_SWAY = 0.2, MIND_DAY = 3;
 /** Abilities a decision has given: what a side has beyond its start and its levels. */
 const mindSchooled = (s: KernelState, seat: KernelSeat): readonly number[] => s.sides[seat].stats.map((value, i) => value - s.sides[seat].who.stats[i] - s.sides[seat].level + 1);
 /** This morning's days after today, with what has changed on a contested map since: whatever stands otherwise tonight than was planned then pays otherwise from tonight on. */
-function mindOnThisMap(later: MindLater, planned: KernelState, now: KernelState): MindLater {
-  const last = later.gains.length - 1, inMoney = now.rules.goal !== 'challenges', was = inMoney ? mindMapPays(planned, last + 1) : null, is = inMoney ? mindMapPays(now, last + 1) : null;
+function mindOnThisMap(later: MindLater, then: readonly KernelState[], tonight: readonly KernelState[]): MindLater {
+  const [planned] = then, [now] = tonight, last = later.gains.length - 1, inMoney = now.rules.goal !== 'challenges';
+  const pays = (list: readonly KernelState[]): ReadonlyArray<readonly [number, number]> => { const all = list.map(s => mindMapPays(s, last + 1)), mean = (i: number, k: 0 | 1): number => all.reduce((sum, sums) => sum + sums[i][k], 0) / all.length; return all[0].map((_, i) => [mean(i, 0), mean(i, 1)] as const); };
+  const was = inMoney ? pays(then) : null, is = inMoney ? pays(tonight) : null;
   const learned = ([0, 1] as const).map((seat): number => {
     const before = mindSchooled(planned, seat), more = mindSchooled(now, seat).map((value, i) => value - before[i]);
-    return more.every(value => value === 0) ? 0 : mindAbilityWorth(planned, seat, MIND_STEADY, more) * MIND_DECIDE.tries * mindTriesLeft(planned, seat) / (inMoney ? 1 : MIND_GOAL.point);
+    return more.every(value => value === 0) ? 0 : mindAbilityWorth(planned, seat, MIND_STEADY, more, !inMoney) * MIND_DECIDE.tries * mindTriesLeft(planned, seat);
   });
   return { dice: later.dice, gains: later.gains.map((gain, i) => [0, 1].map(k => gain[k] + (is && was ? is[i][k] - was[i][k] : 0) + (last > 0 ? learned[k] * i / last : 0)) as [number, number]) };
 }
@@ -244,18 +251,38 @@ function mindOnThisMap(later: MindLater, planned: KernelState, now: KernelState)
 function mindGoingOn(s: KernelState, usual: MindCourse | null, style: MindStyle, anew: boolean): MindCourse {
   const foe = mindFoe(s);
   if (!usual || anew) return mindCourse(s, style, foe);
-  const today = mindToday(kernelCopy(s), style, foe), later = style === MIND_STEADY ? usual.later : mindLater(usual.today.evening, style, foe);
-  return { today, later: s.rules.contest && s.rules.goal !== 'regions' ? mindOnThisMap(later, usual.today.dusk, today.dusk) : later };
+  const told = mindToday(kernelCopy(s), style, foe), later = style === MIND_STEADY ? usual.later : mindLater(usual.today, style, foe), was = usual.today.gain[1], most = MIND_SWAY * Math.max(MIND_DAY, Math.abs(was));
+  const calm = s.rules.contest && s.rules.goal === 'challenges' && s.sides[1].used === 0 && s.day + 1 < s.rules.totalDays;
+  const today: MindToday = calm ? { ...told, gain: [told.gain[0], was + most * Math.tanh((told.gain[1] - was) / most)] } : told;
+  return { today, later: s.rules.contest && s.rules.goal !== 'regions' ? mindOnThisMap(later, usual.today.dusks, today.dusks) : later };
 }
+
+/**
+ * On a contested map a plan that looks better than the adviser's own is believed only this far. Played on to the end, such plans were
+ * really better in 5 of 25 positions and brought three points less on average; plans that look worse are worse. By the older rules the
+ * comparison holds as it is.
+ */
+const MIND_BELIEVED = 0.2;
+const mindBetween = (a: MindPair, b: MindPair, part: number): MindPair => [a[0] + part * (b[0] - a[0]), a[1] + part * (b[1] - a[1])];
 
 /** What this match is heading for. `style` = how the player goes on from here, for comparing plans; without it as the adviser would. `anew` = the days after today are worked out from this very position instead of this morning's. */
 export function mindForecast(s: KernelState, level: MindLevel, habits: MindHabits | null = null, style: MindStyle = MIND_STEADY, anew = false): MindForecast {
   const { goal, duel } = s.rules, now: readonly [number, number] = [kernelGoalValue(s, 0, goal), kernelGoalValue(s, 1, goal)];
   if (s.over) return { chance: duel ? (s.over.winner === 0 ? 1 : 0) : null, now, end: now, sides: [], ahead: [] };
-  const { today, later } = mindGoingOn(s, habits?.course(s) ?? null, style, anew), lead = ({ side }: MindEvening): number => side[0] - (duel ? side[1] : 0);
-  const days = mindEvenings(s, level, habits, today, later), last = days[days.length - 1];
+  const usual = habits?.course(s) ?? null, course = mindGoingOn(s, usual, style, anew), lead = ({ side }: MindEvening): number => side[0] - (duel ? side[1] : 0);
+  const chance = (list: readonly MindEvening[]): number | null => (duel ? mindToWin(lead(list[list.length - 1]), list[list.length - 1].wide, goal === 'regions' || goal === 'challenges', { spare: mindSpare(s), evenings: list.length }) : null);
+  let days = mindEvenings(s, level, habits, course.today, course.later);
+  if (s.rules.contest && duel && usual && !anew && style !== MIND_STEADY) {
+    const own = mindGoingOn(s, usual, MIND_STEADY, false), { today, later } = own;
+    if (chance(days)! > chance(mindEvenings(s, level, habits, today, later))!) {
+      const part = <T extends { readonly gain: MindPair; readonly dice: MindPair }>(a: T, b: T): T => ({ ...a, gain: mindBetween(a.gain, b.gain, MIND_BELIEVED), dice: mindBetween(a.dice, b.dice, MIND_BELIEVED) });
+      const all = (a: readonly MindPair[], b: readonly MindPair[]): MindPair[] => a.map((pair, i) => mindBetween(pair, b[i], MIND_BELIEVED));
+      days = mindEvenings(s, level, habits, part(today, course.today), { gains: all(later.gains, course.later.gains), dice: all(later.dice, course.later.dice) });
+    }
+  }
+  const last = days[days.length - 1];
   return {
-    chance: duel ? mindToWin(lead(last), last.wide, goal === 'regions' || goal === 'challenges', { spare: mindSpare(s), evenings: days.length }) : null, now, end: last.side, sides: days.map(day => day.side),
+    chance: chance(days), now, end: last.side, sides: days.map(day => day.side),
     ahead: days.map(day => [lead(day) - MIND_EIGHT_IN_TEN * day.wide, lead(day), lead(day) + MIND_EIGHT_IN_TEN * day.wide] as const)
   };
 }

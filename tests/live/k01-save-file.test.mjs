@@ -23,15 +23,15 @@ async function play(cash = {}, stop = () => false) {
 }
 
 for (const { name, who, seed, atlasPlayScreen, settings, mode = 'ai' } of [
-  { name: 'Businessman on the old page', who: 1, seed: 811, atlasPlayScreen: false },
+  { name: 'Businessman on the old page', who: 1, seed: 814, atlasPlayScreen: false },
   { name: 'Tourist on the Atlas, for regions', who: 0, seed: 812, atlasPlayScreen: true, settings: { winCondition: 'regions' } },
   { name: 'Explorer alone, on the Atlas', who: 2, seed: 813, atlasPlayScreen: true, mode: 'single' }
 ]) test(name, async () => {
   const begin = async over => { await toMenu(t); await t.act(l => l.updateUiState({ selectedCharacter: who })); await t.start({ mode, seed, settings: { winCondition: 'money', ...settings, atlasPlayScreen, ...over } }); };
   await begin(); const whole = await play(); replayAgrees(t, whole); const end = matchNow(t);
-  assert.equal(t.L().gameState.rulesVersion, t.g.V113_RULES_VERSION);
+  assert.equal(t.L().gameState.rulesVersion, t.g.V115_RULES_VERSION);
 
-  await begin(); await play({}, (day, n) => day === 6 && n === 2);
+  await begin(); await play({}, (day, n) => day === 6 && n === 2); assert.ok(!t.over(), 'the match is still going on when it is saved');
   const text = JSON.stringify(t.L().buildSaveData('In the middle'), null, 2), there = matchNow(t), size = Math.round(text.length / 1024);
   await toMenu(t); await t.start({ mode: 'ai', seed: 5, settings: { winCondition: 'money' } }); await play({}, day => day === 2); // something else in between
   await loadFile(t, text);

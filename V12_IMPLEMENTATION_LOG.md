@@ -169,3 +169,44 @@ Newest milestone last. Each entry says what changed, where, and how it was check
 - "Ask" on sites of one kind ("only beach stuff"), two questions in one sentence, and how long a match takes in minutes.
 - Hard is hardly easier than Expert: the adviser wins 81.6% and 78.1% against them (beta 1).
 - With action limits switched off, the adviser could recommend plain work without end.
+
+## V11.5, Contested Australia
+
+**Two new sets of rules, each with its own stamp.** New one-player matches carry 1150: the four characters are of equal strength and the weather and the events of the next three days are known. A match started with "Contested Australia (trial)" carries 1200. Everything a match has agreed at its start (characters, days known ahead, contested numbers) is kept in the match itself (`gameState.matchTerms`, `gameState.matchBoard`; `src/kernel/terms.ts`), so a later version may change its tables without touching a running match. Classic is preselected, team matches and every older save keep their rules.
+
+**The contested map** (`src/kernel/contest.ts`). A site won by either side is closed to both until the season turns. A won site adds one point of influence, backing a region two, once a day in each region. A lead of two holds the region, and a region pays its holder every night, its "star region" twice as much. When the season turns, half of all influence fades, another region gets the star, and stakes, incomes and prices rise, so the last week decides more than the first. Every region has one business that only one side can own. All of it is data: the three candidates of the plan (`races`, `sites`, `australia`) are three rows of the same table, and the lab plays them side by side.
+
+**One decision a season** (`src/kernel/decisions.ts`). Seven kinds, three answers each; both sides answer for themselves. Every answer changes something the rulebook counts (cash, influence, an action, a fare, an ability, an event, the star region). A test plays all 621 combinations and compares each with what its button says. The old dilemmas, of which 26 paid options did nothing before V11.1, rest in contested matches.
+
+**The rival in these matches** (`src/mind/rival.ts`) is the lab's own player at four strengths instead of V11.0's chooser, which knows nothing of influence. It is a first version; the rival of V12.0 beta 1 replaces it.
+
+**The planner reads a contested map** (`src/mind/contend.ts`): what a lead brings each night until the season turns, for both sides together; which sites the other side will probably take first; what early money is worth beside late money; what a business still brings. The weights were found by playing them against each other.
+
+**The forecast knows the rules it is used for.** One set of fitted numbers for each of the three rule sets. How well somebody plays is judged by the quality of the moves (`src/mind/judge.ts`: what a move was worth beside the best one at hand), no longer by the points or the money made so far. On a contested map the days after today are this morning's plan, but the map is counted as it stands tonight, so a gift never makes the chance look worse. For today the player's road is the adviser's own, and the rival's is averaged over four ways to travel.
+
+**On the screen.** The setup offers both rule sets side by side. The region tab shows both sides' influence as two bars, what the region pays and its business; the map marks the star region; the morning card tells what the map paid and which decision is coming; the Plan tab lists the weather and the events ahead; the decision of the day stands in the Adviser tab with the win chance after each answer. "Ask" explains all of it (six new kinds of question), and the Co-Pilot plays the adviser's moves in these matches.
+
+**What was tried and dropped**
+
+- Flat numbers for the whole match (as in candidates A and B): the leader of day 8 won too often, and too few leads changed after day 20.
+- Backing several times a day: the last evening became a bidding war.
+- A plan of its own for every answer to a decision: it did not choose better answers than this morning's plan with the change added (+4.46 against +4.51 per decision, in thousands, ±0.27) and was far more nervous.
+- Deciding which plan is best by the worst case over several recorded plans: worse than one average plan.
+- Counting where one stands when the season turns: no gain.
+
+**Repairs found on the way**
+
+- The mercy rule ("five times ahead for five nights ends the match") would have ended contested matches early. It is off there, in the game and in the rulebook.
+- The page counted held regions from the money staked, which is always nothing on a contested map. The rulebook counts now.
+- A text constant was read before it was defined when the game was loaded as one joined source file. The bundled page hides such a fault. `tools/build/loads.mjs` now loads the joined file as it stands, with and without the self-tests, and is part of `npm test` and of the release. (The fault was in two interim commits of V11.5, never in a release.)
+- "Play this seed again" and the Daily used whatever rules had been chosen last. The match journal keeps the rules of a match, starts it again by them, and keeps the best results of different rules apart.
+- The lab's copy of the adviser compared the answers of a decision in another way than the game does.
+- "Ask" named the weather of days after the last one, offered a question again under its own answer, and spoke of "what you owe is taken off your score" in matches that do not count money.
+- The Tourist's second attempt could be called up on a first attempt under the new characters.
+
+**Seen and left for later**
+
+- Easy and Medium are far too weak on a contested map, Hard and Expert are equally strong (beta 1).
+- With two players who look only one step ahead, the side that moves first wins 36% of contested matches, because the other one can take a region back just before the night pays. For players who look further it is 50 to 56%.
+- In matches for regions about 5% end level and are decided by cash.
+- Above a chance of about 70% the prize falls faster than the chance grows (the pay curve of V10.1), so a better ability is not worth money for everybody.

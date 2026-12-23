@@ -16,15 +16,15 @@ import { kernelExpect, type KernelSpread } from '../../kernel/expect';
 import { mindForecast, mindIf } from '../../mind/forecast';
 import { atlasCash, atlasList, atlasMany, atlasPlus, atlasSales, atlasStakes } from '../play/atlas-quotes';
 import { atlasAbout, atlasBagWorth, atlasBest, atlasChance, atlasGoalWords, atlasGoods, atlasOdds, atlasRecipes, atlasRegionName, atlasSum, atlasTenths } from '../play/atlas-view';
-import { atlasByInfluence } from '../play/atlas-contest';
+import { atlasByInfluence, atlasInSight } from '../play/atlas-contest';
 import { ASK_CARDS } from './ask-cards';
 import { type AskRequest } from './ask-request';
 import {
-  ASK_NO_REQUEST, askDo, askFacts, askHead, askInstead, askLower, askNextSeason, askPoints, askRow, type AskSaid, askSite, askStanding, type AskTable,
-  askText,
+  ASK_NO_REQUEST, askCountsMoney, askDo, askFacts, askHead, askInstead, askLower, askNextSeason, askPoints, askRow, type AskSaid, askSite, askStanding,
+  type AskTable, askText,
 } from './ask-parts';
 import { askSayHandover, askWaiting } from './ask-moves';
-import { askContestRegion, askOnce, askSayBusiness, askSayDecision, askSayDecisions, askTurns } from './ask-contest';
+import { askContestRegion, askEasy, askOnce, askSayBusiness, askSayDecision, askSayDecisions, askTurns } from './ask-contest';
 import { askSayWay } from './ask-days';
 import {
   askSayHere, askSayHistory, askSayLanguage, askSayLoad, askSayOrder, askSayPlanTab, askSayPlayers, askSayRecords, askSayScreen, askSayStuck, askSayTurns,
@@ -128,7 +128,7 @@ function askSayWorst(c: AskTable): AskSaid {
   if (scene.wait !== '') return askWaiting(c);
   let all = 1, lost = 0; // the same site again counts together
   for (let n = 0; n < 12; n++) {
-    const move = atlasBest(x, atlasStakes(x, scene.stake).bet);
+    const move = n === 0 ? c.best : atlasBest(x, atlasStakes(x, scene.stake).bet);
     if (!move) break;
     if (move.t !== 'challenge') { if (move.t === 'sell') { for (const sale of atlasSales(x)) kernelExpect(x, 0, sale, spread); } else kernelExpect(x, 0, move, spread); continue; }
     const [chance] = atlasOdds(x, move);
@@ -148,19 +148,21 @@ function askSayWorst(c: AskTable): AskSaid {
 
 /** Today's weather and what it changes, or tomorrow's. */
 function askSayWeather(c: AskTable, tomorrow: boolean, r: AskRequest): AskSaid {
-  const { s } = c, t = s.rules.tables, next = ['Which site is best?', 'What should I do now?', 'Which season is it?'], known = s.skies[0], name = (w: number): string => t.weathers[w] ?? 'Average weather';
+  const { s } = c, t = s.rules.tables, next = ['Which site is best?', 'What should I do now?', 'Which season is it?'], ahead = atlasInSight(s), known = ahead[0], last = s.day + 1 >= s.rules.totalDays, name = (w: number): string => t.weathers[w] ?? 'Average weather';
   const effect = (w: number): AtlasBlock => askFacts([askRow('Odds', askOddsOf(t, t.weatherChance[w])), askRow('Trips', askFareOf(t.weatherFare[w]))]);
+  const then = known ? ` Tomorrow: ${name(known.weather).toLowerCase()}.` : last ? '' : ' Nobody knows tomorrow\'s.';
   if (tomorrow) {
-    if (known) return { title: `${name(known.weather)} tomorrow.`, blocks: [effect(known.weather), ...(s.skies.length > 1 ? [askText(`After that: ${atlasList(s.skies.slice(1).map((sky, i) => `${name(sky.weather).toLowerCase()} on day ${s.day + 2 + i}`))}.`)] : [])], next };
+    if (last) return { title: 'There is no tomorrow: this is the last day.', blocks: [askText(`${name(s.weather)} today.`), effect(s.weather)], next };
+    if (known) return { title: `${name(known.weather)} tomorrow.`, blocks: [effect(known.weather), ...(ahead.length > 1 ? [askText(`After that: ${atlasList(ahead.slice(1).map(sky => `${name(sky.weather).toLowerCase()} on day ${sky.day}`))}.`)] : [])], next };
     return { title: 'Nobody can know: it is drawn anew every morning.', blocks: [askText('Sunny, cloudy, rainy and stormy weather are equally likely, whatever it is today.'), askFacts([0, 1, 2, 3].map(w => askRow(name(w), `${askOddsOf(t, t.weatherChance[w])}; trips ${askFareOf(t.weatherFare[w])}`)))], next };
   }
   const named = [/ (sun|sunny|sunshine) /, / (cloud|clouds|cloudy) /, / (rain|rains|rainy|raining|wet) /, / (storm|storms|stormy) /].findIndex(x => x.test(` ${r.words} `)), { site } = r;
   if (site !== null) { // "does rain matter at the reef?"
     const at = (weather: number): string => atlasPercent(kernelChance({ ...s, weather }, 0, site)), place = t.sites[site].name;
-    return { title: named < 0 || named === s.weather ? `${place}: ${at(s.weather)} today, in ${name(s.weather).toLowerCase()} weather.` : `${place}: ${at(s.weather)} today, ${at(named)} in ${name(named).toLowerCase()} weather.`, blocks: [askFacts([0, 1, 2, 3].map(w => askRow(name(w), `${at(w)}${w === s.weather ? ' (today)' : ''}`))), askText(`The weather is the same in every region and holds for one day. ${known ? `Tomorrow: ${name(known.weather).toLowerCase()}.` : 'Nobody knows tomorrow\'s.'}`)], next: ['Should I wait for better weather?', 'What do my odds depend on?', next[1]] };
+    return { title: named < 0 || named === s.weather ? `${place}: ${at(s.weather)} today, in ${name(s.weather).toLowerCase()} weather.` : `${place}: ${at(s.weather)} today, ${at(named)} in ${name(named).toLowerCase()} weather.`, blocks: [askFacts([0, 1, 2, 3].map(w => askRow(name(w), `${at(w)}${w === s.weather ? ' (today)' : ''}`))), askText(`The weather is the same in every region and holds for one day.${then}`)], next: ['Should I wait for better weather?', 'What do my odds depend on?', next[1]] };
   }
   if (named >= 0 && named !== s.weather) return { title: `${name(named)} weather: ${askOddsOf(t, t.weatherChance[named])}.`, blocks: [askFacts([askRow('Trips', askFareOf(t.weatherFare[named])), askRow('Today', `${name(s.weather).toLowerCase()}: ${askOddsOf(t, t.weatherChance[s.weather])}`)]), askText('Each of the four kinds of weather is equally likely every morning, in every region and for both sides.')], next: ['What will the weather be tomorrow?', ...next.slice(0, 2)] };
-  return { title: `${name(s.weather)} today.`, blocks: [effect(s.weather), askText(`Weather holds for one day, in every region and for both sides. ${known ? `Tomorrow: ${name(known.weather).toLowerCase()}.` : 'Nobody knows tomorrow\'s.'}`)], next: ['What will the weather be tomorrow?', ...next.slice(0, 2)] };
+  return { title: `${name(s.weather)} today.`, blocks: [effect(s.weather), askText(`Weather holds for one day, in every region and for both sides.${then}`)], next: last ? next : ['What will the weather be tomorrow?', ...next.slice(0, 2)] };
 }
 
 // ---- How the game works ----------------------------------------------------------------------------------------------
@@ -209,7 +211,7 @@ function askSayCharacter(c: AskTable): AskSaid {
 export function askTalentsOf(who: KernelCharacter, self: boolean): string {
   const { sure, second, chance, prize, sale, fare, find, xp, stride, trade, yield: pays, claim } = who.talents, you = self ? 'you' : 'it';
   return [
-    sure > 0 ? `Once a day a site of difficulty ${sure} or less is a sure win.` : '', second > 0 ? `After a loss ${you} may try the same site again at once, with ${Math.round(second * 100)} points better odds.` : second === 0 ? `After a loss ${you} may try the same site again at once: the same odds, a new stake and no action.` : '', chance > 0 ? `Every chance is ${Math.round(chance * 100)} points better.` : '',
+    sure > 0 ? `Once a day a site of ${askEasy(sure)} is a sure win.` : '', second > 0 ? `After a loss ${you} may try the same site again at once, with ${Math.round(second * 100)} points better odds.` : second === 0 ? `After a loss ${you} may try the same site again at once: the same odds, a new stake and no action.` : '', chance > 0 ? `Every chance is ${Math.round(chance * 100)} points better.` : '',
     prize > 1 ? `Wins pay ${askShare(prize - 1)} more.` : '', sale > 1 ? `Goods sell for ${askShare(sale - 1)} more.` : '', stride ? 'The first trip of a day takes no action.' : '', fare < 1 ? `Trips cost ${askShare(1 - fare)} less.` : '', find >= 1 ? 'Every trip finds a second good.' : find > 0 ? `Trips find ${askShare(find)} more.` : '', xp > 1 ? `${self ? 'You learn' : 'It learns'} ${askShare(xp - 1)} faster.` : '',
     trade < 1 ? `Businesses cost ${askShare(1 - trade)} less.` : '', pays > 1 ? `Businesses pay ${askShare(pays - 1)} more.` : '', claim <= 0 ? 'Backing a region costs no money.' : claim < 1 ? `Backing a region costs ${askShare(1 - claim)} less.` : ''
   ].filter(text => text !== '').join(' ');
@@ -244,7 +246,7 @@ export function askExplain(c: AskTable, topic: string, r: AskRequest = ASK_NO_RE
         next: ['Is anything still worth doing today?', 'Should I buy one more action?', 'What should I do now?']
       };
     }
-    case 'loan': return { ...say(`${atlasCash(LOAN_AMOUNT)} now, ${askShare(LOAN_INTEREST_RATE)} every night.`, `Each loan costs ${atlasCash(Math.round(LOAN_AMOUNT * LOAN_INTEREST_RATE))} a night from your cash until you pay it back. It is always the same amount: the loan does not grow as long as your cash covers that.`, `You can have ${MAX_ACTIVE_LOANS} at a time, and what you owe is taken off your score. Borrowing and paying back take no action, and only a whole loan can be paid back.`), next: ['Should I take a loan?', 'How much do I owe?', next[0]] };
+    case 'loan': return { ...say(`${atlasCash(LOAN_AMOUNT)} now, ${askShare(LOAN_INTEREST_RATE)} every night.`, `Each loan costs ${atlasCash(Math.round(LOAN_AMOUNT * LOAN_INTEREST_RATE))} a night from your cash until you pay it back. It is always the same amount: the loan does not grow as long as your cash covers that.`, `You can have ${MAX_ACTIVE_LOANS} at a time${askCountsMoney(s) ? ', and what you owe is taken off your score' : ''}. Borrowing and paying back take no action, and only a whole loan can be paid back.`), next: ['Should I take a loan?', 'How much do I owe?', next[0]] };
     case 'luck': return { ...say('Chance decides every attempt, and it is fair.', 'Every attempt is rolled at the odds you see, for both sides alike. The dice of a match are fixed when it starts, so nobody can bend them later: loading a saved match does not bring other luck. They do not remember what came before either: after three losses the odds are the same.', 'Weather, market trends and finds are drawn, too. A win pays more the lower the odds are, so a hard site is not a bad site.'), next: ['Was I unlucky?', alone ? 'How do I win?' : `Does ${foe} cheat?`, next[0]] };
     case 'ability': {
       const [first, ...more] = askTalentsOf(who, self).split(/(?<=\.) /);

@@ -146,14 +146,14 @@ export function runV114WhatsInTheGameSelfTests(): V9SelfTestResult[] {
   });
 
   // ---- 2. The cards: the map's 101 ------------------------------------------------------------------------------------------------------
-  check('v114wg_05_cards_cover_the_map', "Walk: one card for each of the map's 101 cards over its 109 switch keys, with the same keys; card ids and keys are unique; every key is a switch of DEFAULT_GAME_SETTINGS", () => {
+  check('v114wg_05_cards_cover_the_map', "Walk: one card for each of the map's 101 cards over its 109 switch keys, with the same keys, and one for the contested rules of V11.5; card ids and keys are unique; every key is a switch of DEFAULT_GAME_SETTINGS", () => {
     const ids = V114_CARDS.map(c => c.id);
     const cardKeys = V114_CARDS.flatMap(v114CardKeys);
     const wrong = V114_MAP_CARDS.filter(([name, mapKeys]) => { const c = V114_CARDS.find(x => x.map === name); return !c || json(v114CardKeys(c)) !== json(mapKeys); }).map(([name]) => name);
     const extra = V114_CARDS.filter(c => !V114_MAP_CARDS.some(([name]) => name === c.map)).map(c => c.id);
     const notSwitch = cardKeys.filter(k => !isV114SwitchKey(k));
-    return (V114_CARDS.length === 101 && V114_MAP_CARDS.length === 101 && cardKeys.length === 109 && V114_MAP_CARDS.flatMap(([, k]) => k).length === 109 && new Set(ids).size === 101
-      && new Set(cardKeys).size === 109 && wrong.length === 0 && extra.length === 0 && notSwitch.length === 0) || json({ cards: V114_CARDS.length, keys: cardKeys.length, wrong, extra, notSwitch });
+    return (V114_CARDS.length === 102 /* V11.5: + the contested rules */ && V114_MAP_CARDS.length === 101 && cardKeys.length === 110 && V114_MAP_CARDS.flatMap(([, k]) => k).length === 109 && new Set(ids).size === 102
+      && new Set(cardKeys).size === 110 && wrong.length === 0 && json(extra) === json(['contested_rules']) && notSwitch.length === 0) || json({ cards: V114_CARDS.length, keys: cardKeys.length, wrong, extra, notSwitch });
   });
   check('v114wg_06_national_cards_from_the_registry', 'The national systems\' cards are built on EXPERIENCE_SYSTEM_REGISTRY: one for each of its 13 national systems with a switch, in its order, named and drawn with its label and icon (Strategic Capital Allocation has no switch, so no card)', () => {
     const national = EXPERIENCE_SYSTEM_REGISTRY.filter(d => d.family === 'national');
@@ -171,7 +171,7 @@ export function runV114WhatsInTheGameSelfTests(): V9SelfTestResult[] {
     const badSingle = single.filter(c => v114CardName(c) !== v113SettingLabel(c.switches[0].key)).map(c => c.id);
     const badMulti = multi.filter(c => !V114_SETTING_LABELS[`feature:${c.id}`] || v114CardName(c) !== V114_SETTING_LABELS[`feature:${c.id}`]).map(c => c.id);
     const featureNames = Object.keys(V114_SETTING_LABELS).filter(k => k.startsWith('feature:'));
-    return (multi.length === 8 && single.length === 93 && badSingle.length === 0 && badMulti.length === 0 && featureNames.length === 8 && new Set(names).size === 101 && names.every(n => n && !/\bAi\b/.test(n))) || json({ badSingle, badMulti, multi: multi.length, dup: names.filter((n, i) => names.indexOf(n) !== i) });
+    return (multi.length === 8 && single.length === 94 && badSingle.length === 0 && badMulti.length === 0 && featureNames.length === 8 && new Set(names).size === 102 && names.every(n => n && !/\bAi\b/.test(n))) || json({ badSingle, badMulti, multi: multi.length, dup: names.filter((n, i) => names.indexOf(n) !== i) });
   });
   check('v114wg_08_one_plain_sentence', 'Every card says what the feature does in one plain sentence: it ends with a full stop, holds no second sentence, names no setting key and is short', () => {
     const camel = /\b[a-z]+[A-Z][A-Za-z]+\b/;
@@ -186,7 +186,7 @@ export function runV114WhatsInTheGameSelfTests(): V9SelfTestResult[] {
     const view = page(pageOn());
     const noted = essentials.every(c => viewOf(view, c.id).notes.some(n => /Essentials/.test(n)) && v114CardGroup(c) === 'tools');
     const groups = V114_GOAL_GROUPS.map(g => V114_CARDS.filter(c => v114CardGroup(c) === g).length);
-    return (noHome.length === 0 && badGroup.length === 0 && json(essentials.map(c => c.id)) === json(['autosave', 'leave_warning']) && noted && groups.every(n => n > 0) && groups.reduce((a, b) => a + b, 0) === 101) || json({ noHome, badGroup, essentials: essentials.map(c => c.id), groups });
+    return (noHome.length === 0 && badGroup.length === 0 && json(essentials.map(c => c.id)) === json(['autosave', 'leave_warning']) && noted && groups.every(n => n > 0) && groups.reduce((a, b) => a + b, 0) === 102) || json({ noHome, badGroup, essentials: essentials.map(c => c.id), groups });
   });
 
   // ---- 3. The switches write through Settings' own calls ------------------------------------------------------------------------------------
@@ -227,7 +227,7 @@ export function runV114WhatsInTheGameSelfTests(): V9SelfTestResult[] {
       if (w.via !== 'autoMode') compared += 1;
       if (!ok) missing.push(`${c.id}:${k}:${w.via}`);
     }));
-    return (missing.length === 0 && compared === 108) || `${missing.length} not matched (of ${compared}): ${missing.slice(0, 8).join(', ')}`;
+    return (missing.length === 0 && compared === 109) || `${missing.length} not matched (of ${compared}): ${missing.slice(0, 8).join(', ')}`;
   });
   check('v114wg_11_writes_flip_like_the_controls', 'A card switch flips its value the way its control does: a button flips !prev, the version switches flip "not true", the Team OS switches "not false", a checkbox writes the opposite of what it shows, a labelled write passes its label and section', () => {
     const d = defaults();
@@ -323,13 +323,13 @@ export function runV114WhatsInTheGameSelfTests(): V9SelfTestResult[] {
       && statusOf(solo, 'governance', /Team Mode/) === 'unmet' && statusOf(rival, 'bank_loans', /loans/) === 'unmet' && statusOf(solo, 'bank_loans', /loans/) === 'met'
       && statusOf(solo, 'guardian_ai', /Guardian/) === 'unmet' && statusOf(guardianOn, 'guardian_ai', /Guardian/) === 'met') || 'a match need was not checked as expected';
   });
-  check('v114wg_19_next_match_and_locked_rules', 'The three cards that apply when a match starts say so (and, while a match runs, that it keeps going as it started); a rule a running match locks would say the change waits for the next match — no card switch is one of those rules', () => {
+  check('v114wg_19_next_match_and_locked_rules', 'The four cards that apply when a match starts say so (and, while a match runs, that it keeps going as it started); a rule a running match locks would say the change waits for the next match — no card switch is one of those rules', () => {
     const starters = V114_CARDS.filter(c => c.needs.some(n => n.kind === 'matchStart')).map(c => c.id);
     const inMatch = page(pageOn());
     const menu = page(pageOn(), { gameMode: 'menu' });
     const says = (view: V114PageView, pattern: RegExp) => starters.every(id => viewOf(view, id).needs.some(n => pattern.test(n.text)));
     const lockedKeys = V114_CARDS.flatMap(v114CardKeys).filter(k => V101_LOCKED_RULE_KEYS.includes(k));
-    return (json(starters.sort()) === json(['classic_rules', 'daily_fixed', 'match_shape']) && says(inMatch, /keeps going as it started/) && says(menu, /Takes effect when a match starts/)
+    return (json(starters.sort()) === json(['classic_rules', 'contested_rules' /* V11.5 */, 'daily_fixed', 'match_shape']) && says(inMatch, /keeps going as it started/) && says(menu, /Takes effect when a match starts/)
       && lockedKeys.length === 0 && v114LockNote(['totalDays'], facts({ rulesLocked: true })) === V101_RULE_LOCK_REASON && /next match/.test(V101_RULE_LOCK_REASON)
       && v114LockNote(['totalDays'], facts({ rulesLocked: false })) === null && v114LockNote(['dynamicWagerEnabled'], facts({ rulesLocked: true })) === null) || json({ starters, lockedKeys });
   });
@@ -343,7 +343,7 @@ export function runV114WhatsInTheGameSelfTests(): V9SelfTestResult[] {
     const values = new Map<string, unknown>(Object.entries(DEFAULT_GAME_SETTINGS));
     const fingerprint = v113Fingerprint(json(mapKeys.map(k => [k, k === 'matchRecoveryEnabled' ? values.get(k) !== true : values.get(k)]))); // V11.3: the autosave is on by default, the one changed default
     const extra = keys.filter(k => !V110_MAP_SETTING_KEYS.includes(k)).sort();
-    return (json(d) === before && fingerprint === V113_V101_FINGERPRINTS.defaults && json(extra) === json(['atlasPlayScreen' /* V11.3 */, 'classicLayoutV101', 'dockedPanelEnabled', 'findAnythingEnabled', 'settingsLayersEnabled', 'whatsInTheGameEnabled']) /* V11.0 (SECTION 20BU): UX-6 */ /* V11.0 (SECTION 20BR): + the side panel */ && keys.length === 605) || json({ same: json(d) === before, fingerprint, extra });
+    return (json(d) === before && fingerprint === V113_V101_FINGERPRINTS.defaults && json(extra) === json(['atlasPlayScreen' /* V11.3 */, 'classicLayoutV101', 'contestedRules' /* V11.5 */, 'dockedPanelEnabled', 'findAnythingEnabled', 'settingsLayersEnabled', 'whatsInTheGameEnabled']) /* V11.0 (SECTION 20BU): UX-6 */ /* V11.0 (SECTION 20BR): + the side panel */ && keys.length === 606 /* V11.5: + the contested rules */) || json({ same: json(d) === before, fingerprint, extra });
   });
   check('v114wg_21_five_goal_groups', 'The cards are grouped by the five goal groups, in Settings\' order, each card in exactly one group, with each group\'s own count of what is on', () => {
     const view = page(pageOn(), { teamMode: true });
@@ -351,7 +351,7 @@ export function runV114WhatsInTheGameSelfTests(): V9SelfTestResult[] {
     const labels = view.groups.map(g => `${g.icon} ${g.label}`);
     const counts = view.groups.every(g => g.on === g.cards.filter(c => c.on).length && g.total === g.cards.length);
     return (json(view.groups.map(g => g.id)) === json(['match', 'rival', 'teams', 'help', 'tools']) && json(labels) === json(V113_GROUPS.slice(1).map(g => `${g.icon} ${g.label}`))
-      && ids.length === 101 && new Set(ids).size === 101 && counts && view.total === 101) || json({ groups: view.groups.map(g => [g.id, g.cards.length]), ids: ids.length });
+      && ids.length === 102 && new Set(ids).size === 102 && counts && view.total === 102) || json({ groups: view.groups.map(g => [g.id, g.cards.length]), ids: ids.length });
   });
   check('v114wg_22_filter_and_count', 'The All / On / Off filter shows every card, only the ones on, or only the ones off, and the count says how many are on (a card Find Anything asked for is shown whatever the filter)', () => {
     const s = pageOn({ dynamicWagerEnabled: true, sabotageEnabled: true });
@@ -362,9 +362,9 @@ export function runV114WhatsInTheGameSelfTests(): V9SelfTestResult[] {
     const onCount = cardsOf(all).filter(c => c.on).length;
     const tree = v113Tree(V114WhatsInTheGameView({ ...noopView, view: all }));
     const radios = tree.filter(n => n.props.role === 'radio');
-    return (cardsOf(onlyOn).every(c => c.on) && cardsOf(onlyOn).length === onCount && cardsOf(onlyOff).every(c => !c.on) && cardsOf(onlyOff).length === 101 - onCount && all.on === onCount
-      && cardsOf(all).length === 101 && cardsOf(focused).some(c => c.id === 'bank_loans' && !c.on) && v114Filter('nonsense') === 'all' && radios.length === 3
-      && radios.filter(n => n.props['aria-checked'] === true).length === 1 && textOf(byTestId(tree, 'v114-count')?.props.children as React.ReactNode).startsWith(`${onCount} of 101`)) || json({ on: onCount, onlyOn: cardsOf(onlyOn).length, onlyOff: cardsOf(onlyOff).length });
+    return (cardsOf(onlyOn).every(c => c.on) && cardsOf(onlyOn).length === onCount && cardsOf(onlyOff).every(c => !c.on) && cardsOf(onlyOff).length === 102 - onCount && all.on === onCount
+      && cardsOf(all).length === 102 && cardsOf(focused).some(c => c.id === 'bank_loans' && !c.on) && v114Filter('nonsense') === 'all' && radios.length === 3
+      && radios.filter(n => n.props['aria-checked'] === true).length === 1 && textOf(byTestId(tree, 'v114-count')?.props.children as React.ReactNode).startsWith(`${onCount} of 102`)) || json({ on: onCount, onlyOn: cardsOf(onlyOn).length, onlyOff: cardsOf(onlyOff).length });
   });
   check('v114wg_23_teams_gate', 'Team features follow the Teams gate: until a Team Mode match runs or Competitive AI is on, the 24 team cards wait (the page says how many) while Competitive AI, Auto Mode and Human automation show; either one opens all 27; a card Find Anything asked for shows anyway', () => {
     const closed = page(pageOn(), { teamMode: false });
@@ -428,13 +428,13 @@ export function runV114WhatsInTheGameSelfTests(): V9SelfTestResult[] {
     return (ok.every(Boolean) && json(opened) === json(['menu', 'more', 'bar', 'nav', 'row', 'toggle']) && !byTestId(rowOff, 'v114-settings-open') && byTestId(rowOff, 'v114-setting-whatsInTheGameEnabled')?.props['aria-pressed'] === false
       && Boolean(byTestId(nav, 'v114-nav-button'))) || json({ ok, opened });
   });
-  check('v114wg_28_find_anything_results', 'Find Anything: with the page on, every one of the 101 cards is a result and the page is one too (its surface id is the page\'s); with it off, none of them is', () => {
+  check('v114wg_28_find_anything_results', 'Find Anything: with the page on, every one of the 102 cards is a result and the page is one too (its surface id is the page\'s); with it off, none of them is', () => {
     const features = merged.filter(e => e.kind === 'feature');
     const ids = features.map(e => e.id.replace(V114_FEATURE_FIND_PREFIX, ''));
     const pageEntry = merged.find(e => e.id === V114_PAGE_FIND_ID);
     const missing = V114_CARDS.filter(c => !v110FindResults(base, v114CardName(c), ctxFor(pageOn(), 'menu'), 400).some(r => r.entry.id === `${V114_FEATURE_FIND_PREFIX}${c.id}`)).map(c => c.id);
     const offAny = V114_CARDS.some(c => v110FindResults(base, v114CardName(c), ctxFor({ ...defaults(), whatsInTheGameEnabled: false } /* V11.0 (SECTION 20BU): UX-6 */, 'menu'), 400).some(r => r.entry.kind === 'feature'));
-    return (features.length === 101 && json(ids) === json(V114_CARDS.map(c => c.id)) && pageEntry?.surfaceId === V114_SURFACE_ID && missing.length === 0 && !offAny && merged.length === base.length + 102
+    return (features.length === 102 && json(ids) === json(V114_CARDS.map(c => c.id)) && pageEntry?.surfaceId === V114_SURFACE_ID && missing.length === 0 && !offAny && merged.length === base.length + 103
       && features.every(e => !e.settingKey) && V110_FIND_KIND_LABELS.feature === 'Feature') || json({ features: features.length, missing: missing.slice(0, 6), offAny });
   });
   check('v114wg_29_features_and_whats_in_the_game', '"features" and "what\'s in the game" (and "whats in the game", "What\'s in the game?") open the page as the first result while it is on — Ask does not jump ahead of it — and find its switch first while it is off', () => {
@@ -489,7 +489,7 @@ export function runV114WhatsInTheGameSelfTests(): V9SelfTestResult[] {
     const changeable = cardsOf(view).flatMap(c => c.switches).filter(s => !s.readOnly).length;
     const articles = tree.filter(n => n.type === 'article');
     return (dialog?.props.role === 'dialog' && dialog?.props['aria-modal'] === true && dialog?.props['aria-labelledby'] === v101DialogTitleId(V114_SURFACE_ID) && heading?.props.id === v101DialogTitleId(V114_SURFACE_ID)
-      && dialog?.props.onKeyDown === onKeyDown && closed === 10 && Boolean(tree.find(n => n.props.role === 'radiogroup')) && switches.length === changeable && changeable === 106
+      && dialog?.props.onKeyDown === onKeyDown && closed === 10 && Boolean(tree.find(n => n.props.role === 'radiogroup')) && switches.length === changeable && changeable === 107
       && switches.every(n => typeof n.props['aria-pressed'] === 'boolean' && typeof n.props['aria-label'] === 'string') && articles.length === cardsOf(view).length && articles.every(n => typeof n.props['aria-labelledby'] === 'string'))
       || json({ role: dialog?.props.role, closed, switches: switches.length, changeable, articles: articles.length });
   });
@@ -512,7 +512,7 @@ export function runV114WhatsInTheGameSelfTests(): V9SelfTestResult[] {
       ...V110_MAP_LAB_CARD_IDS.filter(id => !merged.some(e => e.kind === 'lab' && e.labCardId === id)),
       ...V114_MAP_CARDS.filter(([name]) => { const c = V114_CARDS.find(x => x.map === name); return !c || !merged.some(e => e.id === `${V114_FEATURE_FIND_PREFIX}${c.id}`); }).map(([name]) => name),
     ];
-    return (json(counts) === json([61, 28, 87, 599, 17, 48, 101]) && registry.length === 61 + 28 + 1 + 1 && sectionIds.length === 87 + 2 + 1 + 1 + 1 + 1 && keys.length === 599 + 5 + 1 /* V11.3: + the Atlas's section and switch */ /* V11.0 (SECTION 20BU): + the classic switch's section and key */ /* V11.0 (SECTION 20BR): + the side panel's id, section and switch */ && lost.length === 0) || json({ counts, registry: registry.length, sections: sectionIds.length, lost: lost.slice(0, 10) });
+    return (json(counts) === json([61, 28, 87, 599, 17, 48, 101]) && registry.length === 61 + 28 + 1 + 1 && sectionIds.length === 87 + 2 + 1 + 1 + 1 + 1 + 1 && keys.length === 599 + 5 + 1 + 1 /* V11.3: + the Atlas's section and switch; V11.5: + the contested rules' */ /* V11.0 (SECTION 20BU): + the classic switch's section and key */ /* V11.0 (SECTION 20BR): + the side panel's id, section and switch */ && lost.length === 0) || json({ counts, registry: registry.length, sections: sectionIds.length, lost: lost.slice(0, 10) });
   });
 
   // ---- 10. The labels and the Balance Lab's home ---------------------------------------------------------------------------------------------
