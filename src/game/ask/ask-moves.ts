@@ -4,7 +4,7 @@ import { V101_WORK_WAGE } from '../advice/advice-you-can-trust';
 import { type AtlasBlock, type AtlasMove, type AtlasRow } from '../../atlas/types';
 import { atlasPercent } from '../../atlas/layout';
 import { RULE_FARE_NEAR } from '../../kernel/arithmetic';
-import { kernelCopy, type KernelState } from '../../kernel/state';
+import { kernelCopy, kernelRise, type KernelState } from '../../kernel/state';
 import {
   kernelActionsLeft, kernelDebt, kernelExtraPrice, kernelFare, kernelGoalValue, kernelHolder, kernelLoanDue, type KernelMove, kernelMoveActions,
   kernelRefusal, kernelSale,
@@ -16,9 +16,10 @@ import { kernelCheapestLoan } from '../play/kernel-match';
 import { atlasBlocked, atlasCash, atlasKey, atlasList, atlasMany, atlasMoves, atlasOffer, type AtlasOffer, atlasPlus, atlasSales, atlasStakes, atlasValue } from '../play/atlas-quotes';
 import {
   atlasAbout, atlasBagWorth, atlasBest, atlasBetween, atlasChance, atlasChange, atlasChoices, atlasCompare, atlasGoalWords, atlasGoods, atlasImagine,
-  atlasLead, atlasMoveOf, atlasMoveRow, atlasNext, atlasOdds, atlasOpen, atlasOptions, type AtlasPaying, atlasPoints, atlasReason, atlasRecipes,
-  atlasRegionName, atlasSameMove, atlasSteps, atlasSum, atlasTake, atlasTenths, atlasTitle, atlasWorth,
+  atlasLead, atlasMoveOf, atlasMoveRow, atlasNext, atlasNotable, atlasOdds, atlasOpen, atlasOptions, type AtlasPaying, atlasPoints, atlasReason,
+  atlasRecipes, atlasRegionName, atlasSameMove, atlasSteps, atlasStepsOf, atlasSum, atlasTake, atlasTenths, atlasTitle, atlasWorth,
 } from '../play/atlas-view';
+import { atlasByInfluence } from '../play/atlas-contest';
 import { type AskRequest } from './ask-request';
 import {
   askA, askAttempted, askButton, askCountsMoney, askDo, askFacts, askFails, askHead, askLate, askLower, askMapped, askMoved, askOffer, askOffers,
@@ -28,6 +29,7 @@ import {
 import { askLines, askSayWhy } from './ask-match';
 import { askSayGoods, askSayRegion, askSaySite } from './ask-map';
 import { askExplain, askGoal } from './ask-rules';
+import { askSayBacking } from './ask-contest';
 // </imports>
 // ============================================================================
 // ASK: WHAT TO DO, WHAT IF, WHICH PLAN, LOANS
@@ -67,10 +69,10 @@ export function askSayMove(c: AskTable, r: AskRequest): AskSaid {
     };
   }
   const second = options.slice(0, r.about === '' ? 1 : 2), offers = [...button, ...askOffers(second)];
-  const later = atlasSteps(s, scene.stake).steps.slice(best ? 1 : 0, best ? 3 : 2).map(step => `${step.title}${step.when === `Day ${s.day}` ? '' : ` (${step.when.toLowerCase()})`}`);
+  const later = atlasStepsOf(scene).steps.slice(best ? 1 : 0, best ? 3 : 2).map(step => `${step.title}${step.when === `Day ${s.day}` ? '' : ` (${step.when.toLowerCase()})`}`);
   const blocks: AtlasBlock[] = [askText(atlasReason(scene, best))];
   if (button.length > 0) blocks.push(askDo(button));
-  if (r.about === 'spend') blocks.push(askText(`Stakes on open sites, trips to new sites and one more action a day are what pays money back here.${s.rules.goal === 'money' && !s.rules.contest ? ' A region you hold pays nothing by itself in this match.' : ''}`));
+  if (r.about === 'spend') blocks.push(askText(`Stakes on open sites, trips to new sites${atlasByInfluence(s) ? ', regions and businesses that pay every night,' : ''} and one more action a day are what pays money back here.${s.rules.goal === 'money' && !s.rules.contest ? ' A region you hold pays nothing by itself in this match.' : ''}`));
   if (r.about === '' && later.length > 0) blocks.push(askText(`After that I would go on with ${atlasList(later)}. ${askStanding(c)}`));
   if (second.length > 0) blocks.push(askHead(second.length > 1 ? 'What pays next best' : 'The runner-up'), askFacts(second));
   return { title: r.about === 'earn' && best ? askFree(best) ? `${askButton(c, best).title} first: that takes no action.` : `${askButton(c, best).title} ${askCanWait(c) === '' ? 'brings most now' : 'first'}.` : atlasTitle(s, best), blocks, offers, next: ['Why?', second.length > 0 ? 'What else could I do?' : 'Which plan is best?', best?.t === 'challenge' ? 'What happens if I lose?' : 'What is the plan for the next five days?'] };
@@ -296,6 +298,7 @@ export function askSayWhatIf(c: AskTable, r: AskRequest): AskSaid {
   const { s, scene, best, foe, alone } = c;
   if (scene.wait !== '') return askWaiting(c);
   if (r.about === 'lose') return askSayLosing(c, r);
+  if (r.about === 'stake' && atlasByInfluence(s)) return askSayBacking(c, r);
   const next = ['What should I do now?', 'Which plan is best?', alone ? 'Where should I go?' : `What will ${foe} do next?`];
   if (r.about === 'try') { const site = askSite(c, r); if (site !== null && !s.sides[0].closed[site]) return askSayTrying(c, site, r); }
   if (r.about === 'work' && / (every day|each day|all day|always|only|nothing but|(till|until|to) the end|rest of the (match|game)|from now on|just work) /.test(` ${r.words} `)) {
@@ -326,7 +329,7 @@ export function askSayWhatIf(c: AskTable, r: AskRequest): AskSaid {
 
 /** Trying one site, with the usual stake or with "everything": what it does if it works, and if not. */
 function askSayTrying(c: AskTable, site: number, r: AskRequest): AskSaid {
-  const { s, scene, alone, foe } = c, t = s.rules.tables, place = t.sites[site], there = place.region === s.sides[0].region, trial = askAttempted(c, site, r.amount), offer = askOffer(c, site, r.amount), { stake } = offer.move;
+  const { s, scene, alone, foe } = c, t = s.rules.tables, place = t.sites[site], there = place.region === s.sides[0].region, shared = s.rules.contest?.shared === true, trial = askAttempted(c, site, r.amount), offer = askOffer(c, site, r.amount), { stake } = offer.move;
   const next = ['How much should I stake?', 'What is the safest option?', 'What should I do now?'], button = askButton(c, there ? offer.move : { t: 'travel', to: place.region });
   if (!trial.said) return { title: `Not today: ${trial.label}.`, blocks: [askText(trial.why)], next };
   if (offer.chance >= 1) return askSaySite(c, { ...r, site, about: 'odds' });
@@ -337,7 +340,7 @@ function askSayTrying(c: AskTable, site: number, r: AskRequest): AskSaid {
     title: `${place.name}: ${atlasPercent(offer.chance)} to win ${atlasCash(offer.prize)}.`,
     blocks: [
       askFacts([row('If it works', trial.won, offer.prize, true), row('If it fails', trial.lost, -stake, false), askRow('Now', `${lead(0)}${alone || scene.ahead.chance === null ? '' : `, win chance ${atlasChance(scene.ahead.chance)}`}`)]),
-      askText(`${asked !== null && asked > stake ? `One attempt takes ${atlasCash(stake)} at most, so you cannot put everything on it. ` : ''}${there ? '' : `It is in ${atlasRegionName(s, place.region)}, so the trip for ${atlasCash(kernelFare(s, 0, place.region))} comes first. `}${offer.worth > 0 ? `On average it is worth ${atlasPlus(offer.worth)}` : `On average it costs more than it brings: ${atlasPlus(offer.worth)}`}${alone ? '' : `, and ${foe} is not touched by it`}.`),
+      askText(`${asked !== null && asked > stake ? `One attempt takes ${atlasCash(stake)} at most, so you cannot put everything on it. ` : ''}${there ? '' : `It is in ${atlasRegionName(s, place.region)}, so the trip for ${atlasCash(kernelFare(s, 0, place.region))} comes first. `}${offer.worth > 0 ? `On average it is worth ${atlasPlus(offer.worth)}` : `On average it costs more than it brings: ${atlasPlus(offer.worth)}`}${alone || shared ? '' : `, and ${foe} is not touched by it`}.${shared ? ` A win closes the site to ${foe}, too, and adds 1 to your influence in ${atlasRegionName(s, place.region)}.` : ''}`),
       askDo([button])
     ],
     offers: [button], next
@@ -415,7 +418,7 @@ function askSayOwn(c: AskTable, r: AskRequest): AskSaid {
       note(move.t === 'sell' && sales.length === 1 && atlasSales(x).length > 1 ? `Sell ${atlasGoods(x, [[move.good, move.units]])}` : `${button.title}${later > 0 ? ` (about ${atlasCash(Math.round(later / 10) * 10)})` : button.detail ? ` (${button.detail})` : ''}`);
       for (const one of sales) kernelExpect(x, 0, one, spread);
       if (nights === 0) today.push(move);
-      if (['stake', 'borrow', 'repay'].includes(move.t)) anew = true;
+      if (['stake', 'back', 'invest', 'borrow', 'repay'].includes(move.t)) anew = true;
     }
     return true;
   };
@@ -435,7 +438,8 @@ function askSayOwn(c: AskTable, r: AskRequest): AskSaid {
       const sales = atlasSales(x).filter(move => step.good === null || (move.t === 'sell' && move.good === step.good));
       everything = step.good === null;
       if (sales.length > 0 && !play(everything ? sales.slice(0, 1) : sales)) break;
-    } else if (step.about === 'stake') {
+    } else if (step.about === 'stake' && atlasByInfluence(s)) { if (!play([{ t: 'back', region: x.sides[0].region }])) break; }
+    else if (step.about === 'stake') {
       const have = Math.floor(x.sides[0].cash), region = x.sides[0].region, amount = step.amount === 'all' ? have : step.amount === 'half' ? Math.floor(have / 2) : step.amount ?? Math.max(1, atlasTake(x, region));
       if (!play([{ t: 'stake', region, amount }])) break;
     } else if (step.about === 'work' || step.about === 'borrow' || step.about === 'extra') { if (!play([{ t: step.about }])) break; }
@@ -451,9 +455,9 @@ function askSayOwn(c: AskTable, r: AskRequest): AskSaid {
     const is = askOutcome(scene.foresee(x, MIND_STEADY, true)), was = askOutcome(scene.foresee(y, MIND_STEADY, true)), now = askOutcome(scene.ahead), by = (i: number): number => now.last[i] + is.last[i] - was.last[i];
     said = { chance: now.chance === null ? null : Math.max(0, Math.min(1, now.chance + is.chance! - was.chance!)), end: [now.end[0] + is.end[0] - was.end[0], now.end[1] + is.end[1] - was.end[1]], last: [by(0), by(1), by(2)] };
   }
-  const gain = c.alone ? (said.end[0] - scene.ahead.end[0]) / Math.max(1, scene.ahead.end[0]) : said.chance! - scene.ahead.chance!;
+  const gain = c.alone ? (said.end[0] - scene.ahead.end[0]) / Math.max(1, scene.ahead.end[0]) : said.chance! - scene.ahead.chance!, much = c.alone ? 0.02 : atlasNotable(s);
   return {
-    title: `${gain < -0.02 ? 'It costs you something' : gain > 0.02 ? 'Better than mine' : 'Your plan is as good as mine'}: ${askMoved(c, said)}.`,
+    title: `${gain < -much ? 'It costs you something' : gain > much ? 'Better than mine' : 'Your plan is as good as mine'}: ${askMoved(c, said)}.`,
     blocks: [{ kind: 'log', rows }, askText(`${stop === '' ? '' : `${stop}${/[.!?]$/.test(stop) ? '' : '.'} `}Played with average luck, against what I would do in the same time.`), ...(offers.length > 0 ? [askText(offers.length > 1 ? 'Your first step, and mine:' : 'Your first step:'), askDo(offers)] : [])],
     offers, next
   };
@@ -478,9 +482,9 @@ function askSayWays(c: AskTable): AskSaid {
   const rows = [
     askRow('Sites here', site ? `${each(site.rate)} at the best one` : 'none is open for you now'), askRow('A trip to new sites', trip && trip.move.t === 'travel' ? `${each(trip.rate)}, fare included, to ${atlasRegionName(s, trip.move.to)}` : 'costs more than it brings now'),
     askRow('Trading', `goods found on a trip sell for up to ${atlasCash(find)}; goods you buy cost more than they bring`), askRow('Making things', craft > 0 ? `${each(craft)} at best` : 'pays nothing right now'),
-    askRow('Regions', lands ? 'decide this match: the side that holds more wins' : s.rules.contest ? 'pay their holder every night' : 'pay nothing by themselves in this match'), askRow('Wages', `${atlasPlus(V101_WORK_WAGE)} for each action`)
+    askRow('Regions', lands ? 'decide this match: the side that holds more wins' : s.rules.contest ? `pay their holder every night, ${atlasCash(kernelRise(s.rules, s.rules.contest.income, s.chapter))} now` : 'pay nothing by themselves in this match'), askRow('Wages', `${atlasPlus(V101_WORK_WAGE)} for each action`)
   ];
-  return { title: lands ? 'Hold regions, and win sites to pay for them.' : `${rates[0] >= rates[1] ? 'Sites' : 'New sites'} bring most: ${each(Math.max(...rates, 0))}.`, blocks: [askFacts(rows), askText(`These are today's numbers for ${s.sides[0].who.name}, on average.`)], next };
+  return { title: lands ? 'Hold regions, and win sites to pay for them.' : `${rates[0] >= rates[1] ? 'Sites' : 'New sites'} bring most: ${each(Math.max(...rates, 0))}.`, blocks: [askFacts(rows), askText(`These are today's numbers for ${s.sides[0].who.name}, on average${s.rules.contest ? ', and they count what a move changes on the map' : ''}.`)], next };
 }
 
 // ---- And then? -------------------------------------------------------------------------------------------------------
@@ -496,7 +500,7 @@ export function askSayPlan(c: AskTable, r: AskRequest): AskSaid {
   const at = Math.max(0, Math.min(count, r.about === 'amount' ? days : days - 1)), day = s.day + at, lead = ahead.ahead[at], sides = ahead.sides[at], last = at >= count;
   const outlook = !lead || !sides ? [] : [askFacts([askRow('You', `likely ${atlasAbout(s, sides[0])}`), alone ? null : askRow(foe, `likely ${atlasAbout(s, sides[1])}`), askRow(alone ? 'Range' : 'Your lead', `${alone ? '' : `likely ${atlasAbout(s, lead[1], true)}, `}8 in 10 ${atlasBetween(s, lead, !alone)}`)])];
   if (r.about === 'amount' && sides) return { title: `About ${atlasAbout(s, sides[0])} at the end of day ${day}.`, blocks: [...outlook, askText(`${last ? 'That is the last day of the match. ' : ''}You have ${atlasValue(s, Math.floor(ahead.now[0]))} now. This is a forecast with average luck, played on as well as so far.`)], next: ['What is the plan for the next five days?', 'Which plan is best?', 'What should I do now?'] };
-  const { steps, brings, until } = atlasSteps(s, scene.stake, Math.min(5, at + 1), 40), money = askCountsMoney(s), byDay = askByDay(steps);
+  const { steps, brings, until } = atlasStepsOf(scene, Math.min(5, at + 1), 40), money = askCountsMoney(s), byDay = askByDay(steps);
   const wins = r.about === 'win' ? [askText(askGoal(c)), ...(alone ? [] : [askText(askStanding(c))])] : [];
   return {
     title: r.about === 'win' ? `Finish with more ${atlasGoalWords(s)} than ${alone ? 'you have now' : foe}.` : `The plan until day ${until}${Math.round(brings) !== 0 ? `: ${atlasValue(s, money ? Math.round(brings / 10) * 10 : brings, true)} on average` : ''}.`,
@@ -521,7 +525,8 @@ function askSayLastDay(c: AskTable): AskSaid {
       askFacts([
         askRow('Actions', 'what you do not use is lost'), askRow('Goods', goal === 'money' ? 'do not count, only the cash they bring' : goal === 'netWorth' ? 'count at their market price, so selling changes little' : 'only help when you need their money for a last stake'),
         askRow('Trips', 'only with an action left after them; where you stand at the end does not matter'), loans ? askRow('Loans', `you owe ${atlasCash(debt)}, and the last night charges interest once more`) : null,
-        goal === 'regions' ? askRow('Regions', 'the larger stake holds a region, and nobody can answer a stake after the last evening') : askRow('Sites', 'an attempt is still right when it is worth more than nothing on average')
+        s.rules.contest && counts ? askRow('Regions and businesses', 'pay once more in the last night') : null,
+        goal === 'regions' ? askRow('Regions', atlasByInfluence(s) ? `a lead of ${s.rules.contest!.lead} in influence holds a region; ${c.foe} plays its last turn after yours` : 'the larger stake holds a region, and nobody can answer a stake after the last evening') : askRow('Sites', 'an attempt is still right when it is worth more than nothing on average')
       ]), ...(button.length > 0 ? [askText('This comes first now:'), askDo(button)] : today ? [] : [askText(`Until then ${last - s.day === 1 ? 'one more day is' : `${last - s.day} more days are`} left to earn.`)])
     ],
     offers: button, next: ['What should I do now?', 'Do my goods still count at the end?', c.alone ? 'How do I win?' : 'Who wins if we are equal?']

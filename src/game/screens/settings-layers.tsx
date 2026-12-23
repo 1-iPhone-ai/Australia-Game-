@@ -106,6 +106,7 @@ export const V113_SECTION_GROUP: Readonly<Record<string, V113GroupId>> = {
   "gameplay.expansions": 'match',
   "gameplay.matchVariety": 'match',
   "gameplay.scenarioMode": 'match',
+  "gameplay.contested": 'match',
   "gameplay.rivalryCampaign": 'match',
   "gameplay.v101": 'match',
   "gameplay.v100": 'match',
@@ -241,6 +242,7 @@ export const V113_HOME_KEYS: Readonly<Record<string, readonly string[]>> = {
   "interface.whatsInTheGame": ['whatsInTheGameEnabled'], // V11.0 (SECTION 20BP)
   "interface.dockedPanel": ['dockedPanelEnabled'], // V11.0 (SECTION 20BR)
   "interface.atlas": ['atlasPlayScreen'],
+  "gameplay.contested": ['contestedRules'],
   "interface.startScreen": ['startScreenConflictProtection', 'showFloatingControlsOnStartScreen', 'startScreenFloatingLayout', 'restoreEligibleFloatingControlsAfterMatchStarts', 'hideGameplaySidePanelsOnStartScreen'],
   "interface.uiRescue": ['uiRescueSettings', 'rescueSettings'],
   "interface.uxAssist": ['uxAssistPackEnabled', 'simplifiedActionBarEnabled', 'disabledActionFeedbackEnabled', 'interactiveMapEnabled', 'winConditionCoachEnabled', 'settingsPresetsEnabled', 'groupedInventoryCardsEnabled'],

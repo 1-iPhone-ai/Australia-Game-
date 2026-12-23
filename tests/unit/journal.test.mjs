@@ -21,18 +21,22 @@ function anyMove(s, seat, rnd, contested, recipe) {
     const missing = T.recipes[recipe].inputs.find(([good, n]) => me.goods[good] < n);
     return missing && !T.crafted[missing[0]] ? { t: 'buy', good: missing[0], units: missing[1] - me.goods[missing[0]] } : { t: 'craft', recipe };
   }
+  if (contested && g.kernelAsked(s) && me.answer === undefined && rnd() < 0.5) return { t: 'decide', option: Math.floor(rnd() * 3) };
   if (r < 0.88) return contested ? { t: rnd() < 0.5 ? 'back' : 'invest', region: me.region } : { t: 'stake', region: me.region, amount: 300 };
   if (r < 0.91) return { t: 'extra' };
   return r < 0.94 ? { t: 'work' } : r < 0.96 ? { t: 'borrow' } : { t: 'repay', loan: 0 };
 }
 
-function playAndCheck(n, contested) {
-  const wrong = [], kinds = {}; let nights = 0, bytes = 0;
-  const rnd = generator(n), rules = g.kernelRules({ version: g.V113_RULES_VERSION, ...(contested ? { contest: g.CONTEST_AUSTRALIA, forecast: 3 } : {}) });
-  const registry = new g.GameplayRngRegistry(1000 + n), dice = g.kernelMatchDice(registry), who = [CHARACTERS[n % 4], CHARACTERS[(n >> 2) % 4]];
+/** A match by the rules of `version`: 1130 (V11.3), 1150 (balanced characters, days in sight) or 1200 (contested). */
+function playAndCheck(n, version) {
+  const wrong = [], kinds = {}, contested = version >= g.CONTESTED_RULES_VERSION; let nights = 0, bytes = 0;
+  const rnd = generator(n), registry = new g.GameplayRngRegistry(1000 + n), dice = g.kernelMatchDice(registry), who = [CHARACTERS[n % 4], CHARACTERS[(n >> 2) % 4]];
+  const settings = { ...g.DEFAULT_GAME_SETTINGS }, matchTerms = g.v115TermsForNewMatch(version, who[0], who[1]);
+  const rules = g.kernelReadRules({ rulesVersion: version, selectedMode: 'ai', matchTerms }, settings);
   const s = g.kernelNewMatch(who[0], who[1], rules, [T.regions[Math.floor(rnd() * 8)], T.regions[Math.floor(rnd() * 8)]]);
-  if (contested) g.kernelOpen(s, dice);
-  const start = g.kernelJournal(s, registry), entries = [], settings = { ...g.DEFAULT_GAME_SETTINGS };
+  if (matchTerms) s.sides = s.sides.map((side, seat) => ({ ...side, who: g.kernelCharacter(who[seat], matchTerms.talents[seat ? 'ai' : 'player']) }));
+  g.kernelOpen(s, dice);
+  const start = g.kernelJournal(s, registry), entries = [];
   // the same match as the game stores it, written move by move
   const people = [0, 1].map(seat => {
     const zero = { ...g.kernelNewSide(T, who[seat], T.regions[s.sides[seat].region]), influence: [] };
@@ -44,13 +48,14 @@ function playAndCheck(n, contested) {
   });
   let record = {
     day: 1, season: 'Summer', weather: 'Sunny', marketTrend: 'stable', resourcePrices: Object.fromEntries(T.goods.slice(0, T.priced).map((good, i) => [good, T.basePrice[i]])), supplyDemand: {}, activeEvents: [], regionDeposits: {},
-    bankruptcyTracker: { player: 0, ai: 0 }, dominanceTracker: { player: 0, ai: 0 }, rulesVersion: g.V113_RULES_VERSION, currentTurn: 'player', selectedMode: 'ai'
+    bankruptcyTracker: { player: 0, ai: 0 }, dominanceTracker: { player: 0, ai: 0 }, rulesVersion: version, currentTurn: 'player', selectedMode: 'ai',
+    ...(matchTerms ? { matchTerms, matchBoard: g.kernelBoardOf(s) } : {})
   };
   const check = (before, gained, what) => {
     [0, 1].forEach(seat => { people[seat] = { ...people[seat], ...g.kernelSidePatch(people[seat], before.sides[seat], s.sides[seat], T, seat === s.turn ? gained : []), money: s.sides[seat].cash }; });
     record = { ...record, ...g.kernelMatchPatch(record, before, s), currentTurn: s.turn ? 'ai' : 'player' };
-    if (contested) return; // the contested part of the stored form comes with those rules
-    const again = g.kernelRead({ gameState: record, player: people[0], ai: people[1], settings }, rules);
+    if (contested && rnd() < 0.1) { record = JSON.parse(JSON.stringify(record)); record.matchTerms = g.kernelCleanTerms(record.matchTerms); record.matchBoard = g.kernelCleanBoard(record.matchBoard); } // now and then the match is saved and loaded
+    const again = g.kernelRead({ gameState: record, player: people[0], ai: people[1], settings });
     for (const [path, value] of g.kernelDiffer(g.kernelPack(s), g.kernelPack(again))) if (!FREE.test(path)) wrong.push(`${what}: ${path} read back as ${JSON.stringify(value)}`);
   };
   while (!s.over) {
@@ -81,9 +86,9 @@ function playAndCheck(n, contested) {
   return { kinds, nights, bytes };
 }
 
-for (const contested of [false, true]) test(contested ? 'matches under the contested rules are replayed to the same state every night' : 'matches are read back from what the game stores after every move, and replayed to the same state every night', t => {
-  const all = {}; let nights = 0, bytes = 0; const N = 32;
-  for (let n = 0; n < N; n++) { const one = playAndCheck(n, contested); nights += one.nights; bytes += one.bytes; for (const [k, v] of Object.entries(one.kinds)) all[k] = (all[k] ?? 0) + v; }
+for (const [version, name] of [[1130, 'matches from before V11.5'], [1150, 'matches with the balanced characters and days in sight'], [1200, 'contested matches']]) test(`${name} are read back from what the game stores after every move, and replayed to the same state every night`, t => {
+  const all = {}, contested = version === 1200; let nights = 0, bytes = 0; const N = 32;
+  for (let n = 0; n < N; n++) { const one = playAndCheck(n, version); nights += one.nights; bytes += one.bytes; for (const [k, v] of Object.entries(one.kinds)) all[k] = (all[k] ?? 0) + v; }
   t.diagnostic(`${N} matches, ${nights} nights, ${Object.entries(all).map(([k, v]) => `${k} ${v}`).join(', ')}, ${(bytes / N / 1000).toFixed(1)} KB per journal`);
-  for (const kind of ['challenge', 'travel', 'sell', 'buy', 'craft', 'extra', 'work', 'borrow', 'repay', ...(contested ? ['back', 'invest'] : ['stake'])]) assert.ok(all[kind] > 0, `${kind} was played`);
+  for (const kind of ['challenge', 'travel', 'sell', 'buy', 'craft', 'extra', 'work', 'borrow', 'repay', ...(contested ? ['back', 'invest', 'decide'] : ['stake'])]) assert.ok(all[kind] > 0, `${kind} was played`);
 });

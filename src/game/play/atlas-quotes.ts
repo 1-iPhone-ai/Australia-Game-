@@ -5,6 +5,7 @@ import {
   kernelActionsLeft, kernelAttempt, kernelChance, type KernelMove, kernelMoveActions, kernelMoveCost, kernelPrize, kernelRefusal, kernelSale,
   kernelStakeLimit,
 } from '../../kernel/play';
+import { atlasNamed } from './atlas-view';
 // </imports>
 // ============================================================================
 // THE ATLAS AND THE RULEBOOK: WHAT EACH BUTTON DOES, AND WHAT IT WILL COST
@@ -36,7 +37,7 @@ export function atlasValue(s: KernelState, value: number, sign = false): string 
 const atlasTens = (n: number): number => Math.floor(n / 10) * 10;
 
 export interface AtlasStakes {
-  /** The three amounts to choose from, and the one that is marked. */
+  /** The amounts to choose from (three, or two while the limit is low), and the one that is marked. */
   readonly options: readonly number[];
   readonly value: number;
   /** What one attempt puts at risk: the marked amount as far as the cash goes. Until the player has chosen, never more than half of the cash. */
@@ -44,7 +45,7 @@ export interface AtlasStakes {
 }
 export function atlasStakes(s: KernelState, chosen: number | null): AtlasStakes {
   const limit = Math.max(...s.rules.tables.sites.map((_, k) => kernelStakeLimit(s, 0, k))), cash = s.sides[0].cash;
-  const options = [0.4, 0.7, 1].map(share => Math.max(MINIMUM_WAGER, atlasTens(limit * share)));
+  const options = (limit < 500 ? [0.5, 1] : [0.4, 0.7, 1]).map(share => Math.max(MINIMUM_WAGER, atlasTens(limit * share)));
   if (chosen !== null && options.includes(chosen)) return { options, value: chosen, bet: Math.max(MINIMUM_WAGER, Math.min(chosen, atlasTens(cash))) };
   const some = atlasTens(cash * 0.45), fits = options.filter(option => option <= some), value = fits.length > 0 ? fits[fits.length - 1] : options[0];
   return { options, value, bet: Math.max(MINIMUM_WAGER, Math.min(value, some)) };
@@ -69,7 +70,7 @@ export function atlasOffer(s: KernelState, site: number, bet: number): AtlasOffe
   const stake = Math.max(MINIMUM_WAGER, Math.min(again ? Math.min(side.retry!.stake, Math.floor(side.cash)) : bet, kernelStakeLimit(s, 0, site)));
   const move: AtlasOffer['move'] = { t: 'challenge', site, stake, ...(sure ? { ability: true } : {}), ...(again ? { retry: true } : {}) };
   const shown = kernelChance(s, 0, site), chance = kernelAttempt(who.talents, shown, difficulty, sure, again), prize = kernelPrize(s, 0, site, stake, shown);
-  const note = again ? `${who.ability}: one more try, better odds, no action.` : sure ? `${who.ability} makes it certain, ${side.abilityLeft > 1 ? `${side.abilityLeft} left today` : 'once a day'}.`
+  const note = again ? `${who.ability}: one more try${who.talents.second > 0 ? ', better odds' : ''}, no action.` : sure ? `${who.ability} makes it certain, ${side.abilityLeft > 1 ? `${side.abilityLeft} left today` : 'once a day'}.`
     : s.rules.limited && kernelMoveActions(s, 0, move) === 0 ? 'This attempt takes no action.' : '';
   return { site, move, chance, prize, worth: chance * prize - (1 - chance) * stake, note };
 }
@@ -85,6 +86,7 @@ export function atlasKey(move: KernelMove): string {
     case 'stake': return `stake:${move.region}:${move.amount}`;
     case 'cashout': case 'back': case 'invest': return `${move.t}:${move.region}`;
     case 'repay': return `repay:${move.loan}`;
+    case 'decide': return `decide:${move.option}`;
     default: return move.t;
   }
 }
@@ -111,6 +113,7 @@ export function atlasMoves(s: KernelState, key: string): KernelMove[] | null {
     case 'stake': return whole(a, b) ? [{ t: 'stake', region: a, amount: b }] : null;
     case 'cashout': case 'back': case 'invest': return whole(a) ? [{ t: kind, region: a }] : null;
     case 'repay': return whole(a) ? [{ t: 'repay', loan: a }] : null;
+    case 'decide': return whole(a) ? [{ t: 'decide', option: a }] : null;
     case 'work': case 'borrow': case 'extra': return [{ t: kind }];
     default: return null;
   }
@@ -124,7 +127,7 @@ export function atlasBlocked(s: KernelState, moves: readonly KernelMove[], wait:
   const actions = moves.reduce((sum, move) => sum + kernelMoveActions(s, 0, move), 0), cost = moves.reduce((sum, move) => sum + kernelMoveCost(s, 0, move), 0);
   if (moves.length > 1 && actions > kernelActionsLeft(s, 0)) return `This needs ${atlasMany(actions, 'action')}; ${kernelActionsLeft(s, 0)} left today`;
   if (moves.length > 1 && cost > s.sides[0].cash) return `That costs ${atlasCash(cost)}; you have ${atlasCash(Math.floor(s.sides[0].cash))}`;
-  for (const move of moves) { const why = kernelRefusal(s, 0, move); if (why !== null) return why.replace(/\.$/, ''); }
+  for (const move of moves) { const why = kernelRefusal(s, 0, move); if (why !== null) return atlasNamed(s, why).replace(/\.$/, ''); }
   return undefined;
 }
 
@@ -137,6 +140,7 @@ export function atlasDeal(s: KernelState, key: string): string {
     if (why !== null) return why;
     const shown = move.t === 'challenge' ? kernelChance(s, 0, move.site) : 0;
     const chance = move.t === 'challenge' ? kernelAttempt(s.sides[0].who.talents, shown, s.rules.tables.sites[move.site].difficulty, move.ability === true, move.retry === true) : 1;
+    if (move.t === 'decide') return [s.asked!.kind, s.asked!.region, s.asked!.other, move.option, kernelMoveCost(s, 0, move)]; // what it does stands in the rulebook
     const brings = move.t === 'challenge' ? kernelPrize(s, 0, move.site, move.stake, shown) : move.t === 'sell' ? kernelSale(s, 0, move.good, move.units).reduce((sum, price) => sum + price, 0) : 0;
     return [kernelMoveCost(s, 0, move), kernelMoveActions(s, 0, move), Math.round(chance * 1000), brings];
   }));

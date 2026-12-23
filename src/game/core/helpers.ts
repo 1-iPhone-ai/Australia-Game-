@@ -460,6 +460,7 @@ export function sanitizeGameSettings(input: unknown): GameSettingsState {
     dockedPanelEnabled: typeof src.dockedPanelEnabled === 'boolean' ? src.dockedPanelEnabled : defaults.dockedPanelEnabled, // V11.0 (SECTION 20BR): only a real boolean switches it on
     classicLayoutV101: typeof src.classicLayoutV101 === 'boolean' ? src.classicLayoutV101 : defaults.classicLayoutV101, // V11.0 (SECTION 20BU): only a real boolean switches it on
     atlasPlayScreen: typeof src.atlasPlayScreen === 'boolean' ? src.atlasPlayScreen : defaults.atlasPlayScreen,
+    contestedRules: typeof src.contestedRules === 'boolean' ? src.contestedRules : defaults.contestedRules,
     rememberCategoryNavigationState: typeof src.rememberCategoryNavigationState === 'boolean' ? src.rememberCategoryNavigationState : defaults.rememberCategoryNavigationState,
     rememberCategoryNavigationMode: typeof src.rememberCategoryNavigationMode === 'boolean' ? src.rememberCategoryNavigationMode : defaults.rememberCategoryNavigationMode,
     autoCollapseCategoriesOnNarrow: typeof src.autoCollapseCategoriesOnNarrow === 'boolean' ? src.autoCollapseCategoriesOnNarrow : defaults.autoCollapseCategoriesOnNarrow,
@@ -3458,6 +3459,18 @@ export const SMART_CONTROLLABLE_SETTINGS_REGISTRY: SmartControllableSettingDefin
     validate: (v: unknown) => typeof v === 'boolean',
     isLiveSafe: true,
     affectsFairness: false,
+  },
+  // V11.5: the contested rules (a trial, off by default, chosen beside Classic when a match against the AI is set up).
+  {
+    key: 'contestedRules',
+    category: 'fairness',
+    label: 'Contested Australia (trial)', // V115_CONTESTED_LABEL and V115_CONTESTED_DESCRIPTION (foundations-v115.ts, further down the file)
+    description: 'Your next match against the AI is played on one map for both of you: sites either side can take, regions that pay every night, stakes that rise. Off = Classic. A match in progress keeps the rules it started with.',
+    valueType: 'boolean',
+    defaultValue: false,
+    validate: (v: unknown) => typeof v === 'boolean',
+    isLiveSafe: false,
+    affectsFairness: true,
   },
   {
     key: 'canonicalActionRoutingV97',

@@ -10,9 +10,11 @@ import { fmtMoney } from '../data/foundations-v99';
 import { v99ShouldAnnounceDoubleOrNothing } from '../advice/trustworthy-advice';
 import { buildEmergencyLoanConfirmMessage, type V99BulkSaleQuote, v99SaleConfirmMessage, v99SaleNeedsConfirmation } from '../screens/play-screen-v99';
 import { isKernelMatch } from '../data/foundations-v113';
+import { V115_RULES_VERSION } from '../data/foundations-v115';
 import { ruleOversupply } from '../../kernel/arithmetic';
 import { kernelNumber, kernelRecord, type KernelSite, kernelTables, type KernelTables } from '../../kernel/tables';
 import { type KernelSeat, type KernelSource, type KernelState } from '../../kernel/state';
+import { kernelDecision } from '../../kernel/decisions';
 import {
   kernelActionsLeft, kernelAttempt, kernelChance, kernelExtraPrice, kernelFare, kernelHolder, type KernelMove, kernelMoveActions, kernelMoveCost,
   kernelNeedsAction, type KernelOutcome, kernelRefusal, kernelRegionName, kernelSale, kernelWorth,
@@ -27,6 +29,7 @@ import {
   KERNEL_ACTION_TYPES, kernelCloseTurn, kernelJournalOf, kernelMovesFor, kernelSee, kernelSettled, kernelTakeMove, kernelThread, type KernelThread,
   kernelTurnDay, type KernelWrite,
 } from './kernel-match';
+import { atlasAdvice } from './atlas-contest';
 // </imports>
 // ============================================================================
 // V11.3 THE PLAY SCREEN AND THE SHARED RULEBOOK
@@ -100,7 +103,7 @@ export const KERNEL_NOTE_TYPES: Readonly<Record<KernelNote['kind'], 'success' | 
 const KERNEL_PRICES: Readonly<Partial<Record<KernelMove['t'], string>>> = { challenge: 'the stake on this challenge', travel: 'the trip', buy: 'the purchase', stake: 'the deposit' };
 const KERNEL_BUTTONS: Readonly<Record<KernelMove['t'], string>> = {
   challenge: 'Challenge', travel: 'Travel', sell: 'Selling', buy: 'Buying resources', work: 'Working', craft: 'Crafting', stake: 'Regional deposit', cashout: 'Cash-out',
-  back: 'Backing a region', invest: 'Buying a business', borrow: 'An emergency loan', repay: 'Repaying a loan', extra: 'One more action'
+  back: 'Backing a region', invest: 'Buying a business', decide: 'Deciding', borrow: 'An emergency loan', repay: 'Repaying a loan', extra: 'One more action'
 };
 
 /** What the game asks before a move the player pressed, or null when it asks nothing. */
@@ -110,7 +113,7 @@ export function kernelQuestion(s: KernelState, move: KernelMove): KernelQuestion
     case 'challenge': {
       const site = t.sites[move.site], chance = kernelAttempt(side.who.talents, kernelChance(s, 0, move.site), site.difficulty, Boolean(move.ability), Boolean(move.retry));
       if (chance >= 0.5) return null;
-      const lucky = (move.ability || move.retry) && side.who.talents.second > 0 ? ` (${side.who.ability} active!)` : '';
+      const lucky = (move.ability || move.retry) && side.who.talents.second >= 0 ? ` (${side.who.ability} active!)` : '';
       return { type: 'challenge', title: 'Risky Challenge', text: `This challenge has only a ${Math.round(chance * 100)}% success rate. Wager ${fmtMoney(move.stake)}?${lucky}`, button: 'Take Challenge', data: { challenge: { name: site.name }, wager: move.stake, successChance: chance } };
     }
     case 'travel': {
@@ -168,7 +171,7 @@ function kernelBooks(live: KernelSource, step: KernelWrite, out: KernelOutcome):
 }
 
 /** The numbers of a move as the ledger keeps them. */
-function kernelParameters(t: KernelTables, out: KernelOutcome): Record<string, unknown> {
+function kernelParameters(t: KernelTables, out: KernelOutcome, before: KernelState): Record<string, unknown> {
   const move = out.move, cost = Math.abs(out.cash);
   switch (move.t) {
     case 'challenge': return { challengeName: t.sites[move.site].name, wager: move.stake, difficulty: t.sites[move.site].difficulty, successChance: out.chance, won: out.won === true };
@@ -178,6 +181,7 @@ function kernelParameters(t: KernelTables, out: KernelOutcome): Record<string, u
     case 'craft': return { recipeId: t.recipes[move.recipe].id, won: out.won === true };
     case 'stake': return { region: t.regions[move.region], amount: move.amount };
     case 'cashout': case 'back': case 'invest': return { region: t.regions[move.region], amount: cost };
+    case 'decide': { const asked = before.asked!; return { decision: asked.kind, option: kernelDecision(asked).options[move.option].label, region: t.regions[asked.region], amount: cost }; }
     default: return { amount: cost };
   }
 }
@@ -248,6 +252,9 @@ export class KernelPlay {
   /** The same forecast for another position of this match (a move that was only imagined), or for another way to go on. */
   foresee(s: KernelState, style?: MindStyle, anew?: boolean): MindForecast { this.past(); return mindForecast(s, this.level, this.habits, style, anew); }
 
+  /** What the adviser recommends to the player now, for the stake that was chosen. Null = end the day. */
+  advice(stake: number | null = null): KernelMove | null { return atlasAdvice({ s: this.look(), stake, ahead: this.outlook(), foresee: (state, style, anew) => this.foresee(state, style, anew) }); }
+
   /** How strong the rival plays, as the player chose it. */
   get level(): MindLevel { return mindLevel(kernelRecord(this.hands().live().gameState).aiDifficulty); }
 
@@ -302,7 +309,7 @@ export class KernelPlay {
     hands.ledger({
       actorId: seat === 0 ? 'player' : 'ai', actionType, summary: said,
       payload: {
-        category: 'action', actionType, description: said, success: outcome.won !== false, parameters: kernelParameters(t, outcome),
+        category: 'action', actionType, description: said, success: outcome.won !== false, parameters: kernelParameters(t, outcome, before),
         stateDelta: { numericDeltas: { moneyDelta: outcome.cash, netWorthDelta: kernelWorth(after, seat) - kernelWorth(before, seat), ...(held !== 0 ? { regionsControlledDelta: held } : {}) } }
       }
     });
@@ -397,12 +404,15 @@ export class KernelPlay {
   }
 
   /**
-   * A move the rival's chooser decided on, in its own terms. Null = not a move of the rulebook: an optional system
-   * carries it out. `ability` = the ability the rival made ready; an attempt uses it up, as the player's does.
+   * A move the rival decided on: `data.move` when its own brain chose it (rival-turn.ts), else in the terms of the older
+   * chooser. Null = not a move of the rulebook: an optional system carries it out. `ability` = the ability the rival made
+   * ready; an attempt uses it up, as the player's does. Since V11.5 its character's sure win needs no making ready.
    */
   rival(type: string, data: Readonly<Record<string, unknown>>, ability: string | null): { readonly ok: boolean; /** No action was used. */ readonly free: boolean; readonly abilityUsed: boolean } | null {
-    const s = this.look(), moves = kernelMovesFor(s, 1, type, data), refused = { ok: false, free: false, abilityUsed: false };
+    const s = this.look(), own = data.move as KernelMove | undefined, moves = own ? [own] : kernelMovesFor(s, 1, type, data), refused = { ok: false, free: false, abilityUsed: false };
     if (!moves) return null;
+    const first = moves[0];
+    if (!own && first.t === 'challenge' && s.rules.version >= V115_RULES_VERSION && s.sides[1].abilityLeft >= 1 && s.rules.tables.sites[first.site].difficulty <= s.sides[1].who.talents.sure) moves[0] = { ...first, ability: true };
     // The rival keeps a reserve when it shops.
     if (moves[0].t === 'buy' && s.sides[1].cash - moves.reduce((sum, move) => sum + kernelMoveCost(s, 1, move), 0) < AI_SAFETY_BUFFER) return refused;
     const abilityUsed = moves[0].t === 'challenge' && KERNEL_READY_ABILITIES.includes(ability ?? '');

@@ -4458,7 +4458,7 @@ export function claim(text: string, kind: GIClaim['kind'], certainty: GICertaint
   return { id: `c${giClaimCounter}`, text: tidyGISentence(text), kind, certainty, factIds, ...extra };
 }
 
-const money = (n: number) => `$${Math.round(n).toLocaleString('en-AU')}`;
+export const money = (n: number) => `$${Math.round(n).toLocaleString('en-AU')}`;
 
 export function diagnoseGIPosition(world: GIWorld, exec: GIExecution, economic: boolean): GICause[] {
   const causes: GICause[] = [];

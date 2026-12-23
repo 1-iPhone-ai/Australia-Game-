@@ -6,7 +6,7 @@ import { V101_WORK_WAGE } from '../advice/advice-you-can-trust';
 import { atlasPercent } from '../../atlas/layout';
 import { atlasRegionKnown } from '../../atlas/panels';
 import { kernelCopy } from '../../kernel/state';
-import { kernelFare, kernelHolder, type KernelMove, kernelPrize, kernelPurchase, kernelSale, kernelStakeLimit, kernelStakeToTake } from '../../kernel/play';
+import { kernelBackingPrice, kernelFare, kernelHolder, type KernelMove, kernelPrize, kernelPurchase, kernelSale, kernelStakeLimit, kernelStakeToTake } from '../../kernel/play';
 import { kernelMeanFind } from '../../kernel/expect';
 import { MIND_STEADY, mindStake } from '../../mind/forage';
 import { atlasCash, atlasList, atlasMany, atlasOffer, type AtlasOffer, atlasPlus, atlasSales, atlasStakes } from '../play/atlas-quotes';
@@ -14,6 +14,7 @@ import {
   atlasAbout, atlasActions, atlasBagWorth, atlasChance, atlasChange, atlasGoalWords, atlasGoods, atlasOpen, atlasPoints, atlasReason, atlasRecipes,
   atlasRegionName, atlasSum, atlasTake, atlasTenths, atlasTitle, atlasWorth,
 } from '../play/atlas-view';
+import { atlasByInfluence } from '../play/atlas-contest';
 import { type AskRequest } from './ask-request';
 import {
   askAttempted, askButton, askDo, askExtraPay, askFacts, askFails, askFare, askHead, askInstead, askLate, askMapped, askNextSeason, askOffer, askOffers,
@@ -21,7 +22,8 @@ import {
   askTrip, askUpper, askVerdict, askWhere,
 } from './ask-parts';
 import { askSaleButton, askSayMove } from './ask-moves';
-import { askExplain, askSayFacts } from './ask-rules';
+import { askSayFacts, askTalentsOf } from './ask-rules';
+import { askClosedBy, askContestRegion, askHeld, askLandRows, askOnce, askSecond } from './ask-contest';
 import { askSayStory } from './ask-story';
 import { askSayChanged, askSayFares, askSaySold, askSayWait, askSayWay } from './ask-days';
 // </imports>
@@ -36,12 +38,12 @@ export function askSayRegion(c: AskTable, r: AskRequest): AskSaid {
   const { s, scene, alone, foe, best } = c, t = s.rules.tables, here = s.sides[0].region, region = askWhere(c, r), name = atlasRegionName(s, region), counts = s.rules.goal === 'regions', held = t.regions.map((_, i) => i).filter(i => kernelHolder(s, i) === 0);
   const holderOf = (i: number): string => { const h = kernelHolder(s, i); return h === 0 ? 'you hold it' : h === 1 ? `${foe} holds it` : 'nobody holds it'; };
   const idle = `region you hold pays nothing by itself, and ${s.rules.cashOut ? 'only half of the stake comes back' : 'the stake does not come back'}.`, pointless = counts || s.rules.contest ? '' : ` This match counts ${atlasGoalWords(s)}: a ${idle}`;
-  const way = r.about === 'fare' || r.about === 'cheap' || r.about === 'go' ? askSayWay(c, r) : null;
+  const way = r.about === 'fare' || r.about === 'cheap' || r.about === 'go' ? askSayWay(c, r) : askContestRegion(c, r);
   if (way) return way;
   if (r.about === 'cheap') return askSayCheap(c);
   if (r.about === 'fare') return askSayFares(c, r);
   if (r.about === 'go' && r.region === null) return askSayMove(c, { ...r, kind: 'move', about: 'travel' });
-  if (r.about === 'about') return askSayPlace(c, region, holderOf(region));
+  if (r.about === 'about') return askSayPlace(c, region, askHeld(c, region));
   if (r.about === 'mine' || (r.about === 'who' && r.region === null)) {
     const rows = t.regions.map((_, i) => i).filter(i => kernelHolder(s, i) !== null).map(i => askRow(atlasRegionName(s, i), `${holderOf(i)}: you ${atlasCash(s.stakes[i])}${alone ? '' : `, ${foe} ${atlasCash(s.stakes[t.regions.length + i])}`}`));
     const theirs = alone ? 0 : t.regions.filter((_, i) => kernelHolder(s, i) === 1).length;
@@ -81,7 +83,7 @@ export function askSayRegion(c: AskTable, r: AskRequest): AskSaid {
   if (r.about === 'who') return { title: `${name}: ${holderOf(region)}.`, blocks: [askText(`Staked there: you ${atlasCash(s.stakes[region])}${alone ? '' : `, ${foe} ${atlasCash(s.stakes[t.regions.length + region])}`}.${pointless}`)], next: [`How do I take ${name}?`, 'Which regions do I own?', 'What should I do now?'] };
   const found = kernelMeanFind(s, 0, region), fare = trip.length > 0 ? kernelFare(s, 0, region) : 0, after = Math.floor(s.sides[0].cash - fare), facts = askFacts([
     trip.length > 0 ? askRow('The trip', `${atlasCash(fare)}, ${atlasActions(s, trip[0])}${after >= 0 ? `; you keep ${atlasCash(after)}` : `; you have ${atlasCash(Math.floor(s.sides[0].cash))}`}`) : null, askRow('Open sites', sites.length === 0 ? 'none' : `${sites.length}, the best worth ${points ? `${atlasTenths(best3)} points` : atlasPlus(best3)} on average`),
-    trip.length > 0 && found >= 1 ? askRow('What you find', `sells for about ${atlasCash(Math.round(found / 10) * 10)}`) : null, askRow('Held by', holderOf(region)), !alone && s.sides[1].region === region ? askRow(foe, 'is there now') : null
+    trip.length > 0 && found >= 1 ? askRow('What you find', `sells for about ${atlasCash(Math.round(found / 10) * 10)}`) : null, askRow('Held by', askHeld(c, region)), ...askLandRows(c, region), !alone && s.sides[1].region === region ? askRow(foe, 'is there now') : null
   ]);
   if (trip.length === 0) return { title: `You are in ${name} already.`, blocks: [facts, askText(best?.t === 'travel' ? `I would go on to ${atlasRegionName(s, best.to)}. ${atlasReason(scene, best)}` : `${askLate(s)}${atlasTitle(s, best)} ${atlasReason(scene, best)}`)], ...(best && scene.wait === '' ? { offers: [askButton(c, best)] } : {}), next: ['Where should I go?', 'What are my odds here?', 'What should I do now?'] };
   const wants = best?.t === 'travel' && best.to === region, trial = askPlayed(c, '', trip), offer = askButton(c, trip[0]);
@@ -105,11 +107,11 @@ function askSayCheap(c: AskTable): AskSaid {
 
 /** One region: its four sites, what it sells and pays, who holds it. */
 function askSayPlace(c: AskTable, region: number, holder: string): AskSaid {
-  const { s, scene, alone, foe, bet } = c, t = s.rules.tables, here = s.sides[0].region, name = atlasRegionName(s, region), open = atlasOpen(s, region), offers = open.map(site => atlasOffer(s, site, bet)).sort((a, b) => atlasWorth(s, b) - atlasWorth(s, a)), points = s.rules.goal === 'challenges';
+  const { s, alone, foe, bet } = c, t = s.rules.tables, here = s.sides[0].region, name = atlasRegionName(s, region), open = atlasOpen(s, region), offers = open.map(site => atlasOffer(s, site, bet)).sort((a, b) => atlasWorth(s, b) - atlasWorth(s, a)), points = s.rules.goal === 'challenges';
   const rows = [
     ...offers.map(offer => askRow(t.sites[offer.site].name, `${atlasPercent(offer.chance)} to win ${atlasCash(offer.prize)}${points ? ` and ${atlasMany(atlasPoints(s, offer.site), 'point')}` : ''}`, region === here ? askShort(c, offer.move, 'Try it') : undefined)),
-    ...t.sitesIn[region].filter(site => s.sides[0].closed[site]).map(site => { const won = scene.past.winner(site, 0); return askRow(t.sites[site].name, `closed: you won it${won ? ` on day ${won.day}` : ''}`); }),
-    askRow('Found there', atlasList(t.found[region].slice(0, 5).map(g => t.goods[g]))), askRow('Held by', holder), ...(region === here ? [] : [askRow('The trip', atlasCash(kernelFare(s, 0, region)))]), ...(!alone && s.sides[1].region === region ? [askRow(foe, 'is there now')] : [])
+    ...t.sitesIn[region].filter(site => s.sides[0].closed[site]).map(site => askRow(t.sites[site].name, `closed: ${askClosedBy(c, site)}`)),
+    askRow('Found there', atlasList(t.found[region].slice(0, 5).map(g => t.goods[g]))), askRow('Held by', holder), ...askLandRows(c, region), ...(region === here ? [] : [askRow('The trip', atlasCash(kernelFare(s, 0, region)))]), ...(!alone && s.sides[1].region === region ? [askRow(foe, 'is there now')] : [])
   ], trip = region === here ? [] : [askButton(c, { t: 'travel', to: region })];
   return { title: `${name}: ${open.length === 0 ? 'no site is open for you' : `${atlasMany(open.length, 'site')} open for you`}${region === here ? ', and you are there' : ''}.`, blocks: [askFacts(rows), ...(trip.length > 0 ? [askDo(trip)] : [])], offers: [...trip, ...askOffers(rows)], next: region === here ? ['Which site is best here?', 'What should I do now?', 'Where should I go?'] : [`Should I go to ${name}?`, `What sells well in ${name}?`, 'What should I do now?'] };
 }
@@ -145,7 +147,7 @@ export function askSaySite(c: AskTable, r: AskRequest): AskSaid {
     const rows = shown.map(offer => { const at = t.sites[offer.site].region; return askRow(t.sites[offer.site].name, `${only !== null ? '' : `${at === here ? 'here' : atlasRegionName(s, at)}: `}${tell(offer)}`, at === here ? askShort(c, offer.move, 'Try it') : askShort(c, { t: 'travel', to: at }, 'Travel')); });
     return {
       title: r.about === 'easy' ? `${place.name}${where}: ${atlasPercent(first.chance)} to win.` : r.about === 'prize' ? `${place.name}${where} pays most: ${atlasCash(first.prize)}.` : `${place.name}${where}, worth ${points ? `${atlasTenths(worth(first))} points` : atlasPlus(first.worth)} on average.`,
-      blocks: [askFacts(rows), askText(`${r.about === 'prize' ? `Prizes for a stake of ${atlasCash(first.move.stake)}. A large prize mostly means poor odds. ` : ''}${only === here ? '' : 'Fares are not counted here. '}A site you have won opens again when the season turns.`)],
+      blocks: [askFacts(rows), askText(`${r.about === 'prize' ? `Prizes for a stake of ${atlasCash(first.move.stake)}. A large prize mostly means poor odds. ` : ''}${only === here ? '' : 'Fares are not counted here. '}${s.rules.contest?.shared ? 'A closed site' : 'A site you have won'} opens again when the season turns.`)],
       offers: askOffers(rows), next: ['What should I do now?', r.about === 'best' ? 'Which site is the easiest?' : 'Which site is best?', only === here ? 'Where should I go?' : 'What are my odds here?']
     };
   }
@@ -158,7 +160,7 @@ export function askSaySite(c: AskTable, r: AskRequest): AskSaid {
   if (sure && r.about === 'lose') return { title: 'You cannot lose there today.', blocks: [askText(certain)], next: ['How much should I stake?', 'Which site is best?', 'What should I do now?'] };
   const trial = there && !sure && scene.wait === '' ? askAttempted(c, site) : null;
   if (r.about === 'lose') {
-    const again = s.sides[0].who.talents.second > 0 && s.sides[0].abilityLeft >= 1 ? ` ${s.sides[0].who.ability} would give you a second try at once, with better odds.` : '';
+    const again = s.sides[0].who.talents.second >= 0 && s.sides[0].abilityLeft >= 1 ? ` ${s.sides[0].who.ability} would give you a second try at once, ${s.sides[0].who.talents.second > 0 ? 'with better odds' : 'at the same odds'}.` : '';
     const lost = trial?.lost, chance = lost?.chance ?? null;
     return { title: `You lose ${atlasCash(offer.move.stake)}, and nothing else.`, blocks: [askText(`${place.name} stays open, so you can try again.${again}`), askText(chance !== null && scene.ahead.chance !== null ? `Your win chance would ${askInstead(chance, scene.ahead.chance)}. A loss comes up ${atlasPercent(1 - offer.chance)} of the time.` : lost ? `You would be likely to finish with ${atlasAbout(s, lost.end[0])} instead of ${atlasAbout(s, scene.ahead.end[0])}.` : `A loss comes up ${atlasPercent(1 - offer.chance)} of the time.`)], next: ['How much should I stake?', 'Could I still win after two losses?', 'What is the safest option?'] };
   }
@@ -223,9 +225,10 @@ function askSayStake(c: AskTable, r: AskRequest): AskSaid {
 function askSayClosed(c: AskTable, r: AskRequest): AskSaid {
   const { s, scene } = c, t = s.rules.tables, day = askNextSeason(s), next = ['Which site is best?', 'Where should I go?', 'What should I do now?'], opens = day === null ? 'It does not open again in this match.' : `It opens again on day ${day}, when the season turns.`, shut = s.sides[0].closed;
   if (r.site !== null && !shut[r.site]) return { ...askSaySite(c, { ...r, about: 'odds' }), title: `${t.sites[r.site].name} is open for you: ${atlasPercent(atlasOffer(s, r.site, c.bet).chance)}.` };
-  if (r.site !== null) { const won = scene.past.winner(r.site, 0); return { title: `You have won ${t.sites[r.site].name} already${won ? `, on day ${won.day}` : ''}.`, blocks: [askText(`Each side can win a site once a season. ${opens}`)], next }; }
-  const list = t.sites.flatMap((site, k) => (shut[k] ? [{ on: scene.past.winner(k, 0)?.day ?? 0, name: site.name, region: site.region }] : [])).sort((a, b) => b.on - a.on).map(x => askRow(x.name, `${atlasRegionName(s, x.region)}${x.on > 0 ? `, won on day ${x.on}` : ''}`));
-  return { title: list.length === 0 ? 'Every site is open for you now.' : day === null ? 'Sites you have won stay closed until the end.' : `Sites you have won open again on day ${day}.`, blocks: [askText(`Each side can win a site once a season. ${list.length > 0 ? `${atlasMany(list.length, 'site')} ${list.length === 1 ? 'is' : 'are'} closed for you now${list.length > 5 ? ', the last ones you won first' : ''}:` : 'A site you lose stays open.'}`), ...(list.length > 0 ? [askFacts(list.slice(0, 5))] : [])], next };
+  const by = s.rules.contest?.shared ? undefined : 0;
+  if (r.site !== null) { const won = scene.past.winner(r.site, by); return { title: won?.seat === 1 ? `${c.foe} has won ${t.sites[r.site].name}, on day ${won.day}.` : `You have won ${t.sites[r.site].name} already${won ? `, on day ${won.day}` : ''}.`, blocks: [askText(`${askOnce(c)} ${opens}`)], next }; }
+  const list = t.sites.flatMap((site, k) => { const won = scene.past.winner(k, by); return shut[k] ? [{ on: won?.day ?? 0, name: site.name, region: site.region, foe: won?.seat === 1 }] : []; }).sort((a, b) => b.on - a.on).map(x => askRow(x.name, `${atlasRegionName(s, x.region)}${x.on > 0 ? `, won ${x.foe ? `by ${c.foe} ` : ''}on day ${x.on}` : ''}`)), sites = s.rules.contest?.shared ? 'Closed sites' : 'Sites you have won';
+  return { title: list.length === 0 ? 'Every site is open for you now.' : day === null ? `${sites} stay closed until the end.` : `${sites} open again on day ${day}.`, blocks: [askText(`${askOnce(c)} ${list.length > 0 ? `${atlasMany(list.length, 'site')} ${list.length === 1 ? 'is' : 'are'} closed for you now${list.length > 5 ? ', the last ones you won first' : ''}:` : 'A site you lose stays open.'}`), ...(list.length > 0 ? [askFacts(list.slice(0, 5))] : [])], next };
 }
 
 /** Another try after a loss. */
@@ -233,10 +236,10 @@ function askSayAgain(c: AskTable, r: AskRequest): AskSaid {
   const { s, scene, bet } = c, t = s.rules.tables, side = s.sides[0], lost = [...askTries(scene.past, 0)].reverse().find(x => !x.won), site = r.site ?? (lost && !side.closed[lost.site] ? lost.site : null), { second } = side.who.talents, next = ['What should I do now?', 'How much should I stake?', 'Was I unlucky?'];
   if (site !== null && side.closed[site]) return askSayClosed(c, { ...r, site });
   const offer = site !== null ? atlasOffer(s, site, bet) : null, there = offer !== null && t.sites[offer.site].region === side.region, button = offer && there ? [askButton(c, offer.move)] : [], again = side.retry !== null && side.abilityLeft >= 1;
-  const own = second > 0 ? ` ${side.who.ability} lets you try once more at once, with ${Math.round(second * 100)} points better odds and without an action${again ? '' : side.abilityLeft >= 1 ? '; it is ready for your next loss' : '; it is used up for today'}.` : '';
+  const own = second >= 0 ? ` ${side.who.ability} lets you try once more at once, ${askSecond(second)} and without an action${again ? '' : side.abilityLeft >= 1 ? '; it is ready for your next loss' : '; it is used up for today'}.` : '';
   return {
     title: offer ? `${t.sites[offer.site].name} is still open for you, at ${atlasPercent(offer.chance)}.` : 'A site you lose stays open.',
-    blocks: [askText(`You can try as often as you like, also on the same day. Every try takes an action and a new stake, and the odds do not change because you lost.${own}`), ...(button.length > 0 ? [askDo(button)] : [])], offers: button, next
+    blocks: [askText(`You can try as often as you like, also on the same day. Every try takes an action and a new stake, and the odds do not change because you lost.${s.rules.contest?.shared ? ` It closes for you when ${c.foe} wins it first.` : ''}${own}`), ...(button.length > 0 ? [askDo(button)] : [])], offers: button, next
   };
 }
 
@@ -250,8 +253,8 @@ function askSaySureWin(c: AskTable): AskSaid {
     const rows = shown.map(o => { const at = t.sites[o.site].region; return askRow(t.sites[o.site].name, `${at === here ? '' : `${atlasRegionName(s, at)}: `}certain to win ${atlasCash(o.prize)}`, at === here ? askShort(c, o.move, 'Try it') : askShort(c, { t: 'travel', to: at }, 'Travel')); });
     return { title: `${t.sites[shown[0].site].name}: ${atlasCash(shown[0].prize)} for certain.`, blocks: [askFacts(rows), askText(`Use it where the prize is largest, and with the largest stake: nothing is at risk. It works once a day, and an unused one is lost overnight.`)], offers: askOffers(rows), next };
   }
-  if (talents.second > 0) return { title: left ? `Keep ${ability} for a loss: it gives you a second try.` : `${ability} is used up today. It is back tomorrow.`, blocks: [askText(`After a loss you may try the same site once more at once, with ${Math.round(talents.second * 100)} points better odds and without an action. You need not choose a site for it before.`), ...(best && c.scene.wait === '' ? [askText(`Now I would do this: ${askButton(c, best).title}.`), askDo([askButton(c, best)])] : [])], offers: best && c.scene.wait === '' ? [askButton(c, best)] : [], next };
-  return { ...askExplain(c, 'ability'), title: `Nothing to choose: what makes the ${side.who.name} special works all the time.`, next };
+  if (talents.second >= 0) return { title: left ? `Keep ${ability} for a loss: it gives you a second try.` : `${ability} is used up today. It is back tomorrow.`, blocks: [askText(`After a loss you may try the same site once more at once, ${askSecond(talents.second)} and without an action. You need not choose a site for it before.`), ...(best && c.scene.wait === '' ? [askText(`Now I would do this: ${askButton(c, best).title}.`), askDo([askButton(c, best)])] : [])], offers: best && c.scene.wait === '' ? [askButton(c, best)] : [], next };
+  return { title: `Nothing to choose: what makes the ${side.who.name} special works all the time.`, blocks: [askText(askTalentsOf(side.who, true)), askText('There is nothing to switch on.')], next };
 }
 
 /** The largest and the smallest stake that one attempt takes. */
@@ -261,7 +264,7 @@ function askSayMost(c: AskTable): AskSaid {
     title: `${low === high ? atlasCash(high) : `${atlasCash(low)} to ${atlasCash(high)}`} on one attempt${low === high ? '' : ': the harder the site, the more'}.`,
     blocks: [
       askFacts([askRow('Most', `${low === high ? atlasCash(high) : `${atlasCash(low)} at an easy site, ${atlasCash(high)} at the hardest`}`), askRow('Least', atlasCash(MINIMUM_WAGER)), askRow('You have', atlasCash(cash)), s.over ? null : askRow('I would stake now', `${atlasCash(bet)} at most`)]),
-      askText(`The stake does not change your odds, only what you win or lose.${old ? '' : ' The three buttons above the sites are quick choices. For any other stake tell me, for example: "try the best site here with $120".'}`), askText(`A stake on a region is something else: it holds the region, from ${atlasCash(REGION_MIN_CONTROL_STAKE)} on, and has no upper limit.`)
+      askText(`The stake does not change your odds, only what you win or lose.${old ? '' : ` The ${atlasStakes(s, null).options.length === 2 ? 'two' : 'three'} buttons above the sites are quick choices. For any other stake tell me, for example: "try the best site here with $120".`}`), askText(atlasByInfluence(s) ? `A region takes no stakes in this match: backing it has a fixed price, ${atlasCash(kernelBackingPrice(s, 0))} now.` : `A stake on a region is something else: it holds the region, from ${atlasCash(REGION_MIN_CONTROL_STAKE)} on, and has no upper limit.`)
     ],
     next: ['How much should I stake?', 'What happens if I lose?', 'What should I do now?']
   };
@@ -277,21 +280,21 @@ function askSayPoints(c: AskTable, r: AskRequest): AskSaid {
   const named = r.site, offers = (named !== null && !s.sides[0].closed[named] ? [named] : atlasOpen(s, here)).map(site => atlasOffer(s, site, bet)).sort((a, b) => b.chance * atlasPoints(s, b.site) - a.chance * atlasPoints(s, a.site)), rows = offers.slice(0, 4).map(offer => askRow(t.sites[offer.site].name, `${atlasMany(atlasPoints(s, offer.site), 'point')}, ${atlasPercent(offer.chance)}: ${atlasTenths(offer.chance * atlasPoints(s, offer.site))} on average`, t.sites[offer.site].region === here && !s.over ? askShort(c, offer.move, 'Try it') : undefined));
   return {
     title: named !== null ? `${t.sites[named].name}: ${atlasMany(atlasPoints(s, named), 'point')}.` : `${from} to ${to} points: the harder the site, the more.`,
-    blocks: [askFacts(by.map(({ hard, all }) => askRow(`${askUpper(words[hard - 1] ?? 'hard')} sites`, `${atlasMany(all[0].points, 'point')} each; there are ${all.length}`))), ...(rows.length > 0 && !s.over ? [askHead(named !== null ? 'Now' : 'Open here'), askFacts(rows)] : []), askText('Only a win brings points, once a season at each site. The number on the "Best value" map is the points an attempt brings on average.')],
+    blocks: [askFacts(by.map(({ hard, all }) => askRow(`${askUpper(words[hard - 1] ?? 'hard')} sites`, `${atlasMany(all[0].points, 'point')} each; there are ${all.length}`))), ...(rows.length > 0 && !s.over ? [askHead(named !== null ? 'Now' : 'Open here'), askFacts(rows)] : []), askText(`Only a win brings points, once a season at each site${s.rules.contest?.shared ? `, for you or for ${c.foe}` : ''}. The number on the "Best value" map is the points an attempt brings on average.`)],
     offers: s.over ? [] : askOffers(rows), next: ['Which site is best?', 'Am I winning?', 'What should I do now?']
   };
 }
 
 /** Which sites are still open, here or on the whole map. */
 function askSayOpen(c: AskTable, r: AskRequest): AskSaid {
-  const { s, scene, bet } = c, t = s.rules.tables, here = s.sides[0].region, turn = askNextSeason(s), again = turn === null ? 'What you win now stays closed until the end.' : `Every site opens again on day ${turn}.`, next = ['Which site is best?', 'Where should I go?', 'When do the sites open again?'];
+  const { s, scene, bet } = c, t = s.rules.tables, here = s.sides[0].region, turn = askNextSeason(s), again = turn === null ? `What you${s.rules.contest?.shared ? ` or ${c.foe}` : ''} win now stays closed until the end.` : `Every site opens again on day ${turn}.`, next = ['Which site is best?', 'Where should I go?', 'When do the sites open again?'];
   if (r.region === null && (r.scope === 'map' || r.scope === 'near')) {
     const places = askMapped(s).filter(i => r.scope === 'map' || i === here || t.near[here][i]).map(i => ({ i, open: atlasOpen(s, i).length, fare: i === here ? 0 : kernelFare(s, 0, i) })).sort((a, b) => Number(b.i === here) - Number(a.i === here) || b.open - a.open || a.fare - b.fare), all = atlasSum(places.map(x => x.open)), rows = places.map(({ i, open, fare }) => askRow(atlasRegionName(s, i), `${open} of ${t.sitesIn[i].length}${i === here ? ', you are here' : `, ${fare > 0 ? `${atlasCash(fare)} fare` : 'free trip'}`}`, i === here || open === 0 ? undefined : askShort(c, { t: 'travel', to: i }, 'Travel')));
     return { title: `${all} of ${atlasSum(places.map(({ i }) => t.sitesIn[i].length))} sites are open for you${r.scope === 'near' ? ' here and next door' : ''}.`, blocks: [askFacts(rows), askText(again)], offers: askOffers(rows).slice(0, 3), next };
   }
   const region = askWhere(c, r), name = atlasRegionName(s, region), offers = atlasOpen(s, region).map(site => atlasOffer(s, site, bet)).sort((a, b) => atlasWorth(s, b) - atlasWorth(s, a)), points = s.rules.goal === 'challenges';
   const open = offers.map(offer => askRow(t.sites[offer.site].name, `${atlasPercent(offer.chance)} to win ${atlasCash(offer.prize)}${points ? ` and ${atlasMany(atlasPoints(s, offer.site), 'point')}` : ''}`, region === here ? askShort(c, offer.move, 'Try it') : undefined));
-  const shut = t.sitesIn[region].filter(site => s.sides[0].closed[site]).map(site => { const won = scene.past.winner(site, 0); return askRow(t.sites[site].name, `closed: you won it${won ? ` on day ${won.day}` : ''}`); }), trip = region === here || offers.length === 0 ? [] : [askButton(c, { t: 'travel', to: region })];
+  const shut = t.sitesIn[region].filter(site => s.sides[0].closed[site]).map(site => askRow(t.sites[site].name, `closed: ${askClosedBy(c, site)}`)), trip = region === here || offers.length === 0 ? [] : [askButton(c, { t: 'travel', to: region })];
   return { title: `${offers.length === 0 ? 'No site is' : `${offers.length} of ${t.sitesIn[region].length} sites are`} open for you in ${name}.`, blocks: [askFacts([...open, ...shut]), askText(again), ...(trip.length > 0 ? [askDo(trip)] : [])], offers: [...trip, ...askOffers(open)], next };
 }
 

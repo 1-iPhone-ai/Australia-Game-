@@ -79,6 +79,7 @@ import {
   RULE_FARE_FAR, RULE_FARE_FAST, RULE_FARE_NEAR, RULE_FARE_TASMANIA, RULE_MASTERY_PAY, RULE_STREAK_PAY, ruleChance, ruleExtraAction, ruleFareFar,
   ruleFareForPerson, ruleFareNear, rulePrize,
 } from '../../kernel/arithmetic';
+import { kernelCharacter, type KernelTalents, kernelTalentsOf } from '../../kernel/state';
 import { kernelReduce } from '../play/kernel-reduce';
 // </imports>
 // ============================================================================
@@ -4197,9 +4198,7 @@ export function getActorTravelCost(
   );
 
   let baseCost = isAdjacent ? 200 : (toKey === "TAS" || toRegion === "TAS" ? 800 : 500);
-  if (actorState?.character?.name === "Explorer") {
-    baseCost *= 0.75;
-  }
+  baseCost *= kernelTalentsOf(actorState?.character).fare;
   if (actorState?.masteryUnlocks?.includes("Pathfinder") && isAdjacent) {
     return 0;
   }
@@ -4392,7 +4391,7 @@ export function completeRegionalContractPayout(nextState: any, contract: any, ac
 /** Challenge success probability. Live play passes its weather/season/event/equipment/sabotage modifiers. */
 export function computeChallengeSuccessChanceCore(i: {
   difficulty: number; type: string; stats: { strength: number; charisma: number; luck: number; intelligence: number };
-  characterName?: string | null; level?: number; weatherEffect?: number; seasonEffect?: number; eventBonus?: number;
+  characterName?: string | null; /** The strengths of a match since V11.5 (absent = the ones the name stands for). */ talents?: KernelTalents; level?: number; weatherEffect?: number; seasonEffect?: number; eventBonus?: number;
   equipmentBonus?: number; underdogBonus?: number; leaderPenalty?: number; fatiguePenalty?: number; sabotagePenalty?: number;
   /** V10.1 (SECTION 20BB): the highest chance this match allows (a V10.1 match passes 0.85); absent = the V10.0 ceiling of 0.95. */
   oddsCeiling?: number;
@@ -4403,19 +4402,19 @@ export function computeChallengeSuccessChanceCore(i: {
     : ((i.type === 'physical' ? st.strength : i.type === 'social' ? st.charisma : i.type === 'wildlife' ? st.luck : st.intelligence) || 3);
   // V10.1 (SECTION 20BB): a V10.1 match caps the odds at 85% (oddsCeiling); every other caller keeps 95%.
   const ceiling = typeof i.oddsCeiling === 'number' && Number.isFinite(i.oddsCeiling) ? Math.max(0.1, Math.min(0.95, i.oddsCeiling)) : 0.95;
-  return ruleChance(statValue, i.difficulty, i.characterName === 'Tourist' ? 0.1 : 0, i.level || 0, i.weatherEffect || 0, i.seasonEffect || 0, i.eventBonus || 0, i.underdogBonus || 0, i.leaderPenalty || 0,
+  return ruleChance(statValue, i.difficulty, (i.talents ?? kernelCharacter(i.characterName).talents).chance, i.level || 0, i.weatherEffect || 0, i.seasonEffect || 0, i.eventBonus || 0, i.underdogBonus || 0, i.leaderPenalty || 0,
     i.fatiguePenalty || 0, i.sabotagePenalty || 0, i.equipmentBonus || 0, ceiling, 0);
 }
 
 /** Challenge payout on a win (the wager is kept; a loss costs the wager). */
 export function computeChallengeRewardCore(i: {
-  wager: number; rewardMultiplier: number; characterName?: string | null; leaderPenalty?: boolean;
+  wager: number; rewardMultiplier: number; characterName?: string | null; talents?: KernelTalents; leaderPenalty?: boolean;
   luckyStreak?: boolean; consecutiveWins?: number; masteryCount?: number;
   /** V10.1 (SECTION 20BB): the share of the multiplier a win pays at these odds (a V10.1 match passes v101ChallengePayoutFactor(chance)); absent = 1, the V10.0 payout. */
   payoutFactor?: number;
 }): { reward: number; luckyStreakBonus: number; streakBonus: number; masteryBonus: number; masteryLabel: string } {
   const share = typeof i.payoutFactor === 'number' && Number.isFinite(i.payoutFactor) && i.payoutFactor > 0 ? i.payoutFactor : 1, wins = i.consecutiveWins || 0, times = Math.min(i.masteryCount || 1, 4);
-  const reward = rulePrize(i.wager, i.rewardMultiplier, share, i.characterName === 'Tourist' ? 1.2 : i.characterName === 'Businessman' ? 1.1 : 1, i.leaderPenalty === true, i.luckyStreak === true, wins, times);
+  const reward = rulePrize(i.wager, i.rewardMultiplier, share, (i.talents ?? kernelCharacter(i.characterName).talents).prize, i.leaderPenalty === true, i.luckyStreak === true, wins, times);
   const luckyStreakBonus = i.luckyStreak && wins > 0 ? Math.min(0.5, wins * 0.1) : 0, streakBonus = RULE_STREAK_PAY[Math.min(10, wins + 1)] || 0, masteryBonus = RULE_MASTERY_PAY[times] || 0;
   const masteryLabel = ['', '', 'Mastered', 'Expert', 'Legendary'][times] || '';
   return { reward, luckyStreakBonus, streakBonus: i.luckyStreak ? 0 : streakBonus, masteryBonus, masteryLabel };
@@ -4423,11 +4422,11 @@ export function computeChallengeRewardCore(i: {
 
 /** Travel cost between two regions (adjacent $200 / external territory / long-haul $500, TAS $800). */
 export function computeTravelCostCore(i: {
-  from: string; to: string; characterName?: string | null; mastery?: string[]; weatherMod?: number; seasonMod?: number; eventMod?: number;
+  from: string; to: string; characterName?: string | null; talents?: KernelTalents; mastery?: string[]; weatherMod?: number; seasonMod?: number; eventMod?: number;
   standingMult?: number | null; equipmentDiscount?: number; underdog?: boolean; leaderTax?: boolean;
 }): number {
   const mastery = i.mastery || [];
-  const person = (base: number) => ruleFareForPerson(base, i.characterName === 'Explorer' ? 0.75 : 1, mastery.includes('Globe Trotter'), mastery.includes('Negotiator'));
+  const person = (base: number) => ruleFareForPerson(base, (i.talents ?? kernelCharacter(i.characterName).talents).fare, mastery.includes('Globe Trotter'), mastery.includes('Negotiator'));
   const conditions = (i.weatherMod ?? 1) * (i.seasonMod ?? 1) * (i.eventMod ?? 1), gear = i.equipmentDiscount || 0, standing = typeof i.standingMult === 'number' ? i.standingMult : 1;
   if ((ADJACENT_REGIONS as Record<string, string[]>)[i.from]?.includes(i.to)) return mastery.includes('Pathfinder') ? 0 : ruleFareNear(person(RULE_FARE_NEAR), conditions, standing, gear);
   if (isExternalTerritory(i.to) && EXTERNAL_TERRITORIES[i.to]) return ruleFareNear(person(EXTERNAL_TERRITORIES[i.to].travelCost || 1200), conditions, standing, gear);

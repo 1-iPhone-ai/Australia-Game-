@@ -3,7 +3,8 @@
 //        [--matches 40 per character] [--from 0] [--jobs 3] [--who 0,1,2,3] [--mercy]
 //        [--tune '{"MIND_GOAL":{"point":400}}'  knobs of the game's own tables, for side a only]
 //        [--a-style '{"leave":0.7}'] [--b-style '{}'] [--rules '{"totalDays":30}'] [--talents '{…}']
-// Players: fast, tour, step, old:easy … old:expert (the rival of V11.0).
+//        [--a-reach '{"trust":0}'] [--b-reach '{}']  how much a contested player cares about the map
+// Players: fast, tour, step, casual, rival:easy … rival:expert (contested rules), old:easy … old:expert (the rival of V11.0).
 import { flag, inParts, lab, mean, median, option, PEOPLE, share } from './match.mjs';
 
 const read = (name, otherwise = '{}') => JSON.parse(option(name, otherwise));
@@ -15,7 +16,7 @@ await inParts(import.meta.url, Number(option('jobs', '3')), async (part, parts) 
   const usual = Object.fromEntries(Object.keys(tune).map(name => [name, { ...g[name] }])), with_ = (think, on) => (!Object.keys(tune).length ? think : (s, seat) => { if (!on) return think(s, seat); for (const n in tune) Object.assign(g[n], tune[n]); const m = think(s, seat); for (const n in tune) Object.assign(g[n], usual[n]); return m; });
   const rows = [], t0 = performance.now();
   for (const w of who) for (let i = part; i < matches; i += parts) for (const seat of [0, 1]) {
-    const seed = 20000 + from + i, mine = with_(player(a, { style: read('a-style'), seed }), true), theirs = with_(player(b, { style: read('b-style'), seed }), false);
+    const seed = 20000 + from + i, mine = with_(player(a, { style: read('a-style'), reach: read('a-reach'), seed }), true), theirs = with_(player(b, { style: read('b-style'), reach: read('b-reach'), seed }), false);
     const s = play({ seed, who: [PEOPLE[w], PEOPLE[w]], players: seat ? [theirs, mine] : [mine, theirs], rules: rule, talents });
     rows.push([w, s.over.winner === seat ? 1 : 0, g.kernelGoalValue(s, seat, goal), g.kernelGoalValue(s, 1 - seat, goal), s.sides[seat].cash, s.sides[1 - seat].cash, s.over.reason === 'days' ? 0 : 1, s.day]);
   }

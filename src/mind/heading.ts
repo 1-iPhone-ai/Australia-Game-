@@ -1,7 +1,11 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { AI_SAFETY_BUFFER, MINIMUM_WAGER } from '../game/data/regions-challenges-goods';
-import { type KernelSeat, type KernelState } from '../kernel/state';
+import { kernelCopy, type KernelSeat, type KernelState } from '../kernel/state';
 import { kernelChance, kernelFare, kernelHolder, kernelPrize, kernelStakeToTake } from '../kernel/play';
+import { kernelMix } from '../kernel/dice';
+import { kernelExpect, kernelExpectNight, type KernelSpread } from '../kernel/expect';
+import { MIND_STEADY, mindBorrow, mindForage, mindRepay } from './forage';
+import { MIND_SOLITARY, mindOneStep } from './contend';
 import { type MindLevel } from './forecast';
 // </imports>
 // Where the other side goes next, read from what everybody can see: where it stands, its cash, what a trip costs, which
@@ -40,17 +44,50 @@ export function mindTripFacts(s: KernelState, seat: KernelSeat, reopened = false
   return list;
 }
 
+/** At most three regions, none below 8% and none above 90%. */
+const mindShown = (list: readonly MindHeading[]): MindHeading[] => list.map(x => ({ ...x, chance: Math.min(0.9, x.chance) })).filter(x => x.chance >= 0.08).sort((a, b) => b.chance - a.chance || a.region - b.region).slice(0, 3);
+
 /** How likely each region is: the better it looks the likelier, but a part of the trips goes anywhere. */
 function mindShares(facts: readonly MindTripFacts[], level: MindLevel): number[] {
   const weigh = facts.map(({ values }) => values.reduce((sum, x, i) => sum + x * MIND_TRIP[level][i], 0)), top = Math.max(...weigh), heat = weigh.map(x => Math.exp(x - top)), all = heat.reduce((a, b) => a + b, 0);
   return heat.map(x => (1 - MIND_SLIP[level]) * x / all + MIND_SLIP[level] / facts.length);
 }
 
+/**
+ * On a contested map a trip also goes after land, the star region and sites the other side may take, which no short list of
+ * facts tells. So a sensible player is put in the rival's place, several times and each time with other small errors of
+ * judgement, and what counts is where it goes first. `far`: it counts what waits there move by move, or sees the best site only.
+ * `blur`: how large the errors are. `slip`: how many trips go anywhere. Measured with tools/lab/arrows.mjs.
+ */
+export const MIND_GUESS: Readonly<Record<MindLevel, { readonly far: boolean; readonly blur: number; readonly slip: number }>> = {
+  easy: { far: false, blur: 0.7, slip: 0.28 }, medium: { far: false, blur: 0.5, slip: 0.22 }, hard: { far: true, blur: 0.4, slip: 0.12 }, expert: { far: true, blur: 0.4, slip: 0.15 }
+};
+const MIND_GUESSES = 16;
+
+export function mindGuesses(s: KernelState, seat: KernelSeat, { far, blur, slip }: (typeof MIND_GUESS)[MindLevel]): MindHeading[] {
+  const n = s.rules.tables.regions.length, count = new Float64Array(n), style = { ...MIND_STEADY, blur }, spread: KernelSpread = { v: [0, 0] };
+  for (let guess = 0; guess < MIND_GUESSES; guess++) {
+    const c = kernelCopy(s), side = c.sides[seat]; let k = 0, going = -1;
+    const noise = (): number => kernelMix(s.day, guess, seat, k++) / 4294967296;
+    if (s.turn !== seat) { side.used = side.granted = side.bought = side.trips = 0; side.freeTryUsed = false; side.abilityLeft = side.who.abilityUses; } // its turn begins anew
+    for (let move = 0; move < 30 && going < 0; move++) {
+      const next = far ? mindForage(c, seat, style, noise, MIND_SOLITARY) : mindRepay(c, seat) ?? mindBorrow(c, seat) ?? mindOneStep(c, seat, style, noise);
+      if (next === null) { if (c.day + 1 >= c.rules.totalDays) break; kernelExpectNight(c); continue; }
+      if (next.t === 'travel') going = next.to; else kernelExpect(c, seat, next, spread);
+      if (next.t === 'decide' && side.region !== s.sides[seat].region) going = side.region; // a decision can take it somewhere, too
+    }
+    if (going >= 0) count[going] += 1 / MIND_GUESSES;
+  }
+  const any = count.reduce((sum, x) => sum + x, 0);
+  return Array.from(count, (share, region) => ({ region, chance: region === s.sides[seat].region ? 0 : (1 - slip) * share + slip * any / (n - 1) }));
+}
+
 /** The likeliest next stops, best first. Never more than 90%: measured, the surest guesses come true about nine times in ten. */
 export function mindHeading(s: KernelState, seat: KernelSeat, level: MindLevel = 'medium'): MindHeading[] {
   if (s.over) return [];
+  if (s.rules.contest) return mindShown(mindGuesses(s, seat, MIND_GUESS[level]));
   const left = s.rules.totalDays - s.day, any = MIND_TRIPS_LEFT[s.rules.goal === 'money' || s.rules.goal === 'netWorth' ? 0 : 1][left - 1] ?? 1;
   // On the last day of a season half of the trips only start the next morning, when every site is open again.
   const facts = mindTripFacts(s, seat), today = mindShares(facts, level), tomorrow = s.day % 7 === 0 && left > 1 ? mindShares(mindTripFacts(s, seat, true), level) : today;
-  return facts.map(({ region }, i) => ({ region, chance: Math.min(0.9, any * (today[i] + tomorrow[i]) / 2) })).filter(x => x.chance >= 0.08).sort((a, b) => b.chance - a.chance || a.region - b.region).slice(0, 3);
+  return mindShown(facts.map(({ region }, i) => ({ region, chance: any * (today[i] + tomorrow[i]) / 2 })));
 }

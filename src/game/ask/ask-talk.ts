@@ -3,8 +3,8 @@ import { type GameIntelligenceAnswer, type GameIntelligenceButton } from '../scr
 import { type AtlasBlock, type AtlasMove } from '../../atlas/types';
 import { atlasRegionKnown } from '../../atlas/panels';
 import { type KernelPlay } from '../play/kernel-play';
-import { atlasDeal, atlasMoves, atlasStakes } from '../play/atlas-quotes';
-import { atlasBest, atlasHeading, atlasMoveOf, type AtlasScene } from '../play/atlas-view';
+import { atlasDeal, atlasMoves } from '../play/atlas-quotes';
+import { atlasHeading, atlasMoveOf, type AtlasScene } from '../play/atlas-view';
 import { askNamesIn } from './ask-words';
 import { askIsQuestion, type AskKind, type AskRequest, askUnderstand } from './ask-request';
 import { askAnswer } from './ask-answers';
@@ -54,7 +54,7 @@ export class AskTalk {
     const s = this.game.look(), rival = atlasRivalOf(s), request = askUnderstand(text, askNamesIn(s, rival), this.request);
     const mine = ASK_OLD_PAGE.has(request.kind) ? !(request.kind === 'region' && request.about === 'safe') && request.about !== 'problem' && !(request.kind === 'facts' && ASK_OF_THE_PAGE.includes(request.about)) : request.kind === 'explain' && ASK_OLD_TOPICS.includes(request.about);
     if (!mine || !askIsQuestion(text) && !['pick', 'because', 'others'].includes(request.kind)) return null;
-    const best = wait === '' && !s.over ? atlasBest(s, atlasStakes(s, null).bet) : null, region = s.rules.tables.regions[s.sides[0].region];
+    const best = wait === '' && !s.over ? this.game.advice() : null, region = s.rules.tables.regions[s.sides[0].region];
     const scene: AtlasScene = {
       s, past: this.game.past(), ui: { region: atlasRegionKnown(region) ? region : 'QLD', tab: 'adviser', layer: 'hold', question: null }, stake: null, rival, level: this.game.level, wait, status: '', heading: rival === '' || s.over ? [] : atlasHeading(s, this.game.level), that: null,
       ahead: s.over ? this.game.foresee(s) : this.game.outlook(), foresee: (state, style, anew) => this.game.foresee(state, style, anew)

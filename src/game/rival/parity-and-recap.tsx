@@ -24,6 +24,7 @@ import { v99ResourceBasePrice } from '../screens/play-screen-v99';
 import { V100_RIVAL_BEST_MOVE_RATE, v100RivalDifficulty, type V100RivalDifficulty } from '../data/foundations-v100';
 import { isV101Match } from '../data/foundations-v101';
 import { V101_ODDS_CEILING, v101PayoutFactorFor } from '../rules/pay-and-challenge-balance';
+import { kernelTalentsOf } from '../../kernel/state';
 // </imports>
 // ============================================================================
 // SECTION 20BC: V10.1 RIVAL PARITY & RIVAL RECAP — THE SAME RULES FOR BOTH SIDES, AND A RIVAL YOU CAN READ (new feature, off by default)
@@ -92,9 +93,8 @@ export function v101RivalTravelCost(fromRegion: string, toRegion: string, actor:
   const gear = settings?.equipmentShopEnabled && !(settings?.sabotageEnabled && Array.isArray(a.debuffs) && isEquipmentJammed(a.debuffs))
     ? getEquipmentEffects(Array.isArray(a.equipment) ? (a.equipment as string[]) : []) : null;
   const standingMult = settings?.regionalStandingEnabled ? getRegionalStandingMultipliers(getActorRegionalStanding(gs, String(a.id || 'ai'), toRegion)).travelCost : null;
-  const characterName = v99IsRecord(a.character) && typeof a.character.name === 'string' ? a.character.name : null;
   return computeTravelCostCore({
-    from: fromRegion, to: toRegion, characterName, mastery: Array.isArray(a.masteryUnlocks) ? a.masteryUnlocks.filter((m: unknown): m is string => typeof m === 'string') : [],
+    from: fromRegion, to: toRegion, talents: kernelTalentsOf(a.character), mastery: Array.isArray(a.masteryUnlocks) ? a.masteryUnlocks.filter((m: unknown): m is string => typeof m === 'string') : [],
     weatherMod, seasonMod, eventMod, standingMult, equipmentDiscount: gear?.travelDiscount || 0, underdog: false, leaderTax: false
   });
 }
@@ -108,9 +108,8 @@ export function v101RivalTravelCost(fromRegion: string, toRegion: string, actor:
 export function v101RivalRollOdds(challenge: unknown, actor: unknown): number {
   const c = v99IsRecord(challenge) ? challenge : {};
   const a = v99IsRecord(actor) ? actor : {};
-  const characterName = v99IsRecord(a.character) && typeof a.character.name === 'string' ? a.character.name : null;
   return computeChallengeSuccessChanceCore({
-    difficulty: Number(c.difficulty) || 1, type: String(c.type || ''), stats: getActorStats(a), characterName, level: Number(a.level) || 0,
+    difficulty: Number(c.difficulty) || 1, type: String(c.type || ''), stats: getActorStats(a), talents: kernelTalentsOf(a.character), level: Number(a.level) || 0,
     fatiguePenalty: Math.max(0, Number(a.overrideFatigue) || 0), oddsCeiling: V101_ODDS_CEILING
   });
 }
@@ -390,6 +389,7 @@ export function v101RivalRankOf(action: unknown, ranked: ReadonlyArray<unknown>)
 export function v101RivalWhy(action: unknown, ranked: ReadonlyArray<unknown>, actor: unknown): { rank: number; why: string } {
   const act = v99IsRecord(action) ? action : {};
   const data = v99IsRecord(act.data) ? act.data : {};
+  if (typeof data.why === 'string' && data.why) return { rank: 1, why: v101Clip(data.why) }; // V11.5: a move of the rival's own brain says itself what it stands on (rival-turn.ts)
   const rank = v101RivalRankOf(action, ranked);
   const lead = rank === 1 ? 'its best-rated move' : rank === 2 ? 'its second-best move' : rank > 2 ? `its number ${rank} move` : 'a move outside its usual ranking';
   const facts: string[] = [];
@@ -431,6 +431,13 @@ export function v101RecapMoveText(action: unknown, before: V101RecapSnapshot, af
     case 'special_ability': text = `Used ${description.replace(/^Use /, '')}`; break;
     case 'region_deposit': text = description.replace(/^Deposit /, 'Deposited '); break;
     case 'cashout_region': text = description.replace(/^Cash out /, 'Cashed out '); break;
+    // V11.5: what the rival's own brain can do besides (rival-turn.ts)
+    case 'region_backing': text = description.replace(/^Back /, 'Backed '); break;
+    case 'region_business': text = description.replace(/^Buy /, 'Bought ').replace(/^Expand /, 'Expanded '); break;
+    case 'emergency_loan': text = description.replace(/^Take /, 'Took '); break;
+    case 'repay_emergency_loan': text = description.replace(/^Repay /, 'Repaid '); break;
+    case 'action_override': text = description.replace(/^Pay /, 'Paid '); break;
+    case 'work': text = description.replace(/^Work /, 'Worked '); break;
     default: text = description;
   }
   return { kind: type, text: v101Clip(text) };

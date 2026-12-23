@@ -1,6 +1,6 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { kernelCopy, type KernelSeat, type KernelState } from './state';
-import { kernelActionsLeft, kernelGoalValue, type KernelOutcome } from './play';
+import { kernelActionsLeft, kernelBusinessPrice, kernelGoalValue, type KernelOutcome } from './play';
 import { type KernelNight } from './night';
 import { type KernelJournal, KernelReplayer, type KernelStep } from './journal';
 // </imports>
@@ -11,8 +11,8 @@ import { type KernelJournal, KernelReplayer, type KernelStep } from './journal';
 /** One move as it went. `day` is the day it was made on. */
 export interface KernelPast { readonly day: number; readonly out: KernelOutcome }
 
-/** Somebody who reads along while a chronicle is written: the match's first morning (null = there is no match yet), then every step with the luck in it. */
-export interface KernelReader { start(s: KernelState | null): void; read(step: KernelStep, luck: number): void }
+/** Somebody who reads along while a chronicle is written: the match's first morning (null = there is no match yet), then every step. */
+export interface KernelReader { start(s: KernelState | null): void; read(step: KernelStep): void }
 
 export class KernelChronicle {
   private replayer: KernelReplayer | null = null;
@@ -33,6 +33,8 @@ export class KernelChronicle {
   /** Per side, on the match goal: what its attempts were worth when they were made, and what the dice added to that. */
   readonly tried: [number, number] = [0, 0];
   readonly luck: [number, number] = [0, 0];
+  /** Per side, in a contested match for money: what regions and businesses paid so far, less what holding and buying them cost. */
+  readonly land: [number, number] = [0, 0];
   /** True while every night of the replay landed where the match did. */
   agrees = true;
   constructor(private readonly reader: KernelReader | null = null) {}
@@ -58,7 +60,7 @@ export class KernelChronicle {
   private clear(replayer: KernelReplayer | null): void {
     this.replayer = replayer;
     this.values.length = 0; this.moves.length = 0; this.nights.length = 0; this.unused.length = 0;
-    this.tried[0] = this.tried[1] = this.luck[0] = this.luck[1] = 0;
+    this.tried[0] = this.tried[1] = this.luck[0] = this.luck[1] = this.land[0] = this.land[1] = 0;
     this.agrees = true;
     this.first = replayer ? kernelCopy(replayer.state) : null;
     this.evening = this.dusk = null;
@@ -68,7 +70,6 @@ export class KernelChronicle {
 
   private note(step: KernelStep): void {
     const { state: s, outcome: out, night, entry } = step;
-    let luck = 0;
     if (entry[0] === 'e') this.dusk = kernelCopy(s);
     if (entry[0] === 'e' && entry[1] === 0 && s.rules.limited) { const left = kernelActionsLeft(s, 0); if (left >= 1) this.unused.push({ day: s.day, actions: Math.floor(left) }); }
     if (out?.ok) {
@@ -76,12 +77,13 @@ export class KernelChronicle {
       if (out.move.t === 'challenge') {
         const [worth, paid] = kernelAttemptOn(s, out);
         this.tried[out.seat] += worth;
-        luck = paid - worth;
-        this.luck[out.seat] += luck;
+        this.luck[out.seat] += paid - worth;
       }
+      this.land[out.seat] += kernelLandCost(s, out);
     }
+    if (night?.land && (s.rules.goal === 'money' || s.rules.goal === 'netWorth')) { this.land[0] += night.land[0]; this.land[1] += night.land[1]; }
     if (night) { this.evening = this.dusk; this.nights.push(night); this.values.push(kernelStanding(s)); if (step.agrees === false) this.agrees = false; }
-    this.reader?.read(step, luck);
+    this.reader?.read(step);
   }
 }
 
@@ -94,10 +96,25 @@ function kernelAttemptOn(s: KernelState, out: KernelOutcome): readonly [number, 
   return [out.expected, out.cash];
 }
 
-export interface KernelReasons { readonly lead: number; readonly luck: number; readonly tried: number; /** Everything else: trips, goods, wages, loans, regions. */ readonly rest: number }
+/** What putting money into the map takes off the value a match for money is decided on. A business still counts for net worth. */
+function kernelLandCost(s: KernelState, out: KernelOutcome): number {
+  if (!s.rules.contest || (s.rules.goal !== 'money' && s.rules.goal !== 'netWorth')) return 0;
+  const { move } = out;
+  return move.t === 'invest' ? out.cash + (s.rules.goal === 'netWorth' ? kernelBusinessPrice(s, move.region) : 0) : move.t === 'back' || move.t === 'stake' || move.t === 'decide' ? out.cash : 0;
+}
 
-/** Why the human leads or trails. The three parts add up to the lead exactly. */
+export interface KernelReasons {
+  readonly lead: number;
+  readonly luck: number;
+  readonly tried: number;
+  /** Regions, businesses and decisions in a contested match; 0 in every other. */
+  readonly land: number;
+  /** Everything else: trips, goods, wages, loans, and the cash the two began with. */
+  readonly rest: number;
+}
+
+/** Why the human leads or trails. The parts add up to the lead exactly. */
 export function kernelReasons(past: KernelChronicle, s: KernelState): KernelReasons {
-  const [mine, theirs] = kernelStanding(s), lead = mine - theirs, luck = past.luck[0] - past.luck[1], tried = past.tried[0] - past.tried[1];
-  return { lead, luck, tried, rest: lead - luck - tried };
+  const [mine, theirs] = kernelStanding(s), lead = mine - theirs, luck = past.luck[0] - past.luck[1], tried = past.tried[0] - past.tried[1], land = past.land[0] - past.land[1];
+  return { lead, luck, tried, land, rest: lead - luck - tried - land };
 }

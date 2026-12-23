@@ -4,6 +4,7 @@ import { fmtMoney } from '../game/data/foundations-v99';
 import { RULE_MASTERY_PAY, RULE_STREAK_PAY } from './arithmetic';
 import { type KernelTables } from './tables';
 import { type KernelState, PERK_LUCKY } from './state';
+import { kernelAsked, kernelDecision, kernelDecisionText, kernelDeedWords } from './decisions';
 import { KERNEL_SPACE, kernelHas, kernelHolder, type KernelOutcome, kernelRegionName } from './play';
 import { type KernelNight } from './night';
 // </imports>
@@ -20,6 +21,7 @@ export interface KernelNote {
   readonly by?: 'copilot';
 }
 
+const kernelCapital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 const kernelAnd = (names: readonly string[]): string => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
 /** "2 × Coral and Sugar" */
 const kernelGoods = (t: KernelTables, goods: readonly number[]): string => {
@@ -36,6 +38,12 @@ export function kernelStory(before: KernelState, after: KernelState, out: Kernel
   const say = (mine: string, theirs: string, kind: KernelNote['kind'], loud?: boolean): void => { notes.push({ text: rival === null ? mine : who + theirs, kind: rival === null ? kind : 'rival', ...(loud && rival === null ? { loud } : {}) }); };
   if (!out.ok) return rival === null && out.why ? [{ text: out.why, kind: 'warning', loud: true }] : [];
   const cash = fmtMoney(Math.abs(out.cash));
+  // Under the contested rules a won site and a backed region both bring influence, and with it the region may change hands.
+  const grip = (region: number): void => {
+    const name = kernelRegionName(t, region), had = kernelHolder(before, region);
+    if (out.took) say(`You now hold ${name}!`, `now holds ${name}!`, 'win', true);
+    if (rival !== null && had === 0 && out.holder !== 0) notes.push({ text: `You no longer hold ${name}.`, kind: 'warning', loud: true });
+  };
   switch (move.t) {
     case 'challenge': {
       const site = t.sites[move.site];
@@ -46,8 +54,9 @@ export function kernelStory(before: KernelState, after: KernelState, out: Kernel
         const share = kernelHas(was, PERK_LUCKY) ? Math.min(0.5, was.streak * 0.1) : RULE_STREAK_PAY[Math.min(10, streak)];
         if (share > 0) more.push(`${streak} wins in a row +${Math.round(share * 100)}%`);
         say(`${site.name} completed! Won ${cash}${more.length > 0 ? ` (${more.join(', ')})` : ''}`, `completed ${site.name} and won ${cash}!`, 'win');
+        if (out.holder !== undefined) grip(site.region);
       } else say(`${site.name} failed. Lost ${cash}`, `failed ${site.name} and lost ${cash}`, 'loss');
-      if (!out.won && side.retry && rival === null) say(`${side.who.ability}: you may try ${site.name} once more, with better odds.`, '', 'info', true);
+      if (!out.won && side.retry && rival === null) say(`${side.who.ability}: you may try ${site.name} once more, ${side.who.talents.second > 0 ? 'with better odds' : 'at the same odds and without an action'}.`, '', 'info', true);
       break;
     }
     case 'travel': {
@@ -74,15 +83,27 @@ export function kernelStory(before: KernelState, after: KernelState, out: Kernel
     }
     case 'cashout': say(`Cashed out of ${kernelRegionName(t, move.region)} for ${cash}.`, `cashed out of ${kernelRegionName(t, move.region)} for ${cash}.`, 'money'); break;
     case 'back': {
-      const name = kernelRegionName(t, move.region), had = kernelHolder(before, move.region);
+      const name = kernelRegionName(t, move.region);
       say(`Backed ${name} for ${cash}.`, `backed ${name} for ${cash}.`, 'info');
-      if (out.holder === out.seat && had !== out.seat) say(`You now hold ${name}!`, `now holds ${name}!`, 'win', true);
-      if (rival !== null && had === 0 && out.holder !== 0) notes.push({ text: `You no longer hold ${name}.`, kind: 'warning', loud: true });
+      grip(move.region);
       break;
     }
     case 'invest': {
       const step = after.levels[move.region], name = t.business[move.region].name;
       say(`${step > 1 ? `Expanded ${name} to step ${step}` : `Bought ${name}`} for ${cash}.`, `${step > 1 ? `expanded ${name} to step ${step}` : `bought ${name}`} for ${cash}.`, 'money');
+      break;
+    }
+    case 'decide': {
+      const asked = before.asked!, option = kernelDecision(asked).options[move.option], name = (r: number): string => kernelRegionName(t, r), title = kernelDecision(asked).title;
+      const said = `${title}: ${kernelDecisionText(option.label, asked, name)}. ${kernelCapital(kernelDeedWords(before, out.seat, option.deed, asked, name).join('; '))}.`;
+      say(said, `decided. ${said}`, 'info', true);
+      for (const region of new Set([asked.region, asked.other])) if (region >= 0) {
+        const had = kernelHolder(before, region), has = kernelHolder(after, region);
+        if (had === has) continue;
+        if (has === out.seat) say(`You now hold ${name(region)}!`, `now holds ${name(region)}!`, 'win', true);
+        if (rival !== null && had === 0) notes.push({ text: `You no longer hold ${name(region)}.`, kind: 'warning', loud: true });
+        if (rival === null && had === 0 && has !== 0) say(`You no longer hold ${name(region)}.`, '', 'info', true);
+      }
       break;
     }
     case 'borrow': say(`Took emergency loan for ${cash}. Interest 25%/day.`, `took an emergency loan (${cash}).`, 'money'); break;
@@ -117,7 +138,12 @@ export function kernelNightStory(before: KernelState, after: KernelState, night:
   const say = (text: string, kind: KernelNote['kind'], loud?: boolean): void => { notes.push({ text, kind, ...(loud ? { loud } : {}) }); };
   say(`Day ${night.day} begins. ${t.weathers[night.weather]}; ${KERNEL_TRENDS[night.trend] ?? 'prices moved'}.`, 'info', true);
   if (night.season !== undefined) say(`${t.seasons[night.season]} begins: every challenge is open again.`, 'info', true);
-  if (after.chapter !== before.chapter && after.rules.contest) say(`${after.star >= 0 ? `${kernelRegionName(t, after.star)} is the star region now. ` : ''}Half of all influence has faded.`, 'info', true);
+  if (after.chapter !== before.chapter && after.rules.contest) {
+    const { lead, keep } = after.rules.contest, star = after.star >= 0 ? `${kernelRegionName(t, after.star)} is the star region now and pays double.` : '', faded = lead > 0 && keep < 1 ? 'Half of all influence has faded.' : '';
+    if (star + faded !== '') say([star, faded].filter(Boolean).join(' '), 'info', true);
+  }
+  const asked = kernelAsked(after);
+  if (asked) say(`Decision today: ${kernelDecision(asked).title}. ${kernelDecisionText(kernelDecision(asked).story, asked, r => kernelRegionName(t, r))}`, 'info', true);
   if (night.event) say(`Event: ${String(night.event.source.name ?? night.event.id)} in ${night.event.region >= 0 ? kernelRegionName(t, night.event.region) : 'Australia'}!`, 'info', true);
   if (mine.income > 0) say(`Overnight income: +${fmtMoney(mine.income)}.`, 'money');
   if (mine.interest > 0) say(`Loan interest: -${fmtMoney(mine.interest)}.`, 'warning', true);

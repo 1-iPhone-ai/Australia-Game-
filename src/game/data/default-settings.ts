@@ -963,6 +963,8 @@ export const DEFAULT_GAME_SETTINGS: GameSettingsState = {
   classicLayoutV101: false,
   /** V11.3: the Atlas, the play screen with the map in the middle (profile). Off by default until it replaces the old play page. */
   atlasPlayScreen: false,
+  /** V11.5: true = a new match against the AI is played by the contested rules, a trial (match rule). Off = Classic. */
+  contestedRules: false,
   v93StartingPackage: 'standard',
   v93RegionalOpening: 'auto',
   v93ContentThemes: [] as string[],

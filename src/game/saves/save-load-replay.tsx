@@ -4720,6 +4720,8 @@ export type GameSettingsState = {
   classicLayoutV101?: boolean;
   /** V11.3: true = a match is played on the Atlas, the map with one panel beside it; matches it cannot show yet keep the old play page. Profile-scoped. */
   atlasPlayScreen?: boolean;
+  /** V11.5: true = a match against the AI started now is played by the contested rules (a trial); false or absent = Classic. Match-scoped. */
+  contestedRules?: boolean;
   /** V10.1 Daily Challenge with fixed rules (SECTION 20BJ): true = the Daily Seed match runs on pinned rules. Off (default) = the Daily Seed is as in V9.9. Match-scoped. */
   dailyFixedRulesEnabled?: boolean;
   /** V10.1 (SECTION 20BA): true = a match started now plays by the V10.0 rules (no Resource Market spread, no V10.1 rival costs, rules editable mid-match, …).

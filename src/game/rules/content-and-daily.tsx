@@ -285,12 +285,12 @@ export function readV101DailyChallenge(gameState: unknown): V101DailyChallengeRe
 }
 
 /** V10.1 (SECTION 20BJ): The settings keys the Daily pins (and gives back afterwards). */
-export const V101_DAILY_PINNED_KEYS: readonly string[] = ['totalDays', 'winCondition', 'playerActionsPerDay', 'actionLimitsEnabled', 'classicRulesV100', 'classicRivalV99', 'challengeApproachesEnabled', 'expandedChallengeContentEnabled', 'proceduralChallengesEnabled'];
+export const V101_DAILY_PINNED_KEYS: readonly string[] = ['totalDays', 'winCondition', 'playerActionsPerDay', 'actionLimitsEnabled', 'classicRulesV100', 'contestedRules', 'classicRivalV99', 'challengeApproachesEnabled', 'expandedChallengeContentEnabled', 'proceduralChallengesEnabled'];
 /** V10.1 (SECTION 20BJ): The settings the Daily pins for its match (the classic switches off, so the match is stamped 1010; the content switches off, so the board is the same for everyone). */
 export function v101DailyPinnedSettings(rules: V101DailyRules): Partial<GameSettingsState> {
   return {
     totalDays: rules.totalDays, winCondition: rules.winCondition, playerActionsPerDay: rules.actionsPerDay, actionLimitsEnabled: true,
-    classicRulesV100: false, classicRivalV99: false,
+    classicRulesV100: false, contestedRules: false, classicRivalV99: false,
     challengeApproachesEnabled: false, expandedChallengeContentEnabled: false, proceduralChallengesEnabled: false
   };
 }

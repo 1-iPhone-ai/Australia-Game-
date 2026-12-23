@@ -46,6 +46,10 @@ region/which | Which region should I take next? | Which region would be the best
 region/safe | Is my region safe? | Whether the rival can take a region from them.
 region/stop | How do I stop {rival} from taking {region|a region}? | How to stop the rival from getting a region (name one).
 region/worth | What is it good for to hold a region? | What holding a region is good for, whether that is worth the money, whether both players can hold the same one.
+region/influence | How does influence work? | What influence is, how to get more of it, what a lead of two means, when it fades (contested matches).
+region/star | What does the star on the map mean? | Which region is the star region, what the white star on the map means, when it moves (contested matches).
+region/back | Should I back {region|this region}? | Whether to back a region with money, what backing does and costs (contested matches; name a region or its main city).
+region/business | Should I buy the business in {region|this region}? | Whether to buy or expand a region's business, what it pays, which business is the best (contested matches).
 site/odds | What are my odds at {site|this site}? | Their chance to win at a certain site (name one), or at the one just recommended.
 site/good | Is {percent|60%} good enough? | Whether a chance of a certain percentage is good enough to risk money on (with a number).
 site/best | Which site is best? | Which site is the best one to try, here, close by or on the whole map.

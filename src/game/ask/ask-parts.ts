@@ -11,10 +11,12 @@ import { MIND_STEADY } from '../../mind/forage';
 import { type MindForecast, mindIf } from '../../mind/forecast';
 import { ATLAS_MINUS, atlasCash, atlasList, atlasMany, atlasOffer, type AtlasOffer, atlasPlus, atlasSales, atlasStakes, atlasValue } from '../play/atlas-quotes';
 import {
-  atlasAbout, atlasBetween, atlasChance, atlasEnding, atlasFinish, atlasImagine, atlasLead, atlasMoveOf, atlasOpen, atlasRegionName, type AtlasScene,
-  atlasSum, atlasTake, atlasWorth,
+  atlasAbout, atlasBetween, atlasChance, atlasEnding, atlasFinish, atlasImagine, atlasLead, atlasMoveOf, atlasNotable, atlasOpen, atlasRegionName,
+  type AtlasScene, atlasSum, atlasTake, atlasWorth,
 } from '../play/atlas-view';
+import { atlasByInfluence } from '../play/atlas-contest';
 import { type AskRequest } from './ask-request';
+import { askBacked } from './ask-contest';
 // </imports>
 // ============================================================================
 // ASK: WHAT THE ANSWERS ARE MADE OF
@@ -105,11 +107,12 @@ const askMoneyKind = ({ move, won }: KernelOutcome): string => (move.t === 'chal
 const askMoneyRows = (moves: readonly KernelPast[], seat: KernelSeat): Array<readonly [string, number]> => {
   const sums: Record<string, number> = { won: 0, lost: 0, goods: 0, trips: 0, work: 0, regions: 0, extra: 0, loans: 0 };
   for (const { out } of moves) if (out.seat === seat) sums[askMoneyKind(out)] += out.cash;
-  return [['Sites won', sums.won], ['Sites lost', sums.lost], ['Goods', sums.goods], ['Trips', sums.trips], ['Wages', sums.work], ['Regions', sums.regions], ['Extra actions', sums.extra], ['Loans', sums.loans]];
+  const backed = moves.some(({ out }) => out.move.t === 'back' || out.move.t === 'invest');
+  return [['Sites won', sums.won], ['Sites lost', sums.lost], ['Goods', sums.goods], ['Trips', sums.trips], ['Wages', sums.work], [backed ? 'Backing and businesses' : 'Regions', sums.regions], ['Extra actions', sums.extra], ['Loans', sums.loans]];
 };
 /** Where a side's money came from and where it went, from the journal. The rows add up to the change of its cash. */
 export function askMoney(past: KernelChronicle, s: KernelState, seat: KernelSeat): readonly (readonly [string, number])[] {
-  const rows = askMoneyRows(past.moves, seat);
+  const land = atlasSum(past.nights.map(night => night.land?.[seat] ?? 0)), rows = [...askMoneyRows(past.moves, seat), ...(s.rules.contest ? [['Paid by the map', land] as const] : [])];
   return [...rows, ['Overnight', s.sides[seat].cash - askFirstCash(past, s, seat) - rows.reduce((sum, [, n]) => sum + n, 0)]];
 }
 /** The same for the moves of one day: "won $420, fares $200". Empty = nothing happened. */
@@ -145,6 +148,9 @@ export interface AskTrial {
   readonly lost?: AskOutcome;
 }
 export const askOutcome = (f: MindForecast): AskOutcome => ({ chance: f.chance, end: f.end, last: f.ahead[f.ahead.length - 1] ?? [f.now[0] - f.now[1], f.now[0] - f.now[1], f.now[0] - f.now[1]] });
+
+/** Ending the day is one of the ways to go on, so it is never told as better than going on. */
+const askNoBetter = (c: AskTable, said: AskOutcome): AskOutcome => (c.scene.ahead.chance !== null && said.chance !== null && said.chance > c.scene.ahead.chance ? { ...said, chance: c.scene.ahead.chance } : said);
 
 /** Plays the moves on average in a copy and asks the forecast. `anew` = money is put away or borrowed. */
 export function askPlayed(c: AskTable, label: string, moves: readonly KernelMove[], anew = false): AskTrial {
@@ -204,21 +210,22 @@ export function askTrial(c: AskTable, r: AskRequest): AskTrial | null {
       return to === null || to === side.region ? null : askPlayed(c, `Travel to ${atlasRegionName(s, to)}`, askTrip(s, to));
     }
     case 'stake': {
+      if (atlasByInfluence(s)) return askBacked(c, r);
       const region = askWhere(c, r), trip = askTrip(s, region), fare = trip.length > 0 ? kernelFare(s, 0, region) : 0, have = Math.max(0, Math.floor(side.cash - fare));
       const amount = r.amount === 'all' ? have : r.amount === 'half' ? Math.floor(have / 2) : r.amount ?? (kernelHolder(s, region) === 0 ? 100 : atlasTake(s, region));
       return askPlayed(c, `Put ${atlasCash(amount)} into ${atlasRegionName(s, region)}`, [...trip, { t: 'stake', region, amount: Math.max(1, Math.round(amount)) }], true);
     }
     case 'try': { const site = askSite(c, r); return site === null ? null : askAttempted(c, site, r.amount); }
     case 'stay': return { label: `Stay in ${atlasRegionName(s, side.region)}`, moves: [], why: '', said: askOutcome(c.scene.foresee(s, { ...MIND_STEADY, home: side.region })), after: s };
-    case 'nothing': { const after = kernelCopy(s); after.sides[0].used += Math.max(0, Math.min(99, kernelActionsLeft(s, 0))); return { label: 'End the day now', moves: [], why: '', said: askOutcome(c.scene.foresee(after)), after }; }
+    case 'nothing': { const after = kernelCopy(s); after.sides[0].used += Math.max(0, Math.min(99, kernelActionsLeft(s, 0))); return { label: 'End the day now', moves: [], why: '', said: askNoBetter(c, askOutcome(c.scene.foresee(after))), after }; }
     default: return null;
   }
 }
 
 /** The answer to "Should I?": I would, you could, or I would not, and what it does to the chance to win. */
 export function askVerdict(c: AskTable, said: AskOutcome): string {
-  const { ahead } = c.scene, was = c.alone ? ahead.end[0] : ahead.chance!, is = c.alone ? said.end[0] : said.chance!, gain = c.alone ? (is - was) / Math.max(1, was) : is - was;
-  return `${gain < -0.02 ? 'I would not' : gain > 0.02 ? 'I would' : 'You could'}: ${askMoved(c, said)}.`;
+  const { ahead } = c.scene, was = c.alone ? ahead.end[0] : ahead.chance!, is = c.alone ? said.end[0] : said.chance!, gain = c.alone ? (is - was) / Math.max(1, was) : is - was, much = c.alone ? 0.02 : atlasNotable(c.s);
+  return `${gain < -much ? 'I would not' : gain > much ? 'I would' : 'You could'}: ${askMoved(c, said)}.`;
 }
 /** "your win chance goes from 60% to 63%" */
 export function askMoved(c: AskTable, said: Pick<AskOutcome, 'chance' | 'end'>, was: Pick<AskOutcome, 'chance' | 'end'> = c.scene.ahead): string {
@@ -229,7 +236,7 @@ export function askMoved(c: AskTable, said: Pick<AskOutcome, 'chance' | 'end'>, 
 /** Plans or moves side by side, the best first. Closer than two points is too close to call. */
 export function askRanked(c: AskTable, rows: readonly { readonly name: string; readonly said: AskOutcome; readonly moves?: readonly KernelMove[]; readonly about?: string }[], verb: (name: string) => string, foot: string): AskSaid {
   const { s, alone } = c, ranked = rows.map(row => ({ ...row, rank: alone ? row.said.end[0] : row.said.chance! })).sort((a, b) => b.rank - a.rank), [first, second] = ranked;
-  const close = second !== undefined && first.rank - second.rank < (alone ? 0.02 * Math.max(1, first.rank) : 0.02);
+  const close = second !== undefined && first.rank - second.rank < (alone ? 0.02 * Math.max(1, first.rank) : atlasNotable(s));
   const offers = ranked.flatMap(row => (row.moves?.length ? [askButton(c, row.moves[0])] : [])), plain = (name: string): string => (s.rules.tables.sites.some(site => site.name === name) ? name : askLower(name)); // a site keeps its capital letter
   return {
     title: close ? `Too close to call: ${plain(first.name)} or ${plain(second.name)}.` : `${verb(first.name)}: ${alone ? `about ${atlasAbout(s, first.rank)}` : atlasChance(first.rank)}.`,

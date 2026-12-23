@@ -9,11 +9,12 @@ import {
   kernelChapterOn, type KernelRun, type KernelSeat, type KernelSide, type KernelState, PERK_EXPERT, PERK_GENIUS, PERK_LUCKY, PERK_MOGUL, PERK_QUICK,
   PERK_TREASURE,
 } from './state';
+import { kernelDecision, kernelDoDeed } from './decisions';
 import {
-  kernelActionsLeft, kernelAttempt, kernelBackingPrice, kernelBusinessPrice, kernelChance, kernelExtraPrice, kernelFare, kernelLoanDue, type KernelMove,
-  kernelMoveActions, kernelPurchase, kernelSale, kernelUnitSale,
+  kernelActionsLeft, kernelAttempt, kernelBackingPrice, kernelBusinessPrice, kernelChance, kernelExtraPrice, kernelFare, kernelHolder, kernelLoanDue,
+  type KernelMove, kernelMoveActions, kernelPurchase, kernelSale, kernelUnitSale,
 } from './play';
-import { kernelLandPay } from './night';
+import { kernelFaded, kernelLandPay } from './night';
 // </imports>
 // The rules without dice: what a move or a night brings on average. A plan is judged on these averages, because one
 // lucky throw says nothing about a plan. The state keeps its shape; cash, experience, wins and closed sites become
@@ -85,7 +86,7 @@ export function kernelExpect(s: KernelState, seat: KernelSeat, move: KernelMove,
     let p = kernelAttempt(who, shown, site.difficulty, move.ability === true, false);
     let gain = p * prize - (1 - p) * move.stake, wide = p * (1 - p) * (prize + move.stake) * (prize + move.stake);
     if (move.ability) side.abilityLeft--;
-    else if (who.second > 0 && side.abilityLeft > 0) { // the second chance after a loss
+    else if (who.second >= 0 && side.abilityLeft > 0) { // the second chance after a loss
       const again = Math.min(0.95, shown + who.second), use = side.abilityLeft > 1 ? 1 : side.abilityLeft;
       gain += use * (1 - p) * (again * prize - (1 - again) * move.stake);
       wide *= 1 - 0.3 * use;
@@ -130,11 +131,17 @@ export function kernelExpect(s: KernelState, seat: KernelSeat, move: KernelMove,
       side.cash += p * kernelUnitSale(s, seat, r.output, s.sold[r.output]);
       break;
     }
-    case 'stake': side.cash -= move.amount; s.stakes[seat * t.regions.length + move.region] += move.amount; break;
+    case 'stake': {
+      const foe = (seat === 0 ? 1 : 0) * t.regions.length + move.region;
+      if (s.rules.contest && kernelHolder(s, move.region) === (seat === 0 ? 1 : 0)) s.stakes[foe] = Math.floor(s.stakes[foe] / 2);
+      side.cash -= move.amount; s.stakes[seat * t.regions.length + move.region] += move.amount;
+      break;
+    }
+    case 'decide': kernelDoDeed(s, seat, kernelDecision(s.asked!).options[move.option].deed, s.asked!); side.answer = move.option; break;
     case 'borrow': side.loans = [...side.loans, { id: '', amount: LOAN_AMOUNT, accrued: 0 }]; side.cash += LOAN_AMOUNT; break;
     case 'repay': side.cash -= kernelLoanDue(side.loans[move.loan]); side.loans = side.loans.filter((_, i) => i !== move.loan); break;
     case 'extra': side.cash = Math.max(0, side.cash - kernelExtraPrice(s, seat)); side.granted += move.actions ?? 1; side.tired += ruleExtraActionTires(side.bought); side.bought++; break;
-    case 'back': side.cash -= kernelBackingPrice(s); side.influence[move.region] += s.rules.contest!.push; break;
+    case 'back': side.cash -= kernelBackingPrice(s, seat); side.backed = (side.backed ?? 0) | (1 << move.region); side.influence[move.region] += s.rules.contest!.push; break;
     case 'invest': side.cash -= kernelBusinessPrice(s, move.region, seat); s.owners[move.region] = seat; s.levels[move.region]++; break;
     case 'cashout': { const at = seat * t.regions.length + move.region; side.cash += s.stakes[at] * 0.5; s.stakes[at] = 0; break; }
   }
@@ -152,9 +159,9 @@ export function kernelExpectNight(s: KernelState): void {
   if (s.events.length > 0) { const left: KernelEvent[] = []; for (const e of s.events) if (e.left > 1) left.push({ ...e, left: e.left - 1 }); s.events = left; }
   if (sky && sky.event && s.events.length < 3) s.events = [...s.events, sky.event];
   for (const side of s.sides) {
-    side.used = 0; side.granted = 0; side.bought = 0; side.freeTryUsed = false; side.trips = 0; side.tired *= OVERRIDE_FATIGUE_DECAY; side.abilityLeft = side.who.abilityUses;
+    side.used = 0; side.granted = 0; side.bought = 0; side.freeTryUsed = false; side.trips = 0; side.backed = undefined; side.answer = undefined; side.tired *= OVERRIDE_FATIGUE_DECAY; side.abilityLeft = side.who.abilityUses;
     if (season !== s.season) for (let k = 0; k < side.closed.length; k++) side.closed[k] = 0;
-    if (turned) for (let r = 0; r < side.influence.length; r++) side.influence[r] *= contest!.keep;
+    if (turned) for (let r = 0; r < side.influence.length; r++) side.influence[r] = kernelFaded(side.influence[r], contest!.keep);
     if (side.loans.length > 0) {
       side.cash = Math.max(0, side.cash - side.loans.reduce((sum, l) => sum + (l.principal ?? l.amount), 0) * LOAN_INTEREST_RATE * side.mods.interest);
       side.loans = side.loans.map(l => (l.accrued > 0 ? l : { ...l, accrued: (l.principal ?? l.amount) * LOAN_INTEREST_RATE })); // from now on it can be paid back without another night's interest
@@ -162,7 +169,7 @@ export function kernelExpectNight(s: KernelState): void {
     if (side.perks & PERK_MOGUL) side.cash += 100;
   }
   if (land) { s.sides[0].cash += land[0]; s.sides[1].cash += land[1]; }
-  if (turned) s.star = -1; // nobody knows yet which region will pay most
+  if (turned) { s.star = -1; s.asked = undefined; } // nobody knows yet which region will pay most, and what will be asked
   s.chapter = chapter;
   s.season = season;
 }

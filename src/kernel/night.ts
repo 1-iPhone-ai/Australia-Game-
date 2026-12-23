@@ -8,6 +8,7 @@ import { MERCY_RATIO, MERCY_STREAK_DAYS } from '../game/rival/match-flow';
 import { V99_LIQUIDATION_PRICE_SHARE, V99_SUPPLY_RECOVERY_KEEP } from '../game/screens/play-screen-v99';
 import { type KernelEvent, kernelSeasonOn, type KernelTables } from './tables';
 import { kernelChapterOn, type KernelEnding, type KernelGoal, type KernelLoan, type KernelSeat, type KernelSide, type KernelState, PERK_MOGUL } from './state';
+import { kernelAskLater } from './decisions';
 import { kernelBusinessPay, type KernelDice, kernelGoalValue, kernelGrip, kernelHolder, kernelIncome, kernelWorth } from './play';
 // </imports>
 // The night: the calendar moves on, the market and the weather change, interest is due, and the match may end. The steps
@@ -23,6 +24,8 @@ export interface KernelNight {
   event?: KernelEvent;
   /** Per seat, in the order it happened. */
   readonly sides: readonly [KernelNightSide, KernelNightSide];
+  /** What each side's regions and businesses paid, in a contested match. It is part of the income. */
+  land?: readonly [number, number];
   ending: KernelEnding | null;
 }
 export interface KernelNightSide {
@@ -133,18 +136,26 @@ export function kernelLandPay(s: KernelState): [number, number] {
   return out;
 }
 
-/** A new chapter of a contested match: half of all influence is gone, and another region pays most. (The sites reopen with the calendar's season, so on the last day of a full match everything is open once more.) */
-export function kernelTurnChapter(s: KernelState, chapter: number, roll: () => number): void {
-  const c = s.rules.contest!, n = s.rules.tables.regions.length;
-  for (const side of s.sides) for (let r = 0; r < n; r++) side.influence[r] = Math.floor(side.influence[r] * c.keep);
-  if (c.star > 1) { const was = s.star; s.star = Math.min(n - 1, Math.floor(roll() * n)); if (s.star === was) s.star = (s.star + 1) % n; }
-  s.chapter = chapter;
+/** What a new chapter leaves of influence: whole points, rounded down. In a projection "3.4 points" are three, or with 40% four. */
+export function kernelFaded(points: number, keep: number): number {
+  const whole = Math.floor(points), part = points - whole, low = Math.floor(whole * keep);
+  return part === 0 ? low : low + part * (Math.floor((whole + 1) * keep) - low);
 }
 
-/** What a contested match rolls before its first day: the region that pays most, and the first outlook. */
+/** A new chapter of a contested match: half of all influence is gone, another region pays most, and a new decision waits. (The sites reopen with the calendar's season, so on the last day of a full match everything is open once more.) */
+export function kernelTurnChapter(s: KernelState, chapter: number, roll: () => number): void {
+  const c = s.rules.contest!, n = s.rules.tables.regions.length;
+  for (const side of s.sides) for (let r = 0; r < n; r++) side.influence[r] = kernelFaded(side.influence[r], c.keep);
+  if (c.star > 1) { const was = s.star; s.star = Math.min(n - 1, Math.floor(roll() * n)); if (s.star === was) s.star = (s.star + 1) % n; }
+  s.chapter = chapter;
+  kernelAskLater(s, roll);
+}
+
+/** What a contested match rolls before its first day: the region that pays most, the first decision, and the first outlook. */
 export function kernelOpen(s: KernelState, dice: KernelDice): void {
   const roll = (): number => dice('sky', 0), n = s.rules.tables.regions.length;
   if (s.rules.contest && s.rules.contest.star > 1) s.star = Math.min(n - 1, Math.floor(roll() * n));
+  kernelAskLater(s, roll);
   if (s.rules.forecast > 0) { s.skies = [{ weather: 0, event: null }]; kernelLookUp(s, roll); }
 }
 
@@ -163,7 +174,7 @@ export function kernelNight(s: KernelState, dice: KernelDice, extras?: KernelExt
   kernelForget(s.sold);
   kernelForget(s.bought);
   for (const side of s.sides) {
-    side.used = 0; side.granted = 0; side.bought = 0; side.freeTryUsed = false; side.trips = 0; side.retry = null;
+    side.used = 0; side.granted = 0; side.bought = 0; side.freeTryUsed = false; side.trips = 0; side.backed = undefined; side.answer = undefined; side.retry = null;
     side.tired *= OVERRIDE_FATIGUE_DECAY;
   }
   s.sides[1].abilityLeft = s.sides[1].who.abilityUses;
@@ -190,7 +201,7 @@ export function kernelNight(s: KernelState, dice: KernelDice, extras?: KernelExt
   if (more) for (const seat of [0, 1] as const) { s.sides[seat].cash = Math.max(0, s.sides[seat].cash + more[seat].cash); s.sides[seat].otherWorth = more[seat].worth; s.sides[seat].otherDebt = more[seat].debt; }
   if (me.perks & PERK_MOGUL) { me.cash += 100; mine.income += 100; }
   if (rival.perks & PERK_MOGUL) { rival.cash += 100; theirs.income += 100; }
-  if (land) { me.cash += land[0]; mine.income += land[0]; rival.cash += land[1]; theirs.income += land[1]; }
+  if (land) { night.land = land; me.cash += land[0]; mine.income += land[0]; rival.cash += land[1]; theirs.income += land[1]; }
   const lend = (id: string): void => { rival.loans = [...rival.loans, { id, amount: LOAN_AMOUNT, accrued: 0 }]; rival.cash += LOAN_AMOUNT; theirs.borrowed += LOAN_AMOUNT; };
   if (rival.cash < BANKRUPTCY_THRESHOLD && rival.loans.length < MAX_ACTIVE_LOANS) lend(Math.floor(dice('loan', 1) * 1e12).toString());
   mine.forced = kernelForcedSale(s, me, oldPrices);

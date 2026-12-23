@@ -13,6 +13,7 @@ import {
 import { type V99BulkSaleQuote, v99DecaySupplyDemand, v99QuoteBulkSale, v99ResourceBasePrice } from '../screens/play-screen-v99';
 import { isV101Match } from '../data/foundations-v101';
 import { rulePayShare, rulePurchase } from '../../kernel/arithmetic';
+import { kernelTalentsOf } from '../../kernel/state';
 // </imports>
 // ============================================================================
 // SECTION 20BB: V10.1 ECONOMY & CHALLENGE BALANCE — NO ONE-BUTTON WINS, NO RISKLESS MARKET LOOP
@@ -322,13 +323,12 @@ export function v101ChallengeTruth(i: { challenge: V99ChallengeOffer; actor: V99
   const win = v99ChallengeWinReward(i.challenge, i.actor, wager, i.leaderPenalty, factor);
   const mastery = v101IsRecord(i.actor.challengeMastery) ? Number(i.actor.challengeMastery[i.challenge.name]) || 0 : 0;
   const parts = computeChallengeRewardCore({
-    wager, rewardMultiplier: Number(i.challenge.reward) || 1, characterName: i.actor.character ? i.actor.character.name : null, leaderPenalty: i.leaderPenalty,
+    wager, rewardMultiplier: Number(i.challenge.reward) || 1, talents: kernelTalentsOf(i.actor.character), leaderPenalty: i.leaderPenalty,
     luckyStreak: Array.isArray(i.actor.masteryUnlocks) && i.actor.masteryUnlocks.includes('Lucky Streak'), consecutiveWins: Number(i.actor.consecutiveWins) || 0, masteryCount: mastery + 1, payoutFactor: factor
   });
   const notes: string[] = [];
-  const character = i.actor.character ? i.actor.character.name : null;
-  if (character === 'Tourist') notes.push('Tourist +20%');
-  if (character === 'Businessman') notes.push('Businessman +10%');
+  const own = Math.round((kernelTalentsOf(i.actor.character).prize - 1) * 100);
+  if (own > 0) notes.push(`${i.actor.character?.name} +${own}%`);
   if (i.leaderPenalty) notes.push('leading by a lot -10%');
   if (parts.luckyStreakBonus > 0) notes.push(`Lucky Streak +${Math.round(parts.luckyStreakBonus * 100)}%`);
   if (parts.streakBonus > 0) notes.push(`win streak +${Math.round(parts.streakBonus * 100)}%`);

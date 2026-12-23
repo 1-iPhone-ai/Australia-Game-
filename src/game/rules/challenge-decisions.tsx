@@ -9,6 +9,7 @@ import { type GameIntelligenceAnswer, type GameIntelligenceEvidence, nextIntelli
 import { type ContentTheme } from './scenarios-and-dilemmas';
 import { challengeBoardRotationIndex, type ChallengeContentSettingsLike, computeChallengeBoard, isChallengeBoardActive } from './challenge-expansion';
 import { v101WagerStep } from '../screens/play-screen-v101';
+import { kernelCharacter, type KernelTalents, kernelTalentsOf } from '../../kernel/state';
 // </imports>
 // ============================================================================
 // SECTION 20AH: V9.6 CHALLENGE DECISION SYSTEM — A CHALLENGE IS A DECISION, NOT A DICE ROLL
@@ -583,6 +584,8 @@ export interface ApproachOddsInput {
   stats: { strength: number; charisma: number; luck: number; intelligence: number };
   difficultyShift?: number;
   characterName?: string | null;
+  /** The strengths of a match since V11.5 (absent = the ones the name stands for). */
+  talents?: KernelTalents;
   level?: number;
   /** Weather + season + event + equipment + underdog − leader − fatigue − sabotage, from the live pipeline. */
   situational?: number;
@@ -616,7 +619,7 @@ export function computeApproachOdds(i: ApproachOddsInput): ApproachOddsBreakdown
   const rep = typeof i.reputation === 'number' ? i.reputation : DEFAULT_REGIONAL_REPUTATION;
   const statContribution = statValue * 0.05;
   const difficultyContribution = -difficulty * 0.1;
-  const characterContribution = i.characterName === 'Tourist' ? 0.1 : 0;
+  const characterContribution = (i.talents ?? kernelCharacter(i.characterName).talents).chance;
   const levelContribution = (i.level || 0) * 0.02;
   const eventBonus = i.eventBonus || 0;
   const situationalContribution = (i.situational || 0) + eventBonus * (reputationFavourableEventFactor(rep) - 1);
@@ -644,6 +647,7 @@ export function computeApproachOdds(i: ApproachOddsInput): ApproachOddsBreakdown
 export interface ApproachPlanContext {
   stats: { strength: number; charisma: number; luck: number; intelligence: number };
   characterName?: string | null;
+  talents?: KernelTalents;
   level?: number;
   situational?: number;
   eventBonus?: number;
@@ -689,7 +693,7 @@ export function describeSideEffect(fx: ChallengeSideEffect): string {
 }
 
 export function buildChallengeApproachPlan(def: ChallengeDefinition, approach: ChallengeApproach, ctx: ApproachPlanContext): ChallengeApproachPlan {
-  const odds = computeApproachOdds({ difficulty: def.difficulty, stat: approach.stat, stats: ctx.stats, difficultyShift: approach.difficultyShift, characterName: ctx.characterName, level: ctx.level, situational: ctx.situational, eventBonus: ctx.eventBonus, reputation: ctx.reputation, debuffs: ctx.debuffs, cap: ctx.cap });
+  const odds = computeApproachOdds({ difficulty: def.difficulty, stat: approach.stat, stats: ctx.stats, difficultyShift: approach.difficultyShift, characterName: ctx.characterName, talents: ctx.talents, level: ctx.level, situational: ctx.situational, eventBonus: ctx.eventBonus, reputation: ctx.reputation, debuffs: ctx.debuffs, cap: ctx.cap });
   const wager = Math.max(0, Math.floor(Number(ctx.wager) || 0));
   const p = odds.final;
   const basePayout = Math.floor(wager * approach.rewardMultiplier);
@@ -934,7 +938,7 @@ export function resolveCanonicalChallengeApproach(actor: ApproachActorLike, para
   const weatherMod = world?.weather ? Number(WEATHER_EFFECTS[world.weather]?.challengeModifier?.[legacyType]) || 0 : 0;
   const seasonMod = world?.season ? Number(SEASON_EFFECTS[world.season]?.challengeModifier?.[legacyType]) || 0 : 0;
   const eventBonus = regionalEventChallengeBonus(world?.activeEvents, def.region, legacyType);
-  const plan = buildChallengeApproachPlan(def, approach, { stats: getActorStats(actor), characterName: actor.character?.name || null, level: actor.level || 0, situational: weatherMod + seasonMod + eventBonus, eventBonus, reputation: getActorRegionalReputation(actor, def.region), debuffs: actor.debuffs || [], wager });
+  const plan = buildChallengeApproachPlan(def, approach, { stats: getActorStats(actor), talents: kernelTalentsOf(actor.character), level: actor.level || 0, situational: weatherMod + seasonMod + eventBonus, eventBonus, reputation: getActorRegionalReputation(actor, def.region), debuffs: actor.debuffs || [], wager });
   const success = draw() < plan.successChance;
   const resolution = resolveApproachSideEffects(plan, success);
   let moneyDelta = -approach.upfrontCost;
@@ -942,7 +946,7 @@ export function resolveCanonicalChallengeApproach(actor: ApproachActorLike, para
   let chainsCompleted: string[] = [];
   if (success) {
     const mastery = (actor.challengeMastery?.[def.name] || 0) + 1;
-    const core = computeChallengeRewardCore({ wager, rewardMultiplier: plan.rewardMultiplier, characterName: actor.character?.name || null, luckyStreak: Boolean(actor.masteryUnlocks?.includes('Lucky Streak')), consecutiveWins: actor.consecutiveWins || 0, masteryCount: mastery });
+    const core = computeChallengeRewardCore({ wager, rewardMultiplier: plan.rewardMultiplier, talents: kernelTalentsOf(actor.character), luckyStreak: Boolean(actor.masteryUnlocks?.includes('Lucky Streak')), consecutiveWins: actor.consecutiveWins || 0, masteryCount: mastery });
     moneyDelta += core.reward;
     xpGain = def.difficulty * 20;
     chainsCompleted = newlyCompletedChains(completed, [...completed, def.name]).map(c => c.id);
@@ -973,7 +977,7 @@ export function buildCoPilotApproachCandidates(i: { actor: ApproachActorLike & {
   const options = defs.map(def => {
     const legacyType = LEGACY_TYPE_FOR_TAG[def.type];
     const world = approachSituationalFromWorld(i.world, region, legacyType);
-    const plans = (i.livePlans ? i.livePlans(def, wager) : null) || buildAllApproachPlans(def, { stats: getActorStats(i.actor), characterName: i.actor.character?.name || null, level: i.actor.level || 0, situational: world.situational, eventBonus: world.eventBonus, reputation: getActorRegionalReputation(i.actor, region), debuffs: i.actor.debuffs || [], wager });
+    const plans = (i.livePlans ? i.livePlans(def, wager) : null) || buildAllApproachPlans(def, { stats: getActorStats(i.actor), talents: kernelTalentsOf(i.actor.character), level: i.actor.level || 0, situational: world.situational, eventBonus: world.eventBonus, reputation: getActorRegionalReputation(i.actor, region), debuffs: i.actor.debuffs || [], wager });
     const choice = chooseAiApproach(plans, 0);
     return choice ? { def, plan: choice.plan } : null;
   }).filter((x): x is { def: ChallengeDefinition; plan: ChallengeApproachPlan } => Boolean(x))
@@ -1060,7 +1064,7 @@ export function buildChallengeAdvisorAnswer(query: string, topic: ChallengeAdvis
     defs.forEach(def => {
       const legacyType = LEGACY_TYPE_FOR_TAG[def.type];
       const w = approachSituationalFromWorld(ctx.world, def.region, legacyType);
-      const plans = buildAllApproachPlans(def, { stats: getActorStats(ctx.actor), characterName: ctx.actor.character?.name || null, level: ctx.actor.level || 0, situational: w.situational, eventBonus: w.eventBonus, reputation: getActorRegionalReputation(ctx.actor, def.region), debuffs: ctx.actor.debuffs || [], wager: ctx.wager });
+      const plans = buildAllApproachPlans(def, { stats: getActorStats(ctx.actor), talents: kernelTalentsOf(ctx.actor.character), level: ctx.actor.level || 0, situational: w.situational, eventBonus: w.eventBonus, reputation: getActorRegionalReputation(ctx.actor, def.region), debuffs: ctx.actor.debuffs || [], wager: ctx.wager });
       const best = chooseAiApproach(plans, 0);
       if (!best) return;
       const others = plans.filter(p => p.approachId !== best.plan.approachId).map(p => `${p.label} ${Math.round(p.successChance * 100)}% ×${p.rewardMultiplier}`).join('; ');

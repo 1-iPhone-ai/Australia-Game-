@@ -117,7 +117,7 @@ export function kernelTurnDay(live: KernelSource, inHand: KernelThread | null, d
 /** What a rulebook move is called by the systems that were there before it (the ledger, the memory, the advice). */
 export const KERNEL_ACTION_TYPES: Readonly<Record<KernelMove['t'], string>> = {
   challenge: 'challenge', travel: 'travel', sell: 'sell', buy: 'buy_market', work: 'work', craft: 'craft', stake: 'region_deposit', cashout: 'cashout_region',
-  back: 'region_backing', invest: 'region_business', borrow: 'emergency_loan', repay: 'repay_emergency_loan', extra: 'action_override'
+  back: 'region_backing', invest: 'region_business', decide: 'match_decision', borrow: 'emergency_loan', repay: 'repay_emergency_loan', extra: 'action_override'
 };
 
 /** The loan that costs least to repay (-1 = none). */
@@ -158,6 +158,8 @@ export function kernelMovesFor(s: KernelState, seat: KernelSeat, type: string, d
     case 'craft': { const recipe = t.recipeOf[text('recipeId', 'item', 'recipe', 'targetId')]; return recipe === undefined ? null : [{ t: 'craft', recipe }]; }
     case 'region_deposit': case 'regional_deposit': case 'stake': { const at = region() ?? side.region; return at < 0 ? null : [{ t: 'stake', region: at, amount: Math.max(1, Math.floor(count(0, 'amount', 'investmentAmount', 'cost'))) }]; }
     case 'cashout_region': { const at = region(); return at === undefined ? null : [{ t: 'cashout', region: at }]; }
+    case 'region_backing': case 'region_business': return [{ t: type === 'region_backing' ? 'back' : 'invest', region: region() ?? side.region }];
+    case 'match_decision': return [{ t: 'decide', option: Math.floor(count(-1, 'option')) }];
     // A loan with an amount of its own belongs to the optional bank.
     case 'take_loan': if (data.principal !== undefined || data.amount !== undefined) return null; return [{ t: 'borrow' }];
     case 'emergency_loan': case 'take_emergency_loan': return [{ t: 'borrow' }];

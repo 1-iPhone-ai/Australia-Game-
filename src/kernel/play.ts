@@ -16,6 +16,7 @@ import {
   type KernelGoal, type KernelLoan, kernelRise, type KernelSeat, type KernelSide, type KernelState, type KernelTalents, PERK_EXPERT, PERK_FAST,
   PERK_FREE_TRY, PERK_GENIUS, PERK_GLOBE, PERK_LUCKY, PERK_MASTERMIND, PERK_NEGOTIATOR, PERK_PATHFINDER, PERK_QUICK, PERK_TREASURE,
 } from './state';
+import { kernelAsked, kernelDecision, type KernelDeed, kernelDeedCash, kernelDeedIdle, kernelDoDeed } from './decisions';
 import { KERNEL_PUSH, KERNEL_PUSH_MOST, KERNEL_PUSH_UNITS } from './night';
 // </imports>
 // What a side may do, what it would cost and bring, and doing it. Every seat goes through here: the human's buttons, the
@@ -34,6 +35,8 @@ export type KernelMove =
   /** Contested matches: pays for one more influence in the region where the side stands, or buys its business. */
   | { readonly t: 'back'; readonly region: number }
   | { readonly t: 'invest'; readonly region: number }
+  /** The answer to today's decision: the number of an option. */
+  | { readonly t: 'decide'; readonly option: number }
   | { readonly t: 'borrow' }
   | { readonly t: 'repay'; readonly loan: number }
   | { readonly t: 'extra'; readonly actions?: number };
@@ -74,8 +77,10 @@ export interface KernelOutcome {
   /** Goods found that did not fit any more. */
   left?: readonly number[];
   unitPrices?: readonly number[];
-  /** Who holds the region after a stake: null = nobody. */
+  /** Who holds the region after a stake, or after more influence: null = nobody. */
   holder?: KernelSeat | null;
+  /** This move made the side the holder of the region (contested rules). */
+  took?: boolean;
 }
 
 export const KERNEL_SPACE = MAX_INVENTORY;
@@ -113,8 +118,10 @@ export function kernelIncome(s: KernelState, region: number): number {
   // Before a chapter begins nobody knows its star region: a projection counts the average of all.
   return kernelRise(s.rules, c.income, s.chapter) * (region === s.star ? c.star : s.star < 0 && c.star > 1 ? 1 + (c.star - 1) / s.rules.tables.regions.length : 1);
 }
-/** What one more influence costs. */
-export const kernelBackingPrice = (s: KernelState): number => (s.rules.contest ? kernelRise(s.rules, s.rules.contest.backing, s.chapter) : 0);
+/** Whether a side has backed a region today. */
+export const kernelBackedToday = (side: KernelSide, region: number): boolean => ((side.backed ?? 0) & (1 << region)) !== 0;
+/** What backing a region costs. */
+export const kernelBackingPrice = (s: KernelState, seat: KernelSeat): number => (s.rules.contest ? Math.round(kernelRise(s.rules, s.rules.contest.backing, s.chapter) * s.sides[seat].who.talents.claim) : 0);
 /** What a region's business costs and pays a night. */
 export const kernelBusinessPrice = (s: KernelState, region: number, seat: KernelSeat | -1 = -1): number => Math.round(s.rules.tables.business[region].cost * (s.rules.contest?.ownerPrice ?? 1) * (seat === -1 ? 1 : s.sides[seat].who.talents.trade));
 export const kernelBusinessPay = (s: KernelState, region: number, seat: KernelSeat | -1 = -1): number => Math.round(s.rules.tables.business[region].pay * (s.rules.contest?.ownerPay ?? 1) * (seat === -1 ? 1 : s.sides[seat].who.talents.yield));
@@ -253,6 +260,7 @@ export function kernelMoveActions(s: KernelState, seat: KernelSeat, move: Kernel
     case 'work': return c.work;
     case 'craft': { const r = s.rules.tables.recipes[move.recipe]; return r.tourism && side.who.freeTourismCraft ? 0 : c.craft * r.time; }
     case 'stake': case 'cashout': case 'back': case 'invest': return c.stake;
+    case 'decide': return kernelDeed(s, move.option)?.actions === -1 ? 1 : 0;
     default: return 0;
   }
 }
@@ -264,13 +272,17 @@ export function kernelMoveCost(s: KernelState, seat: KernelSeat, move: KernelMov
     case 'travel': return kernelFare(s, seat, move.to);
     case 'buy': return kernelPurchase(s, seat, move.good, move.units).reduce((a, b) => a + b, 0);
     case 'stake': return move.amount;
-    case 'back': return kernelBackingPrice(s);
+    case 'back': return kernelBackingPrice(s, seat);
     case 'invest': return kernelBusinessPrice(s, move.region, seat);
+    case 'decide': { const deed = kernelDeed(s, move.option); return deed ? Math.max(0, -kernelDeedCash(s, deed)) : 0; }
     case 'repay': return kernelLoanDue(s.sides[seat].loans[move.loan]);
     case 'extra': return kernelExtraPrice(s, seat);
     default: return 0;
   }
 }
+
+/** An option of today's decision, or undefined. */
+const kernelDeed = (s: KernelState, option: number): KernelDeed | undefined => { const asked = kernelAsked(s); return asked ? kernelDecision(asked).options[option]?.deed : undefined; };
 
 /** What a move lacks besides actions, in one sentence, or null. */
 function kernelMissing(s: KernelState, seat: KernelSeat, move: KernelMove): string | null {
@@ -313,9 +325,10 @@ function kernelMissing(s: KernelState, seat: KernelSeat, move: KernelMove): stri
       const c = s.rules.contest, there = move.region === side.region;
       if (!c || (move.t === 'back' ? c.lead <= 0 : c.owners <= 0)) return 'These rules have no such move.';
       if (!there) return `This is done on the spot: travel to ${kernelRegionName(t, move.region)} first.`;
+      if (move.t === 'back' && c.once && kernelBackedToday(side, move.region)) return `${seat === 0 ? 'You have' : `${side.who.name} has`} backed ${kernelRegionName(t, move.region)} today. Once a day is the most.`;
       if (move.t === 'invest' && s.owners[move.region] === (seat === 0 ? 1 : 0)) return `${t.business[move.region].name} belongs to the other side.`;
       if (move.t === 'invest' && s.levels[move.region] >= c.owners) return `${t.business[move.region].name} is fully built.`;
-      const price = move.t === 'back' ? kernelBackingPrice(s) : kernelBusinessPrice(s, move.region, seat);
+      const price = move.t === 'back' ? kernelBackingPrice(s, seat) : kernelBusinessPrice(s, move.region, seat);
       return price > side.cash ? `That costs ${fmtMoney(price)}; ${kernelCashOf(side, seat)}.` : null;
     }
     case 'stake': {
@@ -325,6 +338,14 @@ function kernelMissing(s: KernelState, seat: KernelSeat, move: KernelMove): stri
       if (move.amount > side.cash) return `A stake of ${fmtMoney(move.amount)} needs that much cash; ${kernelCashOf(side, seat)}.`;
       const need = kernelStakeToTake(s, seat, move.region);
       return move.amount < need ? `Taking ${kernelRegionName(t, move.region)} needs at least ${fmtMoney(need)}.` : null;
+    }
+    case 'decide': {
+      const asked = kernelAsked(s), deed = kernelDeed(s, move.option);
+      if (!asked) return 'There is nothing to decide today.';
+      if (!deed) return 'There is no such option.';
+      if (side.answer !== undefined) return `${seat === 0 ? 'You have' : `${side.who.name} has`} decided already.`;
+      const price = -kernelDeedCash(s, deed);
+      return price > side.cash ? `That costs ${fmtMoney(price)}; ${kernelCashOf(side, seat)}.` : kernelDeedIdle(s, seat, deed, asked);
     }
     case 'cashout': return !s.rules.cashOut ? 'Cashing out is switched off in this match.' : kernelHolder(s, move.region) !== seat ? 'Only a region you hold can be cashed out.' : null;
     case 'borrow': return side.loans.length >= MAX_ACTIVE_LOANS ? `No more than ${MAX_ACTIVE_LOANS} loans at a time.` : null;
@@ -398,7 +419,8 @@ export function kernelCarryOut(s: KernelState, seat: KernelSeat, move: KernelMov
       const site = t.sites[move.site], handicap = kernelHandicap(s, seat), shown = kernelChance(s, seat, move.site, handicap);
       const prize = kernelPrize(s, seat, move.site, move.stake, shown, handicap);
       // The ability changes the chance, not the pay: "Calculate Odds" makes an easy challenge certain, "Tourist Luck" adds 20 points to the second try.
-      const chance = kernelAttempt(side.who.talents, shown, site.difficulty, move.ability === true, move.retry === true);
+      const able = move.ability === true && side.who.talents.second !== 0; // a second try at the same odds waits for a loss: there is nothing in it for a first attempt
+      const chance = kernelAttempt(side.who.talents, shown, site.difficulty, able, move.retry === true);
       let roll = dice('attempt', seat);
       if (roll >= chance && move.spare) { out.spare = true; roll = dice('attempt', seat); }
       const won = roll < chance;
@@ -407,12 +429,13 @@ export function kernelCarryOut(s: KernelState, seat: KernelSeat, move: KernelMov
       out.expected = wins * prize - (1 - wins) * move.stake;
       side.tired = side.tired >= V101_FATIGUE_MAX ? side.tired : Math.min(V101_FATIGUE_MAX, side.tired + V101_FATIGUE_PER_CHALLENGE);
       if (actions === 0 && s.rules.limited) { if (move.retry) out.free = 'retry'; else { out.free = 'free-try'; side.freeTryUsed = true; } } else kernelSpend(side, seat, actions, dice, out);
-      if (move.retry || move.ability) side.abilityLeft--;
+      if (move.retry || able) side.abilityLeft--;
       if (won) {
         side.cash += prize;
         side.wins[move.site]++;
         side.closed[move.site] = 1;
-        if (s.rules.contest) { if (s.rules.contest.shared) s.sides[seat === 0 ? 1 : 0].closed[move.site] = 1; if (s.rules.contest.lead > 0) side.influence[site.region]++; }
+        if (s.rules.contest?.shared) s.sides[seat === 0 ? 1 : 0].closed[move.site] = 1;
+        if (s.rules.contest && s.rules.contest.lead > 0) kernelGainGrip(s, seat, site.region, 1, out);
         side.points += site.points;
         side.streak++;
         side.retry = null;
@@ -421,7 +444,7 @@ export function kernelCarryOut(s: KernelState, seat: KernelSeat, move: KernelMov
       } else {
         side.cash = Math.max(0, side.cash - move.stake);
         side.streak = 0;
-        side.retry = side.who.talents.second > 0 && side.abilityLeft > 0 && !move.ability && !move.retry ? { site: move.site, stake: move.stake } : null;
+        side.retry = side.who.talents.second >= 0 && side.abilityLeft > 0 && !able && !move.retry ? { site: move.site, stake: move.stake } : null;
       }
       out.streak = side.streak;
       break;
@@ -504,16 +527,22 @@ export function kernelCarryOut(s: KernelState, seat: KernelSeat, move: KernelMov
       kernelSpend(side, seat, actions, dice, out);
       break;
     case 'back':
-      side.cash -= kernelBackingPrice(s);
-      side.influence[move.region] += s.rules.contest!.push;
+      side.cash -= kernelBackingPrice(s, seat);
+      side.backed = (side.backed ?? 0) | (1 << move.region);
+      kernelGainGrip(s, seat, move.region, s.rules.contest!.push, out);
       out.expected = side.cash - before;
-      out.holder = kernelHolder(s, move.region);
       kernelSpend(side, seat, actions, dice, out);
       break;
     case 'invest':
       side.cash -= kernelBusinessPrice(s, move.region, seat);
       s.owners[move.region] = seat;
       s.levels[move.region]++;
+      out.expected = side.cash - before;
+      kernelSpend(side, seat, actions, dice, out);
+      break;
+    case 'decide':
+      kernelDoDeed(s, seat, kernelDeed(s, move.option)!, s.asked!);
+      side.answer = move.option;
       out.expected = side.cash - before;
       kernelSpend(side, seat, actions, dice, out);
       break;
@@ -545,6 +574,14 @@ export function kernelCarryOut(s: KernelState, seat: KernelSeat, move: KernelMov
   }
   out.cash = side.cash - before;
   return out;
+}
+
+/** More influence for a side in a region, and what that changes on the map. */
+function kernelGainGrip(s: KernelState, seat: KernelSeat, region: number, points: number, out: KernelOutcome): void {
+  const had = kernelHolder(s, region);
+  s.sides[seat].influence[region] += points;
+  out.holder = kernelHolder(s, region);
+  if (out.holder === seat && had !== seat) out.took = true;
 }
 
 /** Ends a side's turn: its one-day advantages start again. */

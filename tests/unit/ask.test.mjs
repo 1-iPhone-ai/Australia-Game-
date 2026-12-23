@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { game } from '../../tools/lab/game.mjs';
 import { generator } from './sides.mjs';
 import { position } from './scenes.mjs';
+import { asking } from './asking.mjs';
 
 const g = await game(), T = g.kernelTables(false), names = g.askNames(T, 'Scientist');
 const read = (text, last = null) => g.askUnderstand(text, names, last), kind = r => `${r.kind}${r.about ? `/${r.about}` : ''}`, at = code => T.regions.indexOf(code);
@@ -78,26 +79,7 @@ test('several steps are a plan, a single order is not', () => {
 
 const SCENES = [];
 for (let k = 0; k < 36; k++) SCENES.push(position(g, { day: 1 + (k * 5) % 28, who: k % 4, foe: (k + 1 + (k >> 2)) % 4, goal: ['money', 'money', 'regions', 'challenges', 'netWorth'][k % 5], alone: k % 9 === 8, n: k, spent: k % 5, wait: k % 11 === 10 ? 'Rival is playing' : '', loans: k % 7 === 3 ? 1 : 0, over: k % 12 === 11 }));
-const about = scene => ({ names: g.askNamesIn(scene.s, scene.rival), best: scene.s.over || scene.wait ? null : g.atlasBest(scene.s, g.atlasStakes(scene.s, null).bet) });
-const texts = said => [said.title, ...said.next, ...said.blocks.flatMap(b => (b.text !== undefined ? [b.text] : b.rows.flatMap(r => (typeof r === 'string' ? [r] : [r.label, r.text, r.note, r.title, r.detail, r.move?.title, r.move?.detail])))).filter(x => x !== undefined)];
-const buttons = said => said.blocks.flatMap(b => (b.kind === 'moves' ? b.rows : b.kind === 'facts' ? b.rows.flatMap(r => (r.move ? [r.move] : [])) : []));
-const FREE = /^(day:|now|end-day|skip|new-match|menu:|find:|take-over)/;
-
-/** Asks, and checks what is true of every answer. */
-function ask(scene, text, last = null, offered = []) {
-  const { s } = scene, { names: who, best } = about(scene), before = g.kernelPrint(s), dice = JSON.stringify(scene.registry.exportStreamStates()), r = g.askUnderstand(text, who, last), said = g.askAnswer(scene, r, best, offered);
-  assert.equal(g.kernelPrint(s), before, `"${text}" changes nothing`); assert.equal(JSON.stringify(scene.registry.exportStreamStates()), dice, `"${text}" rolls no dice`);
-  assert.deepEqual(g.askAnswer(scene, r, best, offered), said, `"${text}" is answered the same way twice`);
-  for (const line of texts(said)) { assert.equal(typeof line, 'string', `"${text}": ${said.title}`); assert.doesNotMatch(line, /NaN|undefined|Infinity|\[object|null|  |emergency_loan|\.\.|\$-/, `"${text}": ${line}`); }
-  assert.ok(said.title.length > 0 && said.title.length < 140, `"${text}": ${said.title}`);
-  for (const { key, blocked } of buttons(said)) {
-    if (FREE.test(key)) continue;
-    const moves = g.atlasMoves(s, key); assert.ok(moves, `"${text}": ${key} names a move`);
-    if (blocked !== undefined || s.over) continue;
-    const copy = g.kernelCopy(s), roll = new g.KernelFutureDice(5); for (const move of moves) { const out = g.kernelPlay(copy, 0, move, roll.roll); assert.ok(out.ok, `"${text}": ${key} cannot be played: ${out.why}`); }
-  }
-  return { r, said };
-}
+const { about, texts, buttons, ask, FREE } = asking(g);
 
 test('every question gets an answer without gaps, and the questions it ends with can be answered, too', () => {
   const odd = new Set(); let asked = 0;

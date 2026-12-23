@@ -3,6 +3,7 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { type GameSettingsState } from '../saves/save-load-replay';
 import { isChallengeBoardActive } from '../rules/challenge-expansion';
 import { isKernelMatch } from '../data/foundations-v113';
+import { isContestedMatch } from '../data/foundations-v115';
 import {
   type AtlasAdviser, type AtlasBriefing, type AtlasCommands, type AtlasMove, type AtlasNotice, type AtlasPlan, type AtlasReveal, type AtlasUi,
   type AtlasView,
@@ -14,11 +15,12 @@ import { type KernelOutcome } from '../../kernel/play';
 import { kernelCount } from '../../kernel/night';
 import { kernelNightStory } from '../../kernel/story';
 import { type KernelNews, type KernelPlay } from './kernel-play';
-import { atlasCash, atlasDeal, atlasMoves, atlasStakes } from './atlas-quotes';
+import { atlasCash, atlasDeal, atlasMoves } from './atlas-quotes';
 import {
-  atlasAdviserView, atlasBest, atlasDayOf, atlasDockView, type AtlasForesight, atlasHeading, atlasHeadingKey, atlasMapView, atlasMorningCard, atlasMoveOf,
-  atlasPlanView, atlasRegionView, atlasRevealOf, atlasRivalLine, type AtlasScene, atlasSummary,
+  atlasAdviserView, atlasDayOf, atlasDockView, type AtlasForesight, atlasHeading, atlasHeadingKey, atlasMapView, atlasMorningCard, atlasMoveOf,
+  atlasNamed, atlasPlanView, atlasRegionView, atlasRevealOf, atlasRivalLine, type AtlasScene, atlasSummary,
 } from './atlas-view';
+import { atlasAdvice } from './atlas-contest';
 import { askNamesIn } from '../ask/ask-words';
 import { askPrepare } from '../ask/ask-reader';
 import { type AskKind, type AskRequest, askUnderstand } from '../ask/ask-request';
@@ -141,14 +143,14 @@ export class AtlasDesk {
   }
 
   private hear(news: KernelNews): void {
-    if (news.kind === 'refused') { this.told.add(news.why); this.say(news.why, 'bad'); return; }
+    if (news.kind === 'refused') { this.told.add(news.why); this.say(atlasNamed(this.game.look(), news.why), 'bad'); return; }
     const steps = this.state.steps + 1, { ui } = this.state, { after } = news, rival = atlasRivalOf(after);
     if (news.kind === 'night') {
       const moves = this.theirs, over = after.over !== null, story = kernelNightStory(news.before, after, news.night, rival || 'The rival');
       this.theirs = [];
       for (const note of story) this.told.add(note.text);
       this.set({
-        steps, status: '', skipping: false, day: null, notice: null, briefing: over ? null : atlasMorningCard(news.before, after, story, moves, rival),
+        steps, status: '', skipping: false, day: null, notice: null, briefing: over ? null : atlasMorningCard(news.before, after, story, moves, rival, news.night),
         // The final map stays, with the reason for the result beside it.
         ...(over ? { ui: { ...ui, tab: 'adviser', question: rival === '' ? null : 'why' }, menu: false } : {})
       });
@@ -160,7 +162,7 @@ export class AtlasDesk {
     this.cash += out.cash;
     const reveal = atlasRevealOf(after, out, `move ${steps}`), told = (reveal ? notes.filter(note => note.loud) : notes).map(note => note.text.replace(/^(🤖|⚔️) /u, '')), region = after.rules.tables.regions[after.sides[0].region];
     this.set({
-      steps, reveal, briefing: null, notice: told.length > 0 ? { key: `move ${steps}`, text: told.join(' '), tone: out.won === false ? 'bad' : 'good' } : null,
+      steps, reveal, briefing: null, notice: told.length > 0 ? { key: `move ${steps}`, text: atlasNamed(after, told.join(' ')), tone: out.won === false ? 'bad' : 'good' } : null,
       ui: { ...ui, question: null, ...(out.move.t === 'travel' && atlasRegionKnown(region) ? { region, tab: 'region' as const } : {}) }
     });
   }
@@ -206,7 +208,7 @@ export const AtlasPlay = React.memo(function AtlasPlay({ desk, game, match, you,
   // The one forecast of the match (a match ended from outside the rulebook is over for it, too).
   const foresee = useMemo((): AtlasForesight => that?.foresee ?? ((state, style, anew) => game.foresee(state, style, anew)), [game, that]), ahead = useMemo(() => that?.ahead ?? (live.over ? game.foresee(live) : game.outlook()), [game, that, live]);
   const scene = useMemo((): AtlasScene => ({ s, past, ui, stake, rival, level: game.level, wait, status: open.status, heading, that, ahead, foresee }), [s, past, days, moves, ui, stake, rival, wait, open.status, heading, that, ahead, foresee]);
-  const best = useMemo(() => (wait === '' && !that ? atlasBest(s, atlasStakes(s, stake).bet) : null), [s, stake, wait, that]);
+  const best = useMemo(() => (wait === '' && !that ? atlasAdvice({ s, stake, ahead, foresee }) : null), [s, stake, wait, that, ahead, foresee]);
   const map = useMemo(() => atlasMapView(scene), [s, stake, wait, heading, days, moves]); // eslint-disable-line react-hooks/exhaustive-deps
   const summary = useMemo(() => atlasSummary(scene), [s, days]); // eslint-disable-line react-hooks/exhaustive-deps
   // While a result is being told, the scores still stand as they were before it.
@@ -258,6 +260,7 @@ export const AtlasPlay = React.memo(function AtlasPlay({ desk, game, match, you,
 export function atlasMisfit(gameState: { readonly rulesVersion?: unknown; readonly selectedMode?: unknown }, settings: GameSettingsState, firstMatch: boolean): string {
   if (gameState.selectedMode !== 'ai' && gameState.selectedMode !== 'single') return 'Scenarios, the Grand Tour and team matches are still played on the old page.';
   if (!isKernelMatch(gameState)) return 'This match was started under older rules, which only the old page knows.';
+  if (isContestedMatch(gameState)) return ''; // these rules live on this screen, with the eight regions and their own sites
   if (firstMatch) return 'The guided first match is still played on the old page.';
   if (settings.externalTerritoriesEnabled === true) return 'The offshore territories are not on this map yet.';
   if (isChallengeBoardActive(settings)) return 'The extended challenge board is still played on the old page.';
@@ -273,12 +276,12 @@ export function atlasAnswersKey(desk: AtlasDesk, action: string, here: string): 
 
 /** The rows behind the menu button. Rules that are switched off have no row. */
 export function atlasMenuEntries(p: {
-  over: boolean; settings: GameSettingsState; open: (flags: Record<string, boolean>) => void; find: (() => void) | null; oldPage: () => void; results: () => void; leave: () => void; toMenu: () => void;
+  over: boolean; contested: boolean; settings: GameSettingsState; open: (flags: Record<string, boolean>) => void; find: (() => void) | null; oldPage: () => void; results: () => void; leave: () => void; toMenu: () => void;
 }): AtlasMenuEntry[] {
   const window = (key: string, title: string, detail: string, flag: string): AtlasMenuEntry => ({ key, title, detail, run: () => { p.open({ [flag]: true }); } });
   if (p.over) return [{ key: 'results', title: 'Full results', run: p.results }, window('save', 'Save or load', 'Keep this match as a file, or open another', 'showSaveLoadModal'), { key: 'main-menu', title: 'Main menu', run: p.toMenu }];
   return [
-    ...(p.settings.investmentsEnabled ? [window('invest', 'Investments', 'Businesses that pay every night', 'showInvestments')] : []),
+    ...(p.settings.investmentsEnabled && !p.contested ? [window('invest', 'Investments', 'Businesses that pay every night', 'showInvestments')] : []),
     ...(p.settings.equipmentShopEnabled ? [window('shop', 'Equipment', 'Gear that helps your moves', 'showShop')] : []),
     ...(p.settings.sabotageEnabled ? [window('sabotage', 'Sabotage', 'Moves against the rival', 'showSabotage')] : []),
     window('copilot', 'Co-Pilot', 'Let it play for you, within your limits', 'showCoPilotModal'),
@@ -287,7 +290,7 @@ export function atlasMenuEntries(p: {
     window('settings', 'Settings', 'Rules, sound, text size, assistants', 'showSettings'),
     window('help', 'Help', 'Keys, and how the game works', 'showHelp'),
     ...(p.find ? [{ key: 'find', title: 'Find anything', detail: 'Search every screen, tool and setting', run: p.find }] : []),
-    { key: 'old-page', title: 'Old play page', detail: 'The match goes on there, move for move', run: p.oldPage },
+    ...(p.contested ? [] : [{ key: 'old-page', title: 'Old play page', detail: 'The match goes on there, move for move', run: p.oldPage }]),
     { key: 'leave', title: 'Leave the match', run: p.leave }
   ];
 }

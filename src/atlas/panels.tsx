@@ -64,7 +64,7 @@ function AtlasRegionSheet({ region, nearSite, on }: { region: AtlasRegionPanel; 
     <AtlasPostcard region={region} />
     <div className="atlas-sign"><h3>{region.name}</h3><p>{region.sign}</p></div>
     <div className="atlas-pad">
-      {here && <div><b>{here.title}</b><div className="atlas-tug" aria-hidden="true"><i style={{ flex: Math.max(0.02, here.you) }} /><i style={{ flex: Math.max(0.02, here.foe) }} /></div><small className="atlas-soft">{here.note}</small></div>}
+      {here && <div className="atlas-standing"><b>{here.title}</b>{here.you + here.foe > 0 && <div className="atlas-tug" aria-hidden="true"><i style={{ flex: Math.max(0.02, here.you) }} /><i style={{ flex: Math.max(0.02, here.foe) }} /></div>}<small className="atlas-soft">{here.note}</small></div>}
       <div className="atlas-row"><h4>{region.sitesTitle}</h4>{region.stake && <AtlasSegmented choice={region.stake} onChoose={on.choose} />}</div>
       <ul>{region.sites.map(site => <AtlasSiteRow key={site.key} site={site} near={site.key === nearSite} onPlay={on.play} />)}</ul>
       {region.moves.length > 0 && <div className="atlas-moves">{region.moves.map((move, i) => <AtlasButton key={move.key} move={move} style={i === 0 && move.key.startsWith('travel') ? 'main' : 'plain'} onPlay={on.play}>{move.title}{move.detail ? `, ${move.detail}` : ''}</AtlasButton>)}</div>}
@@ -114,6 +114,7 @@ function AtlasAdviserSheet({ adviser, question, on }: { adviser: AtlasAdviser; q
     <h3>{adviser.title}</h3>
     <p className="atlas-reason">{adviser.reason}</p>
     {adviser.move && <div className="atlas-choice"><AtlasButton move={adviser.move} style="main" onPlay={on.play} />{adviser.others?.map(move => <AtlasButton key={move.key} move={move} style="plain" onPlay={on.play} />)}</div>}
+    {adviser.today && adviser.today.length > 0 && <div className="atlas-today" role="group" aria-label="Decision today"><AtlasBlocks blocks={adviser.today} on={on} /></div>}
     <div className="atlas-questions" role="group" aria-label="Ask the adviser">{adviser.questions.map(q => <button type="button" key={q.key} aria-pressed={question === q.key} onClick={() => { fresh.current = 'pressed'; on.ask(question === q.key ? null : q.key); }}>{q.label}</button>)}</div>
     {ask && on.askOwn && <AtlasAskField hint={ask} onAsk={own} onSoon={on.askSoon} />}
     <div className="atlas-answer" aria-live="polite" ref={place} tabIndex={-1}>{answer && <>

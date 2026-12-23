@@ -1,0 +1,80 @@
+// "Ask anything" in a contested match and in a match with the characters of V11.5: every topic is answered without gaps,
+// nothing is said that only holds under the classic rules, the numbers are the rulebook's, and a preview of backing a region
+// or buying a business shows exactly the win chance the screen shows after that move.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { game } from '../../tools/lab/game.mjs';
+import { position } from './scenes.mjs';
+import { asking } from './asking.mjs';
+
+const g = await game(), T = g.kernelTables(false), { about, texts, ask } = asking(g), at = code => T.regions.indexOf(code);
+const scene = (k, more = {}) => position(g, { kind: 'contested', day: 1 + (k * 5) % 29, who: k % 4, foe: (k + 1 + (k >> 2) % 3) % 4, goal: ['money', 'money', 'regions', 'challenges', 'netWorth'][k % 5], n: 200 + k, spent: k % 4, level: ['easy', 'medium', 'hard', 'expert'][k % 4], ...more });
+const CONTESTED = [...Array.from({ length: 14 }, (_, k) => scene(k)), scene(14, { over: true }), scene(15, { wait: 'Rival is playing' }), scene(3, { loans: 1 })];
+const BALANCED = Array.from({ length: 6 }, (_, k) => scene(k, { kind: 'balanced', over: k === 5 }));
+const table = x => ({ s: x.s, scene: x, bet: g.atlasStakes(x.s, null).bet, best: about(x).best, alone: false, foe: x.rival, offered: [], old: false });
+const lines = said => texts(said).join(' | ').replace(/\u2060/g, '');
+
+// True under the classic rules only.
+const CLASSIC = /larger stake holds|\$300 at least|Each side can win a site once|sites of (your|its) own|[Yy]ou cannot take anything|Holding .* pays nothing|20 points better odds|puts? (money|\$[\d,]+) into (a|the) region to hold/;
+
+test('every topic is answered in a contested match, and with nothing that only holds in a classic one', () => {
+  const odd = new Set(); let asked = 0;
+  for (const [i, x] of [...CONTESTED, ...BALANCED].entries()) for (const [k, [topic]] of g.ASK_CARDS.entries()) {
+    if ((i + k) % 2 !== 0) continue;
+    const q = g.askStandsFor(table(x), topic, g.ASK_NO_REQUEST); if (q === null) continue;
+    const { r, said } = ask(x, q); asked++;
+    if (x.s.rules.contest) assert.doesNotMatch(lines(said), CLASSIC, `"${q}"`);
+    for (const next of said.next) if (g.askUnderstand(next, about(x).names, r).kind === 'unknown') odd.add(next);
+  }
+  assert.deepEqual([...odd], [], 'every question offered is understood'); assert.ok(asked > 1400, `${asked}`);
+});
+
+test('influence, the star region, backing and businesses are told as the rulebook has them', () => {
+  for (const x of CONTESTED.filter(y => !y.s.over && !y.wait)) {
+    const { s, rival } = x, star = s.star, side = s.sides[0], here = side.region, price = g.atlasCash(g.kernelBackingPrice(s, 0)), of = r => `you ${s.sides[0].influence[r]}, ${rival} ${s.sides[1].influence[r]}`;
+    const influence = lines(ask(x, 'How does influence work?').said); assert.match(influence, /^A lead of 2 in influence holds a region\./); assert.ok(influence.includes(`adds 2 for ${price}`), influence);
+    const shown = lines(ask(x, 'What does the star on the map mean?').said); assert.ok(shown.startsWith(`${g.atlasRegionName(s, star)} pays double`) && shown.includes(`${g.atlasCash(g.kernelIncome(s, star))} a night`) && shown.includes(of(star)), shown);
+    const business = lines(ask(x, `Should I buy the business in ${g.atlasRegionName(s, here)}?`).said); assert.ok(business.startsWith(T.business[here].name), business); assert.ok(!business.includes('$0 a night'), business);
+    for (let r = 0; r < T.regions.length; r++) {
+      const who = lines(ask(x, `who holds ${g.atlasRegionName(s, r)}`).said), holder = g.kernelHolder(s, r); assert.ok(who.includes(holder === 0 ? 'you hold it' : holder === 1 ? `${rival} holds it` : 'nobody holds it') && who.includes(of(r)), who);
+      if (holder !== 0) { const take = lines(ask(x, `how do I take ${g.atlasRegionName(s, r)}`).said), more = 2 - (s.sides[0].influence[r] - s.sides[1].influence[r]); assert.ok(take.includes(`takes ${more} more influence`) && take.includes(more > 2 ? `on ${Math.ceil(more / 2)} days` : 'back it once'), take); }
+    }
+  }
+});
+
+test('a region is backed once a day: the answers say so, and what the other side can do in one turn counts it', () => {
+  const x = scene(1, { day: 9, spent: 0 }), { s } = x, here = s.sides[0].region, name = g.atlasRegionName(s, here); s.sides[0].cash = 9000; s.sides[1].cash = 9000;
+  x.play({ t: 'back', region: here });
+  assert.equal(g.kernelRefusal(s, 0, { t: 'back', region: here }), `You have backed ${g.kernelRegionName(T, here)} today. Once a day is the most.`);
+  const said = ask(x, `should I back ${name}`).said; assert.equal(said.title, `${name} cannot be backed now.`); assert.match(lines(said), /today\. Once a day is the most\./);
+  const s2 = g.kernelCopy(s), vic = at('VIC'), now = { ...x, s: s2 }; // the player leads by three in Victoria, and the rival stands there with every action
+  s2.sides[0].influence = T.regions.map((_, r) => (r === vic ? 3 : 0)); s2.sides[1].influence = T.regions.map(() => 0); s2.sides[1].region = vic; s2.sides[1].used = 0;
+  assert.match(ask(now, 'is victoria safe').said.title, /could end your hold on Victoria on its next turn/, 'one backing ends it');
+  s2.sides[0].influence[vic] = 9; assert.match(ask(now, 'is victoria safe').said.title, /cannot end your hold in one turn/, 'eight more are out of reach');
+  s2.sides[1].cash = 100; s2.sides[0].influence[vic] = 2; for (const k of T.sitesIn[vic]) { s2.sides[0].closed[k] = 1; s2.sides[1].closed[k] = 1; }
+  assert.match(ask(now, 'is victoria safe').said.title, /cannot end your hold in one turn/, 'without money and without an open site');
+});
+
+test('what a preview says about backing or a business is what the screen shows after that move', () => {
+  let seen = 0;
+  for (let k = 0; k < 16; k++) for (const kind of ['back', 'invest']) {
+    const x = scene(k, { day: 3 + k, spent: k % 2 }), { s } = x, move = { t: kind, region: s.sides[0].region }; s.sides[0].cash += 4000; x.ahead = x.foresee(s);
+    s.sides[0].perks = 0; // no luck with a free action
+    if (g.kernelRefusal(s, 0, move) !== null) continue;
+    const told = g.askPlayed(table(x), '', [move], true).said, after = x.play(move); seen++;
+    if (told.chance !== null) assert.ok(Math.abs(told.chance - after.chance) < 0.005, `${kind} in ${T.regions[move.region]}: told ${told.chance}, shown ${after.chance}`);
+    assert.ok(Math.abs(told.end[0] - after.end[0]) <= Math.max(5, 0.005 * Math.abs(after.end[0])), `${kind}: told ${told.end[0]}, shown ${after.end[0]}`);
+  }
+  assert.ok(seen >= 20, `${seen}`);
+});
+
+test('ending the day is never told as better than going on', () => {
+  for (const x of CONTESTED.filter(y => !y.s.over && !y.wait)) { const idle = g.askTrial(table(x), { ...g.ASK_NO_REQUEST, kind: 'whatif', about: 'nothing' }); assert.ok(idle.said.chance <= x.ahead.chance + 1e-9, `${idle.said.chance} against ${x.ahead.chance}`); }
+});
+
+test('rules without businesses or without influence are answered, too', () => {
+  for (const rules of [g.CONTEST_SITES, g.CONTEST_RACES]) {
+    const x = scene(1, { day: 8 }), s = g.kernelCopy(x.s), now = { ...x, s }; s.rules = { ...s.rules, contest: rules };
+    for (const q of ['What are investments?', 'How does influence work?', 'What does the star on the map mean?', 'Should I buy the business in this region?', 'Which region should I take next?', 'Is my region safe?']) assert.ok(ask(now, q).said.title.length > 0, `${rules.name}: ${q}`);
+  }
+});

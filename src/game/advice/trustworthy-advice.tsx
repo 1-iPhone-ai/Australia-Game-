@@ -42,6 +42,7 @@ import {
 } from '../rules/pay-and-challenge-balance';
 import { challengePointsFor } from '../rules/content-and-daily';
 import { ruleOversupply, ruleSale } from '../../kernel/arithmetic';
+import { kernelTalentsOf } from '../../kernel/state';
 import { adviserMoveOf } from '../play/adviser-moves';
 // </imports>
 // ============================================================================
@@ -267,7 +268,8 @@ export function v99ComputeSellPrice(i: V99SellPriceInput): V99SellPriceResult {
   const own: number[] = [];
   if (i.isUnderdog) own.push(1.15);
   if (i.leaderTax) own.push(0.95);
-  if (seller.character && seller.character.name === 'Businessman') own.push(1.1);
+  const sale = kernelTalentsOf(seller.character).sale;
+  if (sale !== 1) own.push(sale);
   if (CRAFTING_RECIPES.some(recipe => recipe.output === i.resource)) {
     const effect = seller.character && seller.character.craftingBonus ? seller.character.craftingBonus.effect : null;
     if (effect && effect.sellBonus) own.push(1 + effect.sellBonus);
@@ -831,7 +833,7 @@ export function v99ClassicChallengeChance(challenge: V99ChallengeOffer, actor: V
   const sabotage = Boolean(settings && settings.sabotageEnabled);
   const gear = settings && settings.equipmentShopEnabled && !(sabotage && isEquipmentJammed(debuffs)) ? getEquipmentEffects(v99Strings(actor.equipment)) : null;
   return computeChallengeSuccessChanceCore({
-    difficulty: v99Finite(challenge.difficulty, 1), type, stats: getActorStats(actor), characterName: actor.character ? actor.character.name : null, level: v99Finite(actor.level, 0),
+    difficulty: v99Finite(challenge.difficulty, 1), type, stats: getActorStats(actor), talents: kernelTalentsOf(actor.character), level: v99Finite(actor.level, 0),
     weatherEffect, seasonEffect, eventBonus, equipmentBonus: gear ? v99Finite(gear.challengeBonus[type], 0) : 0,
     underdogBonus: handicap && handicap.isUnderdog ? 0.1 : 0, leaderPenalty: handicap && handicap.leaderTax ? 0.05 : 0,
     fatiguePenalty: v99Finite(actor.overrideFatigue, 0), sabotagePenalty: sabotage ? getSabotageChallengePenalty(debuffs) : 0,
@@ -843,7 +845,7 @@ export function v99ClassicChallengeChance(challenge: V99ChallengeOffer, actor: V
 export function v99ChallengeWinReward(challenge: V99ChallengeOffer, actor: V99ChallengeActorView, wager: number, leaderPenalty: boolean, payoutFactor?: number): number {
   const mastery = v99IsRecord(actor.challengeMastery) ? v99Finite(actor.challengeMastery[challenge.name], 0) : 0;
   return computeChallengeRewardCore({
-    wager, rewardMultiplier: v99Finite(challenge.reward, 1), characterName: actor.character ? actor.character.name : null, leaderPenalty,
+    wager, rewardMultiplier: v99Finite(challenge.reward, 1), talents: kernelTalentsOf(actor.character), leaderPenalty,
     luckyStreak: v99Strings(actor.masteryUnlocks).includes('Lucky Streak'), consecutiveWins: v99Finite(actor.consecutiveWins, 0), masteryCount: mastery + 1,
     payoutFactor // V10.1 (SECTION 20BB): the pay curve (absent = 1, the old payout)
   }).reward;
@@ -1481,7 +1483,7 @@ export function v99FirstRunFinishText(availability: Partial<Record<FirstRunConce
 // said End Turn was "the only move" (or proposed a paid second attempt) while the free retry was on offer below the fold.
 
 /** The retry as the play screen offers it: the challenge that has just failed, the same wager, and how it was taken. */
-export interface V99TouristRetryOffer { challenge: V99ChallengeOffer; wager: number; baseChance: number | null; rewardMultiplier: number }
+export interface V99TouristRetryOffer { challenge: V99ChallengeOffer; wager: number; baseChance: number | null; rewardMultiplier: number; /** What the second try adds to the odds (0 in a match since V11.5; absent = 0.2). */ bonus?: number }
 
 /** The offer behind the play screen's retry button (its own condition: a failed challenge, a Tourist, an ability use left). Null = no button. */
 export function v99TouristRetryOffer(failed: { challenge?: unknown; wager?: unknown; approachPlan?: { successChance?: unknown; rewardMultiplier?: unknown } | null } | null | undefined, actor: { character?: { name?: unknown } | null; specialAbilityUses?: unknown } | null | undefined): V99TouristRetryOffer | null {
@@ -1492,7 +1494,8 @@ export function v99TouristRetryOffer(failed: { challenge?: unknown; wager?: unkn
   const plan = failed.approachPlan || null;
   const challenge: V99ChallengeOffer = { name: c.name, type: String(c.type || ''), difficulty: Number(c.difficulty) || 1, reward: Number(c.reward) || 1, challengeId: typeof c.challengeId === 'string' ? c.challengeId : undefined };
   const planChance = plan ? Number(plan.successChance) : NaN, planReward = plan ? Number(plan.rewardMultiplier) : NaN;
-  return { challenge, wager, baseChance: Number.isFinite(planChance) ? planChance : null, rewardMultiplier: Number.isFinite(planReward) && planReward > 0 ? planReward : challenge.reward };
+  const bonus = kernelTalentsOf(actor.character).second;
+  return { challenge, wager, baseChance: Number.isFinite(planChance) ? planChance : null, rewardMultiplier: Number.isFinite(planReward) && planReward > 0 ? planReward : challenge.reward, ...(bonus === 0.2 ? {} : { bonus }) };
 }
 
 /** Part of the advice fingerprint: the candidates are rebuilt when the retry comes on offer or goes away. */
@@ -1513,20 +1516,21 @@ export function v99BuildTouristRetryCandidate(i: { offer: V99TouristRetryOffer; 
   const handicap = v99HumanSellHandicap(i.world, actor, i.rival, i.settings);
   const live = i.liveChance ? i.liveChance(offer.challenge) : NaN;
   const base = offer.baseChance !== null ? offer.baseChance : Number.isFinite(live) ? live : v99ClassicChallengeChance(offer.challenge, actor, i.world, i.settings, handicap);
-  const chance = resolveChallengeAttemptAbility({ activeAbility: null, override: 'Tourist Luck', baseChance: Math.max(0, Math.min(1, v99Finite(base, 0))), difficulty: offer.challenge.difficulty }).chance;
+  const plain = offer.bonus === 0, gain = plain ? '' : '+20%, ', shown = Math.max(0, Math.min(1, v99Finite(base, 0))); // V11.5: a second try at the same odds
+  const chance = plain ? shown : resolveChallengeAttemptAbility({ activeAbility: null, override: 'Tourist Luck', baseChance: shown, difficulty: offer.challenge.difficulty }).chance;
   const win = v99ChallengeWinReward({ ...offer.challenge, reward: offer.rewardMultiplier }, actor, offer.wager, handicap.leaderTax);
   const expected = chance * win - (1 - chance) * offer.wager;
   const pct = Math.round(chance * 100);
   const blocker = i.cash < offer.wager ? `Not enough cash for the ${fmtMoney(offer.wager)} wager`
-    : chance < 0.5 || expected <= 0 ? `Risky even with Tourist Luck — only ${pct}% to win` : null;
+    : chance < 0.5 || expected <= 0 ? (plain ? `Risky — only ${pct}% to win` : `Risky even with Tourist Luck — only ${pct}% to win`) : null;
   const slug = String(offer.challenge.challengeId || offer.challenge.name).toLowerCase().replace(/[^a-z0-9]+/g, '_');
   return {
     id: i.makeId(5, `retry_${slug}`),
     category: 'challenges',
     categoryIndex: 5,
     categoryName: 'Challenge / Quest Execution',
-    title: `Retry ${offer.challenge.name} (+20%, no action) — wager ${fmtMoney(offer.wager)}`,
-    description: `Tourist Luck: a second try at the challenge that just failed, at +20%. ${pct}% to win ${fmtMoney(win)}; a loss costs the ${fmtMoney(offer.wager)} wager. It uses no action.`,
+    title: `Retry ${offer.challenge.name} (${gain}no action) — wager ${fmtMoney(offer.wager)}`,
+    description: `Tourist Luck: a second try at the challenge that just failed${plain ? '' : ', at +20%'}. ${pct}% to win ${fmtMoney(win)}; a loss costs the ${fmtMoney(offer.wager)} wager. It uses no action.`,
     actionType: 'challenge',
     apCost: 0,
     costEstimate: offer.wager,

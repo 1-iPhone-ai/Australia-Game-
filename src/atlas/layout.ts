@@ -22,7 +22,7 @@ const atlasAround = ([x, y]: readonly [number, number], r: number): AtlasBox => 
 export function atlasMarkerSpot(visitor: AtlasVisitor, all: readonly AtlasVisitor[], sites: readonly AtlasSitePoint[], labels: readonly AtlasBox[], grow: number, act: { readonly x: number; readonly y: number; readonly r: number }, clear: AtlasBox): { readonly x: number; readonly y: number; readonly r: number } {
   const here = all.filter(v => v.region === visitor.region), index = here.indexOf(visitor), size = visitor.me || visitor.tone === 'foe' && all.filter(v => v.tone === 'foe').length === 1 ? 1 : 0.78, r = 34 * size * Math.min(1.12, grow);
   const spread = here.length > 1 ? (index - (here.length - 1) / 2) * 68 * Math.min(1.12, grow) * (visitor.tone === 'you' || here.length > 2 ? 1 : 1) : 0;
-  if (visitor.region === 'ACT') return { x: act.x + spread * -1, y: act.y - act.r - r - 1, r };
+  if (visitor.region === 'ACT') return { x: Math.min(0, clear.x + clear.w - act.x - Math.abs(spread) - r) + act.x - spread, y: act.y - act.r - r - 1, r }; // both move over when the right one would leave the picture
   const [hx, hy] = atlasPoint(ATLAS_HUBS[visitor.region]), base = { x: hx - spread, y: hy };
   const near = sites.filter(s => Math.hypot(s.at[0] - base.x, s.at[1] - base.y) < 260);
   let best = base, least = Infinity;
@@ -49,9 +49,9 @@ export function atlasArrowTags(arrows: readonly { readonly from: AtlasRegionId; 
   return arrows.map(({ from, to }) => {
     const { x1, y1, x2, y2, mx, my } = atlasArrowCurve(from, to), long = Math.hypot(x2 - x1, y2 - y1) || 1;
     let best: readonly [number, number] = [0, 0], least = Infinity;
-    for (const beside of [0, 0.7, -0.7]) for (const t of [0.5, 0.45, 0.55, 0.4, 0.6, 0.35, 0.65, 0.3, 0.7, 0.25, 0.75, 0.8, 0.2]) {
+    for (const beside of [0, 0.7, -0.7, 1.6, -1.6]) for (const t of [0.5, 0.45, 0.55, 0.4, 0.6, 0.35, 0.65, 0.3, 0.7, 0.25, 0.75, 0.8, 0.2]) {
       const u = 1 - t, x = u * u * x1 + 2 * u * t * mx + t * t * x2 - (y2 - y1) / long * beside * h, y = u * u * y1 + 2 * u * t * my + t * t * y2 + (x2 - x1) / long * beside * h, box = { x: x - w / 2, y: y - h / 2, w, h };
-      let cost = Math.abs(t - 0.5) * 100 + (beside ? 30 : 0);
+      let cost = Math.abs(t - 0.5) * 100 + (Math.abs(beside) > 1 ? 80 : beside ? 30 : 0);
       for (const other of [...taken, ...done]) cost += atlasOverlap(box, other, 2);
       for (const site of sites) cost += atlasOverlap(box, atlasAround(site.at, 9 * grow), 2) * 3;
       if (cost < least - 1e-6) { least = cost; best = [x, y]; }

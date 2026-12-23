@@ -2,10 +2,10 @@
 import { LOAN_AMOUNT, LOAN_INTEREST_RATE, MINIMUM_WAGER } from '../game/data/regions-challenges-goods';
 import { V101_WORK_WAGE } from '../game/advice/advice-you-can-trust';
 import { type KernelSeat, type KernelSide, type KernelState, PERK_FREE_TRY } from '../kernel/state';
-import { kernelActionsLeft, kernelChance, kernelExtraPrice, kernelFare, kernelLoanDue, type KernelMove, kernelStakeLimit } from '../kernel/play';
+import { kernelActionsLeft, kernelAttempt, kernelChance, kernelExtraPrice, kernelFare, kernelLoanDue, type KernelMove, kernelRefusal, kernelStakeLimit } from '../kernel/play';
 import { kernelMeanFind, kernelMeanPrize } from '../kernel/expect';
 import { mindPointWorth, mindRegionOffer, mindRegionStake } from './goal';
-import { MIND_REACH, type MindReach, mindStillThere, mindSurveyMap } from './contend';
+import { MIND_REACH, mindDecide, type MindReach, mindStillThere, mindSurveyMap } from './contend';
 import { MIND_TUNE } from './tour';
 // </imports>
 // A fast, sensible player: it always takes the move that brings the most per action, counting what waits elsewhere.
@@ -30,6 +30,8 @@ export interface MindStyle {
   readonly home?: number;
   /** A region it never travels to. */
   readonly avoid?: number;
+  /** On a contested map: how much regions and businesses count for it (1, when left out: what they bring; 0: it puts nothing into them). */
+  readonly land?: number;
   /** In a match for regions: takes the one where it stands as soon as it can pay, instead of waiting for a good moment. */
   readonly grabs?: boolean;
 }
@@ -63,6 +65,16 @@ export function mindBorrow(s: KernelState, seat: KernelSeat): KernelMove | null 
   return pays ? { t: 'borrow' } : null;
 }
 
+/** The second try at the site that was just lost, for a character that has one and when it pays. It takes no action, so it goes first. */
+export function mindAgain(s: KernelState, seat: KernelSeat): KernelMove | null {
+  const side = s.sides[seat], site = side.retry ? side.retry.site : -1;
+  if (site < 0) return null;
+  const stake = Math.min(side.retry!.stake, Math.floor(side.cash), kernelStakeLimit(s, seat, site)), shown = kernelChance(s, seat, site), again: KernelMove = { t: 'challenge', site, stake, retry: true };
+  if (stake < MINIMUM_WAGER || kernelRefusal(s, seat, again) !== null) return null;
+  const p = kernelAttempt(side.who.talents, shown, s.rules.tables.sites[site].difficulty, false, true);
+  return p * kernelMeanPrize(s, seat, site, stake, shown) > (1 - p) * stake ? again : null;
+}
+
 /** The stake a player of this style puts on a challenge: a share of the cash that grows with the odds, in round tens. */
 export function mindStake(s: KernelState, seat: KernelSeat, site: number, chance: number, style: MindStyle): number {
   const side = s.sides[seat], cash = side.cash;
@@ -92,7 +104,7 @@ export function mindSurvey(s: KernelState, seat: KernelSeat, style: MindStyle, s
     const p = t.sites[k].difficulty <= sure ? 1 : shown, bet = p === 1 ? Math.floor(Math.min(style.cap, side.cash, kernelStakeLimit(s, seat, k)) / 10) * 10 : stake;
     const prize = kernelMeanPrize(s, seat, k, bet, shown);
     let gain = p * prize - (1 - p) * bet, wins = p;
-    if (talents.second > 0 && side.abilityLeft > 0) { const again = Math.min(0.95, shown + talents.second), use = Math.min(1, side.abilityLeft) * (1 - p); gain += use * (again * prize - (1 - again) * bet); wins += use * again; }
+    if (talents.second >= 0 && side.abilityLeft > 0) { const again = Math.min(0.95, shown + talents.second), use = Math.min(1, side.abilityLeft) * (1 - p); gain += use * (again * prize - (1 - again) * bet); wins += use * again; }
     mindTries[k] = open / wins;
     mindWins[k] = wins;
     mindBet[k] = bet;
@@ -123,6 +135,8 @@ export function mindForage(s: KernelState, seat: KernelSeat, style: MindStyle = 
   for (let g = 0; g < side.goods.length; g++) if (side.goods[g] >= 1) return { t: 'sell', good: g, units: Math.floor(side.goods[g]) };
   const owed = mindRepay(s, seat) ?? mindBorrow(s, seat);
   if (owed) return owed;
+  const choice = mindDecide(s, seat, style, noise, reach);
+  if (choice) return choice;
   const left = kernelActionsLeft(s, seat), freeTry = (side.perks & PERK_FREE_TRY) !== 0 && !side.freeTryUsed && s.rules.limited;
   const mayBuy = style.extra > 0 && s.rules.extraAllowed && side.bought < s.rules.extraMax;
   const trip = side.who.talents.stride && side.trips < 1 ? 0 : 1; // the Explorer's first trip of the day takes no action

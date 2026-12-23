@@ -91,12 +91,16 @@ import {
   cleanLoadedMatchState, describeLegacyRivalRepair, describeObjectListRepairs, finalizeLoadedGameState, restoredActorIdentity, sanitizeLoadedObjectList,
   strayStateKeyCount,
 } from './session-safety';
-import { sanitizeRulesVersion } from '../data/foundations-v100';
+import { readRulesVersion, sanitizeRulesVersion } from '../data/foundations-v100';
 import { sanitizeRivalRacesState } from '../rules/rival-races';
 import { sanitizePurchasePressure } from '../rules/pay-and-challenge-balance';
 import { sanitizeRivalRecapState } from '../rival/parity-and-recap';
 import { sanitizeV101DailyChallenge } from '../rules/content-and-daily';
 import { v101RestoreGlobals, v101SnapshotGlobals } from '../core/engine-integrity';
+import { isKernelMatch } from '../data/foundations-v113';
+import { v115CharacterFor } from '../data/foundations-v115';
+import { kernelTermsOf } from '../../kernel/state';
+import { kernelCleanBoard, kernelCleanTerms } from '../../kernel/terms';
 import { kernelReduceTurnEnd } from '../play/kernel-reduce';
 // </imports>
 // ============================================================================
@@ -181,7 +185,9 @@ export const V95_MATCH_SCOPED_SETTING_KEYS = [
   // V10.0 (SECTIONS 20AY/20AZ): both shape the match (the rival's play, the races), so a save carries them.
   'rivalRacesEnabled', 'classicRivalV99',
   // V10.1 (SECTION 20BA): the fixed-rules Daily and the classic rules shape the match, so a save carries them (rivalRecapEnabled is a profile setting).
-  'dailyFixedRulesEnabled', 'classicRulesV100'
+  'dailyFixedRulesEnabled', 'classicRulesV100',
+  // V11.5: the contested rules shape the match, so a save carries them.
+  'contestedRules'
 ] as const;
 
 /**
@@ -407,8 +413,9 @@ export function validateSaveDataCore(raw: any): SaveGameData {
       intelligence: typeof stats?.intelligence === 'number' ? stats.intelligence : initialPlayerState.stats.intelligence
     });
 
-    const sanitizePlayerState = (data: any, fallbackName: string): PlayerStateSnapshot => {
-      const character = v95ResolveCharacter(data?.character?.name);
+    const ownTalents = kernelTermsOf({ rulesVersion: stateData.rulesVersion, matchTerms: kernelCleanTerms(stateData.matchTerms) }).talents; // V11.5: the strengths this match began with
+    const sanitizePlayerState = (data: any, fallbackName: string, seat?: string): PlayerStateSnapshot => {
+      const character = v115CharacterFor(v95ResolveCharacter(data?.character?.name), isKernelMatch(stateData) ? readRulesVersion(stateData) : null, seat === 'player' || seat === 'ai' ? ownTalents?.[seat] : undefined); // V11.5: described as the match plays it
       const region = REGIONS[data?.currentRegion] ? data.currentRegion : initialPlayerState.currentRegion;
       const visited = Array.isArray(data?.visitedRegions)
         ? data.visitedRegions.filter((regionCode: any) => REGIONS[regionCode]).map(String)
@@ -591,6 +598,9 @@ export function validateSaveDataCore(raw: any): SaveGameData {
         ...(stateData.dailyChallenge !== undefined ? { dailyChallenge: sanitizeV101DailyChallenge(stateData.dailyChallenge) ?? undefined } : {}), // V10.1 (SECTION 20BJ): the fixed-rules Daily the match was started as (optional)
         // <<V101-STATE ENGINE>>
         //
+        // V11.5: what the match was started with, and what lies on its map (optional; absent in matches from before V11.5).
+        ...(stateData.matchTerms !== undefined ? { matchTerms: kernelCleanTerms(stateData.matchTerms) } : {}),
+        ...(stateData.matchBoard !== undefined ? { matchBoard: kernelCleanBoard(stateData.matchBoard) } : {}),
         persistentMemorySnapshot: sanitizePersistentSnapshot(stateData.persistentMemorySnapshot || raw.persistentMemorySnapshot || raw.gameState?.persistentMemorySnapshot),
         aiCommunication: migrateCommunicationState(stateData.aiCommunication || raw.aiCommunication || raw.gameState?.aiCommunication),
         teamStrategicPlansByTeam: sanitizeTeamStrategicPlansByTeam(stateData.teamStrategicPlansByTeam || raw.teamStrategicPlansByTeam || raw.gameState?.teamStrategicPlansByTeam),
@@ -764,7 +774,7 @@ export function validateSaveDataCore(raw: any): SaveGameData {
 
     const sanitizedActorsById = typeof raw.actorsById === 'object' && raw.actorsById !== null
       ? Object.entries(raw.actorsById).reduce<Record<string, ActorState>>((acc, [actorId, actorData]) => {
-          acc[actorId] = sanitizePlayerState(actorData, actorId) as ActorState;
+          acc[actorId] = sanitizePlayerState(actorData, actorId, actorId) as ActorState;
           return acc;
         }, {})
       : undefined;
@@ -1971,8 +1981,8 @@ export function validateSaveDataCore(raw: any): SaveGameData {
         saveDescription: typeof metadata.saveDescription === 'string' ? metadata.saveDescription : '',
         ...(typeof metadata.schemaVersion === 'string' ? { schemaVersion: metadata.schemaVersion } : {})
       },
-      player: sanitizePlayerState(playerData, "Player"),
-      aiPlayer: sanitizePlayerState(aiData, "AI Opponent"),
+      player: sanitizePlayerState(playerData, "Player", 'player'),
+      aiPlayer: sanitizePlayerState(aiData, "AI Opponent", 'ai'),
       actorsById: sanitizedActorsById,
       teamsById: sanitizedTeamsById,
       gameState: finalizeLoadedGameState(sanitizedGameState, v99GameSettings.totalDays),

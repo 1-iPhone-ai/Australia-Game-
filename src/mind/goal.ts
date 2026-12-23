@@ -17,9 +17,12 @@ const mindProgress = (s: KernelState): number => Math.max(0, Math.min(1, (s.day 
 /** What the match goal adds to winning a site. */
 export const mindPointWorth = (s: KernelState, site: number): number => (s.rules.goal === 'challenges' ? s.rules.tables.sites[site].points * MIND_GOAL.point : 0);
 
-/** The stake that takes a region, in tens; on the last days with something on top, because the other side may still answer. */
+/** What it is worth to hold one more region at the end, where influence decides who holds it: a share of the cash that grows towards the last day. 0 in a match that does not count regions. */
+export const mindHoldWorth = (s: KernelState, seat: KernelSeat): number => (s.rules.goal === 'regions' ? s.sides[seat].cash * (MIND_GOAL.early + (MIND_GOAL.late - MIND_GOAL.early) * mindProgress(s) ** 2) : 0);
+
+/** The stake that takes a region, in tens; in a match for regions with something on top on the last days, because the other side may still answer. */
 export function mindRegionStake(s: KernelState, seat: KernelSeat, region: number): number {
-  const cash = s.sides[seat].cash, price = Math.ceil(kernelStakeToTake(s, seat, region) / 10) * 10, late = Math.max(0, mindProgress(s) * 5 - 4);
+  const cash = s.sides[seat].cash, price = Math.ceil(kernelStakeToTake(s, seat, region) / 10) * 10, late = s.rules.goal === 'regions' ? Math.max(0, mindProgress(s) * 5 - 4) : 0;
   return Math.min(Math.floor(cash), price + Math.max(0, Math.floor((cash - price) * MIND_GOAL.end * late / 10) * 10));
 }
 

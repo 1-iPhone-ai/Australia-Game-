@@ -367,7 +367,7 @@ import {
   claimSoloAiTurn, computeSoloAiTurnKey, createSoloAiClaimRegistry, createSoloAiTurnRuntime, finishSoloAiTurnClaim, HumanVsAiTurnFlowInspector,
   isHumanLockedOutForSoloRival, isSoloAiTurnClaimed, isSoloRivalModeSelection, releaseSoloAiTurnAfterFatal, runSoloAiTurnLoop, soloAiBeginFinalize,
   type SoloAiClaimRegistry, type SoloAiEndReason, soloAiIsRejected, soloAiProgressFingerprint, type SoloAiTimelineEntry, type SoloAiTurnPhase,
-  type SoloAiTurnRuntime,
+  type SoloAiTurnRuntime, V96_SOLO_AI_LIMITS,
 } from '../rival/turn-controller';
 import {
   buildNationalDebrief, buildNationalSystemsInputs, computeNationalSystems, NATIONAL_NETWORK_ICON, NATIONAL_NETWORK_LABEL, NATIONAL_NETWORKS,
@@ -639,6 +639,7 @@ import {
   v110ScrollTo,
 } from '../screens/find-anything';
 import { V113_LABEL, V113_SECTION_ID, V113_SECTION_TITLE, v113GroupForNav, V113LayoutSettingsBody, v113LearningModeSettings, v113SettingsLayers } from '../screens/settings-layers';
+import { RulesChoice, SettingSwitch, SetupChoice } from '../screens/setup-choices';
 import { v113HelpShortcuts } from '../screens/find-anything-words';
 import {
   useV114WhatsInTheGame, V114_ESCAPE_FLAGS, V114_LABEL, V114_SECTION_ID, V114_SECTION_TITLE, V114MenuButton, V114MoreEntry, V114NavButton,
@@ -661,12 +662,21 @@ import {
   v111GuardianContext, v111HalfFares, v111LocateSectionInPage, v111MarkPaid, v111ProposalMark, v111RivalStakes, v111RunWorldButton, v111SessionHoldsTurn,
   v111WithEdits, v111WorldBlocker, type V111WorldButton, type V111WorldParams, v111WorldPrice, V112_CHANGELOG,
 } from '../data/foundations-v111';
-import { isKernelMatch, V113_CHANGELOG, v113RulesVersionForNewMatch, V114_CHANGELOG } from '../data/foundations-v113';
+import { isKernelMatch, V113_CHANGELOG, V114_CHANGELOG } from '../data/foundations-v113';
+import {
+  isContestedMatch, V115_CONTESTED_DESCRIPTION, V115_CONTESTED_LABEL, V115_CONTESTED_TITLE, V115_RETRY_LABEL, v115CharacterFor,
+  v115RulesVersionForNewMatch, v115TermsForNewMatch,
+} from '../data/foundations-v115';
+import { kernelReadRules, kernelTalentsOf } from '../../kernel/state';
 import { kernelExtraPrice, kernelRefusal } from '../../kernel/play';
+import { kernelMatchDice } from '../../kernel/dice';
+import { kernelNewBoard } from '../../kernel/live';
 import { kernelNightStory } from '../../kernel/story';
+import { mindLevel } from '../../mind/forecast';
 import { KERNEL_NOTE_TYPES, KERNEL_READY_ABILITIES, type KernelHands, KernelPlay } from '../play/kernel-play';
 import { kernelChangedFields, kernelOptionalNight } from '../play/kernel-extras';
 import { KernelQuotes } from '../play/kernel-quotes';
+import { kernelRivalDecision } from '../play/rival-turn';
 import { atlasDeal, atlasMoves } from '../play/atlas-quotes';
 import { matchOutlook, type MatchOutlook, MatchOutlookCard } from '../play/match-outlook';
 import { adviserKnows, adviserMoveOf, adviserMoves, type AdviserPromise, adviserRanked, adviserWhy } from '../play/adviser-moves';
@@ -7141,9 +7151,7 @@ function dispatchGameSettingsChange(
       multiplier *= 0.95;
     }
 
-    if (aiState.character.name === "Businessman") {
-      multiplier *= 1.1;
-    }
+    multiplier *= kernelTalentsOf(aiState.character).sale;
 
     // Check if this is a crafted item (Businessman gets +20% bonus on crafted items, Scientist/Artisan gets qualityBonus)
     const isCraftedItem = CRAFTING_RECIPES.some(recipe => recipe.output === resource);
@@ -7204,7 +7212,7 @@ function dispatchGameSettingsChange(
     const statBonus = statValue * 0.05;
     
     const difficultyPenalty = challenge.difficulty * 0.1;
-    const characterBonus = aiState.character.name === "Tourist" ? 0.1 : 0;
+    const characterBonus = kernelTalentsOf(aiState.character).chance;
     const levelBonus = aiState.level * 0.02;
 
     let weatherEffect = 0;
@@ -7281,9 +7289,7 @@ function dispatchGameSettingsChange(
 
     if ((ADJACENT_REGIONS as Record<string, string[]>)[fromRegion]?.includes(toRegion)) {
       let baseCost = 200;
-      if (aiState.character.name === "Explorer") {
-        baseCost *= 0.75;
-      }
+      baseCost *= kernelTalentsOf(aiState.character).fare;
       if (aiState.masteryUnlocks?.includes("Globe Trotter")) {
         baseCost *= 0.85;
       }
@@ -7305,9 +7311,7 @@ function dispatchGameSettingsChange(
     }
     
     let baseCost = toRegion === "TAS" ? 800 : 500;
-    if (aiState.character.name === "Explorer") {
-      baseCost *= 0.75;
-    }
+    baseCost *= kernelTalentsOf(aiState.character).fare;
     if (aiState.masteryUnlocks?.includes("Globe Trotter")) {
       baseCost *= 0.85;
     }
@@ -8028,6 +8032,10 @@ function dispatchGameSettingsChange(
           score: 0
         };
       }
+
+      // V11.5: under the contested rules the rival thinks with the rulebook (rival-turn.ts); in the other matches started on V11.5 it only adds its character's second try, and the chooser below decides the rest.
+      const ownChoice = kernelGame.on ? kernelRivalDecision(kernelGame.look(), mindLevel(difficulty), aiRandom) : undefined;
+      if (ownChoice !== undefined) return ownChoice || { type: 'end_turn', description: 'Ending turn', data: null, score: 0 };
 
       const tuningWeights = resolveLiveAiGenomeWeights(gameSettings, tuningArchiveRef.current, aiState?.id);
       const tuningCanonical = canonicalStateFromLiveRuntime({
@@ -9630,7 +9638,7 @@ function dispatchGameSettingsChange(
   // advances a turn itself — so the "never double-X" guarantees are provided by construction: the
   // existing single call to executeAiAction downstream never runs more than once per decision here.
   const resolveSoloAiDecisionViaEngine = useCallback((aiState: any,currentGameState: any,playerState: any, decisionOptions?: RivalDecisionOptions) => {
-    const engineId = resolveAiDecisionEngineForActor('ai');
+    const engineId = isContestedMatch(currentGameState) ? 'classic_layered' : resolveAiDecisionEngineForActor('ai'); // V11.5: under contested rules the rival has a brain of its own (makeAiDecision asks it first)
     const runSelectedEngine = () => {
       switch (engineId) {
         case 'end_to_end_planner': {
@@ -9821,7 +9829,9 @@ function dispatchGameSettingsChange(
     const isSessionStale = () => soloAiTurnSessionTokenRef.current !== turnSessionToken || v95MatchEpochRef.current !== epochAtStart;
 
     const profile = AI_DIFFICULTY_PROFILES[liveAtStart.aiDifficulty] || AI_DIFFICULTY_PROFILES.medium;
-    const rt = createSoloAiTurnRuntime(turnKey, gameSettings.aiActionsPerDay, Date.now());
+    // V11.5: under the contested rules the rulebook counts the rival's actions and its own brain says when it is done, so the loop's budget is only a ceiling.
+    const ownBrain = isContestedMatch(liveAtStart);
+    const rt = createSoloAiTurnRuntime(turnKey, ownBrain ? V96_SOLO_AI_LIMITS.MAX_ACTION_COMMITS_PER_TURN : gameSettings.aiActionsPerDay, Date.now());
     // V9.9 (SECTION 20AT): the first rival turn after loading a save made in the middle of that turn continues with the
     // actions it had left (it used to restart with a full budget). No effect in normal play.
     resumeLoadedRivalTurn(rt, v99LoadedRivalTurnRef.current, epochAtStart, Date.now()); v99LoadedRivalTurnRef.current = null;
@@ -9844,7 +9854,7 @@ function dispatchGameSettingsChange(
         // V10.1 (SECTION 20BC): with Rival Recap on, the chooser hands over the final ranked list it picks from (no draw, no change); a decision that did not come from the chooser (a planner's) falls back to the preview's list.
         let rankedByChooser: Array<AIAction & { score: number }> | null = null;
         const picked = resolveSoloAiDecisionViaEngineRef.current(aiPlayerRef.current, gameStateLiveRef.current, playerRef.current, { isRejected: rejects, paidSlot: rt.successfulActions - (rt.freeCommits || 0) >= rt.baseBudget /* V10.1 (SECTION 20BC): free commits are not the day's actions */, ...(v101Recap ? { onRanked: (list: Array<AIAction & { score: number }>) => { rankedByChooser = list; } } : {}) });
-        if (v101Recap) { try { v101RecapNoteDecision(v101Recap, picked, rankedByChooser || v101RivalPreviewRef.current(rejects), aiPlayerRef.current); } catch (recapError) { console.warn('[V10.1] rival recap skipped a decision', recapError); } }
+        if (v101Recap) { try { v101RecapNoteDecision(v101Recap, picked, rankedByChooser || (ownBrain ? [] : v101RivalPreviewRef.current(rejects)), aiPlayerRef.current); } catch (recapError) { console.warn('[V10.1] rival recap skipped a decision', recapError); } }
         return picked;
       },
       execute: async (action) => {
@@ -9861,7 +9871,7 @@ function dispatchGameSettingsChange(
       isStale: isSessionStale,
       ownsTurn: () => gameStateLiveRef.current.currentTurn === 'ai',
       isGameOver: () => gameStateLiveRef.current.gameMode !== 'game',
-      tryOverride: () => soloAiOverrideRef.current(candidate => soloAiIsRejected(rt, candidate) || rivalRetryBlocks(v99RetryGuard, gameStateLiveRef.current, candidate)),
+      tryOverride: () => !ownBrain && soloAiOverrideRef.current(candidate => soloAiIsRejected(rt, candidate) || rivalRetryBlocks(v99RetryGuard, gameStateLiveRef.current, candidate)),
       think: async () => {
         // V9.9 (SECTION 20AS): the draw is made at every pace (the rival's random sequence never depends on the pace); only the wait is paced.
         const thinkingTime = rivalThinkTimeMs(profile, aiRandom);
@@ -10071,7 +10081,8 @@ function dispatchGameSettingsChange(
   const v115Wide = useV115WideScreen(v115DockOn(gameSettings));
   // V11.3: whether this match is played on the Atlas. It stays on the screen when the match ends, until the full results are opened.
   const atlasFits = atlasMisfit(gameState, gameSettings, wp8State?.active === true) === '';
-  const atlasOn = gameSettings.atlasPlayScreen === true && atlasFits;
+  const contested = isContestedMatch(gameState); // V11.5: these matches are always played there
+  const atlasOn = (contested || gameSettings.atlasPlayScreen === true) && atlasFits;
   const showOnAtlas = (day: number | null): void => { atlasDesk.lay(v95MatchEpochRef.current, String(playerRef.current.currentRegion || '')); atlasDesk.back(day); setAtlasEndView({ round: v95MatchEpochRef.current, map: true }); }; // the finished match: that day, or how it ended
   const atlasShown = atlasFits && (gameState.gameMode === 'game' ? atlasOn : gameState.gameMode === 'end' && (atlasEndView?.round === v95MatchEpochRef.current ? atlasEndView.map : atlasOn));
   const atlasShownRef = useRef(false);
@@ -10752,8 +10763,11 @@ function dispatchGameSettingsChange(
 
     // V9.6 (SECTION 20AN): the guided first run brings its own character and start region.
     const wp8CharacterIndex = wp8Start ? wp8Start.characterIndex : uiState.selectedCharacter;
-    const selectedCharacter = CHARACTERS[wp8CharacterIndex] || CHARACTERS[0];
-    const aiCharacters = pickRandomCharacters(3, [wp8CharacterIndex]);
+    // V11.5: the rules this match plays by, once and for all: 1150 for one player, 1200 where the contested rules were chosen, 1110 for a team, 1000 with the classic V10.0 rules.
+    const newRules = v115RulesVersionForNewMatch(wpMfSettings, mode, wp8Start?.firstRun === true || wpMfOverrides?.classic === true);
+    const selectedCharacter = v115CharacterFor(CHARACTERS[wp8CharacterIndex] || CHARACTERS[0], newRules);
+    const aiCharacters = pickRandomCharacters(3, [wp8CharacterIndex]).map(one => v115CharacterFor(one, newRules));
+    const newTerms = v115TermsForNewMatch(newRules, selectedCharacter.name, aiCharacters[0].name);
     // V9.6 (SECTION 20AL): the match-shape deal seed comes from the same stream as the AI characters. V9.9 (SECTION
     // 20AS): that stream is this match's own TeamDraft stream (no in-match system draws from it; no draw while the flag is off).
     const wp6DealSeed = wpMfSettings.matchShapeEnabled === true ? Math.floor(drawGameplayRandom('TeamDraft') * 2147483646) + 1 : 0;
@@ -10922,7 +10936,9 @@ function dispatchGameSettingsChange(
         matchEnd: undefined, // V9.9 (SECTION 20AS): a new match has not ended
         dailyChallenge: wpMfOverrides?.dailyChallenge, // V10.1 (SECTION 20BJ): explicit, so the previous match's Daily cannot survive the LOAD_STATE merge
         rivalRecap: undefined, // V10.1 (SECTION 20BC): a new match has no rival turns to recap
-        rulesVersion: v113RulesVersionForNewMatch(wpMfSettings, mode), // V11.3: the shared rulebook for one player (1130). V11.1 (SECTION 20BX): 1110 unless the classic rules are on. V10.0 (SECTION 20AY): a match carries the rules it started with; V10.1 (SECTION 20BA): V10.1's unless the classic rules are on
+        matchTerms: newTerms, // V11.5: the characters' strengths, the days in sight and the contested rules, kept as they are today (explicit, like the journal)
+        matchBoard: newTerms && kernelNewBoard(kernelReadRules({ rulesVersion: newRules, selectedMode: mode, matchTerms: newTerms }, wpMfSettings), kernelMatchDice(globalRngRegistry)), // V11.5: the first days in sight and the first star region, rolled with the match's own dice
+        rulesVersion: newRules, // V11.3: the shared rulebook for one player. V11.1 (SECTION 20BX): 1110 unless the classic rules are on. V10.0 (SECTION 20AY): a match carries the rules it started with; V10.1 (SECTION 20BA): V10.1's unless the classic rules are on
         journal: undefined, // V11.3: the journal begins with the first move
         rivalRaces: undefined, // V10.0 (SECTION 20AZ): no race has run in a new match
         purchasePressure: undefined, // V10.1 (SECTION 20BB): nothing has been bought in a new match (explicit, so the previous match's pressure cannot survive the LOAD_STATE merge)
@@ -11947,7 +11963,7 @@ function dispatchGameSettingsChange(
   const wp98LaunchChapter = useCallback((state: CampaignState) => {
     const epochBefore = v95MatchEpochRef.current;
     // V9.9 (SECTION 20AS): each chapter runs on its own seed, derived from the campaign seed (all eight used to share one).
-    initializeGameMode('ai', 'medium', undefined, { seed: campaignChapterSeed(state.seed, state.chapterIndex) });
+    initializeGameMode('ai', 'medium', undefined, { seed: campaignChapterSeed(state.seed, state.chapterIndex), classic: true }); // V11.5: a chapter is always played by the classic rules
     // initializeGameMode bumps the match epoch synchronously; if a prompt deferred it, the match takes the next epoch.
     const epoch = v95MatchEpochRef.current === epochBefore ? epochBefore + 1 : v95MatchEpochRef.current;
     wp98ChapterBindingRef.current = { campaignId: state.campaignId, chapterIndex: state.chapterIndex, epoch };
@@ -12172,7 +12188,7 @@ function dispatchGameSettingsChange(
       : null;
     const { isUnderdog, leader } = getUnderdogBonus('player');
     const wp6TravelCost = computeTravelCostCore({
-      from: fromRegion, to: toRegion, characterName: player.character?.name, mastery: player.masteryUnlocks || [],
+      from: fromRegion, to: toRegion, talents: kernelTalentsOf(player.character), mastery: player.masteryUnlocks || [],
       weatherMod: weatherModifier, seasonMod: seasonModifier, eventMod: eventModifier, standingMult,
       equipmentDiscount: equipmentEffects?.travelDiscount || 0, underdog: isUnderdog, leaderTax: leader === 'player' && getWealthState().ratio > 2
     });
@@ -12196,7 +12212,7 @@ function dispatchGameSettingsChange(
     const statBonus = statValue * 0.05;
 
     const difficultyPenalty = challenge.difficulty * 0.1;
-    const characterBonus = player?.character?.name === "Tourist" ? 0.1 : 0;
+    const characterBonus = kernelTalentsOf(player?.character).chance;
     const levelBonus = player.level * 0.02;
 
     // Weather effect on challenge success
@@ -12227,7 +12243,7 @@ function dispatchGameSettingsChange(
     void baseChance; void statBonus; void difficultyPenalty; void characterBonus; void levelBonus;
     // V9.6 (SECTION 20AH): the modifier sum without the stat/difficulty/level terms (approach odds add their own).
     if (mode === 'situational') return weatherEffect + seasonEffect + eventBonus + equipmentBonus + underdogBonus - leaderPenalty - fatiguePenalty - sabotagePenalty;
-    return computeChallengeSuccessChanceCore({ difficulty: challenge.difficulty, type: challenge.type, stats: playerStats, characterName: player?.character?.name, level: player.level, weatherEffect, seasonEffect, eventBonus, equipmentBonus, underdogBonus, leaderPenalty, fatiguePenalty, sabotagePenalty, oddsCeiling: v101OddsCeilingFor(gameState) }); // V10.1 (SECTION 20BB): 85% in a V10.1 match
+    return computeChallengeSuccessChanceCore({ difficulty: challenge.difficulty, type: challenge.type, stats: playerStats, talents: kernelTalentsOf(player?.character), level: player.level, weatherEffect, seasonEffect, eventBonus, equipmentBonus, underdogBonus, leaderPenalty, fatiguePenalty, sabotagePenalty, oddsCeiling: v101OddsCeilingFor(gameState) }); // V10.1 (SECTION 20BB): 85% in a V10.1 match
   }, [kernelQuotes, player.stats, player.character, player.level, player.currentRegion, player.overrideFatigue, player.equipment, player.debuffs, gameSettings.equipmentShopEnabled, gameSettings.sabotageEnabled, gameState.weather, gameState.season, gameState.activeEvents, gameState.rulesVersion, getUnderdogBonus, getWealthState]);
 
   const getInventoryValue = useMemo(() => {
@@ -13362,7 +13378,7 @@ function dispatchGameSettingsChange(
       challenge.type === "wildlife" ? "luck" : "intelligence"
     ] || 3) * 0.05;
     const difficultyPenalty = challenge.difficulty * 0.1;
-    const characterBonus = actorState.character.name === "Tourist" ? 0.1 : 0;
+    const characterBonus = kernelTalentsOf(actorState.character).chance;
     const levelBonus = actorState.level * 0.02;
     const weatherEffect = WEATHER_EFFECTS[gameState.weather]?.challengeModifier?.[challenge.type] || 0;
     const seasonEffect = SEASON_EFFECTS[gameState.season]?.challengeModifier?.[challenge.type] || 0;
@@ -18786,6 +18802,10 @@ function dispatchGameSettingsChange(
     }
 
     const abilityName = player.character.specialAbility.name;
+    if (kernelTalentsOf(player.character).second === 0) { // V11.5: a second try, nothing to prepare for a first one
+      addNotification(`${abilityName} works by itself: when a challenge fails, a button lets you try it once more.`, 'info');
+      return;
+    }
 
     // Activate the ability
     setActiveSpecialAbility(abilityName);
@@ -19246,8 +19266,8 @@ function dispatchGameSettingsChange(
       if (!def) return null;
       const situational = calculateAiSuccessChance(challenge, aiState, 'situational');
       const cap = 0.98;
-      if (!Number.isFinite(situational)) return { def, plans: buildAllApproachPlans(def, { stats: getActorStats(aiState), characterName: aiState.character?.name || null, level: aiState.level || 0, situational: 5, reputation: getActorRegionalReputation(aiState, def.region), debuffs: aiState.debuffs || [], wager, cap: 1 }) };
-      return { def, plans: buildAllApproachPlans(def, { stats: getActorStats(aiState), characterName: aiState.character?.name || null, level: aiState.level || 0, situational, eventBonus: regionalEventChallengeBonus(gameState.activeEvents, def.region, LEGACY_TYPE_FOR_TAG[def.type]), reputation: getActorRegionalReputation(aiState, def.region), debuffs: aiState.debuffs || [], wager, cap }) };
+      if (!Number.isFinite(situational)) return { def, plans: buildAllApproachPlans(def, { stats: getActorStats(aiState), talents: kernelTalentsOf(aiState.character), level: aiState.level || 0, situational: 5, reputation: getActorRegionalReputation(aiState, def.region), debuffs: aiState.debuffs || [], wager, cap: 1 }) };
+      return { def, plans: buildAllApproachPlans(def, { stats: getActorStats(aiState), talents: kernelTalentsOf(aiState.character), level: aiState.level || 0, situational, eventBonus: regionalEventChallengeBonus(gameState.activeEvents, def.region, LEGACY_TYPE_FOR_TAG[def.type]), reputation: getActorRegionalReputation(aiState, def.region), debuffs: aiState.debuffs || [], wager, cap }) };
     };
     wp2AiApproachRef.current = (challenge, aiState, wager) => {
       const c = wp2AiCtx(challenge, aiState, wager);
@@ -19435,7 +19455,7 @@ function dispatchGameSettingsChange(
             const { isUnderdog, leader } = getUnderdogBonus('player');
             const hasLuckyStreak = player.masteryUnlocks.includes("Lucky Streak");
             const masteryCount = (player.challengeMastery?.[challenge.name] || 0) + 1;
-            const rewardCore = computeChallengeRewardCore({ wager, rewardMultiplier: approachPlan ? approachPlan.rewardMultiplier : challenge.reward, characterName: player?.character?.name, leaderPenalty: leader === 'player' && getWealthState().ratio > 2, luckyStreak: hasLuckyStreak, consecutiveWins: player.consecutiveWins, masteryCount, payoutFactor: v101PayoutFactor });
+            const rewardCore = computeChallengeRewardCore({ wager, rewardMultiplier: approachPlan ? approachPlan.rewardMultiplier : challenge.reward, talents: kernelTalentsOf(player?.character), leaderPenalty: leader === 'player' && getWealthState().ratio > 2, luckyStreak: hasLuckyStreak, consecutiveWins: player.consecutiveWins, masteryCount, payoutFactor: v101PayoutFactor });
             const reward = rewardCore.reward;
             if (rewardCore.luckyStreakBonus > 0) {
               addNotification(`Lucky Streak! +${Math.round(rewardCore.luckyStreakBonus * 100)}% bonus`, 'success');
@@ -20043,7 +20063,7 @@ function dispatchGameSettingsChange(
     challengeChance: challenge => calculateSuccessChance(challenge),
     approachPlans: (def, wager) => {
       const legacy = toLegacyChallenge(def);
-      return buildAllApproachPlans(def, { stats: getActorStats(player), characterName: player?.character?.name || null, level: player.level || 0, situational: calculateSuccessChance(legacy, 'situational'), eventBonus: regionalEventChallengeBonus(gameState.activeEvents, def.region, legacy.type), reputation: getActorRegionalReputation(player, def.region), debuffs: player.debuffs || [], wager });
+      return buildAllApproachPlans(def, { stats: getActorStats(player), talents: kernelTalentsOf(player?.character), level: player.level || 0, situational: calculateSuccessChance(legacy, 'situational'), eventBonus: regionalEventChallengeBonus(gameState.activeEvents, def.region, legacy.type), reputation: getActorRegionalReputation(player, def.region), debuffs: player.debuffs || [], wager });
     },
     challengeApproach: (challengeId, approachId, wager) => {
       const def = getChallengeDefinition(challengeId);
@@ -22639,7 +22659,7 @@ function dispatchGameSettingsChange(
     const statBonus = safeStatVal * 0.05;
     const difficulty = typeof challenge?.difficulty === 'number' && Number.isFinite(challenge.difficulty) ? challenge.difficulty : 1;
     const difficultyPenalty = difficulty * 0.1;
-    const characterBonus = actorState.character?.name === "Tourist" ? 0.1 : 0;
+    const characterBonus = kernelTalentsOf(actorState.character).chance;
     const level = typeof actorState.level === 'number' && Number.isFinite(actorState.level) ? actorState.level : 1;
     const levelBonus = level * 0.02;
     const weatherEffect = WEATHER_EFFECTS[gameState.weather]?.challengeModifier?.[challengeType] || 0;
@@ -22718,9 +22738,7 @@ function dispatchGameSettingsChange(
     );
 
     let baseCost = isAdjacent ? 200 : (toKey === "TAS" || toRegion === "TAS" ? 800 : 500);
-    if (actorState?.character?.name === "Explorer") {
-      baseCost *= 0.75;
-    }
+    baseCost *= kernelTalentsOf(actorState?.character).fare;
     if (actorState?.masteryUnlocks?.includes("Pathfinder") && isAdjacent) {
       baseCost = 0;
     }
@@ -22769,9 +22787,8 @@ function dispatchGameSettingsChange(
         finalPrice = Math.floor(finalPrice * event.effect.resourcePrice[resource]);
       }
     });
-    if (actor.character.name === "Businessman") {
-      finalPrice = Math.floor(finalPrice * 1.1);
-    }
+    const sale = kernelTalentsOf(actor.character).sale;
+    if (sale !== 1) finalPrice = Math.floor(finalPrice * sale);
     if (actor.masteryUnlocks?.includes("Investment Genius")) {
       finalPrice = Math.floor(finalPrice * 1.15);
     }
@@ -40773,6 +40790,16 @@ function dispatchGameSettingsChange(
                   </div>
                 </div>
               </SettingsSection>
+              {/* V11.5: the contested rules, the same choice as at the setup of a match against the AI. */}
+              <SettingsSection id="gameplay.contested" tab="gameplay" title={V115_CONTESTED_TITLE} chips={['Off by default']} fieldKeys={['contestedRules']}>
+                <div className="flex items-center justify-between gap-3" data-testid="contested-setting" id="settings-field-contestedRules" data-setting-key="contestedRules">
+                  <div>
+                    <div className="font-semibold">{V115_CONTESTED_LABEL}</div>
+                    <div className="text-sm opacity-75">{V115_CONTESTED_DESCRIPTION}</div>
+                  </div>
+                  <SettingSwitch on={gameSettings.contestedRules === true} styles={themeStyles} onPress={() => updateGameSetting('contestedRules', gameSettings.contestedRules !== true, { settingLabel: V115_CONTESTED_LABEL, section: 'Gameplay → Contested Australia', source: 'direct_player_change' })} />
+                </div>
+              </SettingsSection>
               {/* V9.8 (SECTION 20AP): The Long Rivalry — off by default; on adds New / Continue Campaign to the main menu. */}
               <SettingsSection id="gameplay.rivalryCampaign" tab="gameplay" title="🗺️ The Long Rivalry (Campaign)" chips={['Off by default']} fieldKeys={SETTINGS_HUB_SECTION_INDEX.find(s => s.id === 'gameplay.rivalryCampaign')!.fieldKeys}>
                 <div className="flex items-center justify-between gap-3" data-testid="rivalry-campaign-setting">
@@ -40780,14 +40807,7 @@ function dispatchGameSettingsChange(
                     <div className="font-semibold">The Long Rivalry</div>
                     <div className="text-sm opacity-75">An eight-chapter campaign against one rival who remembers every chapter. Adds New Campaign and Continue Campaign to the main menu.</div>
                   </div>
-                  <button
-                    type="button"
-                    id="rivalry-campaign-toggle"
-                    onClick={() => trackedSetGameSettings("direct_player_change", "🗺️ The Long Rivalry", prev => ({ ...prev, rivalryCampaignEnabled: !prev.rivalryCampaignEnabled }))}
-                    className={`px-4 py-2 rounded font-semibold shrink-0 ${gameSettings.rivalryCampaignEnabled ? `${themeStyles.success} text-white` : themeStyles.buttonSecondary}`}
-                  >
-                    {gameSettings.rivalryCampaignEnabled ? 'ON' : 'OFF'}
-                  </button>
+                  <SettingSwitch id="rivalry-campaign-toggle" on={gameSettings.rivalryCampaignEnabled === true} styles={themeStyles} onPress={() => trackedSetGameSettings("direct_player_change", "🗺️ The Long Rivalry", prev => ({ ...prev, rivalryCampaignEnabled: !prev.rivalryCampaignEnabled }))} />
                 </div>
               </SettingsSection>
               <SettingsSection id="ai.settings" tab="aiTeams" title="AI Difficulty" onReset={settingsResetHandlers.ai.fn} resetLabel={settingsResetHandlers.ai.label} fieldKeys={SETTINGS_HUB_SECTION_INDEX.find(s => s.id === 'ai.settings')!.fieldKeys}>
@@ -40807,7 +40827,7 @@ function dispatchGameSettingsChange(
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="font-semibold">AI Special Abilities</div>
-                      <div className="text-sm opacity-75">Enable simplified but stronger AI abilities</div>
+                      <div className="text-sm opacity-75">For team matches and matches started before V11.5. In a new match against one rival both of you always have your character's ability</div>
                     </div>
                     <button
                       onClick={() => trackedSetGameSettings("direct_player_change", "AI Difficulty", prev => ({ ...prev, aiSpecialAbilitiesEnabled: !prev.aiSpecialAbilitiesEnabled }))}
@@ -50684,6 +50704,7 @@ function dispatchGameSettingsChange(
   };
   const renderMenu = () => {
     const isDark = resolveIsDarkSurface(uiState.theme, systemPrefersDark); // V9.9 (SECTION 20AU): Retro is a dark surface
+    const menuStamp = v115RulesVersionForNewMatch(gameSettings, uiState.pendingMode || 'single'), menuCharacters = CHARACTERS.map(one => v115CharacterFor(one, menuStamp)); // V11.5: described as the match that is being set up will play them
 
     return (
       <div className={`min-h-screen ${themeStyles.menuBackground} ${themeStyles.text} flex items-start justify-center p-6 py-10 relative overflow-x-hidden overflow-y-auto`}>
@@ -50732,7 +50753,7 @@ function dispatchGameSettingsChange(
               <span>👤</span> Choose Your Character
             </h3>
             <div className="grid grid-cols-2 gap-3">
-              {CHARACTERS.map((char, index) => (
+              {menuCharacters.map((char, index) => (
                 <button
                   key={index}
                   onClick={() => updateUiState({ selectedCharacter: index })}
@@ -50757,8 +50778,8 @@ function dispatchGameSettingsChange(
               ))}
             </div>
             {/* V10.1 (SECTION 20BE): the cards show only the ability's name; the chosen character's description and perk are one line here. */}
-            {CHARACTERS[uiState.selectedCharacter] && (
-              <p className={`text-xs ${themeStyles.textMuted} mt-3`} data-testid="v101-character-line">{v101CharacterLine(CHARACTERS[uiState.selectedCharacter])}</p>
+            {menuCharacters[uiState.selectedCharacter] && (
+              <p className={`text-xs ${themeStyles.textMuted} mt-3`} data-testid="v101-character-line">{v101CharacterLine(menuCharacters[uiState.selectedCharacter])}</p>
             )}
           </div>
 
@@ -50784,16 +50805,7 @@ function dispatchGameSettingsChange(
             <div className="space-y-2">
               {EXPERIENCE_MODE_OPTIONS.map(opt => {
                 const selected = resolveExperienceMode(gameSettings) === opt.id;
-                return (
-                  <button key={opt.id} type="button" onClick={() => requestExperienceModeChange(opt.id)} aria-pressed={selected} data-testid={`experience-mode-${opt.id}`}
-                    className={`w-full text-left rounded-xl border px-4 py-3 transition-all ${selected ? 'border-emerald-400 ring-2 ring-emerald-400/60 bg-emerald-500/10' : 'border-current/20 hover:border-current/50'}`}>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold">{opt.icon} {opt.label}</span>
-                      {selected && <span className={`${isDark ? 'text-emerald-400' : 'text-emerald-700'} text-sm`}>✓ Selected</span>}
-                    </div>
-                    <div className="text-xs opacity-80 mt-1">{opt.description}</div>
-                  </button>
-                );
+                return <SetupChoice key={opt.id} title={<>{opt.icon} {opt.label}</>} text={opt.description} chosen={selected} isDark={isDark} testId={`experience-mode-${opt.id}`} onChoose={() => requestExperienceModeChange(opt.id)} />;
               })}
             </div>
           </div>
@@ -50970,6 +50982,12 @@ function dispatchGameSettingsChange(
                     : "Choose your opponent's skill level"}
                 </p>
               </div>
+
+              {/* V11.5: Classic or the contested rules, both in sight, for a match against one rival */}
+              {uiState.pendingMode === 'ai' && gameSettings.classicRulesV100 !== true && (
+                <RulesChoice contested={gameSettings.contestedRules === true} isDark={isDark} labelClass={themeStyles.label}
+                  onChoose={next => updateGameSetting('contestedRules', next, { settingLabel: V115_CONTESTED_LABEL, section: 'Gameplay → Contested Australia', source: 'direct_player_change' })} />
+              )}
 
               <div className="space-y-3">
                 {Object.entries(AI_DIFFICULTY_PROFILES).map(([key, profile]) => {
@@ -51819,7 +51837,7 @@ function dispatchGameSettingsChange(
             className={`bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-lg flex items-center ${actionButtonSize} ${actionButtonGap} disabled:opacity-50 animate-pulse`}
           >
             <span>🍀</span>
-            <span title="Tourist Luck: try the failed challenge again with +20% success chance. Costs the wager again, but no action.">{V99_TOURIST_RETRY_LABEL}</span>
+            <span title={`Tourist Luck: try the failed challenge again${v99RetryOffer?.bonus === 0 ? ' at the same odds' : ' with +20% success chance'}. Costs the wager again, but no action.`}>{v99RetryOffer?.bonus === 0 ? V115_RETRY_LABEL : V99_TOURIST_RETRY_LABEL}</span>
           </button>
         )}
 
@@ -55575,7 +55593,7 @@ function dispatchGameSettingsChange(
           const maxWager = Math.max(MINIMUM_WAGER, Math.min(player.money, dynamicMaxWager));
           const wager = Math.max(MINIMUM_WAGER, Math.min(uiState.wagerAmount, maxWager));
           const rep = getActorRegionalReputation(player, def.region);
-          const plans = buildAllApproachPlans(def, { stats: getActorStats(player), characterName: player?.character?.name || null, level: player.level || 0, situational: calculateSuccessChance(legacy, 'situational'), eventBonus: regionalEventChallengeBonus(gameState.activeEvents, def.region, legacy.type), reputation: rep, debuffs: player.debuffs || [], wager });
+          const plans = buildAllApproachPlans(def, { stats: getActorStats(player), talents: kernelTalentsOf(player?.character), level: player.level || 0, situational: calculateSuccessChance(legacy, 'situational'), eventBonus: regionalEventChallengeBonus(gameState.activeEvents, def.region, legacy.type), reputation: rep, debuffs: player.debuffs || [], wager });
           return (
             <ChallengeApproachPicker
               definition={def}
@@ -64177,7 +64195,7 @@ function dispatchGameSettingsChange(
     leave: handleReturnToMenu,
     find: v110Find.on ? v110Find.open : null,
     menu: () => atlasMenuEntries({
-      over: gameState.gameMode === 'end', settings: gameSettings, open: patch => updateUiState(patch), find: v110Find.on ? v110Find.open : null,
+      over: gameState.gameMode === 'end', contested, settings: gameSettings, open: patch => updateUiState(patch), find: v110Find.on ? v110Find.open : null,
       oldPage: () => updateGameSetting('atlasPlayScreen', false, { settingLabel: 'Atlas play screen', section: 'Interface → Atlas play screen', source: 'direct_player_change' }),
       results: () => setAtlasEndView({ round: v95MatchEpochRef.current, map: false }), leave: v99OpenLeaveMatch, toMenu: handleReturnToMenu
     })

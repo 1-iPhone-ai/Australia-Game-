@@ -1,8 +1,10 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { kernelCopy, type KernelSeat, type KernelState } from '../kernel/state';
 import { kernelGoalValue, type KernelMove } from '../kernel/play';
+import { kernelLandPay } from '../kernel/night';
 import { kernelExpect, kernelExpectNight, type KernelSpread } from '../kernel/expect';
 import { MIND_STEADY, mindForage, type MindStyle } from './forage';
+import { MIND_SOLITARY } from './contend';
 import { mindTour } from './tour';
 // </imports>
 // What a match is heading for. The rest of the match is played on averages (expect.ts) by sensible players, and the
@@ -26,32 +28,54 @@ export interface MindLater { readonly gains: ReadonlyArray<readonly [number, num
  */
 const MIND_WAYS = [1, 0.85, 0.7, 0.55];
 
+/**
+ * What a side has on the goal of the match `evenings` from now. A region held by influence is counted by how firmly it is held:
+ * a lead that is just enough may be gone by then, and one that is just short may do.
+ */
+function mindValue(s: KernelState, seat: KernelSeat, evenings: number): number {
+  const c = s.rules.contest;
+  if (s.rules.goal !== 'regions' || !c || c.lead <= 0) return kernelGoalValue(s, seat, s.rules.goal);
+  const mine = s.sides[seat].influence, theirs = s.sides[seat === 0 ? 1 : 0].influence, width = MIND_SOLITARY.haze + MIND_SOLITARY.drift * Math.sqrt(evenings);
+  let held = 0;
+  for (let r = 0; r < s.rules.tables.regions.length; r++) held += 1 / (1 + Math.exp((c.lead - 0.5 - mine[r] + theirs[r]) / width));
+  return held;
+}
+
 function mindDay(s: KernelState, seat: KernelSeat, next: () => KernelMove | null, spread: KernelSpread): void {
   for (let n = 0; n < 60; n++) { const move = next(); if (move === null) return; kernelExpect(s, seat, move, spread); }
+}
+/** The steady player of a forecast. On a contested map it counts what the land pays, but does not try to read the other side's mind: that would cost six times as long. */
+export const mindSteadily = (s: KernelState, seat: KernelSeat, style?: MindStyle): KernelMove | null => mindForage(s, seat, style, undefined, MIND_SOLITARY);
+
+/** What regions and businesses bring in the very last night still counts, so a forecast that reaches the last evening takes it along. */
+function mindLastNight(s: KernelState): void {
+  if (s.rules.contest && s.day + 1 >= s.rules.totalDays) kernelLandPay(s).forEach((pay, seat) => { s.sides[seat].cash += pay; });
 }
 
 /** Finishes today on averages: the player as the adviser says, the other side in the style of `foe`. `s` is used up (pass a copy). */
 export function mindToday(s: KernelState, style: MindStyle = MIND_STEADY, foe: MindStyle = MIND_STEADY): MindToday {
   const goal = s.rules.goal, now = [kernelGoalValue(s, 0, goal), kernelGoalValue(s, 1, goal)], spread: KernelSpread = { v: [0, 0], strict: true };
-  if (s.turn === 0) { mindDay(s, 0, () => mindTour(s, 0, style), spread); s.turn = 1; }
+  if (s.turn === 0) { mindDay(s, 0, () => (s.rules.contest ? mindSteadily(s, 0, style) : mindTour(s, 0, style)), spread); s.turn = 1; }
   const evening = kernelCopy(s);
-  if (s.rules.duel) mindDay(s, 1, () => mindForage(s, 1, foe), spread);
-  return { gain: [kernelGoalValue(s, 0, goal) - now[0], kernelGoalValue(s, 1, goal) - now[1]], dice: spread.v, evening };
+  if (s.rules.duel) mindDay(s, 1, () => mindSteadily(s, 1, foe), spread);
+  mindLastNight(s);
+  return { gain: [mindValue(s, 0, 1) - now[0], mindValue(s, 1, 1) - now[1]], dice: spread.v, evening };
 }
 
 /** Plays from the evening of today to the end of the match, in every way to travel, and averages what each side adds. */
 export function mindLater(evening: KernelState, style: MindStyle = MIND_STEADY, foe: MindStyle = MIND_STEADY): MindLater {
-  const goal = evening.rules.goal, seats: readonly KernelSeat[] = evening.rules.duel ? [0, 1] : [0], part = 1 / MIND_WAYS.length;
+  const seats: readonly KernelSeat[] = evening.rules.duel ? [0, 1] : [0], part = 1 / MIND_WAYS.length;
   const gains: Array<[number, number]> = [[0, 0]], dice: Array<[number, number]> = [[0, 0]];
   for (const way of MIND_WAYS) {
     const c = kernelCopy(evening), styles = [{ ...style, leave: style.leave * way }, { ...foe, leave: foe.leave * way }], spread: KernelSpread = { v: [0, 0] };
-    if (seats.length > 1) mindDay(c, 1, () => mindForage(c, 1, styles[1]), { v: [0, 0] });
-    const from = [kernelGoalValue(c, 0, goal), kernelGoalValue(c, 1, goal)];
+    if (seats.length > 1) mindDay(c, 1, () => mindSteadily(c, 1, styles[1]), { v: [0, 0] });
+    const from = [mindValue(c, 0, 1), mindValue(c, 1, 1)];
     for (let day = 1; c.day + 1 < c.rules.totalDays; day++) {
       kernelExpectNight(c);
-      for (const seat of seats) mindDay(c, seat, () => mindForage(c, seat, styles[seat]), spread);
+      for (const seat of seats) mindDay(c, seat, () => mindSteadily(c, seat, styles[seat]), spread);
+      mindLastNight(c);
       if (gains.length === day) { gains.push([0, 0]); dice.push([0, 0]); }
-      for (const seat of seats) { gains[day][seat] += part * (kernelGoalValue(c, seat, goal) - from[seat]); dice[day][seat] += part * spread.v[seat]; }
+      for (const seat of seats) { gains[day][seat] += part * (mindValue(c, seat, day + 1) - from[seat]); dice[day][seat] += part * spread.v[seat]; }
     }
   }
   return { gains, dice };

@@ -1,4 +1,5 @@
 // The forecast: worked out without dice, honest on matches it has never seen, and not worried by a move that went well.
+// What it knows about the player comes from the judge: how good the moves were, whatever the dice made of them.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generator, lab, mean, PEOPLE } from '../../tools/lab/match.mjs';
@@ -6,17 +7,17 @@ import { generator, lab, mean, PEOPLE } from '../../tools/lab/match.mjs';
 const { g, rules, player, play } = await lab();
 const LEVELS = ['easy', 'medium', 'hard', 'expert'], PLAYERS = ['adviser', 'fast', 'step', 'casual'], GOALS = ['money', 'netWorth', 'challenges'];
 
-/** One match against V11.0's rival, with the forecast the game would show: on every morning, and before and after every move of the player if wanted. */
-function watched({ seed, goal, level, name, moves = false }, look) {
+/** One match, with the forecast the game would show: on every morning, and before and after every move of the player if wanted. Under the contested rules against the rival's own brain, otherwise against V11.0's. */
+function watched({ seed, goal, level, name, set = 'classic', moves = false }, look) {
   const rnd = generator(seed), pick = () => PEOPLE[Math.floor(rnd() * 4)], who = [pick(), pick()], habits = new g.MindHabits(), mine = player(name, { seed }), say = s => g.mindForecast(s, level, habits);
   let begun = false;
   const dawn = s => { if (!s.over) look({ when: 'morning', s, said: say(s), habits, level }); };
-  const luck = (s, move, out) => (move.t !== 'challenge' || !out.ok ? 0 : goal === 'challenges' ? ((out.won ? 1 : 0) - out.chance) * s.rules.tables.sites[move.site].points : out.cash - out.expected);
   let before = null;
-  const end = play({ seed, who, rules: rules({ goal, mercy: true }), players: [s => { if (!begun) { begun = true; habits.start(s); dawn(s); } return mine(s, 0); }, player(`old:${level}`, { seed })], watch: {
+  const end = play({ seed, who, rules: rules({ set, goal, mercy: set !== 'australia' }), players: [s => { if (!begun) { begun = true; habits.start(s); dawn(s); } return mine(s, 0); }, player(`${set === 'australia' ? 'rival' : 'old'}:${level}`, { seed })], watch: {
     before: (s, seat) => { if (moves && seat === 0) before = say(s); return null; },
-    move: (s, seat, move, out) => { if (moves && seat === 0 && out.ok) look({ when: 'move', s, move, out, before, said: say(s) }); if (out.ok) habits.read({ state: s, outcome: out }, luck(s, move, out)); },
-    night: s => { habits.read({ state: s, night: {} }, 0); dawn(s); }
+    move: (s, seat, move, out) => { if (moves && seat === 0 && out.ok) look({ when: 'move', s, move, out, before, said: say(s) }); if (out.ok) habits.read({ entry: ['m'], state: s, outcome: out }); },
+    end: (s, seat) => habits.read({ entry: ['e', seat], state: s }),
+    night: s => { habits.read({ entry: ['n'], state: s, night: {} }); dawn(s); }
   } });
   return end;
 }

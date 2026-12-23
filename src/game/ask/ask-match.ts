@@ -19,6 +19,7 @@ import {
 } from './ask-parts';
 import { askSayLoan } from './ask-moves';
 import { askTalentsOf } from './ask-rules';
+import { askHeld, askLandDraws } from './ask-contest';
 import { askSayGap, askSayOvernight, askSayPeak, askSaySoFar, askSayWhen } from './ask-days';
 // </imports>
 // ============================================================================
@@ -155,7 +156,7 @@ export function askSayMoney(c: AskTable, r: AskRequest): AskSaid {
   if (r.about === 'night') return askSayNight(c);
   const { s, scene, alone, foe } = c, rows = askMoney(scene.past, s, 0).filter(([, n]) => Math.round(n) !== 0), start = askFirstCash(scene.past, s, 0), all = s.sides[0].cash - start, worst = [...rows].sort((a, b) => a[1] - b[1])[0];
   if (rows.length === 0) return { title: 'You have not earned or spent anything yet.', blocks: [askText(`You started with ${atlasCash(start)}.`)], next: ['What should I do now?', 'How do I win?', 'Which plan is best?'] };
-  const where: Readonly<Record<string, string>> = { 'Sites lost': 'stakes on sites that did not work out', Goods: 'buying goods', Trips: 'fares', Regions: 'stakes on regions', 'Extra actions': 'extra actions', Loans: 'paying back loans', Overnight: 'interest and other costs overnight' };
+  const where: Readonly<Record<string, string>> = { 'Sites lost': 'stakes on sites that did not work out', Goods: 'buying goods', Trips: 'fares', Regions: 'stakes on regions', 'Backing and businesses': 'backing regions and buying businesses', 'Extra actions': 'extra actions', Loans: 'paying back loans', Overnight: 'interest and other costs overnight' };
   return {
     title: worst && worst[1] < 0 && where[worst[0]] ? `Most of what you spent went on ${where[worst[0]]}: ${atlasCash(-worst[1])}.` : `Nothing was lost so far: ${atlasPlus(all)} since the start.`,
     blocks: [{ kind: 'bars', rows: rows.map(([label, value]) => ({ label, value, text: atlasPlus(value) })) }, askText(`Together ${atlasPlus(all)} since the first morning: from ${atlasCash(start)} to ${atlasCash(Math.floor(s.sides[0].cash))} in cash. A won site counts what it paid, a lost one its stake.`)],
@@ -167,9 +168,9 @@ export function askSayMoney(c: AskTable, r: AskRequest): AskSaid {
 function askSayNight(c: AskTable): AskSaid {
   const { s, scene } = c, night = scene.past.nights[scene.past.nights.length - 1], next = ['Where did my money go?', s.sides[0].loans.length > 0 ? 'Should I pay off my loan?' : 'What should I do now?', 'What did my last day bring?'];
   if (!night) return { title: 'No night has passed yet.', blocks: [askText('At night the market moves, loans charge interest, and a new day brings your actions back.')], next: ['What should I do now?', 'How do loans work?', 'How do I win?'] };
-  const side = night.sides[0], day = night.day - 1, moved = scene.past.moves.filter(m => m.day === day), own = askMoneyOf(moved, 0), since = scene.past.moves.filter(m => m.day === night.day && m.out.seat === 0), today = askMoneyOf(since, 0), spent = atlasSum(moved.filter(m => m.out.seat === 0).map(m => m.out.cash));
+  const side = night.sides[0], land = night.land?.[0] ?? 0, day = night.day - 1, moved = scene.past.moves.filter(m => m.day === day), own = askMoneyOf(moved, 0), since = scene.past.moves.filter(m => m.day === night.day && m.out.seat === 0), today = askMoneyOf(since, 0), spent = atlasSum(moved.filter(m => m.out.seat === 0).map(m => m.out.cash));
   const rows = [
-    side.interest > 0 ? askRow('Loan interest', atlasPlus(-side.interest)) : null, side.income > 0 ? askRow('Income', atlasPlus(side.income)) : null, side.forced > 0 ? askRow('Goods sold in need', `${atlasPlus(side.forced)}, a quarter below their price`) : null,
+    side.interest > 0 ? askRow('Loan interest', atlasPlus(-side.interest)) : null, land > 0 ? askRow('Regions and businesses', atlasPlus(land)) : null, side.income - land > 0 ? askRow('Income', atlasPlus(side.income - land)) : null, side.forced > 0 ? askRow('Goods sold in need', `${atlasPlus(side.forced)}, a quarter below their price`) : null,
     side.borrowed > 0 ? askRow('Added to your loans', `${atlasCash(side.borrowed)} of interest your cash could not cover`) : null, own !== '' ? askRow(`Day ${day} before that`, `${atlasPlus(spent)} (${own})`) : null,
     today !== '' ? askRow('Today so far', `${atlasPlus(atlasSum(since.map(m => m.out.cash)))} (${today})`) : null
   ];
@@ -240,7 +241,7 @@ export function askSayRival(c: AskTable, r: AskRequest): AskSaid {
     const lands = s.rules.goal === 'regions', button = c.best && scene.wait === '' ? [askButton(c, c.best)] : [];
     return {
       title: shared ? `Keep away from where ${foe} is heading.` : lands ? `Only to take a region back from ${foe}.` : `Neither: ${foe} is not in your way.`,
-      blocks: [askText(shared ? 'A site it wins is closed to you, too, until the season turns. Go where it is not.' : lands ? 'A region is held by the larger stake, and you have to be there to stake. Otherwise go where your own sites pay best.' : `You can both be in the same region, and both win the same sites. Go where your own sites pay best and leave ${foe} alone.`), ...(button.length > 0 ? [askText(`That is what I recommend now: ${button[0].title}.`), askDo(button)] : [])],
+      blocks: [askText(shared ? 'A site it wins is closed to you, too, until the season turns. Go where it is not.' : lands ? 'A region is held by the larger stake, and you have to be there to stake. Otherwise go where your own sites pay best.' : `You can both be in the same region, and both win the same sites. Go where your own sites pay best and leave ${foe} alone.`), ...(button.length > 0 ? [askText(`${shared ? 'My advice now' : 'That is what I recommend now'}: ${button[0].title}.`), askDo(button)] : [])],
       offers: button, next: [next[0], `Is ${foe} a threat?`, 'Where should I go?']
     };
   }
@@ -295,6 +296,8 @@ function askSayHarm(c: AskTable): AskSaid {
 
 /** What a region is called good for when it stands out by more or by less of something, in the order of mindTripFacts. */
 const ASK_TRIP_WORDS: readonly (readonly [more: string, less: string])[] = [['a dear trip', 'a cheap trip'], ['many open sites', 'few open sites'], ['places it knows already', 'places it has not seen yet'], ['goods that sell well', 'goods that sell for little'], ['a site that pays well', 'no site that pays well'], ['a region it can take', 'no region it can take']];
+/** Whether more of each of them draws somebody there (1), keeps them away (−1) or does not matter (0): for a contested map, where no weights were measured. */
+const ASK_TRIP_SIGNS: readonly number[] = [-1, 1, 0, 1, 1, 0], askSpread = (list: readonly number[]): number => { const mean = atlasSum(list) / Math.max(1, list.length); return Math.sqrt(atlasSum(list.map(x => (x - mean) ** 2)) / Math.max(1, list.length)); };
 /** Why it goes where it goes, as far as everybody can see it. */
 function askSayReasons(c: AskTable, r: AskRequest): AskSaid {
   const { s, scene, foe } = c, t = s.rules.tables, side = s.sides[1], region = r.region ?? scene.heading[0]?.region ?? side.region, name = atlasRegionName(s, region), likely = scene.heading.find(h => h.region === region), next = [`What will ${foe} do next?`, `Should I follow ${foe} or keep away?`, 'What should I do now?'];
@@ -306,17 +309,17 @@ function askSayReasons(c: AskTable, r: AskRequest): AskSaid {
       blocks: [askFacts([came ? askRow('The trip', came.out.cash < 0 ? atlasCash(-came.out.cash) : 'free') : null, askRow('Won there since', won.length === 0 ? 'nothing yet' : `${atlasList(won.map(x => t.sites[x.site].name))}, ${atlasPlus(atlasSum(won.map(x => x.cash)))}`), askRow('Still open for it', open.length === 0 ? 'nothing' : atlasMany(open.length, 'site'))]), askText(hidden)], next
     };
   }
-  const facts = mindTripFacts(s, 1), own = facts.find(x => x.region === region), weights = MIND_TRIP[scene.level ?? 'medium'];
+  const facts = mindTripFacts(s, 1), own = facts.find(x => x.region === region), weights = s.rules.contest ? ASK_TRIP_SIGNS.map((sign, i) => sign / Math.max(0.01, askSpread(facts.map(x => x.values[i])))) : MIND_TRIP[scene.level ?? 'medium'], least = s.rules.contest ? 0.6 : 0.15;
   if (!own) return { title: `${foe} cannot pay the trip to ${name} now.`, blocks: [askFacts([askRow('The trip', atlasCash(kernelFare(s, 1, region))), askRow(`${foe} has`, atlasCash(Math.floor(side.cash)))]), askText(hidden)], next };
   const [fare, sites, been, price, best] = own.values, mean = (i: number): number => atlasSum(facts.map(x => x.values[i])) / facts.length, counts = own.values.map((x, i) => ({ i, more: x > mean(i), n: weights[i] * (x - mean(i)) })).sort((a, b) => b.n - a.n);
-  const good = counts.filter(x => x.n > 0.15).slice(0, 2), bad = counts.filter(x => x.n < -0.15).slice(-2).reverse(), say = (list: typeof counts): string => atlasList(list.map(x => ASK_TRIP_WORDS[x.i][x.more ? 0 : 1]));
+  const good = counts.filter(x => x.n > least).slice(0, 2), bad = counts.filter(x => x.n < -least).slice(-2).reverse(), words = (list: typeof counts): string[] => list.map(x => ASK_TRIP_WORDS[x.i][x.more ? 0 : 1]), draws = [...askLandDraws(c, region), ...words(good)].slice(0, 2), against = atlasList(words(bad));
   return {
-    title: likely ? `${name}: ${good.length > 0 ? say(good) : 'it is about as good as the others'}.` : `${foe} is not likely to go to ${name} next${bad.length > 0 ? `: ${say(bad)}` : ''}.`,
+    title: likely ? `${name}: ${draws.length > 0 ? atlasList(draws) : 'it is about as good as the others'}.` : `${foe} is not likely to go to ${name} next${against !== '' ? `: ${against}` : ''}.`,
     blocks: [
       askFacts([
         likely ? askRow('Next stop', `${atlasPercent(likely.chance)} likely`) : null, askRow('The trip', fare > 0 ? `${atlasCash(fare * 100)} for it` : 'free for it'), askRow('Open for it', sites === 0 ? 'nothing' : `${atlasMany(sites, 'site')}${best > 0 ? `, the best worth about ${atlasPlus(best * 100)}` : ''}`),
-        askRow('Been there', been ? 'yes' : 'not yet'), askRow('It finds', `goods for about ${atlasCash(price * 100)}`)
-      ]), askText(`${likely && bad.length > 0 ? `Against it: ${say(bad)}. ` : ''}${hidden}`)
+        s.rules.contest ? askRow('Held by', askHeld(c, region)) : askRow('Been there', been ? 'yes' : 'not yet'), askRow('It finds', `goods for about ${atlasCash(price * 100)}`)
+      ]), askText(`${likely && against !== '' ? `Against it: ${against}. ` : ''}${hidden}`)
     ], next
   };
 }

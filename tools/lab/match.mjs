@@ -36,34 +36,51 @@ export async function inParts(url, jobs, work, total) {
   total(parts);
 }
 
+/** The position as it would be without the other side: its wins (`theirs`, sites) reopened, its influence, stakes and businesses gone. */
+export function without(g, s, seat, theirs) {
+  const c = g.kernelCopy(s), other = 1 - seat, n = c.rules.tables.regions.length;
+  if (c.rules.contest?.shared) for (const site of theirs) c.sides[seat].closed[site] = 0;
+  for (let r = 0; r < n; r++) { c.sides[other].influence[r] = 0; c.stakes[other * n + r] = 0; if (c.owners[r] === other) { c.owners[r] = -1; c.levels[r] = 0; } }
+  return c;
+}
+/** What a move is about, without the amount. */
+export const about = m => (m ? `${m.t}:${m.site ?? m.to ?? m.region ?? m.recipe ?? m.option ?? ''}` : 'end');
+/** Moves that are no use of an action: selling, buying one more action, and the answer to a decision. */
+export const aside = m => m.t === 'sell' || m.t === 'extra' || m.t === 'decide';
+
 export async function lab(options) {
   const g = await game(options);
-  const sets = { classic: null, races: g.CONTEST_RACES, sites: g.CONTEST_SITES, australia: g.CONTEST_AUSTRALIA };
-  /** Rules for a match: a rule set by name, a goal, and any other change. The mercy rule is off unless asked for, because a match cut short measures nothing. */
-  const rules = ({ set = 'classic', goal = 'money', contest = {}, ...change } = {}) => g.kernelRules({ mercy: false, goal, ties: [...new Set([goal, 'money', 'netWorth', 'regions', 'challenges'])], contest: sets[set] ? { ...sets[set], ...contest } : null, ...(sets[set] ? { forecast: 3 } : {}), ...change });
+  // classic = one-player matches of V11.3 and V11.4; balanced = those started since V11.5; the others are the three candidates for contested rules.
+  const sets = { classic: null, balanced: null, races: g.CONTEST_RACES, sites: g.CONTEST_SITES, australia: g.CONTEST_AUSTRALIA }, people = new WeakMap();
+  /** Rules for a match: a rule set by name, a goal, and any other change. The mercy rule is off unless asked for, because a match cut short measures nothing. The characters are the ones a new match under these rules has. */
+  const rules = ({ set = 'classic', goal = 'money', contest = {}, ...change } = {}) => {
+    const contested = sets[set] !== null, version = contested ? g.CONTESTED_RULES_VERSION : set === 'balanced' ? g.V115_RULES_VERSION : g.V113_RULES_VERSION;
+    const made = g.kernelRules({ version, mercy: false, goal, ties: [...new Set([goal, 'money', 'netWorth', 'regions', 'challenges'])], contest: contested ? { ...sets[set], ...contest } : null, forecast: set === 'classic' ? 0 : g.KERNEL_DAYS_AHEAD, ...change });
+    if (set !== 'classic') people.set(made, Object.fromEntries(PEOPLE.map(name => [name, g.kernelNewTalents(name, contested)])));
+    return made;
+  };
 
   const player = (name, how) => chooser(g, name, how);
 
   const refused = new Map();
-  /** One match. `players[seat](state, seat)` names the next move or null to end the turn. A failed site is tried again when the second chance is there; a player with `plain` set leaves it. */
-  const play = ({ seed, who, players, rules: r, talents, watch }) => {
+  /** One match. `players[seat](state, seat)` names the next move or null to end the turn. A failed site is tried again when the second chance is there and pays; a player with `plain` set leaves it in matches of V11.4 and before. `talents` = other characters than the rules' own. */
+  const play = ({ seed, who, players, rules: r, talents = people.get(r), watch }) => {
     const s = g.kernelNewMatch(who[0], who[1], r, undefined, talents), dice = new g.KernelFutureDice(seed), roll = dice.roll;
     dice.at(0, 2, 0); g.kernelOpen(s, roll);
     while (!s.over) {
       for (const seat of [0, 1]) {
         for (let n = 0; n < 60 && !s.over; n++) {
           dice.at(s.day, seat, n);
-          const side = s.sides[seat]; let move = side.retry && !players[seat].plain ? { t: 'challenge', site: side.retry.site, stake: Math.min(side.retry.stake, Math.floor(side.cash)), retry: true } : null;
-          if (!move || g.kernelRefusal(s, seat, move)) move = players[seat](s, seat);
+          const move = (players[seat].plain && r.version < g.V115_RULES_VERSION ? null : g.mindAgain(s, seat)) ?? players[seat](s, seat);
           if (!move) break;
           const before = watch?.before?.(s, seat, move), out = g.kernelPlay(s, seat, move, roll);
           watch?.move?.(s, seat, move, out, before);
           if (!out.ok) { const why = `${move.t}: ${out.why}`; refused.set(why, (refused.get(why) ?? 0) + 1); break; }
         }
-        g.kernelEndTurn(s, seat);
+        g.kernelEndTurn(s, seat); watch?.end?.(s, seat);
       }
-      dice.at(s.day, 2, 0); g.kernelNight(s, roll);
-      watch?.night?.(s);
+      dice.at(s.day, 2, 0); const night = g.kernelNight(s, roll);
+      watch?.night?.(s, night);
     }
     return s;
   };
@@ -71,17 +88,26 @@ export async function lab(options) {
 }
 
 /**
- * Ways to play by name. adviser = the Atlas's own advice, fast, tour, step (sees one move), casual (picks among sensible moves at
- * random), old:<difficulty> (the rival of V11.0). Each returns `(state, seat) => the next move, or null to end the turn`.
+ * Ways to play by name. adviser (or adviser:<difficulty of the rival>) = the Atlas's own advice, fast, tour, step (sees one move), casual (picks among sensible moves at
+ * random), rival:<difficulty> (the rival under contested rules), old:<difficulty> (the rival of V11.0), and fast players with a habit of
+ * their own (HABITS). Each returns `(state, seat) => the next move, or null to end the turn`.
  * In a match for regions, step and casual take the region where they stand when it costs less than 30% of their cash (casual: half the time).
  */
+const HABITS = {
+  hazy: { blur: 0.5 }, foggy: { blur: 1.2 }, // misjudges what a move is worth, by about half of it and by more than all of it
+  careful: { nerve: 0.4, low: 0.04, high: 0.2, extra: 0 }, bold: { nerve: 1.6, low: 0.3, high: 1 }, // stakes little, stakes much
+  settled: { leave: 0.35 }, thrifty: { extra: 0, land: 0 } // stays where it is as long as anything pays, puts no money into the map or into extra actions
+};
 export function chooser(g, name, { style = {}, reach = {}, seed = 1 } = {}) {
   const how = { ...g.MIND_STEADY, ...style }, far = { ...g.MIND_REACH, ...reach }, [kind, level] = name.split(':');
-  if (kind === 'adviser') return (s, seat) => { if (seat !== 0) throw new Error('The adviser speaks to the player: use "tour" for the other seat.'); return g.atlasBest(s, g.atlasStakes(s, null).bet); };
+  const fresh = kind === 'adviser' ? new g.MindHabits() : null;
+  if (kind === 'adviser') return (s, seat) => { if (seat !== 0) throw new Error('The adviser speaks to the player: use "tour" for the other seat.'); if (!g.atlasAsked(s)) return g.atlasBest(s, g.atlasStakes(s, null).bet); const foresee = state => g.mindForecast(state, level ?? 'expert', fresh); return g.atlasAdvice({ s, stake: null, ahead: foresee(s), foresee }); };
   if (kind === 'fast') return (s, seat) => g.mindForage(s, seat, how, undefined, far);
+  if (HABITS[kind]) { const habit = { ...how, ...HABITS[kind] }, noise = generator(seed); return (s, seat) => claim(g, s, seat) ?? g.mindForage(s, seat, habit, habit.blur ? noise : undefined, g.MIND_SOLITARY); }
   if (kind === 'tour') return (s, seat) => g.mindTour(s, seat, how, far);
   if (kind === 'step') return (s, seat) => claim(g, s, seat) ?? g.mindOneStep(s, seat, how);
   if (kind === 'casual') return casual(g, generator(seed));
+  if (kind === 'rival') { const noise = generator(seed); return (s, seat) => g.mindRival(s, seat, level ?? 'expert', noise); }
   if (kind === 'old') return oldRival(g, level ?? 'expert', seed);
   throw new Error(`Who plays like "${name}"?`);
 }
@@ -98,6 +124,8 @@ function casual(g, rnd) {
   return (s, seat) => {
     const side = s.sides[seat], t = s.rules.tables;
     for (let good = 0; good < side.goods.length; good++) if (side.goods[good] >= 1) return { t: 'sell', good, units: Math.floor(side.goods[good]) };
+    const answers = side.answer === undefined && g.kernelAsked(s) ? g.kernelDecision(s.asked).options.map((_, option) => ({ t: 'decide', option })).filter(m => g.kernelRefusal(s, seat, m) === null && g.kernelMoveCost(s, seat, m) < side.cash * 0.4) : [];
+    if (answers.length > 0) return answers[Math.floor(rnd() * answers.length)];
     if (g.kernelActionsLeft(s, seat) < 1) return null;
     const mine = s.rules.goal === 'regions' && rnd() < 0.5 ? claim(g, s, seat) : null; if (mine) return mine;
     const open = t.sitesIn[side.region].filter(k => !side.closed[k]), stake = Math.max(50, Math.floor(Math.min(side.cash, 500, side.cash * (0.1 + 0.4 * rnd())) / 10) * 10);
@@ -112,7 +140,7 @@ function casual(g, rnd) {
 export function oldRival(g, difficulty, seed = 1, seen = null) {
   const t = g.kernelTables(false), base = g.createDefaultGameSettings(), fresh = JSON.parse(JSON.stringify(g.initialGameState)), rng = g.createSeededRng(seed * 31 + 7), tried = new WeakMap();
   const actor = (side, id) => {
-    const character = g.CHARACTERS.find(c => c.name === side.who.name), kind = id === 'player' ? 'human' : 'ai';
+    const character = { ...g.CHARACTERS.find(c => c.name === side.who.name), talents: side.who.talents }, kind = id === 'player' ? 'human' : 'ai';
     return {
       ...g.createActorSnapshot({ id, name: id, teamId: id === 'player' ? 'team_player' : 'team_opponent', kind, role: 'leader', character, currentRegion: t.regions[side.region] }),
       character, money: side.cash, inventory: side.goods.flatMap((n, i) => Array(n).fill(t.goods[i])), completedThisSeason: t.sites.filter((_, k) => side.closed[k]).map(x => x.name),
@@ -130,7 +158,7 @@ export function oldRival(g, difficulty, seed = 1, seen = null) {
     const today = tried.get(me)?.day === s.day ? tried.get(me).set : new Set(); tried.set(me, { day: s.day, set: today });
     const player = actor(s.sides[1 - seat], 'player'), ai = actor(me, 'ai'), n = t.regions.length, mine = seat * n, theirs = (1 - seat) * n, settings = { ...base, winCondition: s.rules.goal, totalDays: s.rules.totalDays };
     const gameState = { // without a match seed it would play as in V9.8; without the rulebook's stamp its odds would leave out weather and season
-      ...fresh, gameMode: 'game', selectedMode: 'ai', turnOrder: ['player', 'ai'], aiDifficulty: difficulty, rulesVersion: g.V113_RULES_VERSION, matchSeed: seed, day: s.day, turnCounter: s.day * 2, currentTurn: 'ai',
+      ...fresh, gameMode: 'game', selectedMode: 'ai', turnOrder: ['player', 'ai'], aiDifficulty: difficulty, rulesVersion: s.rules.version, matchSeed: seed, matchTerms: { talents: { player: s.sides[1 - seat].who.talents, ai: me.who.talents }, forecast: s.rules.forecast }, matchBoard: g.kernelBoardOf(s) ?? undefined, day: s.day, turnCounter: s.day * 2, currentTurn: 'ai',
       regionDeposits: Object.fromEntries(t.regions.map((code, r) => [code, { ...(s.stakes[theirs + r] ? { player: s.stakes[theirs + r] } : {}), ...(s.stakes[mine + r] ? { ai: s.stakes[mine + r] } : {}) }])),
       weather: t.weathers[Math.min(3, s.weather)], season: t.seasons[s.season], resourcePrices: Object.fromEntries(s.prices.map((p, i) => [t.goods[i], p])),
       supplyDemand: Object.fromEntries(s.sold.map((x, i) => [t.goods[i], x]).filter(([, x]) => x)), activeEvents: s.events.map(e => ({ ...e.source, remainingDays: e.left }))
@@ -145,11 +173,12 @@ export function oldRival(g, difficulty, seed = 1, seen = null) {
       const d = pick.data ?? {}, move = pick.type === 'challenge' ? { t: 'challenge', site: t.siteOf[d.challenge.name], stake: Math.floor(d.wager) } : pick.type === 'travel' ? { t: 'travel', to: t.regionOf[d.region] }
         : pick.type === 'sell' ? { t: 'sell', good: t.goodOf[d.resource], units: 1 } : pick.type === 'craft' ? { t: 'craft', recipe: t.recipeOf[d.recipeId] } : pick.type === 'region_deposit' ? { t: 'stake', region: t.regionOf[d.region], amount: Math.floor(d.amount) } : null;
       if (move && move.t === 'stake') move.amount = Math.max(move.amount, Math.min(Math.floor(me.cash), g.kernelStakeToTake(s, seat, move.region))); // the live game asks for the stake that takes the region
+      if (move?.t === 'challenge' && s.rules.version >= g.V115_RULES_VERSION && me.abilityLeft >= 1 && t.sites[move.site].difficulty <= me.who.talents.sure) move.ability = true; // since V11.5 a rival has its character's ability
       if (move && g.kernelRefusal(s, seat, move) === null) return move;
       today.add(key(pick));
     }
     return null;
   };
-  next.plain = true; // the live rival uses no special ability unless the setting for it is switched on, so it has no second try
+  next.plain = true; // until V11.4 the live rival used no special ability unless the setting for it was switched on, so it had no second try
   return next;
 }

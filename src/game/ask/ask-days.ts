@@ -102,7 +102,7 @@ export function askSayPeak(c: AskTable): AskSaid {
 // ---- What the night changed ------------------------------------------------------------------------------------------
 
 /** "Gold 50% more, active sites +10 points, trips there 40% more". */
-function askEventDoes(s: KernelState, e: KernelEvent): string {
+export function askEventDoes(s: KernelState, e: KernelEvent): string {
   const t = s.rules.tables, odds = askOddsOf(t, e.chance, t.sitesIn[e.region]), goods = e.price.flatMap((factor, g) => (factor && factor !== 1 ? [`${t.goods[g]} ${askFareOf(factor)}`] : []));
   return [...goods, ...(odds === 'no change' ? [] : [odds]), ...(e.fare === 1 ? [] : [`trips there ${askFareOf(e.fare)}`])].join(', ');
 }

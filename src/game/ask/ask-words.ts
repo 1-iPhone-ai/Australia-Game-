@@ -101,6 +101,8 @@ const ASK_SITE_SHORT: Readonly<Record<string, string>> = { devil: 'devils' };
 export interface AskNames {
   readonly regions: readonly (readonly [readonly string[], number])[];
   readonly goods: readonly (readonly [readonly string[], number])[];
+  /** The business of each region (contested matches), by the region it stands in. */
+  readonly businesses: readonly (readonly [readonly string[], number])[];
   /** Per site: every word of its name, and those that tell it from others. */
   readonly sites: readonly { readonly site: number; readonly region: number; readonly words: readonly string[]; readonly telling: readonly string[] }[];
   readonly rival: readonly string[];
@@ -124,8 +126,9 @@ export function askNames(t: KernelTables, rival: string, here = -1, own = ''): A
   const full = t.goods.map(name => askPlainWords(name)), alone = full.map((words, i) => words.filter(word => words.length > 1 && !ASK_GOODS_FILLER.has(word) && full.every((other, k) => k === i || !other.includes(word))));
   const goods = byLength(full.flatMap((words, i) => [words, ...alone[i]!.map(word => [word])].map(name => [name, i] as const))), places = new Set(regions.filter(([words]) => words.length === 1).map(([words]) => words[0]!));
   const sites = t.sites.map((site, i) => { const words = askPlainWords(site.name); return { site: i, region: site.region, words, telling: words.filter(word => !ASK_SITE_FILLER.has(word) && !places.has(word)).map(askStem) }; });
-  const known = new Set<string>([...Object.values(ASK_LEXICON).flatMap(row => row.split(' ')), ...regions.flatMap(([words]) => words), ...goods.flatMap(([words]) => words), ...sites.flatMap(site => site.words)]);
-  return { regions, goods, sites, rival: askPlainWords(rival), known, here, own };
+  const businesses = t.business.flatMap(({ name }, region) => (name === '' ? [] : [[askPlainWords(name), region] as const]));
+  const known = new Set<string>([...Object.values(ASK_LEXICON).flatMap(row => row.split(' ')), ...regions.flatMap(([words]) => words), ...goods.flatMap(([words]) => words), ...sites.flatMap(site => site.words), ...businesses.flatMap(([words]) => words)]);
+  return { regions, goods, businesses, sites, rival: askPlainWords(rival), known, here, own };
 }
 
 /** The names of the match on the screen. */
@@ -268,6 +271,8 @@ export function askRead(question: string, names: AskNames): AskText {
     }
   };
   named(names.regions.filter(([words]) => words.length > 1));
+  // "The Surf School" is a business, and nowhere to surf.
+  for (const [words, region] of names.businesses) if (claim(words, '@business') >= 0 && !regions.includes(region)) regions.push(region);
   // A good by its whole name of two words first: "Diving Gear" is no dive with the sharks.
   for (const [words, good] of names.goods) if (words.length > 1 && claim(words, '@good') >= 0 && !goods.includes(good)) goods.push(good);
   // Sites before cities and goods: "Melbourne Museum" is no region, and "wine tour" is nothing to sell.

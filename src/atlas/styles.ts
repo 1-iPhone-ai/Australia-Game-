@@ -67,6 +67,7 @@ export const ATLAS_CSS = `
 .atlas-sign{margin:-44px 14px 0;position:relative;background:var(--atlas-sign);color:var(--atlas-on-dark);border-radius:10px;padding:11px 14px 9px;box-shadow:inset 0 0 0 3px var(--atlas-sign),inset 0 0 0 5px var(--atlas-on-dark),0 4px 12px #0003}
 .atlas-sign h3{font-size:var(--atlas-t-sign)}
 .atlas-sign p{font-size:var(--atlas-t-line)}
+.atlas-standing>b,.atlas-standing>small{display:block}
 .atlas-tug{display:flex;gap:2px;height:12px;margin:6px 0 4px}
 .atlas-tug i:first-child{background:var(--atlas-you-ink);border-radius:6px 0 0 6px}
 .atlas-tug i:last-child{background:var(--atlas-foe-ink);border-radius:0 6px 6px 0}

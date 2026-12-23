@@ -34,9 +34,10 @@ export function hookGameSource(source) {
   if (mark < 0) throw new Error('live bundle: the marker "if (coPilotHandoffUi)" is gone from AustraliaGame; choose another place just before the component returns');
   const hook = `{const __g=globalThis as any;__g.__renders=(__g.__renders||0)+1;__g.__live={${LIVE_NAMES.map(n => `${n}:typeof ${n}==='undefined'?undefined:${n}`).join(',')}};__g.__onLive?.(__g.__live);}\n  `;
   // A test can let new matches begin with older rules: globalThis.__newestRules = 1110.
-  const stamp = /rulesVersion: (v\d+RulesVersionForNewMatch\([^()]*\))/, hooked = source.slice(0, mark) + hook + source.slice(mark);
+  // (Since V11.5 the version is worked out once, before the match is made; older game files name it where the match is stored.)
+  const stamp = /(const newRules = |rulesVersion: )(v\d+RulesVersionForNewMatch\([^()]*\))/, hooked = source.slice(0, mark) + hook + source.slice(mark);
   if (!stamp.test(hooked)) throw new Error('live bundle: the place that stamps a new match with its rules is gone from AustraliaGame');
-  return hooked.replace(stamp, (_, call) => `rulesVersion: Math.min(${call}, (globalThis as any).__newestRules ?? Infinity)`);
+  return hooked.replace(stamp, (_, head, call) => `${head}Math.min(${call}, (globalThis as any).__newestRules ?? Infinity)`);
 }
 
 /** Every value declared at the top level of one source file (declarations start in the first column in this code base). */

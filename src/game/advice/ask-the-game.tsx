@@ -54,7 +54,9 @@ import { pickV100RivalDecision, v100RivalDifficulty } from '../data/foundations-
 import { V101_RIVAL_LADDER } from '../rival/parity-and-recap';
 import { v101ScrollBehavior } from '../screens/play-screen-v101';
 import { v101GuardianKeyApplies, v101GuardianStateKey } from './advice-you-can-trust';
-import { isKernelMatch, V113_RULES_VERSION } from '../data/foundations-v113';
+import { isKernelMatch } from '../data/foundations-v113';
+import { V115_RULES_VERSION, v115TermsForNewMatch } from '../data/foundations-v115';
+import { kernelTalentsOf } from '../../kernel/state';
 import { KernelQuotes } from '../play/kernel-quotes';
 import { kernelReduceTurnEnd } from '../play/kernel-reduce';
 // </imports>
@@ -3638,7 +3640,7 @@ function tuningInventoryList(actor: any): string[] {
 export function classicTravelCost(fromRegion: string, toRegion: string, actor: any): number {
   const adjacent = (ADJACENT_REGIONS as Record<string, string[]>)[fromRegion]?.includes(toRegion);
   let base = adjacent ? 200 : 350;
-  if (actor?.character?.name === 'Explorer') base *= 0.75;
+  base *= kernelTalentsOf(actor?.character).fare;
   if (actor?.masteryUnlocks?.includes('Globe Trotter')) base *= 0.85;
   return Math.max(0, Math.floor(base));
 }
@@ -4124,7 +4126,8 @@ export function createTuningMatchState(seed: number, positionSwap: boolean): Can
   gameState.day = 1;
   gameState.aiDifficulty = 'expert';
   gameState.resourcePrices = gameState.resourcePrices || {};
-  gameState.rulesVersion = V113_RULES_VERSION; // V11.3: a LAB match is played by the shared rulebook, like a real one
+  gameState.rulesVersion = V115_RULES_VERSION; // V11.3: a LAB match is played by the shared rulebook, like a real one (V11.5: with today's characters)
+  gameState.matchTerms = v115TermsForNewMatch(V115_RULES_VERSION, player.character.name, aiPlayer.character.name);
   const live = canonicalStateFromLiveRuntime({
     gameState,
     player,

@@ -16,6 +16,7 @@ import { isV101Match } from '../game/data/foundations-v101';
 import { readPurchasePressure, V101_ODDS_CEILING, v101OddsCeilingFor } from '../game/rules/pay-and-challenge-balance';
 import { V113_RULES_VERSION } from '../game/data/foundations-v113';
 import { kernelEvent, type KernelEvent, kernelNumber, kernelRecord, kernelTables, type KernelTables } from './tables';
+import { KERNEL_DECISIONS } from './decisions';
 // </imports>
 // The state of a one-player match as the rulebook sees it: two sides, one market, one calendar. Plain data, so a match
 // can be copied, compared, replayed and played ahead without the screen.
@@ -43,7 +44,7 @@ export interface KernelTalents {
   readonly xp: number;
   /** Added to every chance. */
   readonly chance: number;
-  /** A second attempt a day after a loss, with this much better odds (0 = none). */
+  /** A second attempt a day after a loss, with this much better odds (-1 = none). */
   readonly second: number;
   /** An attempt a day at a site up to this difficulty is certain (0 = none). */
   readonly sure: number;
@@ -53,13 +54,14 @@ export interface KernelTalents {
   readonly stride: boolean;
   /** How often the Efficiency Expert's action is free. */
   readonly expert: number;
-  /** Contested matches: factor on the price and on the income of a business. */
+  /** Contested matches: factor on the price and on the income of a business, and on the price of backing a region. */
   readonly trade: number;
   readonly yield: number;
+  readonly claim: number;
   /** Starting cash, when it differs from the table. */
   readonly cash?: number;
 }
-export const KERNEL_NO_TALENTS: KernelTalents = { prize: 1, fare: 1, sale: 1, xp: 1, chance: 0, second: 0, sure: 0, find: 0, stride: false, expert: 0.3, trade: 1, yield: 1 };
+export const KERNEL_NO_TALENTS: KernelTalents = { prize: 1, fare: 1, sale: 1, xp: 1, chance: 0, second: -1, sure: 0, find: 0, stride: false, expert: 0.3, trade: 1, yield: 1, claim: 1 };
 /** The characters as they were until V11.4. */
 export const KERNEL_TALENTS: Readonly<Record<string, KernelTalents>> = {
   Tourist: { ...KERNEL_NO_TALENTS, prize: 1.2, chance: 0.1, second: 0.2 },
@@ -109,6 +111,12 @@ export function kernelCharacter(name: unknown, talents?: Partial<KernelTalents> 
   return known;
 }
 
+/** The strengths behind a character of the live game: the match's own (`talents`, since V11.5), else the ones its name has always stood for. For the older pages and helpers; the rulebook reads the match's terms. */
+export function kernelTalentsOf(character: unknown): KernelTalents {
+  const c = kernelRecord(character);
+  return (c.talents as KernelTalents | undefined) ?? kernelCharacter(c.name).talents;
+}
+
 /** What the optional systems add to a side's numbers. An ordinary match leaves every value neutral. */
 export interface KernelMods {
   /** Factor on fares and on loan interest (the match shape's underdog boost). */
@@ -138,11 +146,11 @@ export interface KernelContest {
   readonly name: string;
   /** A site that one side wins is closed to both until the chapter turns. */
   readonly shared: boolean;
-  /** Every win in a region and every backing there adds one influence; a lead of this many holds the region. 0 = the money staked there decides. */
+  /** A win in a region adds one influence, a backing `push`; a lead of this many holds the region. 0 = the money staked there decides. */
   readonly lead: number;
   /** The share of all influence that stays when a chapter turns (rounded down). */
   readonly keep: number;
-  /** What a region pays its holder each night, what one influence costs, and the largest stake on a challenge. */
+  /** What a region pays its holder each night, what a backing costs, and the largest stake on a challenge. */
   readonly income: readonly number[];
   readonly backing: readonly number[];
   readonly cap: readonly number[];
@@ -152,6 +160,8 @@ export interface KernelContest {
   readonly ground: number;
   /** Influence one backing adds. */
   readonly push: number;
+  /** A side may back the same region only once a day, so that influence is fought for on the map and not in one long auction. */
+  readonly once: boolean;
   /** What one more action costs (null = the match setting). */
   readonly extra: readonly number[] | null;
   /** Every region has one business, for whoever buys it first; its owner may expand it up to this many steps (0 = no businesses). Price and pay of a step, as shares of the investment table. */
@@ -160,10 +170,34 @@ export interface KernelContest {
   readonly ownerPay: number;
   /** Taking a region by stake costs at least this many times the holder's stake. */
   readonly retake: number;
+  /** What the chapter's decision is about, in dollars (decisions.ts); [0] = nothing is asked. */
+  readonly decide: readonly number[];
 }
+
+/** The decision of this chapter: which kind, its region, the second one (-1 = none), the day it is asked, and the kinds this match has had before. */
+export interface KernelAsked { readonly kind: string; readonly region: number; readonly other: number; readonly day: number; readonly seen: readonly string[] }
 
 /** What the next days bring: the weather, and the event that will begin (null = none). */
 export interface KernelSky { readonly weather: number; readonly event: KernelEvent | null }
+
+/** What a match was started with and keeps until it ends (`gameState.matchTerms`, since V11.5): a later version may change these numbers for new matches only. */
+export interface KernelTerms {
+  /** Both sides' characters as this match plays them. Without it a character plays as it did until V11.4. */
+  readonly talents?: { readonly player?: Partial<KernelTalents>; readonly ai?: Partial<KernelTalents> };
+  /** Days of weather and events that both sides can see coming. */
+  readonly forecast?: number;
+  readonly contest?: KernelContest;
+}
+/** What lies on the map beside the older fields (`gameState.matchBoard`): the days in sight and, in a contested match, the star region, the businesses and both sides' influence. */
+export interface KernelBoard {
+  readonly skies: readonly { readonly weather: string; readonly event: Readonly<Record<string, unknown>> | null }[];
+  readonly star?: string;
+  readonly regions?: Readonly<Record<string, KernelPlot>>;
+  /** The decision of the chapter, and today's answers (the number of an option). */
+  readonly asked?: { readonly kind: string; readonly region: string; readonly other?: string; readonly day: number; readonly seen: readonly string[]; readonly player?: number; readonly ai?: number };
+}
+/** One region of a contested match: who owns its business and how far it is built, and the influence of both sides there. Zeros are left out. */
+export interface KernelPlot { readonly owner?: 'player' | 'ai'; readonly steps?: number; readonly player?: number; readonly ai?: number; /** Who has backed it today. */ readonly backed?: 'player' | 'ai' | 'both' }
 
 export interface KernelSide {
   readonly who: KernelCharacter;
@@ -194,6 +228,10 @@ export interface KernelSide {
   freeTryUsed: boolean;
   /** Trips made today. */
   trips: number;
+  /** Contested matches: the regions this side has backed today, one bit each (left out while there is none). */
+  backed?: number;
+  /** The option this side chose in today's decision (left out while it has not answered). */
+  answer?: number;
   /** The Tourist's second chance at the challenge that just failed. */
   retry: { readonly site: number; readonly stake: number } | null;
   loans: readonly KernelLoan[];
@@ -267,6 +305,8 @@ export interface KernelState {
   levels: number[];
   /** Tomorrow first. */
   skies: readonly KernelSky[];
+  /** Contested matches: the decision of this chapter (left out while there is none). */
+  asked?: KernelAsked;
   sides: [KernelSide, KernelSide];
   turn: KernelSeat;
   over: KernelEnding | null;
@@ -276,14 +316,14 @@ const kernelCopySide = (a: KernelSide): KernelSide => ({
   who: a.who, cash: a.cash, region: a.region, level: a.level, xp: a.xp, stats: a.stats, perks: a.perks, used: a.used, granted: a.granted, bought: a.bought,
   tired: a.tired, streak: a.streak, run: a.run, goods: a.goods.slice(), held: a.held, wins: a.wins.slice(), closed: a.closed.slice(), points: a.points, visited: a.visited,
   abilityLeft: a.abilityLeft, freeTryUsed: a.freeTryUsed, trips: a.trips, retry: a.retry, loans: a.loans, otherWorth: a.otherWorth, otherDebt: a.otherDebt,
-  brokeNights: a.brokeNights, aheadNights: a.aheadNights, fundWait: a.fundWait, mods: a.mods, influence: a.influence.length === 0 ? a.influence : a.influence.slice()
+  brokeNights: a.brokeNights, aheadNights: a.aheadNights, fundWait: a.fundWait, mods: a.mods, influence: a.influence.length === 0 ? a.influence : a.influence.slice(), backed: a.backed, answer: a.answer
 });
 
 /** An independent copy: playing the copy ahead never touches the original. */
 export function kernelCopy(s: KernelState): KernelState {
   return {
     rules: s.rules, day: s.day, season: s.season, weather: s.weather, trend: s.trend, prices: s.prices.slice(), sold: s.sold.slice(), bought: s.bought.slice(), push: s.push.slice(),
-    events: s.events, stakes: s.stakes.slice(), chapter: s.chapter, star: s.star, owners: s.owners.length === 0 ? s.owners : s.owners.slice(), levels: s.levels.length === 0 ? s.levels : s.levels.slice(), skies: s.skies, sides: [kernelCopySide(s.sides[0]), kernelCopySide(s.sides[1])], turn: s.turn, over: s.over
+    events: s.events, stakes: s.stakes.slice(), chapter: s.chapter, star: s.star, owners: s.owners.length === 0 ? s.owners : s.owners.slice(), levels: s.levels.length === 0 ? s.levels : s.levels.slice(), skies: s.skies, asked: s.asked, sides: [kernelCopySide(s.sides[0]), kernelCopySide(s.sides[1])], turn: s.turn, over: s.over
   };
 }
 
@@ -313,7 +353,7 @@ export function kernelNewSide(tables: KernelTables, character: string, region: s
   return {
     who, cash: who.cash, region: at, level: 1, xp: 0, stats: [...who.stats], perks: 0, used: 0, granted: 0, bought: 0, tired: 0, streak: 0, run: null,
     goods: kernelZeros(tables.goods.length), held: 0, wins: kernelZeros(tables.sites.length), closed: kernelZeros(tables.sites.length), points: 0, visited: 1 << at,
-    abilityLeft: who.abilityUses, freeTryUsed: false, trips: 0, retry: null, loans: [], otherWorth: 0, otherDebt: 0, brokeNights: 0, aheadNights: 0, fundWait: 0, mods: KERNEL_NO_MODS, influence: kernelZeros(tables.regions.length)
+    abilityLeft: who.abilityUses, freeTryUsed: false, trips: 0, retry: null, loans: [], otherWorth: 0, otherDebt: 0, brokeNights: 0, aheadNights: 0, fundWait: 0, mods: KERNEL_NO_MODS, influence: kernelZeros(tables.regions.length), backed: undefined, answer: undefined
   };
 }
 
@@ -334,7 +374,7 @@ export function kernelNewMatch(player: string, rival: string, rules: KernelRules
   const side = (name: string, region: string): KernelSide => { const fresh = kernelNewSide(t, name, region, talents[name]); return rules.contest ? fresh : { ...fresh, influence: [] }; };
   return {
     rules, day: 1, season: 0, weather: 0, trend: 'stable', prices: t.basePrice.slice(0, t.priced), sold: kernelZeros(t.goods.length), bought: kernelZeros(t.goods.length), push: kernelZeros(t.priced),
-    events: [], stakes: kernelZeros(2 * t.regions.length), chapter: 0, star: -1, owners: rules.contest ? t.regions.map(() => -1) : [], levels: rules.contest ? kernelZeros(t.regions.length) : [], skies: [], sides: [side(player, start[0]), side(rival, start[1])], turn: 0, over: null
+    events: [], stakes: kernelZeros(2 * t.regions.length), chapter: 0, star: -1, owners: rules.contest ? t.regions.map(() => -1) : [], levels: rules.contest ? kernelZeros(t.regions.length) : [], skies: [], asked: undefined, sides: [side(player, start[0]), side(rival, start[1])], turn: 0, over: null
   };
 }
 
@@ -376,8 +416,8 @@ export function kernelBeside(actor: unknown): { worth: number; debt: number } {
 }
 
 function kernelReadSide(raw: unknown, seat: KernelSeat, live: Record<string, unknown>, settings: Record<string, unknown>, tables: KernelTables, source: KernelSource): KernelSide {
-  const a = kernelRecord(raw);
-  const who = kernelCharacter(kernelRecord(a.character).name, kernelRecord(a.character).talents as Partial<KernelTalents> | undefined);
+  const a = kernelRecord(raw), key = seat === 0 ? 'player' : 'ai';
+  const who = kernelCharacter(kernelRecord(a.character).name, kernelTermsOf(live).talents?.[key]);
   const goods = kernelZeros(tables.goods.length);
   const inventory = kernelList(a.inventory);
   for (const item of inventory) { const good = tables.goodOf[String(item)]; if (good !== undefined) goods[good]++; }
@@ -392,7 +432,6 @@ function kernelReadSide(raw: unknown, seat: KernelSeat, live: Record<string, unk
   });
   const tracker = kernelRecord(live.bankruptcyTracker), lead = kernelRecord(live.dominanceTracker);
   const beside = kernelBeside(a);
-  const key = seat === 0 ? 'player' : 'ai';
   const retrySite = seat === 0 && source.retry ? tables.siteOf[source.retry.name] : undefined;
   return {
     who, cash: kernelNumber(a.money), region: tables.regionOf[String(a.currentRegion ?? '')] ?? -1, level: kernelNumber(a.level, 1), xp: kernelNumber(a.xp),
@@ -409,9 +448,15 @@ function kernelReadSide(raw: unknown, seat: KernelSeat, live: Record<string, unk
   };
 }
 
+/** What a live match was started with (nothing in a match from before V11.5). */
+export function kernelTermsOf(gameState: unknown): KernelTerms {
+  const live = kernelRecord(gameState);
+  return kernelNumber(live.rulesVersion) > V113_RULES_VERSION ? (kernelRecord(live.matchTerms) as KernelTerms) : {};
+}
+
 /** The rules of a live match. */
 export function kernelReadRules(gameState: unknown, settings: unknown): KernelRules {
-  const live = kernelRecord(gameState), set = kernelRecord(settings);
+  const live = kernelRecord(gameState), set = kernelRecord(settings), terms = kernelTermsOf(live), contest = terms.contest ?? null;
   const goals: KernelGoal[] = ['money', 'netWorth', 'regions', 'challenges'];
   const goal = goals.includes(set.winCondition as KernelGoal) ? (set.winCondition as KernelGoal) : 'money';
   const ties = [...new Set([goal, ...sanitizeWinMetricTieBreakers(set.winConditionTieBreakers), ...goals])].slice(0, 4) as KernelGoal[];
@@ -422,15 +467,19 @@ export function kernelReadRules(gameState: unknown, settings: unknown): KernelRu
     craft: getActionPointCost('craft', set, ai), stake: getActionPointCost('regional_deposit', set, ai)
   });
   return {
-    version: kernelNumber(live.rulesVersion), tables: kernelTables(Boolean(set.externalTerritoriesEnabled)), totalDays: Math.max(2, Math.floor(kernelNumber(set.totalDays, 30))),
+    // A contested match is played on the eight regions, and to its last day: the finale may turn it.
+    version: kernelNumber(live.rulesVersion), tables: kernelTables(Boolean(set.externalTerritoriesEnabled) && contest === null), totalDays: Math.max(2, Math.floor(kernelNumber(set.totalDays, 30))),
     goal, ties, duel: mode === 'ai',
-    mercy: mercyRuleSuspension({ selectedMode: mode, scenarioActive: mode === 'scenario' || Boolean(set.scenarioModeEnabled), matchShapeEnabled: set.matchShapeEnabled === true }) === null,
+    mercy: contest === null && mercyRuleSuspension({ selectedMode: mode, scenarioActive: mode === 'scenario' || Boolean(set.scenarioModeEnabled), matchShapeEnabled: set.matchShapeEnabled === true }) === null,
     limited: set.actionLimitsEnabled !== false, actions: [kernelNumber(set.playerActionsPerDay, 3) || 3, kernelNumber(set.aiActionsPerDay, 3) || 3], costs: [costs(false), costs(true)],
     extraAllowed: set.allowActionOverride !== false, extraPrice: kernelNumber(set.overrideCost ?? set.actionOverrideCost, 250), extraMax: kernelNumber(set.maxDailyOverrides, 3) || 3, stakeCap: set.dynamicWagerEnabled ? null : 500,
     ceiling: v101OddsCeilingFor(live) ?? 0.95, payCurve: isV101Match(live), handicap: mode === 'ai' && allowsAdaptiveHandicap(set), cashOut: set.allowCashOut === true,
-    contest: null, forecast: 0
+    contest, forecast: kernelNumber(terms.forecast)
   };
 }
+
+/** Sites won by either side are closed to both. */
+function kernelShareClosed(a: KernelSide, b: KernelSide): void { for (let k = 0; k < a.closed.length; k++) if (a.closed[k] !== b.closed[k]) { a.closed[k] = 1; b.closed[k] = 1; } }
 
 /** The live match in the rulebook's form. `rules` may be passed in when it was read before. */
 export function kernelRead(source: KernelSource, rules: KernelRules = kernelReadRules(source.gameState, source.settings)): KernelState {
@@ -439,12 +488,28 @@ export function kernelRead(source: KernelSource, rules: KernelRules = kernelRead
   const deposits = sanitizeRegionDeposits(live.regionDeposits), push = worldMarketPressure(live.worldReaction as WorldReactionState | undefined);
   const stakes = kernelZeros(2 * n);
   t.regions.forEach((code, r) => { stakes[r] = Math.floor(deposits[code]?.player || 0); stakes[n + r] = Math.floor(deposits[code]?.ai || 0); });
+  const sides: [KernelSide, KernelSide] = [kernelReadSide(source.player, 0, live, set, t, source), kernelReadSide(source.ai, 1, live, set, t, source)];
+  const board = kernelRecord(live.matchBoard), plots = kernelRecord(board.regions), plot = t.regions.map(code => kernelRecord(plots[code]) as KernelPlot);
+  if (rules.contest) {
+    if (rules.contest.shared) kernelShareClosed(sides[0], sides[1]);
+    sides[0].influence = plot.map(one => kernelNumber(one.player));
+    sides[1].influence = plot.map(one => kernelNumber(one.ai));
+    const today = (seat: 'player' | 'ai'): number | undefined => plot.reduce((bits, one, r) => (one.backed === seat || one.backed === 'both' ? bits | (1 << r) : bits), 0) || undefined;
+    sides[0].backed = today('player');
+    sides[1].backed = today('ai');
+  }
+  const question = kernelRecord(board.asked), place = t.regionOf[String(question.region ?? '')], asked = rules.contest && place !== undefined && KERNEL_DECISIONS.some(one => one.id === question.kind)
+    ? { kind: String(question.kind), region: place, other: t.regionOf[String(question.other ?? '')] ?? -1, day: kernelNumber(question.day), seen: kernelList(question.seen).map(String) } : undefined;
+  if (asked) { sides[0].answer = typeof question.player === 'number' ? question.player : undefined; sides[1].answer = typeof question.ai === 'number' ? question.ai : undefined; }
   return {
     rules, day: kernelNumber(live.day, 1), season: Math.max(0, t.seasons.indexOf(String(live.season))), weather: Math.max(0, t.weathers.indexOf(String(live.weather))), trend: String(live.marketTrend ?? ''),
     prices: t.goods.slice(0, t.priced).map((good, i) => kernelNumber(prices[good], t.basePrice[i])),
     sold: t.goods.map(good => kernelNumber(sold[good])), bought: t.goods.map(good => bought[good] || 0), push: t.goods.slice(0, t.priced).map(good => push[good] || 0),
-    events: kernelList(live.activeEvents).map(event => kernelEvent(event, t)), stakes, chapter: kernelChapterOn(rules, kernelNumber(live.day, 1)), star: -1, owners: [], levels: [], skies: [],
-    sides: [kernelReadSide(source.player, 0, live, set, t, source), kernelReadSide(source.ai, 1, live, set, t, source)],
+    events: kernelList(live.activeEvents).map(event => kernelEvent(event, t)), stakes, chapter: kernelChapterOn(rules, kernelNumber(live.day, 1)),
+    star: rules.contest ? t.regionOf[String(board.star ?? '')] ?? -1 : -1,
+    owners: rules.contest ? plot.map(one => (one.owner === 'player' ? 0 : one.owner === 'ai' ? 1 : -1)) : [], levels: rules.contest ? plot.map(one => kernelNumber(one.steps)) : [],
+    skies: rules.forecast > 0 ? kernelList(board.skies).map(kernelRecord).map(sky => ({ weather: Math.max(0, t.weathers.indexOf(String(sky.weather))), event: sky.event ? kernelEvent(sky.event, t) : null })) : [], asked,
+    sides,
     turn: live.currentTurn === 'ai' ? 1 : 0, over: null
   };
 }

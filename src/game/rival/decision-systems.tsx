@@ -68,6 +68,7 @@ import {
   v101DrawerActionCandidates, v101DrawerActionLabel, v101IsEngineBackedActionType, v101IsGhostActionType, v101LiveRegionPicture,
 } from '../advice/advice-you-can-trust';
 import { v101AutoModeRuntimeExtras, v101RulesSourceIsV101Match } from '../core/engine-integrity';
+import { kernelTalentsOf } from '../../kernel/state';
 // </imports>
 // ============================================================================
 // SECTION 9: CORE AI SYSTEMS
@@ -6886,7 +6887,7 @@ export function askGameToolSimulateAction(state: any, actorId: string, action: a
   if (actionType === 'travel' && actionObj.destination) {
     actor.currentRegion = actionObj.destination;
     // V10.1 (SECTION 20BH): the real fare for this trip (was a flat invented $50)
-    const fare = computeTravelCostCore({ from: preSnapshot.region, to: String(actionObj.destination), characterName: actor.character?.name, mastery: Array.isArray(actor.masteryUnlocks) ? actor.masteryUnlocks : [] });
+    const fare = computeTravelCostCore({ from: preSnapshot.region, to: String(actionObj.destination), talents: kernelTalentsOf(actor.character), mastery: Array.isArray(actor.masteryUnlocks) ? actor.masteryUnlocks : [] });
     actor.money = Math.max(0, (actor.money ?? 0) - fare);
   } else if (plannerClassic && actionType === 'gather') {
     // V10.1 (SECTION 20BH): kept for the V10.0 and unstamped planner path only, where plans still carry the old gather step and its income estimate
@@ -6960,10 +6961,10 @@ export function askGameToolCheckAffordability(
     costKnown = true;
     apCost = getActionPointCost('travel', actor, state?.gameSettings);
     if (destination && fromRegion) {
-      moneyCost = computeTravelCostCore({ from: fromRegion, to: destination, characterName: actor?.character?.name, mastery: Array.isArray(actor?.masteryUnlocks) ? actor.masteryUnlocks : [] });
+      moneyCost = computeTravelCostCore({ from: fromRegion, to: destination, talents: kernelTalentsOf(actor?.character), mastery: Array.isArray(actor?.masteryUnlocks) ? actor.masteryUnlocks : [] });
       note = `The base fare from ${fromRegion} to ${destination}; weather, season and standing can move it.`;
     } else {
-      moneyCost = computeTravelCostCore({ from: '', to: '', characterName: actor?.character?.name, mastery: Array.isArray(actor?.masteryUnlocks) ? actor.masteryUnlocks : [] });
+      moneyCost = computeTravelCostCore({ from: '', to: '', talents: kernelTalentsOf(actor?.character), mastery: Array.isArray(actor?.masteryUnlocks) ? actor.masteryUnlocks : [] });
       note = 'The base fare to a region that is not next door; name the region for its exact fare.';
     }
   } else if (/\b(ap|actions?)\b/.test(lowerTarget)) {

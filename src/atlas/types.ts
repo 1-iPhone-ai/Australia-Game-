@@ -45,6 +45,8 @@ export interface AtlasMapRegion {
   readonly worthText: string;
   /** Chance that the rival is there next, 0 to 1. */
   readonly rival: number;
+  /** The region that pays most in this part of a contested match. */
+  readonly star?: boolean;
   /** One line for the screen reader, for example "Queensland, you hold it, 3 open sites". */
   readonly spoken: string;
 }
@@ -115,6 +117,8 @@ export interface AtlasAdviser {
   readonly move?: AtlasMove;
   /** Other ways to go on, after the match: the full results, the main menu. */
   readonly others?: readonly AtlasMove[];
+  /** Something that waits for an answer today, between the recommendation and the questions. */
+  readonly today?: readonly AtlasBlock[];
   readonly questions: readonly { readonly key: string; readonly label: string }[];
   /** The hint in the field for questions of one's own. Without it there is no field. */
   readonly ask?: string;

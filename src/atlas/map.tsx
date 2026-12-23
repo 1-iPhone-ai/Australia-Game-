@@ -101,8 +101,9 @@ export const AtlasMap = React.memo(function AtlasMap({ view, layer, selected, ne
   }) as const;
 
   const act = region.ACT, spot = { ...ATLAS_ACT_CALLOUT, r: ATLAS_ACT_CALLOUT.r * Math.min(1.45, Math.max(1, grow)) };
+  const starred = view.regions.find(r => r.star)?.id ?? null;
   const { markers, tags, signs } = useMemo(() => {
-    const labels: AtlasBox[] = ATLAS_REGION_IDS.filter(r => r !== 'ACT').map(r => { const [x, y] = ATLAS_OUTLINES[r].label, size = text(r === 'TAS' || r === 'VIC' ? 26 : 32); return { x: x - r.length * size * 0.36, y: y - size * 0.8, w: r.length * size * 0.72, h: size }; });
+    const labels: AtlasBox[] = ATLAS_REGION_IDS.filter(r => r !== 'ACT').map(r => { const [x, y] = ATLAS_OUTLINES[r].label, size = text(r === 'TAS' || r === 'VIC' ? 26 : 32); return { x: x - r.length * size * 0.36, y: y - size * 0.8, w: r.length * size * 0.72 + (r === starred ? size : 0), h: size }; });
     const points = view.sites.filter(s => s.region !== 'ACT').map(s => ({ key: s.key, region: s.region, at: atlasPoint(s.at), open: s.state === 'open', chance: s.chance }));
     const clear = narrow ? ATLAS_CLEAR_SPACE.narrow : ATLAS_CLEAR_SPACE.wide;
     const standing = view.visitors.map(v => ({ visitor: v, ...atlasMarkerSpot(v, view.visitors, points, labels, grow, spot, clear) }));
@@ -110,7 +111,7 @@ export const AtlasMap = React.memo(function AtlasMap({ view, layer, selected, ne
     const bodies = standing.map(m => ({ x: m.x - m.r, y: m.y - m.r, w: m.r * 2, h: m.r * 2 })), odds = atlasLayoutTags(shown, points, bodies, labels, grow, clear);
     return { markers: standing, tags: odds, signs: atlasArrowTags(view.arrows, [...labels, ...odds, ...bodies], points, grow) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view.sites, view.visitors, view.arrows, selected, grow, narrow]);
+  }, [view.sites, view.visitors, view.arrows, selected, grow, narrow, starred]);
 
   const outline = (r: AtlasRegionId, colour: string, width: number) => r === 'ACT'
     ? <circle cx={spot.x} cy={spot.y} r={spot.r + 4} fill="none" stroke={colour} strokeWidth={width} pointerEvents="none" />
@@ -137,6 +138,7 @@ export const AtlasMap = React.memo(function AtlasMap({ view, layer, selected, ne
       <circle className="atlas-fill" cx={spot.x} cy={spot.y} r={spot.r} style={{ fill: fill(act) }} stroke={atlasColour('edge')} strokeWidth={3} />
       {lined(act) && <circle cx={spot.x} cy={spot.y} r={spot.r} fill={`url(#${id}-hatch)`} />}
       <text x={spot.x} y={spot.y + text(20) * 0.35} textAnchor="middle" fontSize={text(20)} fill={ink(act)}>ACT</text>
+      {starred === 'ACT' && <AtlasStarArt x={spot.x} y={spot.y + spot.r} size={text(32) / 24} />}
     </g>
     {outline(selected, atlasColour('on-dark'), 6)}
     {focus && <>{outline(focus, atlasColour('ink'), 14)}{outline(focus, atlasColour('glow'), 7)}</>}
@@ -146,12 +148,16 @@ export const AtlasMap = React.memo(function AtlasMap({ view, layer, selected, ne
       {tags.map(tag => <g key={tag.key} transform={`translate(${tag.x} ${tag.y})`}><rect width={tag.w} height={tag.h} rx={6} fill="#fff" /><text x={tag.w / 2} y={tag.h * 0.75} textAnchor="middle" fontSize={tag.size} fill={atlasColour('ink')}>{atlasPercent(tag.chance)}</text></g>)}
       {ATLAS_REGION_IDS.map(r => { if (r === 'ACT') return null; const [x, y] = ATLAS_OUTLINES[r].label, colour = r === 'TAS' ? atlasColour('on-dark') : ink(region[r]); return <g key={r} transform={`translate(${x} ${y})`}>
         <text textAnchor="middle" fontSize={labelSize(r)} fill={colour}>{r}</text>
+        {r === starred && <AtlasStarArt x={(r.length * 0.36 + 0.5) * labelSize(r)} y={-0.35 * labelSize(r)} size={labelSize(r) / 24} />}
         {layer === 'value' && region[r].worthText !== '' && <text y={text(21) + 5} textAnchor="middle" fontSize={text(21)} fill={colour} style={{ fontWeight: 600 }}>{region[r].worthText}</text>}
       </g>; })}
       {[...markers].reverse().map(m => <AtlasVisitorArt key={m.visitor.key} visitor={m.visitor} x={m.x} y={m.y} size={m.r / 34} />)}
     </g>
   </svg>;
 });
+
+/** The region that pays most for now. */
+const AtlasStarArt = ({ x, y, size }: { x: number; y: number; size: number }) => <path transform={`translate(${x} ${y}) scale(${size})`} d="M0-10L2.35-3.24 9.51-3.09 3.8 1.24 5.88 8.09 0 4-5.88 8.09-3.8 1.24-9.51-3.09-2.35-3.24Z" fill={atlasColour('on-dark')} stroke={atlasColour('ink')} strokeWidth={1.8} strokeLinejoin="round" />;
 
 function AtlasArrowArt({ arrow, at, tip, size, grow }: { arrow: AtlasArrow; at: readonly [number, number]; tip: string; size: number; grow: number }) {
   const { x1, y1, x2, y2, mx, my } = atlasArrowCurve(arrow.from, arrow.to), w = 54 * grow, h = 30 * grow;
