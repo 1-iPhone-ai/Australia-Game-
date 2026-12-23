@@ -48,9 +48,9 @@ import {
   sanitizeCoPilotSettings, type Takeover10PointValidationResult, validateCoPilotActionPermissions, validateCoPilotSessionToken,
 } from './guardian';
 import {
-  COPILOT_TERMINAL_STATUSES, type CoPilotRuntimeContext, getCoPilotHumanTurnKey, isCoPilotAuthorityExecutable, isCoPilotAutoResumable,
-  isCoPilotManuallyStopped, isCoPilotSessionExecutable, releaseCoPilotHumanTurnClaim, resolveCanonicalCoPilotSettings, resolveCoPilotTurnOrder,
-  resolveFreshHumanPlayer, resolveNextNonHumanActorId, runCoPilotAutonomousStep, shouldHoldCoPilotUntilNextHumanTurn,
+  COPILOT_TERMINAL_STATUSES, type CoPilotRuntimeContext, type generateCoPilotPlayerActionCandidates, getCoPilotHumanTurnKey, isCoPilotAuthorityExecutable,
+  isCoPilotAutoResumable, isCoPilotManuallyStopped, isCoPilotSessionExecutable, releaseCoPilotHumanTurnClaim, resolveCanonicalCoPilotSettings,
+  resolveCoPilotTurnOrder, resolveFreshHumanPlayer, resolveNextNonHumanActorId, runCoPilotAutonomousStep, shouldHoldCoPilotUntilNextHumanTurn,
 } from './co-pilot';
 import { type TeamDirective, type TeamOverseerState } from './strategy-planner';
 import {
@@ -700,6 +700,8 @@ export function useAutonomousRuntimeController(
     manualStopLatched?: boolean;
     pauseExecution?: boolean;
     playMove?: CoPilotPlayMove;
+    /** V11.5: where its candidates come from when they are not its own. */
+    generateCandidates?: typeof generateCoPilotPlayerActionCandidates;
   }
 ) {
   const loopActiveRef = useRef<boolean>(false);
@@ -934,6 +936,7 @@ export function useAutonomousRuntimeController(
           dispatchGameState: dispatchGameState || undefined,
           dispatchPlayer: callbacksRef.current?.dispatchPlayer,
           playMove: callbacksRef.current?.playMove,
+          generateCandidates: callbacksRef.current?.generateCandidates,
           callbacks: callbacksRef.current
         });
         workingRef.current = { gameState: result.gameState, player: result.player, session: result.session };

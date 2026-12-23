@@ -5,6 +5,9 @@ import { type KernelEvent, kernelSeasonOn } from '../../kernel/tables';
 import { type KernelAsked, kernelCopy, kernelNightsLeft, type KernelSeat, type KernelState } from '../../kernel/state';
 import { kernelAsked, kernelDecision, kernelDecisionText, type KernelDeed, kernelDeedCash, kernelDeedWords } from '../../kernel/decisions';
 import { kernelBackingPrice, kernelBusinessPay, kernelBusinessPrice, kernelHolder, kernelIncome, type KernelMove, kernelPlay } from '../../kernel/play';
+import { kernelFadingShare } from '../../kernel/night';
+import { kernelCapital } from '../../kernel/story';
+import { mindOptions } from '../../mind/contend';
 import { type MindForecast } from '../../mind/forecast';
 import { atlasCash, atlasList, atlasPlus, atlasStakes } from './atlas-quotes';
 import { atlasAbout, atlasBest, atlasChance, atlasMoveOf, atlasMoveRow, atlasRegionName, type AtlasScene } from './atlas-view';
@@ -26,7 +29,7 @@ const atlasOther = (rival: string): string => rival || 'The rival';
 /** How far the player leads in a region; negative = the other side does. */
 const atlasGripLead = (s: KernelState, region: number): number => s.sides[0].influence[region] - s.sides[1].influence[region];
 const atlasNightly = (s: KernelState, region: number): string => `${atlasCash(kernelIncome(s, region))} a night`;
-/** Until when things on the map stay as they are: then half of all influence fades and another region pays double. */
+/** Until when things on the map stay as they are: then part of all influence fades and another region pays double. */
 export function atlasUntil(s: KernelState): string {
   const last = s.day + kernelNightsLeft(s.rules, s.day) - 1;
   return last >= s.rules.totalDays - 1 ? 'until the end' : last === s.day ? 'tonight' : `until day ${last}`;
@@ -73,7 +76,7 @@ export function atlasBusinessRow(s: KernelState, rival: string, wait: string): A
 
 /** How regions are held in this match, in two sentences. */
 export function atlasHoldingRule(s: KernelState): string {
-  const c = s.rules.contest!, fades = atlasUntil(s) === 'until the end' ? '' : ` ${c.keep === 0.5 ? 'Half of all' : 'Some'} influence fades after day ${s.day + kernelNightsLeft(s.rules, s.day) - 1}, when the season turns.`;
+  const c = s.rules.contest!, fades = atlasUntil(s) === 'until the end' ? '' : ` ${kernelCapital(kernelFadingShare(c.keep))} of all influence fades after day ${s.day + kernelNightsLeft(s.rules, s.day) - 1}, when the season turns.`;
   return `A lead of ${c.lead} influence holds a region, and the region pays its holder every night. A site won adds 1; backing${c.once ? ', once a day in each region,' : ''} adds ${c.push}.${fades}`;
 }
 
@@ -90,7 +93,7 @@ export function atlasTakesHold(s: KernelState, rival: string, r: number, more: n
 /** Why it can be worth backing a region. */
 export function atlasBackReason(s: KernelState, rival: string, r: number): string {
   const c = s.rules.contest!, lead = atlasGripLead(s, r), then = lead + c.push, other = atlasOther(rival), nights = kernelNightsLeft(s.rules, s.day), pay = kernelIncome(s, r);
-  const start = `${atlasCash(kernelBackingPrice(s, 0))} adds ${c.push} to your influence there`;
+  const price = kernelBackingPrice(s, 0), start = `${price > 0 ? atlasCash(price) : 'It costs you no money and'} adds ${c.push} to your influence there`;
   if (lead >= c.lead) return `${start}. You hold ${atlasRegionName(s, r)} already; a larger lead is harder to take from you.`;
   if (then >= c.lead) return `${start}, and that holds the region: it pays ${nights > 1 ? `${atlasNightly(s, r)}, ${atlasCash(pay * nights)} ${atlasUntil(s)}` : `${atlasCash(pay)} tonight`}.${lead <= -c.lead ? ` ${other} loses that income.` : ''}`;
   if (lead <= -c.lead && then > -c.lead) return `${start} and ends ${other}’s hold: that costs ${other} ${atlasNightly(s, r)}.`;
@@ -159,6 +162,8 @@ export function atlasOptionDoes(s: KernelState, rival: string, option: number): 
 /** Why an option is the one to take, where its story stands elsewhere or not at all. */
 export const atlasDecideReason = (s: KernelState, rival: string, option: number): string => `Today’s decision: ${atlasDecisionName(s, s.asked!)}. ${atlasOptionDoes(s, rival, option)}`;
 
+/** The same match when the player leaves today's decision unanswered. The rival still answers its own. */
+function atlasPassed(s: KernelState): KernelState { const passed = kernelCopy(s); passed.sides[0].answer = -1; return passed; }
 /** What a decision is weighed with: the match, its forecast, and a way to ask for others. */
 type AtlasOutlook = Pick<AtlasScene, 's' | 'ahead' | 'foresee'>;
 /** Where every option of today's decision leads (null = it cannot be taken), where no answer leads, and the option with the best forecast. */
@@ -169,9 +174,8 @@ export function atlasAnswers({ s, ahead, foresee }: AtlasOutlook): AtlasAnswers 
   const asked = atlasAsked(s), known = atlasWeighed.get(ahead);
   if (!asked || known) return asked ? known ?? null : null;
   const options = kernelDecision(asked).options.map((_, option): MindForecast | null => { const after = kernelCopy(s); return kernelPlay(after, 0, { t: 'decide', option }, () => 0).ok ? foresee(after) : null; });
-  const rank = (said: MindForecast): number => said.chance ?? said.end[0], passed = kernelCopy(s);
-  passed.asked = undefined;
-  const none = foresee(passed), top = options.reduce((at, said, i) => (said && rank(said) > (at < 0 ? rank(none) : rank(options[at]!)) ? i : at), -1);
+  const none = foresee(atlasPassed(s)), worth = mindOptions(s, 0), rank = (said: MindForecast, i: number): number => (said.chance === null ? said.end[0] : Math.round(1000 * said.chance)) + Math.atan((i < 0 ? 0 : worth[i] ?? -Infinity) / 1000) / 4; // where the forecasts are the same the planner decides
+  const top = options.reduce((at, said, i) => (said && rank(said, i) > (at < 0 ? rank(none, -1) : rank(options[at]!, at)) ? i : at), -1);
   const answers: AtlasAnswers = { options, none, best: top < 0 ? null : { t: 'decide', option: top } };
   atlasWeighed.set(ahead, answers);
   return answers;
@@ -182,8 +186,7 @@ export function atlasAdvice(scene: AtlasOutlook & Pick<AtlasScene, 'stake'>): Ke
   if (!atlasAsked(s) || (move && atlasBeforeAll.has(move.t))) return move;
   const answer = atlasAnswers(scene)!.best;
   if (answer) return answer;
-  const passed = kernelCopy(s); passed.asked = undefined;
-  return atlasBest(passed, bet);
+  return atlasBest(atlasPassed(s), bet);
 }
 /** Moves that take no action and come before a decision: with the money in hand its options are easier to weigh. */
 export const atlasBeforeAll: ReadonlySet<KernelMove['t']> = new Set<KernelMove['t']>(['sell', 'repay', 'borrow']);

@@ -15,9 +15,9 @@ import { MIND_GRABBER, mindIf } from '../../mind/forecast';
 import { kernelCheapestLoan } from '../play/kernel-match';
 import { atlasBlocked, atlasCash, atlasKey, atlasList, atlasMany, atlasMoves, atlasOffer, type AtlasOffer, atlasPlus, atlasSales, atlasStakes, atlasValue } from '../play/atlas-quotes';
 import {
-  atlasAbout, atlasBagWorth, atlasBest, atlasBetween, atlasChance, atlasChange, atlasChoices, atlasCompare, atlasGoalWords, atlasGoods, atlasImagine,
-  atlasLead, atlasMoveOf, atlasMoveRow, atlasNext, atlasNotable, atlasOdds, atlasOpen, atlasOptions, type AtlasPaying, atlasPoints, atlasReason,
-  atlasRecipes, atlasRegionName, atlasSameMove, atlasSteps, atlasStepsOf, atlasSum, atlasTake, atlasTenths, atlasTitle, atlasWorth,
+  ATLAS_NOTABLE, atlasAbout, atlasBagWorth, atlasBest, atlasBetween, atlasChance, atlasChange, atlasChoices, atlasCompare, atlasGoalWords, atlasGoods,
+  atlasImagine, atlasLead, atlasMoveOf, atlasMoveRow, atlasNamed, atlasNext, atlasOdds, atlasOpen, atlasOptions, type AtlasPaying, atlasPoints,
+  atlasReason, atlasRecipes, atlasRegionName, atlasSameMove, atlasSteps, atlasStepsOf, atlasSum, atlasTake, atlasTenths, atlasTitle, atlasWorth,
 } from '../play/atlas-view';
 import { atlasByInfluence } from '../play/atlas-contest';
 import { type AskRequest } from './ask-request';
@@ -413,7 +413,7 @@ function askSayOwn(c: AskTable, r: AskRequest): AskSaid {
     for (const move of moves) {
       if (x.rules.limited && kernelMoveActions(x, 0, move) > 0 && kernelActionsLeft(x, 0) < 1 && !sleep()) return false;
       const button = atlasMoveOf(x, move, ''), why = kernelRefusal(x, 0, move), later = move.t === 'travel' && x.day !== s.day ? kernelFare(x, 0, move.to) : 0; // nobody knows that day's weather
-      if (why !== null) { stop = `${button.title} on day ${x.day}: ${why}`; return false; }
+      if (why !== null) { stop = `${button.title} on day ${x.day}: ${atlasNamed(x, why)}`; return false; }
       const sales = move.t === 'sell' && sold(move) ? atlasSales(x) : [move];
       note(move.t === 'sell' && sales.length === 1 && atlasSales(x).length > 1 ? `Sell ${atlasGoods(x, [[move.good, move.units]])}` : `${button.title}${later > 0 ? ` (about ${atlasCash(Math.round(later / 10) * 10)})` : button.detail ? ` (${button.detail})` : ''}`);
       for (const one of sales) kernelExpect(x, 0, one, spread);
@@ -455,7 +455,7 @@ function askSayOwn(c: AskTable, r: AskRequest): AskSaid {
     const is = askOutcome(scene.foresee(x, MIND_STEADY, true)), was = askOutcome(scene.foresee(y, MIND_STEADY, true)), now = askOutcome(scene.ahead), by = (i: number): number => now.last[i] + is.last[i] - was.last[i];
     said = { chance: now.chance === null ? null : Math.max(0, Math.min(1, now.chance + is.chance! - was.chance!)), end: [now.end[0] + is.end[0] - was.end[0], now.end[1] + is.end[1] - was.end[1]], last: [by(0), by(1), by(2)] };
   }
-  const gain = c.alone ? (said.end[0] - scene.ahead.end[0]) / Math.max(1, scene.ahead.end[0]) : said.chance! - scene.ahead.chance!, much = c.alone ? 0.02 : atlasNotable(s);
+  const gain = c.alone ? (said.end[0] - scene.ahead.end[0]) / Math.max(1, scene.ahead.end[0]) : said.chance! - scene.ahead.chance!, much = c.alone ? 0.02 : ATLAS_NOTABLE;
   return {
     title: `${gain < -much ? 'It costs you something' : gain > much ? 'Better than mine' : 'Your plan is as good as mine'}: ${askMoved(c, said)}.`,
     blocks: [{ kind: 'log', rows }, askText(`${stop === '' ? '' : `${stop}${/[.!?]$/.test(stop) ? '' : '.'} `}Played with average luck, against what I would do in the same time.`), ...(offers.length > 0 ? [askText(offers.length > 1 ? 'Your first step, and mine:' : 'Your first step:'), askDo(offers)] : [])],

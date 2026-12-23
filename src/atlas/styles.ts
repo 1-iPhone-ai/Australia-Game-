@@ -104,6 +104,9 @@ export const ATLAS_CSS = `
 
 .atlas-reason{margin:6px 0 12px}
 .atlas-choice{display:flex;flex-wrap:wrap;gap:8px}
+.atlas-today{margin-top:16px;border-radius:12px;padding:12px 14px 4px;background:var(--atlas-note)}
+.atlas-today p{font-size:var(--atlas-t-line);line-height:1.4;margin:4px 0 8px}
+.atlas-today li>span:first-child{font-weight:700}
 .atlas-questions{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
 .atlas-questions button{border:0;background:var(--atlas-chip);border-radius:22px;min-height:44px;padding:4px 14px;font-size:var(--atlas-t-line);font-weight:600;text-align:left}
 .atlas-questions [aria-pressed=true]{background:var(--atlas-ink);color:var(--atlas-on-dark)}

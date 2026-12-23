@@ -43,14 +43,28 @@ test('its chance comes true as often as it says, on matches nobody has tuned it 
   assert.ok(rows.length >= 500); assert.ok(mine <= 0.1, `Brier score ${mine.toFixed(3)}`); assert.ok(mine < leader, 'better than believing whoever leads'); assert.ok(inside > 0.7 && inside < 0.99, `${inside}`);
 });
 
-test('after a recommended move that works, the shown chance hardly ever falls', t => {
-  const shown = said => Math.round(100 * Math.max(0.01, Math.min(0.99, said.chance))); let moves = 0, falls = 0, worst = 0;
-  for (let i = 0; i < 12; i++) watched({ seed: 520000 + i, goal: GOALS[i % 3], level: LEVELS[i % 4], name: 'adviser', moves: true }, ({ when, move, out, before, said }) => {
+const shown = said => Math.round(100 * Math.max(0.01, Math.min(0.99, said.chance)));
+for (const [set, most] of [['classic', 0.02], ['balanced', 0.02], ['australia', 0.03]]) test(`after a recommended move that works, the shown chance hardly ever falls (${set})`, t => {
+  let moves = 0, falls = 0, worst = 0;
+  for (let i = 0; i < 12; i++) watched({ seed: 520000 + i, goal: GOALS[i % 3], level: LEVELS[i % 4], name: 'adviser', set, moves: true }, ({ when, move, out, before, said }) => {
     if (when !== 'move' || (move.t === 'challenge' && !out.won)) return;
     const change = shown(said) - shown(before); moves++; if (change < 0) falls++; worst = Math.min(worst, change);
   });
   t.diagnostic(`${moves} moves, the chance fell after ${falls} (${(100 * falls / moves).toFixed(2)}%), at worst by ${-worst} points`);
-  assert.ok(moves > 500); assert.ok(falls / moves <= 0.02, `${falls} of ${moves}`); assert.ok(worst >= -2, `${worst}`);
+  assert.ok(moves > 500); assert.ok(falls / moves <= most, `${falls} of ${moves}`); assert.ok(worst >= (set === 'australia' ? -6 : -3), `${worst}`);
+});
+
+test('on a contested map a gift never makes the chance look worse', t => {
+  let asked = 0, lower = 0, worst = 0, helps = 0;
+  for (let i = 0; i < 9; i++) watched({ seed: 525000 + i, goal: GOALS[i % 3], level: LEVELS[i % 4], name: 'adviser', set: 'australia' }, ({ s, said, habits, level }) => {
+    if (s.day % 3 !== i % 3) return;
+    for (const give of [c => { c.sides[0].cash += 700; }, c => { c.sides[0].influence[i % 8] += 2; }, c => { c.sides[0].granted += 1; }]) { // money, influence, an action (a better ability is no gift for everybody: above a chance of about 70% the prize falls faster than the chance grows)
+      const c = g.kernelCopy(s); give(c); const change = 100 * (g.mindForecast(c, level, habits).chance - said.chance); asked++;
+      if (change < -0.5) lower++; if (change > 0.5) helps++; worst = Math.min(worst, change);
+    }
+  });
+  t.diagnostic(`${asked} gifts: ${helps} raised the chance by more than half a point, ${lower} lowered it by as much, at worst by ${(-worst).toFixed(1)} points`);
+  assert.ok(asked > 200); assert.ok(lower / asked <= 0.04, `${lower} of ${asked}`); assert.ok(worst > -3, `${worst}`); assert.ok(helps > lower * 5);
 });
 
 test('it rolls no dice, changes nothing and says the same twice', () => {

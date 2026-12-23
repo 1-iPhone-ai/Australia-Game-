@@ -30,6 +30,7 @@ import { v99OpportunitySubjectName } from '../advice/trustworthy-advice';
 import { decisionDeadlineText } from '../rival/match-flow';
 import { v99ProConClasses } from '../screens/play-screen-v99';
 import { type V111Deal } from '../data/foundations-v111';
+import { V115_RULES_VERSION } from '../data/foundations-v115';
 // </imports>
 // ============================================================================
 // SECTION 20O: V9.3 CONTENT EXPANSION & REPLAYABILITY — MORE SITUATIONS • SAME CORE SYSTEMS
@@ -96,6 +97,8 @@ export interface ContentRegionCtx {
 }
 export interface ContentContext {
   day: number; totalDays: number; seed: number; season: string;
+  /** V11.5: where the next days are known to everybody, a new event begins on the last of them that has none yet (contentAnnounceDay). null = each of them has one; left out = it begins at once. */
+  announce?: number | null;
   regions: Record<string, ContentRegionCtx>;
   /** Current price ÷ base price per resource (market pressure, canonical prices). */
   priceRatio: Record<string, number>;
@@ -560,6 +563,16 @@ function onCooldown(state: MatchContentState, key: string, day: number): number 
   return typeof until === 'number' && until > day ? until : null;
 }
 
+/** V11.5: the last of the known next days that has no event yet: undefined = this match does not know its next days, null = all of them have one. */
+export function contentAnnounceDay(state: any, totalDays: number): number | null | undefined {
+  const skies = Number(state?.rulesVersion) >= V115_RULES_VERSION ? state?.matchBoard?.skies : undefined;
+  if (!Array.isArray(skies) || skies.length === 0) return undefined;
+  for (let i = skies.length - 1; i >= 0; i--) { const day = Number(state.day || 1) + i + 1; if (day < totalDays && skies[i] && !skies[i].event) return day; }
+  return null;
+}
+/** The events that run, and those everybody knows of already. */
+export const contentEventsInSight = (state: any): any[] => [...(state?.activeEvents || []), ...((state?.matchBoard?.skies || []) as any[]).map(sky => sky?.event).filter(Boolean)];
+
 export interface ContentDayPlan {
   state: MatchContentState;
   newContracts: Array<RegionalContract & { v93: any }>;
@@ -567,6 +580,8 @@ export interface ContentDayPlan {
   startCrisis: CrisisChain | null;
   newEvents: Array<{ id: string; name: string; region: string; duration: number; remainingDays: number; effect: any; description: string; v93: { templateId: string; kind: ContentKind; rarity: ContentRarity } }>;
   openedDilemma: ActiveDilemma | null;
+  /** The day `newEvents` begin, when they are announced ahead. */
+  announced?: number;
   notices: Array<{ kind: ContentKind; text: string; priority: number }>;
   evaluation: ContentEvaluation;
 }
@@ -691,7 +706,9 @@ export function planContentDay(ctx: ContentContext, stateIn: MatchContentState, 
   const contentEventsLive = (activeEvents || []).filter(e => e?.v93 && e.v93.kind !== 'crisis').length;
   if (contentEventsLive > 0) suppress('event:*', 'event', 'a content event is already running');
   else if (day < 3) suppress('event:*', 'event', 'the match is just starting');
+  else if (ctx.announce === null) suppress('event:*', 'event', 'something happens on each of the next days already');
   else {
+    const begins = ctx.announce ?? day, tell = (icon: string, t: { title: string; summary: string }): string => (ctx.announce ? `${icon} Coming on day ${begins}: ${t.title}. ${t.summary}` : `${icon} ${t.title}: ${t.summary}`);
     const rareCands = byKind('rare');
     const rareBudgetLeft = P.budgets.rare - st.used.rare;
     let placed = false;
@@ -701,12 +718,12 @@ export function planContentDay(ctx: ContentContext, stateIn: MatchContentState, 
       const c = pick(pool, 'rare');
       const chance = c ? (c.template.rarity === 'exceptional' ? 0.05 : 0.09) * (P.rareFrequency === 'high' ? 1.6 : 1) : 0;
       if (c && contentRoll(ctx.seed, day, 'rare-roll', c.key) < chance) {
-        plan.newEvents.push(eventFromTemplate(c.template as WorldEventTemplate, c.regionId, day));
+        plan.newEvents.push(eventFromTemplate(c.template as WorldEventTemplate, c.regionId, begins));
         if (c.template.rarity === 'exceptional') st.used.exceptional += 1; else st.used.rare += 1;
         st.cooldowns[c.template.id] = day + 999; // once per match
         const fl = (c.template as WorldEventTemplate).setsFlag; if (fl) st.flags[fl.key] = fl.value;
         log({ key: c.key, templateId: c.template.id, kind: 'rare', regionId: c.regionId, day, outcome: 'started', detail: c.reasons[0] });
-        plan.notices.push({ kind: 'rare', text: `✨ ${c.template.title}: ${c.template.summary}`, priority: 2 });
+        plan.notices.push({ kind: 'rare', text: tell('✨', c.template), priority: 2 });
         placed = true;
       } else if (c) suppress(c.key, 'rare', 'eligible — rare roll not met (rare by design)');
     } else if (rareCands.length) suppress('rare:*', 'rare', 'rare-event budget used');
@@ -715,15 +732,17 @@ export function planContentDay(ctx: ContentContext, stateIn: MatchContentState, 
       else {
         const c = pick(byKind('event'), 'event');
         if (c && contentRoll(ctx.seed, day, 'event-roll', c.key) < 0.22) {
-          plan.newEvents.push(eventFromTemplate(c.template as WorldEventTemplate, c.regionId, day));
+          plan.newEvents.push(eventFromTemplate(c.template as WorldEventTemplate, c.regionId, begins));
           st.used.nationalEvents += 1; st.cooldowns[c.template.id] = day + c.template.cooldownDays;
           const fl = (c.template as WorldEventTemplate).setsFlag; if (fl) st.flags[fl.key] = fl.value;
           log({ key: c.key, templateId: c.template.id, kind: 'event', regionId: c.regionId, day, outcome: 'started', detail: c.reasons[0] });
-          plan.notices.push({ kind: 'event', text: `📰 ${c.template.title}: ${c.template.summary}`, priority: 3 });
+          plan.notices.push({ kind: 'event', text: tell('📰', c.template), priority: 3 });
         } else if (c) suppress(c.key, 'event', 'eligible — not triggered today (seeded chance)');
       }
     }
   }
+
+  if (ctx.announce && plan.newEvents.length > 0) plan.announced = ctx.announce;
 
   // 7) Dilemmas — one at a time; regional spacing; arise only from real conditions.
   if (st.activeDilemma) suppress('dilemma:*', 'dilemma', 'a decision is already waiting');
@@ -2099,7 +2118,10 @@ export function applyContentPlanToState(state: any, plan: ContentDayPlan): any {
     out.crisisChainState = { ...(state.crisisChainState || createDefaultCrisisChainState()), activeCrisisChains: chains };
   }
   let events: any[] = [...(state.activeEvents || [])];
-  plan.newEvents.forEach(e => { if (!events.some(x => x.id === e.id)) events.push(e); });
+  // V11.5: an event that is announced ahead goes to its day in the outlook; the rulebook lets it begin that morning.
+  const skies: any[] = state.matchBoard?.skies || [], at = plan.announced === undefined ? -1 : plan.announced - Number(state.day || 1) - 1;
+  if (at >= 0) { if (skies[at] && !skies[at].event) out.matchBoard = { ...state.matchBoard, skies: skies.map((sky, i) => (i === at ? { ...sky, event: plan.newEvents[0] } : sky)) }; }
+  else plan.newEvents.forEach(e => { if (!events.some(x => x.id === e.id)) events.push(e); });
   events = syncContentCrisisEvents(events, chains);
   out.activeEvents = events;
   const grid = state.infrastructureProjects?.infra_v93_national_grid;

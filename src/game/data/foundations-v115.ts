@@ -67,8 +67,8 @@ const V115_CHARACTER_TEXTS: Readonly<Record<string, V115CharacterText>> = {
 };
 /** What a contested match adds or changes. */
 const V115_CONTESTED_TEXTS: Readonly<Record<string, Partial<V115CharacterText>>> = {
-  Businessman: { perk: 'Earns 25% more from every win and every sale. Buys businesses at half price, and they pay 65% more' },
-  Explorer: { perk: 'Finds a second good on every trip. Backs a region for a quarter of the price' },
+  Tourist: { perk: 'The second try takes no action, and its odds are 10 points better', special: 'Once per day, a failed challenge can be tried again, with odds 10 points better' },
+  Businessman: { perk: 'Earns 50% more from every win and every sale. Backs regions for free and buys businesses at half price' },
   Scientist: { description: 'Once a day a challenge of difficulty 1 is certain' }
 };
 
@@ -89,7 +89,7 @@ export const V115_RULE_CHOICES: readonly { readonly contested: boolean; readonly
   { contested: false, title: 'Classic', text: 'You and the rival each have sites of your own and cannot take anything from each other. Whoever plays the better match wins.' },
   {
     contested: true, title: V115_CONTESTED_LABEL,
-    text: 'One map for both of you. A site either of you wins is closed to both until the season turns. Wins and backing build influence, and a lead of 2 holds the region: it pays you every night. Stakes and pay rise with every season, so the last week can still turn the match. Played on the Atlas.'
+    text: 'One map for both of you. A site either of you wins is closed to both until the season turns. Wins and backing build influence, and a lead of 2 holds the region: it pays you every night. Every season brings a decision for both of you and higher stakes, so the last week can still turn the match. Played on the Atlas.'
   }
 ];
 
@@ -97,6 +97,7 @@ export const V115_RULE_CHOICES: readonly { readonly contested: boolean; readonly
 export const V115_CHANGELOG: readonly string[] = [
   'V11.5 - Contested Australia',
   'A new way to play, to try out: Contested Australia. You and the rival share one map, fight for its sites and hold regions that pay every night. Choose it beside Classic when you start a match against the AI.',
+  'Once a season both sides of a contested match answer the same question: a harbour to repair, a film crew in town, a host for the national games. You see it coming, and every answer changes something.',
   'Four characters, four strengths of equal weight. The Tourist gets a second chance, the Businessman earns more, the Explorer travels for less, the Scientist has one sure win a day. (New one-player matches; matches you have already started stay as they are.)',
   'Three days ahead: you and the rival both see the weather and the regional events of the next three days.'
 ];

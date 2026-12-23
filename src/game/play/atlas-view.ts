@@ -122,13 +122,13 @@ export function atlasImagine({ s, ahead, foresee }: AtlasScene, after: KernelSta
     ahead: ahead.ahead.map((day, i) => [moved(day[0], is.ahead[i][0], was.ahead[i][0]), moved(day[1], is.ahead[i][1], was.ahead[i][1]), moved(day[2], is.ahead[i][2], was.ahead[i][2])] as const)
   };
 }
-/** From which difference on a change of the chance is worth a verdict: two points, and four on a contested map, where a single move is told about twice as large as it turns out (tools/lab/whatif.mjs). */
-export const atlasNotable = (s: KernelState): number => (s.rules.contest ? 0.04 : 0.02);
+/** From which difference on a change of the chance is worth a verdict: two points. Smaller ones are lost in the noise of a match (tools/lab/whatif.mjs). */
+export const ATLAS_NOTABLE = 0.02;
 /** What a change does to the chance to win, or to the finish of somebody who plays alone: a verdict and both numbers. */
 export function atlasChange({ s, rival }: AtlasScene, was: Pick<MindForecast, 'chance' | 'end'>, is: Pick<MindForecast, 'chance' | 'end'>): string {
   if (rival === '') { const gain = is.end[0] - was.end[0], much = Math.abs(gain) > 0.02 * Math.max(1, was.end[0]); return `${much ? (gain > 0 ? 'That helps.' : 'I would not.') : 'It changes little.'} Your likely finish ${atlasAbout(s, was.end[0]) === atlasAbout(s, is.end[0]) ? `stays at ${atlasAbout(s, was.end[0])}` : `goes from ${atlasAbout(s, was.end[0])} to ${atlasAbout(s, is.end[0])}`}.`; }
   const gain = is.chance! - was.chance!;
-  return `${gain < -atlasNotable(s) ? 'I would not.' : gain > atlasNotable(s) ? 'That helps.' : 'It changes little.'} Your win chance ${atlasChance(is.chance!) === atlasChance(was.chance!) ? `stays at ${atlasChance(was.chance!)}` : `goes from ${atlasChance(was.chance!)} to ${atlasChance(is.chance!)}`}.`;
+  return `${gain < -ATLAS_NOTABLE ? 'I would not.' : gain > ATLAS_NOTABLE ? 'That helps.' : 'It changes little.'} Your win chance ${atlasChance(is.chance!) === atlasChance(was.chance!) ? `stays at ${atlasChance(was.chance!)}` : `goes from ${atlasChance(was.chance!)} to ${atlasChance(is.chance!)}`}.`;
 }
 
 // ---- What to do next -------------------------------------------------------------------------------------------------
@@ -153,7 +153,7 @@ export function atlasMoveOf(s: KernelState, move: KernelMove, wait: string): Atl
     case 'work': return say('Work for wages', atlasCash(V101_WORK_WAGE));
     case 'extra': return say('Buy one more action', atlasCash(kernelExtraPrice(s, 0)));
     case 'stake': return say(`Hold ${atlasRegionName(s, move.region)}`, atlasCash(move.amount));
-    case 'back': return say(`Back ${atlasRegionName(s, move.region)}`, atlasCash(kernelBackingPrice(s, 0)));
+    case 'back': { const price = kernelBackingPrice(s, 0); return say(`Back ${atlasRegionName(s, move.region)}`, price > 0 ? atlasCash(price) : 'free'); }
     case 'invest': return say(`${s.levels[move.region] > 0 ? 'Expand' : 'Buy'} ${t.business[move.region].name}`, atlasCash(kernelBusinessPrice(s, move.region, 0)));
     case 'decide': return say(atlasOptionName(s, move.option), atlasOptionPrice(s, move.option));
     case 'cashout': return say(`Give up ${atlasRegionName(s, move.region)}`, atlasPlus(Math.floor(s.stakes[move.region] * 0.5)));
@@ -430,7 +430,7 @@ export function atlasCompare({ s, rival, ahead, foresee }: AtlasScene): AtlasAns
     ...(s.rules.contest ? [['Sites only', { ...MIND_STEADY, land: 0 }] as const] : []), ...(s.rules.contest && stays ? [] : [['Small stakes only', { ...MIND_STEADY, low: 0.1, high: 0.1, cap: 200 }] as const])
   ];
   const rows = ways.map(([name, style]) => ({ name, said: style ? foresee(s, style) : ahead })).map(row => ({ ...row, rank: alone ? row.said.end[0] : row.said.chance!, last: row.said.ahead[row.said.ahead.length - 1] })).filter((row, i, all) => all.findIndex(x => Math.abs(x.said.end[0] - row.said.end[0]) < 0.5 && Math.abs(x.last[1] - row.last[1]) < 0.5) === i).sort((a, b) => b.rank - a.rank); // two that come to the same moves are one
-  const [first, second] = rows, close = second !== undefined && (alone ? first.rank - second.rank < 0.02 * Math.max(1, first.rank) : first.rank - second.rank < atlasNotable(s));
+  const [first, second] = rows, close = second !== undefined && (alone ? first.rank - second.rank < 0.02 * Math.max(1, first.rank) : first.rank - second.rank < ATLAS_NOTABLE);
   const best = alone ? `about ${atlasAbout(s, first.rank)}` : atlasChance(first.rank);
   return {
     title: close ? `Too close to call: ${first.name.toLowerCase()} or ${second.name.replace(/^[A-Z]/, letter => letter.toLowerCase())}.` : alone ? `${first.name} brings most: ${best}.` : `${first.name} wins most often: ${best}.`,
@@ -448,7 +448,7 @@ function atlasBackingHere(scene: AtlasScene): { readonly label: string; readonly
     label: `What if I back ${atlasRegionName(s, region)}?`,
     answer: () => {
       const why = kernelRefusal(s, 0, move), after = kernelCopy(s);
-      if (why !== null) return { title: kernelActionsLeft(s, 0) < 1 ? 'End the day first.' : 'Not today.', blocks: [{ kind: 'text', text: why }] };
+      if (why !== null) return { title: kernelActionsLeft(s, 0) < 1 ? 'End the day first.' : 'Not today.', blocks: [{ kind: 'text', text: atlasNamed(s, why) }] };
       kernelPlay(after, 0, move, () => 0);
       const bet = atlasStakes(s, scene.stake).bet, sites = atlasOpen(s, region).map(site => atlasOffer(s, site, bet)).sort((a, b) => b.worth - a.worth), top = sites[0];
       return {

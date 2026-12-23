@@ -250,7 +250,7 @@ export class KernelPlay {
   }
 
   /** The same forecast for another position of this match (a move that was only imagined), or for another way to go on. */
-  foresee(s: KernelState, style?: MindStyle, anew?: boolean): MindForecast { this.past(); return mindForecast(s, this.level, this.habits, style, anew); }
+  foresee(s: KernelState, style?: MindStyle, anew?: boolean): MindForecast { if (!this.past().first) this.habits.begins(this.look()); return mindForecast(s, this.level, this.habits, style, anew); }
 
   /** What the adviser recommends to the player now, for the stake that was chosen. Null = end the day. */
   advice(stake: number | null = null): KernelMove | null { return atlasAdvice({ s: this.look(), stake, ahead: this.outlook(), foresee: (state, style, anew) => this.foresee(state, style, anew) }); }

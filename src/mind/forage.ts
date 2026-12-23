@@ -162,9 +162,9 @@ export function mindForage(s: KernelState, seat: KernelSeat, style: MindStyle = 
     if (left >= MIND_REST && offer === null && stay > V101_WORK_WAGE) return mindChallenge(s, side, best, sure);
     if (trip === 0 && go >= 0 && rate > stay) return { t: 'travel', to: go };
     const price = kernelExtraPrice(s, seat);
-    return mayBuy && stay > price * style.extra && side.cash > price * 4 ? { t: 'extra' } : null;
+    return mayBuy && stay > price * style.extra * (contest ? reach.keen : 1) && side.cash > price * 4 ? { t: 'extra' } : null;
   }
-  if (stay > 0 && (stay >= rate * style.leave || here === style.home)) return act();
+  if (stay > 0 && (stay >= rate * style.leave * (contest && s.rules.goal !== 'challenges' ? reach.settle : 1) || here === style.home)) return act();
   if (go >= 0 && rate > V101_WORK_WAGE) return { t: 'travel', to: go };
   return stay > V101_WORK_WAGE ? act() : { t: 'work' };
 }

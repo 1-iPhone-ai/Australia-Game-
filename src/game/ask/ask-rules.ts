@@ -24,7 +24,7 @@ import {
   askText,
 } from './ask-parts';
 import { askSayHandover, askWaiting } from './ask-moves';
-import { askContestRegion, askOnce, askSayBusiness, askTurns } from './ask-contest';
+import { askContestRegion, askOnce, askSayBusiness, askSayDecision, askSayDecisions, askTurns } from './ask-contest';
 import { askSayWay } from './ask-days';
 import {
   askSayHere, askSayHistory, askSayLanguage, askSayLoad, askSayOrder, askSayPlanTab, askSayPlayers, askSayRecords, askSayScreen, askSayStuck, askSayTurns,
@@ -65,6 +65,7 @@ export function askSayFacts(c: AskTable, r: AskRequest): AskSaid {
     case 'worst': return askSayWorst(c);
     case 'cash': return { title: `You have ${atlasCash(Math.floor(side.cash))} in cash.`, blocks: [askFacts([atlasSales(s).length > 0 ? askRow('Goods', `sell for ${atlasCash(atlasBagWorth(s))} here`) : null, kernelDebt(side) > 0 ? askRow('Loans', `you owe ${atlasCash(kernelDebt(side))}`) : null, askRow('Net worth', atlasCash(Math.floor(kernelGoalValue(s, 0, 'netWorth')))), alone ? null : askRow(foe, `${atlasCash(Math.floor(s.sides[1].cash))} in cash`)])], next: ['Where did my money go?', 'How do I get more money fast?', next[0]] };
     case 'bag': { const goods = side.goods.flatMap((units, good) => (units >= 1 ? [[good, Math.floor(units)] as const] : [])), rows = goods.map(([good, units]) => askRow(atlasGoods(s, [[good, units]]), `sells for ${atlasCash(atlasSum(kernelSale(s, 0, good, units)))} here`)); return { title: rows.length > 0 ? `You carry ${goods.length > 3 ? atlasMany(Math.floor(side.held), 'item') : atlasGoods(s, goods)}.` : 'Your bag is empty.', blocks: [...(rows.length > 0 ? [askFacts(rows)] : []), askText(`${rows.length > 0 ? '' : 'Every trip finds something to sell. '}There is room for ${KERNEL_SPACE} in all. Goods do not go off, and carrying them costs nothing.`)], next: ['Should I sell now?', 'Where do my goods sell best?', next[1]] }; }
+    case 'decision': return askSayDecision(c);
     case 'weather': case 'tomorrow': return askSayWeather(c, r.about === 'tomorrow', r);
     case 'level': return {
       title: `You are level ${side.level}. Each level makes every chance 7 points better.`,
@@ -210,7 +211,7 @@ export function askTalentsOf(who: KernelCharacter, self: boolean): string {
   return [
     sure > 0 ? `Once a day a site of difficulty ${sure} or less is a sure win.` : '', second > 0 ? `After a loss ${you} may try the same site again at once, with ${Math.round(second * 100)} points better odds.` : second === 0 ? `After a loss ${you} may try the same site again at once: the same odds, a new stake and no action.` : '', chance > 0 ? `Every chance is ${Math.round(chance * 100)} points better.` : '',
     prize > 1 ? `Wins pay ${askShare(prize - 1)} more.` : '', sale > 1 ? `Goods sell for ${askShare(sale - 1)} more.` : '', stride ? 'The first trip of a day takes no action.' : '', fare < 1 ? `Trips cost ${askShare(1 - fare)} less.` : '', find >= 1 ? 'Every trip finds a second good.' : find > 0 ? `Trips find ${askShare(find)} more.` : '', xp > 1 ? `${self ? 'You learn' : 'It learns'} ${askShare(xp - 1)} faster.` : '',
-    trade < 1 ? `Businesses cost ${askShare(1 - trade)} less.` : '', pays > 1 ? `Businesses pay ${askShare(pays - 1)} more.` : '', claim < 1 ? `Backing a region costs ${askShare(1 - claim)} less.` : ''
+    trade < 1 ? `Businesses cost ${askShare(1 - trade)} less.` : '', pays > 1 ? `Businesses pay ${askShare(pays - 1)} more.` : '', claim <= 0 ? 'Backing a region costs no money.' : claim < 1 ? `Backing a region costs ${askShare(1 - claim)} less.` : ''
   ].filter(text => text !== '').join(' ');
 }
 
@@ -269,6 +270,7 @@ export function askExplain(c: AskTable, topic: string, r: AskRequest = ASK_NO_RE
         askRow('Gold diamond', 'you'), alone ? null : askRow('Magenta circle', foe), askRow('Small signs', `a dark ring is an open site, a gold tick one you have won${s.rules.contest?.shared ? ', a magenta cross one the rival has won' : ''}`), askRow('White tags', 'your odds at the open sites of the region you selected'), s.star >= 0 && (s.rules.contest?.star ?? 1) > 1 ? askRow('White star', 'the star region: it pays double') : null
       ])], next: ['Where should I go?', 'Which site is best?', next[0]]
     };
+    case 'decisions': return askSayDecisions(c);
     case 'turns': return askSayTurns(c);
     case 'order': return askSayOrder(c);
     case 'screen': return askSayScreen(c, r);
@@ -303,6 +305,7 @@ export function askStandsFor(c: AskTable, topic: string, r: AskRequest): string 
   const card = ASK_CARDS.find(([id]) => id === topic), { tables: t } = c.s.rules;
   if (!card || c.alone && (topic.startsWith('rival/') || ['standing/need', 'standing/when', 'why/chance', 'region/stop', 'facts/tie', 'explain/turns'].includes(topic))) return null;
   if (['region/influence', 'region/star', 'region/back', 'region/business'].includes(topic) && !atlasByInfluence(c.s)) return null; // no such thing in this match
+  if (topic.endsWith('/decision') || topic.endsWith('/decisions')) { if (!c.s.rules.contest) return null; }
   if (topic === 'explain/ability' && r.who !== null) return `What can the ${r.who} do?`;
   const named: Readonly<Record<string, string | null>> = {
     region: r.region === null ? null : atlasRegionName(c.s, r.region), site: r.site === null ? null : t.sites[r.site].name, good: r.good === null ? null : t.goods[r.good], place: r.site !== null ? t.sites[r.site].name : r.region !== null ? atlasRegionName(c.s, r.region) : null,

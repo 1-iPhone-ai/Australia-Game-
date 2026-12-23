@@ -11,8 +11,8 @@ import { MIND_STEADY } from '../../mind/forage';
 import { type MindForecast, mindIf } from '../../mind/forecast';
 import { ATLAS_MINUS, atlasCash, atlasList, atlasMany, atlasOffer, type AtlasOffer, atlasPlus, atlasSales, atlasStakes, atlasValue } from '../play/atlas-quotes';
 import {
-  atlasAbout, atlasBetween, atlasChance, atlasEnding, atlasFinish, atlasImagine, atlasLead, atlasMoveOf, atlasNotable, atlasOpen, atlasRegionName,
-  type AtlasScene, atlasSum, atlasTake, atlasWorth,
+  ATLAS_NOTABLE, atlasAbout, atlasBetween, atlasChance, atlasEnding, atlasFinish, atlasImagine, atlasLead, atlasMoveOf, atlasNamed, atlasOpen,
+  atlasRegionName, type AtlasScene, atlasSum, atlasTake, atlasWorth,
 } from '../play/atlas-view';
 import { atlasByInfluence } from '../play/atlas-contest';
 import { type AskRequest } from './ask-request';
@@ -103,12 +103,12 @@ export const askTries = (past: KernelChronicle, seat: KernelSeat): AskTry[] => p
 
 /** Cash on the first morning. Before the first move nothing has been written down yet, and it is the cash of now. */
 export const askFirstCash = (past: KernelChronicle, s: KernelState, seat: KernelSeat): number => (past.values.length > 0 ? past.cash[seat] : s.sides[seat].cash);
-const askMoneyKind = ({ move, won }: KernelOutcome): string => (move.t === 'challenge' ? (won ? 'won' : 'lost') : move.t === 'sell' || move.t === 'buy' || move.t === 'craft' ? 'goods' : move.t === 'travel' ? 'trips' : move.t === 'work' ? 'work' : move.t === 'extra' ? 'extra' : move.t === 'borrow' || move.t === 'repay' ? 'loans' : 'regions');
+const askMoneyKind = ({ move, won }: KernelOutcome): string => (move.t === 'challenge' ? (won ? 'won' : 'lost') : move.t === 'sell' || move.t === 'buy' || move.t === 'craft' ? 'goods' : move.t === 'travel' ? 'trips' : move.t === 'work' ? 'work' : move.t === 'extra' ? 'extra' : move.t === 'borrow' || move.t === 'repay' ? 'loans' : move.t === 'decide' ? 'decisions' : 'regions');
 const askMoneyRows = (moves: readonly KernelPast[], seat: KernelSeat): Array<readonly [string, number]> => {
-  const sums: Record<string, number> = { won: 0, lost: 0, goods: 0, trips: 0, work: 0, regions: 0, extra: 0, loans: 0 };
+  const sums: Record<string, number> = { won: 0, lost: 0, goods: 0, trips: 0, work: 0, regions: 0, decisions: 0, extra: 0, loans: 0 };
   for (const { out } of moves) if (out.seat === seat) sums[askMoneyKind(out)] += out.cash;
   const backed = moves.some(({ out }) => out.move.t === 'back' || out.move.t === 'invest');
-  return [['Sites won', sums.won], ['Sites lost', sums.lost], ['Goods', sums.goods], ['Trips', sums.trips], ['Wages', sums.work], [backed ? 'Backing and businesses' : 'Regions', sums.regions], ['Extra actions', sums.extra], ['Loans', sums.loans]];
+  return [['Sites won', sums.won], ['Sites lost', sums.lost], ['Goods', sums.goods], ['Trips', sums.trips], ['Wages', sums.work], [backed ? 'Backing and businesses' : 'Regions', sums.regions], ['Decisions', sums.decisions], ['Extra actions', sums.extra], ['Loans', sums.loans]];
 };
 /** Where a side's money came from and where it went, from the journal. The rows add up to the change of its cash. */
 export function askMoney(past: KernelChronicle, s: KernelState, seat: KernelSeat): readonly (readonly [string, number])[] {
@@ -157,7 +157,7 @@ export function askPlayed(c: AskTable, label: string, moves: readonly KernelMove
   const after = kernelCopy(c.s), spread: KernelSpread = { v: [0, 0] };
   for (const move of moves) {
     const why = kernelRefusal(after, 0, move);
-    if (why !== null) return { label, moves, why, said: null, after: null };
+    if (why !== null) return { label, moves, why: atlasNamed(c.s, why), said: null, after: null };
     kernelExpect(after, 0, move, spread);
   }
   return { label, moves, why: '', said: askOutcome(atlasImagine(c.scene, after, anew)), after };
@@ -178,7 +178,7 @@ export function askAttempted(c: AskTable, site: number, amount: AskRequest['amou
     s = there.after;
   }
   const offer = askOffer(c, site, amount, s), moves = [...trip, offer.move], why = kernelRefusal(s, 0, offer.move);
-  if (why !== null) return { label: place.name, moves, why, said: null, after: null };
+  if (why !== null) return { label: place.name, moves, why: atlasNamed(s, why), said: null, after: null };
   const won = askOutcome(scene.foresee(mindIf(s, offer.move, true)!)), lost = askOutcome(scene.foresee(mindIf(s, offer.move, false)!)), mix = (a: number, b: number): number => offer.chance * a + (1 - offer.chance) * b;
   return {
     label: place.name, moves, why: '', after: null, won, lost,
@@ -224,7 +224,7 @@ export function askTrial(c: AskTable, r: AskRequest): AskTrial | null {
 
 /** The answer to "Should I?": I would, you could, or I would not, and what it does to the chance to win. */
 export function askVerdict(c: AskTable, said: AskOutcome): string {
-  const { ahead } = c.scene, was = c.alone ? ahead.end[0] : ahead.chance!, is = c.alone ? said.end[0] : said.chance!, gain = c.alone ? (is - was) / Math.max(1, was) : is - was, much = c.alone ? 0.02 : atlasNotable(c.s);
+  const { ahead } = c.scene, was = c.alone ? ahead.end[0] : ahead.chance!, is = c.alone ? said.end[0] : said.chance!, gain = c.alone ? (is - was) / Math.max(1, was) : is - was, much = c.alone ? 0.02 : ATLAS_NOTABLE;
   return `${gain < -much ? 'I would not' : gain > much ? 'I would' : 'You could'}: ${askMoved(c, said)}.`;
 }
 /** "your win chance goes from 60% to 63%" */
@@ -236,7 +236,7 @@ export function askMoved(c: AskTable, said: Pick<AskOutcome, 'chance' | 'end'>, 
 /** Plans or moves side by side, the best first. Closer than two points is too close to call. */
 export function askRanked(c: AskTable, rows: readonly { readonly name: string; readonly said: AskOutcome; readonly moves?: readonly KernelMove[]; readonly about?: string }[], verb: (name: string) => string, foot: string): AskSaid {
   const { s, alone } = c, ranked = rows.map(row => ({ ...row, rank: alone ? row.said.end[0] : row.said.chance! })).sort((a, b) => b.rank - a.rank), [first, second] = ranked;
-  const close = second !== undefined && first.rank - second.rank < (alone ? 0.02 * Math.max(1, first.rank) : atlasNotable(s));
+  const close = second !== undefined && first.rank - second.rank < (alone ? 0.02 * Math.max(1, first.rank) : ATLAS_NOTABLE);
   const offers = ranked.flatMap(row => (row.moves?.length ? [askButton(c, row.moves[0])] : [])), plain = (name: string): string => (s.rules.tables.sites.some(site => site.name === name) ? name : askLower(name)); // a site keeps its capital letter
   return {
     title: close ? `Too close to call: ${plain(first.name)} or ${plain(second.name)}.` : `${verb(first.name)}: ${alone ? `about ${atlasAbout(s, first.rank)}` : atlasChance(first.rank)}.`,

@@ -6,7 +6,7 @@ import { type KernelTables } from './tables';
 import { type KernelState, PERK_LUCKY } from './state';
 import { kernelAsked, kernelDecision, kernelDecisionText, kernelDeedWords } from './decisions';
 import { KERNEL_SPACE, kernelHas, kernelHolder, type KernelOutcome, kernelRegionName } from './play';
-import { type KernelNight } from './night';
+import { kernelFadingShare, type KernelNight } from './night';
 // </imports>
 // What happened, in sentences. They are written from the outcome the rulebook returns, never worked out a second time,
 // so a message cannot name another amount than the one that was paid.
@@ -21,7 +21,7 @@ export interface KernelNote {
   readonly by?: 'copilot';
 }
 
-const kernelCapital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
+export const kernelCapital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 const kernelAnd = (names: readonly string[]): string => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
 /** "2 × Coral and Sugar" */
 const kernelGoods = (t: KernelTables, goods: readonly number[]): string => {
@@ -84,7 +84,7 @@ export function kernelStory(before: KernelState, after: KernelState, out: Kernel
     case 'cashout': say(`Cashed out of ${kernelRegionName(t, move.region)} for ${cash}.`, `cashed out of ${kernelRegionName(t, move.region)} for ${cash}.`, 'money'); break;
     case 'back': {
       const name = kernelRegionName(t, move.region);
-      say(`Backed ${name} for ${cash}.`, `backed ${name} for ${cash}.`, 'info');
+      say(out.cash === 0 ? `Backed ${name}.` : `Backed ${name} for ${cash}.`, out.cash === 0 ? `backed ${name}.` : `backed ${name} for ${cash}.`, 'info');
       grip(move.region);
       break;
     }
@@ -139,7 +139,7 @@ export function kernelNightStory(before: KernelState, after: KernelState, night:
   say(`Day ${night.day} begins. ${t.weathers[night.weather]}; ${KERNEL_TRENDS[night.trend] ?? 'prices moved'}.`, 'info', true);
   if (night.season !== undefined) say(`${t.seasons[night.season]} begins: every challenge is open again.`, 'info', true);
   if (after.chapter !== before.chapter && after.rules.contest) {
-    const { lead, keep } = after.rules.contest, star = after.star >= 0 ? `${kernelRegionName(t, after.star)} is the star region now and pays double.` : '', faded = lead > 0 && keep < 1 ? 'Half of all influence has faded.' : '';
+    const { lead, keep } = after.rules.contest, star = after.star >= 0 ? `${kernelRegionName(t, after.star)} is the star region now and pays double.` : '', faded = lead > 0 && keep < 1 ? `${kernelCapital(kernelFadingShare(keep))} of all influence has faded.` : '';
     if (star + faded !== '') say([star, faded].filter(Boolean).join(' '), 'info', true);
   }
   const asked = kernelAsked(after);

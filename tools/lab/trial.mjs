@@ -2,6 +2,7 @@
 // character and difficulty before anyone plays it by hand"). It can be stopped and started again: what is in the file is not played twice.
 //   node tools/lab/trial.mjs --out trial.jsonl [--sets races,sites,australia] [--sides equal,adviser] [--levels easy,medium,hard,expert]
 //        [--matches 2000 per character and level] [--from 1000000] [--goal money] [--jobs 3]
+//        [--contest '{…}' --talents '{…}'  change the numbers of a set, for tuning only]
 //   node tools/lab/trial.mjs --report trial.jsonl
 // equal    both seats are played by the rival's brain of that level: how the rules play when nobody is better
 // adviser  the player follows the Atlas's advice against a rival of that level: how hard each level is
@@ -11,13 +12,13 @@ import fs from 'node:fs';
 import { about, aside, inParts, lab, option, PEOPLE, without } from './match.mjs';
 
 const LEVELS = ['easy', 'medium', 'hard', 'expert'], BLOCK = 30, list = (name, otherwise) => option(name, otherwise).split(',');
-const out = option('out'), matches = Number(option('matches', '2000')), from = Number(option('from', '1000000')), goal = option('goal', 'money'), jobs = Number(option('jobs', '3'));
+const out = option('out'), matches = Number(option('matches', '2000')), from = Number(option('from', '1000000')), goal = option('goal', 'money'), jobs = Number(option('jobs', '3')), change = JSON.parse(option('contest', '{}')), people = option('talents') ? JSON.parse(option('talents')) : undefined;
 const read = file => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter(line => line.startsWith('{')).map(line => JSON.parse(line)) : []);
 const name = b => [b.set, b.goal, b.sides, b.level, b.who, b.at].join(' ');
 
 /** One block: matches number at … at + n − 1 of a character on a level. The dice depend on the number, the character and the level, never on the rule set. */
 function block({ g, rules, player, play, refused }, b) {
-  const rule = rules({ set: b.set, goal }), half = () => 0.5, foes = [0, 1, 2, 3].filter(x => x !== b.who), kinds = {}, pairs = Object.fromEntries(foes.map(foe => [foe, { n: 0, won: 0, late: 0, keep: 0, cash: [0, 0] }]));
+  const rule = rules({ set: b.set, goal, ...(option('contest') ? { contest: change } : {}) }), half = () => 0.5, foes = [0, 1, 2, 3].filter(x => x !== b.who), kinds = {}, pairs = Object.fromEntries(foes.map(foe => [foe, { n: 0, won: 0, late: 0, keep: 0, cash: [0, 0] }]));
   let asked = 0, changed = 0;
   for (let k = b.at; k < b.at + b.n; k++) {
     const foe = foes[k % 3], seed = 3000000 + from + 16 * k + 4 * b.who + LEVELS.indexOf(b.level), rival = () => player(`rival:${b.level}`, { seed: seed + 0.5 }), taken = [new Set(), new Set()], leads = [];
@@ -30,7 +31,7 @@ function block({ g, rules, player, play, refused }, b) {
       return move;
     };
     const s = play({
-      seed, who: [PEOPLE[b.who], PEOPLE[foe]], players: [thinks, rival()], rules: rule,
+      seed, who: [PEOPLE[b.who], PEOPLE[foe]], players: [thinks, rival()], rules: rule, ...(people ? { talents: people } : {}),
       watch: {
         move: (st, seat, m, done) => { if (!done.ok) return; if (!aside(m)) kinds[m.t] = (kinds[m.t] ?? 0) + 1; if (m.t === 'challenge' && done.won) taken[seat].add(m.site); },
         night: st => { leads.push(Math.sign(g.kernelGoalValue(st, 0, goal) - g.kernelGoalValue(st, 1, goal))); if (st.season !== season) { season = st.season; taken.forEach(x => x.clear()); } }

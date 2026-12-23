@@ -1,11 +1,13 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { V115_RULES_VERSION } from '../game/data/foundations-v115';
-import { kernelCopy, type KernelState } from '../kernel/state';
+import { kernelCopy, type KernelSeat, type KernelState } from '../kernel/state';
 import { kernelActionsLeft, kernelGoalValue, type KernelMove, kernelPlay } from '../kernel/play';
-import { type KernelStep } from '../kernel/journal';
+import { kernelPrint, type KernelStep } from '../kernel/journal';
 import { type KernelReader } from '../kernel/chronicle';
+import { MIND_GOAL } from './goal';
 import { MIND_STEADY, type MindStyle } from './forage';
-import { mindLater, type MindLater, mindNormal, mindToday, type MindToday } from './outlook';
+import { MIND_DECIDE, mindAbilityWorth, mindMapPays, mindTriesLeft } from './contend';
+import { mindCourse, type MindCourse, mindLater, type MindLater, mindNormal, mindToday, type MindToday } from './outlook';
 import { MindJudge } from './judge';
 // </imports>
 // The one forecast. Every screen, every answer and every comparison that looks ahead reads it, so they cannot disagree.
@@ -124,8 +126,7 @@ export class MindHabits implements KernelReader {
   quality = 1;
   private readonly judge = new MindJudge();
   private morning: KernelState | null = null;
-  private evening: KernelState | null = null;
-  private usual: MindLater | null = null;
+  private usual: MindCourse | null = null;
 
   start(s: KernelState | null): void {
     this.days = 0; this.quality = 1; this.morning = null;
@@ -143,24 +144,16 @@ export class MindHabits implements KernelReader {
     this.dawn(state);
   }
 
-  private dawn(s: KernelState): void { this.morning = kernelCopy(s); this.evening = this.usual = null; this.judge.look(s); }
+  private dawn(s: KernelState): void { this.morning = kernelCopy(s); this.usual = null; this.judge.look(s); }
+  /** Before the first move there is no journal: the match as it stands is its own morning. */
+  begins(s: KernelState): void { if (!this.morning || kernelPrint(this.morning) !== kernelPrint(s)) this.dawn(s); }
 
-  /**
-   * The days after today as they looked this morning, or null when `s` belongs to another day. `evening` = how today is
-   * going to end now: when somebody backs a region or buys a business that was not planned, or leaves one out, a contested
-   * map pays differently from tonight, and the days are worked out from there. (Luck with a site changes nothing about them.
-   * And in a match for regions the count itself says at once what a backing has changed.)
-   */
-  later(s: KernelState, style: MindStyle, evening: KernelState): MindLater | null {
+  /** The course of the match as it looked this morning, or null when `s` belongs to another day. */
+  course(s: KernelState): MindCourse | null {
     if (!this.morning || this.morning.day !== s.day || this.morning.over) return null;
-    this.evening ??= mindToday(kernelCopy(this.morning)).evening;
-    if (s.rules.goal !== 'regions' && mindMapMoved(this.evening, evening)) return null;
-    return style === MIND_STEADY ? this.usual ??= mindLater(this.evening, style, mindFoe(s)) : mindLater(this.evening, style, mindFoe(s));
+    return this.usual ??= mindCourse(this.morning, MIND_STEADY, mindFoe(s));
   }
 }
-
-/** Whether two evenings of the same day differ in what was put into a contested map: other regions backed, or another owner or step of a business. */
-const mindMapMoved = (a: KernelState, b: KernelState): boolean => a.sides.some((side, seat) => side.backed !== b.sides[seat].backed || side.answer !== b.sides[seat].answer) || a.owners.some((owner, r) => owner !== b.owners[r] || a.levels[r] !== b.levels[r]);
 
 const mindRow = (row: readonly number[], name: string): number => row[MIND_PEOPLE.indexOf(name)] ?? row.reduce((sum, x) => sum + x, 0) / row.length;
 
@@ -232,12 +225,35 @@ function mindEvenings(s: KernelState, level: MindLevel, habits: MindHabits | nul
   });
 }
 
+/** Abilities a decision has given: what a side has beyond its start and its levels. */
+const mindSchooled = (s: KernelState, seat: KernelSeat): readonly number[] => s.sides[seat].stats.map((value, i) => value - s.sides[seat].who.stats[i] - s.sides[seat].level + 1);
+/** This morning's days after today, with what has changed on a contested map since: whatever stands otherwise tonight than was planned then pays otherwise from tonight on. */
+function mindOnThisMap(later: MindLater, planned: KernelState, now: KernelState): MindLater {
+  const last = later.gains.length - 1, inMoney = now.rules.goal !== 'challenges', was = inMoney ? mindMapPays(planned, last + 1) : null, is = inMoney ? mindMapPays(now, last + 1) : null;
+  const learned = ([0, 1] as const).map((seat): number => {
+    const before = mindSchooled(planned, seat), more = mindSchooled(now, seat).map((value, i) => value - before[i]);
+    return more.every(value => value === 0) ? 0 : mindAbilityWorth(planned, seat, MIND_STEADY, more) * MIND_DECIDE.tries * mindTriesLeft(planned, seat) / (inMoney ? 1 : MIND_GOAL.point);
+  });
+  return { dice: later.dice, gains: later.gains.map((gain, i) => [0, 1].map(k => gain[k] + (is && was ? is[i][k] - was[i][k] : 0) + (last > 0 ? learned[k] * i / last : 0)) as [number, number]) };
+}
+/**
+ * How both sides go on from here. The days after today are the ones this morning's plan comes to: a new plan after every move would
+ * take other roads and tip the numbers for no reason. In a contested match for money the map is counted as it stands tonight, so
+ * something that can only help never seems to hurt; in a match for regions the count itself says what has changed.
+ */
+function mindGoingOn(s: KernelState, usual: MindCourse | null, style: MindStyle, anew: boolean): MindCourse {
+  const foe = mindFoe(s);
+  if (!usual || anew) return mindCourse(s, style, foe);
+  const today = mindToday(kernelCopy(s), style, foe), later = style === MIND_STEADY ? usual.later : mindLater(usual.today.evening, style, foe);
+  return { today, later: s.rules.contest && s.rules.goal !== 'regions' ? mindOnThisMap(later, usual.today.dusk, today.dusk) : later };
+}
+
 /** What this match is heading for. `style` = how the player goes on from here, for comparing plans; without it as the adviser would. `anew` = the days after today are worked out from this very position instead of this morning's. */
 export function mindForecast(s: KernelState, level: MindLevel, habits: MindHabits | null = null, style: MindStyle = MIND_STEADY, anew = false): MindForecast {
   const { goal, duel } = s.rules, now: readonly [number, number] = [kernelGoalValue(s, 0, goal), kernelGoalValue(s, 1, goal)];
   if (s.over) return { chance: duel ? (s.over.winner === 0 ? 1 : 0) : null, now, end: now, sides: [], ahead: [] };
-  const today = mindToday(kernelCopy(s), style, mindFoe(s)), later = (anew ? null : habits?.later(s, style, today.evening)) ?? mindLater(today.evening, style, mindFoe(s));
-  const days = mindEvenings(s, level, habits, today, later), last = days[days.length - 1], lead = ({ side }: MindEvening): number => side[0] - (duel ? side[1] : 0);
+  const { today, later } = mindGoingOn(s, habits?.course(s) ?? null, style, anew), lead = ({ side }: MindEvening): number => side[0] - (duel ? side[1] : 0);
+  const days = mindEvenings(s, level, habits, today, later), last = days[days.length - 1];
   return {
     chance: duel ? mindToWin(lead(last), last.wide, goal === 'regions' || goal === 'challenges', { spare: mindSpare(s), evenings: days.length }) : null, now, end: last.side, sides: days.map(day => day.side),
     ahead: days.map(day => [lead(day) - MIND_EIGHT_IN_TEN * day.wide, lead(day), lead(day) + MIND_EIGHT_IN_TEN * day.wide] as const)

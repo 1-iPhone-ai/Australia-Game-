@@ -125,7 +125,7 @@ test('the numbers in an answer are those of the rulebook and of the one forecast
 
 test('before the first move nothing was earned, spent or lost', () => {
   const scene = position(g, { day: 1, who: 0, foe: 3, n: 3, spent: 0 }), fresh = { ...scene, past: new g.KernelChronicle(new g.MindHabits()).follow(null) }; // the game writes no journal before the first move
-  assert.deepEqual(g.askMoney(fresh.past, fresh.s, 0).map(([, n]) => n), Array(9).fill(0));
+  const rows = g.askMoney(fresh.past, fresh.s, 0); assert.ok(rows.length >= 9 && rows.every(([, n]) => n === 0), JSON.stringify(rows));
   assert.equal(ask(fresh, 'where did my money go').said.title, 'You have not earned or spent anything yet.');
   const why = ask(fresh, 'why am i behind').said; assert.equal(why.title, 'You start $100 behind: Scientist begins with more cash.'); assert.doesNotMatch(texts(why).join(' '), /came from|Overnight/);
 });

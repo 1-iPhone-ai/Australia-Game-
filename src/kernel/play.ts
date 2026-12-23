@@ -285,7 +285,7 @@ export function kernelMoveCost(s: KernelState, seat: KernelSeat, move: KernelMov
 const kernelDeed = (s: KernelState, option: number): KernelDeed | undefined => { const asked = kernelAsked(s); return asked ? kernelDecision(asked).options[option]?.deed : undefined; };
 
 /** What a move lacks besides actions, in one sentence, or null. */
-function kernelMissing(s: KernelState, seat: KernelSeat, move: KernelMove): string | null {
+export function kernelMissing(s: KernelState, seat: KernelSeat, move: KernelMove): string | null {
   const t = s.rules.tables, side = s.sides[seat];
   if (s.over) return 'The match is over.';
   switch (move.t) {

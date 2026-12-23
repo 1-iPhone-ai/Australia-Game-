@@ -30,10 +30,27 @@ export interface MindReach {
   readonly rush: number;
   /** How far it trusts its guess about the other side's next moves (0 = does not look). */
   readonly trust: number;
+  /** How much more early cash is worth than late cash, because it can still be put to work (0 = not at all, 1 = as measured). */
+  readonly early: number;
+  /** How many of the largest stakes it keeps in hand when it puts money into the map. */
+  readonly purse: number;
+  /** On a contested map moving on costs more than the fare and time is short: it stays until what is left brings less than this share of the best elsewhere (not in a match for points, where fresh sites are the goal), and buys an action that brings this share of what a style asks for. */
+  readonly settle: number;
+  readonly keen: number;
 }
-export const MIND_REACH: MindReach = { land: 1, haze: 0.35, drift: 0.12, carry: 0.3, deny: 0.2, rush: 0.15, trust: 0.6 };
+export const MIND_REACH: MindReach = { land: 1, haze: 0.4, drift: 0.4, carry: 0.9, deny: 0.2, rush: 0.15, trust: 0.6, early: 2, purse: 1.5, settle: 0.7, keen: 0.65 };
 /** Looks only at its own purse. */
-export const MIND_SOLITARY: MindReach = { land: 1, haze: 0.35, drift: 0.12, carry: 0.3, deny: 0, rush: 0, trust: 0 };
+export const MIND_SOLITARY: MindReach = { land: 1, haze: 0.4, drift: 0.4, carry: 0.9, deny: 0, rush: 0, trust: 0, early: 2, purse: 1.5, settle: 0.7, keen: 0.65 };
+/** What a dollar of each season is worth beyond its own value at the end (played out with one and the same match, with and without it). */
+const MIND_EARLY = [1, 0.35, 0.02, 0];
+/** What a dollar that comes in chapter `then` is worth beside one in hand now. */
+const mindDollar = (reach: MindReach, now: number, then: number): number => (1 + reach.early * (MIND_EARLY[then] ?? 0)) / (1 + reach.early * (MIND_EARLY[now] ?? 0));
+/** What a dollar on every night from tonight to the end is worth now. */
+function mindNightly(s: KernelState, reach: MindReach): number {
+  let sum = 0;
+  for (let day = s.day; day < s.rules.totalDays; day++) sum += mindDollar(reach, s.chapter, kernelChapterOn(s.rules, day));
+  return sum;
+}
 
 /** In how many of your actions the other side will probably have taken each site (0 = not expected), what the site would bring them, and what a win and a backing are worth in each region. */
 const mindEta = new Float64Array(64), mindLoss = new Float64Array(64), mindOne = new Float64Array(16), mindBacked = new Float64Array(16);
@@ -71,11 +88,31 @@ const mindHold = (lead: number, need: number, width: number): number => 1 / (1 +
 function mindGround(s: KernelState, seat: KernelSeat, reach: MindReach): (region: number, up: number) => number {
   const c = s.rules.contest!, nights = kernelNightsLeft(s.rules, s.day), width = reach.haze + reach.drift * Math.sqrt(nights), other = seat === 0 ? 1 : 0;
   const more = s.day + nights < s.rules.totalDays, held = reach.land * mindHoldWorth(s, seat); // a match for regions counts who holds them on the last evening
-  const later = more ? (reach.land * kernelRise(s.rules, c.income, s.chapter + 1) * 7 + held) * reach.carry : 0;
+  const later = more ? (reach.land * kernelRise(s.rules, c.income, s.chapter + 1) * 7 * mindDollar(reach, s.chapter, s.chapter + 1) + held) * reach.carry : 0;
   return (r, up) => {
     const lead = s.sides[seat].influence[r] - s.sides[other].influence[r], pay = reach.land * (kernelIncome(s, r) * nights) + (more ? 0 : held);
     return pay * (mindHold(lead + up, c.lead, width) - mindHold(lead, c.lead, width)) + (later > 0 ? later * (mindHold((lead + up) * c.keep, c.lead, 0.8) - mindHold(lead * c.keep, c.lead, 0.8)) : 0);
   };
+}
+/**
+ * What the map as it stands pays each side until every evening to come, added up (the first entry = tonight, nothing yet). A region
+ * held by influence counts by how firmly it is held, and after the chapter turns by what is left of that.
+ */
+export function mindMapPays(s: KernelState, evenings: number): Array<[number, number]> {
+  const c = s.rules.contest!, all = s.rules.tables.regions.length, ends = kernelNightsLeft(s.rules, s.day), { haze, drift, carry } = MIND_SOLITARY, sums: Array<[number, number]> = [[0, 0]];
+  const hold = (lead: number, width: number): number => 1 / (1 + Math.exp((c.lead - 0.5 - lead) / width)), next = kernelRise(s.rules, c.income, s.chapter + 1);
+  for (let night = 1; night < evenings; night++) {
+    const sum: [number, number] = [...sums[night - 1]], width = haze + drift * Math.sqrt(night);
+    for (let r = 0; r < all; r++) {
+      const owner = s.owners[r], holder = c.lead > 0 ? null : kernelHolder(s, r), lead = s.sides[0].influence[r] - s.sides[1].influence[r];
+      if (owner >= 0 && s.levels[r] > 0) sum[owner] += kernelBusinessPay(s, r, owner as KernelSeat) * s.levels[r];
+      if (holder !== null) sum[holder] += kernelIncome(s, r) * MIND_KEEPS;
+      if (c.lead > 0 && night <= ends) { const pay = kernelIncome(s, r); sum[0] += pay * hold(lead, width); sum[1] += pay * hold(-lead, width); }
+      if (c.lead > 0 && night > ends && night <= ends + 7) { sum[0] += carry * next * hold(lead * c.keep, 0.8); sum[1] += carry * next * hold(-lead * c.keep, 0.8); }
+    }
+    sums.push(sum);
+  }
+  return sums;
 }
 /** What a win and a backing are worth in every region. */
 function mindLandValues(s: KernelState, seat: KernelSeat, reach: MindReach): void {
@@ -114,7 +151,7 @@ function mindBestAverage(s: KernelState, seat: KernelSeat, style: MindStyle, rea
 }
 
 /** What better abilities bring in one later attempt: the sites a side would choose from, when all are open, before and after. */
-function mindAbilityWorth(s: KernelState, seat: KernelSeat, style: MindStyle, more: readonly number[]): number {
+export function mindAbilityWorth(s: KernelState, seat: KernelSeat, style: MindStyle, more: readonly number[]): number {
   const c = kernelCopy(s), side = c.sides[seat], sure = side.who.talents.sure;
   const best = (): number => {
     mindSurvey(c, seat, style, sure); mindSurveyMap(c, seat, style, MIND_SOLITARY);
@@ -127,7 +164,7 @@ function mindAbilityWorth(s: KernelState, seat: KernelSeat, style: MindStyle, mo
 }
 
 /** The actions still to come, each counted as many times as the stakes will have grown by then. */
-function mindTriesLeft(s: KernelState, seat: KernelSeat): number {
+export function mindTriesLeft(s: KernelState, seat: KernelSeat): number {
   const cap = s.rules.contest!.cap, now = kernelRise(s.rules, cap, s.chapter);
   let left = kernelActionsLeft(s, seat);
   for (let day = s.day + 1; day < s.rules.totalDays; day++) left += s.rules.actions[seat] * kernelRise(s.rules, cap, kernelChapterOn(s.rules, day)) / now;
@@ -139,7 +176,7 @@ export function mindOptions(s: KernelState, seat: KernelSeat, style: MindStyle =
   const asked = kernelAsked(s), other: KernelSeat = seat === 0 ? 1 : 0, side = s.sides[seat];
   if (!asked) return [];
   const cares = style.land ?? 1, land = mindGround(s, seat, cares === 1 ? reach : { ...reach, land: reach.land * cares }), byStake = s.rules.contest!.lead <= 0;
-  const best = mindBestAverage(s, seat, style, reach), theirs = s.rules.duel ? mindBestAverage(s, other, MIND_STEADY, reach) : 0, spare = side.cash - 1.5 * kernelStakeLimit(s, seat, 0);
+  const best = mindBestAverage(s, seat, style, reach), theirs = s.rules.duel ? mindBestAverage(s, other, MIND_STEADY, reach) : 0, spare = side.cash - reach.purse * kernelStakeLimit(s, seat, 0);
   const left = Math.max(0, s.rules.totalDays - 1 - s.day) * s.rules.actions[seat] + kernelActionsLeft(s, seat);
   return kernelDecision(asked).options.map(({ deed }, option) => {
     const move: KernelMove = { t: 'decide', option }, price = kernelMoveCost(s, seat, move);
@@ -198,7 +235,7 @@ export function mindSurveyMap(s: KernelState, seat: KernelSeat, style: MindStyle
     const first = mindEta[k] > 0 && c.shared ? reach.trust * mindWins[k] * (reach.deny * mindLoss[k] + reach.rush * mindReward(s, k)) : 0;
     mindWorth[k] = Math.max(0, mindWorth[k] + mindWins[k] * mindOne[t.sites[k].region] + first);
   }
-  const nights = s.rules.totalDays - s.day, spare = side.cash - 1.5 * kernelStakeLimit(s, seat, 0), backing = kernelBackingPrice(s, seat);
+  const nights = mindNightly(s, reach), spare = side.cash - reach.purse * kernelStakeLimit(s, seat, 0), backing = kernelBackingPrice(s, seat);
   for (let r = 0; r < t.regions.length; r++) {
     const price = s.levels[r] < c.owners && (s.owners[r] === -1 || s.owners[r] === seat) ? kernelBusinessPrice(s, r, seat) : Infinity;
     mindInvest[r] = price < Infinity ? kernelBusinessPay(s, r, seat) * nights - price : 0;
@@ -223,7 +260,7 @@ export function mindOneStep(s: KernelState, seat: KernelSeat, style: MindStyle =
   if (left < 1 && (!s.rules.extraAllowed || side.bought >= s.rules.extraMax)) return null;
   const sure = side.abilityLeft >= 1 ? side.who.talents.sure : 0;
   mindSurvey(s, seat, style, sure, noise);
-  const nights = c ? kernelNightsLeft(s.rules, s.day) : 0, all = s.rules.totalDays - s.day, spare = side.cash - 1.5 * kernelStakeLimit(s, seat, 0), backing = kernelBackingPrice(s, seat);
+  const nights = c ? kernelNightsLeft(s.rules, s.day) : 0, all = s.rules.totalDays - s.day, spare = side.cash - MIND_SOLITARY.purse * kernelStakeLimit(s, seat, 0), backing = kernelBackingPrice(s, seat);
   const held = mindHoldWorth(s, seat);
   const tip = (r: number, more = 1): number => { // what more influence changes tonight and every night of this chapter
     if (!c || c.lead <= 0) return 0;

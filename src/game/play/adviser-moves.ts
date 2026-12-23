@@ -1,6 +1,6 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { type ContextualRecommendation } from '../data/types';
-import { type CoPilotActionCandidate } from '../assistants/co-pilot';
+import { type CoPilotActionCandidate, type CoPilotCandidateEvaluationResult } from '../assistants/co-pilot';
 import { V101_WORK_WAGE } from '../advice/advice-you-can-trust';
 import { kernelRecord } from '../../kernel/tables';
 import { kernelCopy, type KernelState } from '../../kernel/state';
@@ -73,13 +73,24 @@ function adviserCard(s: KernelState, move: KernelMove, why: string, worth: numbe
   return { id: candidate.id, title: candidate.title, reason: why, costLabel: [cost > 0 ? atlasCash(cost) : '', atlasMany(actions, 'action')].filter(Boolean).join(' • '), actionType, apCost: actions, costEstimate: cost, candidate, whyPoints: [why], relevanceScore: worth, objectiveAlignment: 0, settled: worth };
 }
 
-/** What the adviser would do now, and what else pays, best first. `stake` = the stake the player chose, or null. Empty = end the day. */
-export function adviserMoves(s: KernelState, rival: string, stake: number | null): readonly ContextualRecommendation[] {
+/** What the adviser would do now, and what else pays, best first. `stake` = the stake the player chose, or null; `best` = the adviser's choice, when it is known. Empty = end the day. */
+export function adviserMoves(s: KernelState, rival: string, stake: number | null, best = atlasBest(s, atlasStakes(s, stake).bet)): readonly ContextualRecommendation[] {
   if (s.over) return [];
-  const { bet } = atlasStakes(s, stake), best = atlasBest(s, bet), choices = atlasChoices(s, bet, rival), top = choices.find(({ move }) => best !== null && atlasSameMove(move, best))?.rate ?? choices[0]?.rate ?? 1;
+  const { bet } = atlasStakes(s, stake), choices = atlasChoices(s, bet, rival), top = choices.find(({ move }) => best !== null && atlasSameMove(move, best))?.rate ?? choices[0]?.rate ?? 1;
   const list = best ? [adviserCard(s, best, atlasReason({ s, rival }, best), 100, true)] : [];
   for (const { move, rate, text } of choices) if (best === null || !atlasSameMove(move, best)) list.push(adviserCard(s, move, `${text}.`.replace(/\.\.$/, '.'), Math.max(1, Math.min(95, Math.round((rate / top) * 100))), false));
   return list.filter((card): card is ContextualRecommendation => card !== null);
+}
+
+/**
+ * What the Co-Pilot chooses from in a contested match, whose rules its own brain does not know: the adviser's move, then the others
+ * that pay. A stake counts as spent for the limits the player set it. No valid entry = the day is over for it.
+ */
+export function adviserForCoPilot(game: KernelPlay): CoPilotCandidateEvaluationResult {
+  const s = game.look(), best = game.advice(), list = best ? adviserMoves(s, atlasRivalOf(s), null, best) : [];
+  const candidates = list.map(({ candidate }) => { const move = atlasMoves(s, String(kernelRecord(candidate.parameters).rulebook))?.[0]; return move?.t === 'challenge' ? { ...candidate, costEstimate: move.stake } : candidate; });
+  if (candidates.length === 0) candidates.push({ id: 'adviser_rest', category: 'turn_management', categoryIndex: 12, categoryName: 'Turn Management', title: 'End the day', description: '', actionType: 'end_turn', apCost: 0, costEstimate: 0, expectedOutcome: '', utilityScore: 0, riskFactor: 0, rewardScore: 0, longTermScore: 0, expectedStateDelta: { cashDelta: 0, apDelta: 0 }, isValid: false, invalidationReason: 'Nothing left today is worth its price.' });
+  return { candidates, topRecommendation: candidates[0].isValid ? candidates[0] : null, saferAlternative: null, bestLongTermAlternative: null, aggressiveAlternative: null, categoriesEvaluatedCount: new Set(candidates.map(candidate => candidate.categoryIndex)).size };
 }
 
 /**

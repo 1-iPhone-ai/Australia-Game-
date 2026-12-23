@@ -91,6 +91,7 @@ facts/cash | How much money do I have? | How much money they have, all in all.
 facts/weather | What does today's weather change? | What today's weather changes.
 facts/tomorrow | What will the weather be tomorrow? | What the weather will be like tomorrow.
 facts/season | When do the sites open again? | What changes with a new season, when it comes, when the sites open again.
+facts/decision | What should I decide today? | Today's decision: which option to choose, what each one brings, or when the next one comes (contested matches).
 facts/level | What does a level bring? | Which level they are, how to get more experience and what a level brings.
 facts/worst | How much can I lose today? | How much they could lose today if everything goes wrong.
 explain/game | What are the rules in short? | The rules in short, what they are supposed to do in this game.
@@ -155,6 +156,7 @@ site/open | Which sites are open here? | Which sites are still open, here or els
 goods/sold | Was it right to sell {good|my goods}? | Whether it would have been better to keep what they sold.
 goods/trade | What do I earn if I buy {good|something} here and sell it elsewhere? | The profit of buying goods in one place and selling them in another, after the fare.
 explain/turns | When is it {rival}'s turn? | Who plays when in a day, what ending the day does, whether the rival still plays on the last day.
+explain/decisions | How do the decisions work? | What the decisions are, how often they come, what an answer costs, what happens without one (contested matches).
 explain/order | Does the order of my actions matter? | Whether the order of their actions within a day matters.
 last/night | What changed overnight? | What is new this morning: weather, prices, events, what the rival did.
 facts/load | How do I load a saved match? | How to open a match they saved before, or how to go on with the last one.

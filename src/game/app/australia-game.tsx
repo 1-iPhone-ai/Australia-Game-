@@ -349,11 +349,11 @@ import {
 } from '../screens/guided-learning';
 import {
   applyContentPlanToState, applyInfrastructureCompetition, buildContentContext, buildMatchContentProfile, CONTENT_CORE_REGIONS, CONTENT_THEMES,
-  contentCompetitorsOf, type ContentContext, ContentMomentCard, type ContentMomentHandlers, ContentReplayabilityInspector, ContentSituationsPanel,
-  type ContentTheme, CONTRACT_TEMPLATE_BY_ID, createMatchContentState, type DilemmaEffect, eventFromTemplate, instantiateContractTemplate,
-  type MatchContentState, planContentDay, planContentMatchStart, REGIONAL_OPENINGS, resolveContentDilemma, resolveRegionalOpening,
-  resolveRivalContentProfile, sanitizeMatchContentState, selectContentMoment, STARTING_CONDITION_PACKAGES, syncContentCrisisEvents, V93_INFRA_META_BY_ID,
-  V93_INFRASTRUCTURE_PROJECTS, WORLD_EVENT_BY_ID,
+  contentAnnounceDay, contentCompetitorsOf, type ContentContext, contentEventsInSight, ContentMomentCard, type ContentMomentHandlers,
+  ContentReplayabilityInspector, ContentSituationsPanel, type ContentTheme, CONTRACT_TEMPLATE_BY_ID, createMatchContentState, type DilemmaEffect,
+  eventFromTemplate, instantiateContractTemplate, type MatchContentState, planContentDay, planContentMatchStart, REGIONAL_OPENINGS, resolveContentDilemma,
+  resolveRegionalOpening, resolveRivalContentProfile, sanitizeMatchContentState, selectContentMoment, STARTING_CONDITION_PACKAGES,
+  syncContentCrisisEvents, V93_INFRA_META_BY_ID, V93_INFRASTRUCTURE_PROJECTS, WORLD_EVENT_BY_ID,
 } from '../rules/scenarios-and-dilemmas';
 import {
   applyFeedbackEvents, contractStateChip, currentDeltaFor, deriveFeedbackEvents, FeedbackStrip, type FeelSnapshot, GameFeelInspector, resolveUiMotionMode,
@@ -679,7 +679,7 @@ import { KernelQuotes } from '../play/kernel-quotes';
 import { kernelRivalDecision } from '../play/rival-turn';
 import { atlasDeal, atlasMoves } from '../play/atlas-quotes';
 import { matchOutlook, type MatchOutlook, MatchOutlookCard } from '../play/match-outlook';
-import { adviserKnows, adviserMoveOf, adviserMoves, type AdviserPromise, adviserRanked, adviserWhy } from '../play/adviser-moves';
+import { adviserForCoPilot, adviserKnows, adviserMoveOf, adviserMoves, type AdviserPromise, adviserRanked, adviserWhy } from '../play/adviser-moves';
 import { askPrepare } from '../ask/ask-reader';
 import { AskTalk } from '../ask/ask-talk';
 import { atlasAnswersKey, AtlasDesk, type AtlasHands, atlasMenuEntries, atlasMisfit, AtlasPlay, atlasRivalOf, AtlasSettingRow } from '../play/atlas-host';
@@ -3375,7 +3375,7 @@ function dispatchGameSettingsChange(
     // V11.4: where the Atlas can show the match, the older pages recommend the adviser's moves too. A strategy or a goal of the player's own comes first.
     const adviserSpeaks = atlasMisfit(gameState, gameSettings, false) === '' && gi3Stored?.active?.status !== 'active' && !gameState.playerTrackedObjective;
     const now = adviserSpeaks ? kernelGame.look() : null;
-    const told = !now ? null : now.turn === 0 ? adviserRanked(now, adviserMoves(now, atlasRivalOf(now), adviserStake), contextualRanked) : []; // the rival's turn: nothing can be done now
+    const told = !now ? null : now.turn === 0 ? adviserRanked(now, adviserMoves(now, atlasRivalOf(now), adviserStake, kernelGame.advice(adviserStake)), contextualRanked) : []; // the rival's turn: nothing can be done now
     return {
       actor,
       objective,
@@ -3582,7 +3582,9 @@ function dispatchGameSettingsChange(
     coPilotDeduplicationSet,
     manualStopLatched: coPilotManualOverride,
     pauseExecution: Boolean(uiState.showSettings) || coPilotArmedPendingStart || coPilotPumpHold,
-    playMove: (type: string, data: Readonly<Record<string, unknown>>) => kernelGame.automatic(type, data) // V11.3: the shared rulebook
+    playMove: (type: string, data: Readonly<Record<string, unknown>>) => kernelGame.automatic(type, data), // V11.3: the shared rulebook
+    // V11.5: its own brain does not know the contested rules, so in such a match the Co-Pilot plays the adviser's moves
+    generateCandidates: (...given: Parameters<typeof generateCoPilotPlayerActionCandidates>) => (isContestedMatch(gameStateLiveRef.current) ? adviserForCoPilot(kernelGame) : generateCoPilotPlayerActionCandidates(...given))
   }), [kernelGame, appendGameActivityLedgerEvent, dispatchAuthoritativeGameActivityLedgerEvent, dispatchPlayer, addNotification, setCoPilotDeduplicationSet, coPilotDeduplicationSet, coPilotManualOverride, uiState.showSettings, coPilotArmedPendingStart, coPilotPumpHold]);
 
   const canStartCoPilot = Boolean(
@@ -19906,6 +19908,7 @@ function dispatchGameSettingsChange(
 
   const buyInvestment = useCallback((regionCode: string, options?: { rootEventId?: string; parentEventId?: string; correlationChain?: string[] }) => {
     if (!gameSettings.investmentsEnabled || !isHumanPlayerTurn(gameState)) return;
+    if (isContestedMatch(gameState)) { addNotification('In this match businesses belong to the map: buy one in the region where you stand, under "More you can do here".', 'info'); return; } // V11.5
     const investment = REGIONAL_INVESTMENTS[regionCode];
     if (!investment) return;
 
@@ -35337,7 +35340,8 @@ function dispatchGameSettingsChange(
   // ---- V9.3 Content & Replayability: seeded, budgeted situations over canonical systems ----
   // Event-driven only: match start, the day boundary, crisis stage changes and infrastructure changes.
   // Never evaluated per render; everything it produces is a canonical object the existing engines execute.
-  const contentEnabled = gameSettings.v93ContentEnabled !== false;
+  // V11.5: in a contested match everything that happens comes from the one rulebook, the same for both sides (its own decisions and events).
+  const contentEnabled = gameSettings.v93ContentEnabled !== false && !isContestedMatch(gameState);
   const contentStateRaw = gameState.contentState;
   const contentState: MatchContentState | null = useMemo(() => sanitizeMatchContentState(contentStateRaw), [contentStateRaw]);
   const contentPlayerKey = isTeamMode ? TEAM_PLAYER_ID : 'player';
@@ -35441,8 +35445,8 @@ function dispatchGameSettingsChange(
     const day = Number(gs.day || 1);
     if ((contentState.lastPlannedDay !== null && contentState.lastPlannedDay >= day) || contentPlannedDayRef.current === day) return;
     contentPlannedDayRef.current = day;
-    const ctx = buildLiveContentContext(gs, day);
-    const plan = planContentDay(ctx, contentState, gs.regionalContracts || {}, gs.activeEvents || [], () => (typeof performance !== 'undefined' ? performance.now() : 0));
+    const ctx: ContentContext = { ...buildLiveContentContext(gs, day), announce: contentAnnounceDay(gs, Number(gameSettings.totalDays || 30)) };
+    const plan = planContentDay(ctx, contentState, gs.regionalContracts || {}, contentEventsInSight(gs), () => (typeof performance !== 'undefined' ? performance.now() : 0));
     contentPrevDepositsRef.current = sanitizeRegionDeposits(gs.regionDeposits);
     dispatchGameState({ type: 'APPLY_CONTENT_STEP', payload: (state: any) => applyContentPlanToState(state, plan) });
     if (plan.notices.length && contentNotifiedDayRef.current !== day) { contentNotifiedDayRef.current = day; addNotification(plan.notices[0].text, plan.notices[0].kind === 'crisis' ? 'warning' : 'event', true, 'system'); }

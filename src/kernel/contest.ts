@@ -16,8 +16,8 @@ export const CONTEST_SITES: KernelContest = {
   name: 'sites', shared: true, lead: 2, keep: 0.5, income: [120], backing: [400], cap: KERNEL_FLAT, star: 1, ground: 0.05,
   push: 1, once: true, extra: null, owners: 0, ownerPrice: 1, ownerPay: 1, retake: 1, decide: [400]
 };
-/** C: both, and the stakes rise with every chapter. */
+/** C: both, and the stakes rise with every chapter. Backing a region costs what one pays in a night. */
 export const CONTEST_AUSTRALIA: KernelContest = {
-  name: 'australia', shared: true, lead: 2, keep: 0.5, income: [350, 500, 750, 1100], backing: [400, 600, 900, 1300], cap: [400, 600, 1000, 1700], star: 2, ground: 0.05,
-  push: 2, once: true, extra: [600, 1200, 2200, 3500], owners: 3, ownerPrice: 1, ownerPay: 1.5, retake: 1, decide: [400, 600, 900, 1300]
+  name: 'australia', shared: true, lead: 2, keep: 2 / 3, income: [400, 550, 750, 1000], backing: [400, 550, 750, 1000], cap: [400, 600, 900, 1250], star: 2, ground: 0.05,
+  push: 2, once: true, extra: [600, 1100, 1800, 2500], owners: 3, ownerPrice: 1, ownerPay: 1.5, retake: 1, decide: [400, 600, 800, 1100]
 };

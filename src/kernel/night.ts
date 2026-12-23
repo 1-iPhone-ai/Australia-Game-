@@ -138,11 +138,13 @@ export function kernelLandPay(s: KernelState): [number, number] {
 
 /** What a new chapter leaves of influence: whole points, rounded down. In a projection "3.4 points" are three, or with 40% four. */
 export function kernelFaded(points: number, keep: number): number {
-  const whole = Math.floor(points), part = points - whole, low = Math.floor(whole * keep);
-  return part === 0 ? low : low + part * (Math.floor((whole + 1) * keep) - low);
+  const left = (n: number): number => Math.floor(n * keep + 1e-9), whole = Math.floor(points), part = points - whole; // the tiny part: two thirds of 3 are 2
+  return part === 0 ? left(whole) : left(whole) + part * (left(whole + 1) - left(whole));
 }
+/** The part of all influence that a new chapter takes, in words: "half", "a third". */
+export const kernelFadingShare = (keep: number): string => (Math.abs(keep - 0.5) < 0.01 ? 'half' : Math.abs(keep - 2 / 3) < 0.01 ? 'a third' : `${Math.round(100 * (1 - keep))}%`);
 
-/** A new chapter of a contested match: half of all influence is gone, another region pays most, and a new decision waits. (The sites reopen with the calendar's season, so on the last day of a full match everything is open once more.) */
+/** A new chapter of a contested match: part of all influence is gone, another region pays most, and a new decision waits. (The sites reopen with the calendar's season, so on the last day of a full match everything is open once more.) */
 export function kernelTurnChapter(s: KernelState, chapter: number, roll: () => number): void {
   const c = s.rules.contest!, n = s.rules.tables.regions.length;
   for (const side of s.sides) for (let r = 0; r < n; r++) side.influence[r] = kernelFaded(side.influence[r], c.keep);

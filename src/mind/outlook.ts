@@ -16,8 +16,9 @@ export interface MindToday {
   /** What each side adds to its value on the match goal, and how far the dice may carry it from that (a variance, in the same unit). */
   readonly gain: readonly [number, number];
   readonly dice: readonly [number, number];
-  /** The match when the player's own turn is over. */
+  /** The match when the player's own turn is over, and when the other side has finished the day too. */
   readonly evening: KernelState;
+  readonly dusk: KernelState;
 }
 /** The same for the days after today, added up: one entry per evening, from tonight (nothing yet) to the last. */
 export interface MindLater { readonly gains: ReadonlyArray<readonly [number, number]>; readonly dice: ReadonlyArray<readonly [number, number]> }
@@ -28,6 +29,8 @@ export interface MindLater { readonly gains: ReadonlyArray<readonly [number, num
  */
 const MIND_WAYS = [1, 0.85, 0.7, 0.55];
 
+/** How soft the count of regions held by influence is: at once, and more for every evening until it is made. */
+const MIND_FIRM = { haze: 0.35, drift: 0.12 };
 /**
  * What a side has on the goal of the match `evenings` from now. A region held by influence is counted by how firmly it is held:
  * a lead that is just enough may be gone by then, and one that is just short may do.
@@ -35,12 +38,16 @@ const MIND_WAYS = [1, 0.85, 0.7, 0.55];
 function mindValue(s: KernelState, seat: KernelSeat, evenings: number): number {
   const c = s.rules.contest;
   if (s.rules.goal !== 'regions' || !c || c.lead <= 0) return kernelGoalValue(s, seat, s.rules.goal);
-  const mine = s.sides[seat].influence, theirs = s.sides[seat === 0 ? 1 : 0].influence, width = MIND_SOLITARY.haze + MIND_SOLITARY.drift * Math.sqrt(evenings);
+  const mine = s.sides[seat].influence, theirs = s.sides[seat === 0 ? 1 : 0].influence, width = MIND_FIRM.haze + MIND_FIRM.drift * Math.sqrt(evenings);
   let held = 0;
   for (let r = 0; r < s.rules.tables.regions.length; r++) held += 1 / (1 + Math.exp((c.lead - 0.5 - mine[r] + theirs[r]) / width));
   return held;
 }
 
+/** The rest of the match as both sides play it. */
+export interface MindCourse { readonly today: MindToday; readonly later: MindLater }
+
+/** One side's day. */
 function mindDay(s: KernelState, seat: KernelSeat, next: () => KernelMove | null, spread: KernelSpread): void {
   for (let n = 0; n < 60; n++) { const move = next(); if (move === null) return; kernelExpect(s, seat, move, spread); }
 }
@@ -59,7 +66,7 @@ export function mindToday(s: KernelState, style: MindStyle = MIND_STEADY, foe: M
   const evening = kernelCopy(s);
   if (s.rules.duel) mindDay(s, 1, () => mindSteadily(s, 1, foe), spread);
   mindLastNight(s);
-  return { gain: [mindValue(s, 0, 1) - now[0], mindValue(s, 1, 1) - now[1]], dice: spread.v, evening };
+  return { gain: [mindValue(s, 0, 1) - now[0], mindValue(s, 1, 1) - now[1]], dice: spread.v, evening, dusk: s };
 }
 
 /** Plays from the evening of today to the end of the match, in every way to travel, and averages what each side adds. */
@@ -79,6 +86,12 @@ export function mindLater(evening: KernelState, style: MindStyle = MIND_STEADY, 
     }
   }
   return { gains, dice };
+}
+
+/** The rest of the match from a position on (`s` is not changed). */
+export function mindCourse(s: KernelState, style: MindStyle = MIND_STEADY, foe: MindStyle = MIND_STEADY): MindCourse {
+  const today = mindToday(kernelCopy(s), style, foe);
+  return { today, later: mindLater(today.evening, style, foe) };
 }
 
 /** The chance that a normally distributed number with mean `x` and spread 1 lies above zero. */

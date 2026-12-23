@@ -31,8 +31,8 @@ test('every topic is answered in a contested match, and with nothing that only h
 
 test('influence, the star region, backing and businesses are told as the rulebook has them', () => {
   for (const x of CONTESTED.filter(y => !y.s.over && !y.wait)) {
-    const { s, rival } = x, star = s.star, side = s.sides[0], here = side.region, price = g.atlasCash(g.kernelBackingPrice(s, 0)), of = r => `you ${s.sides[0].influence[r]}, ${rival} ${s.sides[1].influence[r]}`;
-    const influence = lines(ask(x, 'How does influence work?').said); assert.match(influence, /^A lead of 2 in influence holds a region\./); assert.ok(influence.includes(`adds 2 for ${price}`), influence);
+    const { s, rival } = x, star = s.star, side = s.sides[0], here = side.region, price = g.kernelBackingPrice(s, 0), of = r => `you ${s.sides[0].influence[r]}, ${rival} ${s.sides[1].influence[r]}`;
+    const influence = lines(ask(x, 'How does influence work?').said); assert.match(influence, /^A lead of 2 in influence holds a region\./); assert.ok(influence.includes(price > 0 ? `adds 2 for ${g.atlasCash(price)} and an action` : 'adds 2 for an action and no money') && !influence.includes('$0'), influence); assert.ok(influence.includes(' of all influence fades') || g.atlasUntil(s) === 'until the end', influence);
     const shown = lines(ask(x, 'What does the star on the map mean?').said); assert.ok(shown.startsWith(`${g.atlasRegionName(s, star)} pays double`) && shown.includes(`${g.atlasCash(g.kernelIncome(s, star))} a night`) && shown.includes(of(star)), shown);
     const business = lines(ask(x, `Should I buy the business in ${g.atlasRegionName(s, here)}?`).said); assert.ok(business.startsWith(T.business[here].name), business); assert.ok(!business.includes('$0 a night'), business);
     for (let r = 0; r < T.regions.length; r++) {
