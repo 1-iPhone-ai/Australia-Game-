@@ -64,7 +64,7 @@ function AtlasRegionSheet({ region, nearSite, on }: { region: AtlasRegionPanel; 
     <AtlasPostcard region={region} />
     <div className="atlas-sign"><h3>{region.name}</h3><p>{region.sign}</p></div>
     <div className="atlas-pad">
-      {here && <div className="atlas-standing"><b>{here.title}</b>{here.you + here.foe > 0 && <div className="atlas-tug" aria-hidden="true"><i style={{ flex: Math.max(0.02, here.you) }} /><i style={{ flex: Math.max(0.02, here.foe) }} /></div>}<small className="atlas-soft">{here.note}</small></div>}
+      {here && <div><b>{here.title}</b><div className={here.you + here.foe > 0 ? 'atlas-tug' : 'atlas-tug atlas-even'} aria-hidden="true"><i style={{ flex: Math.max(0.02, here.you) }} /><i style={{ flex: Math.max(0.02, here.foe) }} /></div><small className="atlas-soft">{here.note}</small></div>}
       <div className="atlas-row"><h4>{region.sitesTitle}</h4>{region.stake && <AtlasSegmented choice={region.stake} onChoose={on.choose} />}</div>
       <ul>{region.sites.map(site => <AtlasSiteRow key={site.key} site={site} near={site.key === nearSite} onPlay={on.play} />)}</ul>
       {region.moves.length > 0 && <div className="atlas-moves">{region.moves.map((move, i) => <AtlasButton key={move.key} move={move} style={i === 0 && move.key.startsWith('travel') ? 'main' : 'plain'} onPlay={on.play}>{move.title}{move.detail ? `, ${move.detail}` : ''}</AtlasButton>)}</div>}

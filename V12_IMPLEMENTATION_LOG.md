@@ -186,7 +186,7 @@ Newest milestone last. Each entry says what changed, where, and how it was check
 
 **In matches for points by the older rules whole days are compared** (`src/mind/pace.ts`). The adviser's day is played on averages from every morning, the player's own moves are carried out on averages beside it, and the ratio says how well somebody plays. Single moves cannot say that there: a player who sees one step takes a good move nearly every time and still makes only half of the adviser's points.
 
-**Backing became cheaper after the first evaluation.** With the numbers first chosen (backing $500 to $1,250) the best move was something else than a challenge or a trip in 19.8% ±2.0 of positions on fresh seeds; the plan asks for 20%. The threshold stayed and the rule changed: $400, $550, $750 and $1,000 a season, and the Businessman, who backs for free and so gains nothing from it, earns 60% instead of 50% more. Everything was then measured again on tuning seeds and evaluated on seeds that had not been used.
+**Backing became cheaper after the first evaluation.** With the numbers first chosen (backing $500 to $1,250) the best move was something else than a challenge or a trip in 19.8% ±2.0 of positions on fresh seeds; the plan asks for 20%. The threshold stayed and the rule changed: $400, $550, $750 and $1,000 a season, and the Businessman, who backs for free and so gains nothing from it, earns 60% instead of 50% more. On 600 tuning positions this raised the share to 28.3%. The second evaluation, on seeds that had not been used, did not confirm it: 18.5% ±1.9. The number of play-outs is not the reason (simulated: within a point), and positions reached by a better player give 25%. The true share lies near the threshold, so the measure counts as failed, the rules stay an optional trial and the design goes on with the new rival (decision 76).
 
 **Previews count whole actions.** The Scientist's "Efficiency Expert" makes three of ten actions free. Previews counted such an action as 0.7 of one, so that one of them said "This needs 1 actions; 0.2999999999999998 left today". They now count it as used, like the player has to.
 
@@ -211,6 +211,7 @@ Newest milestone last. Each entry says what changed, where, and how it was check
 - The lab's copy of the adviser compared the answers of a decision in another way than the game does.
 - "Ask" named the weather of days after the last one, offered a question again under its own answer, and spoke of "what you owe is taken off your score" in matches that do not count money.
 - The Tourist's second attempt could be called up on a first attempt under the new characters.
+- The region tab's influence bar had drifted from the concept (3 pixels less height) and was missing on regions nobody had touched, so that the list below it jumped by up to 25 pixels. The picture check of the full test run found it. The bar has the concept's measures again and stays, empty and neutral, when nobody has influence.
 
 **Seen and left for later**
 

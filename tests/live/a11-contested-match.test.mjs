@@ -29,7 +29,7 @@ const pages = {
     const card = id => document.querySelector(`[data-testid="rules-${id}"]`), chosen = () => ['classic', 'contested'].filter(id => card(id)?.getAttribute('aria-pressed') === 'true');
     const before = chosen(); await click(t, card('contested')); const after = chosen(), text = tidy(card('contested').textContent);
     await t.press(/^\S*\s*Medium/, { scope: document.querySelector('[data-testid="rules-chooser"]').parentElement }); await t.waitFor(() => t.L().gameState.gameMode === 'game'); await t.settle(20);
-    const g = t.L().gameState, first = { before, after, text, stamp: g.rulesVersion, contest: g.matchTerms?.contest?.name, days: g.matchBoard?.skies?.length, star: typeof g.matchBoard?.star, atlas: atlas.root() !== null, standing: tidy(document.querySelector('.atlas-standing')?.textContent) };
+    const g = t.L().gameState, first = { before, after, text, stamp: g.rulesVersion, contest: g.matchTerms?.contest?.name, days: g.matchBoard?.skies?.length, star: typeof g.matchBoard?.star, atlas: atlas.root() !== null, standing: tidy(document.querySelector('.atlas-tug')?.parentElement?.textContent) };
     await toMenu(t); await t.press(/AI Opponent Mode/); await click(t, card('classic')); await t.press(/^\S*\s*Medium/, { scope: document.querySelector('[data-testid="rules-chooser"]').parentElement }); await agree(t); assert.ok(await t.waitFor(() => t.L().gameState.gameMode === 'game')); await t.settle(20);
     const h = t.L().gameState; return { first, second: { stamp: h.rulesVersion, contest: h.matchTerms?.contest ?? null } };
   },

@@ -7,7 +7,7 @@ Each release keeps the rules of matches that were started earlier. Details and r
 - A new way to play against the AI, chosen beside Classic when a match starts. Both sides share one map: a site either side wins is closed to both until the season turns, wins and backing build influence, and a lead of two holds a region that pays every night. Stakes, incomes and prices rise every season, one region a season pays double, and half of all influence fades when the season turns.
 - One decision per season for both sides, announced three days ahead. Every answer changes something, and a test proves it for all of them.
 - Three days of weather and regional events in sight, for you and for the rival, in every new one-player match.
-- Four characters of equal weight in new one-player matches. In the Classic rules the best and the worst are now 4% apart in cash instead of a factor of two.
+- Four characters of equal weight in new one-player matches. In the Classic rules the best and the worst are now about 5% apart in cash when both sides follow the adviser, instead of a factor of two.
 - "Ask", the plan, the comparison bars, the morning card and the look-back know the new rules.
 - The win chance has its own measured numbers for every kind of match and learns how well you play from your moves, not from their luck.
 - In contested matches the Co-Pilot plays the adviser's moves; it starts, stops and hands back in one window, also on the Atlas.

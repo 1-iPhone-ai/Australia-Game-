@@ -249,3 +249,90 @@ Nearly all of the growth is "Ask" (0.79 MB); half of that is what it learned fro
 | mounted `r01` | accepts "Sell everything" beside the name of a good | the adviser sells the whole bag with one button |
 | mounted `r11` | presses the recommended move until the day has no action left, instead of exactly three times | a sale on the way uses no action |
 | `tests/unit/ask.test.mjs`, written during V11.4 | four topics renamed, one title reworded, "nobody is told to borrow" became "only somebody who is nearly broke" | the topics were split more finely; the borrowing rule was measured and kept |
+
+## V11.5
+
+Two new rules stamps: 1150 for new one-player matches (balanced characters, the weather and the events of the next three days known), 1200 for matches started with "Contested Australia (trial)". Team matches, older saves and running matches keep their rules. Tuning used seeds below 1,000,000 (`--from`), judging seeds above.
+
+| Check | Command | Result |
+|---|---|---|
+| Everything | `JOBS=2 npm test` | eleven of twelve checks passed in the last full run; `live` stopped at one test that looked for a class name a repair had removed, and passed when it was run again as a whole (see below) |
+| Import blocks, load order, strict types, action types, style budget | parts of the same command | 258 files up to date; the joined file starts; 0 type errors; every action type is handled; 1528 buttons in 963 styles, 13 text sizes, 7494 fixed colours, the Atlas 7 text sizes and 24 loose colours |
+| Self-tests and release check | `npm run test:self` | 3,216 of 3,216 and 158 of 158, READY_WITH_WARNINGS (expectations changed: see the end of this section) |
+| Rulebook, forecast, adviser, "Ask" | `npm test -- --only unit` | 101 of 101 |
+| Mounted tests | `npm run test:live` | 154 of 154 |
+| Golden matches, older rules | `node tools/live/golden.mjs --set older` | 14 of 14 identical to V11.1 |
+| Golden matches, rulebook of V11.3 and V11.4 | `--set rulebook` | 11 of 11 identical to their recording from V11.4 |
+| Golden matches, new characters and contested rules | `--set balanced`, `--set contested` | 4 of 4 and 4 of 4, new recordings; replaying the journal gives the live cash on every day |
+| Older saves | `npm test -- --only saves` | 8 of 8 saves made by V11.0, V11.1 and V11.2 play on exactly as in their own version |
+| Pictures, first screen, keyboard only, page without a network | `npm test -- --only browser` | 38 of 38 pictures within their limits; day one within 25 controls and 180 words; a match with the keyboard only (29 days, 159 moves, 260 presses of Tab); the page without a network |
+| Release files | `npm run release -- --check` | the source gives the delivered files byte for byte |
+
+The first full run failed twice, and both were worth finding. The region tab had drifted from the concept: its influence bar had lost 3 pixels of height, and on a region nobody had touched the bar was missing altogether, so everything below it jumped by up to 25 pixels. The bar has the concept's measures again and is drawn empty and neutral when nobody has influence. And the test of the optional rules expected the adviser to pass a shop on fixed days, which it no longer does with the balanced characters; the test now shops when the way leads through a shop region, with another seed for the Tourist. The repair of the bar removed a class name that another test used as a landmark: that was the one failure of the second run.
+
+**The gate of P5.** Three candidates, 32,000 matches each, at least 2,000 for every character on every difficulty, both sides equally strong, characters never against themselves (`tools/lab/trial.mjs --matches 2000 --from 1200000`). The best-move measure plays every option of 400 positions out to the end many times (`tools/lab/gate.mjs --only best --from 1200000`), the planner measure lets the far-looking player meet the one-step player 1,600 times (`--only pairs,step`). Lead changes and the day-8 leader are counted without the Tourist, as the plan asks.
+
+| Measure | Gate | A "races" | B "sites" | **C "australia"** |
+|---|---|---:|---:|---:|
+| A player's actions changed by the rival's presence | at least 15% | 9.9% ±0.0 FAIL | 44.4% ±0.1 PASS | **60.6% ±0.1 PASS** |
+| Best move is neither a challenge nor a trip | at least 20% | 18.4% ±1.9 FAIL | 7.8% ±1.3 FAIL | **18.5% ±1.9 FAIL** |
+| The lead still changes after day 20 | at least 30% | 23.9% ±0.3 FAIL | 16.5% ±0.3 FAIL | **32.3% ±0.4 PASS** |
+| The leader of day 8 goes on to win | 60 to 70% | 63.5% ±0.4 PASS | 75.9% ±0.3 FAIL | **65.7% ±0.4 PASS** |
+| Planner against the one-step player | at least 60% | 55.4% ±1.2 FAIL | 79.8% ±1.0 PASS | **100.0% PASS** |
+| Paid options of a decision without any effect | 0 | 0 PASS | 0 PASS | **0 PASS** |
+| *Richest character to the poorest (P7, not part of the gate)* | at most 1.25 | 1.61 FAIL | 1.43 FAIL | **1.21 PASS** |
+
+**No candidate passes the whole gate.** C passes five of six and misses the best-move measure by 1.5 points, B passes three and A two (for A and B the characters are too far apart as well). So the contested rules stay what the brief and the plan ask for in this case: an optional trial, Classic is preselected, and the design continues. It continues together with the new rival (V12.0 beta 1), because every measure has to be taken again with the players that will really meet there. If no candidate has passed by V12.0, the plan's fallback applies (A, the least invasive). The trial offers C for now, because it fails one measure where A fails four.
+
+**Looking into the miss.** The best move in the 399 positions was a trip 226 times, a challenge 99, backing 61, a business 9 and wages 4 times; in 6% of the positions the other move is better beyond doubt, in 63% it is ruled out. The same rules give 23.3% ±2.7 on 240 of the tuning positions and 25.0% ±2.8 on positions that a better player reaches (one who looks three evenings ahead, from beta 1). The number of play-outs is not the reason: simulated with the measured spread, 240, 600 and 5,000 futures give the same share within a point. So the true share lies close to the threshold, and a pass on other seeds would have been luck. It was not tried.
+
+The lead changes after day 20 pass only because of the Easy level (see the next table): between equally strong players on the other levels it is 26 to 28%.
+
+| C by difficulty | Easy | Medium | Hard | Expert |
+|---|---:|---:|---:|---:|
+| Actions changed by the rival | 71.2% | 66.4% | 51.7% | 52.7% |
+| The lead still changes after day 20 | 47.6% ±0.8 | 27.8% ±0.7 | 27.7% ±0.7 | 26.0% ±0.7 |
+| The leader of day 8 wins | 61.5% ±0.8 | 62.2% ±0.8 | 69.4% ±0.7 | 69.8% ±0.7 |
+| The side that moves first wins | 49.5% | 35.8% | 52.5% | 53.9% |
+| Richest to poorest | 1.29 | 1.25 | 1.21 | 1.20 |
+
+**There were two evaluations.** In the first one, with backing at $500, $700, $950 and $1,250, candidate C reached 60.1%, **19.8% ±2.0**, 34.3%, 64.0% and 99.9% on seeds from 1,000,000. The threshold was kept and the rule changed: backing became cheaper ($400, $550, $750, $1,000), and the Businessman, who backs for free, earns 60% instead of 50% more. On 600 tuning positions this had moved the measure from 22.3% ±1.7 to 28.3% ±1.8. The table above is the second evaluation, on seeds that were not used before the change, and it did not confirm the gain. (Earlier in this milestone a progress note called the first numbers a pass; they were not.)
+
+**Is the forecast honest?** Judged on lab matches with ten kinds of players, four goals, four difficulties and all characters (`tools/lab/calibrate.mjs --games 1440`), seeds not used for its numbers.
+
+| Judged on | Positions | Brier score | Whoever leads | Results inside "8 in 10" | State |
+|---|---:|---:|---:|---:|---|
+| Contested (1200), all goals | 41,688 | **0.080** | 0.155 | 79% | PASS |
+| of these: money / net worth / points / regions | | 0.081 / 0.081 / 0.071 / 0.085 | 0.159 / 0.224 / 0.111 / 0.128 | 78% / 79% / 78% / 81% | PASS |
+| New Classic matches with balanced characters (1150), all goals | 36,510 | **0.091** | 0.197 | 78% | PASS |
+| of these: money / net worth / points / regions | | 0.106 / 0.109 / 0.060 / 0.090 | 0.209 / 0.204 / 0.133 / 0.263 | 81% / 79% / 76% / 73% | money and net worth are above 0.10 on their own |
+| Older characters (1130 and before), all goals | 35,602 | **0.076** | 0.173 | 78% | PASS |
+| of these: money / net worth / points / regions | | 0.087 / 0.077 / 0.059 / 0.088 | 0.192 / 0.178 / 0.109 / 0.235 | 80% / 79% / 75% / 77% | PASS |
+| The 768 mounted matches of V11.4 (older rules, three kinds of players) | 20,108 | **0.107** (V11.4: 0.110) | | | **FAIL** on this mix |
+
+What the contested forecast said and what came true: 10-20% 11%, 20-30% 23%, 30-40% 34%, 40-50% 47%, 50-60% 55%, 60-70% 66%, 70-80% 77%, 80-90% 86%, 90-100% 99%.
+
+The mounted matches of the older rules stay above the limit because of the matches for regions (0.208); points are repaired (0.071, before 0.082), money 0.079, net worth 0.078. Somebody who plays far worse than the adviser is told too good a chance there (said 58.6%, won 27.5%), and nothing measured so far tells such a player from a good one: by the older rules single moves of weak and strong players look alike. It is fitted again with the new rival (beta 1).
+
+**The four characters (P7, at most 1.25 between the richest and the poorest).** 1,200 matches between different characters per line, both sides alike, seeds from 1,000,000 (`tools/lab/balance.mjs`).
+
+| Rules | Played by | Tourist | Businessman | Explorer | Scientist | Richest to poorest | State |
+|---|---|---:|---:|---:|---:|---:|---|
+| Classic, characters of V11.4 | the adviser's planner | $94.9k, 100% wins | $49.3k, 20% | $47.5k, 21% | $63.9k, 59% | 2.00 | before |
+| Classic, new characters (1150) | the adviser's planner | $65.4k, 58% | $62.3k, 45% | $62.2k, 44% | $64.3k, 53% | **1.05** | PASS |
+| Classic, new characters (1150) | the fast player | $61.6k, 62% | $58.8k, 47% | $55.7k, 32% | $61.4k, 59% | 1.11 | PASS |
+| Contested (1200), 32,000 matches | the fast player | $90.5k, 51% | $101.3k, 49% | $86.6k, 53% | $83.7k, 47% | 1.21 | PASS |
+
+**The decision of the season.** 60 positions, every answer played out 100 times (`tools/lab/decide.mjs --from 1000000`). Answering as the forecast advises is worth +4.06 ±0.30 points of win chance a decision, as the scripted players do +3.63 ±0.26; always taking the first, second or third answer +3.20, +2.42 and +2.49. No answer is best everywhere.
+
+**The arrows on the map** (where the rival probably goes next, 13,920 mornings, seeds from 1,020,000). The likeliest region is right in 43% (Easy), 53%, 60% and 59% (Expert) of the mornings; one region out of seven would be 14%. Said and true agree within 11 points in every step that holds more than 600 mornings, most within 4; the surest guesses at Medium (said 72%) came true in 57%.
+
+**A recommended move that works does not lower the chance** (48 matches per goal and rule set, seeds from 1,000): by more than one point in 0.00 to 0.13% of the moves, in contested matches for regions 0.37%, at worst by 7 points.
+
+**How strong is the rival?** Matches of the judged forecast by player and level, 36 each: following the adviser wins 100, 97, 56 and 69% of the contested matches (Easy to Expert) and 94, 97, 83 and 83% of the new Classic ones. **A player who picks among sensible moves at random wins none of 144 contested matches, not even on Easy** (Classic: 33% on Easy). This is a defect of the trial's first rival, to be repaired with the new one in beta 1: Easy has to be beatable.
+
+**The first screen.** The new browser check `day-one` counts 25 controls (at most 25) and 100 to 136 words (at most 180) on day one, Classic and contested, at 1360, 390 and 320 pixels, with all eight regions in view: PASS.
+
+**Self-test expectations that changed with V11.5** (each marked "V11.5" in the code): the counts of the searchable things after one setting, one section and eight cards were added (`whats-in-the-game-map.ts` v114wg_05, 07, 09, 10, 19 to 22, 28, 32, 33; `find-anything-words.tsx` v113sl_05 to 08; `find-anything.ts` v110fa_18; `docked-panel-map.tsx` v115dp_33, 34; `switch-over-checks.ts` v116so_02, 32), one parameter of the match journal (`match-journal.ts` v99mj_43, which now has to be told that best results are asked for as chosen), and the version pin. No self-test was removed.
+
+**Still open in V11.5:** the best-move measure of the contested rules; the chance shown to weak players in matches for regions by the older rules; Easy in contested matches; whether the contested rules, the decisions and the forecast of weather are fun, which only people can say.

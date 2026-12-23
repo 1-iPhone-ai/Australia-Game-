@@ -15,9 +15,9 @@ const OPTIONS = {
 /** Presses a button of the old play page, if it is there. */
 const pressIfThere = async label => { if (!t.buttons(label).some(b => !b.disabled)) return false; await t.press(label); return true; };
 
-for (const [who, seed, difficulty] of [[0, 911, 'medium'], [1, 912, 'hard'], [3, 913, 'expert']]) test(`${['Tourist', 'Businessman', 'Explorer', 'Scientist'][who]} against ${difficulty}: a whole match with all of them`, async () => {
+for (const [who, seed, difficulty] of [[0, 914, 'medium'], [1, 912, 'hard'], [3, 913, 'expert']]) test(`${['Tourist', 'Businessman', 'Explorer', 'Scientist'][who]} against ${difficulty}: a whole match with all of them`, async () => {
   await toMenu(t); await t.act(l => l.updateUiState({ selectedCharacter: who })); await t.start({ mode: 'ai', seed, difficulty, experience: 'full', settings: { ...OPTIONS, atlasPlayScreen: false } });
-  const game = t.L().kernelGame, play = game.rival.bind(game), refused = [], asked = [], cash = {}, done = { double: 0, invest: 0, shop: 0, sabotage: 0, loan: 0, cashout: 0 };
+  const game = t.L().kernelGame, play = game.rival.bind(game), refused = [], asked = [], cash = {}, done = { double: 0, invest: 0, shop: 0, sabotage: 0, loan: 0, cashout: 0 }; let shopping = 3;
   game.rival = (type, data, ability) => { const out = play(type, data, ability); if (out) { asked.push(type); if (!out.ok) refused.push(`day ${t.L().gameState.day}: ${type} ${JSON.stringify(data).slice(0, 160)}`); } return out; };
   const lines = () => (t.L().gameState.gameActivityLedger?.events ?? []).filter(e => (e.actorId ?? e.payload?.actorId) === 'player' && (e.category ?? e.payload?.category) === 'action');
   const money = () => t.L().playerRef.current.money;
@@ -32,7 +32,8 @@ for (const [who, seed, difficulty] of [[0, 911, 'medium'], [1, 912, 'hard'], [3,
       assert.equal(lines().length - told, mine, `one line in the ledger for each of ${mine} moves (${JSON.stringify(move)})`);
       if (move.t === 'challenge' && t.L().gameState.doubleOrNothingAvailable && day % 2 === 0) { const had = money(), at = lines().length; if (await pressIfThere(/Double or Nothing/)) { assert.notEqual(money(), had); assert.equal(lines().length - at, 1, 'double or nothing is booked once'); done.double++; } }
       if (n === 0 && day % 5 === 2 && money() > 4500) await outside('invest', l => l.buyInvestment(l.playerRef.current.currentRegion));
-      if (n === 0 && day % 5 === 3 && money() > 2500) await outside('shop', l => l.buyEquipment(t.g.SHOP_ITEMS[day % t.g.SHOP_ITEMS.length].id));
+      // The shop is in two regions only, so it is visited when the way leads there (V11.5: with other characters the adviser goes another way).
+      if (day >= shopping && money() > 2500 && ['NSW', 'VIC'].includes(t.L().playerRef.current.currentRegion)) { await outside('shop', l => l.buyEquipment(t.g.SHOP_ITEMS[day % t.g.SHOP_ITEMS.length].id)); shopping = day + 5; }
       if (n === 0 && day % 5 === 4 && money() > 2500) await outside('sabotage', l => l.useSabotage(t.g.SABOTAGE_ACTIONS[day % t.g.SABOTAGE_ACTIONS.length].id, 'ai'));
       if (n === 0 && day === 6) await outside('loan', l => l.takeAdvancedLoan('quick_cash'));
       // A stake every fifth day, and the oldest one is sold back a few days later, where it lies.
