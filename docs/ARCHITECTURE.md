@@ -99,17 +99,20 @@ moves already made      ─► judge.ts, pace.ts   how well does this player pla
 - What changes a side's terms counts: equipment bought today, sabotage for as long as it lasts (`gear.ts`), businesses and what they pay until the end (`assets.ts`). A match without any of these is worked out exactly as before.
 - It reads a `KernelState`, the difficulty and the journal. The state holds nothing that the player cannot see, so there is nothing to hide from it.
 
-## How a question is answered (V11.4)
+## How a question is answered (V11.4, extended in V12.0)
 
 ```
 question ─► ask-words.ts      words, regions, goods, sites, amounts, days (misspelled ones too)
          ─► ask-reader.ts     compares with the counted examples (ask-cards.ts) ─► the likeliest topics
+         ─► ask-seen.ts       a number quoted from the screen, or who holds the named region, tips the scales
          ─► ask-request.ts    one request: topic, details, "that", "the second one", steps of a plan
-         ─► ask-answers.ts    the topic's speaker (ask-moves, -match, -map, -rules, -days, -screen, -story)
+         ─► ask-answers.ts    the topic's speaker (ask-moves, -match, -map, -land, -contest, -rules, -outlook, -numbers,
+                              -versus, -days, -season, -record, -screen, -story, -handover, -aim, -extras, -assets)
 ```
 
-- A topic is one kind of question (`move`, `region/go`, `whatif/stake` ...). `tools/ask/cards.txt` lists the 188 topics with their standing question; `tools/ask/examples/` holds the sentences they are learned from. `node tools/ask/build.mjs` writes `src/game/ask/ask-cards.ts` from them; `node tools/ask/judge.mjs` measures the reader with one writer left out at a time.
-- To teach it a new way of asking, add a line to `tools/ask/examples/short.json` or `asked.json` and build. To add a topic, add it to `cards.txt`, write examples for it (the present ones have 57 on average) and give it a speaker in `ask-answers.ts`.
+- A topic is one kind of question (`move`, `region/go`, `whatif/stake` ...). `tools/ask/cards.txt` lists the 223 topics with their standing question; `tools/ask/examples/` holds the sentences they are learned from. `node tools/ask/build.mjs` writes `src/game/ask/ask-cards.ts` from them; `node tools/ask/judge.mjs` measures the reader with one writer left out at a time.
+- To teach it a new way of asking, add a line to `tools/ask/examples/short.json` or `asked.json` and build. To add a topic, add it to `cards.txt`, write examples for it (the present ones have 66 on average) and give it a speaker in `ask-answers.ts`.
+- When a question can mean two things, the likelier one is answered and the other one gets a sentence, or its facts when it is at least a fifth as likely. A question nobody could understand gets the best guess answered whole, the other guesses in a sentence each, and three questions that can be answered (`ask-answers.ts`, `ask-glance.ts`).
 - A speaker takes every number from the rulebook, the journal or the forecast and returns plain blocks; it never writes to the match. The Atlas and the old page draw the same answer.
 
 ## The contested rules (V11.5, a trial)

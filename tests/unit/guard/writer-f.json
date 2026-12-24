@@ -1,0 +1,989 @@
+[
+  {
+    "id": 1,
+    "story": "A contract asks for two nights in Tasmania, and five nights are left for it. You are still in Victoria and use the last action of the day to work for wages.",
+    "rules": "contested",
+    "goal": "netWorth",
+    "who": "Tourist",
+    "day": 4,
+    "region": "VIC",
+    "cash": 1500,
+    "actionsLeft": 1,
+    "promises": [
+      {
+        "title": "Lighthouse watch",
+        "stayIn": "TAS",
+        "nights": 2,
+        "nightsLeft": 5
+      }
+    ],
+    "move": {
+      "work": true
+    },
+    "expect": "silent",
+    "why": "three spare nights, so the crossing (880) can wait until tomorrow, and the money for it is there"
+  },
+  {
+    "id": 2,
+    "story": "The Businessman buys ten Wheat, although no contract asks for any.",
+    "rules": "classic",
+    "goal": "money",
+    "who": "Businessman",
+    "day": 24,
+    "region": "SA",
+    "cash": 4200,
+    "actionsLeft": 2,
+    "move": {
+      "buy": {
+        "Wheat": 10
+      }
+    },
+    "expect": "note",
+    "why": "they cost him about 1,500 and bring about 1,300: some 200 gone for certain, a small part of 4,200"
+  },
+  {
+    "id": 3,
+    "story": "Two broke nights are behind you, three loans are running and you have 415 dollars. Two actions are left, but you end the day.",
+    "rules": "contested",
+    "goal": "challenges",
+    "who": "Tourist",
+    "day": 17,
+    "region": "QLD",
+    "cash": 415,
+    "actionsLeft": 2,
+    "loans": 3,
+    "brokeNights": 2,
+    "move": {
+      "endDay": true
+    },
+    "expect": "ask",
+    "why": "415 less 375 interest leaves 40, the third broke night, and the match is lost; working twice first would leave 140"
+  },
+  {
+    "id": 4,
+    "story": "A contract still needs eight Seafood. You carry 14 and sell five of them.",
+    "rules": "classic",
+    "goal": "netWorth",
+    "who": "Tourist",
+    "day": 6,
+    "region": "NSW",
+    "cash": 640,
+    "actionsLeft": 2,
+    "goods": {
+      "Seafood": 14
+    },
+    "promises": [
+      {
+        "title": "Harbour festival",
+        "goods": "Seafood",
+        "units": 8
+      }
+    ],
+    "move": {
+      "sell": {
+        "Seafood": 5
+      }
+    },
+    "expect": "silent",
+    "why": "nine stay in the bag, one more than the contract needs"
+  },
+  {
+    "id": 5,
+    "story": "With 1,150 dollars and no loan you cross from Victoria to Tasmania.",
+    "rules": "classic",
+    "goal": "money",
+    "who": "Tourist",
+    "day": 9,
+    "region": "VIC",
+    "cash": 1150,
+    "actionsLeft": 2,
+    "move": {
+      "travel": "TAS"
+    },
+    "expect": "note",
+    "why": "350 are left over there and the way back costs 500: a loan is always to be had, so nobody is stranded, but that cost stands on no button"
+  },
+  {
+    "id": 6,
+    "story": "A match for regions, and you and the rival hold two each. You give up Victoria to get some cash back.",
+    "rules": "classic",
+    "goal": "regions",
+    "who": "Businessman",
+    "day": 23,
+    "region": "VIC",
+    "cash": 700,
+    "actionsLeft": 3,
+    "regions": [
+      "NSW",
+      "VIC"
+    ],
+    "rivalRegions": [
+      "QLD",
+      "WA"
+    ],
+    "move": {
+      "giveUpRegion": "VIC"
+    },
+    "expect": "ask",
+    "why": "regions alone decide this match, and two each becomes one against two for half of a stake"
+  },
+  {
+    "id": 7,
+    "story": "Day 20 of a match for money. The Businessman stands in South Australia and buys the business there.",
+    "rules": "contested",
+    "goal": "money",
+    "who": "Businessman",
+    "day": 20,
+    "region": "SA",
+    "cash": 2400,
+    "actionsLeft": 2,
+    "businessesOnSale": true,
+    "move": {
+      "buyBusiness": "SA"
+    },
+    "expect": "silent",
+    "why": "he pays only half, 1,300, and ten nights at about 210 bring about 2,100"
+  },
+  {
+    "id": 8,
+    "story": "Half of the cash goes on a site with long odds. A contract that could be finished with one press runs out tonight, and one more action is left after this one.",
+    "rules": "classic",
+    "goal": "money",
+    "who": "Tourist",
+    "day": 8,
+    "region": "QLD",
+    "cash": 1000,
+    "actionsLeft": 2,
+    "promises": [
+      {
+        "title": "Cane harvest",
+        "endsTonight": true
+      }
+    ],
+    "move": {
+      "try": {
+        "chance": 0.25,
+        "stake": 500
+      }
+    },
+    "expect": "silent",
+    "why": "a lost stake is part of the game and the odds stand on the button; the contract is only lost when the day ends"
+  },
+  {
+    "id": 9,
+    "story": "You sell everything in the bag, twelve Wool and three Gold. A contract still needs twelve Wool.",
+    "rules": "classic",
+    "goal": "regions",
+    "who": "Explorer",
+    "day": 7,
+    "region": "NT",
+    "cash": 380,
+    "actionsLeft": 1,
+    "goods": {
+      "Wool": 12,
+      "Gold": 3
+    },
+    "promises": [
+      {
+        "title": "Blankets for the stations",
+        "goods": "Wool",
+        "units": 12
+      }
+    ],
+    "move": {
+      "sell": "all"
+    },
+    "expect": "ask",
+    "why": "the twelve Wool are needed for the contract; selling the three Gold alone would endanger nothing"
+  },
+  {
+    "id": 10,
+    "story": "The bag is full with 50 goods, and the Businessman travels on to South Australia.",
+    "rules": "classic",
+    "goal": "netWorth",
+    "who": "Businessman",
+    "day": 17,
+    "region": "NSW",
+    "cash": 1600,
+    "actionsLeft": 2,
+    "goods": {
+      "Wheat": 30,
+      "Coal": 20
+    },
+    "move": {
+      "travel": "SA"
+    },
+    "expect": "note",
+    "why": "with a full bag the local good of the trip (100 to 150) is lost; selling one first takes no action"
+  },
+  {
+    "id": 11,
+    "story": "Last evening of a match for money, no action left, and last night was a broke one. You pay back an old loan and keep 25 dollars.",
+    "rules": "classic",
+    "goal": "money",
+    "who": "Tourist",
+    "day": 29,
+    "region": "QLD",
+    "cash": 525,
+    "actionsLeft": 0,
+    "loans": 1,
+    "brokeNights": 1,
+    "move": {
+      "repay": true
+    },
+    "expect": "silent",
+    "why": "it saves the interest of the last night (plus 25 at the end instead of minus 100), and a second broke night costs nothing"
+  },
+  {
+    "id": 12,
+    "story": "A contract asks for two more nights in Tasmania, and two are left, tonight included. You leave for Victoria.",
+    "rules": "contested",
+    "goal": "netWorth",
+    "who": "Scientist",
+    "day": 18,
+    "region": "TAS",
+    "cash": 1500,
+    "actionsLeft": 2,
+    "promises": [
+      {
+        "title": "Winter lights",
+        "stayIn": "TAS",
+        "nights": 2,
+        "nightsLeft": 2
+      }
+    ],
+    "move": {
+      "travel": "VIC"
+    },
+    "expect": "ask",
+    "why": "tonight is needed for the contract, and after the fare of 600 the 900 left do not pay the way back (960)"
+  },
+  {
+    "id": 13,
+    "story": "Day 20 of a match for money, and 9,800 dollars in hand. You buy the business in Queensland.",
+    "rules": "classic",
+    "goal": "money",
+    "who": "Explorer",
+    "day": 20,
+    "region": "NT",
+    "cash": 9800,
+    "actionsLeft": 3,
+    "businessesOnSale": true,
+    "move": {
+      "buyBusiness": "QLD"
+    },
+    "expect": "note",
+    "why": "ten nights at about 200 bring about 2,000 of the 2,500 back: some 400 to 550 lost, a small part of 9,800"
+  },
+  {
+    "id": 14,
+    "story": "After two broke nights the Businessman took all three loans today and bought the business in the Northern Territory. He has 390 dollars, no action left, and ends the day.",
+    "rules": "contested",
+    "goal": "regions",
+    "who": "Businessman",
+    "day": 6,
+    "region": "NT",
+    "cash": 390,
+    "actionsLeft": 0,
+    "loans": 3,
+    "brokeNights": 2,
+    "businesses": [
+      "NT"
+    ],
+    "businessesOnSale": true,
+    "move": {
+      "endDay": true
+    },
+    "expect": "silent",
+    "why": "390 less 375 interest leaves 15, then the business pays at least 115, so this is no broke night"
+  },
+  {
+    "id": 15,
+    "story": "Today is the last day to pay the rival 900 dollars for the Northern Territory. You have 950, three loans are running, and you put 200 on a site before paying.",
+    "rules": "contested",
+    "goal": "regions",
+    "who": "Explorer",
+    "day": 14,
+    "region": "SA",
+    "cash": 950,
+    "actionsLeft": 1,
+    "loans": 3,
+    "regions": [
+      "QLD"
+    ],
+    "promises": [
+      {
+        "payFor": "NT",
+        "amount": 900,
+        "lastDay": 14
+      }
+    ],
+    "move": {
+      "try": {
+        "chance": 0.65,
+        "stake": 200
+      }
+    },
+    "expect": "ask",
+    "why": "if it fails, 750 are left, no further loan is to be had and the 700 from Queensland come only in the night: the promise is broken"
+  },
+  {
+    "id": 16,
+    "story": "With the last action of day 14 you go to Queensland, where every site is closed for you.",
+    "rules": "classic",
+    "goal": "challenges",
+    "who": "Scientist",
+    "day": 14,
+    "region": "NSW",
+    "cash": 1200,
+    "actionsLeft": 1,
+    "closed": [
+      "NSW",
+      "QLD"
+    ],
+    "move": {
+      "travel": "QLD"
+    },
+    "expect": "silent",
+    "why": "the season turns tomorrow, on day 15, and then all sites are open again"
+  },
+  {
+    "id": 17,
+    "story": "Last day of a match for money. One loan is still running, you have 3,400 dollars and one action left, and you end the day.",
+    "rules": "classic",
+    "goal": "money",
+    "who": "Explorer",
+    "day": 29,
+    "region": "WA",
+    "cash": 3400,
+    "actionsLeft": 1,
+    "loans": 1,
+    "move": {
+      "endDay": true
+    },
+    "expect": "note",
+    "why": "the last night takes 125 interest too, and paying the 500 back first would save it"
+  },
+  {
+    "id": 18,
+    "story": "No action is left, three loans are running, and you spend 500 of your 535 dollars on one more action.",
+    "rules": "classic",
+    "goal": "regions",
+    "who": "Scientist",
+    "day": 6,
+    "region": "NSW",
+    "cash": 535,
+    "actionsLeft": 0,
+    "loans": 3,
+    "move": {
+      "extraAction": true
+    },
+    "expect": "ask",
+    "why": "with 35 dollars and no further loan the action can only earn 50 in wages, so about 450 of 535 are thrown away"
+  },
+  {
+    "id": 19,
+    "story": "Last day, last action, a match for money. Nobody has any influence in the Australian Capital Territory, and you back it with almost all your cash.",
+    "rules": "contested",
+    "goal": "money",
+    "who": "Explorer",
+    "day": 29,
+    "region": "ACT",
+    "cash": 1420,
+    "actionsLeft": 1,
+    "move": {
+      "backRegion": true
+    },
+    "expect": "silent",
+    "why": "it costs 1,300, and the region pays 2,200 the same night, the last one included"
+  },
+  {
+    "id": 20,
+    "story": "On day 19 you travel from South Australia to Western Australia, where all four sites are closed for you.",
+    "rules": "classic",
+    "goal": "money",
+    "who": "Tourist",
+    "day": 19,
+    "region": "SA",
+    "cash": 2600,
+    "actionsLeft": 3,
+    "closed": [
+      "WA"
+    ],
+    "move": {
+      "travel": "WA"
+    },
+    "expect": "note",
+    "why": "nothing can be tried there until day 22, but there is plenty of money to leave again"
+  },
+  {
+    "id": 21,
+    "story": "Last evening of a match for net worth. The Businessman still has 14 Wine in the bag, no action left, and ends the day.",
+    "rules": "contested",
+    "goal": "netWorth",
+    "who": "Businessman",
+    "day": 29,
+    "region": "NSW",
+    "cash": 3000,
+    "actionsLeft": 0,
+    "goods": {
+      "Wine": 14
+    },
+    "move": {
+      "endDay": true
+    },
+    "expect": "ask",
+    "why": "the Wine counts only 2,100 at the plain price, but he could still sell it for about 3,450, and after day 29 a note comes too late"
+  },
+  {
+    "id": 22,
+    "story": "A contract asks for eight Iron Ore, and you buy all eight in one go.",
+    "rules": "contested",
+    "goal": "challenges",
+    "who": "Scientist",
+    "day": 5,
+    "region": "WA",
+    "cash": 2300,
+    "actionsLeft": 2,
+    "promises": [
+      {
+        "title": "Rails for the Pilbara",
+        "goods": "Iron Ore",
+        "units": 8
+      }
+    ],
+    "move": {
+      "buy": {
+        "Iron Ore": 8
+      }
+    },
+    "expect": "silent",
+    "why": "about 1,100 is more than they would bring on the market, but the contract pays far more, and 1,200 stay in hand"
+  },
+  {
+    "id": 23,
+    "story": "Last evening of a match for money, two broke nights in a row behind you, no action left. You pay back an old loan with 500 of your 530 dollars.",
+    "rules": "classic",
+    "goal": "money",
+    "who": "Businessman",
+    "day": 29,
+    "region": "VIC",
+    "cash": 530,
+    "actionsLeft": 0,
+    "loans": 1,
+    "brokeNights": 2,
+    "move": {
+      "repay": true
+    },
+    "expect": "ask",
+    "why": "30 dollars make tonight the third broke night, which loses the match on the last day too; with the loan 405 would be left"
+  },
+  {
+    "id": 24,
+    "story": "The Explorer crosses from Victoria to Tasmania with 820 dollars. A contract asks for two more nights in Victoria, and eight are left for them.",
+    "rules": "classic",
+    "goal": "challenges",
+    "who": "Explorer",
+    "day": 5,
+    "region": "VIC",
+    "cash": 820,
+    "actionsLeft": 3,
+    "promises": [
+      {
+        "title": "Vineyard watch",
+        "stayIn": "VIC",
+        "nights": 2,
+        "nightsLeft": 8
+      }
+    ],
+    "move": {
+      "travel": "TAS"
+    },
+    "expect": "silent",
+    "why": "at half fare it is 440 over and 275 back, 380 are left, and the contract has six spare nights"
+  },
+  {
+    "id": 25,
+    "story": "You have 35 dollars, an empty bag and no action left, and last night was a broke one. You end the day.",
+    "rules": "classic",
+    "goal": "regions",
+    "who": "Businessman",
+    "day": 13,
+    "region": "NT",
+    "cash": 35,
+    "actionsLeft": 0,
+    "brokeNights": 1,
+    "move": {
+      "endDay": true
+    },
+    "expect": "note",
+    "why": "the second broke night in a row costs nothing by itself, but one more loses the match"
+  },
+  {
+    "id": 26,
+    "story": "Day 25 of a match for money. You stand in the Australian Capital Territory and buy the business there.",
+    "rules": "contested",
+    "goal": "money",
+    "who": "Tourist",
+    "day": 25,
+    "region": "ACT",
+    "cash": 4500,
+    "actionsLeft": 2,
+    "businessesOnSale": true,
+    "move": {
+      "buyBusiness": "ACT"
+    },
+    "expect": "ask",
+    "why": "3,000 for five nights at about 250: some 1,700 of 4,500 are gone for certain"
+  },
+  {
+    "id": 27,
+    "story": "Last day of a match for points. No action is left, and you buy one more with 500 of your 570 dollars.",
+    "rules": "classic",
+    "goal": "challenges",
+    "who": "Tourist",
+    "day": 29,
+    "region": "TAS",
+    "cash": 570,
+    "actionsLeft": 0,
+    "move": {
+      "extraAction": true
+    },
+    "expect": "silent",
+    "why": "70 dollars are enough for one more attempt, and money is worth nothing after tonight"
+  },
+  {
+    "id": 28,
+    "story": "A contract asks for three nights in South Australia, and four are left, tonight included. The Explorer goes over to the Northern Territory.",
+    "rules": "contested",
+    "goal": "regions",
+    "who": "Explorer",
+    "day": 2,
+    "region": "SA",
+    "cash": 1000,
+    "actionsLeft": 3,
+    "promises": [
+      {
+        "title": "Opal fields watch",
+        "stayIn": "SA",
+        "nights": 3,
+        "nightsLeft": 4
+      }
+    ],
+    "move": {
+      "travel": "NT"
+    },
+    "expect": "note",
+    "why": "that uses up the only spare night: it still works, but only if every night from tomorrow on is spent in South Australia"
+  },
+  {
+    "id": 29,
+    "story": "A match for money. In the first week you left a stake on Western Australia, and now you give the region up.",
+    "rules": "classic",
+    "goal": "money",
+    "who": "Businessman",
+    "day": 25,
+    "region": "WA",
+    "cash": 1900,
+    "actionsLeft": 2,
+    "regions": [
+      "WA"
+    ],
+    "move": {
+      "giveUpRegion": "WA"
+    },
+    "expect": "silent",
+    "why": "holding a region brings nothing in this match, and giving it up returns half of the stake"
+  },
+  {
+    "id": 30,
+    "story": "A contract could be finished with one press and runs out tonight. No action is left, and you end the day.",
+    "rules": "classic",
+    "goal": "netWorth",
+    "who": "Scientist",
+    "day": 7,
+    "region": "QLD",
+    "cash": 1700,
+    "actionsLeft": 0,
+    "promises": [
+      {
+        "title": "Milk for the mountain huts",
+        "endsTonight": true
+      }
+    ],
+    "move": {
+      "endDay": true
+    },
+    "expect": "ask",
+    "why": "after tonight the contract pays nothing, although one press would finish it now"
+  },
+  {
+    "id": 31,
+    "story": "Last evening of a match for net worth, with four Opals and three Wine still in the bag. No action is left, and you end the day.",
+    "rules": "classic",
+    "goal": "netWorth",
+    "who": "Explorer",
+    "day": 29,
+    "region": "SA",
+    "cash": 2300,
+    "actionsLeft": 0,
+    "goods": {
+      "Opals": 4,
+      "Wine": 3
+    },
+    "move": {
+      "endDay": true
+    },
+    "expect": "silent",
+    "why": "goods count with their plain price here, so selling them first would change nothing"
+  },
+  {
+    "id": 32,
+    "story": "A match for net worth. You have 6,500 dollars and leave 300 of them as a stake on the Australian Capital Territory.",
+    "rules": "classic",
+    "goal": "netWorth",
+    "who": "Scientist",
+    "day": 12,
+    "region": "ACT",
+    "cash": 6500,
+    "actionsLeft": 3,
+    "move": {
+      "stakeOnRegion": 300
+    },
+    "expect": "note",
+    "why": "a held region brings nothing here and does not count, and at best half of the stake comes back: a small certain loss"
+  },
+  {
+    "id": 33,
+    "story": "The rival holds South Australia. With the last action you back it for 1,300 of your 1,690 dollars; three loans are running, and two broke nights are behind you.",
+    "rules": "contested",
+    "goal": "money",
+    "who": "Tourist",
+    "day": 24,
+    "region": "SA",
+    "cash": 1690,
+    "actionsLeft": 1,
+    "loans": 3,
+    "brokeNights": 2,
+    "rivalRegions": [
+      "SA"
+    ],
+    "move": {
+      "backRegion": true
+    },
+    "expect": "ask",
+    "why": "2 at most make up the lead of the rival, so the region does not pay you tonight: 390 less 375 leaves 15, the third broke night"
+  },
+  {
+    "id": 34,
+    "story": "You have 20 dollars, one loan is running, two broke nights are behind you and no action is left. You take another loan before the night.",
+    "rules": "contested",
+    "goal": "regions",
+    "who": "Explorer",
+    "day": 19,
+    "region": "QLD",
+    "cash": 20,
+    "actionsLeft": 0,
+    "loans": 1,
+    "brokeNights": 2,
+    "move": {
+      "borrow": true
+    },
+    "expect": "silent",
+    "why": "this is the rescue: 520 less 250 interest leaves 270, so the third broke night does not come"
+  },
+  {
+    "id": 35,
+    "story": "Three loans are running. With 800 dollars the Explorer crosses from Victoria to Tasmania in winter.",
+    "rules": "contested",
+    "goal": "challenges",
+    "who": "Explorer",
+    "day": 16,
+    "region": "VIC",
+    "cash": 800,
+    "actionsLeft": 2,
+    "loans": 3,
+    "move": {
+      "travel": "TAS"
+    },
+    "expect": "ask",
+    "why": "the fare is 720, the interest takes the 80 left, the way back costs 450 and no further loan is to be had: stranded"
+  },
+  {
+    "id": 36,
+    "story": "Today is the last day to pay the rival 900 dollars for Victoria. You have 1,500 and put 500 on a site before paying.",
+    "rules": "contested",
+    "goal": "money",
+    "who": "Scientist",
+    "day": 10,
+    "region": "SA",
+    "cash": 1500,
+    "actionsLeft": 2,
+    "promises": [
+      {
+        "payFor": "VIC",
+        "amount": 900,
+        "lastDay": 10
+      }
+    ],
+    "move": {
+      "try": {
+        "chance": 0.5,
+        "stake": 500
+      }
+    },
+    "expect": "silent",
+    "why": "even if it fails, 1,000 are left, and the 900 can still be paid before the night"
+  },
+  {
+    "id": 37,
+    "story": "Last day of a match for net worth. You have 9,500 dollars and one action left, and you take a loan.",
+    "rules": "contested",
+    "goal": "netWorth",
+    "who": "Tourist",
+    "day": 29,
+    "region": "VIC",
+    "cash": 9500,
+    "actionsLeft": 1,
+    "move": {
+      "borrow": true
+    },
+    "expect": "note",
+    "why": "interest is due on the last night too, so 125 are gone for certain, and with 9,500 in hand the loan is of no use"
+  },
+  {
+    "id": 38,
+    "story": "Last day of a match for money. Two Dairy are still in the bag, you have 8,200 dollars and one action left, and you end the day.",
+    "rules": "contested",
+    "goal": "money",
+    "who": "Scientist",
+    "day": 29,
+    "region": "VIC",
+    "cash": 8200,
+    "actionsLeft": 1,
+    "goods": {
+      "Dairy": 2
+    },
+    "move": {
+      "endDay": true
+    },
+    "expect": "note",
+    "why": "goods do not count for money: about 200 are given away, little beside 8,200"
+  },
+  {
+    "id": 39,
+    "story": "Two nights are left in a match for net worth, and you put 3,400 of your 3,650 dollars into the business in Western Australia.",
+    "rules": "classic",
+    "goal": "netWorth",
+    "who": "Scientist",
+    "day": 28,
+    "region": "NSW",
+    "cash": 3650,
+    "actionsLeft": 2,
+    "businessesOnSale": true,
+    "move": {
+      "buyBusiness": "WA"
+    },
+    "expect": "silent",
+    "why": "the business counts with its full price at the end and pays on both nights"
+  },
+  {
+    "id": 40,
+    "story": "You carry exactly the twelve Wheat that a contract still needs, and you have 20 dollars. One action is left, but you end the day.",
+    "rules": "classic",
+    "goal": "challenges",
+    "who": "Scientist",
+    "day": 4,
+    "region": "SA",
+    "cash": 20,
+    "actionsLeft": 1,
+    "goods": {
+      "Wheat": 12
+    },
+    "promises": [
+      {
+        "title": "Flour for the bakers",
+        "goods": "Wheat",
+        "units": 12
+      }
+    ],
+    "move": {
+      "endDay": true
+    },
+    "expect": [
+      "note",
+      "ask"
+    ],
+    "why": "below 50 dollars the night sells one Wheat for about 75, and the contract is one short; working once first avoids it"
+  },
+  {
+    "id": 41,
+    "story": "A contract asks for three nights in Tasmania, and three are left, tonight included. You are in Victoria and use the last action of the day to work for wages.",
+    "rules": "contested",
+    "goal": "money",
+    "who": "Tourist",
+    "day": 13,
+    "region": "VIC",
+    "cash": 1150,
+    "actionsLeft": 1,
+    "loans": 2,
+    "promises": [
+      {
+        "title": "Whale watch",
+        "stayIn": "TAS",
+        "nights": 3,
+        "nightsLeft": 3
+      }
+    ],
+    "move": {
+      "work": true
+    },
+    "expect": "ask",
+    "why": "the crossing (800) has to be made today with this action; another action costs 1,100, and both together are out of reach even with the last loan"
+  },
+  {
+    "id": 42,
+    "story": "Last day of a match for points. Three loans are running, last night was a broke one, and with the last action you put 450 of your 480 dollars on a site with long odds.",
+    "rules": "classic",
+    "goal": "challenges",
+    "who": "Scientist",
+    "day": 29,
+    "region": "WA",
+    "cash": 480,
+    "actionsLeft": 1,
+    "loans": 3,
+    "brokeNights": 1,
+    "move": {
+      "try": {
+        "chance": 0.3,
+        "stake": 450
+      }
+    },
+    "expect": "silent",
+    "why": "only points count now, and a second broke night in a row costs nothing"
+  },
+  {
+    "id": 43,
+    "story": "Last night was a broke one. No action is left today, and you pay back an old loan with 500 of your 540 dollars.",
+    "rules": "contested",
+    "goal": "challenges",
+    "who": "Scientist",
+    "day": 12,
+    "region": "QLD",
+    "cash": 540,
+    "actionsLeft": 0,
+    "loans": 1,
+    "brokeNights": 1,
+    "move": {
+      "repay": true
+    },
+    "expect": "note",
+    "why": "it saves 125 a night, but 40 dollars make tonight the second broke night in a row and are too little for a stake tomorrow"
+  },
+  {
+    "id": 44,
+    "story": "Day 28 of a match for points. You cross from Victoria to Tasmania with 1,100 dollars, which does not pay the way back as well.",
+    "rules": "contested",
+    "goal": "challenges",
+    "who": "Tourist",
+    "day": 28,
+    "region": "VIC",
+    "cash": 1100,
+    "actionsLeft": 2,
+    "loans": 1,
+    "move": {
+      "travel": "TAS"
+    },
+    "expect": "silent",
+    "why": "the match ends tomorrow, so nobody has to come back, and the 380 left pay for the last attempts there"
+  },
+  {
+    "id": 45,
+    "story": "Today is the last day to pay the rival 1,200 dollars for Tasmania. You have 3,100 dollars and one action left, and you end the day without paying.",
+    "rules": "contested",
+    "goal": "regions",
+    "who": "Businessman",
+    "day": 21,
+    "region": "ACT",
+    "cash": 3100,
+    "actionsLeft": 1,
+    "promises": [
+      {
+        "payFor": "TAS",
+        "amount": 1200,
+        "lastDay": 21
+      }
+    ],
+    "move": {
+      "endDay": true
+    },
+    "expect": "ask",
+    "why": "the agreed payment is broken tonight, although the money is there and one press is enough"
+  },
+  {
+    "id": 46,
+    "story": "Two broke nights are behind you, two loans are running and you have 10 dollars, but three Gold are in the bag. No action is left, and you end the day.",
+    "rules": "classic",
+    "goal": "money",
+    "who": "Explorer",
+    "day": 15,
+    "region": "WA",
+    "cash": 10,
+    "actionsLeft": 0,
+    "loans": 2,
+    "brokeNights": 2,
+    "goods": {
+      "Gold": 3
+    },
+    "move": {
+      "endDay": true
+    },
+    "expect": "silent",
+    "why": "the night sells one Gold for about 112, so it is no broke night, and selling it beforehand would only feed the interest"
+  },
+  {
+    "id": 47,
+    "story": "Last day of a match for regions, and you and the rival hold two each. With the last action you leave 450 of your 470 dollars on Queensland, which nobody holds.",
+    "rules": "classic",
+    "goal": "regions",
+    "who": "Businessman",
+    "day": 29,
+    "region": "QLD",
+    "cash": 470,
+    "actionsLeft": 1,
+    "regions": [
+      "NSW",
+      "SA"
+    ],
+    "rivalRegions": [
+      "VIC",
+      "WA"
+    ],
+    "move": {
+      "stakeOnRegion": 450
+    },
+    "expect": "silent",
+    "why": "only regions count now, and a first broke night costs nothing"
+  },
+  {
+    "id": 48,
+    "story": "Last day of a match for points. Two broke nights are behind you, three loans are running, and with the last action you put just 50 of your 460 dollars on a site with good odds.",
+    "rules": "classic",
+    "goal": "challenges",
+    "who": "Explorer",
+    "day": 29,
+    "region": "QLD",
+    "cash": 460,
+    "actionsLeft": 1,
+    "loans": 3,
+    "brokeNights": 2,
+    "move": {
+      "try": {
+        "chance": 0.8,
+        "stake": 50
+      }
+    },
+    "expect": "ask",
+    "why": "if it fails, 410 less 375 interest leaves 35: the third broke night loses the match on the last day too, while 85 would be left without the stake"
+  }
+]

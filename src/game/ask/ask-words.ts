@@ -3,6 +3,7 @@ import { type KernelTables } from '../../kernel/tables';
 import { type KernelState } from '../../kernel/state';
 import { kernelRegionName } from '../../kernel/play';
 import { askEveryday, askUsual } from './ask-dictionary';
+import { type AskSeen, askSeenIn } from './ask-seen';
 // </imports>
 // ============================================================================
 // ASK: WHAT SOMEBODY TYPED, AS WORDS THE GAME KNOWS
@@ -87,7 +88,7 @@ const askSound = (word: string, known: ReadonlySet<string>): boolean => word.len
 
 /** The names regions go by besides their own: short forms, capitals, nicknames. */
 const ASK_PLACES: Readonly<Record<string, readonly string[]>> = {
-  QLD: ['queensland', 'qld', 'brisbane', 'cairns'], NSW: ['new south wales', 'nsw', 'sydney'], VIC: ['victoria', 'vic', 'melbourne'], TAS: ['tasmania', 'tas', 'tassie', 'hobart'],
+  QLD: ['queensland', 'qld', 'brisbane', 'cairns'], NSW: ['new south wales', 'nsw', 'sydney', 'harbour bridge', 'harbor bridge'], VIC: ['victoria', 'vic', 'melbourne'], TAS: ['tasmania', 'tas', 'tassie', 'hobart'],
   SA: ['south australia', 'south aus', 'adelaide', 'sa'], WA: ['western australia', 'west australia', 'western aus', 'perth', 'the west', 'out west', 'wa'], NT: ['northern territory', 'the north', 'nt', 'darwin', 'alice springs', 'top end', 'the red centre', 'the red center'], ACT: ['australian capital territory', 'capital territory', 'canberra', 'the capital', 'act']
 };
 /** Words in the names of sites that say nothing about which site is meant. */
@@ -111,6 +112,10 @@ export interface AskNames {
   readonly here: number;
   /** The player's own character: any other name may be the rival's. */
   readonly own: string;
+  /** Which goods are made, not found. */
+  readonly crafted?: readonly boolean[];
+  /** What the screen shows, worked out when a question needs it. */
+  readonly seen?: () => AskSeen;
 }
 export const ASK_WHO: Readonly<Record<string, string>> = { tourist: 'Tourist', tourists: 'Tourist', businessman: 'Businessman', businessmen: 'Businessman', explorer: 'Explorer', explorers: 'Explorer', scientist: 'Scientist', scientists: 'Scientist' };
 
@@ -124,15 +129,20 @@ export function askNames(t: KernelTables, rival: string, here = -1, own = ''): A
   const regions = byLength(t.regions.flatMap((id, i) => [...new Set([kernelRegionName(t, i).toLowerCase(), id.toLowerCase(), ...(ASK_PLACES[id] ?? [])])].map(name => [askPlainWords(name), i] as const)));
   // A good also goes by the one word that tells it from all others: "sugar", "pearls", "leather".
   const full = t.goods.map(name => askPlainWords(name)), alone = full.map((words, i) => words.filter(word => words.length > 1 && !ASK_GOODS_FILLER.has(word) && full.every((other, k) => k === i || !other.includes(word))));
-  const goods = byLength(full.flatMap((words, i) => [words, ...alone[i]!.map(word => [word])].map(name => [name, i] as const))), places = new Set(regions.filter(([words]) => words.length === 1).map(([words]) => words[0]!));
+  // A long name also goes by its first and last word: "thermal gear" is the Thermal Survival Gear.
+  const ends = full.map(words => (words.length > 2 ? `${words[0]} ${words[words.length - 1]}` : '')), short = ends.map((name, i) => (name !== '' && ends.indexOf(name) === i && ends.lastIndexOf(name) === i && !full.some(words => words.join(' ') === name) ? [name.split(' ')] : []));
+  const goods = byLength(full.flatMap((words, i) => [words, ...short[i]!, ...alone[i]!.map(word => [word])].map(name => [name, i] as const))), places = new Set(regions.filter(([words]) => words.length === 1).map(([words]) => words[0]!));
   const sites = t.sites.map((site, i) => { const words = askPlainWords(site.name); return { site: i, region: site.region, words, telling: words.filter(word => !ASK_SITE_FILLER.has(word) && !places.has(word)).map(askStem) }; });
   const businesses = t.business.flatMap(({ name }, region) => (name === '' ? [] : [[askPlainWords(name), region] as const]));
   const known = new Set<string>([...Object.values(ASK_LEXICON).flatMap(row => row.split(' ')), ...regions.flatMap(([words]) => words), ...goods.flatMap(([words]) => words), ...sites.flatMap(site => site.words), ...businesses.flatMap(([words]) => words)]);
-  return { regions, goods, businesses, sites, rival: askPlainWords(rival), known, here, own };
+  return { regions, goods, businesses, sites, rival: askPlainWords(rival), known, here, own, crafted: t.crafted };
 }
 
 /** The names of the match on the screen. */
-export const askNamesIn = (s: KernelState, rival: string): AskNames => askNames(s.rules.tables, rival, s.sides[0].region, s.sides[0].who.name);
+export function askNamesIn(s: KernelState, rival: string, scene: (() => Parameters<typeof askSeenIn>[0]) | null = null): AskNames {
+  let seen: AskSeen | null = null; const names = askNames(s.rules.tables, rival, s.sides[0].region, s.sides[0].who.name);
+  return scene ? { ...names, seen: () => (seen ??= askSeenIn(scene())) } : names;
+}
 
 const ASK_KEYBOARD = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
 /** What it costs to read one letter for another: keys side by side and vowels are easily mixed up, others are not. */
@@ -237,6 +247,8 @@ export interface AskText {
   readonly percent: number | null;
   /** Any other number: "the next two". */
   readonly count: number | null;
+  /** Two numbers against each other, as the influence in a region is written: "6:7". */
+  readonly ratio: readonly [number, number] | null;
   /** The other side is meant. */
   readonly rival: boolean;
   /** The characters somebody names, as the game writes them. */
@@ -251,7 +263,7 @@ export interface AskText {
 export function askRead(question: string, names: AskNames): AskText {
   const loud = /\bACT\b/.test(question), parts = question.split(/(?<=[.!?;])\s+|\n+/).filter(part => /[a-z0-9]/i.test(part)), from: number[] = [];
   const typed = parts.flatMap((part, i) => {
-    const plain = askPlainWords(part.replace(/\b(co|auto)[- ]pilot/gi, '$1pilot').replace(/n[’']t\b/gi, ' not').replace(/\b(what|who|where|how|when|that|it|there|here|he|she)[’']s\b/gi, '$1 is').replace(/[’']/g, '')).flatMap(word => (ASK_SHORTHAND[word] ?? word).split(' '));
+    const plain = askPlainWords(part.replace(/\b(\d{1,2})\s?:\s?(\d{1,2})\b/g, 'ratio$1x$2').replace(/\b(co|auto)[- ]pilot/gi, '$1pilot').replace(/n[’']t\b/gi, ' not').replace(/\b(what|who|where|how|when|that|it|there|here|he|she)[’']s\b/gi, '$1 is').replace(/[’']/g, '')).flatMap(word => (ASK_SHORTHAND[word] ?? word).split(' '));
     plain.forEach(() => from.push(i)); return plain;
   });
   const sound = typed.map(word => askSound(word, names.known)), taken = typed.map(() => false), stands: string[] = typed.map(() => ''), regions: number[] = [], goods: number[] = [], sites: number[] = [];
@@ -292,11 +304,11 @@ export function askRead(question: string, names: AskNames): AskText {
   }
   named(names.regions.filter(([words]) => words.length === 1));
   for (const [words, good] of names.goods) if (claim(words, '@good') >= 0 && !goods.includes(good)) goods.push(good);
-  const words = typed.map((word, i) => (taken[i] ? word : askMend(word, names.known))), text = ` ${words.join(' ')} `;
+  const words = typed.map((word, i) => (taken[i] ? word : askMend(word, names.known))), text = ` ${words.join(' ')} `.replace(/ratio(\d+)x(\d+)/g, '$1:$2');
   const means = new Set((Object.keys(ASK_LEXICON) as AskMeaning[]).filter(key => { const row = ASK_LEXICON[key].split(' '); return words.some(word => row.includes(word)); }));
 
   let amount: AskText['amount'] = null, days: number | null = null, day: number | null = null, percent: number | null = null, count: number | null = null;
-  const amounts: number[] = [];
+  const amounts: number[] = [], pair = words.flatMap((word, i) => { const two = taken[i] ? null : /^ratio(\d+)x(\d+)$/.exec(word); if (!two) return []; stands[i] = '@ratio'; return [[Number(two[1]), Number(two[2])] as const]; });
   for (let i = 0; i < words.length; i++) {
     const n = taken[i] ? null : askNumberAt(words, i); if (n === null) continue;
     if (n.kind === 'money') amounts.push(n.value); else if (n.kind === 'percent') percent ??= n.value; else if (n.kind === 'days') days ??= n.value; else if (n.kind === 'day') day ??= n.value; else count ??= n.value;
@@ -310,5 +322,5 @@ export function askRead(question: string, names: AskNames): AskText {
   // The rival goes by its character: "Where is the Explorer?" So does everybody who plays one: "Is the Explorer a good choice?" Both readings are kept.
   const who = words.flatMap(word => ASK_WHO[word] ?? []), its = names.rival.length === 1 ? ASK_WHO[names.rival[0]!] : undefined, meant = its !== undefined && its !== names.own && who.includes(its);
   const read = (as: (word: string) => string): AskText['frames'] => parts.map((part, i) => ({ words: words.flatMap((word, at) => (from[at] !== i || stands[at] === '-' ? [] : [stands[at] || as(word)])), asks: /\?\s*$/.test(part) }));
-  return { text, words, means, regions, goods, sites, amount, amounts, days, day, percent, count, rival, who, frames: read(word => word), its: meant ? read(word => (ASK_WHO[word] === its ? 'rival' : word)) : null };
+  return { text, words, means, regions, goods, sites, amount, amounts, days, day, percent, count, ratio: pair[0] ?? null, rival, who, frames: read(word => word), its: meant ? read(word => (ASK_WHO[word] === its ? 'rival' : word)) : null };
 }

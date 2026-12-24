@@ -23,7 +23,7 @@ const ASK_OLD_PAGE: ReadonlySet<AskKind> = new Set<AskKind>(['move', 'standing',
 const ASK_OWN_STRATEGY = /\b(my|our|the|current|active) (plan|strategy|mission|phase)\b|\bon track\b/i;
 /** These belong to the page itself: its own help and settings answer them. */
 const ASK_OF_THE_PAGE = ['save', 'load', 'undo', 'settings', 'difficulty', 'new', 'help', 'history', 'records'];
-const ASK_OLD_TOPICS = ['streak', 'mastery', 'loan', 'luck', 'ability', 'regions', 'stake', 'travel', 'prices', 'chance', 'sites', 'networth', 'odds', 'character', 'actions', 'game', 'turns', 'order', 'worth'];
+const ASK_OLD_TOPICS = ['streak', 'mastery', 'loan', 'luck', 'ability', 'regions', 'stake', 'travel', 'prices', 'chance', 'sites', 'networth', 'odds', 'character', 'actions', 'game', 'turns', 'order', 'worth', 'night', 'meet'];
 
 /** An answer as lines of text, each block under its own heading. */
 export function askPlain(blocks: readonly AtlasBlock[]): string[] {
@@ -53,7 +53,7 @@ export class AskTalk {
     if (!this.game.on || planned && ASK_OWN_STRATEGY.test(text)) return null;
     const s = this.game.look(), rival = this.game.opponent(s), request = askUnderstand(text, askNamesIn(s, rival), this.request);
     const mine = ASK_OLD_PAGE.has(request.kind) ? !(request.kind === 'region' && request.about === 'safe') && request.about !== 'problem' && !(request.kind === 'facts' && ASK_OF_THE_PAGE.includes(request.about)) : request.kind === 'explain' && ASK_OLD_TOPICS.includes(request.about);
-    if (!mine || !askIsQuestion(text) && !['pick', 'because', 'others'].includes(request.kind)) return null;
+    if (!mine || !askIsQuestion(text) && !['pick', 'others'].includes(request.kind) && !(request.kind === 'because' && request.about === '')) return null; // "go for Victoria but not Tasmania" is a strategy, "because?" is not
     const best = wait === '' && !s.over ? this.game.advice() : null, region = s.rules.tables.regions[s.sides[0].region];
     const scene: AtlasScene = {
       s, past: this.game.past(), ui: { region: atlasRegionKnown(region) ? region : 'QLD', tab: 'adviser', layer: 'hold', question: null }, stake: null, rival, level: this.game.level, wait, status: '', heading: rival === '' || s.over ? [] : atlasHeading(s, this.game.level, this.game.words()), that: null,

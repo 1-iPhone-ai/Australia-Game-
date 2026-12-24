@@ -1,13 +1,14 @@
 // <imports> written by `npm run imports`: do not edit this block
-import { type AtlasMove } from '../../atlas/types';
+import { type AtlasMove, type AtlasRow } from '../../atlas/types';
 import { atlasPercent } from '../../atlas/layout';
 import { RULE_FARE_FAR, RULE_FARE_FAST, RULE_FARE_NEAR, RULE_FARE_TASMANIA } from '../../kernel/arithmetic';
 import { KERNEL_ANY_WEATHER, type KernelEvent } from '../../kernel/tables';
 import { kernelCopy, type KernelSeat, type KernelState, PERK_FAST, PERK_GLOBE, PERK_NEGOTIATOR, PERK_PATHFINDER } from '../../kernel/state';
 import { kernelActionsLeft, kernelChance, kernelDebt, kernelFare, kernelGoalValue, kernelHas, kernelSale } from '../../kernel/play';
+import { kernelLandPay } from '../../kernel/night';
 import { kernelExpectNight } from '../../kernel/expect';
 import { atlasCash, atlasMany, atlasOffer, atlasPlus, atlasSales, atlasValue } from '../play/atlas-quotes';
-import { atlasAbout, atlasBagWorth, atlasBetween, atlasChance, atlasFinish, atlasGoods, atlasLead, atlasRegionName, atlasSum } from '../play/atlas-view';
+import { atlasAbout, atlasBagWorth, atlasBetween, atlasChance, atlasFinish, atlasGoalWords, atlasGoods, atlasLead, atlasRegionName, atlasSum } from '../play/atlas-view';
 import { askNamesIn, askRead } from './ask-words';
 import { type AskRequest } from './ask-request';
 import {
@@ -64,16 +65,25 @@ export function askSayWhen(c: AskTable): AskSaid {
 }
 
 /** Ahead and still not the favourite, or behind and still one: what the chance sees and the lead does not. */
-export function askSayGap(c: AskTable): AskSaid {
+/** What stands behind the numbers: money for stakes where regions count, what the map pays, and cash apart from goods where net worth counts. */
+function askBehindIt(c: AskTable, r: AskRequest): AtlasRow[] {
+  const { s, foe } = c, cash = (seat: KernelSeat): string => atlasCash(Math.floor(s.sides[seat].cash)), land = s.rules.contest ? kernelLandPay(s) : null, rest = (seat: KernelSeat): string => atlasCash(Math.floor(kernelGoalValue(s, seat, 'netWorth') - s.sides[seat].cash));
+  return [
+    ...(s.rules.goal === 'regions' ? [askRow(s.rules.contest ? 'Cash' : 'Cash for more stakes', `you ${cash(0)}, ${foe} ${cash(1)}`)] : s.rules.goal === 'netWorth' && / (cash|money|dollars?|goods|bag|business\w*) /.test(` ${r.words} `) ? [askRow('In cash', `you ${cash(0)}, ${foe} ${cash(1)}`), askRow('In goods and businesses', `you ${rest(0)}, ${foe} ${rest(1)}`)] : []),
+    ...(land && (land[0] > 0 || land[1] > 0) ? [askRow('Tonight the map pays', `you ${atlasCash(Math.round(land[0]))}, ${foe} ${atlasCash(Math.round(land[1]))}`)] : [])
+  ];
+}
+
+export function askSayGap(c: AskTable, r: AskRequest): AskSaid {
   const { s, scene, alone, foe } = c, { ahead } = scene, { chance } = ahead, days = s.rules.totalDays - s.day, last = ahead.ahead[ahead.ahead.length - 1];
   if (alone || chance === null || !last) return askExplain(c, 'chance');
-  const lead = Math.round(ahead.now[0] - ahead.now[1]), mine = ahead.end[0] - ahead.now[0], its = ahead.end[1] - ahead.now[1], left = days === 1 ? 'today is' : `${days} days are`;
+  const lead = Math.round(ahead.now[0] - ahead.now[1]), mine = ahead.end[0] - ahead.now[0], its = ahead.end[1] - ahead.now[1], left = days === 1 ? 'today is' : `${days} days are`, other = !askCountsMoney(s) && (r.amounts.length > 0 || / (money|cash|dollar|dollars|rich|richer) /.test(` ${r.words} `)); // somebody looks at the money, and it does not count
   return {
-    title: lead === 0 ? 'You are level now: what both of you still make decides.' : lead > 0 ? chance < 0.5 ? `You are ahead now, but ${foe} is likely to make more from here.` : chance < 0.75 ? `You are ahead, but ${left} still long enough to lose a lead.` : 'They fit: you are ahead, and likely to stay ahead.'
+    title: other ? `Because money does not decide here: this match counts ${atlasGoalWords(s)}, and there you are ${lead === 0 ? 'level' : `${atlasValue(s, Math.abs(lead))} ${lead > 0 ? 'ahead' : 'behind'}`}.` : lead === 0 ? 'You are level now: what both of you still make decides.' : lead > 0 ? chance < 0.5 ? `You are ahead now, but ${foe} is likely to make more from here.` : chance < 0.75 ? `You are ahead, but ${left} still long enough to lose a lead.` : 'They fit: you are ahead, and likely to stay ahead.'
       : chance > 0.5 ? `You are behind now, but likely to make more than ${foe} from here.` : chance > 0.25 ? `You are behind, but ${left} still long enough to catch up.` : `They fit: you are behind, and ${foe} is likely to stay ahead.`,
     blocks: [
       askFacts([
-        askRow('Your lead now', atlasValue(s, lead, true)), askRow('You from here', `likely ${atlasAbout(s, mine, true)}`), askRow(`${foe} from here`, `likely ${atlasAbout(s, its, true)}`), askRow('Final lead', `likely ${atlasFinish(s, last[1], true)}, 8 in 10 ${atlasBetween(s, last, true)}`), askRow('Win chance', atlasChance(chance))
+        askRow('Your lead now', atlasValue(s, lead, true)), askRow('You from here', `likely ${atlasAbout(s, mine, true)}`), askRow(`${foe} from here`, `likely ${atlasAbout(s, its, true)}`), ...askBehindIt(c, r), askRow('Final lead', `likely ${atlasFinish(s, last[1], true)}, 8 in 10 ${atlasBetween(s, last, true)}`), askRow('Win chance', atlasChance(chance))
       ]), askText('The lead is what you have now. The win chance looks at the last evening: with many days left a small lead says little, near the end the same lead decides.')
     ],
     next: ['Am I winning?', chance < 0.5 ? 'How can I recover?' : 'Which plan is best?', 'What does the win chance mean?']

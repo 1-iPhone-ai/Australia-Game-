@@ -1,6 +1,7 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { kernelCopy, type KernelGoal, type KernelSeat, type KernelState } from './state';
-import { kernelActionsLeft, kernelBusinessPrice, kernelGoalValue, type KernelOutcome } from './play';
+import { kernelDecision } from './decisions';
+import { kernelActionsLeft, kernelBusinessPrice, kernelGoalValue, kernelHolder, type KernelOutcome } from './play';
 import { type KernelNight } from './night';
 import { type KernelBy, type KernelJournal, KernelReplayer, type KernelStep } from './journal';
 // </imports>
@@ -10,6 +11,9 @@ import { type KernelBy, type KernelJournal, KernelReplayer, type KernelStep } fr
 
 /** One move as it went. `day` is the day it was made on, `by` who made it: the player's own hand, the Co-Pilot in the player's place, or the rival. */
 export interface KernelPast { readonly day: number; readonly out: KernelOutcome; readonly by: KernelBy }
+
+/** A region that changed hands: on which day, who holds it since and who held it before (null = nobody), and by which move. `out` is null when it happened overnight, as influence faded; `asked` = the title of the region's decision when the move answered one. */
+export interface KernelHold { readonly day: number; readonly region: number; readonly holder: KernelSeat | null; readonly had: KernelSeat | null; readonly out: KernelOutcome | null; readonly asked: string }
 
 /** Somebody who reads along while a chronicle is written: the match's first morning (null = there is no match yet), then every step. */
 export interface KernelReader { start(s: KernelState | null): void; read(step: KernelStep): void }
@@ -26,6 +30,9 @@ export class KernelChronicle {
   readonly moves: KernelPast[] = [];
   /** What every night brought, in order. */
   readonly nights: KernelNight[] = [];
+  /** Every change of a region's holder, in order. */
+  readonly holds: KernelHold[] = [];
+  private holding: Array<KernelSeat | null> = [];
   /** Days the human ended with actions left. */
   readonly unused: Array<{ readonly day: number; readonly actions: number }> = [];
   /** Both sides' cash on the first morning. */
@@ -66,11 +73,12 @@ export class KernelChronicle {
 
   private clear(replayer: KernelReplayer | null): void {
     this.replayer = replayer;
-    this.values.length = 0; this.moves.length = 0; this.nights.length = 0; this.unused.length = 0;
+    this.values.length = 0; this.moves.length = 0; this.nights.length = 0; this.unused.length = 0; this.holds.length = 0;
     this.tried[0] = this.tried[1] = this.luck[0] = this.luck[1] = this.land[0] = this.land[1] = 0;
     this.agrees = true;
     const begun = replayer ? kernelCounted(replayer.state, this.counts) : null;
     this.first = begun ? kernelCopy(begun) : null;
+    this.holding = begun ? begun.rules.tables.regions.map((_, region) => kernelHolder(begun, region)) : [];
     this.evening = this.dusk = null;
     if (replayer) { this.values.push(kernelStanding(begun!)); this.cash[0] = replayer.state.sides[0].cash; this.cash[1] = replayer.state.sides[1].cash; }
     for (const reader of this.readers) reader.start(begun);
@@ -90,6 +98,11 @@ export class KernelChronicle {
       this.land[out.seat] += kernelLandCost(s, out);
     }
     if (night?.land && (s.rules.goal === 'money' || s.rules.goal === 'netWorth')) { this.land[0] += night.land[0]; this.land[1] += night.land[1]; }
+    for (let region = 0; region < this.holding.length; region++) {
+      const holder = kernelHolder(s, region), had = this.holding[region]!;
+      if (holder === had) continue;
+      this.holds.push({ day: s.day, region, holder, had, out: out?.ok ? out : null, asked: out?.move.t === 'decide' && s.asked ? kernelDecision(s.asked).title : '' }); this.holding[region] = holder;
+    }
     if (night) { this.evening = this.dusk; this.nights.push(night); this.values.push(kernelStanding(s)); if (step.agrees === false) this.agrees = false; }
     for (const reader of this.readers) reader.read(step);
   }

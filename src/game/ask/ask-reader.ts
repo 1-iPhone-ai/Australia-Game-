@@ -26,7 +26,7 @@ loan: loan loans borrow borrowing borrowed debt debts credit credits bank lend l
 repay: repay repaying repaid repayment payback settle settled settling
 owe: owe owing owed outstanding unpaid
 chance: chance chances odds probability likelihood percent percentage percentages
-win: win winning wins won victory victories beat beating beats winner defeat prevail triumph victorious crush outplay overtake
+win: win winning wins won victory victories beat beating beats winner defeat prevail triumph victorious crush crushing outplay overtake dominate
 lose: lose losing loses lost loss losses fail failing failed fails failure failures flop flops flopped whiff lossing
 behind: behind trailing trail
 ahead: ahead front leading
@@ -78,19 +78,20 @@ compare: compare compared comparison versus vs
 risk: risk risks risky risked risking dangerous danger dangers reckless bold bolder daring aggressive agressive wild
 luck: luck lucky unlucky misfortune jinxed unluckily
 dice: dice die roll rolls rolled rolling rng random randomness
-fair: fair unfair rigged rig rigging cheat cheats cheating scripted scripting cooked legit secretly
+fair: fair unfair rigged rig rigging cheat cheats cheating scripted scripting legit secretly illegal
 broke: broke bankrupt bankruptcy bust busted skint penniless empty
 interest: interest compound
 save: save saved saves saving autosave preserve
 undo: undo undone revert reverse misclick misclicked cancel
 settings: settings setting sound sounds music mute animation animations dark options mode
-restart: restart reset restarting
+restart: restart restarting
+fade: fade fades faded fading half halve halves halved halving shrink shrinks shrank shrunk evaporate evaporated vanish vanished vanishes decay decays decaying disappear disappears disappeared dissolve reset resets wipe wipes wiped chop chopped slash slashed nuke nuked erode eroded
 help: help helped tutorial instruction instructions guide manual walkthrough teach lesson
 rules: rules rule basics mechanics mechanic rulebook
-colour: colour colours color colors shaded shading gold sand stripes striped magenta pink grey orange red blue green
+colour: colour colours color colors shaded shading gold sand stripes striped magenta pink grey gray orange red blue green yellow purple teal
 symbol: symbol symbols icon icons marker markers dot dots sign signs legend label labels arrow arrows circle diamond star
 chart: chart graph diagram curve line lines squiggly axis wave
-drop: drop dropped dropping drops fall falling fell fallen falls dip dips sink sinking crash crashed plunge shrink decrease decreased slump tanked
+drop: drop dropped dropping drops fall falling fell fallen falls dip dips sink sinking crash crashed plunge decrease decreased slump tanked
 rise: rise rising rises climb climbs jump jumped increase increased increasing
 happen: happen happened happens happening occurred recap summary summarise summarising
 play: play playing plays played
@@ -100,26 +101,30 @@ ability: ability abilities skill skills power powers superpower talent talents s
 streak: streak streaks row consecutive combo
 mastery: mastery masteries master mastered mastering perk perks
 level: level levels levelling leveling xp experience exp
+business: business businesses company companies firm hotel investment investments venture
+refund: refund refunds refunded resale resell resold
+invest: invest investing invested
+influence: influence influences sway pull presence popularity popular foothold grip
 tie: tie tied draw equal equally tiebreak tiebreaker identical
 job: job jobs shift shifts wage wages labour salary
 work: work works working worked
 skip: skip skipping skips skipped pass passing idle idling rest resting wait waiting waited await
 extra: extra additional bonus bonuses fourth
-left: left leftover leftovers unused remaining remain remains
+left: left leftover leftovers unused remaining remains
 closed: closed close closes locked lock locks greyed unavailable blocked block cooldown clickable
 open: open opens opened reopen available unlock fresh
 again: again retry repeat repeating twice another
 place: place places spot spots location destination destinations somewhere anywhere town
-need: need needs needed require required must
+need: need needs needed require required requires requirement must mandatory compulsory obligatory obliged forced necessary
 think: think thinking thinks reckon reckons guess opinion view suppose
 tell: tell tells telling show shows showing list remind say says
-quit: quit exit abandon leave leaving leaves
+quit: quit exit abandon leave leaving leaves bail bounce depart
 mistake: mistake mistakes blunder blunders blundered error errors wrong regret
 afford: afford afforded
 profit: profit profits profitable lucrative income gain gains earn earns earning earned benefit benefits
 spend: spend spending spent expense expenses outgoings budget
 catch: catch catching comeback recover rescue recoverable turnaround chase chasing salvage
-matter: matter matters affect affects affecting effect effects influence influences influenced
+matter: matter matters affect affects affecting effect effects influenced
 follow: follow following follows shadow shadowing copy copying tail
 threat: threat scared afraid fear worry worried nervous worries formidable
 near: near nearby closest nearest nextdoor
@@ -130,7 +135,15 @@ who: who whos whose
 hello: hello hi hey yo
 thanks: thanks thank thx cheers
 minimum: least
-maximum: maximum max limit
+reach: reach reaching reached hit hits hitting achieve achieving arrive attain attainable realistic feasible doable target
+hopeless: hopeless doomed cooked toast screwed gg ff forfeit concede surrender resign pointless useless
+record: record records leaderboard highscore highscores grade rank ranking rankings margin medal trophy
+weak: weak weakest weakness weaknesses vulnerable crack cracks loosest shaky exposed
+nobody: nobody none neutral unowned unclaimed
+sure: sure certain guaranteed guarantee certainty surefire definite definitely
+schedule: schedule agenda itinerary timetable todo checklist order sequence
+stay: stay stays staying stayed stick sticking linger hang hanging camp camping remain
+maximum: maximum max limit limits limited cap caps capped ceiling maxed
 average: average typical normal usual usually normally
 today: today todays
 tomorrow: tomorrow tomorrows tommorow
@@ -227,9 +240,9 @@ export function askFind({ keys }: AskMemory, key: number): number {
 
 /** How well a question fits every topic. Only differences mean something. */
 export function askWeigh(memory: AskMemory, frame: string): Float64Array {
-  const { topics, from, topic, count, size } = memory, seen = 0.05, total = size.reduce((a, b) => a + b, 0), marks = new Map<number, number>(), fit = new Float64Array(topics);
+  const { topics, from, topic, count, size } = memory, seen = 0.05, rare = 0.01, total = size.reduce((a, b) => a + b, 0), marks = new Map<number, number>(), fit = new Float64Array(topics);
   askMarks(frame, (key, remark) => { const weight = ASK_WEIGHTS[Math.floor(key / ASK_KIND)] * (remark ? ASK_REMARK : 1); if (weight > (marks.get(key) ?? 0)) marks.set(key, weight); });
-  const length = Math.sqrt([...marks.values()].reduce((sum, x) => sum + x * x, 0)) || 1, all = seen * memory.keys.length;
+  const length = Math.sqrt([...marks.values()].reduce((sum, x) => sum + x * x, 0)) || 1, all = rare * memory.keys.length; // `rare` small: a topic with few examples stands level with one that has many
   let weights = 0;
   for (const [key, weight] of marks) {
     const at = askFind(memory, key); if (at < 0) continue;

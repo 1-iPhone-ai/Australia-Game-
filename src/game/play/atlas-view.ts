@@ -18,7 +18,7 @@ import {
   kernelIncome, kernelLoanDue, type KernelMove, kernelMoveActions, kernelMoveCost, type KernelOutcome, kernelPlay, kernelPrize, kernelRefusal,
   kernelRegionName, kernelSale, kernelStakeToTake, kernelUnitSale,
 } from '../../kernel/play';
-import { type KernelNight } from '../../kernel/night';
+import { kernelCount, type KernelNight } from '../../kernel/night';
 import { type KernelJournal, KernelReplayer } from '../../kernel/journal';
 import { type KernelNote } from '../../kernel/story';
 import { KernelChronicle, kernelCounted, kernelReasons } from '../../kernel/chronicle';
@@ -128,6 +128,13 @@ export const atlasRegionId = (s: KernelState, region: number): AtlasRegionId => 
 export const atlasGoods = (s: KernelState, goods: readonly (readonly [number, number])[]): string => atlasList(goods.map(([good, n]) => (n > 1 ? `${n} × ${s.rules.tables.goods[good]}` : s.rules.tables.goods[good])));
 export const atlasSum = (list: readonly number[]): number => list.reduce((sum, n) => sum + n, 0);
 export const atlasLead = (s: KernelState, rival: string): number => kernelGoalValue(s, 0, s.rules.goal) - (rival === '' ? 0 : kernelGoalValue(s, 1, s.rules.goal));
+/** Level in what counts, with something else that would decide it: who has more of that, in words. '' otherwise. */
+export function atlasTied(s: KernelState, rival: string): string {
+  const { winner, decidedBy } = kernelCount(s), more = { money: 'more money', netWorth: 'the higher net worth', regions: 'more regions', challenges: 'more points' }[decidedBy];
+  return rival === '' || decidedBy === s.rules.goal || Math.round(atlasLead(s, rival)) !== 0 ? '' : `${winner === 0 ? 'you have' : `${rival} has`} ${more}, which would decide it`;
+}
+/** Who would win as it stands: a level match goes to the side with more of the next thing that counts. */
+export const atlasLeads = (s: KernelState, rival: string): boolean => (atlasTied(s, rival) === '' ? atlasLead(s, rival) >= 0 : kernelCount(s).winner === 0);
 /** What selling everything in the bag brings here. */
 export const atlasBagWorth = (s: KernelState): number => atlasSum(s.sides[0].goods.map((units, good) => (units >= 1 ? atlasSum(kernelSale(s, 0, good, Math.floor(units))) : 0)));
 
@@ -389,16 +396,16 @@ export function atlasMoveRow(s: KernelState, wait: string, key: string, label: s
 export const atlasActions = (s: KernelState, move: KernelMove): string => { const n = kernelMoveActions(s, 0, move); return n > 0 ? atlasMany(n, 'action') : 'no action'; };
 
 /** Every recipe with what it brings here on average, those that can be made at once first: its price times its chance, less the shopping, less what the ingredients in the bag would sell for. Shopping takes actions too, one for every good; `rate` counts them. */
-export function atlasRecipes(s: KernelState, wait: string): readonly { readonly row: AtlasRow; readonly ready: boolean; readonly rate: number }[] {
+export function atlasRecipes(s: KernelState, wait: string): readonly { readonly row: AtlasRow; readonly ready: boolean; readonly rate: number; readonly takes: number }[] {
   const t = s.rules.tables, side = s.sides[0];
-  return t.recipes.map((recipe, i): { readonly row: AtlasRow; readonly ready: boolean; readonly rate: number } => {
+  return t.recipes.map((recipe, i): { readonly row: AtlasRow; readonly ready: boolean; readonly rate: number; readonly takes: number } => {
     const craft: KernelMove = { t: 'craft', recipe: i }, chance = Math.min(1, side.who.craftChance), price = kernelUnitSale(s, 0, recipe.output, s.sold[recipe.output]), missing = atlasShopping(s, i), label = t.goods[recipe.output];
     const cost = missing ? atlasSum(missing.map(m => kernelMoveCost(s, 0, m))) : 0, own = atlasSum(recipe.inputs.map(([good, count]) => { const units = Math.min(count, Math.floor(side.goods[good])); return units > 0 ? atlasSum(kernelSale(s, 0, good, units)) : 0; }));
     const takes = kernelMoveActions(s, 0, craft) + (missing ? atlasSum(missing.map(m => kernelMoveActions(s, 0, m))) : 0), gain = missing ? chance * price - cost - own : -Infinity;
     const text = `${atlasGoods(s, recipe.inputs)}. Sells for ${atlasCash(price)} here, ${atlasPercent(chance)} to succeed.`, brings = `Worth ${atlasPlus(gain)} on average`, rate = gain / Math.max(1, takes);
-    if (!missing) return { row: { key: `craft:${i}`, label, text }, ready: false, rate };
-    if (missing.length === 0) return { row: atlasMoveRow(s, wait, atlasKey(craft), label, `${text} ${brings}, ${atlasActions(s, craft)}.`, [craft], 'Make it'), ready: true, rate };
-    return { row: atlasMoveRow(s, wait, `shop:${i}`, label, `${text} ${brings}, ${atlasMany(takes, 'action')} with the shopping.${atlasSum(missing.map(m => (m.t === 'buy' ? m.units : 0))) === atlasSum(recipe.inputs.map(([, count]) => count)) ? '' : ` You still need ${atlasGoods(s, missing.map(m => (m.t === 'buy' ? [m.good, m.units] as const : [0, 0] as const)))}.`}`, missing, `Buy, ${atlasCash(cost)}`), ready: false, rate };
+    if (!missing) return { row: { key: `craft:${i}`, label, text }, ready: false, rate, takes };
+    if (missing.length === 0) return { row: atlasMoveRow(s, wait, atlasKey(craft), label, `${text} ${brings}, ${atlasActions(s, craft)}.`, [craft], 'Make it'), ready: true, rate, takes };
+    return { row: atlasMoveRow(s, wait, `shop:${i}`, label, `${text} ${brings}, ${atlasMany(takes, 'action')} with the shopping.${atlasSum(missing.map(m => (m.t === 'buy' ? m.units : 0))) === atlasSum(recipe.inputs.map(([, count]) => count)) ? '' : ` You still need ${atlasGoods(s, missing.map(m => (m.t === 'buy' ? [m.good, m.units] as const : [0, 0] as const)))}.`}`, missing, `Buy, ${atlasCash(cost)}`), ready: false, rate, takes };
   }).sort((a, b) => Number(b.ready) - Number(a.ready) || b.rate - a.rate);
 }
 
@@ -474,7 +481,7 @@ export function atlasWhy(scene: AtlasScene): AtlasAnswer {
     : `Forecast: from here on you are likely to add about ${atlasAbout(s, Math.max(0, ahead.end[0] - ahead.now[0]))}, and ${rival} about ${atlasAbout(s, Math.max(0, ahead.end[1] - ahead.now[1]))}.${close}` }];
   if (s.rules.goal === 'regions') {
     const held = atlasMany(kernelGoalValue(s, 0, 'regions'), 'region'), theirs = atlasMany(kernelGoalValue(s, 1, 'regions'), 'region');
-    return { title: `You ${gone ? 'held' : 'hold'} ${held}, ${rival} ${gone ? 'held' : 'holds'} ${theirs}.`, blocks: [{ kind: 'text', text: `${atlasByInfluence(s) ? `A lead of ${s.rules.contest!.lead} influence` : 'The larger stake'} holds a region. This match counts the regions, not the money.` }, ...likely] };
+    return { title: `You ${gone ? 'held' : 'hold'} ${held}, ${rival} ${gone ? 'held' : 'holds'} ${theirs}.`, blocks: [{ kind: 'text', text: `${atlasByInfluence(s) ? `A lead of ${s.rules.contest!.lead} influence` : 'The larger stake'} holds a region. This match counts the regions, not the money.${!over && atlasTied(s, rival) !== '' ? ` You are level, and ${atlasTied(s, rival)}.` : ''}` }, ...likely] };
   }
   if (past.moves.length === 0) { // nobody has moved yet: only the cash both sides begin with can differ
     const begin = Math.round(all.lead);
@@ -570,7 +577,7 @@ export function atlasNext({ s, rival, heading, words }: AtlasScene): AtlasAnswer
 }
 
 export function atlasAdviserView(scene: AtlasScene, best: KernelMove | null = atlasBestOf(scene)): AtlasAdviser {
-  const { s, rival, wait, ui, that, aim } = scene, over = s.over !== null, leads = atlasLead(s, rival) >= 0;
+  const { s, rival, wait, ui, that, aim } = scene, over = s.over !== null, leads = atlasLeads(s, rival);
   if (that) {
     const why = (rival !== '' || aim) && ui.question === 'why', worth = (seat: KernelSeat): string => atlasValue(s, Math.floor(kernelGoalValue(s, seat, s.rules.goal)));
     return {

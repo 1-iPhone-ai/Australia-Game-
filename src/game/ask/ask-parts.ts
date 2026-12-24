@@ -12,7 +12,7 @@ import { type MindForecast, mindIf } from '../../mind/forecast';
 import { ATLAS_MINUS, atlasCash, atlasList, atlasMany, atlasOffer, type AtlasOffer, atlasPlus, atlasSales, atlasStakes, atlasValue } from '../play/atlas-quotes';
 import {
   ATLAS_NOTABLE, atlasAbout, atlasBetween, atlasChance, atlasChange, atlasEnding, atlasFinish, atlasGoalWords, atlasImagine, atlasLead, atlasMoveOf,
-  atlasNamed, atlasOpen, atlasRegionName, type AtlasScene, atlasSum, atlasTake, atlasWorth,
+  atlasNamed, atlasOpen, atlasRegionName, type AtlasScene, atlasSum, atlasTake, atlasTied, atlasWorth,
 } from '../play/atlas-view';
 import { atlasByInfluence } from '../play/atlas-contest';
 import { atlasTourChange } from '../play/atlas-aim';
@@ -87,8 +87,8 @@ export function askStanding({ s, scene, alone, foe }: AskTable): string {
   if (scene.aim) return askAimStands(scene);
   const lead = Math.round(atlasLead(s, scene.rival)), chance = scene.ahead.chance;
   if (alone || chance === null) return `You have ${atlasValue(s, Math.floor(kernelGoalValue(s, 0, s.rules.goal)))}, and are likely to finish with ${atlasAbout(s, scene.ahead.end[0])}.`;
-  const gap = lead === 0 ? `You and ${foe} are level` : `You are ${atlasValue(s, Math.abs(lead))} ${lead > 0 ? 'ahead' : 'behind'}`;
-  return `${gap}, and your win chance is ${atlasChance(chance)}${chance >= 0.45 && chance <= 0.55 ? ': too close to call' : ''}.`;
+  const tied = atlasTied(s, scene.rival), gap = tied !== '' ? `You are level, but ${tied}` : lead === 0 ? `You and ${foe} are level` : `You are ${atlasValue(s, Math.abs(lead))} ${lead > 0 ? 'ahead' : 'behind'}`;
+  return `${gap}${tied !== '' ? '. Your' : ', and your'} win chance is ${atlasChance(chance)}${chance >= 0.45 && chance <= 0.55 ? ': too close to call' : ''}.`;
 }
 /** The region a question is about, or the one where the player stands. */
 export const askWhere = (c: AskTable, r: AskRequest): number => r.region ?? c.s.sides[0].region;
@@ -242,7 +242,7 @@ export const askChange = (c: AskTable, trial: AskTrial): string => (c.scene.aim?
 /** The answer to "Should I?": I would, you could, or I would not, and what it does to the chance to win. */
 export function askVerdict(c: AskTable, trial: AskTrial): string {
   if (c.scene.aim?.tour) return atlasTourChange(c.scene, trial.moves).text;
-  const said = trial.said!, { ahead } = c.scene, was = c.own ? ahead.end[0] : ahead.chance!, is = c.own ? said.end[0] : said.chance!, gain = c.own ? (is - was) / Math.max(1, was) : is - was, much = c.own ? 0.02 : ATLAS_NOTABLE;
+  const said = trial.said!, { ahead } = c.scene, was = c.own ? ahead.end[0] : ahead.chance!, is = c.own ? said.end[0] : said.chance!, gain = c.own ? (is - was) / Math.max(1, was) : is - was, much = 0.015; // what shows as two points or more
   return `${gain < -much ? 'I would not' : gain > much ? 'I would' : 'You could'}: ${askMoved(c, said)}.`;
 }
 /** "your win chance goes from 60% to 63%" */

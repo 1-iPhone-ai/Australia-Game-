@@ -3,12 +3,12 @@ move/left | Is anything still worth doing today? | Whether anything is still wor
 move/safe | What is the safest option? | The move with the least risk right now.
 move/earn | How do I get more money fast? | The quickest way to get more money.
 move/spend | What should I spend my money on? | What to spend the money they have on.
-move/travel | Where should I go? | Which region to go to next, or whether to stay where they are.
+move/travel | Where should I go? | Which region to go to next.
 others | What else could I do? | Another idea than the one that was just recommended.
 because | Why do you recommend that? | Why the adviser recommends the move it recommends.
 because/sure | How sure are you? | How sure the recommendation is and what could go wrong with it.
 because/how | How do you work this out? | How the adviser works out its advice, and whether it can be trusted.
-because/not | Why not {place|something else}? | Why the adviser does NOT recommend a certain site or region (name one).
+because/not | Why not {place|something else}? | Why the adviser recommends this site or region and not another one that looks better to them (name one or two).
 because/lost | I did what you said and it went wrong. How can that be? | They did what the adviser said and it went wrong: how that can be.
 plan | What is the plan for the next five days? | Which moves make sense over the next few days (sometimes with a number of days).
 plan/win | How do I win? | How to win the match, how to beat the rival.
@@ -19,7 +19,7 @@ compare/style | Is it better to travel a lot or to stay in one place? | One styl
 compare/moves | Which of the two is better now? | Which of two concrete things is better now (two sites, two regions, or two moves such as working and travelling; name them).
 recover | How can I recover? | How to catch up when they are behind.
 recover/risk | Should I take more risks? | Whether to take bigger risks now, or whether they play too carefully or too boldly.
-standing | Am I winning? | Who is ahead, who will probably win, whether they can still win.
+standing | Am I winning? | Who is ahead and who will probably win.
 standing/good | Do I have enough money for this day of the match? | Whether the money they have is good for this day of the match (with an amount and a day).
 standing/need | How much must I earn a day to catch up? | How much they must earn per day to overtake the rival.
 why | Why am I behind? | Why they are behind (or ahead).
@@ -46,7 +46,7 @@ region/which | Which region should I take next? | Which region would be the best
 region/safe | Is my region safe? | Whether the rival can take a region from them.
 region/stop | How do I stop {rival} from taking {region|a region}? | How to stop the rival from getting a region (name one).
 region/worth | What is it good for to hold a region? | What holding a region is good for, whether that is worth the money, whether both players can hold the same one.
-region/influence | How does influence work? | What influence is, how to get more of it, what a lead of two means, when it fades (contested matches).
+region/influence | How does influence work? | What influence is and how to get more of it (contested matches).
 region/star | What does the star on the map mean? | Which region is the star region, what the white star on the map means, when it moves (contested matches).
 region/back | Should I back {region|this region}? | Whether to back a region with money, what backing does and costs (contested matches; name a region or its main city).
 region/business | Should I buy the business in {region|this region}? | Whether to buy or expand a region's business, what it pays, which business is the best.
@@ -61,7 +61,7 @@ site/lose | What happens if I lose? | What happens if they lose at a site.
 site/closed | Why can I not try {site|this site} again? | Why they cannot try a certain site again and when they can.
 site/again | May I try the same site again today? | Whether they may try the same site again on the same day after losing there.
 site/sure | Where should I use my special ability today? | On which site to use their sure win or special ability today.
-goods/sell | Should I sell {good|my goods} now? | Whether to sell a good (or everything) now or keep it (sometimes name a good).
+goods/sell | Should I sell {good|my goods} now? | Whether to sell a good (or everything) now or wait (sometimes name a good).
 goods/where | Where can I sell {good|my goods} best? | In which region a good sells best (sometimes name a good).
 goods/worth | What do I get for {good|my goods} here? | What a good, or everything they carry, is worth here now.
 goods/trend | Will the price of {good|my goods} go up? | Whether a price will go up or down (sometimes name a good).
@@ -151,7 +151,7 @@ compare/ways | What brings the most money? | Which way of earning is best in gen
 standing/sofar | Where were we? | A summary of the match so far, for example after a break or when somebody else had played before them.
 why/chance | Why is my win chance so different from my lead? | Why the win chance does not seem to fit the lead: ahead and still under 50%, or behind and still high.
 why/best | When was I furthest ahead? | On which day their lead was biggest or smallest, when the match turned.
-rival/who | Who am I playing against? | Which character the rival plays, what it can do, which level it has.
+rival/who | Who am I playing against? | Which character the rival plays, which level it has.
 rival/bag | What is {rival} carrying? | Which goods the rival carries.
 rival/said | What did {rival} say? | What the rival says or has announced, whether it means it or is bluffing, and whether its words can be trusted.
 rival/hurt | Can I do anything against {rival}? | Whether the two sides can harm, rob, block or trade with each other, in either direction.
@@ -186,3 +186,38 @@ do/buy | Buy {good|something} now | They ORDER the game to buy a good (with or w
 do/craft | Make {good|something} now | They ORDER the game to make (craft) something.
 chat/again | Can you say that more simply? | They did not understand the last answer, or want it shorter or simpler.
 chat/language | Can I ask in my own language? | Whether the game speaks another language.
+region/stay | Should I stay in {region|this region} or leave? | Whether to stay where they are or move on, and what they give up by leaving.
+region/pay | Do I get money from {region|a region} every night? | Whether, when and how much a region pays its holder every night, whether one has to be there for it, or why nothing came.
+region/fade | When does influence fade again? | When influence is cut in half, whether that happens again before the end, what it does to their regions (contested matches).
+region/against | What can I do against the regions of {rival}? | The rival holds many regions: how to break its hold, where it is weakest.
+region/kick | Why does one win end {rival}'s hold on {region|a region}? | The lead it takes to hold a region: why one win or one backing takes a region away from its holder, why nobody holds it now, why being ahead by one is not enough (contested matches).
+region/payoff | When has the business in {region|this region} paid for itself? | After how many nights a business or its next step has paid for itself, and whether it is too late in the match to buy one.
+region/sellit | Can I sell a business or a region again? | Whether a business or a region can be sold, given back or turned into money again.
+rival/coming | Will {rival} come to {region|my region}? | How likely the rival is to come to a certain region, or to where they are, and whether that is bad for them.
+loan/invest | Should I borrow to buy a business? | Whether to borrow money in order to buy businesses, back regions or grow faster.
+explain/number | What does {percent|this number} mean? | What a certain number, percentage or short note on the screen stands for (they quote it).
+explain/ceiling | What is the highest chance there is? | The highest chance a site can have, why it stays at 85%, and whether something shown at 100% is really certain.
+explain/both | What can {rival} do that I cannot? | What the rival's character can do and they cannot, what they have against it, whether that is fair.
+plan/odds | Why does the plan show other odds? | Why the odds or another number in the Plan are not the same as in the region's tab, and which one is right.
+plan/today | What are today's steps? | What to do with all the actions of today, one after the other.
+standing/catch | Is the match decided already? | Whether it is over: whether their lead is safe and they can relax, or whether a lost position can still be won or is better given up.
+standing/target | Can I still reach {money|that much}? | Whether a certain sum they name (or a number of points or regions) can still be reached by the end.
+facts/score | Does it matter by how much I win? | Whether the size of the win counts for anything, whether there is a score or a ranking for it.
+facts/must | Do I have to visit every region? | Whether something is required or can be left out: visiting every region, winning every site, using every action, holding land, playing to the last day.
+facts/money | What is money good for in this match? | Whether money matters in this match and what it is still good for, also when there is nothing left to spend it on.
+site/risk | Is {site|this site} worth the risk? | Whether a certain attempt is worth it although more can be lost than won, or although it often fails.
+site/bother | Why try {site|it} when my win chance hardly changes? | Why an attempt is worth making although the win chance is the same whether it works or fails, or whether it is a free shot.
+goods/keep | Is {good|it} worth keeping? | What a certain good is good for, and whether to keep it for something (as a part, for another region, for later) instead of selling it.
+move/button | Which button do I press? | They do not know the game, or it is too much for them, and want to be told the one button to press now.
+handover/why | Why did the Co-Pilot do that? | Why the Co-Pilot made a certain move (a trip, a stake, a sale), often with annoyance.
+chat/down | I am bad at this. What would help me? | They are discouraged or think that they play badly, and want a kind word and the one thing that would help.
+explain/asks | Why does the game ask me whether I am sure? | Why a question comes up before a move, whether it means that the move is wrong, how to be rid of it.
+region/since | Since when does {rival} hold {region|that region}? | Since when a region has its holder, and when and how it was lost or taken.
+facts/event | What does the event change? | What a running event (a festival, a boom, a flood) changes, what it brings them, and how long it lasts.
+plan/stop | From which day on should I keep my money? | From which day on it is better to keep the cash than to spend it on trips, regions or businesses.
+facts/before | What should I do before the season turns? | What to get done today or in the next days before the season turns or influence fades.
+chat/side | Do you help {rival}, too? | Whether the adviser works for the rival as well, or tells it what they plan or ask.
+explain/scores | What do the numbers at the top mean? | What the amounts beside both names at the top of the screen mean, and why one side has two of them.
+explain/night | What happens every night, and in which order? | What happens overnight and in which order: interest, the pay of the regions, fading influence, new prices.
+explain/meet | What happens when we are in the same region? | What it means that both sides are in the same region, and whether they get in each other's way there.
+standing/record | How many attempts have I won so far? | How many sites they have won and lost so far, their best win and their largest loss.

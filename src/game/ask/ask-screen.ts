@@ -5,14 +5,14 @@ import { type AtlasBlock, type AtlasMove } from '../../atlas/types';
 import { atlasPercent } from '../../atlas/layout';
 import { atlasRegionKnown } from '../../atlas/panels';
 import { type KernelState } from '../../kernel/state';
-import { kernelActionsLeft, kernelFare } from '../../kernel/play';
+import { kernelActionsLeft, kernelBackedToday, kernelFare, type KernelMove, kernelMoveActions, kernelMoveCost, kernelRefusal } from '../../kernel/play';
 import { atlasCash, atlasMany, atlasOffer, atlasPlus, atlasSales, atlasStakes, atlasValue } from '../play/atlas-quotes';
-import { atlasGoalWords, atlasGoods, atlasOpen, atlasRegionName, atlasStepsOf } from '../play/atlas-view';
+import { atlasGoalWords, atlasGoods, atlasNamed, atlasOpen, atlasRegionName, atlasStepsOf, atlasSummary, atlasTake } from '../play/atlas-view';
 import { atlasByInfluence, atlasInSight } from '../play/atlas-contest';
 import { type AskRequest } from './ask-request';
 import {
-  askButton, askCountsMoney, askDo, askFacts, askFails, askHead, askLastDay, askMapped, type AskReply, askRow, type AskSaid, type AskTable, askText,
-  askTries,
+  askButton, askCountsMoney, askDo, askFacts, askFails, askHead, askLastDay, askMapped, askNextSeason, type AskReply, askRow, type AskSaid, type AskTable,
+  askText, askTries,
 } from './ask-parts';
 import { ASK_END_DAY, ASK_PILOT, ASK_TAKE_OVER } from './ask-moves';
 import { ASK_MENU, askStart } from './ask-rules';
@@ -79,6 +79,30 @@ export function askSayScreen(c: AskTable, r: AskRequest): AskSaid {
 }
 
 /** What the Plan tab is good for. */
+/** "Why does the Explorer have two numbers and I only one?" */
+export function askSayScores(c: AskTable): AskSaid {
+  const { s, scene, alone } = c, { scores, outlook } = atlasSummary(scene), tour = scene.aim?.tour, goals = scene.aim !== null && scene.aim !== undefined && !tour, two = scores.some(x => x.name.includes(', $')), counted = tour ? 'the stamps' : { money: 'cash minus loans', netWorth: 'the net worth', regions: 'the regions held', challenges: 'the points of the sites won' }[s.rules.goal];
+  return {
+    title: goals ? `The money ${alone ? 'you have' : 'of both sides'}, and how many goals are met: only the goals count.` : `The large number is what counts: ${counted}.${two ? ' The small one after a name is the cash.' : ''}`,
+    blocks: [
+      askFacts([s.rules.goal === 'netWorth' && !tour ? askRow('Net worth', atlasByInfluence(s) ? 'cash, goods and businesses, minus loans' : 'cash, goods, investments and equipment, minus loans') : null, ...scores.map(x => { const at = x.name.indexOf(', $'); return askRow(at < 0 ? x.name : x.name.slice(0, at), at < 0 ? x.text : `${x.text}, with ${x.name.slice(at + 2)} in cash`); }), askRow(outlook.label, `${outlook.text}: ${s.over ? 'how it ended' : outlook.share === null || tour || scene.aim ? 'where it is heading' : alone ? 'what you are likely to finish with' : 'how likely you are to win from here'}`)]),
+      goals ? askText('The Adviser tab shows every goal with what is still missing.') : askText(two ? 'The cash only stands there when it is not the same as what counts. It tells what a side can still do.' : 'When something else than cash counts, the cash stands beside the name as well.')
+    ],
+    next: ['What counts in this match?', alone ? 'How much will I have at the end?' : 'Am I winning?', 'What should I do now?']
+  };
+}
+/** "It asks me if I'm sure. Should I be worried?" */
+export function askSayAsks(c: AskTable): AskSaid {
+  const { s, scene, best } = c, button = best && scene.wait === '' && !s.over ? [askButton(c, best)] : [], often = askSeek('Questions before risky moves', 'Choose how often it asks');
+  return {
+    title: 'It asks before a move you could regret. You decide.',
+    blocks: [
+      askFacts([askRow('When it asks', 'the move could leave you stranded or out of money, break a promise, or cost much for little; also when you end a day with actions left'), askRow('What it says', 'what can go wrong, with its numbers, and a safer move'), askRow('“Do it anyway”', 'is always there. The question does not mean that the move is forbidden, only that it has a price')]),
+      ...(button.length > 0 ? [askText('What I would do now needs no such question:'), askDo(button)] : []), askDo([often])
+    ],
+    offers: button, next: ['What is the safest option?', 'How much can I lose today?', 'What should I do now?']
+  };
+}
 export function askSayPlanTab(c: AskTable): AskSaid {
   const { s, foe } = c, left = s.rules.totalDays - s.day, days = left < 2 ? 'The last day' : left < 5 ? 'The rest of the match' : 'The next few days';
   return {
@@ -155,12 +179,39 @@ export function askSayHere(c: AskTable): AskSaid {
 }
 
 /** Something does not work: the reason that the match itself knows, and what helps in general. */
+/** The move whose button does nothing, as somebody names it: "back this region is grey". */
+function askStuckMove(c: AskTable, r: AskRequest): KernelMove | null {
+  const { s, best } = c, here = s.sides[0].region, says = (pattern: RegExp): boolean => pattern.test(` ${r.words} `), land = atlasByInfluence(s);
+  if (land && says(/ (back|backing|influence) /) && !says(/ (go|going|come|get|take me|turn|switch) back /)) return { t: 'back', region: here };
+  if ((s.rules.contest?.owners ?? 0) > 0 && says(/ (business|invest|investing|purchase|buy (it|this|the)) /)) return { t: 'invest', region: here };
+  if (says(/ (extra|another|one more|more|additional) (action|actions|move|turn) /)) return { t: 'extra' };
+  if (says(/ (borrow|borrowing|loan) /)) return { t: 'borrow' };
+  if (r.site !== null) return atlasOffer(s, r.site, c.bet).move;
+  if (r.region !== null && r.region !== here) return { t: 'travel', to: r.region };
+  if (!land && says(/ (hold|holding|claim|stake) /) && says(/ (region|state|place) /)) return { t: 'stake', region: here, amount: atlasTake(s, here) };
+  if (says(/ (travel|trip|fly|leave|going|go) /)) return best?.t === 'travel' ? best : null;
+  if (says(/ (try|challenge|challenges|site|sites|attempt) /)) { const open = atlasOpen(s, here); return open.length > 0 ? atlasOffer(s, open[0], c.bet).move : null; }
+  return says(/ (work|working|wages|job) /) ? { t: 'work' } : null;
+}
+/** When a move works again that the rulebook refuses now. */
+function askWorksAgain(c: AskTable, move: KernelMove): string {
+  const { s } = c, side = s.sides[0], price = kernelMoveCost(s, 0, move), last = askLastDay(s);
+  if (move.t === 'back' && kernelBackedToday(side, move.region)) return last ? 'A region can be backed once a day, and this is the last day.' : 'A region can be backed once a day. Tomorrow it works again, if you are still there.';
+  if (s.rules.limited && kernelActionsLeft(s, 0) < Math.max(1, kernelMoveActions(s, 0, move)) && move.t !== 'extra' && move.t !== 'borrow') return last ? 'This is the last day, so only one more action, which you can buy, would help.' : `It takes ${atlasMany(Math.max(1, kernelMoveActions(s, 0, move)), 'action')}: tomorrow you have new ones${s.rules.extraAllowed ? ', or you buy one more today' : ''}.`;
+  if (price > side.cash) return `You need ${atlasCash(Math.ceil(price))} for it and have ${atlasCash(Math.floor(side.cash))}. Selling takes no action, and a won site pays at once.`;
+  if (move.t === 'challenge' && side.closed[move.site]) { const day = askNextSeason(s); return day === null ? 'It stays closed until the end.' : `It opens again on day ${day}, when the season turns.`; }
+  if (move.t === 'challenge' && s.rules.tables.sites[move.site].region !== side.region) return `It is in ${atlasRegionName(s, s.rules.tables.sites[move.site].region)}: travel there first.`;
+  return 'Something else is possible right now:';
+}
 export function askSayStuck(c: AskTable, r: AskRequest): AskSaid {
   const { s, scene, best, old } = c, side = s.sides[0], cash = Math.floor(side.cash), open = atlasOpen(s, side.region).length, next = ['What should I do now?', 'Where do I press to do something?', 'How do I save the match?'];
   const found = ((): readonly [string, string, AtlasMove | null] => {
     if (s.over) return ['The match is over, so nothing can be played any more.', 'You can look at every day once more, or start another match.', { key: 'new-match', title: 'New match' }];
     if (scene.wait === ASK_PILOT) return ['The Co-Pilot plays for you, so your own buttons wait.', 'Take over, and it stops at once.', ASK_TAKE_OVER];
     if (scene.wait !== '') return [`${scene.wait}, so your buttons wait.`, 'They come back by themselves.', { key: 'skip', title: 'Skip its turn' }];
+    const named = askStuckMove(c, r), why = named ? kernelRefusal(s, 0, named) : null;
+    if (named && why !== null) return [atlasNamed(s, why).replace(/([^.!?])$/, '$1.'), askWorksAgain(c, named), best ? askButton(c, best) : ASK_END_DAY];
+    if (named && named.t !== 'travel') return [`“${askButton(c, named).title}” works at the moment.`, 'It is your turn, and nothing stands in its way. Here is the same button:', askButton(c, named)];
     if (s.rules.limited && kernelActionsLeft(s, 0) < 1) return ['You have no actions left today.', `You can still sell and pay back loans. ${askLastDay(s) ? (s.rules.extraAllowed ? 'Everything else takes one more action, which you can buy.' : 'Then end the day, and with it the match.') : `Everything else waits for tomorrow${s.rules.extraAllowed ? ', or for one more action that you buy' : ''}.`}`, best ? askButton(c, best) : ASK_END_DAY];
     if (cash < MINIMUM_WAGER) return [`You have ${atlasCash(cash)}: too little for a stake or a trip.`, `The smallest stake is ${atlasCash(MINIMUM_WAGER)}. Selling takes no action, work brings ${atlasCash(V101_WORK_WAGE)}, and a loan brings ${atlasCash(LOAN_AMOUNT)} at once.`, best ? askButton(c, best) : null];
     if (!old && r.region !== null && r.region !== side.region) return ['A tap on the map only shows a region.', 'The trip itself is the button "Travel here" in its tab, below the sites.', askButton(c, { t: 'travel', to: r.region })];

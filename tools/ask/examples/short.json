@@ -1,10 +1,10 @@
 {
- "move": ["now what", "what now", "hint", "tip", "any tips", "tips", "next move", "best move", "what to do", "help me", "advice", "suggestion", "and now", "simplest good move", "a decent move", "last day, what do i do", "what should i press", "what's the play", "no idea what to do"],
+ "move": ["now what", "what now", "hint", "tip", "any tips", "tips", "next move", "best move", "what to do", "help me", "advice", "suggestion", "and now", "simplest good move", "a decent move", "last day, what do i do", "what's the play", "no idea what to do"],
  "move/left": ["anything left", "anything else today", "still something to do", "worth doing more today", "one action left", "end day or not"],
  "move/safe": ["something safe", "safe move", "no risk", "play it safe", "safest"],
  "move/earn": ["need money", "quick money", "make money", "how to earn", "how do i earn money", "cash fast", "how to get rich", "broke what now", "can't afford anything", "only 35 dollars left, what can i do"],
  "move/spend": ["what to buy with my money", "money to spend", "what do i do with all this money", "invest in what"],
- "move/travel": ["where to", "where next", "where now", "which region", "next region", "next stop", "stay or go", "best region to go", "ran out of things to do here", "all sites here done"],
+ "move/travel": ["where to", "where next", "where now", "which region", "next region", "next stop", "best region to go", "ran out of things to do here", "all sites here done"],
  "others": ["something else", "other options", "another idea", "alternatives", "what else", "not that", "other moves", "anything else", "stop telling me that", "something more exciting", "show me your top 3 moves", "top three options with numbers", "list the best moves"],
  "because": ["why", "why that", "why this", "why there", "but why", "reason", "how so", "why would i", "why canberra", "why go there"],
  "because/sure": ["sure", "are you sure", "really", "certain about that", "how sure"],
@@ -22,9 +22,9 @@
  "compare/moves": ["a or b", "this or that", "perth or darwin", "work or travel", "reef or daintree", "which one of the two", "sell first or try first", "which is less risky, uluru or the reef", "which one is safer for my money, bondi or kakadu", "the museum or the opera house, which has better odds"],
  "compare/ways": ["what pays best", "best way to earn", "trading or sites", "crafting or sites", "most money how", "fastest way to get rich", "how do people get rich in this game", "what earns the most in general"],
  "compare/own": ["my plan", "good idea", "is that smart", "does that make sense", "my idea: perth then tassie", "would that work"],
- "recover": ["comeback", "catch up", "how to catch up", "i'm losing help", "help i'm behind", "can i still win", "is it over", "am i done", "he has more wins than me help"],
+ "recover": ["comeback", "catch up", "how to catch up", "i'm losing help", "help i'm behind", "am i done", "he has more wins than me help"],
  "recover/risk": ["risk more", "play bold", "go big", "all in", "sit on my lead", "protect my lead", "bigger stakes", "ahead with three days left, can i relax", "a long shot that could still win it", "all or nothing now?"],
- "standing": ["score", "the score", "how am i doing", "who's ahead", "who is winning", "winning", "am i ahead", "status", "standings", "in one line how do i stand", "is my lead safe", "will i win", "will i win this", "am i going to win"],
+ "standing": ["score", "the score", "how am i doing", "who's ahead", "who is winning", "winning", "am i ahead", "status", "standings", "in one line how do i stand", "will i win", "will i win this", "am i going to win"],
  "standing/good": ["on track", "is that good", "good or bad", "am i good", "normal amount", "is my score normal"],
  "standing/need": ["how much more do i need", "needed per day", "how much to win", "what do i need to win"],
  "standing/sofar": ["recap", "summary", "catch me up", "what's going on", "where did we stop", "the story so far", "back after a break"],
@@ -171,5 +171,8 @@
  "chat/hello": ["hello", "hi", "hey", "who are you", "thanks", "what can you do", "what can i ask you", "good job"],
  "chat/again": ["what", "huh", "i don't get it", "too long", "simpler", "in short", "say that again", "tldr", "say it in other words"],
  "chat/language": ["other languages", "speak german", "auf deutsch", "in french please", "do you speak spanish"],
- "chat/else": ["tell me a joke", "i'm bored", "this game is boring", "i love this game", "what time is it", "no football in this", "are there cheat codes"]
+ "chat/else": ["tell me a joke", "i'm bored", "this game is boring", "i love this game", "what time is it", "no football in this", "are there cheat codes"],
+ "standing/catch": ["is my lead safe", "can i still win", "is it over"],
+ "region/stay": ["stay or go"],
+ "move/button": ["what should i press"]
 }

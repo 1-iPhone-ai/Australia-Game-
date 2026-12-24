@@ -1,4 +1,5 @@
 // <imports> written by `npm run imports`: do not edit this block
+import { MINIMUM_WAGER } from '../data/regions-challenges-goods';
 import { type AtlasBlock, type AtlasMove, type AtlasRow } from '../../atlas/types';
 import { kernelHolder } from '../../kernel/play';
 import { mandateLands } from '../../mind/mandate';
@@ -8,6 +9,7 @@ import { atlasWantsLand } from '../play/atlas-aim';
 import { type AskRequest } from './ask-request';
 import { askDo, askFacts, type AskSaid, type AskTable, askText } from './ask-parts';
 import { ASK_PILOT, ASK_TAKE_OVER, askSayHandoverOld } from './ask-moves';
+import { askSayPilotWhy } from './ask-record';
 import { PILOT_DRAFT, pilotAsked, pilotBudget, pilotEnding, pilotLog, pilotMay, pilotRegions, pilotShort, pilotStakes, pilotStops } from '../play/atlas-pilot';
 import { KNOWN, knownRows } from '../play/atlas-known';
 import { pilotOrderText } from '../windows/pilot-page';
@@ -22,6 +24,7 @@ const ASK_BY_YOURSELF = ['What should I do now?', 'What is the plan for the next
 
 export function askSayHandover(c: AskTable, r: AskRequest): AskSaid {
   if (c.old) return askSayHandoverOld(c, r);
+  if (r.about === 'why') return askSayPilotWhy(c, r);
   const { s, scene } = c, told = scene.pilot?.told ?? { run: null, order: null }, draft = scene.pilot?.draft ?? PILOT_DRAFT, playing = scene.wait === ASK_PILOT, { run, order } = told, asked: Parameters<typeof pilotAsked>[1] = { s, stake: scene.stake, aim: scene.aim ?? null, draft };
   const rows = (move: AtlasMove): Pick<AskSaid, 'blocks' | 'offers'> => ({ blocks: [askDo([move, ASK_ALL_LIMITS])], offers: [move] });
   if (r.about === 'off') {
@@ -55,14 +58,20 @@ export function askSayHandover(c: AskTable, r: AskRequest): AskSaid {
     return { title: 'It can, while you play the rest yourself.', blocks: [askText(`${pilotOrderText(s, m).replace(/^.*?: at/, 'At')} It never stakes, travels or borrows. What it did stands in the morning card.`), ...blocks], offers, next: ['What should I sell?', 'What is the Co-Pilot allowed to do?', 'Play for me'] };
   }
   if (r.about === 'region') return askSayWinRegion(c, r, asked);
-  const wish = r.days ?? (r.day !== null && r.day >= s.day ? r.day - s.day + 1 : null), days = Math.max(1, Math.min(s.rules.totalDays - s.day, wish ?? pilotShort(s, draft).days)), move: AtlasMove = { key: `pilot:play:${days}`, title: `Hand over ${atlasMany(days, 'day')}` }, m = pilotAsked(move.key, asked)!, { blocks, offers } = rows(move);
-  return { title: 'It plays what I would do.', blocks: [askText(`For ${atlasMany(days, 'day')}${days > 1 ? `, until the end of day ${m.until}` : ''}, with ${pilotStakes(m)}. ${pilotMay(m)} It hands back early ${pilotStops(scene, m)}.`), ...blocks], offers, next: ['What is the Co-Pilot allowed to do?', 'Look after my money while I play', 'What should I do now?'] };
+  const words = ` ${r.words} `, sum = r.amounts[0], keep = sum !== undefined && / (under|below|less|least|keep|keeps|leave|leaves|reserve|minimum|always|never|without|drop|drops) /.test(words) && !/ (stake|stakes|staking|bet|bets) /.test(words) ? Math.round(sum) : null, land = / (region|regions|state|states|land|territory|territories) /.test(words) && !c.alone; // "never under $3,000", "just don't lose my regions"
+  const rest = / (the rest|(to|till|until|til) the (very )?end|finish (it|this|the (match|game))) /.test(words), wish = r.days ?? (rest ? 99 : null) ?? (r.day !== null && r.day >= s.day ? r.day - s.day + 1 : null), days = Math.max(1, Math.min(s.rules.totalDays - s.day, wish ?? pilotShort(s, draft).days)), move: AtlasMove = { key: `pilot:play:${days}${keep === null ? '' : `:${keep}`}`, title: `Hand over ${atlasMany(days, 'day')}` }, m = pilotAsked(move.key, asked)!, { blocks, offers } = rows(move), cash = Math.floor(s.sides[0].cash);
+  const safe = keep === null ? '' : cash - keep < MINIMUM_WAGER ? ` You have ${atlasCash(cash)} now, so it could hardly do anything before more has come in: choose a smaller sum under “All limits and tasks”.` : ` You have ${atlasCash(cash)} now.`, holds = land && mandateLands(s) ? ` Nobody can promise that no region is lost overnight. But it stops and hands back as soon as ${c.foe} takes one from you.` : '', goods = r.goods.length > 0 ? ` It sells goods where they pay best on its way. Single goods cannot be held back: to keep ${atlasList([...new Set(r.goods)].slice(0, 3).map(g => s.rules.tables.goods[g]))}, play those days yourself.` : '';
+  return { title: keep !== null && cash - keep < MINIMUM_WAGER ? `With ${atlasCash(keep)} kept back it could not stake anything yet.` : keep !== null ? `It plays what I would do, and ${atlasCash(keep)} always stay in hand.` : 'It plays what I would do.', blocks: [askText(`For ${atlasMany(days, 'day')}${days > 1 ? `, until the end of day ${m.until}` : ''}, with ${pilotStakes(m)}. ${pilotMay(m)} It hands back early ${pilotStops(scene, m)}.${safe}${holds}${goods}`), ...blocks], offers, next: ['What is the Co-Pilot allowed to do?', 'Look after my money while I play', 'What should I do now?'] };
 }
 
 /** One region, perhaps by a day and for an amount. */
 function askSayWinRegion(c: AskTable, r: AskRequest, asked: Parameters<typeof pilotAsked>[1]): AskSaid {
   const { s, scene, foe } = c, open = pilotRegions(s, scene.aim), seen = s.rules.tables.regions.indexOf(scene.ui.region), region = r.region ?? (seen >= 0 ? seen : s.sides[0].region), name = atlasRegionName(s, region), next = [`What is ${name} worth to me?`, 'Play for me', 'What should I do now?'];
   if (!mandateLands(s) && !atlasWantsLand(scene.aim)) return { title: `Holding ${name} brings nothing in this match.`, blocks: [askText(`The match is decided by ${atlasGoalWords(s)}. The Co-Pilot can play whole days for you instead.`)], next: ['Play for me', 'What should I do now?'] };
+  if (kernelHolder(s, region) === 0 && / (guard\w*|protect\w*|defend\w*|hold|holding|keep|keeping|watch\w*|look after|looking after|secure|safe) /.test(` ${r.words} `)) {
+    const days = Math.max(1, Math.min(s.rules.totalDays - s.day, r.days ?? 1)), move: AtlasMove = { key: `pilot:play:${days}`, title: `Hand over ${atlasMany(days, 'day')}` };
+    return { title: `It cannot guard ${name} while you play: it plays whole turns, not beside you.`, blocks: [askText(`When it plays, it does what I would do: it ${s.rules.contest ? 'backs a region or wins sites there' : 'raises your stake'} where that is worth it, and it stops and hands back as soon as ${foe} takes a region from you.`), askDo([move, ASK_ALL_LIMITS])], offers: [move], next: [`Is ${name} safe?`, 'What is the Co-Pilot allowed to do?', 'What should I do now?'] };
+  }
   if (kernelHolder(s, region) === 0) return { title: `${name} is yours already.`, blocks: [askText(open.length > 0 ? `It can go after ${atlasList(open.slice(0, 3).map(at => atlasRegionName(s, at)))} for you.` : 'You hold every region.')], next: [...open.slice(0, 1).map(at => `Win ${atlasRegionName(s, at)} for me`), ...next.slice(1)] };
   if (!open.includes(region)) return { title: `The Co-Pilot cannot win ${name} here.`, blocks: [askText(s.rules.talks ? 'In this match regions change hands by agreement, not by stakes.' : 'That region cannot be held in this match.')], next: next.slice(1) };
   const last = s.rules.totalDays - 1, until = Math.max(s.day, Math.min(last, r.day ?? (r.days === null ? Math.min(last, s.day + 4) : s.day + r.days - 1))), cash = Math.floor(s.sides[0].cash), wish = r.amount === 'all' ? cash : r.amount === 'half' ? Math.floor(cash / 2) : r.amount ?? 0, budget = wish > 0 ? Math.round(wish) : pilotBudget(s, region), move: AtlasMove = { key: `pilot:region:${region}:${until}:${budget}`, title: `Go after ${name}` }, m = pilotAsked(move.key, asked)!;

@@ -5,7 +5,7 @@ import { kernelCopy, type KernelState } from '../kernel/state';
 import {
   KERNEL_SPACE, kernelActionsLeft, kernelAssetYield, kernelAttempt, kernelBackedToday, kernelBackingPrice, kernelBusinessPay, kernelChance,
   kernelExtraPrice, kernelFare, kernelGoalValue, kernelHolder, kernelIncome, kernelLoanDue, type KernelMove, kernelMoveCost, kernelPrize, kernelPurchase,
-  kernelRefusal, kernelSale, kernelStakeLimit, kernelStakeToTake,
+  kernelRefusal, kernelSale, kernelStakeLimit, kernelStakeToTake, kernelWorth,
 } from '../kernel/play';
 import { kernelForcedSale } from '../kernel/night';
 import { kernelExpectNight } from '../kernel/expect';
@@ -105,7 +105,7 @@ function guardLand(s: KernelState, region: number, step: number): number {
 /** The most that one action can bring with what is in hand: a win at any open site (on the last day only here), with what it does to its region, or backing the region. */
 function guardMost(s: KernelState): number {
   const side = s.sides[0], t = s.rules.tables, cash = side.cash + guardBag(s); let most = 50;
-  if (cash >= MINIMUM_WAGER) for (const k of s.day >= s.rules.totalDays - 1 ? t.sitesIn[side.region] : t.sites.keys()) if (!side.closed[k]) most = Math.max(most, kernelPrize(s, 0, k, Math.min(cash, kernelStakeLimit(s, 0, k)), kernelChance(s, 0, k)) + guardLand(s, t.sites[k].region, t.sites[k].points));
+  if (cash >= MINIMUM_WAGER) for (const k of s.day >= s.rules.totalDays - 1 ? t.sitesIn[side.region] : t.sites.keys()) if (!side.closed[k]) most = Math.max(most, kernelPrize(s, 0, k, Math.min(cash, kernelStakeLimit(s, 0, k)), kernelChance(s, 0, k)) + guardLand(s, t.sites[k].region, 1));
   if (s.rules.contest && cash >= kernelBackingPrice(s, 0) && !kernelBackedToday(side, side.region)) most = Math.max(most, guardLand(s, side.region, s.rules.contest.push));
   return most;
 }
@@ -114,7 +114,7 @@ function guardMean(s: KernelState): number {
   const side = s.sides[0], t = s.rules.tables, cash = side.cash + guardBag(s), here = side.region; let mean = 50;
   if (cash >= MINIMUM_WAGER) for (const k of t.sitesIn[here]) if (!side.closed[k]) {
     const stake = Math.min(cash, kernelStakeLimit(s, 0, k)), chance = kernelChance(s, 0, k);
-    mean = Math.max(mean, chance * (kernelPrize(s, 0, k, stake, chance) + guardLand(s, here, t.sites[k].points)) - (1 - chance) * stake);
+    mean = Math.max(mean, chance * (kernelPrize(s, 0, k, stake, chance) + guardLand(s, here, 1)) - (1 - chance) * stake);
   }
   if (s.rules.contest && cash >= kernelBackingPrice(s, 0) && !kernelBackedToday(side, here)) mean = Math.max(mean, guardLand(s, here, s.rules.contest.push) - kernelBackingPrice(s, 0));
   return mean;
@@ -305,7 +305,8 @@ export function mindGuardEvening(s: KernelState, { promises, asks = true }: Guar
   if (cash < BANKRUPTCY_THRESHOLD && side.brokeNights >= BANKRUPTCY_STREAK_DAYS - 1) found.push(guardOf('ask', 'ends', { cash }));
   else if (cash < BANKRUPTCY_THRESHOLD && !last) found.push(guardOf('note', 'night', { cash, day: side.brokeNights + 1 })); // only the third one in a row costs the match
   else if (cash < GUARD.low && side.loans.length > 0 && !last && side.cash > cash) found.push(guardOf('note', 'night', { cash, price: side.cash - cash, day: 0 }));
-  else if (!last && side.held > night.sides[0].held) found.push(guardOf('note', 'night', { cash: side.cash, day: 0, back: side.held - night.sides[0].held }));
+  // With a loan running, selling first is worth a word only where it leaves more: interest that cannot be paid is forgiven, and goods sold beforehand would only feed it.
+  else if (!last && side.held > night.sides[0].held && (side.loans.length === 0 || kernelWorth(guardTonight(guardSold(s)), 0) > kernelWorth(night, 0))) found.push(guardOf('note', 'night', { cash: side.cash, day: 0, back: side.held - night.sides[0].held }));
   for (const promise of promises) {
     if (promise.kind === 'due') found.push(guardOf('ask', 'promise', { promise }));
     if (promise.kind === 'stay' && promise.region !== side.region && promise.nights <= promise.left && promise.nights > promise.left - 1) found.push(guardOf(guardReaches(s, promise.region) ? 'ask' : 'note', 'promise', { promise, region: promise.region }));

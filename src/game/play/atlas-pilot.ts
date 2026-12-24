@@ -266,12 +266,12 @@ export function pilotShort(s: KernelState, draft: PilotDraft): PilotDraft {
 }
 const PILOT_SHORT: readonly number[] = [1, 2, 3];
 
-/** The mandate behind a button that somebody pressed or an answer offers: pilot:go (the short form), pilot:play:<days>, pilot:region:<region>:<last day>:<amount>, pilot:money. Null = no such button. */
+/** The mandate behind a button that somebody pressed or an answer offers: pilot:go (the short form), pilot:play:<days>[:<what always stays in hand>], pilot:region:<region>:<last day>:<amount>, pilot:money. Null = no such button. */
 export function pilotAsked(key: string, { draft, ...scene }: Pick<AtlasScene, 's' | 'stake' | 'aim' | 'known'> & { readonly draft: PilotDraft }): Mandate | null {
   const { s } = scene, [, what, ...more] = key.split(':'), [a = 0, b = 0, c = 0] = more.map(Number);
   switch (what) {
     case 'go': return pilotMandate(scene, pilotShort(s, draft));
-    case 'play': return pilotMandate(scene, { ...draft, task: 'play', days: Math.max(1, a) });
+    case 'play': return pilotMandate(scene, { ...draft, ...(more.length > 1 ? { keep: Math.max(0, b) } : {}), task: 'play', days: Math.max(1, a) });
     case 'region': return pilotMandate(scene, { ...draft, task: 'region', region: a, days: Math.max(1, b - s.day + 1), budget: c });
     case 'money': return pilotMandate(scene, { ...draft, task: 'money', days: 0 });
     default: return null;

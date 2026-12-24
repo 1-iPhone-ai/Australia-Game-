@@ -225,11 +225,16 @@ export class AtlasDesk {
   wonder(question: string | null): void { if (question !== null && question !== ATLAS_PILOT) knownAsked(this.match); this.look({ question }); }
   /** The match is over: what it said about the player's habits is kept on this device. */
   learn(): void { const s = this.game.look(); if (this.game.past().moves.length > 0) knownLearn(this.match, `${this.match}/${this.game.past().moves.length}/${Math.round(s.sides[0].cash)}`, this.game.shown()); }
+  /** What stands on the screen, for a question that quotes it. */
+  private shows(): Pick<AtlasScene, 's' | 'rival' | 'stake' | 'ahead' | 'heading'> {
+    const s = this.game.look(), rival = this.game.opponent(s);
+    return { s, rival, stake: this.state.stake, ahead: s.over ? this.game.foresee(s) : this.game.outlook(), heading: rival === '' || s.over || this.game.aim()?.tour ? [] : atlasHeading(s, this.game.level, this.game.words()) };
+  }
   /** A question: from a key, the menu or the search, which lead to the answer, or typed in the panel, where the field keeps the keyboard. */
   ask(text: string, led = true): void {
     const s = this.game.look(), { ui, asked } = this.state, button = ATLAS_BUTTON_ASKS[ui.question ?? ''], last = ui.question === ATLAS_TYPED ? asked?.request ?? null : button ? { ...ASK_NO_REQUEST, kind: button[0], about: button[1] } : null;
     knownAsked(this.match);
-    this.set({ asked: { text, request: askUnderstand(text, askNamesIn(s, this.game.opponent(s)), last), offered: this.offers }, day: null, briefing: null, ui: { ...ui, tab: 'adviser', question: ATLAS_TYPED, more: led ? { group: 'answer', n: ++atlasSaid } : null } });
+    this.set({ asked: { text, request: askUnderstand(text, askNamesIn(s, this.game.opponent(s), () => this.shows()), last), offered: this.offers }, day: null, briefing: null, ui: { ...ui, tab: 'adviser', question: ATLAS_TYPED, more: led ? { group: 'answer', n: ++atlasSaid } : null } });
   }
   choose(key: string, value: string): void { if (key === 'stake') this.set({ stake: Number(value) }); else if (key === 'pilot-days') this.agree({ days: Number(value) }); else if (key === 'pilot-stake') this.agree({ stake: Number(value) }); }
   /** An answer in the form for handing over. */

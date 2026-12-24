@@ -23,6 +23,7 @@ import {
 import { askSayWhatIf, askWaiting } from './ask-moves';
 import { askExplain } from './ask-rules';
 import { askSayAssets } from './ask-assets';
+import { askSayComing, askThreat } from './ask-land';
 // </imports>
 // ============================================================================
 // ASK: A CONTESTED MAP
@@ -35,7 +36,7 @@ import { askSayAssets } from './ask-assets';
 const askGrip = (s: KernelState, r: number): number => s.sides[0].influence[r] - s.sides[1].influence[r];
 /** How often to back a region: "once", "twice", or "on 3 days" where once a day is the most. */
 const askTimes = (n: number, once = false): string => (n === 1 ? 'once' : once ? `on ${n} days` : n === 2 ? 'twice' : `${n} times`);
-const askGripOf = ({ s, foe }: AskTable, r: number): string => `you ${s.sides[0].influence[r]}, ${foe} ${s.sides[1].influence[r]}`;
+export const askGripOf = ({ s, foe }: AskTable, r: number): string => `you ${s.sides[0].influence[r]}, ${foe} ${s.sides[1].influence[r]}`;
 const askHolder = ({ s, foe }: AskTable, r: number): string => { const holder = kernelHolder(s, r); return holder === 0 ? 'you' : holder === 1 ? foe : 'nobody'; };
 const askIsStar = (s: KernelState, r: number): boolean => r === s.star && (s.rules.contest?.star ?? 1) > 1;
 /** The first morning on which part of all influence is gone, or null when nothing fades any more. */
@@ -89,7 +90,7 @@ function askSayInfluence(c: AskTable): AskSaid {
       askFacts([
         askRow('A site you win', 'adds 1 in its region'), askRow('Backing a region', `adds ${contest.push}${askBackingFor(s) === '' ? ' for an action and no money' : `${askBackingFor(s)} and an action`}, where you stand${contest.once ? '; once a day is the most' : ''}`), askRow('Holding one', `pays ${atlasCash(kernelRise(s.rules, contest.income, s.chapter))} a night now${contest.star > 1 ? ', the star region twice as much' : ''}`),
         ground > 0 ? askRow('Odds there', `${ground} points better for the side that holds it, ${ground} worse for the other`) : null, day === null ? null : askRow(`On day ${day}`, `${kernelFadingShare(contest.keep)} of all influence fades, yours and ${foe}'s`)
-      ]), askText('The tab of a region shows the influence of both sides.')
+      ]), askText(`Nothing has to be claimed: the lead alone makes a region yours, at once, and it stays yours until the lead is gone. It does not matter who stands there. The tab of a region shows the influence of both sides.`)
     ], next
   };
 }
@@ -118,19 +119,37 @@ export function askBacked(c: AskTable, r: AskRequest): AskTrial & { readonly tim
   return { ...askPlayed(c, `Back ${atlasRegionName(s, region)}${times > 1 ? ` ${askTimes(times)}` : ''}`, [...trip, ...Array.from({ length: times }, (): KernelMove => ({ t: 'back', region }))], true), times, asked, fare };
 }
 /** Whether to back a region: what it changes and what it costs. */
+/** What is left when influence fades the next time, with `more` of the player's on top. Null when it does not fade again. */
+function askAfterFading(c: AskTable, region: number, more: number): AtlasRow | null {
+  const { s, foe } = c, { lead, keep } = s.rules.contest!, day = askFades(s); if (day === null) return null;
+  const mine = kernelFaded(s.sides[0].influence[region] + more, keep), its = kernelFaded(s.sides[1].influence[region], keep);
+  return askRow(`After day ${day - 1}, when ${kernelFadingShare(keep)} fades`, `you ${mine}, ${foe} ${its}: ${mine - its >= lead ? 'still yours' : its - mine >= lead ? `${foe} holds it` : 'nobody holds it'}, as it stands now`);
+}
+
 export function askSayBacking(c: AskTable, r: AskRequest): AskSaid {
   const { s, scene, foe } = c, { contest } = s.rules, region = askWhere(c, r), next = ['How does influence work?', 'Which region should I take next?', 'What should I do now?'];
   if (scene.wait !== '') return askWaiting(c);
   if (!contest || contest.lead <= 0) return askSayWhatIf(c, { ...r, kind: 'whatif', about: 'stake' });
+  const done = (i: number): boolean => contest.once && kernelBackedToday(s.sides[0], i), other = done(region) ? r.regions.find(i => i !== region && !done(i)) : undefined;
+  if (other !== undefined) { const said = askSayBacking(c, { ...r, region: other, regions: [other] }); return { ...said, blocks: [askText(`${atlasRegionName(s, region)} has had its backing for today. ${atlasRegionName(s, other)} has not: once a day is the most in each region.`), ...said.blocks] }; }
   const trial = askBacked(c, r), { times: n, asked, fare } = trial, price = kernelBackingPrice(s, 0), cash = Math.floor(s.sides[0].cash - fare), rule = `One backing costs ${price > 0 ? `${atlasCash(price)} and an action` : 'an action and no money'}, and adds ${contest.push} to your influence there.${contest.once && !kernelBackedToday(s.sides[0], region) ? ' Once a day is the most in each region.' : ''}`, business = atlasBusiness(s, scene.rival, region);
-  if (!trial.said || !trial.after) return { title: `${atlasRegionName(s, region)} cannot be backed now.`, blocks: [askText(trial.why), askText(rule)], next };
-  const holder = kernelHolder(trial.after, region), nights = kernelNightsLeft(s.rules, s.day), pay = kernelIncome(s, region), button = askButton(c, trial.moves[0]);
+  if (!trial.said || !trial.after) {
+    const name = atlasRegionName(s, region), grip = askGrip(s, region), backed = done(region), wait = backed || (s.rules.limited && kernelActionsLeft(s, 0) < 1), fades = wait && askFades(s) === s.day + 1, then = (fades ? kernelFaded(s.sides[0].influence[region], contest.keep) - kernelFaded(s.sides[1].influence[region], contest.keep) : grip) + contest.push, free = price > 0 ? '' : ` For the ${s.sides[0].who.name} that costs no money: it is part of the character.`;
+    return {
+      title: backed ? `${name} has had its backing for today${kernelHolder(s, region) === 0 ? ', and it is yours' : ''}.` : `${name} cannot be backed right now.`,
+      blocks: [
+        askText(backed ? `Once a day is the most in each region. Others can still be backed today: you have to be there, and each backing takes an action.` : trial.why),
+        askFacts([askRow('Influence', askGripOf(c, region)), askRow(backed ? 'Backed again tomorrow' : wait ? 'Backed tomorrow' : 'One backing', then >= contest.lead ? `${grip >= contest.lead ? 'you go on holding it' : 'you hold it'}, for ${atlasCash(kernelIncome(s, region))} a night` : -then >= contest.lead ? `${foe} still holds it` : 'nobody holds it yet'), askAfterFading(c, region, wait && fades ? 0 : contest.push)]), askText(`${rule}${free}`)
+      ], next
+    };
+  }
+  const holder = kernelHolder(trial.after, region), nights = kernelNightsLeft(s.rules, s.day), pay = kernelIncome(s, region), button = askButton(c, trial.moves[0]), mine = kernelHolder(s, region) === 0 && !c.alone, danger = mine ? askThreat(c, region) : null, held = (lead: number): string => (lead >= contest.lead ? 'you still hold it' : -lead >= contest.lead ? `${foe} holds it` : 'nobody holds it any more'), gain = n * contest.push;
   return {
-    title: `${trial.label}? ${atlasChange(scene, scene.ahead, trial.said)}`,
+    title: danger && danger.after >= contest.lead ? `Enough for now: ${foe} cannot end your hold on ${atlasRegionName(s, region)} in one turn.` : danger && danger.after + gain >= contest.lead ? `It would make ${atlasRegionName(s, region)} safe for this turn. ${atlasChange(scene, scene.ahead, trial.said)}` : `${trial.label}? ${atlasChange(scene, scene.ahead, trial.said)}`,
     blocks: [
       askFacts([
         askRow('Influence', `${askGripOf(c, region)} now; then you have ${s.sides[0].influence[region] + n * contest.push}`), askRow('Then', `${holder === 0 ? `you hold it: ${atlasCash(pay)} a night, ${atlasCash(pay * nights)} ${atlasUntil(s)}` : holder === 1 ? `${foe} still holds it` : 'nobody holds it'}`),
-        askRow('Your cash', price > 0 ? `${atlasCash(cash - n * price)} left after ${atlasCash(n * price)}${fare > 0 ? ` and ${atlasCash(fare)} for the trip` : ''}` : fare > 0 ? `${atlasCash(cash)} left after ${atlasCash(fare)} for the trip` : `stays at ${atlasCash(cash)}`)
+        danger ? askRow(`In one turn ${foe} can add`, `${danger.how}. As it is, ${held(danger.after)}; with this backing, ${held(danger.after + gain)}`) : null, askRow('Your cash', price > 0 ? `${atlasCash(cash - n * price)} left after ${atlasCash(n * price)}${fare > 0 ? ` and ${atlasCash(fare)} for the trip` : ''}` : fare > 0 ? `${atlasCash(cash)} left after ${atlasCash(fare)} for the trip` : `stays at ${atlasCash(cash)}: the ${s.sides[0].who.name} backs for free`), askAfterFading(c, region, gain)
       ]), askText(`${rule}${!contest.once && asked !== null && asked >= (n + 1) * price ? ` So ${askTimes(n)} is the most for today.` : ''}${asked !== null && business !== '' ? ` The other way to put money there is its business. ${business}` : ''}`), askDo([button])
     ],
     offers: [button], next
@@ -147,12 +166,12 @@ export function askSayBusiness(c: AskTable, r: AskRequest): AskSaid {
   const tell = (x: typeof mine): string => `${atlasCash(x.price)}, pays ${atlasCash(x.pay)} a night: ${atlasPlus(x.net)} until the end${x.i === here ? '' : ', fare counted'}`;
   const rows = other.map(x => askRow(`${t.business[x.i].name}, ${atlasRegionName(s, x.i)}`, tell(x), scene.wait === '' && x.i !== here ? askShort(c, { t: 'travel', to: x.i }, 'Travel') : undefined)), button = can && scene.wait === '' ? [askButton(c, region === here ? { t: 'invest', region } : { t: 'travel', to: region })] : [];
   return {
-    title: owner === 1 ? `${name} belongs to ${foe}.` : !can ? `${name} is yours and fully built.` : mine.net > 0 ? `${name}: ${atlasPlus(mine.net)} until the end, its price counted.` : `${name} does not pay for itself any more.`,
+    title: owner === 1 ? `${name} belongs to ${foe}.` : !can ? `${name} is yours and fully built.` : steps > 0 ? `${name} is yours: ${atlasCash(steps * mine.pay)} a night. One more step ${mine.net > 0 ? `brings ${atlasPlus(mine.net)} until the end` : 'does not pay for itself any more'}.` : mine.net > 0 ? `${name}: ${atlasPlus(mine.net)} until the end, its price counted.` : `${name} does not pay for itself any more.`,
     blocks: [
       askFacts([
         owner === 1 ? askRow('It pays', `${atlasCash(steps * kernelBusinessPay(s, region, 1))} a night to ${foe}`) : steps > 0 ? askRow('It pays you', `${atlasCash(steps * mine.pay)} a night; step ${steps} of ${contest.owners}`) : null,
         can ? askRow(steps > 0 ? 'One more step' : 'Its price', `${atlasCash(mine.price)}, and it pays ${atlasCash(mine.pay)} a night from tonight`) : null, can ? askRow('Until the end', `${atlasMany(nights, 'night')}, ${atlasCash(mine.pay * nights)}`) : null
-      ]), askText(`Every region has one business, and only one side can own it${contest.owners > 1 ? `; its owner can build it up to ${contest.owners} steps` : ''}. It pays its owner, whoever holds the region.${kept ? ' In this match its price counts as yours, too.' : ''}`),
+      ]), askText(`${owner === 1 ? `You cannot buy it from ${foe}, and it stays with ${foe} until the end. ` : ''}Every region has one business, and only one side can own it${contest.owners > 1 ? `; its owner can build it up to ${contest.owners} steps` : ''}. It pays its owner, whoever holds the region.${kept ? ' In this match its price counts as yours, too.' : ''}`),
       ...(button.length > 0 ? [askDo(button)] : []), ...(rows.length > 0 ? [askHead('Others that pay'), askFacts(rows)] : [])
     ],
     offers: [...button, ...askOffers(rows)], next
@@ -229,9 +248,9 @@ function askSayTaking(c: AskTable, region: number): AskSaid {
     title: late ? `Too late for ${name} by backing alone: it takes ${more} more influence.` : `${name} takes ${more} more influence: back it ${askTimes(times, once)}${price > 0 ? `, ${atlasCash(times * price)}` : ''}${open > 0 ? ', or win sites there' : ''}.`,
     blocks: [
       askFacts([
-        askRow('Influence', `${askGripOf(c, region)}; a lead of ${lead} holds it`), askRow('A site you win', open > 0 ? `adds 1; ${atlasMany(open, 'site')} ${open === 1 ? 'is' : 'are'} open there` : 'adds 1, but none is open there now'), askRow('One backing', `adds ${push}${price > 0 ? ` for ${atlasCash(price)} and an action` : ' for an action and no money'}${once ? '; once a day is the most' : ''}`),
-        askRow('It pays', `${atlasCash(kernelIncome(s, region))} a night ${atlasUntil(s)}${askIsStar(s, region) ? ', as the star region' : ''}${kernelHolder(s, region) === 1 ? `; now ${foe} gets it` : ''}`), trip.length > 0 ? askRow('The trip', `${atlasCash(kernelFare(s, 0, region))}, ${atlasActions(s, trip[0])}`) : null
-      ]), ...(trial ? [askText(trial.said ? `${once && times > 1 ? `Backing it once today${late ? '' : ', as a first step'}: ` : ''}${atlasChange(scene, scene.ahead, trial.said)}` : `${once ? 'Not today' : 'All of it today is not possible'}: ${trial.why}`)] : []), ...(button.length > 0 ? [askDo(button)] : [])
+        askRow('Influence', `${askGripOf(c, region)}; a lead of ${lead} holds it`), askRow('A site you win', open > 0 ? `adds 1; ${atlasMany(open, 'site')} ${open === 1 ? 'is' : 'are'} open there${open >= more ? `, and ${open === more ? (open === 1 ? 'winning it' : 'winning all of them') : `winning ${more} of them`} takes it` : `, not enough without backing`}` : 'adds 1, but none is open there now'), askRow('One backing', `adds ${push}${price > 0 ? ` for ${atlasCash(price)} and an action` : ' for an action and no money'}${once ? '; once a day is the most' : ''}`),
+        askRow('It pays', `${atlasCash(kernelIncome(s, region))} a night ${atlasUntil(s)}${askIsStar(s, region) ? ', as the star region' : ''}${kernelHolder(s, region) === 1 ? `; now ${foe} gets it` : ''}`), trip.length > 0 ? askRow('The trip', `${atlasCash(kernelFare(s, 0, region))}, ${atlasActions(s, trip[0])}`) : null, askAfterFading(c, region, more)
+      ]), askText(`Then it is yours until ${foe} has made up the lead, wherever you are.${s.sides[1].region === region ? ` ${foe} is there now, and that does not matter for taking it: only influence counts.` : ''}`), ...(trial ? [askText(trial.said ? `${once && times > 1 ? `Backing it once today${late ? '' : ', as a first step'}: ` : ''}${atlasChange(scene, scene.ahead, trial.said)}` : `${once ? 'Not today' : 'All of it today is not possible'}: ${trial.why}`)] : []), ...(button.length > 0 ? [askDo(button)] : [])
     ],
     offers: button, next
   };
@@ -274,8 +293,8 @@ function askSaySafe(c: AskTable, region: number | null): AskSaid {
   return {
     title: risk ? `${foe} ${risk.there ? 'is there and' : 'may go there and'} could end your hold on ${atlasRegionName(s, risk.i)} on its next turn.` : `For now: ${foe} is in ${atlasRegionName(s, side.region)} and ${rows.some(x => x.there) ? 'cannot end your hold in one turn' : 'has to travel first'}.`,
     blocks: [
-      askFacts(rows.slice(0, 4).map(x => askRow(atlasRegionName(s, x.i), `${askGripOf(c, x.i)}; ${x.need} more for ${foe} ends your hold${x.there ? ', and it is there now' : x.chance >= 0.08 ? `; ${atlasPercent(x.chance)} likely to go there next` : ''}`))),
-      ...(day === null ? [] : [askText(`On day ${day} ${kernelFadingShare(keep)} of all influence fades. As it stands now, ${stays.length === 0 ? `you would not hold ${list.length === 1 ? 'it' : 'any of them'} any more` : stays.length === list.length ? `you would still hold ${list.length === 1 ? 'it' : 'all of them'}` : `you would only hold ${names(stays)}`} then.`)]), askText(`A site you win there adds 1 to your lead, backing adds ${push}${once ? ' once a day' : ''}. You have to be there for both.`)
+      askFacts(rows.slice(0, 4).map(x => askRow(atlasRegionName(s, x.i), `${askGripOf(c, x.i)}; ${x.need} more for ${foe} would end your hold${x.there ? ', and it is there now' : x.chance >= 0.08 ? `; ${atlasPercent(x.chance)} likely to go there next` : ''}`))),
+      ...(day === null ? [] : [askText(`On day ${day} ${kernelFadingShare(keep)} of all influence fades. As it stands now, ${stays.length === 0 ? `you would not hold ${list.length === 1 ? 'it' : 'any of them'} any more` : stays.length === list.length ? `you would still hold ${list.length === 1 ? 'it' : 'all of them'}` : `you would only hold ${names(stays)}`} then.`)]), askText(`A site you win there adds 1 to your lead, backing adds ${push}${once ? ' once a day' : ''}. You have to be there for both. With a lead below ${lead} nobody holds a region, and nobody is paid for it.`)
     ], next
   };
 }
@@ -326,7 +345,7 @@ export function askContestRegion(c: AskTable, r: AskRequest): AskSaid | null {
     case 'worth': return askSayRegionWorth(c, r);
     case 'which': return askSayNextRegion(c);
     case 'take': return r.region === null ? askSayNextRegion(c) : kernelHolder(s, region) === 0 ? { ...askSaySafe(c, region), title: `You hold ${name} already.` } : askSayTaking(c, region);
-    case 'safe': return askSaySafe(c, r.region);
+    case 'safe': return r.region !== null && kernelHolder(s, r.region) !== 0 && !c.alone ? askSayComing(c, r) : askSaySafe(c, r.region); // "does he take it when I leave?"
     case 'stop': return askSayKeepOut(c, r.region ?? scene.heading[0]?.region ?? here);
     default: return null;
   }

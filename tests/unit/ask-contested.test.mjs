@@ -60,7 +60,7 @@ test('a region is backed once a day: the answers say so, and what the other side
   const x = scene(1, { day: 9, spent: 0 }), { s } = x, here = s.sides[0].region, name = g.atlasRegionName(s, here); s.sides[0].cash = 9000; s.sides[1].cash = 9000;
   x.play({ t: 'back', region: here });
   assert.equal(g.kernelRefusal(s, 0, { t: 'back', region: here }), `You have backed ${g.kernelRegionName(T, here)} today. Once a day is the most.`);
-  const said = ask(x, `should I back ${name}`).said; assert.equal(said.title, `${name} cannot be backed now.`); assert.match(lines(said), /today\. Once a day is the most\./);
+  const said = ask(x, `should I back ${name}`).said; assert.equal(said.title, `${name} has had its backing for today.`); assert.match(lines(said), /Backed again tomorrow/); assert.match(lines(said), /[Oo]nce a day is the most/);
   const s2 = g.kernelCopy(s), vic = at('VIC'), now = { ...x, s: s2 }; // the player leads by three in Victoria, and the rival stands there with every action
   s2.sides[0].influence = T.regions.map((_, r) => (r === vic ? 3 : 0)); s2.sides[1].influence = T.regions.map(() => 0); s2.sides[1].region = vic; s2.sides[1].used = 0;
   assert.match(ask(now, 'is victoria safe').said.title, /could end your hold on Victoria on its next turn/, 'one backing ends it');

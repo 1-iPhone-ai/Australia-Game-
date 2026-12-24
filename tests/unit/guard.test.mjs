@@ -13,10 +13,11 @@ const READERS = read('readers');
 const KNOWN = {
   own: {},
   'writer-a': { 13: 'one of three asks, too: he needs $500 to leave the island and has $406 that night', 48: 'the sheet did not say that goods count with their plain price: sold now, they bring $772 more' },
-  'writer-b': { 34: 'all three overlooked that a win there takes a region that pays $2,200 a night, so the action pays for itself' },
+  'writer-b': {},
   'writer-c': {},
   'writer-d': {},
-  'writer-e': { 4: 'the same fact: with the region, one action brings about $2,300 on average for a price of $2,500, so it is a line and no question' }
+  'writer-e': {},
+  'writer-f': { 5: 'three in four say one line is enough, because a loan is always to be had; the check asks whenever the way off the island cannot be paid', 28: 'the readers find the last spare night of a contract not worth a word; the writer and the check do' }
 };
 const all = Object.keys(KNOWN).flatMap(name => read(name).map(c => ({ ...c, set: name })));
 

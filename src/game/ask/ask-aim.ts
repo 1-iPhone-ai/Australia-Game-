@@ -182,6 +182,8 @@ function askOnTour(c: AskTable, aim: AtlasAim, tour: AtlasTour, topic: string, r
     case 'move/earn': case 'compare/ways': return over ? null : askWithout(c, r);
     case 'move/spend': return over || scene.wait !== '' ? null : { title: 'On the way: fares and stakes, and nothing else.', blocks: [...askTourMoney(c, tour).blocks, askText('One more action is worth its price when it brings a stamp a day closer. A stake on a region brings none.')], next: askAimNext(c, 'How much should I stake?') };
     case 'standing/good': case 'plan/amount': return over ? null : askTourMoney(c, tour);
+    case 'plan/stop': return over ? null : { ...askTourMoney(c, tour), title: 'Not at all: money only has to take you round.' };
+    case 'facts/score': return { title: 'It does not matter by how much: whoever wins the final first wins the tour.', blocks: [askText(`${stands} If nobody has won the final by day ${last}, the stamps count, and one stamp more is enough.`)], next: askAimNext(c, 'How does the final work?') };
     case 'site/best': {
       const list = askStampList(c, tour).filter(x => x.site >= 0 && (r.region === null || x.region === r.region)), t = s.rules.tables;
       if (over || list.length === 0 || scene.wait !== '') return null;
@@ -292,7 +294,12 @@ function askForGoals(c: AskTable, aim: AtlasAim, topic: string, r: AskRequest): 
     case 'recover/': { const said = askAimSaid(c, 'why', next); return said && { ...said, title: over ? said.title : open.length === 0 ? 'Nothing is lost: every goal is met.' : `By the goals still open: ${atlasList(open.map(goal => `“${goal.name}”`))}.` }; }
     case 'plan/win': case 'facts/goal': case 'explain/game': {
       const { steps, until } = over || topic !== 'plan/win' ? { steps: [], until: s.day } : atlasStepsOf(scene, 5, 12), said = askAimSaid(c, 'why', next);
-      return said && (over ? said : { ...said, title: `Meet ${one ? `the goal “${needed[0].name}”` : `all ${needed.length} goals on the same evening`}, day ${s.rules.totalDays - 1} at the latest.`, blocks: [...said.blocks, ...(steps.length > 0 ? [askHead(`How I would go on until day ${until}`), { kind: 'log' as const, rows: askByDay(steps) }] : [])] });
+      return said && (over ? said : { ...said, title: `Meet ${one ? `the goal “${needed[0].name}”` : `${needed.length === 2 ? 'both' : `all ${needed.length}`} goals on the same evening`}, day ${s.rules.totalDays - 1} at the latest.`, blocks: [...said.blocks, ...(steps.length > 0 ? [askHead(`How I would go on until day ${until}`), { kind: 'log' as const, rows: askByDay(steps) }] : [])] });
+    }
+    case 'facts/score': return { title: 'It does not matter by how much: a goal is met, or it is not.', blocks: [...(over || !askGoalFacts(c) ? [] : [askGoalFacts(c)!]), askText(`${alone ? '' : `What ${foe} has does not count against you. `}The scenario ends on the evening on which ${one ? 'the goal is' : 'all goals are'} met.`)], next };
+    case 'plan/stop': {
+      const cash = open.filter(goal => /^money/.test(goal.type));
+      return over ? null : { title: cash.length === 0 ? 'Not at all: no goal that is still open asks for cash.' : `Only when ${atlasCash(Math.max(...cash.map(goal => goal.needs)))} is in reach: ${atlasList(cash.map(goal => `“${goal.name}”`))} counts the cash in your hand in the evening.`, blocks: [...(askGoalFacts(c) ? [askGoalFacts(c)!] : []), askText(`Until then money should work: stakes at good odds bring it faster than saving does. ${atlasMoneyDays(scene)}`.trim())], next };
     }
     case 'facts/tie': return { title: 'There is no draw here: the goals are met, or they are not.', blocks: [askText(`${alone ? '' : `What ${foe} has does not count against you. `}${askAimStands(scene)}`)], next };
     case 'because/aim': return { title: `For ${one ? 'the goal' : 'the goals'} of the scenario${open.length === 0 ? '' : `: ${atlasList(open.map(goal => `“${goal.name}”`))}`}.`, blocks: [askText('Money comes first where a goal needs it, and everything that costs money without bringing a goal closer waits.')], next };

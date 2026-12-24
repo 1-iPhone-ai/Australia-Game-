@@ -130,6 +130,8 @@ export interface MindForecast {
   readonly sides: ReadonlyArray<readonly [number, number]>;
   /** The lead (alone: the own value) on the same evenings: low, likely, high. 8 of 10 results land between low and high. */
   readonly ahead: ReadonlyArray<readonly [number, number, number]>;
+  /** What the player alone is likely to have in the end: low, likely, high, again for 8 of 10 results. Missing in a match for regions, where what one side holds the other does not. */
+  readonly own?: readonly [number, number, number];
 }
 
 /** How the other side is expected to go on. In a match for regions the older rivals, and of the new ones the easy one, take every region they can pay for; the others earn first. */
@@ -185,6 +187,9 @@ export class MindHabits implements KernelReader {
   }
 }
 
+/** Somebody who is known to play as the adviser says: what a start is worth in good hands. */
+export function mindFollower(): MindHabits { const habits = new MindHabits(); habits.days = 1e6; habits.quality = 1; return habits; }
+
 const mindRow = (row: readonly number[], name: string): number => row[MIND_PEOPLE.indexOf(name)] ?? row.reduce((sum, x) => sum + x, 0) / row.length;
 
 /** Everything the forecast of one evening is made from. The lab fits the numbers above on lists of these. */
@@ -207,7 +212,7 @@ export interface MindFacts {
   readonly quality: number;
 }
 /** One evening: what each side is likely to have, and how far the lead may stray from that. */
-export interface MindEvening { readonly side: MindPair; readonly wide: number }
+export interface MindEvening { readonly side: MindPair; readonly wide: number; /** The same for what the player has, whatever the other side does. */ readonly mine?: number }
 
 /** The chance to win. Regions and points are whole numbers and can end level: then the side that is ahead on the next thing that counts wins, and now it is ahead by this much of it. */
 export function mindToWin(lead: number, wide: number, whole: boolean, f: Pick<MindFacts, 'spare' | 'evenings'>): number {
@@ -226,7 +231,8 @@ export function mindRace(N: MindRace, f: MindFacts): MindEvening {
   const his = f.duel ? mindRow(N.rival[f.level], f.who[1]) * (1 + N.leaves * (1 - skill)) : 0, first = skill * f.today[0], own = pace * f.later[0], other = his * (f.today[1] + f.later[1]);
   const dice = skill ** 2 * f.dice[0] + pace ** 2 * f.laterDice[0] + his ** 2 * (f.dice[1] + f.laterDice[1]);
   const stray = N.play ** 2 * (own ** 2 + other ** 2) + N.daily ** 2 * ((first + own) ** 2 + other ** 2) / f.evenings + N.doubt ** 2 * f.later[0] ** 2 * N.known / (N.known + f.days);
-  return { side: [f.now[0] + first + own, f.now[1] + other], wide: Math.sqrt(N.dice * dice + stray) };
+  const doubt = N.doubt ** 2 * f.later[0] ** 2 * N.known / (N.known + f.days), mine = N.dice * (skill ** 2 * f.dice[0] + pace ** 2 * f.laterDice[0]) + N.play ** 2 * own ** 2 + N.daily ** 2 * (first + own) ** 2 / f.evenings + doubt;
+  return { side: [f.now[0] + first + own, f.now[1] + other], wide: Math.sqrt(N.dice * dice + stray), mine: Math.sqrt(mine) };
 }
 
 /** Regions: the lead on the last evening, and how far it may stray. */
@@ -316,7 +322,8 @@ export function mindForecast(s: KernelState, level: MindLevel, habits: MindHabit
   const last = days[days.length - 1];
   return {
     chance: chance(days), now, end: last.side, sides: days.map(day => day.side),
-    ahead: days.map(day => [lead(day) - MIND_EIGHT_IN_TEN * day.wide, lead(day), lead(day) + MIND_EIGHT_IN_TEN * day.wide] as const)
+    ahead: days.map(day => [lead(day) - MIND_EIGHT_IN_TEN * day.wide, lead(day), lead(day) + MIND_EIGHT_IN_TEN * day.wide] as const),
+    ...(last.mine === undefined ? {} : { own: [last.side[0] - MIND_EIGHT_IN_TEN * last.mine, last.side[0], last.side[0] + MIND_EIGHT_IN_TEN * last.mine] as const })
   };
 }
 
