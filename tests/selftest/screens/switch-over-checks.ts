@@ -74,7 +74,7 @@ export function v116RealSaves(): Readonly<Record<string, string>> {
 }
 
 /** The map's counts after UX-6: what the walk visits. */
-export const V116_MAP_COUNTS = { settings: 606 /* V11.3: + the Atlas switch; V11.5: + the contested rules */, v101Settings: 599, indexedSections: 93, sections: 94, windowIds: 91, unused: 8, shortcuts: 17, labCards: 48, cards: 102 } as const;
+export const V116_MAP_COUNTS = { settings: 607 /* V11.3: + the Atlas switch; V11.5: + the contested rules; V12.0: + the safety check */, v101Settings: 599, indexedSections: 93, sections: 94, windowIds: 91, unused: 8, shortcuts: 17, labCards: 48, cards: 102 } as const;
 
 /** The ids only the new layout has (Find Anything's box, What's in the game, the side panel): with the classic layout on, none of them is in use, as in V10.1. */
 export const V116_NEW_LAYOUT_IDS: readonly string[] = ['find_anything', 'whats_in_the_game', 'docked_panel'];
@@ -122,7 +122,7 @@ export function runV116SwitchOverSelfTests(): V9SelfTestResult[] {
     const values = new Map<string, unknown>(Object.entries(DEFAULT_GAME_SETTINGS));
     const fingerprint = v113Fingerprint(json(mapKeys.map(k => [k, k === 'matchRecoveryEnabled' ? values.get(k) !== true : values.get(k)]))); // V11.3: the autosave is on by default, the one changed default
     const extra = keys.filter(k => !V110_MAP_SETTING_KEYS.includes(k)).sort();
-    return (fingerprint === V113_V101_FINGERPRINTS.defaults && json(extra) === json(['atlasPlayScreen' /* V11.3 */, 'classicLayoutV101', 'contestedRules' /* V11.5 */, 'dockedPanelEnabled', 'findAnythingEnabled', 'settingsLayersEnabled', 'whatsInTheGameEnabled'])
+    return (fingerprint === V113_V101_FINGERPRINTS.defaults && json(extra) === json(['atlasPlayScreen' /* V11.3 */, 'classicLayoutV101', 'contestedRules' /* V11.5 */, 'dockedPanelEnabled', 'findAnythingEnabled', 'moveCheck' /* V12.0 */, 'settingsLayersEnabled', 'whatsInTheGameEnabled'])
       && keys.length === V116_MAP_COUNTS.settings && DEFAULT_GAME_SETTINGS.classicLayoutV101 === false) || json({ fingerprint, extra });
   });
 
@@ -393,7 +393,7 @@ export function runV116SwitchOverSelfTests(): V9SelfTestResult[] {
   });
 
   // ---- 8. The map walk, in the new layout and in classic --------------------------------------------------------------------------------------------
-  check('v116so_32_walk_new_layout', 'Walk, new layout: every window id (the 8 unused aside), section, setting (606), shortcut (17), LAB card (48) and card (102) is a Find Anything result, and the classic switch\'s result can open now', () => {
+  check('v116so_32_walk_new_layout', 'Walk, new layout: every window id (the 8 unused aside), section, setting (607), shortcut (17), LAB card (48) and card (102) is a Find Anything result, and the classic switch\'s result can open now', () => {
     const merged = v115IndexFor(v114IndexWithFeatures(base), defaults());
     const registry = Object.keys(UI_SURFACE_REGISTRY);
     const sections = [...SETTINGS_HUB_SECTION_INDEX.map(s => s.id), V110_BALANCE_LAB_SECTION.id];

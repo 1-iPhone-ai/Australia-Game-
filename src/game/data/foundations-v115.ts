@@ -69,10 +69,11 @@ const V115_CONTESTED_TEXTS: Readonly<Record<string, Partial<V115CharacterText>>>
   Businessman: { perk: 'Earns 60% more from every win and every sale. Backs regions for free and buys businesses at half price' },
   Scientist: { description: 'Once a day a challenge of difficulty 1 is certain', perk: 'Gains 10% more experience' }
 };
-/** A contested match since V12.0 has numbers of its own for two of them (terms.ts). */
+/** A contested match since V12.0 has numbers of its own for three of them (terms.ts). */
 const V120_CONTESTED_TEXTS: Readonly<Record<string, Partial<V115CharacterText>>> = {
-  Businessman: { perk: 'Earns 75% more from every win and every sale. Backs regions for free and buys businesses at half price' },
-  Explorer: { description: 'The first trip of the day takes no action, and every trip costs a quarter less' }
+  Businessman: { perk: 'Earns 65% more from every win and every sale. Backs regions for free and buys businesses at half price' },
+  Explorer: { description: 'The first trip of the day takes no action, and every trip costs a quarter less', perk: 'Finds a second good on about every other trip' },
+  Scientist: { perk: 'Gains 20% more experience' }
 };
 
 type V115Character = { readonly name: string; readonly talents?: KernelTalents; readonly ability: string; readonly description: string; readonly perk: string; readonly specialAbility: { readonly name: string; readonly description: string; readonly usesLeft: number } };

@@ -10,6 +10,7 @@ import { mindForecast, type MindLevel } from '../../mind/forecast';
 import { MIND_TRIP, mindTripFacts } from '../../mind/heading';
 import { mindPlans } from '../../mind/rival';
 import { atlasCash, atlasList, atlasMany, atlasPlus, atlasValue } from '../play/atlas-quotes';
+import { atlasRemark, atlasSeen } from '../play/atlas-rival';
 import {
   atlasAbout, atlasBetween, atlasChance, atlasDayLines, atlasEnding, atlasGoalWords, atlasGoods, atlasLead, atlasNext, atlasPoints, atlasRegionName,
   atlasRivalLine, atlasSum, atlasTake, atlasTenths, atlasWhy,
@@ -183,7 +184,7 @@ function askSayNight(c: AskTable): AskSaid {
   };
 }
 
-export const askLines = (s: KernelState, moves: readonly KernelPast[], who: string): string[] => atlasDayLines(moves.map(({ out }) => ({ out, after: s })), who);
+export const askLines = (s: KernelState, moves: readonly Pick<KernelPast, 'out'>[], who: string): string[] => atlasDayLines(moves.map(({ out }) => ({ out, after: s })), who);
 
 /** What happened last: the player's own last move, how likely it was, the last night, and the other side's last day. */
 export function askSayLast(c: AskTable, r: AskRequest): AskSaid {
@@ -200,10 +201,27 @@ export function askSayLast(c: AskTable, r: AskRequest): AskSaid {
 
 // ---- The other side --------------------------------------------------------------------------------------------------
 
+/** What it says, what it did since, and how much to make of it. */
+function askSayWords({ s, scene, foe }: AskTable): AskSaid {
+  const { words, voice } = scene, remarks = words?.said ?? [], last = remarks[remarks.length - 1], next = [`What did ${foe} do last?`, `What will ${foe} do next?`, `Is ${foe} a threat?`];
+  if (!last) return { title: voice ? voice.text : `${foe} has not said anything yet.`, blocks: [askText(words ? 'It speaks up when a season begins, and when it notices something about you.' : 'In a match like this it only comments when you switch that on in the settings. Its comments change nothing.')], next };
+  const older = remarks.slice(-4, -1).reverse().map(remark => `Day ${remark.day}: “${atlasRemark(s, remark)}”`);
+  return {
+    title: `“${atlasRemark(s, last)}”`,
+    blocks: [
+      askFacts([askRow('Said on', `day ${last.day}`), words!.claim ? askRow('What it did', atlasSeen(words!.claim, s.day)) : null]),
+      askText(words!.bluffs ? `At this level ${foe} does not always mean it when it says what it is after: compare it with what it does. What it says about your habits, your regions and your word is always true.` : `At this level ${foe} means what it says.`),
+      ...(older.length > 0 ? [askHead('Before that'), { kind: 'log' as const, rows: older }] : [])
+    ],
+    next
+  };
+}
+
 export function askSayRival(c: AskTable, r: AskRequest): AskSaid {
   const { s, scene, alone, foe } = c, t = s.rules.tables, side = s.sides[1], next = [`What will ${foe} do next?`, `How much money does ${foe} have?`, 'Am I winning?'], shared = s.rules.contest?.shared === true;
   if (alone) return { title: 'You play this match alone.', blocks: [askText('Nobody plays against you: the match counts what you have on the last evening.')], next: ['How do I win?', 'What should I do now?', 'What is the plan for the next five days?'] };
   if (r.about === 'who') return askSayOpponent(c);
+  if (r.about === 'said') return askSayWords(c);
   if (r.about === 'bag') return askSayItsBag(c);
   if (r.about === 'hurt') return askSayHarm(c);
   if (r.about === 'why') return askSayReasons(c, r);

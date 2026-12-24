@@ -17,7 +17,7 @@ const plain = (question, rival) => question.replace('{rival}', rival).replace(/\
 test('the examples in the game are the ones their sources give', () => {
   const body = text => text.slice(text.indexOf('// </imports>'));
   assert.ok(body(readFileSync(new URL('../../src/game/ask/ask-cards.ts', import.meta.url), 'utf8')) === body(build(g)), 'out of date: run node tools/ask/build.mjs, then npm run imports');
-  assert.equal(topics.length, 183); assert.equal(new Set(topics.map(([topic]) => topic)).size, 183);
+  assert.equal(topics.length, 188); assert.equal(new Set(topics.map(([topic]) => topic)).size, 188);
 });
 
 test('every standing question is read as its own topic, whoever the rival is', () => {

@@ -19,7 +19,7 @@ export const asked = read('asked.json');
 /** A question with the names it speaks of filled in, or without them. */
 const filled = question => [question.replace(/\{\w+\|([^}]*)\}/g, '$1').replace('{rival}', 'my rival'), question.replace(/\{(\w+)\|[^}]*\}/g, (_, what) => ({ region: 'Victoria', place: 'Victoria', site: 'Uluru', good: 'opals', money: '$300', percent: '55%' })[what]).replace('{rival}', 'the computer')];
 /** Our own sentences: the standing questions, short ways to ask, and talk about anything else. */
-export const own = [...topics.flatMap(([topic, question]) => [...new Set(filled(question))].map(text => [topic, text])), ...['own.json', 'short.json'].flatMap(name => Object.entries(read(name)).flatMap(([topic, list]) => list.map(text => [topic, text]))), ...read('else.json').map(text => ['chat/else', text])];
+export const own = [...topics.flatMap(([topic, question]) => [...new Set(filled(question))].map(text => [topic, text])), ...['own.json', 'short.json', 'handover.json'].flatMap(name => Object.entries(read(name)).flatMap(([topic, list]) => list.map(text => [topic, text]))), ...read('else.json').map(text => ['chat/else', text])];
 
 /** Topics in which a character's name is the rival's: "Has the Tourist left Sydney yet?" */
 const its = /^(rival\/|region\/stop|plan\/win)/;

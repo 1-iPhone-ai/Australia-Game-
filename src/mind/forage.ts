@@ -13,6 +13,7 @@ import { mindAsset } from './assets';
 import { MIND_REACH, mindDecide, type MindReach, mindStillThere, mindSurveyMap } from './contend';
 import { MIND_TUNE } from './tour';
 import { type MindRoad, mindRoadTo } from './memory';
+import { mindPlans } from './rival';
 // </imports>
 // A fast, sensible player: it always takes the move that brings the most per action, counting what waits elsewhere.
 // Forecasts use it for both sides, because a forecast has to play thousands of moves; the planner (plan.ts) looks further.
@@ -68,10 +69,12 @@ export function mindRepay(s: KernelState, seat: KernelSeat): KernelMove | null {
 /**
  * A loan, for a side with nothing to sell and too little cash to play with. On the same matches with and without it (tools/lab/broke.mjs)
  * it wins 1.8 ±0.4 of 100 matches more below $100; from $140 up it brings nothing. On the last day it has to pay at once.
+ * On a contested map (since V12.0) it is no way to play on: without it the adviser won as often (-0.7 ±1.3 of 100 matches), and all twelve
+ * bankruptcies in 432 matches had begun with one. There it is only the last way to stay in the match (mindStaysIn, plan.ts).
  */
 export function mindBorrow(s: KernelState, seat: KernelSeat): KernelMove | null {
   const side = s.sides[seat];
-  if (side.cash >= MIND_TUNE.broke || side.loans.length > 0 || kernelActionsLeft(s, seat) < 1) return null;
+  if (s.rules.noLoans || (s.rules.contest && mindPlans(s)) || side.cash >= MIND_TUNE.broke || side.loans.length > 0 || kernelActionsLeft(s, seat) < 1) return null;
   if (s.day < s.rules.totalDays - 1) return { t: 'borrow' };
   const stake = LOAN_AMOUNT / 2, pays = s.rules.tables.sitesIn[side.region].some(site => { const p = kernelChance(s, seat, site); return side.closed[site] < 0.5 && p * kernelMeanPrize(s, seat, site, stake, p) - (1 - p) * stake > LOAN_AMOUNT * LOAN_INTEREST_RATE; });
   return pays ? { t: 'borrow' } : null;

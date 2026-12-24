@@ -189,7 +189,7 @@
  {"q":"how do i get back into this","cards":["recover"],"by":"1"},
  {"q":"Which of these three strategies is best?","cards":["compare/plans"],"by":"1"},
  {"q":"which plan is best","cards":["compare/plans"],"by":"1"},
- {"q":"Can you manage my economy while I focus elsewhere?","cards":["handover/on"],"by":"1"},
+ {"q":"Can you manage my economy while I focus elsewhere?","cards":["handover/money"],"by":"1"},
  {"q":"take over for me","cards":["handover/on"],"by":"1"},
  {"q":"ok so what do i even do first","cards":["move","explain/game"],"by":"a"},
  {"q":"wait how do u win this","cards":["facts/goal","plan/win"],"by":"a"},

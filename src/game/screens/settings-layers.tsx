@@ -241,7 +241,7 @@ export const V113_HOME_KEYS: Readonly<Record<string, readonly string[]>> = {
   "interface.settingsLayers": ['settingsLayersEnabled'],
   "interface.whatsInTheGame": ['whatsInTheGameEnabled'], // V11.0 (SECTION 20BP)
   "interface.dockedPanel": ['dockedPanelEnabled'], // V11.0 (SECTION 20BR)
-  "interface.atlas": ['atlasPlayScreen'],
+  "interface.atlas": ['atlasPlayScreen', 'moveCheck'],
   "gameplay.contested": ['contestedRules'],
   "interface.startScreen": ['startScreenConflictProtection', 'showFloatingControlsOnStartScreen', 'startScreenFloatingLayout', 'restoreEligibleFloatingControlsAfterMatchStarts', 'hideGameplaySidePanelsOnStartScreen'],
   "interface.uiRescue": ['uiRescueSettings', 'rescueSettings'],

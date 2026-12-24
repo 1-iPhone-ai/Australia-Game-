@@ -4,7 +4,7 @@ import { liveBundle } from './bundle.mjs';
 import { virtualClock } from './clock.mjs';
 import { installDom } from './dom.mjs';
 
-const TIMER_SCALE = 0.03; // real clock: the rival's pauses, 33 times shorter. Both clocks take a test's waits in these short milliseconds
+export const TIMER_SCALE = 0.03; // real clock: the rival's pauses, 33 times shorter. Both clocks take a test's waits in these short milliseconds
 
 /** `atlas: false` (the default here) = the start and play pages of earlier versions, which most of these tests press; true = the game as a new player finds it. The game runs on a clock that waits for it (see clock.mjs), so a busy computer changes nothing; `cost` is the game time one step of work takes. `clock: 'real'` (or LIVE_CLOCK=real) uses the computer's own clock. */
 export async function boot({ file, env = 'production', timerScale = TIMER_SCALE, width = 1440, height = 900, storage = {}, quiet = true, clock = process.env.LIVE_CLOCK || 'virtual', cost = Number(process.env.LIVE_COST) || 0, atlas = false } = {}) {

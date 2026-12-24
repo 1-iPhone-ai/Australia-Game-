@@ -51,7 +51,7 @@ export const ASK_PILOT = 'Co-Pilot is playing for you', ASK_TAKE_OVER: AtlasMove
 export function askSayMove(c: AskTable, r: AskRequest): AskSaid {
   const { s, scene, best, bet, foe, alone } = c, here = s.sides[0].region, home = atlasRegionName(s, here);
   if (scene.wait !== '') return askWaiting(c);
-  const options = atlasOptions(s, bet, best, '', scene.rival), button = best ? [askButton(c, best)] : [];
+  const options = atlasOptions(s, bet, best, '', scene.rival, scene.known), button = best ? [askButton(c, best)] : [];
   if (r.about === 'left') return askSayLeft(c);
   if (r.about === 'safe') {
     const small = Math.min(bet, atlasStakes(s, null).options[0]), sites = atlasOpen(s, here).map(site => atlasOffer(s, site, small)).sort((a, b) => b.chance - a.chance).slice(0, 2);
@@ -91,7 +91,7 @@ function askSayLeft(c: AskTable): AskSaid {
 
 export function askSayOthers(c: AskTable, r: AskRequest): AskSaid {
   if (r.about === 'best' && r.of?.kind === 'compare') return askSayCompare(c, r.of);
-  const answers = c.scene.wait === '' ? askOtherAnswers(c) : [], rows = answers.length > 0 ? answers : c.scene.wait === '' ? atlasOptions(c.s, c.bet, c.best, '', c.scene.rival).slice(0, 3) : [];
+  const answers = c.scene.wait === '' ? askOtherAnswers(c) : [], rows = answers.length > 0 ? answers : c.scene.wait === '' ? atlasOptions(c.s, c.bet, c.best, '', c.scene.rival, c.scene.known).slice(0, 3) : [];
   if (c.scene.wait === '' && c.best?.t === 'work' && / (work\w*|jobs?|wages?) /.test(` ${r.words} `)) return { title: 'I only say "work" when nothing else pays.', blocks: [askText(atlasReason(c.scene, c.best)), ...(rows.length > 0 ? [askHead('What comes closest'), askFacts(rows)] : [])], offers: askOffers(rows), next: ['Is anything still worth doing today?', 'Where should I go?', 'What is the plan for the next five days?'] };
   if (r.about === 'best' || rows.length === 0) return askSayMove(c, { ...r, about: '' });
   return { title: answers.length > 0 ? `Instead of “${askButton(c, c.best!).title}”, you could give one of these answers.` : `Instead of ${c.best ? askButton(c, c.best).title : 'ending the day'}, you could do this.`, blocks: [askFacts(rows)], offers: askOffers(rows), next: ['Which plan is best?', 'What is the safest option?', 'What happens if I do nothing?'] };
@@ -197,7 +197,7 @@ export function askSayBecause(c: AskTable, r: AskRequest): AskSaid {
   if (['standing', 'why', 'money', 'plan', 'recover', 'compare'].includes(of)) return askSayWhy(c, { ...r, about: '' });
   if (!best) return { title: atlasTitle(s, best), blocks: [askText(atlasReason(scene, best))], next: ['What is the plan for the next five days?', 'Am I winning?', 'How do you work this out?'] };
   if (best.t === 'decide') return askSayWhyAnswer(c, best.option);
-  const other = atlasOptions(s, c.bet, best, '', scene.rival)[0], waits = askCanWait(c);
+  const other = atlasOptions(s, c.bet, best, '', scene.rival, scene.known)[0], waits = askCanWait(c);
   return { title: best.t === 'sell' ? `Because selling uses no action and brings ${atlasCash(atlasBagWorth(s))} here.` : best.t === 'repay' ? 'Because the loan costs you money every night.' : best.t === 'borrow' ? 'Because you have too little left to stake.' : waits !== '' ? `Because ${askButton(c, best).title} is open here, and ${waits} can wait.` : `Because ${askButton(c, best).title} is worth most now.`, blocks: [askText(best.t === 'sell' ? 'The money can be staked today. Goods in the bag bring nothing.' : atlasReason(scene, best)), ...(other ? [askText('The runner-up:'), askFacts([other])] : []), askText('I compare what every move brings on average for each action it takes, trips and the days that are left included.')], offers: [askButton(c, best), ...(other ? askOffers([other]) : [])], next: ['How sure are you?', 'What else could I do?', 'Am I winning?'] };
 }
 
@@ -206,7 +206,7 @@ function askSaySure(c: AskTable): AskSaid {
   const { s, scene, best, bet, foe, alone } = c, next = ['What else could I do?', 'What is the safest option?', 'How do you work this out?'];
   if (best?.t === 'decide') return { ...askSayWhyAnswer(c, best.option), title: `The answer does exactly what it says${alone ? '' : `; what ${foe} will answer, nobody knows`}.` };
   if (!best) return { title: 'As sure as I can be: nothing that is left pays today.', blocks: [askText('Every open site, every trip and every sale was looked at. None brings more than it costs.')], next };
-  const other = atlasOptions(s, bet, best, '', scene.rival)[0], button = askButton(c, best), second = other ? [askHead('The runner-up'), askFacts([other])] : [], offers = [button, ...(other ? askOffers([other]) : [])];
+  const other = atlasOptions(s, bet, best, '', scene.rival, scene.known)[0], button = askButton(c, best), second = other ? [askHead('The runner-up'), askFacts([other])] : [], offers = [button, ...(other ? askOffers([other]) : [])];
   if (best.t === 'challenge') {
     const [chance, prize] = atlasOdds(s, best), won = mindIf(s, best, true), lost = mindIf(s, best, false), waits = askCanWait(c);
     if (chance >= 1) return { title: `Certain: ${s.sides[0].who.ability} makes it a sure win.`, blocks: [askText(`It pays ${atlasCash(prize)}, and nothing is at risk.`), askDo([button])], offers, next };
@@ -617,9 +617,10 @@ export function askSayLoan(c: AskTable, r: AskRequest): AskSaid {
 
 // ---- Somebody else at the wheel --------------------------------------------------------------------------------------
 
-export function askSayHandover(c: AskTable, r: AskRequest): AskSaid {
+/** On the older play page, where the Co-Pilot has a window of its own with its own words. */
+export function askSayHandoverOld(c: AskTable, r: AskRequest): AskSaid {
   const playing = c.scene.wait === ASK_PILOT;
-  if (r.about === 'status' && !playing) return { ...askSayHandover(c, { ...r, about: 'on' }), title: 'Nothing: you are playing yourself.' };
+  if (r.about === 'status' && !playing) return { ...askSayHandoverOld(c, { ...r, about: 'on' }), title: 'Nothing: you are playing yourself.' };
   if (r.about === 'off') return playing ? { title: 'Take back control?', blocks: [askText('The Co-Pilot stops at once, and the rest of the day is yours.'), askDo([ASK_TAKE_OVER])], offers: [ASK_TAKE_OVER], next: ['Am I winning?', 'What should I do now?'] } : { title: 'You are playing yourself.', blocks: [askText('Nobody plays for you at the moment.')], next: ['Play for me', 'What should I do now?', 'Am I winning?'] };
   if (playing) { // what it has done today, and the way back
     const day = c.scene.past.moves[c.scene.past.moves.length - 1]?.day, own = c.scene.past.moves.filter(m => m.out.seat === 0 && m.day === day);

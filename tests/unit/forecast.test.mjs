@@ -3,20 +3,21 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generator, lab, mean, PEOPLE } from '../../tools/lab/match.mjs';
+import { V115 } from './scenes.mjs';
 
 const { g, rules, player, play } = await lab();
 const LEVELS = ['easy', 'medium', 'hard', 'expert'], PLAYERS = ['adviser', 'fast', 'step', 'casual'], GOALS = ['money', 'netWorth', 'challenges'];
 
 /** The kinds of matches, and who plays the other side: classic = started before V11.5, balanced and contested = with V11.5, apart and meeting = since V12.0 (Classic rules and the contested map). */
-const KINDS = { classic: [{ set: 'classic' }, 'old'], balanced: [{ set: 'balanced', version: g.V115_RULES_VERSION }, 'old'], contested: [{ set: 'australia', version: g.CONTESTED_RULES_VERSION }, 'rival115'], apart: [{ set: 'balanced' }, 'rival'], meeting: [{ set: 'australia' }, 'rival'] };
+const KINDS = { classic: [{ set: 'classic' }, 'old'], balanced: [{ set: 'balanced', version: g.V115_RULES_VERSION }, 'old'], contested: [{ set: 'australia', version: g.CONTESTED_RULES_VERSION, contest: V115.contest }, 'rival115', V115.talents], apart: [{ set: 'balanced' }, 'rival'], meeting: [{ set: 'australia' }, 'rival'] };
 
 /** One match, with the forecast the game would show: on every morning, and before and after every move of the player if wanted. */
 function watched({ seed, goal, level, name, kind = 'classic', moves = false }, look) {
   const rnd = generator(seed), pick = () => PEOPLE[Math.floor(rnd() * 4)], who = [pick(), pick()], habits = new g.MindHabits(), mine = player(name === 'adviser' ? `adviser:${level}` : name, { seed, habits }), say = s => g.mindForecast(s, level, habits);
-  const [table, other] = KINDS[kind]; let begun = false;
+  const [table, other, talents] = KINDS[kind]; let begun = false;
   const dawn = s => { if (!s.over) look({ when: 'morning', s, said: say(s), habits, level }); };
   let before = null;
-  const end = play({ seed, who, rules: rules({ ...table, goal, mercy: table.set !== 'australia' }), players: [s => { if (!begun) { begun = true; habits.start(s); dawn(s); } return mine(s, 0); }, player(`${other}:${level}`, { seed })], watch: {
+  const end = play({ seed, who, rules: rules({ ...table, goal, mercy: table.set !== 'australia' }), ...(talents ? { talents } : {}), players: [s => { if (!begun) { begun = true; habits.start(s); dawn(s); } return mine(s, 0); }, player(`${other}:${level}`, { seed })], watch: {
     before: (s, seat) => { if (moves && seat === 0) before = say(s); return null; },
     move: (s, seat, move, out) => { if (moves && seat === 0 && out.ok) look({ when: 'move', s, move, out, before, said: say(s) }); if (out.ok) habits.read({ entry: ['m'], state: s, outcome: out }); },
     end: (s, seat) => habits.read({ entry: ['e', seat], state: s }),

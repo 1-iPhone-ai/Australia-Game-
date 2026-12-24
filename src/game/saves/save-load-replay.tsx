@@ -58,6 +58,7 @@ import { type ReducedMotionPreference, type VisualMode } from '../screens/map-mo
 import { type CampaignState } from './campaign';
 import { type RivalTurnPace } from '../data/foundations-v99';
 import { v101BranchAsMatch, withReplayGlobals } from '../core/engine-integrity';
+import { type GuardCare } from '../play/atlas-guard';
 // </imports>
 // ============================================================================
 // SECTION 6: SAVE, LOAD, MIGRATION, AND REPLAY FOUNDATIONS
@@ -4720,6 +4721,8 @@ export type GameSettingsState = {
   classicLayoutV101?: boolean;
   /** V11.3: true = a match is played on the Atlas, the map with one panel beside it; matches it cannot show yet keep the old play page. Profile-scoped. */
   atlasPlayScreen?: boolean;
+  /** V12.0: when the map asks before a move. Profile-scoped. */
+  moveCheck?: GuardCare;
   /** V11.5: true = a match against the AI started now is played by the contested rules (a trial); false or absent = Classic. Match-scoped. */
   contestedRules?: boolean;
   /** V10.1 Daily Challenge with fixed rules (SECTION 20BJ): true = the Daily Seed match runs on pinned rules. Off (default) = the Daily Seed is as in V9.9. Match-scoped. */

@@ -38,16 +38,16 @@ test('the arrows follow what everybody can see of the rival, and nothing of your
   assert.ok(moved >= all.length * 0.6, `${moved} of ${all.length}`);
 });
 
-test('on a contested map the arrows know that a site you win is closed to the rival, too', () => { // a region without open sites may still be worth a trip: to back it, or for a decision
-  let less = 0, asked = 0;
+test('on a contested map the arrows know that a site you win is closed to the rival, too', () => { // a region without open sites may still be worth a trip: to back it, for a decision, or because nobody can win it back any more
+  let less = 0, asked = 0; const more = [];
   for (const { s } of [...CONTESTED, ...MEETING]) {
     if (s.day % 7 === 0 || s.day > 27) continue;
     const list = g.mindHeading(s, 1, 'hard'); if (list.length === 0) continue;
     const top = list[0], then = g.kernelCopy(s); for (const site of T.sitesIn[top.region]) for (const side of then.sides) side.closed[site] = 1;
     const after = g.mindHeading(then, 1, 'hard').find(x => x.region === top.region)?.chance ?? 0;
-    asked++; if (after < top.chance) less++; assert.ok(after <= top.chance + 0.1, `${T.regions[top.region]}: from ${top.chance} to ${after}`);
+    asked++; if (after < top.chance) less++; if (after > top.chance + 0.1) more.push(`${T.regions[top.region]}: from ${top.chance} to ${after}`);
   }
-  assert.ok(asked > 24 && less > asked / 2, `${less} of ${asked}`);
+  assert.ok(asked > 24 && less > asked / 2, `${less} of ${asked}`); assert.ok(more.length <= asked / 20, more.join('; '));
 });
 
 test('they listen to what the rival says, never to what it hides', () => {

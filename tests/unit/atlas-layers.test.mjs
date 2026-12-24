@@ -44,7 +44,7 @@ test('the way of the plan leads where the plan travels, and the dotted line show
       trips.slice(0, plan.route.length - 1).forEach((name, i) => assert.equal(name, g.ATLAS_REGION_NAMES[plan.route[i + 1]]));
     }
     const last = scene.past.moves.filter(m => m.out.seat === 1 && m.out.move.t === 'travel').at(-1);
-    if (scene.rival === '' || !last || s.over) assert.equal(map.trail, undefined); else {
+    if (scene.rival === '' || !last || s.over || last.out.move.to !== s.sides[1].region) assert.equal(map.trail, undefined); else { // a decision may have carried it somewhere else since
       trails++; assert.equal(map.trail.to, T.regions[s.sides[1].region]); assert.notEqual(map.trail.from, map.trail.to);
       assert.match(map.regions.find(r => r.id === map.trail.to).spoken, new RegExp(`it came from ${g.ATLAS_REGION_NAMES[map.trail.from].replace(/[()]/g, '\\$&')}`));
     }

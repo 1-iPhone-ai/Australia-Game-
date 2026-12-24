@@ -46,7 +46,7 @@ test('layers, route, market and keys in a match against a rival', async () => {
 
   // The keys: workshop, selling, level, buying.
   await click(t, root().querySelector('[data-place="TAS"]')); await key('w'); assert.equal(ui().tab, 'region'); assert.equal(ui().region, T.regions[now().sides[0].region]); assert.ok(root().querySelector('.atlas-more').open); assert.ok(root().querySelector('[data-group="workshop"]').contains(document.activeElement), 'the focus is in the workshop');
-  await key('p'); assert.equal(ui().tab, 'adviser'); assert.match(body(), /You are level \d+\./); await key('r'); assert.equal(ui().tab, 'region'); await key('m'); assert.ok(document.querySelector('[data-testid="atlas-market"]')); await click(t, win().querySelector('header button'), 10); assert.equal(win(), null);
+  await key('p'); assert.equal(ui().tab, 'adviser'); assert.match(body(), /You are level \d+\./); await key('r'); assert.equal(ui().tab, 'region'); for (const close of ['footer [data-move="close"]', 'header button']) { await key('m'); assert.ok(document.querySelector('[data-testid="atlas-market"]')); await click(t, win().querySelector(close), 10); assert.equal(win(), null, `closed by ${close}`); }
   await day(); replayAgrees(t, cash); assert.deepEqual(t.errors, []);
 });
 

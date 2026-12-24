@@ -23,6 +23,7 @@ import { type ScenarioRecordEntry } from '../rival/match-flow';
 import { V101_SETTINGS_HUB_SECTION_TITLE } from '../data/foundations-v101';
 import { v101BlurTarget, v101EscapeFieldRule } from '../screens/play-screen-v101';
 import { v101DownloadBlob, v101NoteBoundaryCatch } from '../core/engine-integrity';
+import { isGuardCare } from '../play/atlas-guard';
 // </imports>
 // ============================================================================
 // SECTION 20AT: V9.9 SESSION SAFETY — PROFILE SETTINGS, MENU, LOAD HYGIENE, ERROR RECOVERY
@@ -101,6 +102,7 @@ export function v99SettingChoiceAccepts(key: string, value: unknown): boolean | 
     case 'visualMode': return isVisualMode(value);
     case 'reducedMotion': return isReducedMotionPreference(value);
     case 'rivalTurnPace': return isRivalTurnPace(value);
+    case 'moveCheck': return isGuardCare(value);
     default: return null;
   }
 }

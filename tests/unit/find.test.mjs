@@ -45,7 +45,7 @@ test('the usual words find the usual places first', () => {
   const site = name => { const t = worlds.classic.s.rules.tables; return `go:${t.regions[t.sites[t.siteOf[name]].region]}:${t.siteOf[name]}`; };
   for (const [words, key] of [
     ['uluru', site('Visit Uluru')], ['nt', 'go:NT'], ['tasmania', 'go:TAS'], ['canberra', 'go:ACT'], ['opals', 'ask:Where can I sell Opals best?'], ['plan', 'tab:plan'], ['adviser', 'tab:adviser'], ['advisor', 'tab:adviser'],
-    ['strategy planner', 'tab:plan'], ['command center', 'tab:adviser'], ['co-pilot', 'menu:copilot'], ['autopilot', 'menu:copilot'], ['text size', 'set:accessibilitySettings.textScaleMultiplier'], ['guardian', 'set:guardianAiSettings.enabled'],
+    ['strategy planner', 'tab:plan'], ['command center', 'tab:adviser'], ['co-pilot', 'menu:copilot'], ['autopilot', 'menu:copilot'], ['text size', 'set:accessibilitySettings.textScaleMultiplier'], ['guardian', 'set:moveCheck'], ['play for me', 'ask:Play for me'], ['habits', 'ask:What do you know about me?'],
     ['sabotage', 'set:sabotageEnabled'], ['save', 'menu:save'], ['load', 'menu:save'], ['keys', 'menu:help'], ['keyboard shortcuts', 'menu:help'], ['end turn', 'end-day'], ['best odds', 'layer:odds'], ['fares', 'layer:fares'], ['notifications', 'menu:history'], ['notification history', 'menu:history'],
     ['restart', 'menu:leave'], ['sound', 'set:soundEnabled'], ['buy goods', 'menu:market'], ['how do I win', 'ask:how do I win'], ['why am I losing?', 'ask:why am I losing?']
   ]) assert.equal(first('classic', words), key, words);

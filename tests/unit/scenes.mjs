@@ -1,12 +1,16 @@
 // Positions of real matches, as the Atlas sees them: played on the rulebook by the fast player on both sides, or by it against the rival's own brain in a match of V12.0.
+import { readFileSync } from 'node:fs';
 import { CHARACTERS, generator } from './sides.mjs';
 
-/** The rules and characters of a new match: `classic` = V11.3 and V11.4, `balanced` and `contested` = V11.5 and its trial rules, `apart` and `meeting` = the same two since V12.0, against the rival that plans. */
+/** What V11.5 gave a contested match of its own: such a match keeps these numbers. */
+export const V115 = JSON.parse(readFileSync(new URL('../golden/contested-v115.json', import.meta.url), 'utf8'));
+
+/** The rules and characters of a new match: `classic` = V11.3 and V11.4, `balanced` and `contested` = V11.5 and its trial rules with that version's numbers, `apart` and `meeting` = the same two since V12.0, against the rival that plans. */
 export function newRules(g, kind, { goal = 'money', alone = false, assets = false } = {}) {
   const contested = kind === 'contested' || kind === 'meeting', version = { classic: g.V113_RULES_VERSION, balanced: g.V115_RULES_VERSION, contested: g.CONTESTED_RULES_VERSION, apart: g.V120_RULES_VERSION, meeting: g.V120_CONTESTED_RULES_VERSION }[kind];
   return {
-    rules: g.kernelRules({ version, goal, duel: !alone, ...(kind === 'classic' ? {} : { forecast: g.KERNEL_DAYS_AHEAD }), ...(contested ? { contest: g.CONTEST_AUSTRALIA, mercy: false } : {}), ...(assets ? { assets: [1, 1] } : {}) }),
-    talents: kind === 'classic' ? undefined : Object.fromEntries(CHARACTERS.map(name => [name, g.kernelNewTalents(name, contested)]))
+    rules: g.kernelRules({ version, goal, duel: !alone, ...(kind === 'classic' ? {} : { forecast: g.KERNEL_DAYS_AHEAD }), ...(contested ? { contest: kind === 'contested' ? V115.contest : g.CONTEST_AUSTRALIA, mercy: false } : {}), ...(assets ? { assets: [1, 1] } : {}) }),
+    talents: kind === 'classic' ? undefined : kind === 'contested' ? V115.talents : Object.fromEntries(CHARACTERS.map(name => [name, g.kernelNewTalents(name, contested)]))
   };
 }
 

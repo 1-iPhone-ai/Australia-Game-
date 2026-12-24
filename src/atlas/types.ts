@@ -134,6 +134,8 @@ export interface AtlasAnswer { readonly title: string; readonly blocks: readonly
 export interface AtlasAdviser {
   readonly title: string;
   readonly reason: string;
+  /** Somebody else is playing: what was done so far, and the way back. */
+  readonly log?: readonly AtlasBlock[];
   readonly move?: AtlasMove;
   /** Other ways to go on, after the match: the full results, the main menu. */
   readonly others?: readonly AtlasMove[];
@@ -163,7 +165,7 @@ export interface AtlasChart {
   readonly zero?: string;
 }
 /** `about` is one text on the steps, drawn right under them; the blocks follow the chart, and `fold` is folded away behind its title at the end. */
-export interface AtlasPlan { /** Where its trips lead, beginning where the player stands. */ readonly route?: readonly AtlasRegionId[]; /** What the match is about, above the steps, when the score does not say it. */ readonly goals?: { readonly title: string; readonly blocks: readonly AtlasBlock[] }; readonly title: string; readonly steps: readonly AtlasStep[]; readonly empty: string; readonly about?: string; readonly blocks: readonly AtlasBlock[]; readonly chartTitle: string; readonly chart: AtlasChart | null; readonly fold?: { readonly title: string; readonly blocks: readonly AtlasBlock[] } }
+export interface AtlasPlan { /** Why today does not begin as the plan said yesterday. */ readonly news?: string; /** Approves today's steps, all in one. */ readonly act?: { readonly text: string; readonly move: AtlasMove }; /** Where its trips lead, beginning where the player stands. */ readonly route?: readonly AtlasRegionId[]; /** What the match is about, above the steps, when the score does not say it. */ readonly goals?: { readonly title: string; readonly blocks: readonly AtlasBlock[] }; readonly title: string; readonly steps: readonly AtlasStep[]; readonly empty: string; readonly about?: string; readonly blocks: readonly AtlasBlock[]; readonly chartTitle: string; readonly chart: AtlasChart | null; readonly fold?: { readonly title: string; readonly blocks: readonly AtlasBlock[] } }
 
 export interface AtlasDock {
   /** Actions left and actions a day. A total of 0 = the match has no limit, and no dots are drawn. */
@@ -177,7 +179,8 @@ export interface AtlasDock {
   readonly end: AtlasMove;
 }
 
-export interface AtlasBriefing { readonly title: string; readonly lines: readonly string[]; readonly close: string }
+/** `hint` = the one thing worth doing something about today, with the way there. */
+export interface AtlasBriefing { readonly title: string; readonly lines: readonly string[]; readonly close: string; readonly hint?: { readonly text: string; readonly move: AtlasMove } }
 /** The result of a site, as something to watch: a bar split at the odds and a marker that stops where the dice fell. */
 export interface AtlasReveal { readonly key: string; readonly title: string; readonly chance: number; readonly roll: number; readonly won: boolean; readonly text: string }
 

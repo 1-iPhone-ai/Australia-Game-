@@ -3019,7 +3019,7 @@ export interface PersonalRecord {
 export interface ConfirmationDialog {
   isOpen: boolean;
   // V9.9 (SECTION 20AU): 'actionOverride' / 'actionLimitNotice' (were 'endDay'), 'emergencyLoan' and 'endTurnLiquidation' never offer "Don't ask me again".
-  type: 'actionOverride' | 'actionLimitNotice' | 'emergencyLoan' | 'endTurnLiquidation' | 'travel' | 'sell' | 'challenge' | 'endDay' | 'settingsPreset' | 'sellAllInventory' | 'teamAiOverrideRequest' | 'aiActionApprovalRequest' | 'clearAiMemory' | 'persistentAbandon' | 'resetPersistentProfile' | 'resetAllPersistentProfiles' | 'enablePersistentMemory' | 'disablePersistentMemory' | 'deletePersistentMemory' | 'importPersistentMemory' | 'experienceModeChange' | 'campaignNew' | null;
+  type: 'actionOverride' | 'actionLimitNotice' | 'emergencyLoan' | 'endTurnLiquidation' | 'travel' | 'sell' | 'challenge' | 'endDay' | 'settingsPreset' | 'sellAllInventory' | 'teamAiOverrideRequest' | 'aiActionApprovalRequest' | 'clearAiMemory' | 'persistentAbandon' | 'resetPersistentProfile' | 'resetAllPersistentProfiles' | 'enablePersistentMemory' | 'disablePersistentMemory' | 'deletePersistentMemory' | 'importPersistentMemory' | 'experienceModeChange' | 'campaignNew' | 'guard' | null;
   title: string;
   message: string;
   confirmText: string;

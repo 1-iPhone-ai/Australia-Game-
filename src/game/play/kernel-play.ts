@@ -35,6 +35,7 @@ import { kernelRivalDecision } from './rival-turn';
 import { atlasRivalSays } from './atlas-rival';
 import { atlasAdvice } from './atlas-contest';
 import { type AtlasAim, atlasAimOf } from './atlas-aim';
+import { type Known, knownClean, type KnownMatch, KnownReader } from './atlas-known';
 // </imports>
 // ============================================================================
 // V11.3 THE PLAY SCREEN AND THE SHARED RULEBOOK
@@ -226,7 +227,9 @@ export class KernelPlay {
   private readonly habits = new MindHabits();
   /** What the rival has noted down. Its own brain reads all of it; the screens get only what it said (`words`). */
   private readonly notes = new MindNotes(() => this.level);
-  private readonly chronicle = new KernelChronicle(this.habits, this.notes);
+  /** What the player does with their own hand (atlas-known.ts). */
+  private readonly own = new KnownReader();
+  private readonly chronicle = new KernelChronicle(this.habits, this.notes, this.own);
   private told: { readonly live: KernelSource; readonly outlook: MindForecast } | null = null;
   private aimed: { readonly live: KernelSource; readonly aim: AtlasAim | null } | null = null;
   private readonly watchers = new Set<(news: KernelNews) => void>();
@@ -262,6 +265,16 @@ export class KernelPlay {
     this.aimed = { live, aim };
     return aim;
   }
+
+  /** The match itself, this very moment: for what is kept with it beside the rulebook's numbers. */
+  get live(): unknown { return this.hands().live().gameState; }
+  /** Keeps something with the match that is no part of the rulebook. */
+  keep(match: Readonly<Record<string, unknown>>): void { this.hands().write({ player: {}, ai: {}, cash: [0, 0], match }); }
+
+  /** The player's habits that this match goes by: those the device knew when it began. */
+  get known(): Known | null { return knownClean(kernelRecord(this.live).knows); }
+  /** What this match itself says about them. */
+  shown(): KnownMatch { this.past(); return this.own.match; }
 
   /** The journal of the match on the table, or null before the first move. */
   journal(): KernelJournal | null { return kernelJournalOf(this.hands().live().gameState); }

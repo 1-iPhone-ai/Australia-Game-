@@ -23,6 +23,7 @@ import {
 import { type ExperienceMode } from '../advice/experience-modes';
 import { type ReducedMotionPreference, type VisualMode } from '../screens/map-motion-sound';
 import { type RivalTurnPace } from './foundations-v99';
+import { type GuardCare } from '../play/atlas-guard';
 // </imports>
 // ============================================================================
 // SECTION 4: DEFAULT SETTINGS AND CONFIGURATION
@@ -963,6 +964,8 @@ export const DEFAULT_GAME_SETTINGS: GameSettingsState = {
   classicLayoutV101: false,
   /** V11.3: the Atlas, the play screen with the map in the middle (profile). V12.0: on by default; off brings back the start and play pages of earlier versions, until V12.1. */
   atlasPlayScreen: true,
+  /** V12.0: the safety check of the map — when it asks before a move: never, in real danger, or before every cost that is easy to miss (profile). */
+  moveCheck: 'quiet' as GuardCare,
   /** V11.5: true = a new match against the AI is played by the contested rules, a trial (match rule). Off = Classic. */
   contestedRules: false,
   v93StartingPackage: 'standard',

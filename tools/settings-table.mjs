@@ -34,7 +34,7 @@ A save keeps every one of these names. Loading reads them all, whatever became o
 
 ## 1. In the settings window and the setup (${rows.own.length})
 
-Each of them is proven to change something by \`tests/live/a19-settings-work.test.mjs\` or by the tests of the Co-Pilot and the Guardian.
+Each of them is proven to change something by \`tests/live/a19-settings-work.test.mjs\`.
 
 ${table(['Group', 'Name', 'Kept as', 'As the game comes', 'Can change'], rows.own)}
 

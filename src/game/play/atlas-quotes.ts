@@ -34,7 +34,7 @@ export function atlasValue(s: KernelState, value: number, sign = false): string 
 
 // ---- The stake -------------------------------------------------------------------------------------------------------
 
-const atlasTens = (n: number): number => Math.floor(n / 10) * 10;
+export const atlasTens = (n: number): number => Math.floor(n / 10) * 10;
 
 export interface AtlasStakes {
   /** The amounts to choose from (three, or two while the limit is low), and the one that is marked. */
@@ -43,12 +43,13 @@ export interface AtlasStakes {
   /** What one attempt puts at risk: the marked amount as far as the cash goes. Until the player has chosen, never more than half of the cash. */
   readonly bet: number;
 }
-export function atlasStakes(s: KernelState, chosen: number | null): AtlasStakes {
+/** `most` = no attempt may take more, whatever the buttons say: the limit of a mandate. */
+export function atlasStakes(s: KernelState, chosen: number | null, most = Infinity): AtlasStakes {
   const limit = Math.max(...s.rules.tables.sites.map((_, k) => kernelStakeLimit(s, 0, k))), cash = s.sides[0].cash;
   const options = (limit < 500 ? [0.5, 1] : [0.4, 0.7, 1]).map(share => Math.max(MINIMUM_WAGER, atlasTens(limit * share)));
-  if (chosen !== null && options.includes(chosen)) return { options, value: chosen, bet: Math.max(MINIMUM_WAGER, Math.min(chosen, atlasTens(cash))) };
+  if (chosen !== null && options.includes(chosen)) return { options, value: chosen, bet: Math.max(MINIMUM_WAGER, Math.min(chosen, atlasTens(cash), most)) };
   const some = atlasTens(cash * 0.45), fits = options.filter(option => option <= some), value = fits.length > 0 ? fits[fits.length - 1] : options[0];
-  return { options, value, bet: Math.max(MINIMUM_WAGER, Math.min(value, some)) };
+  return { options, value, bet: Math.max(MINIMUM_WAGER, Math.min(value, some, most)) };
 }
 
 /** One attempt at a site, exactly as it would be played now. */

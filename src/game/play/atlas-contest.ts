@@ -180,9 +180,9 @@ export function atlasAnswers({ s, ahead, foresee }: AtlasOutlook): AtlasAnswers 
   atlasWeighed.set(ahead, answers);
   return answers;
 }
-/** What the adviser recommends now. Today's decision goes to the option with the best forecast, which is what its tab shows beside it. */
-export function atlasAdvice(scene: AtlasOutlook & Pick<AtlasScene, 'stake' | 'aim'>): KernelMove | null {
-  const { s, aim } = scene, bet = atlasStakes(s, scene.stake).bet, move = atlasBest(s, bet, undefined, undefined, undefined, aim ?? null);
+/** What the adviser recommends now. Today's decision goes to the option with the best forecast, which is what its tab shows beside it. `most` = no attempt may take more. */
+export function atlasAdvice(scene: AtlasOutlook & Pick<AtlasScene, 'stake' | 'aim'> & { readonly most?: number }): KernelMove | null {
+  const { s, aim } = scene, { bet } = atlasStakes(s, scene.stake, scene.most), move = atlasBest(s, bet, undefined, undefined, undefined, aim ?? null);
   if (!atlasAsked(s) || (move && atlasBeforeAll.has(move.t))) return move;
   const answer = atlasAnswers(scene)!.best;
   if (answer) return answer;

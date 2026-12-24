@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { type GameSettingsState } from '../saves/save-load-replay';
 import { type AtlasFieldValue } from '../../atlas/types';
 import { AtlasSettings } from '../../atlas/settings';
+import { knownRead } from '../play/atlas-known';
 import { PLAYER_SETTINGS, playerSetting, type PlayerSettingGroup, playerSettingKept, playerSettingsView } from './player-settings';
 // </imports>
 // ============================================================================
@@ -19,6 +20,8 @@ export interface SettingsHands {
   usual(): void;
   /** Asks again before moves whose question was switched off. */
   askAgain(): void;
+  /** Forgets what the Co-Pilot has learned about the player. */
+  forget(): void;
   older(query: string): void;
   close(): void;
 }
@@ -42,7 +45,7 @@ export interface SettingsPlayProps {
   readonly hands: SettingsHands;
 }
 export function SettingsPlay({ settings, theme, running, contested, quiet, start, hands }: SettingsPlayProps) {
-  const [group, setGroup] = useState<PlayerSettingGroup>(start?.group ?? 'match'), [query, setQuery] = useState(start?.query ?? '');
+  const [group, setGroup] = useState<PlayerSettingGroup>(start?.group ?? 'match'), [query, setQuery] = useState(start?.query ?? ''), [known, setKnown] = useState(() => knownRead().known);
   const shown = running ? { ...settings, contestedRules: contested } : settings;
   useEffect(() => { // a setting that is fixed while the match runs has no control to press: then its row takes the focus
     const row = start?.key ? document.querySelector<HTMLElement>(`[data-testid="atlas-settings"] [data-setting="${start.key}"]`) : null, control = row?.querySelector<HTMLElement>(':is(input,select,button):enabled');
@@ -50,9 +53,9 @@ export function SettingsPlay({ settings, theme, running, contested, quiet, start
     if (!control) row.tabIndex = -1;
     row.scrollIntoView?.({ block: 'nearest' }); (control ?? row).focus({ preventScroll: true });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  return <AtlasSettings view={playerSettingsView({ settings: shown, theme, running, group, query, quiet })} on={{
+  return <AtlasSettings view={playerSettingsView({ settings: shown, theme, running, group, query, quiet, known })} on={{
     open: next => { setGroup(next as PlayerSettingGroup); }, ask: setQuery, close: hands.close,
     set: (key, value) => { const one = playerSetting(key); if (one) hands.set(key, playerSettingKept(one, value)); },
-    press: key => { if (key === 'older') hands.older(query.trim()); else if (key === 'usual') hands.usual(); else if (key === 'ask-again') hands.askAgain(); }
+    press: key => { if (key === 'older') hands.older(query.trim()); else if (key === 'usual') hands.usual(); else if (key === 'ask-again') hands.askAgain(); else if (key === 'forget-me') { hands.forget(); setKnown(null); } }
   }} />;
 }

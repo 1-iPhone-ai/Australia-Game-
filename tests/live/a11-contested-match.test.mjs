@@ -77,24 +77,27 @@ const pages = {
     const filed = t.g.readMatchJournal(window.localStorage).entries.at(-1);
     return { most, reason: s.over?.reason, won: s.over?.winner, days: s.day, score, summary, shown, filed: [filed?.outcome, filed?.winMetric, filed?.playerScore, filed?.rivalScore, filed?.rules], said: t.messages.filter(m => /Mercy rule/i.test(m.text)).map(m => m.text) };
   },
-  /** The Co-Pilot in Autonomous. */
+  /** The Co-Pilot to the end of the match, with the widest limits its window offers. */
   async copilot(t, { who, seed, difficulty }) {
     const cash = {}; await toMenu(t); await startOnAtlas(t, { who, seed, mode: 'ai', difficulty, settings: RULES });
     const stop = t.L().kernelGame.watch(news => { if (news.kind === 'night') cash[news.after.day] = news.after.sides.map(side => side.cash); });
-    // the way a player goes: Menu, Co-Pilot, its mode, Start
+    // the way a player goes: Menu, Co-Pilot, its limits, Hand over
     await click(t, atlas.root().querySelector('.atlas-menu-button, [aria-label="Menu"]') ?? [...atlas.root().querySelectorAll('button')].find(b => tidy(b.textContent) === 'Menu')); await click(t, atlas.button('menu:copilot'));
-    await t.press(/Mode & Limits/); await t.press(/^\S*Full Co-Pilot/); await t.press(/Start Co-Pilot/);
-    assert.ok(await t.waitFor(() => t.over(), 240000), `the Co-Pilot is stuck on day ${t.L().gameState.day}`); stop();
+    for (const [row, label] of [['days', 'To the end'], ['stake', 'No limit'], ['extra', '3'], ['floor', 'Never'], ['chance', 'Never']]) { const button = [...document.querySelectorAll(`.atlas-window [data-setting="${row}"] button`)].find(b => tidy(b.textContent) === label); assert.ok(button, `${row}: ${label}`); await click(t, button, 5); }
+    await click(t, document.querySelector('.atlas-window [data-setting="land"] input[role=switch]'), 5); await click(t, document.querySelector('.atlas-window footer [data-move="go"]'), 5);
+    const { pilot } = t.L().atlasDesk; assert.ok(pilot.run, 'it plays');
+    assert.ok(await t.waitFor(() => t.over() || !pilot.run, 240000), `the Co-Pilot is stuck on day ${t.L().gameState.day}`); stop();
+    const back = t.over() ? null : pilot.told.run.over; // it never had a reason to come back
     const entries = replayAgrees(t, cash), s = t.L().kernelGame.look(), g = t.g, odd = [];
-    // every one of its moves is what the adviser recommends in the same position, unless that would break into the $250 the player lets it never touch
-    const journal = t.L().gameStateLiveRef.current.journal, habits = new g.MindHabits(), past = new g.KernelChronicle(habits); let shown = null, seen = 0, had = '', kept = false;
+    // every one of its moves is what the adviser recommends in the same position
+    const journal = t.L().gameStateLiveRef.current.journal, habits = new g.MindHabits(), past = new g.KernelChronicle(habits); let shown = null, seen = 0, had = '';
     g.kernelReplay(journal, step => {
-      if (step.entry?.[0] === 'm' && step.entry[2] === 0 && step.entry[1] === 'copilot' && shown) { seen++; if (g.atlasKey(step.entry[3]) !== shown && !kept) odd.push(`day ${step.state.day}: ${g.atlasKey(step.entry[3])} instead of ${shown} for ${had}`); }
+      if (step.entry?.[0] === 'm' && step.entry[2] === 0 && step.entry[1] === 'copilot' && shown) { seen++; if (g.atlasKey(step.entry[3]) !== shown) odd.push(`day ${step.state.day}: ${g.atlasKey(step.entry[3])} instead of ${shown} for ${had}`); }
       past.follow({ ...journal, entries: journal.entries.slice(0, journal.entries.indexOf(step.entry) + 1) });
       const x = step.state; if (x.over || x.turn !== 0) { shown = null; return; }
-      const foresee = (state, style, anew) => { if (!past.first) habits.begins(x); return g.mindForecast(state, g.mindLevel(difficulty), habits, style, anew); }, move = g.atlasAdvice({ s: x, stake: null, ahead: foresee(x), foresee }); const cost = move ? g.kernelMoveCost(x, 0, move) : 0; shown = move ? g.atlasKey(move) : null; had = `${Math.round(cost)} of ${Math.round(x.sides[0].cash)}`; kept = cost > 0 && x.sides[0].cash - cost < 250;
+      const foresee = (state, style, anew) => { if (!past.first) habits.begins(x); return g.mindForecast(state, g.mindLevel(difficulty), habits, style, anew); }, move = g.atlasAdvice({ s: x, stake: null, ahead: foresee(x), foresee }); const cost = move ? g.kernelMoveCost(x, 0, move) : 0; shown = move ? g.atlasKey(move) : null; had = `${Math.round(cost)} of ${Math.round(x.sides[0].cash)}`;
     }, new g.GameplayRngRegistry(journal.seed));
-    return { kinds: kindsOf(entries), odd, seen, days: s.day, won: s.over?.winner, by: [...new Set(entries.filter(e => e[0] === 'm' && e[2] === 0).map(e => e[1]))] };
+    return { kinds: kindsOf(entries), odd, seen, back, days: s.day, won: s.over?.winner, by: [...new Set(entries.filter(e => e[0] === 'm' && e[2] === 0).map(e => e[1]))] };
   }
 };
 
@@ -130,7 +133,7 @@ else test('contested matches in the real game', { concurrency: 3 }, async all =>
     }),
     one('the Co-Pilot plays the adviser\'s moves to the last day', async () => {
       const { result, errors } = await page('copilot', { who: 2, seed: 7302, difficulty: 'medium' }); assert.deepEqual(errors, []);
-      assert.equal(result.days, 30); assert.deepEqual(result.by, ['copilot']); assert.deepEqual(result.odd.slice(0, 5), []); assert.ok(result.seen > 80, `${result.seen}`);
+      assert.equal(result.back, null, JSON.stringify(result.back)); assert.equal(result.days, 30); assert.deepEqual(result.by, ['copilot']); assert.deepEqual(result.odd.slice(0, 5), []); assert.ok(result.seen > 80, `${result.seen}`);
       for (const kind of ['back', 'decide', 'challenge']) assert.ok(result.kinds[`you ${kind}`] > 0, `${kind}: ${JSON.stringify(result.kinds)}`);
     })
   ]);

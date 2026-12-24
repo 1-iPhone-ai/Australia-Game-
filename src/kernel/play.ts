@@ -400,7 +400,7 @@ export function kernelMissing(s: KernelState, seat: KernelSeat, move: KernelMove
       return price > side.cash ? `That costs ${fmtMoney(price)}; ${kernelCashOf(side, seat)}.` : kernelDeedIdle(s, seat, deed, asked);
     }
     case 'cashout': return s.rules.talks ? KERNEL_TALKS : !s.rules.cashOut ? 'Cashing out is switched off in this match.' : kernelHolder(s, move.region) !== seat ? 'Only a region you hold can be cashed out.' : null;
-    case 'borrow': return side.loans.length >= MAX_ACTIVE_LOANS ? `No more than ${MAX_ACTIVE_LOANS} loans at a time.` : null;
+    case 'borrow': return s.rules.noLoans ? 'No loans now.' : side.loans.length >= MAX_ACTIVE_LOANS ? `No more than ${MAX_ACTIVE_LOANS} loans at a time.` : null;
     case 'repay': {
       const loan = side.loans[move.loan];
       if (!loan) return 'There is no such loan.';

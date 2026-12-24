@@ -88,7 +88,7 @@ const askSound = (word: string, known: ReadonlySet<string>): boolean => word.len
 /** The names regions go by besides their own: short forms, capitals, nicknames. */
 const ASK_PLACES: Readonly<Record<string, readonly string[]>> = {
   QLD: ['queensland', 'qld', 'brisbane', 'cairns'], NSW: ['new south wales', 'nsw', 'sydney'], VIC: ['victoria', 'vic', 'melbourne'], TAS: ['tasmania', 'tas', 'tassie', 'hobart'],
-  SA: ['south australia', 'south aus', 'adelaide', 'sa'], WA: ['western australia', 'west australia', 'western aus', 'perth', 'wa'], NT: ['northern territory', 'the north', 'nt', 'darwin', 'alice springs'], ACT: ['australian capital territory', 'capital territory', 'canberra', 'the capital', 'act']
+  SA: ['south australia', 'south aus', 'adelaide', 'sa'], WA: ['western australia', 'west australia', 'western aus', 'perth', 'the west', 'out west', 'wa'], NT: ['northern territory', 'the north', 'nt', 'darwin', 'alice springs', 'top end', 'the red centre', 'the red center'], ACT: ['australian capital territory', 'capital territory', 'canberra', 'the capital', 'act']
 };
 /** Words in the names of sites that say nothing about which site is meant. */
 const ASK_GOODS_FILLER = new Set('government research energy natural deep sea light heavy high kit data box cell suit gear polar climate extreme solar power wind license chart package set art fish core ice transport unspoiled minerals designer thermal survival southern ocean island tourist patrol navigation reserves bio tech marine rare red heat'.split(' '));

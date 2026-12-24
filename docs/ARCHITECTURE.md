@@ -108,7 +108,7 @@ question ─► ask-words.ts      words, regions, goods, sites, amounts, days (m
          ─► ask-answers.ts    the topic's speaker (ask-moves, -match, -map, -rules, -days, -screen, -story)
 ```
 
-- A topic is one kind of question (`move`, `region/go`, `whatif/stake` ...). `tools/ask/cards.txt` lists the 183 topics with their standing question; `tools/ask/examples/` holds the sentences they are learned from. `node tools/ask/build.mjs` writes `src/game/ask/ask-cards.ts` from them; `node tools/ask/judge.mjs` measures the reader with one writer left out at a time.
+- A topic is one kind of question (`move`, `region/go`, `whatif/stake` ...). `tools/ask/cards.txt` lists the 188 topics with their standing question; `tools/ask/examples/` holds the sentences they are learned from. `node tools/ask/build.mjs` writes `src/game/ask/ask-cards.ts` from them; `node tools/ask/judge.mjs` measures the reader with one writer left out at a time.
 - To teach it a new way of asking, add a line to `tools/ask/examples/short.json` or `asked.json` and build. To add a topic, add it to `cards.txt`, write examples for it (the present ones have 57 on average) and give it a speaker in `ask-answers.ts`.
 - A speaker takes every number from the rulebook, the journal or the forecast and returns plain blocks; it never writes to the match. The Atlas and the old page draw the same answer.
 
@@ -139,6 +139,7 @@ position ──────────┼─► how it judges (its character's 
 - **A level is a row in a table** (`MIND_MINDS` for the contested map, `MIND_MINDS_APART` for Classic matches, both in `rival.ts`): how many evenings it looks ahead, how long it remembers, how often it bluffs, what it stakes. Nothing else differs: no level gets better odds, prices, cash or information. Only Easy slips.
 - **It is a pure function** of the position, its notes and, for Easy alone, a number from the match's own stream. It counts simulated moves, never milliseconds, so a slow computer plays the same match as a fast one.
 - **It sees what you can see.** A `KernelState` holds nothing hidden, the notes are read from the journal, and no part of either knows what you asked, planned or were advised. A test swaps all of that and expects the same move.
+- **It does not plan itself into bankruptcy.** Averages do not show that a player without money can do nothing. So the planner takes no loan on the contested map except to stay in the match, a dollar counts three times until one backing and one full stake are in hand (`MIND_POOR`), and before a third night below $50 `mindStaysIn` allows only what keeps the player in. The adviser uses the same planner. All of it applies to new matches only (`mindPlans`).
 - **What it says comes from its notes** (`atlas-rival.ts` puts it into words). Remarks about your habits, your lands and your word are always true. Only an announced campaign may be a bluff, on the two upper levels, and the screen keeps what it says apart from what it did.
 - **Announcing a trip** writes a line into the journal and changes nothing else. The rival believes you as long as you mostly keep your word.
 - The new mind plays matches that began with the stamps 1160 and 1210. V11.5's contested rival (`MIND_RIVALS`) and V11.0's chooser stay for matches that began with them.
@@ -158,10 +159,49 @@ gameState, settings, journal ─► *-page.ts, match-setup.ts, player-settings.t
 
 - **A window is data.** `AtlasPage` holds a title, tabs, parts (texts, tables, fields) and buttons; one component draws them all, with the way in and out for the keyboard, a name for screen readers and the same look. A new window needs a function that returns such a page and nothing else on the screen's side.
 - **A place on the map can be led to.** Regions, sites, tabs, layers and the groups of the fold-out carry `data-group`; `AtlasDesk.visit('go:TAS:14')` or `lead(region, group)` opens, scrolls and gives the focus. The search ("Find anything"), the keys and the older windows' flags all use these two, so nothing opens an older window over the map.
-- **Settings** are one typed list of the 36 a player can explain: label, what it does, kind of control, when it can be changed. The window, the setup's rules and the search are made from it. All 606 names are listed in `docs/SETTINGS.md`, which `node tools/settings-table.mjs` writes from the running game; the check "settings" fails when it is out of date. Every setting that is offered has a test that shows it changing something (`tests/live/a19-settings-work.test.mjs`).
+- **Settings** are one typed list of the 33 a player can explain: label, what it does, kind of control, when it can be changed. The window, the setup's rules and the search are made from it. All 607 names are listed in `docs/SETTINGS.md`, which `node tools/settings-table.mjs` writes from the running game; the check "settings" fails when it is out of date. Every setting that is offered has a test that shows it changing something (`tests/live/a19-settings-work.test.mjs`).
 - **What stays on the device** over a reload and is not replaced by a loaded save: everything about display, sound and reading, and the keys in `V120_DEVICE_KEPT_KEYS` (`session-safety.tsx`). A match's rules are chosen for each match and never remembered.
 - **The first match teaches by playing** (`first-lessons.ts`): one idea a day in a line of its own with a ring on the control it is about. It is learned by doing it, no step waits for a button, and it is kept in the match (`gameState.firstLessons`).
 - **The older start and play page** is one press away and draws team matches and matches by older rules. It is kept through V12.0.
+
+## What the adviser may do for the player (V12.0)
+
+```
+the form or the window ─► a mandate (mandate.ts): task, until when, limits, what ends it early
+                              │
+position ─► mandateView ──────┤  the cash that has to stay is not there, a loan or an extra action that is not allowed is not for sale
+                              ▼
+                         the adviser's planner ─► mandateRefuses: the finished move once more ─► the safety check ─► the rulebook
+                              │                                                                       │
+                              └─ mandateEnds: before every move ─► handed back, with the reason ◄──────┘ it would have to ask
+```
+
+- **One thing for every hand-over.** A `Mandate` is plain data with one of four tasks: `play` (what the adviser would do), `region` (one region first), `money` (the standing order: sales, loans and wages at the end of the player's own days) and `steps` (today's plan, approved by the player). "Play for me", the window with all limits, the button under the plan and the questions about handing over all make one, and `src/game/play/atlas-pilot.ts` is the only place that plays under it.
+- **The limits are kept twice.** The planner thinks in a view of the match in which what it may not use does not exist, so it plans within the limits instead of running into them. Right before a move `mandateRefuses` looks at it once more, whoever thought of it.
+- **An approved step is never replaced.** `mandateHolds` compares it with the price and the odds it was approved with. When it does not hold any more, the player hears why and decides again.
+- **The match keeps it** (`gameState.delegation`). After loading, whoever was playing has handed back; the standing order goes on. The mandate itself says nothing about the rival, and the rival does not see it.
+- **On the map nothing else plays for the player.** The automatic rescue, the automation rules and Auto Mode of the older play page rest there (`atlasShownRef` in the component), and a Co-Pilot that was started on the older page gives the match back when the map opens. The Co-Pilot's window says so when one of them is switched on (`pilotRests`). The limits somebody set for the older Co-Pilot are where the first hand-over on a device begins (`pilotOlder`); from then on the limits of the last hand-over count.
+- `node tools/lab/pilot.mjs` plays whole matches under random mandates and looks at every move with an auditor of its own that uses nothing of `mandate.ts`.
+
+## The safety check (V12.0)
+
+- **One pure function** (`mindGuard` in `src/mind/guard.ts`, `mindGuardEvening` for the end of a day) looks at a move right before it is made: by a button, a key, or the Co-Pilot. It answers with nothing, a `note` (a cost that is easy to miss: one line beside the button) or an `ask` (the player could be ruined, stranded, break a promise, or throws away a good part of the money: one question). It never stops anybody, and for the Co-Pilot an `ask` means that it hands back.
+- **`src/game/play/atlas-guard.ts` puts it into words**, with real numbers and a safer move. `AtlasDesk.press` and `AtlasDesk.evening` ask it; the same reason is not asked about twice on a day. The setting "Questions before risky moves" makes it silent or lets it ask about every cost.
+- **Its rules are judged by situations others wrote** without seeing it: independent AI agents, not people (`tools/lab/guard-cases.md` is what they were given, `tests/unit/guard/` holds the sets that have been used, `docs/evaluation/SAFETY_CHECK.md` says how each judgement went). Right is what most of three readers say. `node tools/lab/guard.mjs --cases <file>` judges a set; without a file it plays whole matches and counts how often each kind of player would be asked. After a change of a rule, judge it on a set nobody has used yet.
+
+## When the plan changes over night (V12.0)
+
+The Plan tab says how the next morning would begin. Whoever looks at it in the evening and goes along with it finds one sentence there in the morning when that is no longer so: "Yesterday this day was to begin with “Travel to Tasmania”. Explorer took Tasmania last night, so something else is worth more now." (`src/game/play/atlas-replan.ts`)
+
+- **The reason is tried out, not guessed.** The plan keeps the morning it expected (`AtlasHoped`). `atlasReplanned` puts parts of it back into the real morning (what the rival did, the star region, the weather and prices, your own cash and goods) and asks the adviser again. The first part that brings yesterday's step back is the reason.
+- **On contested maps tomorrow is planned with the same look-ahead as today.** With the quicker player it used before, 45 of 105 changes had no cause in the match at all.
+- It is silent when the step still comes today, when nobody looked at the plan, and when the player went another way.
+
+## The line in the morning, and what the Co-Pilot knows about you (V12.0)
+
+- **One thing at most, and only what is lost tonight and can still be kept today** (`atlas-hint.ts`): influence that is halved at the end of a season, or the rival standing where one backing takes a region away. It is silent when the recommendation says the same. `node tools/lab/hints.mjs` checks each line against what then happens.
+- **Five habits** (`atlas-known.ts`): how much you stake, what you keep in hand, what you like to do, how often you ask, how many days you hand over. They are read from the journal of finished matches, only from your own moves, and used from the second match on. They decide where things begin (a stake one button lower, the cash the Co-Pilot leaves alone, the order of options that are worth about the same), never what is recommended.
+- **A match keeps its own copy** from its first day (`gameState.knows`), so the same match and the same choices always get the same advice. All of it stands in the settings in words and can be erased there or by asking for it.
 
 ## Two rules that keep old matches safe
 
@@ -180,7 +220,7 @@ gameState, settings, journal ─► *-page.ts, match-setup.ts, player-settings.t
 | `tests/browser` | Chromium: a whole match with the keyboard only, the one-page build without a network, the first screens within their budget of controls and words, and on every screen and window names for screen readers, sizes for fingers, contrast, and a reason behind every switched-off button. Skipped, and reported as skipped, where Playwright is not installed |
 | `tests/atlas` | pictures of the Atlas at ten sizes, compared with the concept and with the last accepted pictures |
 
-Measurements that are not tests are in `tools/lab`: players against each other on the rulebook alone (`duel.mjs`), the adviser against the live rival (`advice.mjs`), the Co-Pilot against the same moves by hand (`autopilot.mjs`), the forecast against what really happened (`calibrate.mjs`), the rival's arrows (`heading.mjs`, `arrows.mjs`), positions with little cash (`broke.mjs`), how hard every level is for the same player (`levels.mjs`), whether the rival answers to the player's position (`sense.mjs`), its memory, words and character (`rival.mjs`), how calmly the shown chance moves (`steady.mjs`), the characters against each other (`balance.mjs`) and the contested rules (`gate.mjs`, `trial.mjs`, `decide.mjs`, `whatif.mjs`).
+Measurements that are not tests are in `tools/lab`: players against each other on the rulebook alone (`duel.mjs`), the adviser against the live rival (`advice.mjs`), the Co-Pilot against the same moves by hand (`autopilot.mjs`), the forecast against what really happened (`calibrate.mjs`), the rival's arrows (`heading.mjs`, `arrows.mjs`), positions with little cash (`broke.mjs`), how hard every level is for the same player (`levels.mjs`), whether the rival answers to the player's position (`sense.mjs`), its memory, words and character (`rival.mjs`), how calmly the shown chance moves (`steady.mjs`), the Co-Pilot's limits (`pilot.mjs`), the safety check (`guard.mjs`), the line in the morning (`hints.mjs`), the characters against each other (`balance.mjs`) and the contested rules (`gate.mjs`, `trial.mjs`, `decide.mjs`, `whatif.mjs`).
 
 The game never names a test. Its developer screens call `gameSelfTests.<name>()` in `src/game/core/self-tests-door.ts`; in the delivered game that answers "The self-tests are not part of the delivered game."
 

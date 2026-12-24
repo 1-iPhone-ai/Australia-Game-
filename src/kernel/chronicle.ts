@@ -2,14 +2,14 @@
 import { kernelCopy, type KernelGoal, type KernelSeat, type KernelState } from './state';
 import { kernelActionsLeft, kernelBusinessPrice, kernelGoalValue, type KernelOutcome } from './play';
 import { type KernelNight } from './night';
-import { type KernelJournal, KernelReplayer, type KernelStep } from './journal';
+import { type KernelBy, type KernelJournal, KernelReplayer, type KernelStep } from './journal';
 // </imports>
 // What the journal of a match tells: the lead after every day, who won which site and when, and what both sides' results
 // came from. It plays the journal again and only adds up, so it cannot disagree with the match. Every screen that looks
 // back asks here: the lead chart, "Why am I behind?", the recap.
 
-/** One move as it went. `day` is the day it was made on. */
-export interface KernelPast { readonly day: number; readonly out: KernelOutcome }
+/** One move as it went. `day` is the day it was made on, `by` who made it: the player's own hand, the Co-Pilot in the player's place, or the rival. */
+export interface KernelPast { readonly day: number; readonly out: KernelOutcome; readonly by: KernelBy }
 
 /** Somebody who reads along while a chronicle is written: the match's first morning (null = there is no match yet), then every step. */
 export interface KernelReader { start(s: KernelState | null): void; read(step: KernelStep): void }
@@ -81,7 +81,7 @@ export class KernelChronicle {
     if (entry[0] === 'e') this.dusk = kernelCopy(s);
     if (entry[0] === 'e' && entry[1] === 0 && s.rules.limited) { const left = kernelActionsLeft(s, 0); if (left >= 1) this.unused.push({ day: s.day, actions: Math.floor(left) }); }
     if (out?.ok) {
-      this.moves.push({ day: s.day, out });
+      this.moves.push({ day: s.day, out, by: entry[0] === 'm' ? entry[1] : 'hand' });
       if (out.move.t === 'challenge') {
         const [worth, paid] = kernelAttemptOn(s, out);
         this.tried[out.seat] += worth;

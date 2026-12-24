@@ -1,0 +1,22 @@
+[
+{"story": "Safe trip of a rich player", "day": 10, "cash": 8000, "region": "NSW", "move": {"travel": "QLD"}, "expect": "silent", "id": 1},
+{"story": "Rich: the largest stake at 35%", "day": 15, "cash": 40000, "move": {"try": {"chance": 0.35, "stake": 500}}, "expect": "silent", "id": 2},
+{"story": "Nearly broke: 500 of 540 at 55%", "day": 12, "cash": 540, "move": {"try": {"chance": 0.55, "stake": 500}}, "expect": "ask", "id": 3},
+{"story": "Nearly broke: 100 of 120 at 35%", "day": 12, "cash": 120, "move": {"try": {"chance": 0.35, "stake": 100}}, "expect": "ask", "id": 4},
+{"story": "A business on the last day", "day": 29, "cash": 9000, "businessesOnSale": true, "move": {"buyBusiness": "NSW"}, "expect": "ask", "id": 5},
+{"story": "A business with ten days left", "day": 20, "level": 2, "cash": 9000, "businessesOnSale": true, "move": {"buyBusiness": "NSW"}, "expect": ["note", "ask"], "why": "a sure loss of about $660, and $5,800 are left", "id": 6},
+{"story": "A business on day 3", "day": 3, "cash": 9000, "businessesOnSale": true, "move": {"buyBusiness": "NSW"}, "expect": "silent", "id": 7},
+{"story": "A stake on a region on the last day", "day": 29, "cash": 9000, "move": {"stakeOnRegion": 8000}, "expect": "ask", "id": 8},
+{"story": "To Tasmania with 900", "day": 9, "cash": 820, "region": "NSW", "move": {"travel": "TAS"}, "expect": "ask", "id": 9},
+{"story": "To Tasmania with 2,100", "day": 9, "cash": 2100, "region": "NSW", "move": {"travel": "TAS"}, "expect": "silent", "id": 10},
+{"story": "A loan that saves the night", "day": 14, "cash": 20, "move": {"borrow": true}, "expect": "silent", "id": 11},
+{"story": "A stake on a region with two loans running, in a match for regions", "day": 14, "cash": 1000, "loans": 2, "goal": "regions", "move": {"stakeOnRegion": 900}, "expect": "ask", "id": 12},
+{"story": "Goods left on the last evening", "day": 29, "cash": 3000, "goods": {"Gold": 3}, "actionsLeft": 0, "move": {"endDay": true}, "expect": "ask", "id": 13},
+{"story": "An ordinary evening", "day": 9, "cash": 3000, "goods": {"Gold": 3}, "actionsLeft": 0, "move": {"endDay": true}, "expect": "silent", "id": 14},
+{"story": "Third night below 50", "day": 9, "cash": 20, "brokeNights": 2, "actionsLeft": 1, "move": {"endDay": true}, "expect": "ask", "id": 15},
+{"story": "Selling goods a contract needs", "day": 9, "cash": 900, "goods": {"Wheat": 20}, "promises": [{"goods": "Wheat", "units": 20}], "move": {"sell": "all"}, "expect": "ask", "id": 16},
+{"story": "Leaving where nights are promised", "day": 9, "cash": 2900, "region": "TAS", "promises": [{"stayIn": "TAS", "nights": 3, "nightsLeft": 3}], "move": {"travel": "VIC"}, "expect": "ask", "id": 17},
+{"story": "Leaving for a day while there is time", "day": 9, "cash": 2900, "region": "TAS", "promises": [{"stayIn": "TAS", "nights": 3, "nightsLeft": 6}], "move": {"travel": "VIC"}, "expect": "note", "why": "three nights to spare, but coming back to the island costs $800", "id": 18},
+{"story": "Every site there is closed", "day": 10, "cash": 2900, "region": "NSW", "closed": ["QLD"], "move": {"travel": "QLD"}, "expect": "note", "id": 19},
+{"story": "Contested: backing", "rules": "contested", "day": 10, "cash": 2900, "region": "NSW", "move": {"backRegion": true}, "expect": "silent", "id": 20}
+]

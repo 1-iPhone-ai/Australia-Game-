@@ -15,7 +15,7 @@ export function AtlasPageWindow({ page, on }: { page: AtlasPage; on: AtlasPageCo
   const [why, say] = React.useState(''), base = React.useId(), { tabs } = page, play = React.useMemo(() => ({ play: on.press, choose: on.set }), [on]);
   return <AtlasWindow title={page.title} onTap={event => { say(atlasWhyOff(event)); }} news={why} onClose={on.close} asks={page.asks} wide={page.wide} testId={`atlas-${page.name}`}
     head={tabs && <div className="atlas-window-head"><AtlasTabs tabs={tabs.all} open={tabs.open} base={base} label={tabs.label} onOpen={tab => on.open?.(tab)} /></div>}
-    foot={page.actions.length > 0 && page.actions.map(move => <AtlasButton key={move.key} move={move} style={move.style ?? 'plain'} first={move.first} onPlay={on.press} />)}>
+    foot={page.actions.length > 0 && page.actions.map(move => <AtlasButton key={move.key} move={move} style={move.style ?? 'plain'} first={move.first} onPlay={on.press}>{move.detail ? <>{move.title}<small>{move.detail}</small></> : undefined}</AtlasButton>)}>
     <div className="atlas-page" {...(tabs ? { role: 'tabpanel', id: `${base}-body`, 'aria-labelledby': `${base}-${tabs.open}` } : {})}>
       {page.parts.map(part => {
         const body = <>{part.blocks && <AtlasBlocks blocks={part.blocks} on={play} />}{part.fields && <AtlasFields fields={part.fields} on={on} />}</>;

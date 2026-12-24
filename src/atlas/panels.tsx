@@ -132,6 +132,7 @@ function AtlasAdviserSheet({ adviser, question, on }: { adviser: AtlasAdviser; q
     <h3>{adviser.title}</h3>
     <p className="atlas-reason">{adviser.reason}</p>
     {adviser.move && <div className="atlas-choice"><AtlasButton move={adviser.move} style="main" onPlay={on.play} />{adviser.others?.map(move => <AtlasButton key={move.key} move={move} style="plain" onPlay={on.play} />)}</div>}
+    {adviser.log && <AtlasBlocks blocks={adviser.log} on={on} />}
     {adviser.today && adviser.today.length > 0 && <div className="atlas-today" role="group" aria-label="Decision today"><AtlasBlocks blocks={adviser.today} on={on} /></div>}
     {adviser.quote && <p className="atlas-quote">{adviser.quote}</p>}
     <div className="atlas-questions" role="group" aria-label="Ask the adviser">{adviser.questions.map(q => <button type="button" key={q.key} aria-pressed={question === q.key} onClick={() => { fresh.current = 'pressed'; on.ask(question === q.key ? null : q.key); }}>{q.label}</button>)}</div>
@@ -147,7 +148,9 @@ function AtlasAdviserSheet({ adviser, question, on }: { adviser: AtlasAdviser; q
 function AtlasPlanSheet({ plan, on }: { plan: AtlasPlan; on: AtlasCommands }) {
   return <div className="atlas-pad">
     {plan.goals ? <><h3>{plan.goals.title}</h3><AtlasBlocks blocks={plan.goals.blocks} on={on} /><h4>{plan.title}</h4></> : <h3>{plan.title}</h3>}
+    {plan.news && <p>{plan.news}</p>}
     <ol className="atlas-steps">{plan.steps.length ? plan.steps.map(step => <li key={step.key}><span>{step.when}</span><b>{step.title}</b><small>{step.detail}</small></li>) : <li style={{ display: 'block' }}><b>{plan.empty}</b></li>}</ol>
+    {plan.act && <><AtlasButton move={plan.act.move} style="plain" onPlay={on.play}>{plan.act.move.title}</AtlasButton><p className="atlas-reason">{plan.act.text}</p></>}
     {plan.about && <p>{plan.about}</p>}
     {plan.chart && <><h4>{plan.chartTitle}</h4><AtlasLeadChart chart={plan.chart} /></>}
     <AtlasBlocks blocks={plan.blocks} on={on} />
@@ -225,8 +228,8 @@ export const AtlasActionBar = React.memo(function AtlasActionBar({ dock, onPlay,
   </section>;
 });
 
-export function AtlasMorning({ briefing, onClose }: { briefing: AtlasBriefing; onClose: () => void }) {
-  return <section className="atlas-brief" role="status"><h3>{briefing.title}</h3><ul>{briefing.lines.map((line, i) => <li key={i}>{line}</li>)}</ul><button type="button" className="atlas-plain" onClick={onClose}>{briefing.close}</button></section>;
+export function AtlasMorning({ briefing, onClose, onPlay }: { briefing: AtlasBriefing; onClose: () => void; onPlay: (key: string) => void }) {
+  return <section className="atlas-brief" role="status"><h3>{briefing.title}</h3><ul>{briefing.lines.map((line, i) => <li key={i}>{line}</li>)}{briefing.hint && <li className="atlas-hint"><span>{briefing.hint.text}</span><AtlasButton move={briefing.hint.move} style="plain" onPlay={onPlay} /></li>}</ul><button type="button" className="atlas-plain" onClick={onClose}>{briefing.close}</button></section>;
 }
 
 export function AtlasResult({ reveal, onClose }: { reveal: AtlasReveal; onClose: () => void }) {

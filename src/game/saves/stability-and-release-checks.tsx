@@ -101,8 +101,10 @@ import { isKernelMatch } from '../data/foundations-v113';
 import { v115CharacterFor } from '../data/foundations-v115';
 import { kernelTermsOf } from '../../kernel/state';
 import { kernelCleanBoard, kernelCleanTerms } from '../../kernel/terms';
+import { delegationClean } from '../../mind/mandate';
 import { kernelReduceTurnEnd } from '../play/kernel-reduce';
 import { firstLessonsClean } from '../play/first-lessons';
+import { knownClean } from '../play/atlas-known';
 // </imports>
 // ============================================================================
 // SECTION 20Q: V9.5 STABILITY, PERFORMANCE & RELEASE READINESS — HARDEN • STRESS • LOSE NOTHING
@@ -203,6 +205,7 @@ export const V95_PROFILE_SCOPED_SETTING_KEYS: readonly string[] = [
   'dockedPanelEnabled', // V11.0 (SECTION 20BR): an interface preference, remembered between visits, never in a save
   'classicLayoutV101', // V11.0 (SECTION 20BU): an interface preference, remembered between visits, never in a save
   'atlasPlayScreen', // V11.3: an interface preference, remembered between visits, never in a save
+  'moveCheck', // V12.0: how often the map asks before a move, remembered between visits, never in a save
   'allowSettingsCategoryCollapse',
   'startSettingsCategoryCollapsed',
   'settingsCategoryNavigationMode',
@@ -581,6 +584,8 @@ export function validateSaveDataCore(raw: any): SaveGameData {
         // V9.6 (SECTION 20AN): guided first-run state (optional; absent in V9.5 saves).
         ...(stateData.firstRun !== undefined ? { firstRun: sanitizeFirstRunState(stateData.firstRun) ?? undefined } : {}),
         ...(stateData.firstLessons !== undefined ? { firstLessons: firstLessonsClean(stateData.firstLessons) } : {}), // V12.0: the lessons of a first match on the Atlas
+        ...(stateData.delegation !== undefined ? { delegation: delegationClean(stateData.delegation) } : {}), // V12.0: what the Co-Pilot was allowed to do; whoever was playing has handed back
+        ...(stateData.knows !== undefined ? { knows: knownClean(stateData.knows) ?? undefined } : {}), // V12.0: the player's habits this match goes by
         // V9.9 (SECTION 20AS): the seed the match runs on (optional; absent in saves made before V9.9).
         ...(stateData.matchSeed !== undefined ? { matchSeed: sanitizeMatchSeed(stateData.matchSeed) ?? undefined } : {}),
         // V9.9 (SECTION 20AS): how the match ended (optional; absent in live matches and in saves made before V9.9).

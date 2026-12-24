@@ -689,12 +689,16 @@ import { adviserForCoPilot, adviserKnows, adviserMoveOf, adviserMoves, type Advi
 import { askPrepare } from '../ask/ask-reader';
 import { AskTalk } from '../ask/ask-talk';
 import { type FirstLessons, firstLessonsBegin, firstLessonsClean } from '../play/first-lessons';
+import { guardCare } from '../play/atlas-guard';
+import { pilotOlder, pilotPlays, pilotRests } from '../play/atlas-pilot';
+import { knownForget, knownRead } from '../play/atlas-known';
 import { ATLAS_ASK_LEVEL, atlasAnswersKey, AtlasDesk, type AtlasHands, atlasMenuEntries, atlasMisfit, AtlasPlay, AtlasSettingRow } from '../play/atlas-host';
 import { endOfDayWords, gameWords, pageHowItGoes, pageOfLeaving, pageOfQuestion, pageOfSaveFile, pageOfSaves } from '../windows/game-pages';
-import { type DealPress, dealRules, type DealWorld } from '../windows/deal-pages';
+import { dealPays, type DealPress, dealPromises, dealRules, dealWanted, type DealWorld } from '../windows/deal-pages';
 import { DaysWindow, GameNotices, GamePage, type GamePageHands, HelpWindow } from '../windows/windows-host';
 import { ContractsWindow, OffersWindow } from '../windows/deal-windows';
 import { MarketWindow } from '../windows/market-window';
+import { PilotWindow } from '../windows/pilot-window';
 import { campaignLine } from '../windows/past-matches';
 import { CampaignWindow, PastMatchesWindow } from '../windows/past-windows';
 import { PLAYER_SETTINGS, playerSettingPut, playerSettingUsual } from '../settings/player-settings';
@@ -3100,6 +3104,7 @@ function dispatchGameSettingsChange(
   // Requirement R4b: Automatic Takeover Session Bootstrapping when Autonomous mode is enabled
   useEffect(() => {
     try {
+    if (atlasShownRef.current) return; // V12.0: on the map only a mandate plays for the player (atlas-pilot.ts)
     // Fix 9: Take Control manual override latch blocks auto-bootstrapping
     if (coPilotManualOverride) return;
     if (uiState?.showSettings) return;
@@ -3132,7 +3137,7 @@ function dispatchGameSettingsChange(
       const isApDeficit = (player?.actionPoints !== undefined && player.actionPoints <= 0);
       // The strategic-condition model scores cash against a $10k / $25k scale, so a normal Day-1
       // player ($650 after one build) grades CRITICAL / bankruptcy_imminent. Keyed on that grade,
-      // "automatic rescue" re-took Robin's turn every turn and On Request degenerated into
+      // "automatic rescue" re-took the player's turn every turn and On Request degenerated into
       // continuous autonomous play. A rescue takeover needs a real emergency: the player can't
       // afford to act (cash under $100 with the model also flagging it) or is stranded on expedition.
       const cashNow = typeof player?.money === 'number' ? player.money : Number.POSITIVE_INFINITY;
@@ -10120,7 +10125,7 @@ function dispatchGameSettingsChange(
   const atlasFits = atlasMisfit(gameState, gameSettings, wp8State?.active === true) === '';
   const contested = isContestedMatch(gameState); // V11.5: these matches are always played there
   const atlasOn = (contested || gameSettings.atlasPlayScreen === true) && atlasFits;
-  const showOnAtlas = (day: number | null): void => { atlasDesk.lay(v95MatchEpochRef.current, String(playerRef.current.currentRegion || '')); atlasDesk.back(day); setAtlasEndView({ round: v95MatchEpochRef.current, map: true }); }; // the finished match: that day, or how it ended
+  const showOnAtlas = (day: number | null): void => { atlasDesk.lay(v95MatchEpochRef.current, String(playerRef.current.currentRegion || ''), pilotOlder(gameSettings)); atlasDesk.back(day); setAtlasEndView({ round: v95MatchEpochRef.current, map: true }); }; // the finished match: that day, or how it ended
   const atlasShown = atlasFits && (gameState.gameMode === 'game' ? atlasOn : gameState.gameMode === 'end' && (atlasEndView?.round === v95MatchEpochRef.current ? atlasEndView.map : atlasOn));
   const atlasShownRef = useRef(false);
   atlasShownRef.current = atlasShown;
@@ -10236,11 +10241,12 @@ function dispatchGameSettingsChange(
 	      if (atlasOn && atlasAnswersKey(atlasDesk, shortcutDecision.action, String(playerRef.current.currentRegion || ''))) return; // V11.3: on the Atlas these are places on the screen, not windows
 
       if (shortcutDecision.action === 'openNegotiations' && noDealsHere()) return; // V11.5: deals belong to the older rules
+      if (atlasOn && shortcutDecision.action === 'endTurn' && atlasDesk.release()) return; // V12.0: while the Co-Pilot plays, the button at this place says "Take over"
 
       switch (shortcutDecision.action) {
         case 'endTurn':
           if (isHumanPlayerTurn(gameState) && gameState.day < gameSettings.totalDays) {
-            handleEndTurn();
+            if (atlasShown && atlasHandsRef.current) atlasDesk.evening(atlasHandsRef.current); else handleEndTurn();
           }
           break;
         case 'openChallenges':
@@ -11023,7 +11029,9 @@ function dispatchGameSettingsChange(
         }) ?? undefined,
         // V9.6 (SECTION 20AN): only the guided first run carries tutorial state; every other match starts without it.
         firstRun: wp8Start?.firstRun && !wp8Start.lessons ? createFirstRunState(0) : undefined,
-        firstLessons: wp8Start?.lessons ? firstLessonsBegin() : undefined // V12.0: on the Atlas the first match teaches one idea a day
+        firstLessons: wp8Start?.lessons ? firstLessonsBegin() : undefined, // V12.0: on the Atlas the first match teaches one idea a day
+        delegation: undefined, // V12.0: nothing is handed over in a new match (explicit, like the journal)
+        knows: knownRead().known ?? undefined // V12.0: the player's habits, as this device knows them now: the same match keeps giving the same advice
       }
     });
     setAiActionQueue([]);
@@ -15664,7 +15672,7 @@ function dispatchGameSettingsChange(
     if (dynamicEvt && dynamicEvt.name) {
       dispatchGameState({ type: 'SET_DYNAMIC_EVENT', payload: dynamicEvt });
     }
-    if (gameSettings?.autoModeSettings?.autoModeEnabled) {
+    if (gameSettings?.autoModeSettings?.autoModeEnabled && !atlasShownRef.current) {
       dispatchGameState({ type: 'EVALUATE_AUTO_MODE_TURN_STEP', payload: { settings: gameSettings, options: { actorId: _sourcePlayer, boundaryType: 'actor_turn_completed' } } });
     }
     if (!gameSettings.negotiationMode || !offersPossible || gameState.selectedMode === 'team_ai_vs_ai') {
@@ -20351,6 +20359,7 @@ function dispatchGameSettingsChange(
     if (!isHumanPlayerTurn(gameState) || humanAutomationExecutingRef.current) return;
 
     const confirmEndTurn = () => {
+      if (kernelGame.on && atlasShownRef.current && atlasHandsRef.current) atlasDesk.pilot.dusk(atlasHandsRef.current); // V12.0: the standing order sells, repays and works with what the day has left
       if (kernelGame.on) kernelGame.endTurn(0); // V11.3: the journal notes that this turn is over
       if (gameSettings && (gameSettings as any).deferredTransactions?.length) {
         flushDeferredTransactionsOnBoundary(gameSettings, 'turn_end', (newSet) => {
@@ -20374,7 +20383,7 @@ function dispatchGameSettingsChange(
       addNotification('Your turn ended', 'info');
       // Turn-transition subsystems run after main player actions complete.
       handleTurnTransition('player');
-      if (gameSettings?.autoModeSettings?.autoModeEnabled) {
+      if (gameSettings?.autoModeSettings?.autoModeEnabled && !atlasShownRef.current) {
         dispatchGameState({ type: 'EVALUATE_AUTO_MODE_TURN_STEP', payload: { settings: gameSettings, options: { actorId: '0', boundaryType: 'actor_turn_completed' } } });
       }
 
@@ -20687,7 +20696,7 @@ function dispatchGameSettingsChange(
     } else {
       runPhase5ProactiveIntelligence();
     }
-    if (gameSettings?.autoModeSettings?.autoModeEnabled) {
+    if (gameSettings?.autoModeSettings?.autoModeEnabled && !atlasShownRef.current) {
       nextState = evaluateAutoModeTurnStep(nextState, gameSettings, { boundaryType: 'day_completed' });
       const pendingReplay = nextState.autoModeRuntime?.pendingMatchReplayEvents || [];
       if (pendingReplay.length > 0 && typeof appendReplayEvent === 'function') {
@@ -24064,7 +24073,7 @@ function dispatchGameSettingsChange(
   // the AI turn effect above, this is deliberately NOT gated on isTeamMode, since Human Automation
   // applies to the human player regardless of mode.
   useEffect(() => {
-    if (!gameSettings.humanAutomationEnabled) return;
+    if (!gameSettings.humanAutomationEnabled || atlasShownRef.current) return; // V12.0: automation rules rest while the match is played on the map
     if (gameState.gameMode !== 'game') return;
     if (gameState.currentActorId !== 'player') return;
     const key = `player:${gameState.turnCounter}`;
@@ -35638,7 +35647,9 @@ function dispatchGameSettingsChange(
   const newLook = gameSettings.atlasPlayScreen === true || atlasShown;
   const lookReader = { calm: resolveFeelMotion(gameSettings, wp4OsReduced) === 'reduced', textSize: v101TextScale };
   const dealWorld: DealWorld = { gameState, settings: gameSettings, you: player, foe: aiPlayer };
-  const atlasTurn: AtlasTurn = playerControlState.copilotHoldsControl ? 'copilot' : isHumanPlayerTurn(gameState, player) ? 'you' : 'rival';
+  // V12.0: a Co-Pilot started on the older play page gives the match back when the map opens: there only a mandate plays (atlas-pilot.ts).
+  useEffect(() => { if (atlasShown && playerControlState.copilotHoldsControl) handleTakeControl(); }, [atlasShown, playerControlState.copilotHoldsControl, handleTakeControl]);
+  const atlasTurn: AtlasTurn = playerControlState.copilotHoldsControl || (atlasShown && pilotPlays(gameState)) ? 'copilot' : isHumanPlayerTurn(gameState, player) ? 'you' : 'rival';
   // The presses of contracts and deals on the map, from their windows and from the Adviser tab.
   /** A purchase from a window over the map: the map's own button, with everything that belongs to it. */
   const buyOnMap = (key: string, shown: KernelState): void => { if (atlasHandsRef.current) atlasDesk.press(key, shown, atlasHandsRef.current); };
@@ -36451,6 +36462,7 @@ function dispatchGameSettingsChange(
           trackedSetGameSettings('direct_player_change', 'Settings', prev => PLAYER_SETTINGS.filter(one => one.key !== 'theme' && !(one.rule && running)).reduce((all, one) => playerSettingPut(all, one.key, playerSettingUsual(one)), prev));
         }),
         askAgain: () => setDontAskAgain({ ...DEFAULT_DONT_ASK }),
+        forget: () => { knownForget(); if (kernelGame.on) kernelGame.keep({ knows: undefined }); },
         older: query => navigateToSettings('home', undefined, { searchQuery: query }),
         close: () => updateUiState({ showSettings: false })
       }} />
@@ -39345,10 +39357,12 @@ function dispatchGameSettingsChange(
                 </div>
               </SettingsSection>
 
-              <SettingsSection id="interface.atlas" tab="interfaceAcc" title="🗺️ Atlas play screen" chips={['On by default']} fieldKeys={['atlasPlayScreen']}>
+              <SettingsSection id="interface.atlas" tab="interfaceAcc" title="🗺️ Atlas play screen" chips={['On by default']} fieldKeys={['atlasPlayScreen', 'moveCheck']}>
                 <AtlasSettingRow
                   on={gameSettings.atlasPlayScreen === true}
                   misfit={gameState.gameMode === 'game' ? atlasMisfit(gameState, gameSettings, wp8State?.active === true) : ''}
+                  care={guardCare(gameSettings.moveCheck)}
+                  onCare={care => updateGameSetting('moveCheck', care, { settingLabel: 'Questions before risky moves', section: 'Interface → Atlas play screen', source: 'direct_player_change' })}
                   onToggle={() => updateGameSetting('atlasPlayScreen', gameSettings.atlasPlayScreen !== true, { settingLabel: 'Atlas play screen', section: 'Interface → Atlas play screen', source: 'direct_player_change' })}
                   onClassName={`${themeStyles.success} text-white`} offClassName={themeStyles.buttonSecondary}
                 />
@@ -56241,6 +56255,7 @@ function dispatchGameSettingsChange(
 	        ))}{/* V11.0 (SECTION 20BR): the end of v115Dock.slot */}
 
 	        {/* Resource Purchase Market Modal (V5.0) */}
+        {atlasShown && uiState.showCoPilotModal && <PilotWindow desk={atlasDesk} game={kernelGame} turn={atlasTurn} version={gameState} rests={pilotRests(gameSettings, humanAutomations)} takeOver={() => atlasHandsRef.current?.takeOver()} close={() => updateUiState({ showCoPilotModal: false })} level={globalUISurfaceManager.getZIndex('copilot_console')} reader={lookReader} />}
         {atlasShown && uiState.showResourceMarket && <MarketWindow game={kernelGame} world={dealWorld} turn={atlasTurn} buy={buyOnMap} close={() => updateUiState({ showResourceMarket: false })} level={globalUISurfaceManager.getZIndex('resource_market_modal')} reader={lookReader} />}
 	        {!atlasShown && uiState.showResourceMarket && v115Dock.slot('buy', ( // V11.0 (SECTION 20BR): docked, drawn in the side panel's 💰 Market tab, Buy (otherwise this very element)
 	          <div
@@ -57046,12 +57061,14 @@ function dispatchGameSettingsChange(
     if (!confirmationDialog.isOpen) return null;
     if (newLook && confirmationDialog.type !== 'aiActionApprovalRequest' && confirmationDialog.type !== 'teamAiOverrideRequest') { // the two questions of a team keep their own window
       const { type, data } = confirmationDialog, once = isDontAskConfirmationType(type) ? type : null;
-      const risk = type === 'endDay' || type === 'endTurnLiquidation' ? evaluateGuardianRiskPipeline(v111GuardianContext(gameState, player, gameSettings, 'end_turn'))?.risks?.[0] : undefined;
+      // On the map the safety check speaks here, on the older page the Guardian.
+      const evening = type === 'endDay' || type === 'endTurnLiquidation', risk = evening && !atlasShown ? evaluateGuardianRiskPipeline(v111GuardianContext(gameState, player, gameSettings, 'end_turn'))?.risks?.[0] : undefined;
       return drawPage('approval_dialog', pageOfQuestion(confirmationDialog, {
-        quiet: once ? dontAskAgain[once] === true : null, warning: risk ? `${risk.title}. ${risk.description}` : '',
+        ...(type === 'guard' ? { guard: { safer: data?.safer ?? null, stay: data?.stay ?? 'Not now' } } : {}),
+        quiet: once ? dontAskAgain[once] === true : null, warning: evening && atlasShown && atlasHandsRef.current ? atlasDesk.dusk(atlasHandsRef.current) : risk ? `${risk.title}. ${risk.description}` : '',
         facts: data && type === 'travel' ? [{ key: 'to', label: String(REGIONS[data.region]?.name ?? data.region), text: `The trip costs ${fmtMoney(Number(data.cost))}` }]
           : data && type === 'challenge' ? [{ key: 'chance', label: `${Math.round(data.successChance * 100)}% chance`, text: `Your stake is ${fmtMoney(Number(data.wager))}` }] : []
-      }), { close: closeConfirmation, set: (key, value) => { if (key === 'quiet' && once) setDontAskAgain(prev => ({ ...prev, [once]: value === true })); }, press: key => { if (key === 'confirm') handleConfirm(); else closeConfirmation(); } });
+      }), { close: closeConfirmation, set: (key, value) => { if (key === 'quiet' && once) setDontAskAgain(prev => ({ ...prev, [once]: value === true })); }, press: key => { if (key === 'confirm') handleConfirm(); else { closeConfirmation(); if (key === 'safer') data?.instead?.(); } } });
     }
     
     return (
@@ -64410,7 +64427,15 @@ function dispatchGameSettingsChange(
   atlasHandsRef.current = {
     endDay: () => { if (gameState.day < gameSettings.totalDays) handleEndTurn(); },
     skip: () => v99RivalSleeperRef.current?.wake(),
-    takeOver: handleTakeControl,
+    takeOver: () => { if (!atlasDesk.release()) handleTakeControl(); },
+    sleep: () => { if (gameState.day < gameSettings.totalDays) handleEndTurn({ skipConfirm: true }); },
+    wanted: good => dealWanted(dealWorld, kernelGame.look()).filter(one => one.good === good).reduce((all, one) => all + one.units, 0),
+    promises: () => dealPromises({ gameState: gameStateLiveRef.current, settings: gameSettings, you: playerRef.current, foe: aiPlayerRef.current }, kernelGame.look()),
+    pays: (kind, id) => dealPays({ gameState: gameStateLiveRef.current, settings: gameSettings, you: playerRef.current, foe: aiPlayerRef.current }, kind, id),
+    care: () => guardCare(gameSettings.moveCheck),
+    asksEnd: () => dontAskAgain.endDay !== true,
+    ask: (question, go, instead) => showConfirmation('guard', question.title, question.text, 'Do it anyway', go, { safer: question.safer, stay: question.stay, instead }),
+    busy: () => confirmationDialog.isOpen || globalUISurfaceManager.hasBlockingModal(),
     final: (stake, again) => { takeChallenge(GRAND_TOUR_FINAL_CHALLENGE, stake, null, again ? 'Tourist Luck' : undefined); },
     choose: (decision, option) => contentEnabled && (gameStateLiveRef.current as any)?.contentState?.activeDilemma?.id === decision && chooseContentDilemma(option) === null,
     extra: (kind, id) => (kind === 'double' ? handleDoubleOrNothing() : kind === 'gear' ? buyEquipment(id) : kind === 'loan' ? takeAdvancedLoan(id) : kind === 'pay' ? repayAdvancedLoan(id, gameSettings.earlyRepaymentEnabled) : useSabotage(id, 'ai')),
@@ -65155,7 +65180,7 @@ function dispatchGameSettingsChange(
 
       {/* Co-Pilot Ask Modal */}
       <CoPilotModal
-        isOpen={Boolean(uiState.showCoPilotModal)}
+        isOpen={!atlasShown && Boolean(uiState.showCoPilotModal)}
         onClose={() => updateUiState({ showCoPilotModal: false })}
         gameState={coPilotViewState}
         player={player}

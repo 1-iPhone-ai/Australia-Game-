@@ -343,7 +343,7 @@ export function runV114WhatsInTheGameSelfTests(): V9SelfTestResult[] {
     const values = new Map<string, unknown>(Object.entries(DEFAULT_GAME_SETTINGS));
     const fingerprint = v113Fingerprint(json(mapKeys.map(k => [k, k === 'matchRecoveryEnabled' ? values.get(k) !== true : values.get(k)]))); // V11.3: the autosave is on by default, the one changed default
     const extra = keys.filter(k => !V110_MAP_SETTING_KEYS.includes(k)).sort();
-    return (json(d) === before && fingerprint === V113_V101_FINGERPRINTS.defaults && json(extra) === json(['atlasPlayScreen' /* V11.3 */, 'classicLayoutV101', 'contestedRules' /* V11.5 */, 'dockedPanelEnabled', 'findAnythingEnabled', 'settingsLayersEnabled', 'whatsInTheGameEnabled']) /* V11.0 (SECTION 20BU): UX-6 */ /* V11.0 (SECTION 20BR): + the side panel */ && keys.length === 606 /* V11.5: + the contested rules */) || json({ same: json(d) === before, fingerprint, extra });
+    return (json(d) === before && fingerprint === V113_V101_FINGERPRINTS.defaults && json(extra) === json(['atlasPlayScreen' /* V11.3 */, 'classicLayoutV101', 'contestedRules' /* V11.5 */, 'dockedPanelEnabled', 'findAnythingEnabled', 'moveCheck' /* V12.0 */, 'settingsLayersEnabled', 'whatsInTheGameEnabled']) /* V11.0 (SECTION 20BU): UX-6 */ /* V11.0 (SECTION 20BR): + the side panel */ && keys.length === 607 /* V11.5: + the contested rules; V12.0: + the safety check */) || json({ same: json(d) === before, fingerprint, extra });
   });
   check('v114wg_21_five_goal_groups', 'The cards are grouped by the five goal groups, in Settings\' order, each card in exactly one group, with each group\'s own count of what is on', () => {
     const view = page(pageOn(), { teamMode: true });
@@ -512,7 +512,7 @@ export function runV114WhatsInTheGameSelfTests(): V9SelfTestResult[] {
       ...V110_MAP_LAB_CARD_IDS.filter(id => !merged.some(e => e.kind === 'lab' && e.labCardId === id)),
       ...V114_MAP_CARDS.filter(([name]) => { const c = V114_CARDS.find(x => x.map === name); return !c || !merged.some(e => e.id === `${V114_FEATURE_FIND_PREFIX}${c.id}`); }).map(([name]) => name),
     ];
-    return (json(counts) === json([61, 28, 87, 599, 17, 48, 101]) && registry.length === 61 + 28 + 1 + 1 && sectionIds.length === 87 + 2 + 1 + 1 + 1 + 1 + 1 && keys.length === 599 + 5 + 1 + 1 /* V11.3: + the Atlas's section and switch; V11.5: + the contested rules' */ /* V11.0 (SECTION 20BU): + the classic switch's section and key */ /* V11.0 (SECTION 20BR): + the side panel's id, section and switch */ && lost.length === 0) || json({ counts, registry: registry.length, sections: sectionIds.length, lost: lost.slice(0, 10) });
+    return (json(counts) === json([61, 28, 87, 599, 17, 48, 101]) && registry.length === 61 + 28 + 1 + 1 && sectionIds.length === 87 + 2 + 1 + 1 + 1 + 1 + 1 && keys.length === 599 + 5 + 1 + 1 + 1 /* V11.3: + the Atlas's section and switch; V11.5: + the contested rules'; V12.0: + the safety check */ /* V11.0 (SECTION 20BU): + the classic switch's section and key */ /* V11.0 (SECTION 20BR): + the side panel's id, section and switch */ && lost.length === 0) || json({ counts, registry: registry.length, sections: sectionIds.length, lost: lost.slice(0, 10) });
   });
 
   // ---- 10. The labels and the Balance Lab's home ---------------------------------------------------------------------------------------------
@@ -539,7 +539,7 @@ export function runV114WhatsInTheGameSelfTests(): V9SelfTestResult[] {
     const counts = v113GroupKeyCounts();
     return (homes.every(h => h === V114_BALANCE_LAB_HOME) && v113GroupOfHome(V114_BALANCE_LAB_HOME) === 'tools' && json(rows.map(r => r.key)) === json(['balanceLabEnabled', 'balanceLabSandboxMode'])
       && json(log) === json(['set:balanceLabEnabled=true|Balance Lab Enabled|Balance Lab', 'set:balanceLabSandboxMode=true|Balance Lab Sandbox Mode|Balance Lab']) && lands
-      && counts.rival === 101 && counts.tools === 65 && counts.help === 66 /* V11.0 (SECTION 20BR): + the side panel; V11.3: + the Atlas switch */ && !(V113_HOME_KEYS['aiStrategyLab.main'] || []).some(k => V114_BALANCE_LAB_KEYS.includes(k))) || json({ homes, rows: rows.map(r => r.key), log, lands, counts });
+      && counts.rival === 101 && counts.tools === 65 && counts.help === 67 /* V11.0 (SECTION 20BR): + the side panel; V11.3: + the Atlas switch; V12.0: + the safety check */ && !(V113_HOME_KEYS['aiStrategyLab.main'] || []).some(k => V114_BALANCE_LAB_KEYS.includes(k))) || json({ homes, rows: rows.map(r => r.key), log, lands, counts });
   });
 
   // ---- 11. Determinism, old saves -------------------------------------------------------------------------------------------------------------

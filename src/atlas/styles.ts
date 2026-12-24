@@ -186,6 +186,9 @@ export const ATLAS_CSS = `
 .atlas-brief{position:absolute;left:18px;bottom:104px;width:min(380px,calc(100% - 36px));background:var(--atlas-surface);border-radius:16px;padding:18px 20px;box-shadow:0 10px 30px var(--atlas-cast-4)}
 .atlas-brief li{padding:6px 0;border-top:1px solid var(--atlas-rule);font-size:var(--atlas-t-line)}
 .atlas-brief ul{margin:10px 0 14px}
+.atlas-hint{display:flex;align-items:center;gap:12px;font-weight:600}
+.atlas-hint span{flex:1}
+.atlas-hint button{flex:none;max-width:46%}
 .atlas-news{position:absolute;left:18px;bottom:104px;max-width:min(380px,calc(100% - 36px));z-index:2;pointer-events:none}
 .atlas-notice{display:block;pointer-events:auto;text-align:left;border:0;border-left:6px solid var(--atlas-you);border-radius:10px;background:var(--atlas-surface);padding:10px 16px 10px 12px;font-size:var(--atlas-t-line);font-weight:600;line-height:1.35;box-shadow:0 8px 26px var(--atlas-cast-3)}
 .atlas-notice[data-tone=bad]{border-left-color:var(--atlas-foe-ink)}
@@ -234,7 +237,7 @@ export const ATLAS_CSS = `
 .atlas-list h3{margin-top:14px;font-size:var(--atlas-t-body);font-weight:800}
 .atlas-list .atlas-note:empty{display:none}
 .atlas-list .atlas-note+section .atlas-field:first-child{border-top:0}
-.atlas-window>footer{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;border-top:1px solid var(--atlas-rule)}
+.atlas-window>footer{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;border-top:1px solid var(--atlas-rule)}.atlas-window>footer small{display:block;font-weight:400}
 .atlas-window[data-asks=true]{width:min(460px,100%)}
 .atlas-lane{position:fixed;left:18px;top:148px;width:min(520px,calc(100vw - 36px));display:grid;justify-items:start;gap:8px;pointer-events:none}
 @media (max-width:979px){.atlas-lane{left:12px;top:max(8px,env(safe-area-inset-top));width:calc(100vw - 24px)}}

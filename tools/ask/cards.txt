@@ -129,8 +129,12 @@ do/repay | Pay my loan back now | They ORDER the game to pay the loan back.
 pick | Do that | They accept what was just recommended ("yes, do that"), or pick the first, second or last of several.
 last | What just happened? | What just happened, what the last move or the last night brought.
 handover/on | Play for me | The game (Co-Pilot) should play for them for a while.
+handover/money | Look after my money while I play | The game should take care of their money only: sell their goods, pay back loans, work with spare actions, while they play the rest themselves.
+handover/region | Win {region|a region} for me | The game should win one certain region for them (name it), perhaps by a certain day or for a certain amount.
+handover/limits | What is the Co-Pilot allowed to do? | What the Co-Pilot may do and spend, its limits, when it stops by itself.
 handover/off | Stop playing for me | The game should stop playing for them; they want to play themselves again.
 handover/status | What has the Co-Pilot done for me? | What the Co-Pilot is doing, or has done, for them.
+handover/known | What do you know about me? | What the game has learned about their own habits and way of playing, what it uses that for, and how to make it forget.
 explain/copilot | What is the Co-Pilot good for? | What the Co-Pilot is and what it is good for.
 facts/save | How do I save the match? | How to save the match and go on another day.
 facts/undo | Can I take a move back? | Whether a move or a day they ended by mistake can be taken back.
@@ -149,6 +153,7 @@ why/chance | Why is my win chance so different from my lead? | Why the win chanc
 why/best | When was I furthest ahead? | On which day their lead was biggest or smallest, when the match turned.
 rival/who | Who am I playing against? | Which character the rival plays, what it can do, which level it has.
 rival/bag | What is {rival} carrying? | Which goods the rival carries.
+rival/said | What did {rival} say? | What the rival says or has announced, whether it means it or is bluffing, and whether its words can be trusted.
 rival/hurt | Can I do anything against {rival}? | Whether the two sides can harm, rob, block or trade with each other, in either direction.
 rival/why | What does {rival} want in {region|its next region}? | Why the rival goes, or went, to a certain region.
 region/fare | Why does the trip to {region|another region} cost so much? | How a fare is made up (distance, weather, season, own discount), or why it is dearer or cheaper than before.

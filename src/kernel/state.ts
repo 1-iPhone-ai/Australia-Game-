@@ -277,6 +277,8 @@ export interface KernelRules {
   readonly talks?: true;
   /** The older rule of businesses: each side may own one in every region, from anywhere, for good. How many actions buying one takes, per side. Only written when it is on; contested matches have businesses of their own. */
   readonly assets?: readonly [number, number];
+  /** Nobody borrows: only in the view of a player whose orders forbid it (mandate.ts), never in a match itself. */
+  readonly noLoans?: true;
   readonly ceiling: number;
   readonly payCurve: boolean;
   readonly handicap: boolean;

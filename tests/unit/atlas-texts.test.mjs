@@ -9,7 +9,7 @@ import { CHARACTERS, generator } from './sides.mjs';
 
 const g = await game(), T = g.kernelTables(false);
 const LAYERS = ['holder', 'value', 'rival'], DESK = { tab: 'region', layer: 'holder', question: null };
-const FREE_KEYS = /^(menu:market|day:\d+|now|end-day|skip|new-match|results|sell:all|shop:\d+)$/;
+const FREE_KEYS = /^(menu:market|day:\d+|now|end-day|skip|new-match|results|sell:all|shop:\d+|pilot:steps)$/;
 
 /** Every button, text and bar of a view. */
 function* parts(x, name = '') {

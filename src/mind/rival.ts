@@ -7,7 +7,7 @@ import { mindRegionLimit } from './goal';
 import { MIND_STEADY, mindAgain, mindBorrow, mindForage, mindRepay, type MindStyle } from './forage';
 import { MIND_REACH, MIND_SOLITARY, mindOneStep, type MindReach } from './contend';
 import { mindTour } from './tour';
-import { MIND_FAR, mindLook, type MindSight } from './plan';
+import { MIND_FAR, mindLook, type MindSight, mindStaysIn } from './plan';
 import { type MindLevel } from './forecast';
 import { type MindNotes } from './notes';
 // </imports>
@@ -45,7 +45,7 @@ const mindMeeting = (medium: MindTuned, hard: MindTuned, expert: MindTuned): Rea
 export const MIND_MINDS: Readonly<Record<KernelGoal, Readonly<Record<MindLevel, MindRivalMind>>>> = {
   money: mindMeeting({ extra: 0, evenings: [0.15, 0.85] }, { extra: 7, evenings: [0.3, 0.4, 0.3] }, { extra: 3, evenings: [0.3, 0.3, 0.2, 0.2] }),
   netWorth: mindMeeting({ extra: 0, evenings: [0.15, 0.85] }, { extra: 7, evenings: [0.3, 0.4, 0.3] }, { extra: 2.5, evenings: [0.3, 0.3, 0.2, 0.2] }),
-  challenges: mindMeeting({ extra: 5, evenings: [0.15, 0.85] }, { extra: 2, evenings: [0.3, 0.4, 0.3] }, { extra: 0.6 }),
+  challenges: mindMeeting({ extra: 5, evenings: [0, 1] }, { extra: 3.5, evenings: [0.3, 0.4, 0.3] }, { extra: 0.6, evenings: [0.4, 0.35, 0.25] }),
   regions: mindMeeting({ extra: 10, evenings: [0.3, 0.7] }, { extra: 9 }, { extra: 5.3 })
 };
 /** The levels where the sides do not meet (Classic rules): nothing to read, nothing to deny. What counts decides what makes a level strong. */
@@ -84,6 +84,9 @@ export function mindThinks(s: KernelState, seat: KernelSeat, mind: Pick<MindRiva
 
 /** The rival's next move, or null to end its turn. `noise` (0 to 1 random numbers) is only asked for by a level that slips. */
 export function mindRivalMove(s: KernelState, seat: KernelSeat, level: MindLevel, notes: MindNotes | null, noise: () => number): KernelMove | null {
+  return mindStaysIn(s, seat, mindRivalChoice(s, seat, level, notes, noise));
+}
+function mindRivalChoice(s: KernelState, seat: KernelSeat, level: MindLevel, notes: MindNotes | null, noise: () => number): KernelMove | null {
   const again = mindAgain(s, seat); if (again) return again;
   const mind = mindRivalMind(s, level), reads = notes !== null && mind.sees === 'far' && mind.sight.evenings.length > 0, usual = mindThinks(s, seat, mind, reads ? notes.bent(s, mind.style) : mind.style, noise, reads ? notes.expects(s) : undefined);
   const free = !usual || usual.t === 'sell' || usual.t === 'repay' || usual.t === 'borrow' || usual.t === 'decide';

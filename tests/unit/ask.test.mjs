@@ -27,7 +27,7 @@ const AUDIT = {
 const EIGHT = {
   'Why am I losing?': 'why', "why am i behind": 'why', 'What would you do in my position?': 'move', 'what would you do': 'move', 'What is my opponent planning?': 'rival/next', 'whats the rival up to': 'rival/next',
   'What is the best strategy for the next five turns?': 'plan', 'plan for the next 5 days': 'plan', 'What happens if I invest everything in this region?': 'whatif/stake', 'what if i put all my money in tasmania': 'whatif/stake',
-  'How can I recover?': 'recover', 'how do i get back into this': 'recover', 'Which of these three strategies is best?': 'compare/plans', 'which plan is best': 'compare/plans', 'Can you manage my economy while I focus elsewhere?': 'handover/on', 'take over for me': 'handover/on'
+  'How can I recover?': 'recover', 'how do i get back into this': 'recover', 'Which of these three strategies is best?': 'compare/plans', 'which plan is best': 'compare/plans', 'Can you manage my economy while I focus elsewhere?': 'handover/money', 'take over for me': 'handover/on'
 };
 
 test('the questions of the audit and the eight of the plan are read as what they ask', () => {

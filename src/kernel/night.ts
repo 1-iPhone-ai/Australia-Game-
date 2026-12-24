@@ -80,7 +80,7 @@ function kernelInterest(side: KernelSide): number {
 }
 
 /** Sells the dearest goods first, at three quarters of their price, until the side has $50 again. */
-function kernelForcedSale(s: KernelState, side: KernelSide, prices: readonly number[]): number {
+export function kernelForcedSale(s: KernelState, side: KernelSide, prices: readonly number[]): number {
   if (side.cash >= BANKRUPTCY_THRESHOLD || side.held === 0) return 0;
   const t = s.rules.tables;
   const order: Array<{ good: number; value: number }> = [];

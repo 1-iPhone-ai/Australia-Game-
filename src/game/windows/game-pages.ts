@@ -6,7 +6,7 @@ import { fmtMoney, saveUpgradeNoticeDue } from '../data/foundations-v99';
 import { savePreviewChallengeLine } from '../rival/match-flow';
 import { describeSaveRepairs, type LeaveMatchPrompt } from '../saves/session-safety';
 import { confirmationInitialFocus } from '../screens/play-screen-v99';
-import { type AtlasBlock, type AtlasPage, type AtlasPagePart, type AtlasRow } from '../../atlas/types';
+import { type AtlasBlock, type AtlasMove, type AtlasPage, type AtlasPagePart, type AtlasRow } from '../../atlas/types';
 import { type DayLogDay } from './day-log';
 // </imports>
 // ============================================================================
@@ -24,7 +24,7 @@ const pageRow = (key: string, label: string, text: string): AtlasRow => ({ key, 
 // ---- Questions -------------------------------------------------------------------------------------------------------
 
 /** `quiet` = whether this kind of question is switched off for the future; null = it is always asked. */
-export function pageOfQuestion(q: { readonly type: string | null; readonly title: string; readonly message: string; readonly confirmText: string }, o: { readonly quiet: boolean | null; readonly facts: readonly AtlasRow[]; readonly warning: string }): AtlasPage {
+export function pageOfQuestion(q: { readonly type: string | null; readonly title: string; readonly message: string; readonly confirmText: string }, o: { readonly quiet: boolean | null; readonly facts: readonly AtlasRow[]; readonly warning: string; /** The safety check: the button for the safer move, or the one that leaves everything as it is. */ readonly guard?: { readonly safer: AtlasMove | null; readonly stay: string } }): AtlasPage {
   const first = confirmationInitialFocus(q.type) === 'cancel' ? 'cancel' : 'confirm';
   return {
     name: 'question', title: gameWords(q.title), asks: true,
@@ -32,7 +32,8 @@ export function pageOfQuestion(q: { readonly type: string | null; readonly title
       key: 'question', blocks: [...pageText(q.message), ...(o.facts.length > 0 ? [{ kind: 'facts' as const, rows: o.facts }] : [])],
       ...(o.quiet === null ? {} : { fields: [{ kind: 'switch' as const, key: 'quiet', label: "Don't ask this again", on: o.quiet }] })
     }, ...(o.warning === '' ? [] : [{ key: 'warning', alert: true, blocks: pageText(o.warning) }])],
-    actions: [{ key: 'confirm', title: gameWords(q.confirmText), style: 'main', first: first === 'confirm' }, { key: 'cancel', title: 'Cancel', first: first === 'cancel' }]
+    actions: o.guard ? [{ ...(o.guard.safer ?? { title: o.guard.stay }), key: o.guard.safer === null ? 'cancel' : 'safer', style: 'main', first: true }, { key: 'confirm', title: gameWords(q.confirmText) }]
+      : [{ key: 'confirm', title: gameWords(q.confirmText), style: 'main', first: first === 'confirm' }, { key: 'cancel', title: 'Cancel', first: first === 'cancel' }]
   };
 }
 

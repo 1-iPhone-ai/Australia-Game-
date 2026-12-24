@@ -1,7 +1,8 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { DEFAULT_GAME_SETTINGS } from '../data/default-settings';
 import { type AtlasField, type AtlasFieldValue, type AtlasOption, type AtlasSettingsView } from '../../atlas/types';
-import { atlasCash, atlasMany } from '../play/atlas-quotes';
+import { atlasMany } from '../play/atlas-quotes';
+import { type Known, knownText } from '../play/atlas-known';
 // </imports>
 // ============================================================================
 // THE SETTINGS A PLAYER CAN CHANGE (V12.0)
@@ -69,10 +70,7 @@ export const PLAYER_SETTINGS: readonly PlayerSetting[] = [
   { key: 'opponentPersonalityEnabled', group: 'rival', kind: 'switch', label: 'It comments on the match', text: 'In a Classic match your rival now and then says how it sees the match. In contested matches it always talks.', words: 'personality voice talk lines' },
   { key: 'adaptiveAiTauntsEnabled', group: 'rival', kind: 'switch', label: 'It teases you', text: 'In a Classic match, short and cheeky lines when it feels ahead.', words: 'taunts jokes trash talk' },
   // ---- Help from the AI
-  { key: 'guardianAiSettings.enabled', group: 'help', kind: 'switch', label: 'Guardian', text: 'Asks before a move that could cost you the match.', words: 'warning protect safety mistakes confirm' },
-  { key: 'guardianAiSettings.protectionLevel', group: 'help', kind: 'list', label: 'What it warns about', options: [{ value: 'critical_only', label: 'Only disasters' }, { value: 'major_mistakes', label: 'Big mistakes' }, { value: 'strategic_caution', label: 'Risky plans too' }, { value: 'maximum_protection', label: 'Everything it sees' }], needs: { key: 'guardianAiSettings.enabled', why: 'Switch the Guardian on first.' }, words: 'guardian level protection' },
-  { key: 'coPilotSettings.spendingCaps.minimumCashReserve', group: 'help', kind: 'range', label: 'Cash the Co-Pilot keeps', text: 'When it plays for you, it never goes below this.', min: 0, max: 2000, step: 50, shown: atlasCash, words: 'copilot reserve floor money limit autopilot' },
-  { key: 'coPilotSettings.spendingCaps.maximumSpendPerAction', group: 'help', kind: 'range', label: 'Its largest payment', text: 'The most the Co-Pilot may spend on one move.', min: 100, max: 5000, step: 100, shown: atlasCash, words: 'copilot spend cap limit autopilot' },
+  { key: 'moveCheck', group: 'help', kind: 'segments', label: 'Questions before risky moves', text: 'It asks once, with the numbers and a safer move, and never stops you.', options: [{ value: 'off', label: 'Never' }, { value: 'quiet', label: 'Real danger' }, { value: 'careful', label: 'Every cost' }], words: 'guardian warning protect safety mistakes confirm ask risk' },
   // ---- Display
   { key: 'accessibilitySettings.textScaleMultiplier', group: 'display', kind: 'range', label: 'Text size', min: 0.8, max: 1.5, step: 0.05, shown: playerShare, words: 'font bigger larger zoom accessibility' },
   { key: 'reducedMotion', group: 'display', kind: 'segments', label: 'Movement', text: 'Trips, dice and the turn of a day can stand still.', options: [{ value: 'system', label: 'Like this device' }, { value: 'on', label: 'Less' }, { value: 'off', label: 'Full' }], words: 'reduced motion animation accessibility' },
@@ -131,29 +129,35 @@ export interface PlayerSettingsScene {
   readonly query: string;
   /** How many confirmations were switched off with "Don't ask again". */
   readonly quiet: number;
+  /** What the Co-Pilot has learned about the player. */
+  readonly known: Known | null;
 }
 const PLAYER_RULE_FIXED = 'Part of this match. Choose it in the setup of the next one.';
 /** Settings whose name, text or words hold every word of the question. */
+const playerWords = (text: string): string[] => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(word => word !== '');
 export function playerSettingsFound(query: string): readonly PlayerSetting[] {
-  const words = query.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(word => word !== '');
+  const words = playerWords(query);
   if (words.length === 0) return [];
   const text = (one: PlayerSetting): string => [one.label, one.text ?? '', one.words ?? '', PLAYER_SETTING_GROUPS.find(group => group.key === one.group)!.spoken, ...(one.options ?? []).map(option => option.label)].join(' ').toLowerCase();
   const inName = (one: PlayerSetting): boolean => words.every(word => one.label.toLowerCase().includes(word));
   return PLAYER_SETTINGS.filter(one => { const all = text(one); return words.every(word => all.includes(word)); }).sort((a, b) => Number(inName(b)) - Number(inName(a)));
 }
-export function playerSettingsView({ settings, theme, running, group, query, quiet }: PlayerSettingsScene): AtlasSettingsView {
+export function playerSettingsView({ settings, theme, running, group, query, quiet, known }: PlayerSettingsScene): AtlasSettingsView {
   const field = (one: PlayerSetting): AtlasField => {
     const needs = one.needs && playerSettingValue(playerSetting(one.needs.key)!, settings, theme) !== true ? one.needs.why : undefined;
     return playerField(one, playerSettingValue(one, settings, theme), one.rule && running ? PLAYER_RULE_FIXED : needs);
   };
-  const asking = query.trim() !== '', found = asking ? playerSettingsFound(query) : [], title = (key: PlayerSettingGroup): string => PLAYER_SETTING_GROUPS.find(one => one.key === key)!.spoken;
-  const again: AtlasField = { kind: 'press', key: 'ask-again', label: 'Questions before a move', text: quiet === 0 ? 'Nothing is switched off: the game asks wherever it can.' : `You switched ${atlasMany(quiet, 'question')} off.`, title: 'Ask me again', ...(quiet === 0 ? { blocked: '' } : {}) };
+  const asking = query.trim() !== '', found = asking ? playerSettingsFound(query) : [], wanted = playerWords(query), title = (key: PlayerSettingGroup): string => PLAYER_SETTING_GROUPS.find(one => one.key === key)!.spoken;
+  const again: AtlasField = { kind: 'press', key: 'ask-again', label: 'Questions you switched off', text: quiet === 0 ? 'None: the game asks wherever it can.' : `You switched ${atlasMany(quiet, 'question')} off.`, title: 'Ask me again', ...(quiet === 0 ? { blocked: '' } : {}) };
+  const learned: AtlasField = { kind: 'press', key: 'forget-me', label: 'What the Co-Pilot knows about you', text: knownText(known), title: 'Forget it', ...(known ? {} : { blocked: '' }) };
+  // These two are no settings but buttons beside them. The search finds them all the same.
+  const beside = !asking ? [again, learned] : [[again, 'do not ask again confirmation confirm before a move'], [learned, 'co pilot copilot habits style memory learned privacy data delete assistants']].filter(([one, more]) => wanted.length > 0 && wanted.every(word => `${(one as AtlasField).label} ${more as string}`.toLowerCase().includes(word))).map(([one]) => one as AtlasField);
   const sections = asking
-    ? PLAYER_SETTING_GROUPS.map(one => ({ key: one.key, title: title(one.key), fields: found.filter(two => two.group === one.key).map(field) })).filter(section => section.fields.length > 0)
-    : [{ key: group, title: '', fields: [...PLAYER_SETTINGS.filter(one => one.group === group).map(field), ...(group === 'help' ? [again] : [])] }];
+    ? PLAYER_SETTING_GROUPS.map(one => ({ key: one.key, title: title(one.key), fields: [...found.filter(two => two.group === one.key).map(field), ...(one.key === 'help' ? beside : [])] })).filter(section => section.fields.length > 0)
+    : [{ key: group, title: '', fields: [...PLAYER_SETTINGS.filter(one => one.group === group).map(field), ...(group === 'help' ? beside : [])] }];
   return {
     title: 'Settings', query, hint: 'Search the settings', groups: PLAYER_SETTING_GROUPS.map(one => ({ key: one.key, title: one.title, spoken: one.spoken })), open: group, sections,
-    note: asking ? (found.length === 0 ? 'Nothing here goes by that name. The older settings page has hundreds more.' : atlasMany(found.length, 'setting')) : group === 'match' ? (running ? 'The rules of this match stay as they are until it is over.' : 'These rules count for the next match. The setup offers the same ones.') : '',
+    note: asking ? (found.length + beside.length === 0 ? 'Nothing here goes by that name. The older settings page has hundreds more.' : atlasMany(found.length + beside.length, 'setting')) : group === 'match' ? (running ? 'The rules of this match stay as they are until it is over.' : 'These rules count for the next match. The setup offers the same ones.') : '',
     actions: [{ key: 'older', title: asking ? 'Search the older settings' : 'All older settings' }, { key: 'usual', title: 'Back to the usual' }]
   };
 }

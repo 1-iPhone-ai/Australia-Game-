@@ -80,7 +80,7 @@ export function Atlas({ view, ui, on, calm = false, textSize }: AtlasProps) {
       <AtlasStrip layer={ui.layer} rivalName={view.rivalName} holdName={view.holdName} legend={view.map.legend} onLayer={on.showLayer} onMenu={on.openMenu} />
       <div className="atlas-map" ref={map}><AtlasMap view={view.map} layer={ui.layer} selected={ui.region} nearSite={nearSite} scale={size.scale} narrow={size.narrow} name="Map of Australia. Arrow keys move between places, Enter opens one." over={view.over} onSelect={press} /></div>
       {size.column && view.lesson && <AtlasLessonLine lesson={view.lesson} />}
-      {view.briefing && <AtlasMorning briefing={view.briefing} onClose={on.closeBriefing} />}
+      {view.briefing && <AtlasMorning briefing={view.briefing} onClose={on.closeBriefing} onPlay={on.play} />}
       <div className="atlas-news" role="status">{view.notice && !view.reveal && <AtlasNoticeLine key={view.notice.key} notice={view.notice} onClose={() => closeNotice?.()} />}</div>
       <AtlasSheet ui={ui} region={view.region} adviser={view.adviser} plan={view.plan} lesson={size.column ? null : view.lesson} nearSite={nearSite} on={on} />
       <AtlasActionBar dock={view.dock} onPlay={on.play} onEnd={on.endDay} />

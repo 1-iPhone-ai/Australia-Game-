@@ -13,6 +13,7 @@ import { type AtlasBlock, type AtlasMove, type AtlasPage, type AtlasPagePart, ty
 import { kernelNumber, kernelRecord } from '../../kernel/tables';
 import { kernelCopy, kernelList, type KernelState } from '../../kernel/state';
 import { KERNEL_SPACE, kernelActionsLeft, kernelFare, kernelHolder, type KernelMove, kernelPurchase, kernelSale } from '../../kernel/play';
+import { type GuardPromise } from '../../mind/guard';
 import { atlasBlocked, atlasCash, atlasKey, atlasList, atlasMany, atlasPlus } from '../play/atlas-quotes';
 import { atlasRegionName, type AtlasScene, atlasSum } from '../play/atlas-view';
 import { atlasWantsLand } from '../play/atlas-aim';
@@ -152,6 +153,32 @@ export function dealContracts({ gameState, settings, you }: DealWorld, scene: De
     if (buy && purchase) moves.unshift({ key: atlasKey(purchase), title: `Buy ${buy.units} ${s.rules.tables.goods[buy.good]}, ${atlasCash(atlasSum(kernelPurchase(s, 0, buy.good, buy.units)))}`, spoken: `Buy ${buy.units} ${s.rules.tables.goods[buy.good]} for ${base.title}`, style: hands === undefined || moves[0]?.blocked !== undefined ? 'main' : 'plain', ...(off === undefined ? {} : { blocked: off }) });
     return [{ ...base, state: 'running', until, next: done ? 'Everything is done: the money waits for you.' : next, worth: '', gain, moves }];
   }).sort((a, b) => order[a.state] - order[b.state] || b.gain - a.gain);
+}
+
+/** What the player has agreed on and can still keep, for the safety check: goods and nights a running contract needs, one that can be finished now and ends tonight, a payment for a region. */
+export function dealPromises(world: DealWorld | null | undefined, s: KernelState): readonly GuardPromise[] {
+  if (!world || s.over) return [];
+  const { gameState, settings, you } = world, rules = dealRules(world), t = s.rules.tables, side = s.sides[0], nights = s.rules.totalDays - s.day, takes = getActionPointCost('contract_objective', settings as GameSettingsState, false), out: GuardPromise[] = [];
+  for (const raw of rules.contracts ? listRegionalContracts(gameState) as unknown[] : []) {
+    const c = kernelRecord(raw), id = String(c.id), title = regionalSays(String(c.title ?? id)), done = contractObjectivesDone(c), left = done ? nights : Math.min(Math.max(1, kernelNumber(c.turnsRemaining, 1)), nights), button: V111WorldButton = done ? 'fulfil' : 'deliver';
+    if (c.status !== 'active') continue;
+    let ready = true;
+    for (const one of kernelList(c.objectives).map(kernelRecord)) {
+      const rest = one.completed === true ? 0 : Math.max(0, kernelNumber(one.targetValue) - kernelNumber(one.currentProgress)), region = t.regions.indexOf(String(one.targetRegion ?? '')), good = t.goodOf[String(one.targetItem)];
+      if (rest <= 0) continue;
+      if (one.type === 'maintain_presence') { ready = false; if (region >= 0 && rest <= left) out.push({ kind: 'stay', title, region, nights: rest, left }); } else if (one.type === 'deliver_resource') { ready = ready && good !== undefined && side.goods[good] >= rest; if (good !== undefined) out.push({ kind: 'goods', title, good, units: rest }); } else ready = ready && one.type === 'invest_capital' && side.cash >= rest;
+    }
+    if (left <= 1 && ready && (!s.rules.limited || kernelActionsLeft(s, 0) >= takes) && !v111WorldBlocker(button, { contractId: id }, gameState, you, settings)) out.push({ kind: 'due', title, key: `${button}:${id}`, button: done ? 'Collect the money' : 'Finish it now' });
+  }
+  if (rules.offers) for (const p of kernelList(kernelRecord(gameState).proposals) as readonly Proposal[]) if (p.status === 'accepted' && proposalPayer(p) === 'player' && dealPrice(p) > 0) out.push({ kind: 'pay', title: '', region: t.regions.indexOf(p.region), amount: dealPrice(p), until: s.rules.totalDays - 1 });
+  return out;
+}
+/** The cash that a button of a contract or a deal takes. */
+export function dealPays({ gameState, you }: DealWorld, kind: string, id: string): number {
+  if (kind === 'deliver') { const c = listRegionalContracts(gameState).find((one: { id?: string }) => one?.id === id); return c ? v111DeliveryCash(c, you) : 0; }
+  if (kind !== 'deal' && kind !== 'settle') return 0;
+  const p = (kernelList(kernelRecord(gameState).proposals) as readonly Proposal[]).find(one => one.id === id);
+  return p && proposalPayer(p) === 'player' ? dealPrice(p) : 0;
 }
 
 /** What running contracts still ask for and the market here sells: which good, how many, for which contract. */

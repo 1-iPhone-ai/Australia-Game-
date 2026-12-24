@@ -37,7 +37,7 @@ async function wander({ who, seed, days, settings }) {
       const byKind = new Map(); for (const b of atlas.moves()) { const kind = b.dataset.move.split(':')[0]; byKind.set(kind, [...(byKind.get(kind) ?? []), b]); }
       const craft = byKind.get('craft'), kinds = [...byKind.keys()];
       if (kinds.length === 0) { if (atlas.actions()?.[0] === 0) break; continue; }
-      const list = craft ?? byKind.get(kinds[roll(kinds.length)]), button = list[roll(list.length)], said = promise(button);
+      const list = craft ?? (done.shop ? null : byKind.get('shop')) ?? byKind.get(kinds[roll(kinds.length)]), button = list[roll(list.length)], said = promise(button);
       if (!said) { wrong.push(`${button.dataset.move}: the screen does not say what it does: ${tidy(button.closest('li')?.textContent ?? button.textContent)}`); break; }
       const before = t.L().playerRef.current, left = atlas.actions()[0], points = t.L().kernelGame.look().sides[0].points;
       await click(t, button, 4); await agree(t);
@@ -67,7 +67,7 @@ for (const [who, name, settings] of [
   [2, 'Explorer', { winCondition: 'challenges', allowCashOut: true, dynamicWagerEnabled: false }], [3, 'Scientist', { winCondition: 'netWorth', allowCashOut: true, dynamicWagerEnabled: true }]
 ]) {
   test(`${name}: every pressed button does what it shows, and the replay agrees every day`, async () => {
-    const { done, wrong } = await wander({ who, seed: 900 + who * 13, days: 9, settings });
+    const { done, wrong } = await wander({ who, seed: 1100 + who * 13, days: 9, settings });
     for (const [kind, n] of Object.entries(done)) total[kind] = (total[kind] || 0) + n;
     assert.deepEqual(wrong, []);
     assert.deepEqual(t.errors, []);

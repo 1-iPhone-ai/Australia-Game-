@@ -1,12 +1,12 @@
 # Every setting of the game
 
-Written by `node tools/settings-table.mjs` from the running game (606 names in `DEFAULT_GAME_SETTINGS`). Do not edit by hand.
+Written by `node tools/settings-table.mjs` from the running game (607 names in `DEFAULT_GAME_SETTINGS`). Do not edit by hand.
 
 A save keeps every one of these names. Loading reads them all, whatever became of their place on the screen, so a save made by any version loads and its match goes on by the rules it began with.
 
-## 1. In the settings window and the setup (36)
+## 1. In the settings window and the setup (33)
 
-Each of them is proven to change something by `tests/live/a19-settings-work.test.mjs` or by the tests of the Co-Pilot and the Guardian.
+Each of them is proven to change something by `tests/live/a19-settings-work.test.mjs`.
 
 | Group | Name | Kept as | As the game comes | Can change |
 | --- | --- | --- | --- | --- |
@@ -31,10 +31,7 @@ Each of them is proven to change something by `tests/live/a19-settings-work.test
 | Rival | It teases you | `adaptiveAiTauntsEnabled` | false | at any time |
 | Rival | It comments on the match | `opponentPersonalityEnabled` | false | at any time |
 | Rival | The rival’s turn | `rivalTurnPace` | normal | at any time |
-| Help | Cash the Co-Pilot keeps | `coPilotSettings.spendingCaps.minimumCashReserve` | 250 | at any time |
-| Help | Its largest payment | `coPilotSettings.spendingCaps.maximumSpendPerAction` | 2500 | at any time |
-| Help | Guardian | `guardianAiSettings.enabled` | false | at any time |
-| Help | What it warns about | `guardianAiSettings.protectionLevel` | major_mistakes | at any time |
+| Help | Questions before risky moves | `moveCheck` | quiet | at any time |
 | Display | Text size | `accessibilitySettings.textScaleMultiplier` | 1 | at any time |
 | Display | Strong keyboard frame | `accessibilitySettings.highContrastFocusRings` | true | at any time |
 | Display | Movement | `reducedMotion` | system | at any time |
@@ -47,7 +44,7 @@ Each of them is proven to change something by `tests/live/a19-settings-work.test
 | Saves | Ask before the page closes | `warnBeforeUnloadEnabled` | false | at any time |
 | Saves | Match of the day with set rules | `dailyFixedRulesEnabled` | false | at any time |
 
-## 2. Only on the older settings page (538)
+## 2. Only on the older settings page (540)
 
 Reached through Settings, "All older settings". They belong to the older play page, to team matches and to the systems of "Nation" and "Everything". They go together with the older page (planned for V12.1); until then nothing about them changes.
 
@@ -302,6 +299,8 @@ Reached through Settings, "All older settings". They belong to the older play pa
 | Human Co-Pilot AI & Takeover Controls | `guardianFloatingPosition` | Guardian button position | {"x":20,"y":20} |
 | Human Co-Pilot AI & Takeover Controls | `allowGuardianFloatingButtonDragging` | Allow dragging the Guardian button | false |
 | Human Co-Pilot AI & Takeover Controls | `rememberGuardianFloatingPosition` | Remember the Guardian button position | false |
+| Human Co-Pilot AI & Takeover Controls | `coPilotSettings` | Co-Pilot options | a group of values |
+| Human Co-Pilot AI & Takeover Controls | `guardianAiSettings` | Guardian AI options | a group of values |
 | Human Co-Pilot AI & Takeover Controls | `commandCenterSettings` | AI Command Center settings | a group of values |
 | Human Co-Pilot AI & Takeover Controls | `strategyPlannerSettings` | Strategy Planner options | a group of values |
 | Human Player Automation | `humanAutomationEnabled` | Human Player Automation | false |

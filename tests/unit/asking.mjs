@@ -6,7 +6,7 @@ export function asking(g) {
   const about = scene => ({ names: g.askNamesIn(scene.s, scene.rival), best: scene.s.over || scene.wait ? null : g.atlasAdvice({ s: scene.s, stake: null, ahead: scene.ahead, foresee: scene.foresee, aim: scene.aim ?? null }) });
   const texts = said => [said.title, ...said.next, ...said.blocks.flatMap(b => (b.text !== undefined ? [b.text] : b.rows.flatMap(r => (typeof r === 'string' ? [r] : [r.label, r.text, r.note, r.title, r.detail, r.move?.title, r.move?.detail])))).filter(x => x !== undefined)];
   const buttons = said => said.blocks.flatMap(b => (b.kind === 'moves' ? b.rows : b.kind === 'facts' ? b.rows.flatMap(r => (r.move ? [r.move] : [])) : []));
-  const FREE = /^(day:|now|end-day|skip|new-match|menu:|find:|take-over|final:|choose:|ask:|gear:|harm:|loan:|pay:|double$|accept:|deliver:|fulfil:|agree:|deal:|decline:|settle:|withdraw:)/;
+  const FREE = /^(day:|now|end-day|skip|new-match|menu:|find:|take-over|final:|choose:|ask:|gear:|harm:|loan:|pay:|double$|accept:|deliver:|fulfil:|agree:|deal:|decline:|settle:|withdraw:|pilot:|known:|go:)/;
 
   /** Asks, and checks what is true of every answer. */
   function ask(scene, text, last = null, offered = []) {

@@ -25,7 +25,8 @@ import {
   ASK_NO_REQUEST, askCounts, askCountsMoney, askDo, askFacts, askHead, askInstead, askLandCounts, askLower, askNextSeason, askPoints, askRow,
   type AskSaid, askSite, askStanding, type AskTable, askText,
 } from './ask-parts';
-import { askSayHandover, askWaiting } from './ask-moves';
+import { askWaiting } from './ask-moves';
+import { askSayHandover } from './ask-handover';
 import { ASK_LEVELS } from './ask-match';
 import { askSayContracts, askSayDeals, askSayDouble, askSayGear, askSaySlow } from './ask-extras';
 import { askContestRegion, askEasy, askOnce, askSayBusiness, askSayDecision, askSayDecisions, askTurns } from './ask-contest';
@@ -289,7 +290,7 @@ export function askExplain(c: AskTable, topic: string, r: AskRequest = ASK_NO_RE
     case 'worth': return askSayWorth(c, r);
     case 'sites': return { ...say('You stake money on an attempt: a win pays a prize, a loss takes the stake.', `You keep the stake when you win, and the prize is larger the lower the odds are. ${s.rules.contest?.shared ? `${askOnce(c)} It opens again when the season turns.` : 'A site you have won opens again when the season turns.'}`, 'Odds grow with your level and the ability that fits, and change with weather and season.'), next: ['Which site is best?', 'What do my odds depend on?', next[0]] };
     case 'fog': return say('With fog of war on, assistants only use what you could have seen.', 'It hides nothing on the play screen. It is a setting, and off unless you switch it on.');
-    case 'guardian': return say('Guardian warns before a serious mistake.', 'It checks moves that the Co-Pilot or an automation wants to make, and your own when you ask for that. It never plays by itself. You choose in the settings how strict it is.');
+    case 'guardian': if (!c.old) return { title: 'Before a move that could cost you the match, the game asks once.', blocks: [askText('It looks at what is left tonight if the move goes wrong, the way back, the days left, the odds, and what you promised. It never forbids a move: “Do it anyway” is always there. The Co-Pilot stops at the same point and hands back.'), askDo([askSeek('Questions before risky moves', 'Choose how often it asks')])], next }; return say('Guardian warns before a serious mistake.', 'It checks moves that the Co-Pilot or an automation wants to make, and your own when you ask for that. It never plays by itself. You choose in the settings how strict it is.');
     case 'copilot': return askSayHandover(c, { ...ASK_NO_REQUEST, about: 'on' });
     case 'equipment': return c.old ? say('Equipment helps your moves for the rest of the match.', 'It is an optional rule. When it is on, the shop is in the menu. Each piece has its price and says what it changes.') : askSayGear(c);
     case 'sabotage': return c.old ? say('Sabotage hurts the other side for a few days.', 'It is an optional rule. When it is on, it is in the menu, and the rival may use it too.') : askSaySlow(c);

@@ -234,7 +234,7 @@ Newest milestone last. Each entry says what changed, where, and how it was check
 
 **The adviser looks ahead in the same way** on the contested map, and so does the first step of the forecast. The forecast and the arrows were fitted again for the two new kinds of matches. An arrow now mixes sixteen quick guesses with one full look of the level's own judgement in the rival's place; it knows public facts and the rival's announcement, never its aim or its notes.
 
-**New numbers for the contested map** (`src/kernel/contest.ts`): a held region pays $500, $700, $1,100 and $2,200 a night in the four seasons, backing costs $300, $420, $650 and $1,300, stakes go up to $400, $600, $900 and $1,900. The Businessman earns 75% more from wins and sales there, the Explorer pays a quarter less for trips instead of half. Matches started with V11.5's numbers keep them: a match carries its own copy.
+**New numbers for the contested map** (`src/kernel/contest.ts`): a held region pays $500, $700, $1,100 and $2,200 a night in the four seasons, backing costs $300, $420, $650 and $1,300, stakes go up to $400, $600, $900 and $1,900. The characters got new bonuses there: the Businessman earns 65% more from wins and sales, the Scientist gains 20% more experience, the Explorer pays a quarter less for trips and finds a second good on about every other one. Matches started with V11.5's numbers keep them: a match carries its own copy.
 
 **Two new rules stamps**, 1160 for new Classic matches against one rival and 1210 for new contested ones. Grand Tour, scenarios and matches alone stay on 1150, and every older match keeps the rival it was started with. In the two new kinds of matches the rival starts next door instead of beside you (New South Wales, or Queensland when you begin in New South Wales), so that the two markers stand apart on the first day as in the concept.
 
@@ -247,6 +247,8 @@ Newest milestone last. Each entry says what changed, where, and how it was check
 - A fourth evening for the Expert in matches for regions: it became weaker than Hard.
 - Counting money fully in matches for points: the look-ahead chased money. A dollar counts 0.3 there.
 - Whole own days by look-ahead inside the forecast: far too slow; only the next move is looked at that way.
+- The first bonuses for the contested map (75% for the Businessman, 10% for the Scientist, a second good on every trip for the Explorer): the richest character had 1.26 to 1.28 times the cash of the poorest.
+- Changing the characters' likings to even them out: it changed nothing that could be measured.
 - Six ways of choosing the adviser's stake: no difference that 480 matches could show, so it stayed as it was.
 
 **Repairs found on the way**
@@ -309,3 +311,36 @@ Everything a match needs now happens in the one look of the Atlas, on desktop an
 - In negotiation mode the rival still pays for regions in matches where regions do not count.
 - "Outback Siege" switches sabotage on, which scenarios never allowed.
 - The labels of some scenarios do not fit their difficulty ("Regional Cold War" is Hard and won around day 4).
+
+## V12.0 beta 3, The Co-Pilot (in progress)
+
+What an assistant may do now has one form, one place and one check, whoever asks for it and however.
+
+**One mandate for every hand-over** (`src/mind/mandate.ts`, `src/game/play/atlas-pilot.ts`). "Play for me" in the Adviser tab opens a short form (one to three days, the largest stake); "All limits and tasks" opens a window with everything: what it should do (play as the adviser would, win one region with a budget, or only look after the money), until when, the cash that has to stay, the largest stake or none, extra actions, loans, wages, and what ends it early (your cash falls below a part of today's, the win chance falls by 5, 10 or 20 points, the rival takes a region of yours). Under "Today's steps" in the Plan tab one button approves the steps that are shown.
+
+- The limits work twice: the planner thinks in a view of the match in which what it may not use does not exist, and right before every move the finished move is checked once more.
+- An approved step is looked at again when its turn comes. If its price or its odds are worse than approved, it is not replaced by something else: the Co-Pilot hands back and says which step does not hold and why.
+- It hands back with a reason and a list of what it did: the time is over, the limit was reached, the region is won, a step does not hold, the match is over, you took over (button, or the space bar), the match was loaded again. It also stops where you would be asked yourself (a risky move, an open decision, promised goods).
+- "Look after my money" is a standing order: at the end of each of your own days it sells what no contract waits for, pays back loans and works for wages with the actions that are left, up to a number you choose. It is remembered over a reload, rests while something else plays, and says each morning what it did.
+- While days are handed over the rival's pauses are skipped: three days take about 21 seconds.
+
+**One authority on the map.** The automatic rescue, the automation rules and Auto Mode of the older play page rest while the map is open, and a Co-Pilot started on the older page gives the match back when the map opens. The Co-Pilot's window says so when one of them is switched on. The limits somebody had set for the older Co-Pilot are where the first hand-over begins.
+
+**One safety check** (`src/mind/guard.ts`, `src/game/play/atlas-guard.ts`) looks at every move at the moment it is made: by button, by key, by the Co-Pilot, and at the end of a day. It knows cash tonight, the way back, the days left, the odds, what decides the match, and what was promised in contracts and deals. It answers with nothing, with one line beside the button, or with one question that has real numbers, a safer move and "Do it anyway". It never blocks a legal move. "Questions before risky moves" (never, real danger, every cost) replaces four older switches on the new settings page and stands beside the Atlas switch on the older one. The Guardian of the older page is unchanged. How the check was judged, and that it failed four times, is told in `docs/evaluation/SAFETY_CHECK.md`.
+
+**When the plan changes over night** (`src/game/play/atlas-replan.ts`), the Plan tab says in the morning what turned it: "Explorer took Tasmania last night, so something else is worth more now." Only to somebody who looked at the plan in the evening and went along with it. The reason is tried out, not guessed: parts of the morning the plan had expected are put back until yesterday's step comes first again.
+
+**Questions about handing over.** "Can you manage my money while I focus elsewhere?", "Play the next two days", "Win Tasmania with at most $2,000", "What did you do for me?", "Stop that" and their relatives are five new topics of "Ask" (188 in all). An answer that offers to act names the very limits its button gives. "What did the rival say?" repeats its last remark in its own words, puts what it did since beside it, and says how far the words of this level can be trusted. "The west", "the top end" and "the red centre" are understood as places.
+
+**One line in the morning, at most** (`atlas-hint.ts`): only about something that is lost tonight and can still be kept today (influence that is halved at the end of a season; the rival standing where one backing takes a region from you). Never the same two mornings in a row, never what the recommendation says already.
+
+**What the Co-Pilot knows about you** (`atlas-known.ts`): how much you usually stake, what you like to keep in hand, what you like doing, how much explanation you ask for, how much you hand over. It is learned from your own moves in finished matches, used from the second one on, and decides only where things begin. The settings show it in words, and "Forget it" erases it. A match keeps the copy it began with, so the same match and the same choices always get the same advice.
+
+**The planner itself was repaired.** Counting how often the check would have to question the adviser's own moves showed that somebody who followed the adviser on the contested map went bankrupt in 13 of 768 test matches: it borrowed $500 when it was short, and $125 of interest a night was more than it could earn. In new matches the planner takes no loan there any more except to stay in the match, a dollar counts three times until one backing and one full stake are in hand, and before a third night below $50 it risks nothing that wages or a loan can avoid. In Classic matches for regions the last day counts regions and no longer money. The adviser and the rival use the same planner, so both profit. Over 780 matches for the four goals it wins exactly as often as before (0.0 ±1.4 points), and goes bankrupt in none (12 before).
+
+**What was tried and dropped**
+
+- More kinds of morning lines (a better price elsewhere, a site about to close, a cheaper fare tomorrow): wrong too often, or the recommendation said the same.
+- Counting all cash for one region on the last day of contested matches too: 5.0 ±2.1 points fewer wins.
+- Planning tomorrow with the quicker player: in 45 of 105 mornings the plan had changed without any cause in the match.
+- Fitting the safety check to what single writers thought: right with one writer, wrong with the next.

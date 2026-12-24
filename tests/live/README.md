@@ -21,6 +21,9 @@ npm run test:live
 | `a17`, `a18` | the search with the keyboard; past matches dealt again exactly, and the campaign from chapter to chapter |
 | `a19` | every setting that is offered changes something: set with its own control, then read from the screen, the clock or the sound |
 | `a20`, `a21` | the very first launch, with one idea a day, closed and opened again; every kind of match started with the answers given at the setup |
+| `a22` | the safety check: one question before a risky move, by button and by key, with a safer move; the same reason is not asked about twice; the setting; the line in the morning; the sentence that says why the plan changed over night |
+| `a23`, `a24` | the Co-Pilot: days, a region, the money and today's steps are handed over with limits, it stops where it was told to, and the player takes over at any moment; what it knows about the player is learned, shown and erased; a tab closed while it plays |
+| `a25` | one authority on the map: the older rescue, automation rules and Auto Mode rest there, a running older Co-Pilot gives the match back when the map opens, and its limits are where the first hand-over begins |
 | `k01-save-file` | a save file in the middle of a match: loaded after something else was played, the match ends exactly as if nothing had happened |
 | `k02-replay-studio` | the older Replay Studio shows the live cash of every day |
 | `k03-optional-rules` | whole matches with every optional rule on: the replay agrees, every move has one ledger line, no move of the rival is refused |

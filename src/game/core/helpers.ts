@@ -43,6 +43,7 @@ import { v101AppendBoundedRngDraw } from './engine-integrity';
 import { v110SurfaceRegistryAdditions } from '../data/foundations-v110';
 import { v114SurfaceRegistryAdditions } from '../screens/whats-in-the-game';
 import { v115SurfaceRegistryAdditions } from '../screens/docked-panel';
+import { isGuardCare } from '../play/atlas-guard';
 // </imports>
 // ============================================================================
 // SECTION 5: CORE HELPERS AND UTILITIES
@@ -461,6 +462,7 @@ export function sanitizeGameSettings(input: unknown): GameSettingsState {
     dockedPanelEnabled: typeof src.dockedPanelEnabled === 'boolean' ? src.dockedPanelEnabled : defaults.dockedPanelEnabled, // V11.0 (SECTION 20BR): only a real boolean switches it on
     classicLayoutV101: typeof src.classicLayoutV101 === 'boolean' ? src.classicLayoutV101 : defaults.classicLayoutV101, // V11.0 (SECTION 20BU): only a real boolean switches it on
     atlasPlayScreen: typeof src.atlasPlayScreen === 'boolean' ? src.atlasPlayScreen : defaults.atlasPlayScreen,
+    moveCheck: isGuardCare(src.moveCheck) ? src.moveCheck : defaults.moveCheck,
     contestedRules: typeof src.contestedRules === 'boolean' ? src.contestedRules : defaults.contestedRules,
     rememberCategoryNavigationState: typeof src.rememberCategoryNavigationState === 'boolean' ? src.rememberCategoryNavigationState : defaults.rememberCategoryNavigationState,
     rememberCategoryNavigationMode: typeof src.rememberCategoryNavigationMode === 'boolean' ? src.rememberCategoryNavigationMode : defaults.rememberCategoryNavigationMode,
@@ -3458,6 +3460,19 @@ export const SMART_CONTROLLABLE_SETTINGS_REGISTRY: SmartControllableSettingDefin
     valueType: 'boolean',
     defaultValue: true,
     validate: (v: unknown) => typeof v === 'boolean',
+    isLiveSafe: true,
+    affectsFairness: false,
+  },
+  // V12.0: the safety check of the map (profile).
+  {
+    key: 'moveCheck',
+    category: 'interface',
+    label: 'Questions before risky moves',
+    description: 'On the map: asks once before a move that could cost you the match, with the numbers and a safer move. It never stops you. Careful also asks before smaller costs that are easy to miss.',
+    valueType: 'string',
+    allowedValues: ['off', 'quiet', 'careful'],
+    defaultValue: 'quiet',
+    validate: (v: unknown) => isGuardCare(v),
     isLiveSafe: true,
     affectsFairness: false,
   },

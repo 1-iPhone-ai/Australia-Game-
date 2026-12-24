@@ -165,24 +165,24 @@ export function runV113SettingsLayersSelfTests(): V9SelfTestResult[] {
   check('v113sl_05_keys_defaults_scopes_kept', 'Every setting keeps its key, default and scope: V10.1\'s 599 defaults and its profile and match lists are unchanged, and the only new keys are the V11.0 switches', () => { // V11.0 (SECTION 20BP): three now
     const mapKeys = V110_MAP_SETTING_KEYS.slice().sort();
     const now = DEFAULT_GAME_SETTINGS as unknown as Record<string, unknown>, defaults = v113Fingerprint(json(mapKeys.map(k => [k, k === 'matchRecoveryEnabled' ? now[k] !== true : now[k]]))); // V11.3: the autosave is on by default, the one changed default
-    const fresh = ['atlasPlayScreen' /* V11.3 */, 'classicLayoutV101', 'contestedRules' /* V11.5 */, 'dockedPanelEnabled', 'findAnythingEnabled', 'settingsLayersEnabled', 'whatsInTheGameEnabled']; // V11.0 (SECTION 20BU): + the classic switch; // V11.0 (SECTION 20BP): + What's in the game. V11.0 (SECTION 20BR): + the side panel
+    const fresh = ['atlasPlayScreen' /* V11.3 */, 'classicLayoutV101', 'contestedRules' /* V11.5 */, 'dockedPanelEnabled', 'findAnythingEnabled', 'moveCheck' /* V12.0 */, 'settingsLayersEnabled', 'whatsInTheGameEnabled']; // V11.0 (SECTION 20BU): + the classic switch; // V11.0 (SECTION 20BP): + What's in the game. V11.0 (SECTION 20BR): + the side panel
     const profile = V95_PROFILE_SCOPED_SETTING_KEYS.filter(k => !fresh.includes(k)).slice().sort();
     const match = (V95_MATCH_SCOPED_SETTING_KEYS as readonly string[]).filter(k => !fresh.includes(k)).slice().sort();
     const extra = keys.filter(k => !V110_MAP_SETTING_KEYS.includes(k));
     const f = V113_V101_FINGERPRINTS;
     return (defaults === f.defaults && v113Fingerprint(json(profile)) === f.profile && profile.length === f.profileCount && v113Fingerprint(json(match)) === f.match && match.length === f.matchCount
-      && json(extra.slice().sort()) === json(fresh) && keys.length === 606 /* V11.5: + the contested rules */ /* V11.0 (SECTION 20BU): UX-6 */ /* V11.0 (SECTION 20BP): 601 + What's in the game. V11.0 (SECTION 20BR): + the side panel */) || json({ defaults, profile: v113Fingerprint(json(profile)), match: v113Fingerprint(json(match)), extra });
+      && json(extra.slice().sort()) === json(fresh) && keys.length === 607 /* V11.5: + the contested rules; V12.0: + the safety check */ /* V11.0 (SECTION 20BU): UX-6 */ /* V11.0 (SECTION 20BP): 601 + What's in the game. V11.0 (SECTION 20BR): + the side panel */) || json({ defaults, profile: v113Fingerprint(json(profile)), match: v113Fingerprint(json(match)), extra });
   });
 
   // ---- 2. The map, walked ---------------------------------------------------------------------------------------------------------------------
-  check('v113sl_06_walk_every_setting_one_home', 'Walk: each of the 606 settings has exactly one home, every home is a real section or a layered block, and no home names an unknown key', () => { // V11.0 (SECTION 20BP): + What's in the game's switch. V11.0 (SECTION 20BR): the count in the name follows the side panel. V11.0 (SECTION 20BU): + the classic switch (604)
+  check('v113sl_06_walk_every_setting_one_home', 'Walk: each of the 607 settings has exactly one home, every home is a real section or a layered block, and no home names an unknown key', () => { // V11.0 (SECTION 20BP): + What's in the game's switch. V11.0 (SECTION 20BR): the count in the name follows the side panel. V11.0 (SECTION 20BU): + the classic switch (604)
     const seen = new Map<string, string[]>();
     Object.entries(V113_HOME_KEYS).forEach(([home, ks]) => ks.forEach(k => seen.set(k, [...(seen.get(k) || []), home])));
     const twice = [...seen.entries()].filter(([, homes]) => homes.length !== 1).map(([k]) => k);
     const missing = keys.filter(k => !seen.has(k));
     const unknown = [...seen.keys()].filter(k => !keys.includes(k));
     const badHomes = Object.keys(V113_HOME_KEYS).filter(home => !isV113PseudoId(home) && !sectionIds.includes(home));
-    return (twice.length === 0 && missing.length === 0 && unknown.length === 0 && badHomes.length === 0 && seen.size === 606 /* V11.5: + the contested rules */ /* V11.0 (SECTION 20BU): UX-6 */ /* V11.0 (SECTION 20BP): + whatsInTheGameEnabled. V11.0 (SECTION 20BR): + dockedPanelEnabled */) || json({ twice, missing, unknown, badHomes });
+    return (twice.length === 0 && missing.length === 0 && unknown.length === 0 && badHomes.length === 0 && seen.size === 607 /* V11.5: + the contested rules; V12.0: + the safety check */ /* V11.0 (SECTION 20BU): UX-6 */ /* V11.0 (SECTION 20BP): + whatsInTheGameEnabled. V11.0 (SECTION 20BR): + dockedPanelEnabled */) || json({ twice, missing, unknown, badHomes });
   });
   check('v113sl_07_walk_every_section_grouped', 'Walk: all 94 sections (the map\'s 87 — 86 indexed and the Balance Lab — and the seven added since V11.0) belong to one of the six groups', () => {
     const missing = sectionIds.filter(id => !isV113GroupId(V113_SECTION_GROUP[id]));
@@ -193,7 +193,7 @@ export function runV113SettingsLayersSelfTests(): V9SelfTestResult[] {
   check('v113sl_08_group_counts', 'The five goal groups hold the map\'s counts: Match & rules 100 (+ the contested rules since V11.5), Your rival 104, Teams & automation 251, Help, screen & sound 62 (+ the new switch), Records & tools 61 (+ deterministicRngActive); Essentials 15 (+ the classic switch since UX-6)' /* V11.0 (SECTION 20BU): UX-6 */, () => {
     const counts = v113GroupKeyCounts();
     const internal = (V113_HOME_KEYS['v113.internal'] || []).length;
-    return (json(counts) === json({ essentials: 16 /* V11.0 (SECTION 20BU): + the classic switch */, match: 101 /* V11.5: + the contested rules */, rival: 101, teams: 251, help: 66 /* V11.3: + the Atlas switch */, tools: 65 }) /* V11.0 (SECTION 20BR): + the side panel (Help) */ /* V11.0 (SECTION 20BP, 20BQ): + What's in the game (Help); the Balance Lab's three settings moved from Your rival to Records & tools */ && internal === 6 && v113HomeOf('deterministicRngActive') === 'advancedSystems.replaySafety'
+    return (json(counts) === json({ essentials: 16 /* V11.0 (SECTION 20BU): + the classic switch */, match: 101 /* V11.5: + the contested rules */, rival: 101, teams: 251, help: 67 /* V11.3: + the Atlas switch; V12.0: + the safety check */, tools: 65 }) /* V11.0 (SECTION 20BR): + the side panel (Help) */ /* V11.0 (SECTION 20BP, 20BQ): + What's in the game (Help); the Balance Lab's three settings moved from Your rival to Records & tools */ && internal === 6 && v113HomeOf('deterministicRngActive') === 'advancedSystems.replaySafety'
       && v113HomeOf('settingsLayersEnabled') === V113_SECTION_ID) || json({ counts, internal });
   });
   check('v113sl_09_walk_single_homes_named_by_the_map', 'The misfiled 18 (§11.4) live where their control is or get a row there; the version switches are filed by goal; nothing keeps a second home', () => {

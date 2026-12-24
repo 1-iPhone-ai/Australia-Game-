@@ -9,7 +9,7 @@ import { newRules } from './scenes.mjs';
 const g = await game(), T = g.kernelTables(false), SETS = { australia: g.CONTEST_AUSTRALIA, sites: g.CONTEST_SITES, races: g.CONTEST_RACES };
 /** A new match under one of the three rule sets, opened with the dice of `seed`. */
 function fresh(set, seed, who = [0, 1]) {
-  const { rules, talents } = newRules(g, 'contested'), s = g.kernelNewMatch(CHARACTERS[who[0]], CHARACTERS[who[1]], { ...rules, contest: SETS[set] }, ['QLD', 'NSW'], talents);
+  const { rules, talents } = newRules(g, 'meeting'), s = g.kernelNewMatch(CHARACTERS[who[0]], CHARACTERS[who[1]], { ...rules, contest: SETS[set] }, ['QLD', 'NSW'], talents);
   const dice = g.kernelMatchDice(new g.GameplayRngRegistry(seed)); g.kernelOpen(s, dice);
   return { s, dice };
 }
@@ -91,7 +91,7 @@ test('a region is backed once a day by each side, and again the next morning', (
 });
 
 test('backing costs less than a region pays in a night, and the Businessman nothing', () => {
-  const { contest } = newRules(g, 'contested').rules; assert.ok(contest.backing.every((price, i) => price < contest.income[i]));
+  const { contest } = newRules(g, 'meeting').rules; assert.ok(contest.backing.every((price, i) => price < contest.income[i]));
   for (let who = 0; who < 4; who++) { const { s } = fresh('australia', 3, [who, (who + 1) % 4]), plain = (s.star + 1) % 8; assert.equal(g.kernelBackingPrice(s, 0), CHARACTERS[who] === 'Businessman' ? 0 : contest.backing[s.chapter]); assert.equal(g.kernelIncome(s, s.star), 2 * g.kernelIncome(s, plain)); }
 });
 

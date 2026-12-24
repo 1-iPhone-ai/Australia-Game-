@@ -71,6 +71,13 @@ const proofs = {
   rivalTurnPace: async () => { const times = {}; for (const pace of ['normal', 'fast', 'instant']) { await toMenu(t); await put('rivalTurnPace', pace); await begin(); const from = Date.now(); await t.endDay(60000); times[pace] = Date.now() - from; } assert.ok(times.normal > times.fast * 1.5 && times.fast > times.instant * 1.5, JSON.stringify(times)); await toMenu(t); await put('rivalTurnPace', 'instant'); },
   opponentPersonalityEnabled: async () => { assert.ok(await says('opponentPersonalityEnabled')); },
   adaptiveAiTauntsEnabled: async () => { assert.ok(await says('adaptiveAiTauntsEnabled')); },
+  moveCheck: async () => { // a trip to Tasmania that leaves nothing in hand
+    const asks = async care => {
+      await toMenu(t); await put('moveCheck', care); await begin(); await t.act(l => l.dispatchPlayer({ type: 'MERGE_STATE', payload: { money: 900, inventory: [] } }), 30); await click(t, at('[data-place="TAS"]'), 30); await click(t, at('.atlas-body [data-move^="travel:"]'), 40);
+      const question = at('[data-testid="atlas-question"]') !== null; assert.equal(t.L().playerRef.current.currentRegion === 'TAS', !question); if (question) await click(t, at('[data-testid="atlas-question"] header button'), 40); return question;
+    };
+    assert.equal(await asks('off'), false); assert.equal(await asks('quiet'), true); await toMenu(t); await put('moveCheck', usual('moveCheck'));
+  },
   // ---- Display
   'accessibilitySettings.textScaleMultiplier': async () => { await put('accessibilitySettings.textScaleMultiplier', 1.3); assert.match(at('.atlas-frame, .atlas-setup').closest('[style*="1.3"]')?.getAttribute('style') ?? at('[data-v101-text-scale]')?.getAttribute('data-v101-text-scale') ?? '', /1\.3/); await put('accessibilitySettings.textScaleMultiplier', 1); },
   reducedMotion: async () => { const calm = () => at('.atlas-setup')?.closest('.atlas-frame')?.dataset.calm === 'true' || at('.atlas-frame[data-calm="true"]') !== null; await put('reducedMotion', 'on'); assert.equal(calm(), true); await put('reducedMotion', 'off'); assert.equal(calm(), false); await put('reducedMotion', 'system'); },
@@ -96,8 +103,6 @@ async function says(key) {
 /** How loud the first day is. */
 async function noise(on, volume) { await toMenu(t); await put('soundEnabled', on); if (on) await put('soundVolume', volume); await begin(); await t.act(() => { window.dispatchEvent(new window.Event('pointerdown')); }); heard.length = 0; for (let n = 0; n < 2; n++) { const move = t.L().kernelGame.advice(); if (move) await t.act(l => l.kernelGame.press(move, true, 'you'), 30); await agree(t); } await t.endDay(60000); return heard.reduce((sum, node) => sum + Math.max(node.to?.gain?.peak ?? 0, node.to?.gain?.value ?? 0) * (node.to?.to?.gain?.value ?? 1), 0); }
 
-/** These belong to the Co-Pilot and the Guardian: their own tests hold the proof. */
-const ELSEWHERE = ['guardianAiSettings.enabled', 'guardianAiSettings.protectionLevel', 'coPilotSettings.spendingCaps.minimumCashReserve', 'coPilotSettings.spendingCaps.maximumSpendPerAction'];
-test('every setting of the list has a proof', async () => { await toMenu(t); await put('rivalTurnPace', 'instant'); assert.deepEqual([...Object.keys(proofs), ...ELSEWHERE].sort(), g.PLAYER_SETTINGS.map(one => one.key).sort()); });
+test('every setting of the list has a proof', async () => { await toMenu(t); await put('rivalTurnPace', 'instant'); assert.deepEqual(Object.keys(proofs).sort(), g.PLAYER_SETTINGS.map(one => one.key).sort()); });
 const only = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
 for (const [key, proof] of Object.entries(proofs)) if (!only || only.test(key)) test(`${g.playerSetting(key).group}: ${g.playerSetting(key).label}`, async () => { await toMenu(t); await proof(); assert.deepEqual(t.errors, []); });

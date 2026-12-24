@@ -33,7 +33,7 @@ export interface FindWorld {
 
 const FIND_MENU_WORDS: Readonly<Record<string, string>> = {
   market: 'resource market shop purchase goods', layers: 'layers filters colours overlay odds prices fares events show hide legend', invest: 'investments business income property', shop: 'equipment gear items', sabotage: 'harm attack debuff slow down',
-  loans: 'loan credit borrow debt money interest', contracts: 'contract deliver mission job', negotiate: 'negotiations negotiation center proposals offers trade diplomacy', copilot: 'co pilot autopilot auto mode automatic play for me console mandate proposal how much help',
+  loans: 'loan credit borrow debt money interest', contracts: 'contract deliver mission job', negotiate: 'negotiations negotiation center proposals offers trade diplomacy', copilot: 'co pilot autopilot auto mode automatic play for me console mandate proposal how much help hand over delegate delegation limits standing order take over control',
   history: 'messages notifications log history ledger diary journal', save: 'load file export import replay studio backup preview', settings: 'options preferences configuration filters search action confirmations questions', help: 'how to play rules keys keyboard shortcuts manual tutorial news version changelog',
   'old-page': 'classic play page intelligence lab docked panel earlier version', lessons: 'tutorial guided first match', leave: 'main menu quit exit restart new match start page stop', results: 'result screen statistics summary end', 'main-menu': 'main menu new match',
   first: 'tutorial lessons learn beginner guide', past: 'journal history results record best personal daily match of the day seed play again statistics streak', campaign: 'long rivalry chapters story series'
@@ -59,12 +59,12 @@ const FIND_MOVED: Readonly<Record<string, readonly [key: string, where: string]>
   'screen:intel_rivals': ['ask:What is my opponent planning?', 'Now a question for the Adviser'],
   'screen:intent_all_actions': ['here:region', 'Now in the tab of every region'],
   'screen:intent_change_goal': ['set:winCondition', 'Chosen before a match'],
-  'screen:guardian_status_panel': ['set:guardianAiSettings.enabled', 'Now in the settings'],
+  'screen:guardian_status_panel': ['set:moveCheck', 'Now a question before a risky move: how often is one of the settings'],
   'screen:intent_why_these': ['ask:Why this move?', 'Now a question for the Adviser'],
   'screen:ai_stats': ['ask:Am I winning?', 'Now a question for the Adviser'],
   'screen:progress_dashboard': ['ask:What level am I?', 'Now a question for the Adviser'],
   'screen:activity_ledger': ['menu:history', 'Now "What happened" in the menu'],
-  'screen:guardian_ai_center': ['set:guardianAiSettings.enabled', 'Now in the settings'],
+  'screen:guardian_ai_center': ['set:moveCheck', 'Now a question before a risky move: how often is one of the settings'],
   'screen:challenges_modal': ['here:region', 'In the tab of every region'],
   'screen:travel_modal': ['here:map', 'Choose a region on the map: its tab has the trip'],
   'screen:market_modal': ['here:bag', 'In the tab of the region where you are'],
@@ -83,10 +83,11 @@ export function findPlaces({ s, menu, scenarios }: Omit<FindWorld, 'older'>): Fi
   const out: FindSpot[] = [];
   if (s) {
     const t = s.rules.tables, side = s.sides[0], known = (r: number): boolean => atlasRegionKnown(t.regions[r]);
-    if (s.over === null) out.push({ key: 'end-day', title: 'End the day', where: 'Below the map', words: 'end turn finish next day skip', weight: 60 });
+    if (s.over === null) out.push({ key: 'end-day', title: 'End the day', where: 'Below the map', words: 'end turn finish next day skip', weight: 60 }, { key: 'ask:Play for me', title: 'Play for me', where: 'The Co-Pilot plays days, wins a region or looks after your money', words: 'co pilot autopilot automatic hand over delegate let it play', weight: 55 });
     out.push(
       { key: 'tab:adviser', title: 'Adviser', where: 'The best next move, and answers to your questions', words: 'advice advisor recommendation recommended best move hint tip what next ask question intelligence game ai drawer', weight: 60 },
-      { key: 'tab:plan', title: 'Plan', where: 'The next steps, the outlook, other good moves and the days so far', words: 'planner strategy steps outlook forecast chart graph alternatives look back', weight: 60 }
+      { key: 'tab:plan', title: 'Plan', where: 'The next steps, the outlook, other good moves and the days so far', words: 'planner strategy steps outlook forecast chart graph alternatives look back', weight: 60 },
+      { key: 'ask:What do you know about me?', title: 'What the Co-Pilot knows about you', where: 'Your habits, and the way to make it forget them', words: 'co pilot memory habits style learned profile privacy data forget delete', weight: 40 }
     );
     t.regions.forEach((id, r) => { if (known(r)) out.push({ key: `go:${id}`, title: r === 0 ? 'Canberra (ACT)' : `${atlasRegionName(s, r)} (${id})`, where: r === side.region ? 'You are here' : 'On the map', words: 'region state travel', weight: 70 }); });
     t.sites.forEach((site, k) => { if (known(site.region)) out.push({ key: `go:${t.regions[site.region]}:${k}`, title: site.name, where: `${FIND_KINDS[site.type] ?? 'Site'} in ${atlasRegionName(s, site.region)}${side.closed[k] ? ', closed for now' : ''}`, words: 'site challenge', weight: 50 }); });

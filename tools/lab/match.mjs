@@ -63,7 +63,7 @@ export async function lab(options) {
   const player = (name, how) => chooser(g, name, how);
 
   const refused = new Map();
-  /** One match. `players[seat](state, seat)` names the next move or null to end the turn. A failed site is tried again when the second chance is there and pays; a player with `plain` set leaves it in matches of V11.4 and before. `talents` = other characters than the rules' own. */
+  /** One match. `players[seat](state, seat)` names the next move or null to end the turn. A failed site is tried again when the second chance is there and pays; a player with `plain` set leaves it in matches of V11.4 and before, and one with `whole` set decides about it itself. `talents` = other characters than the rules' own. */
   const play = ({ seed, who, players, rules: r, talents = people.get(r), watch }) => {
     const s = g.kernelNewMatch(who[0], who[1], r, ['QLD', g.v120RivalStart(r.version, 'QLD')], talents), dice = new g.KernelFutureDice(seed), roll = dice.roll;
     dice.at(0, 2, 0); g.kernelOpen(s, roll); for (const p of players) p.reader?.start(s); // a player with a reader follows the match like the rival's notes do in the game
@@ -73,7 +73,7 @@ export async function lab(options) {
         if (says >= 0) for (const p of players) p.reader?.read({ state: s, entry: ['s', seat, says] });
         for (let n = 0; n < 60 && !s.over; n++) {
           dice.at(s.day, seat, n);
-          const move = (players[seat].plain && r.version < g.V115_RULES_VERSION ? null : g.mindAgain(s, seat)) ?? players[seat](s, seat);
+          const move = (players[seat].whole || (players[seat].plain && r.version < g.V115_RULES_VERSION) ? null : g.mindAgain(s, seat)) ?? players[seat](s, seat);
           if (!move) break;
           const before = watch?.before?.(s, seat, move), out = g.kernelPlay(s, seat, move, roll);
           watch?.move?.(s, seat, move, out, before);
@@ -88,7 +88,7 @@ export async function lab(options) {
     }
     return s;
   };
-  return { g, sets, rules, player, play, refused };
+  return { g, sets, rules, player, play, refused, /** The characters as matches with these rules begin. */ talents: r => people.get(r) };
 }
 
 /**
