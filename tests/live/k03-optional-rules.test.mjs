@@ -15,7 +15,8 @@ const OPTIONS = {
 /** Presses a button of the old play page, if it is there. */
 const pressIfThere = async label => { if (!t.buttons(label).some(b => !b.disabled)) return false; await t.press(label); return true; };
 
-for (const [who, seed, difficulty] of [[0, 914, 'medium'], [1, 912, 'hard'], [3, 913, 'expert']]) test(`${['Tourist', 'Businessman', 'Explorer', 'Scientist'][who]} against ${difficulty}: a whole match with all of them`, async () => {
+// Seeds whose matches last to day 30 with V12.0's rival (the mercy rule ends 914 early) and lead through a region with a shop.
+for (const [who, seed, difficulty] of [[0, 916, 'medium'], [1, 912, 'hard'], [3, 913, 'expert']]) test(`${['Tourist', 'Businessman', 'Explorer', 'Scientist'][who]} against ${difficulty}: a whole match with all of them`, async () => {
   await toMenu(t); await t.act(l => l.updateUiState({ selectedCharacter: who })); await t.start({ mode: 'ai', seed, difficulty, experience: 'full', settings: { ...OPTIONS, atlasPlayScreen: false } });
   const game = t.L().kernelGame, play = game.rival.bind(game), refused = [], asked = [], cash = {}, done = { double: 0, invest: 0, shop: 0, sabotage: 0, loan: 0, cashout: 0 }; let shopping = 3;
   game.rival = (type, data, ability) => { const out = play(type, data, ability); if (out) { asked.push(type); if (!out.ok) refused.push(`day ${t.L().gameState.day}: ${type} ${JSON.stringify(data).slice(0, 160)}`); } return out; };

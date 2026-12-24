@@ -1,7 +1,7 @@
 // <imports> written by `npm run imports`: do not edit this block
 // </imports>
 /** The one version pin of the self-tests. Bump it together with VERSION_CONSTANTS.GAME_VERSION. */
-export const PINNED_BUILD = '11.5.0';
+export const PINNED_BUILD = '12.0.0';
 
-export const PINNED_BUILD_LABEL = 'V11.5';
+export const PINNED_BUILD_LABEL = 'V12.0';
 

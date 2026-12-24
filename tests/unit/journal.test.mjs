@@ -86,8 +86,8 @@ function playAndCheck(n, version) {
   return { kinds, nights, bytes };
 }
 
-for (const [version, name] of [[1130, 'matches from before V11.5'], [1150, 'matches with the balanced characters and days in sight'], [1200, 'contested matches']]) test(`${name} are read back from what the game stores after every move, and replayed to the same state every night`, t => {
-  const all = {}, contested = version === 1200; let nights = 0, bytes = 0; const N = 32;
+for (const [version, name] of [[1130, 'matches from before V11.5'], [1150, 'matches with the balanced characters and days in sight'], [1200, 'contested matches of V11.5'], [1160, 'matches since V12.0'], [1210, 'contested matches since V12.0']]) test(`${name} are read back from what the game stores after every move, and replayed to the same state every night`, t => {
+  const all = {}, contested = version >= 1200; let nights = 0, bytes = 0; const N = 32;
   for (let n = 0; n < N; n++) { const one = playAndCheck(n, version); nights += one.nights; bytes += one.bytes; for (const [k, v] of Object.entries(one.kinds)) all[k] = (all[k] ?? 0) + v; }
   t.diagnostic(`${N} matches, ${nights} nights, ${Object.entries(all).map(([k, v]) => `${k} ${v}`).join(', ')}, ${(bytes / N / 1000).toFixed(1)} KB per journal`);
   for (const kind of ['challenge', 'travel', 'sell', 'buy', 'craft', 'extra', 'work', 'borrow', 'repay', ...(contested ? ['back', 'invest', 'decide'] : ['stake'])]) assert.ok(all[kind] > 0, `${kind} was played`);

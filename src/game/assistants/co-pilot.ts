@@ -17,8 +17,8 @@ import {
   validateCoPilotActionPermissions,
 } from './guardian';
 import {
-  type CoPilotPlayMove, evaluateControlReturnRules, executeCoPilotActionIntent, interruptCoPilotTakeover, transitionTakeoverStatus, updateTakeoverSession,
-  validateTakeoverActionWith10PointPass,
+  coPilotActionsSpent, type CoPilotPlayMove, evaluateControlReturnRules, executeCoPilotActionIntent, interruptCoPilotTakeover, transitionTakeoverStatus,
+  updateTakeoverSession, validateTakeoverActionWith10PointPass,
 } from './command-center';
 import { applyBackgroundHandoffToCoPilotCandidates } from '../advice/background-ai';
 import { buildCoPilotApproachCandidates } from '../rules/challenge-decisions';
@@ -1811,6 +1811,7 @@ export function applyCoPilotHumanTurnResume(
     playerDaysCompleted: alreadyStarted ? (session.playerDaysCompleted || 0) + 1 : (session.playerDaysCompleted || 0),
     spentThisPlayerTurn: 0,
     actionsThisHumanTurn: 0,
+    ...(session.actionsSpentThisTurn === undefined ? {} : { actionsSpentThisTurn: 0 }),
     lastUpdatedTurn: state?.turnCounter ?? state?.turn ?? session.lastUpdatedTurn,
     lastHumanTurnResumeKey: turnKey,
     endTurnIssuedForTurnKey: undefined,
@@ -2100,7 +2101,7 @@ export function runCoPilotAutonomousStep(input: CoPilotRuntimeStepInput): CoPilo
 
   const gameSettings = input.gameSettings || gameState?.gameSettings || {};
   const ap = getRemainingActionPoints(player, gameSettings);
-  const actionsThisTurn = session.actionsThisHumanTurn || 0;
+  const actionsThisTurn = coPilotActionsSpent(session).turn;
   // V10.1 (SECTION 20BG): in a V10.1 match the Co-Pilot's cap means "up to your actions per day" unless the player lowered it on purpose;
   // before, the default 3 ended the turn with actions left (a player at 5 lost 2 every turn). Older and Classic matches keep the old cap.
   const maxPerTurn = v101CoPilotEffectiveCap({ copilotCap: settings.maxActionsPerTurn, capTouched: v101CoPilotCapTouched(v99BrowserStorage()), actionsPerDay: gameSettings?.playerActionsPerDay, overridesGranted: player?.overrideActionsGranted, actionLimitsEnabled: gameSettings?.actionLimitsEnabled, v101: isV101Match(gameState) });
@@ -2298,7 +2299,8 @@ export function runCoPilotAutonomousStep(input: CoPilotRuntimeStepInput): CoPilo
     selectedCandidate.actionType,
     gameState,
     input.callbacks,
-    true
+    true,
+    executionResult.byRulebook ? executionResult.APSpent ?? 0 : undefined
   );
   (session as any).consecutiveFailures = 0;
   session.lastExecutionResult = executionResult;
@@ -2336,7 +2338,7 @@ export function runCoPilotAutonomousStep(input: CoPilotRuntimeStepInput): CoPilo
 
   const postEval = evaluateControlReturnRules(session, gameState, settings);
   const apAfter = getRemainingActionPoints(player, gameSettings);
-  const turnActsAfter = session.actionsThisHumanTurn || 0;
+  const turnActsAfter = coPilotActionsSpent(session).turn;
   // V9.9 (SECTION 20AR, W4B): with the last action spent the step runs once more while a due free move is waiting.
   const v99Stopping = postEval.shouldReturnControl || (session.status as CoPilotTakeoverSession['status']) === 'completing';
   const v99FreeNext = !v99Stopping && !(apAfter > 0 && turnActsAfter < maxPerTurn)

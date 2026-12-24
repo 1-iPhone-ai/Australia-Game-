@@ -5,6 +5,7 @@ import { MECHANICS_DIRECTORY_ENTRIES } from '../screens/guided-learning';
 import { MERCY_STREAK_DAYS } from '../rival/match-flow';
 import { V101_WORK_WAGE } from '../advice/advice-you-can-trust';
 import { V115_RULES_VERSION } from '../data/foundations-v115';
+import { V120_CONTESTED_RULES_VERSION, V120_RULES_VERSION, v120LevelText } from '../data/foundations-v120';
 import { type AtlasBlock, type AtlasMove, type AtlasRow } from '../../atlas/types';
 import { atlasPercent } from '../../atlas/layout';
 import { RULE_FARE_FAR, RULE_FARE_NEAR, RULE_FARE_TASMANIA, RULE_MASTERY_PAY, RULE_STREAK_PAY } from '../../kernel/arithmetic';
@@ -24,6 +25,7 @@ import {
   type AskTable, askText,
 } from './ask-parts';
 import { askSayHandover, askWaiting } from './ask-moves';
+import { ASK_LEVELS } from './ask-match';
 import { askContestRegion, askEasy, askOnce, askSayBusiness, askSayDecision, askSayDecisions, askTurns } from './ask-contest';
 import { askSayWay } from './ask-days';
 import {
@@ -86,7 +88,7 @@ export function askSayFacts(c: AskTable, r: AskRequest): AskSaid {
     }
     case 'difficulty': return {
       title: alone ? 'You play alone, so there is no rival to set.' : s.over ? 'You can choose another level for the next match.' : `${foe} plays at ${(scene.level ?? 'medium')[0].toUpperCase()}${(scene.level ?? 'medium').slice(1)}, and that is fixed until the match ends.`,
-      blocks: [askText(`For the next match choose Easy, Medium, Hard or Expert: Settings, Quick Setup, "Difficulty". It changes only how well the rival chooses, not its money or its dice.`), askDo([ASK_MENU.settings])],
+      blocks: [askText(`For the next match choose Easy, Medium, Hard or Expert: Settings, Quick Setup, "Difficulty". It changes only how well the rival chooses, not its money or its dice.`), ...(alone ? [] : [askFacts((['easy', 'medium', 'hard', 'expert'] as const).map(level => askRow(ASK_LEVELS[level], v120LevelText(s.rules.contest ? V120_CONTESTED_RULES_VERSION : V120_RULES_VERSION, level) ?? '')))]), askDo([ASK_MENU.settings])],
       next: [...(alone ? [] : [`Does ${foe} cheat?`]), 'How do I start a new match?', next[1], next[0]]
     };
     case 'new': return { title: s.over ? 'Press "New match" for another one.' : 'Leave this match, then start a new one in the main menu.', blocks: [askText(s.over ? 'It uses the same setup. The main menu lets you choose another character, rival, length or goal first.' : 'The game asks before it leaves, and this match stays saved until you start another one. In the main menu you choose your character and rival; what the match counts and how long it takes is in the settings.'), askDo(s.over ? [{ key: 'new-match', title: 'New match' }, ASK_MENU.main] : [ASK_MENU.leave])], next: ['How do I save the match?', 'Which character is best?', 'Can I play alone, or with a friend?'] };

@@ -4,9 +4,11 @@ import { kernelCopy, type KernelSeat, type KernelState } from '../kernel/state';
 import { kernelChance, kernelFare, kernelHolder, kernelPrize, kernelStakeToTake } from '../kernel/play';
 import { kernelMix } from '../kernel/dice';
 import { kernelExpect, kernelExpectNight, type KernelSpread } from '../kernel/expect';
-import { MIND_STEADY, mindBorrow, mindForage, mindRepay } from './forage';
-import { MIND_SOLITARY, mindOneStep } from './contend';
+import { MIND_STEADY, type MindStyle } from './forage';
+import { MIND_FAR, type MindSight } from './plan';
+import { type MindAim, mindBent } from './campaign';
 import { type MindLevel } from './forecast';
+import { mindPlans, mindRivalMind, type MindRivalMind, mindThinks } from './rival';
 // </imports>
 // Where the other side goes next, read from what everybody can see: where it stands, its cash, what a trip costs, which
 // sites are open for it there and what they are worth, where it has been, and what is found on the way. How much each of
@@ -55,37 +57,68 @@ function mindShares(facts: readonly MindTripFacts[], level: MindLevel): number[]
 
 /**
  * On a contested map a trip also goes after land, the star region and sites the other side may take, which no short list of
- * facts tells. So a sensible player is put in the rival's place, several times and each time with other small errors of
- * judgement, and what counts is where it goes first. `far`: it counts what waits there move by move, or sees the best site only.
- * `blur`: how large the errors are. `slip`: how many trips go anywhere. Measured with tools/lab/arrows.mjs.
+ * facts tells, and since V12.0 the rival thinks for itself in Classic matches, too. So a sensible player is put in the rival's
+ * place, several times and each time with other small errors of judgement, and what counts is where it goes first. It looks as
+ * far as everybody knows that level looks, or nearly: move by move instead of whole evenings, because that is quick. `blur`: how
+ * large the errors are. `slip`: how many trips go anywhere. `hears`: how many of the guesses take the rival at its word, when it
+ * has said what it is after; it may bluff on the upper levels. `look`: how much one whole look counts beside those guesses:
+ * the level's own mind without errors, as far as it sees, taking the rival at its word. Measured with tools/lab/arrows.mjs.
  */
-export const MIND_GUESS: Readonly<Record<MindLevel, { readonly far: boolean; readonly blur: number; readonly slip: number }>> = {
-  easy: { far: false, blur: 0.9, slip: 0.36 }, medium: { far: false, blur: 0.6, slip: 0.33 }, hard: { far: true, blur: 0.5, slip: 0.28 }, expert: { far: true, blur: 0.5, slip: 0.28 }
+export interface MindGuess { readonly blur: number; readonly slip: number; readonly hears: number; readonly look?: number }
+export const MIND_GUESS: Readonly<Record<'contested' | 'apart' | 'meeting', Readonly<Record<MindLevel, MindGuess>>>> = {
+  contested: { easy: { blur: 0.9, slip: 0.36, hears: 0 }, medium: { blur: 0.6, slip: 0.33, hears: 0 }, hard: { blur: 0.5, slip: 0.28, hears: 0 }, expert: { blur: 0.5, slip: 0.28, hears: 0 } },
+  apart: { easy: { blur: 0.3, slip: 0.26, hears: 0 }, medium: { blur: 0, slip: 0.02, hears: 0 }, hard: { blur: 0, slip: 0.22, hears: 0 }, expert: { blur: 0, slip: 0.26, hears: 0 } },
+  meeting: { easy: { blur: 0.9, slip: 0.6, hears: 0 }, medium: { blur: 1.2, slip: 0.4, hears: 0.5, look: 0.5 }, hard: { blur: 0.3, slip: 0.6, hears: 0.5, look: 0.5 }, expert: { blur: 0.3, slip: 0.6, hears: 0, look: 0.5 } }
 };
 const MIND_GUESSES = 16;
+/** Whose judgement is borrowed: the level's own since V12.0, a steady player's for V11.5's contested map. */
+const mindInItsPlace = (s: KernelState, level: MindLevel): { readonly mind: Pick<MindRivalMind, 'sees' | 'sight' | 'shy'>; readonly style: MindStyle } => {
+  const near: MindSight = { ...MIND_FAR, evenings: [] };
+  if (mindPlans(s)) { const mind = mindRivalMind(s, level); return { mind: { ...mind, sight: near }, style: mind.style }; }
+  return { mind: { sees: level === 'easy' || level === 'medium' ? 'one' : 'far', sight: near, shy: false }, style: MIND_STEADY };
+};
 
-export function mindGuesses(s: KernelState, seat: KernelSeat, { far, blur, slip }: (typeof MIND_GUESS)[MindLevel]): MindHeading[] {
-  const n = s.rules.tables.regions.length, count = new Float64Array(n), style = { ...MIND_STEADY, blur }, spread: KernelSpread = { v: [0, 0] };
-  for (let guess = 0; guess < MIND_GUESSES; guess++) {
-    const c = kernelCopy(s), side = c.sides[seat]; let k = 0, going = -1;
-    const noise = (): number => kernelMix(s.day, guess, seat, k++) / 4294967296;
-    if (s.turn !== seat) { side.used = side.granted = side.bought = side.trips = 0; side.freeTryUsed = false; side.abilityLeft = side.who.abilityUses; } // its turn begins anew
-    for (let move = 0; move < 30 && going < 0; move++) {
-      const next = far ? mindForage(c, seat, style, noise, MIND_SOLITARY) : mindRepay(c, seat) ?? mindBorrow(c, seat) ?? mindOneStep(c, seat, style, noise);
-      if (next === null) { if (c.day + 1 >= c.rules.totalDays) break; kernelExpectNight(c); continue; }
-      if (next.t === 'travel') going = next.to; else kernelExpect(c, seat, next, spread);
-      if (next.t === 'decide' && side.region !== s.sides[seat].region) going = side.region; // a decision can take it somewhere, too
-    }
-    if (going >= 0) count[going] += 1 / MIND_GUESSES;
+/** Where somebody with this mind goes first when everything comes out as on average; -1 = nowhere until the end. `guess` numbers its small errors. */
+function mindGoesTo(s: KernelState, seat: KernelSeat, mind: Pick<MindRivalMind, 'sees' | 'sight' | 'shy'>, style: MindStyle, guess: number): number {
+  const c = kernelCopy(s), side = c.sides[seat], spread: KernelSpread = { v: [0, 0] }; let k = 0;
+  const noise = (): number => kernelMix(s.day, guess, seat, k++) / 4294967296;
+  if (s.turn !== seat) { side.used = side.granted = side.bought = side.trips = 0; side.freeTryUsed = false; side.abilityLeft = side.who.abilityUses; } // its turn begins anew
+  for (let move = 0; move < 30; move++) {
+    const next = mindThinks(c, seat, mind, style, noise);
+    if (next === null) { if (c.day + 1 >= c.rules.totalDays) return -1; kernelExpectNight(c); continue; }
+    if (next.t === 'travel') return next.to;
+    kernelExpect(c, seat, next, spread);
+    if (next.t === 'decide' && side.region !== s.sides[seat].region) return side.region; // a decision can take it somewhere, too
   }
-  const any = count.reduce((sum, x) => sum + x, 0);
-  return Array.from(count, (share, region) => ({ region, chance: region === s.sides[seat].region ? 0 : (1 - slip) * share + slip * any / (n - 1) }));
+  return -1;
+}
+/** Where one whole look leads: the level's own mind, as far as it sees. */
+export function mindLooked(s: KernelState, seat: KernelSeat, level: MindLevel, claim: MindAim | null = null): number {
+  const mind = mindRivalMind(s, level);
+  return mindGoesTo(s, seat, mind, claim === null ? mind.style : mindBent(s, seat, claim, mind.style), 0);
+}
+/** Where it goes first in each guess, -1 where it stays until the end. `claim` = what the rival has said it is after, or null. */
+export function mindGuessed(s: KernelState, seat: KernelSeat, level: MindLevel, { blur, hears }: Pick<MindGuess, 'blur' | 'hears'>, claim: MindAim | null = null): number[] {
+  const { mind, style: own } = mindInItsPlace(s, level), plain = { ...own, blur }, told = claim === null ? plain : mindBent(s, seat, claim, plain), list: number[] = [];
+  let last: MindStyle | null = null, going = -1;
+  for (let guess = 0; guess < MIND_GUESSES; guess++) {
+    const style = guess < hears * MIND_GUESSES ? told : plain;
+    if (blur === 0 && style === last) { list.push(going); continue; } // without errors it comes to the same
+    last = style; going = mindGoesTo(s, seat, mind, style, guess); list.push(going);
+  }
+  return list;
+}
+/** How likely each region is, by those guesses. */
+export function mindGuesses(s: KernelState, seat: KernelSeat, level: MindLevel, guess: MindGuess, claim: MindAim | null = null): MindHeading[] {
+  const list = mindGuessed(s, seat, level, guess, claim), { slip, look = 0 } = guess, sure = look > 0 ? mindLooked(s, seat, level, claim) : -1;
+  const share = (fits: (to: number) => boolean): number => (1 - look) * list.filter(fits).length / list.length + (fits(sure) ? look : 0), any = share(to => to >= 0);
+  return s.rules.tables.regions.map((_, region, { length: n }) => ({ region, chance: region === s.sides[seat].region ? 0 : (1 - slip) * share(to => to === region) + slip * any / (n - 1) }));
 }
 
-/** The likeliest next stops, best first. Never more than 90%: measured, the surest guesses come true about nine times in ten. */
-export function mindHeading(s: KernelState, seat: KernelSeat, level: MindLevel = 'medium'): MindHeading[] {
+/** The likeliest next stops, best first. Never more than 90%: measured, the surest guesses come true about nine times in ten. `claim` = what it said it is after. */
+export function mindHeading(s: KernelState, seat: KernelSeat, level: MindLevel = 'medium', claim: MindAim | null = null): MindHeading[] {
   if (s.over) return [];
-  if (s.rules.contest) return mindShown(mindGuesses(s, seat, MIND_GUESS[level]));
+  if (s.rules.contest || mindPlans(s)) return mindShown(mindGuesses(s, seat, level, MIND_GUESS[mindPlans(s) ? (s.rules.contest ? 'meeting' : 'apart') : 'contested'][level], claim));
   const left = s.rules.totalDays - s.day, any = MIND_TRIPS_LEFT[s.rules.goal === 'money' || s.rules.goal === 'netWorth' ? 0 : 1][left - 1] ?? 1;
   // On the last day of a season half of the trips only start the next morning, when every site is open again.
   const facts = mindTripFacts(s, seat), today = mindShares(facts, level), tomorrow = s.day % 7 === 0 && left > 1 ? mindShares(mindTripFacts(s, seat, true), level) : today;

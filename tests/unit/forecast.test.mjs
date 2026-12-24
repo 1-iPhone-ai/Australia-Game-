@@ -7,13 +7,16 @@ import { generator, lab, mean, PEOPLE } from '../../tools/lab/match.mjs';
 const { g, rules, player, play } = await lab();
 const LEVELS = ['easy', 'medium', 'hard', 'expert'], PLAYERS = ['adviser', 'fast', 'step', 'casual'], GOALS = ['money', 'netWorth', 'challenges'];
 
-/** One match, with the forecast the game would show: on every morning, and before and after every move of the player if wanted. Under the contested rules against the rival's own brain, otherwise against V11.0's. */
-function watched({ seed, goal, level, name, set = 'classic', moves = false }, look) {
+/** The kinds of matches, and who plays the other side: classic = started before V11.5, balanced and contested = with V11.5, apart and meeting = since V12.0 (Classic rules and the contested map). */
+const KINDS = { classic: [{ set: 'classic' }, 'old'], balanced: [{ set: 'balanced', version: g.V115_RULES_VERSION }, 'old'], contested: [{ set: 'australia', version: g.CONTESTED_RULES_VERSION }, 'rival115'], apart: [{ set: 'balanced' }, 'rival'], meeting: [{ set: 'australia' }, 'rival'] };
+
+/** One match, with the forecast the game would show: on every morning, and before and after every move of the player if wanted. */
+function watched({ seed, goal, level, name, kind = 'classic', moves = false }, look) {
   const rnd = generator(seed), pick = () => PEOPLE[Math.floor(rnd() * 4)], who = [pick(), pick()], habits = new g.MindHabits(), mine = player(name === 'adviser' ? `adviser:${level}` : name, { seed, habits }), say = s => g.mindForecast(s, level, habits);
-  let begun = false;
+  const [table, other] = KINDS[kind]; let begun = false;
   const dawn = s => { if (!s.over) look({ when: 'morning', s, said: say(s), habits, level }); };
   let before = null;
-  const end = play({ seed, who, rules: rules({ set, goal, mercy: set !== 'australia' }), players: [s => { if (!begun) { begun = true; habits.start(s); dawn(s); } return mine(s, 0); }, player(`${set === 'australia' ? 'rival' : 'old'}:${level}`, { seed })], watch: {
+  const end = play({ seed, who, rules: rules({ ...table, goal, mercy: table.set !== 'australia' }), players: [s => { if (!begun) { begun = true; habits.start(s); dawn(s); } return mine(s, 0); }, player(`${other}:${level}`, { seed })], watch: {
     before: (s, seat) => { if (moves && seat === 0) before = say(s); return null; },
     move: (s, seat, move, out) => { if (moves && seat === 0 && out.ok) look({ when: 'move', s, move, out, before, said: say(s) }); if (out.ok) habits.read({ entry: ['m'], state: s, outcome: out }); },
     end: (s, seat) => habits.read({ entry: ['e', seat], state: s }),
@@ -22,11 +25,11 @@ function watched({ seed, goal, level, name, set = 'classic', moves = false }, lo
   return end;
 }
 
-test('its chance comes true as often as it says, on matches nobody has tuned it on', t => {
+for (const [kind, first] of [['classic', 510000], ['apart', 511000], ['meeting', 512000]]) test(`its chance comes true as often as it says, on matches nobody has tuned it on (${kind})`, t => {
   const rows = [];
   for (let i = 0; i < 48; i++) {
     const goal = GOALS[i % 3], mine = [];
-    const end = watched({ seed: 510000 + i, goal, level: LEVELS[(i >> 1) % 4], name: PLAYERS[(i >> 2) % 4] }, ({ s, said }) => {
+    const end = watched({ seed: first + i, goal, level: LEVELS[(i >> 1) % 4], name: PLAYERS[(i >> 2) % 4], kind }, ({ s, said }) => {
       const money = goal !== 'challenges', numbers = [said.chance, ...said.now, ...said.end, ...said.sides.flat(), ...said.ahead.flat()];
       assert.ok(numbers.every(Number.isFinite), 'every number is one'); assert.ok(said.chance >= 0 && said.chance <= 1); assert.match(g.atlasChance(said.chance), /^[1-9]\d?%$/, 'the screen never says 0% or 100%');
       assert.deepEqual([...said.now], [0, 1].map(seat => g.kernelGoalValue(s, seat, goal)), 'it starts from the score on the screen');
@@ -44,19 +47,19 @@ test('its chance comes true as often as it says, on matches nobody has tuned it 
 });
 
 const shown = said => Math.round(100 * Math.max(0.01, Math.min(0.99, said.chance)));
-for (const [set, most] of [['classic', 0.02], ['balanced', 0.02], ['australia', 0.03]]) test(`after a recommended move that works, the shown chance hardly ever falls (${set})`, t => {
+for (const [kind, most] of [['classic', 0.02], ['balanced', 0.02], ['contested', 0.03], ['apart', 0.02], ['meeting', 0.03]]) test(`after a recommended move that works, the shown chance hardly ever falls (${kind})`, t => {
   let moves = 0, falls = 0, worst = 0;
-  for (let i = 0; i < 12; i++) watched({ seed: 520000 + i, goal: GOALS[i % 3], level: LEVELS[i % 4], name: 'adviser', set, moves: true }, ({ when, move, out, before, said }) => {
+  for (let i = 0; i < 12; i++) watched({ seed: 520000 + i, goal: GOALS[i % 3], level: LEVELS[i % 4], name: 'adviser', kind, moves: true }, ({ when, move, out, before, said }) => {
     if (when !== 'move' || (move.t === 'challenge' && !out.won)) return;
     const change = shown(said) - shown(before); moves++; if (change < 0) falls++; worst = Math.min(worst, change);
   });
   t.diagnostic(`${moves} moves, the chance fell after ${falls} (${(100 * falls / moves).toFixed(2)}%), at worst by ${-worst} points`);
-  assert.ok(moves > 500); assert.ok(falls / moves <= most, `${falls} of ${moves}`); assert.ok(worst >= (set === 'australia' ? -6 : -3), `${worst}`);
+  assert.ok(moves > 500); assert.ok(falls / moves <= most, `${falls} of ${moves}`); assert.ok(worst >= (['contested', 'meeting'].includes(kind) ? -6 : -3), `${worst}`);
 });
 
 test('on a contested map no plan is told as much better than the adviser\'s own, and a worse one is told as worse', t => {
   let better = 0, asked = 0, most = 0, worse = 0;
-  for (let i = 0; i < 8; i++) watched({ seed: 521000 + i, goal: [...GOALS, 'regions'][i % 4], level: 'hard', name: 'adviser', set: 'australia' }, ({ when, s, said, habits, level }) => {
+  for (let i = 0; i < 8; i++) watched({ seed: 521000 + i, goal: [...GOALS, 'regions'][i % 4], level: 'hard', name: 'adviser', kind: 'meeting' }, ({ when, s, said, habits, level }) => {
     if (when !== 'morning' || s.day % 4 !== 2) return;
     for (const way of [{ home: s.sides[0].region }, { land: 0 }, { extra: 0.8 }, { low: 0.1, high: 0.1, cap: 200 }]) {
       const told = g.mindForecast(s, level, habits, { ...g.MIND_STEADY, ...way }), change = told.chance - said.chance; asked++; if (change > 0.02) better++; if (change < -0.1) worse++; most = Math.max(most, change);
@@ -69,7 +72,7 @@ test('on a contested map no plan is told as much better than the adviser\'s own,
 
 test('on a contested map a gift never makes the chance look worse', t => {
   let asked = 0, lower = 0, worst = 0, helps = 0;
-  for (let i = 0; i < 9; i++) watched({ seed: 525000 + i, goal: GOALS[i % 3], level: LEVELS[i % 4], name: 'adviser', set: 'australia' }, ({ s, said, habits, level }) => {
+  for (let i = 0; i < 9; i++) watched({ seed: 525000 + i, goal: GOALS[i % 3], level: LEVELS[i % 4], name: 'adviser', kind: 'meeting' }, ({ s, said, habits, level }) => {
     if (s.day % 3 !== i % 3) return;
     for (const give of [c => { c.sides[0].cash += 700; }, c => { c.sides[0].influence[i % 8] += 2; }, c => { c.sides[0].granted += 1; }]) { // money, influence, an action (a better ability is no gift for everybody: above a chance of about 70% the prize falls faster than the chance grows)
       const c = g.kernelCopy(s); give(c); const change = 100 * (g.mindForecast(c, level, habits).chance - said.chance); asked++;
@@ -105,8 +108,8 @@ test('alone there is no chance to win, and a finished match is no forecast any m
   assert.equal(said.chance, end.over.winner === 0 ? 1 : 0); assert.deepEqual([said.ahead.length, said.sides.length], [0, 0]);
 });
 
-test('for regions it is less sure than for money, and says so', t => {
+for (const kind of ['classic', 'apart', 'meeting']) test(`for regions it is less sure than for money, and says so (${kind})`, t => {
   const rows = [];
-  for (let i = 0; i < 24; i++) { const mine = [], end = watched({ seed: 550000 + i, goal: 'regions', level: LEVELS[i % 4], name: PLAYERS[(i >> 1) % 4] }, ({ said }) => { assert.ok(said.chance >= 0 && said.chance <= 1); mine.push(said.chance); }); for (const chance of mine) rows.push((chance - (end.over.winner === 0 ? 1 : 0)) ** 2); }
+  for (let i = 0; i < 24; i++) { const mine = [], end = watched({ seed: 550000 + i, goal: 'regions', level: LEVELS[i % 4], name: PLAYERS[(i >> 1) % 4], kind }, ({ said }) => { assert.ok(said.chance >= 0 && said.chance <= 1); mine.push(said.chance); }); for (const chance of mine) rows.push((chance - (end.over.winner === 0 ? 1 : 0)) ** 2); }
   t.diagnostic(`${rows.length} positions: Brier score ${mean(rows).toFixed(3)}`); assert.ok(mean(rows) <= 0.25, 'better than tossing a coin');
 });

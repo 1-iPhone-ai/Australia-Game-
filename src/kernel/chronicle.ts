@@ -37,7 +37,8 @@ export class KernelChronicle {
   readonly land: [number, number] = [0, 0];
   /** True while every night of the replay landed where the match did. */
   agrees = true;
-  constructor(private readonly reader: KernelReader | null = null) {}
+  private readonly readers: readonly KernelReader[];
+  constructor(...readers: readonly KernelReader[]) { this.readers = readers; }
 
   /** Brings the chronicle up to the end of this journal. Another match starts it anew; the same match only adds what is new. */
   follow(journal: KernelJournal | null): this {
@@ -65,7 +66,7 @@ export class KernelChronicle {
     this.first = replayer ? kernelCopy(replayer.state) : null;
     this.evening = this.dusk = null;
     if (replayer) { this.values.push(kernelStanding(replayer.state)); this.cash[0] = replayer.state.sides[0].cash; this.cash[1] = replayer.state.sides[1].cash; }
-    this.reader?.start(replayer ? replayer.state : null);
+    for (const reader of this.readers) reader.start(replayer ? replayer.state : null);
   }
 
   private note(step: KernelStep): void {
@@ -83,7 +84,7 @@ export class KernelChronicle {
     }
     if (night?.land && (s.rules.goal === 'money' || s.rules.goal === 'netWorth')) { this.land[0] += night.land[0]; this.land[1] += night.land[1]; }
     if (night) { this.evening = this.dusk; this.nights.push(night); this.values.push(kernelStanding(s)); if (step.agrees === false) this.agrees = false; }
-    this.reader?.read(step);
+    for (const reader of this.readers) reader.read(step);
   }
 }
 

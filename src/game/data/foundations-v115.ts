@@ -5,6 +5,7 @@ import { type SaveMigrationStepResult } from './foundations-v99';
 import { readRulesVersion } from './foundations-v100';
 import { V111_CHANGELOG, V112_CHANGELOG } from './foundations-v111';
 import { isKernelMatch, V113_CHANGELOG, V113_RULES_VERSION, v113RulesVersionForNewMatch, V114_CHANGELOG } from './foundations-v113';
+import { V120_CONTESTED_RULES_VERSION } from './foundations-v120';
 import { type KernelTalents, type KernelTerms, kernelTermsOf } from '../../kernel/state';
 import { CONTEST_AUSTRALIA } from '../../kernel/contest';
 import { kernelNewTalents, kernelNewTerms } from '../../kernel/terms';
@@ -68,13 +69,18 @@ const V115_CONTESTED_TEXTS: Readonly<Record<string, Partial<V115CharacterText>>>
   Businessman: { perk: 'Earns 60% more from every win and every sale. Backs regions for free and buys businesses at half price' },
   Scientist: { description: 'Once a day a challenge of difficulty 1 is certain', perk: 'Gains 10% more experience' }
 };
+/** A contested match since V12.0 has numbers of its own for two of them (terms.ts). */
+const V120_CONTESTED_TEXTS: Readonly<Record<string, Partial<V115CharacterText>>> = {
+  Businessman: { perk: 'Earns 75% more from every win and every sale. Backs regions for free and buys businesses at half price' },
+  Explorer: { description: 'The first trip of the day takes no action, and every trip costs a quarter less' }
+};
 
 type V115Character = { readonly name: string; readonly talents?: KernelTalents; readonly ability: string; readonly description: string; readonly perk: string; readonly specialAbility: { readonly name: string; readonly description: string; readonly usesLeft: number } };
 /** A character as a match describes it: with the stamp's own strengths (the match's `terms` when it has begun), or unchanged in a match on older rules and in a team. */
 export function v115CharacterFor<T extends V115Character>(character: T, stamp: number | null | undefined, terms?: Partial<KernelTalents>): T {
   const text = typeof stamp === 'number' && stamp >= V115_RULES_VERSION ? V115_CHARACTER_TEXTS[character.name] : undefined;
   if (!text) return character;
-  const contested = stamp! >= CONTESTED_RULES_VERSION, { special, ...words } = { ...text, ...(contested ? V115_CONTESTED_TEXTS[character.name] : {}) };
+  const contested = stamp! >= CONTESTED_RULES_VERSION, { special, ...words } = { ...text, ...(contested ? V115_CONTESTED_TEXTS[character.name] : {}), ...(stamp! >= V120_CONTESTED_RULES_VERSION ? V120_CONTESTED_TEXTS[character.name] : {}) };
   return { ...character, ...words, talents: { ...kernelNewTalents(character.name, contested), ...terms }, ...(special ? { specialAbility: { ...character.specialAbility, description: special } } : {}) };
 }
 

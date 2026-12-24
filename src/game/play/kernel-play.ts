@@ -3,7 +3,7 @@ import { type CommittedMemoryAction } from '../rival/memory';
 import { AI_SAFETY_BUFFER, LOAN_AMOUNT, LOAN_INTEREST_RATE } from '../data/regions-challenges-goods';
 import { type ChallengeCompletionLogEntry, type RegionControlStats, type RegionDeposits } from '../data/types';
 import { globalDeterministicCounters, nextCorrelationId } from '../core/helpers';
-import { type ConfirmationDialog } from '../advice/ask-the-game';
+import { type AIAction, type ConfirmationDialog } from '../advice/ask-the-game';
 import { computeRegionControlStats } from '../assistants/command-center';
 import { emitGameFeel } from '../screens/map-motion-sound';
 import { fmtMoney } from '../data/foundations-v99';
@@ -13,7 +13,7 @@ import { isKernelMatch } from '../data/foundations-v113';
 import { V115_RULES_VERSION } from '../data/foundations-v115';
 import { ruleOversupply } from '../../kernel/arithmetic';
 import { kernelNumber, kernelRecord, type KernelSite, kernelTables, type KernelTables } from '../../kernel/tables';
-import { type KernelSeat, type KernelSource, type KernelState } from '../../kernel/state';
+import { kernelCopy, type KernelSeat, type KernelSource, type KernelState } from '../../kernel/state';
 import { kernelDecision } from '../../kernel/decisions';
 import {
   kernelActionsLeft, kernelAttempt, kernelChance, kernelExtraPrice, kernelFare, kernelHolder, type KernelMove, kernelMoveActions, kernelMoveCost,
@@ -25,10 +25,14 @@ import { type KernelNote, kernelOneMessage, kernelStory } from '../../kernel/sto
 import { KernelChronicle } from '../../kernel/chronicle';
 import { type MindStyle } from '../../mind/forage';
 import { mindForecast, type MindForecast, MindHabits, mindLevel, type MindLevel } from '../../mind/forecast';
+import { type MindClaim, MindNotes, type MindRemark, type MindTold } from '../../mind/notes';
+import { mindPlans, mindRivalMind } from '../../mind/rival';
 import {
-  KERNEL_ACTION_TYPES, kernelCloseTurn, kernelJournalOf, kernelMovesFor, kernelSee, kernelSettled, kernelTakeMove, kernelThread, type KernelThread,
-  kernelTurnDay, type KernelWrite,
+  KERNEL_ACTION_TYPES, kernelAnnounced, kernelCloseTurn, kernelJournalOf, kernelMovesFor, kernelSee, kernelSettled, kernelTakeMove, kernelThread,
+  type KernelThread, kernelTurnDay, type KernelWrite,
 } from './kernel-match';
+import { kernelRivalDecision } from './rival-turn';
+import { atlasRivalSays } from './atlas-rival';
 import { atlasAdvice } from './atlas-contest';
 // </imports>
 // ============================================================================
@@ -202,16 +206,23 @@ export interface KernelDone {
 /** What a screen that watches the match hears: each move that was made, each night, and each press that was refused. */
 export type KernelNews =
   | { readonly kind: 'move'; readonly by: KernelBy; readonly out: KernelOutcome; readonly before: KernelState; readonly after: KernelState; readonly notes: readonly KernelNote[]; /** The same as the messages that were shown. */ readonly said: readonly KernelNote[] }
-  | { readonly kind: 'night'; readonly night: KernelNight; readonly before: KernelState; readonly after: KernelState }
+  | { readonly kind: 'night'; readonly night: KernelNight; readonly before: KernelState; readonly after: KernelState; /** What the rival says this morning. */ readonly words: readonly string[] }
+  /** The match begins, and the rival has something to say. */
+  | { readonly kind: 'opening'; readonly words: readonly string[] }
   /** A press that could not be carried out, and why. */
   | { readonly kind: 'refused'; readonly why: string };
+
+/** What was said across the table: the rival's remarks and its last announcement, and yours. `listens` = a rival of this level takes notice of what you say, `bluffs` = it does not always mean what it says. */
+export interface KernelWords { readonly said: readonly MindRemark[]; readonly claim: MindClaim | null; readonly told: readonly MindTold[]; readonly listens: boolean; readonly bluffs: boolean }
 
 const kernelNameOf = (actor: unknown, otherwise: string): string => { const name = kernelRecord(actor).name; return typeof name === 'string' && name !== '' ? name : otherwise; };
 
 export class KernelPlay {
   private thread: KernelThread | null = null;
   private readonly habits = new MindHabits();
-  private readonly chronicle = new KernelChronicle(this.habits);
+  /** What the rival has noted down. Its own brain reads all of it; the screens get only what it said (`words`). */
+  private readonly notes = new MindNotes(() => this.level);
+  private readonly chronicle = new KernelChronicle(this.habits, this.notes);
   private told: { readonly live: KernelSource; readonly outlook: MindForecast } | null = null;
   private readonly watchers = new Set<(news: KernelNews) => void>();
   /** `hands` is read anew at every step: the screen replaces them whenever it draws. */
@@ -254,6 +265,40 @@ export class KernelPlay {
 
   /** What the adviser recommends to the player now, for the stake that was chosen. Null = end the day. */
   advice(stake: number | null = null): KernelMove | null { return atlasAdvice({ s: this.look(), stake, ahead: this.outlook(), foresee: (state, style, anew) => this.foresee(state, style, anew) }); }
+  /** What it would do if this much of the cash were not there: for somebody who must not spend it. */
+  adviceWithout(keep: number): KernelMove | null {
+    const s = kernelCopy(this.look()); s.sides[0].cash = Math.max(0, s.sides[0].cash - keep);
+    return atlasAdvice({ s, stake: null, ahead: this.foresee(s), foresee: (state, style, anew) => this.foresee(state, style, anew) });
+  }
+
+  /** The rival's notes, brought up to this moment. */
+  private noted(): MindNotes { if (!this.past().first) this.notes.begins(this.look()); return this.notes; }
+
+  /** The rival's next move by its own brain (rival-turn.ts). Null = it ends its turn; undefined = V11.0's chooser decides. */
+  rivalThinks(level: MindLevel, noise: () => number): AIAction | null | undefined { const s = this.look(); return kernelRivalDecision(s, level, noise, mindPlans(s) ? this.noted() : null); }
+
+  /** What the rival has said so far and what you have told it: public, so every screen may show it. Null in a match whose rival says nothing. */
+  words(): KernelWords | null {
+    const s = this.look(); if (!s.rules.duel || !mindPlans(s)) return null;
+    const { said, claim, told } = this.noted(), { recalls, bluffs } = mindRivalMind(s, this.level); return { said, claim, told, listens: recalls > 0, bluffs: bluffs > 0 };
+  }
+
+  /** What the rival says this morning, in its own words. They go to the message history, too. */
+  private morning(): readonly string[] {
+    const s = this.look(), said = s.over ? [] : this.words()?.said.filter(remark => remark.day === s.day).map(remark => atlasRivalSays(s, remark)) ?? [];
+    said.forEach(text => { this.hands().say({ text, kind: 'rival' }); });
+    return said;
+  }
+  /** A new match is on the table. */
+  open(): void { if (!this.on || this.journal()) return; const words = this.morning(); if (words.length > 0) this.tell({ kind: 'opening', words }); }
+
+  /** You tell the rival where you go next, true or not. It may believe you. */
+  announce(region: number): void {
+    const s = this.look(); if (!this.on || s.over || s.sides[0].region === region) return;
+    const thread = kernelAnnounced(this.source(), this.thread, 0, region, this.hands().dice());
+    this.thread = thread;
+    this.hands().write({ player: {}, ai: {}, cash: [0, 0], match: { journal: thread.journal } });
+  }
 
   /** How strong the rival plays, as the player chose it. */
   get level(): MindLevel { return mindLevel(kernelRecord(this.hands().live().gameState).aiDifficulty); }
@@ -439,7 +484,7 @@ export class KernelPlay {
     this.endTurn(1);
     const step = kernelTurnDay(this.source(), this.thread, this.hands().dice(), extras);
     this.commit(step, more());
-    this.tell({ kind: 'night', night: step.night, before: step.before, after: step.after });
+    this.tell({ kind: 'night', night: step.night, before: step.before, after: step.after, words: this.morning() });
     return step;
   }
 }

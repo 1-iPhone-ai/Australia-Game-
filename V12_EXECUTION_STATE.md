@@ -23,22 +23,20 @@ Carry out the whole Transformational roadmap of `V12.0_MASTER_PLAN.md` (section 
 | 3 | V11.3 One rulebook | done, all checks passed |
 | 4 | V11.4 Foresight | done, all checks passed; one criterion is open: "Ask" answered 67.5% of new questions in full (87.5% at least in part) instead of 80% |
 | 5 | V11.5 Contested Australia | done, all checks passed; two criteria are open: the contested rules meet five of the six measures of P5 (something other than a challenge or a trip is the best move in 18.5% of positions instead of 20%), so they stay an optional trial with Classic preselected; the forecast scores 0.107 instead of 0.10 on stored live matches of V11.4 |
-| 6 | V12.0 beta 1, Rival | in progress: the look-ahead planner, the memory of habits and the campaigns exist as measured prototypes outside the repository; nothing of it is in the game yet |
+| 6 | V12.0 beta 1, Rival | in progress: the new rival is in the game (interim commit). Import blocks, load order, types, action types, styles, unit tests, all recorded matches of older rules and the 12 old saves pass on this content. Two of its numbers are still being tuned (matches for points; how strongly Hard answers to your position), then the evaluation on fresh seeds is finished, and self-tests, all mounted tests, pictures and the release follow |
 | 7 | V12.0 beta 2, Atlas | the Atlas components and their picture check exist (`src/atlas`, `tools/atlas`) |
 | 8 | V12.0 beta 3, Co-Pilot | not started |
 | 9 | V12.0, final integration | not started |
 
 ## Exact next step
 
-V12.0 beta 1 (plan section P8 and the first half of P9).
+V12.0 beta 1 (plan section P8 and the first half of P9). What it does is described in `V12_IMPLEMENTATION_LOG.md`.
 
-1. New rules stamps for new matches (contested and the others), so that running matches keep the rival they started with.
-2. Planner: every sensible first move is carried out on averages, both sides play on for up to three evenings like steady players, and the evenings are valued. In the prototype it wins 79% ±4 of contested matches for money against today's Expert (tuning seeds), 66% for net worth, 78% for regions; for points it needs cash to count for less. Under the Classic rules the season-tour planner (`src/mind/tour.ts`) stays the strongest.
-3. Memory: the rival sees only your trips. It recognises a habit (along the coast, back home, after me) and expects your next trips there; the prototype gains 13 points ±6 against a player who follows the coast and nothing against one without a habit.
-4. A campaign per season, liked differently by each character, that bends the judgement a little and is let go when another is clearly better.
-5. Levels: Easy beatable by beginners (players who put nothing into the map won 0 of 144 contested matches, Easy included), each step at least 8 points harder for the same player, Medium to Expert 15 to 25 points.
-6. The adviser gets the same planner; forecast and arrows are fitted again; the rival's words come only from what it stored.
-7. The whole P5 gate and the balance of the characters are measured again with the new rival on unused seeds; if no set of rules passes all six measures by V12.0, the plan's fallback (candidate A) applies.
+1. Set the last numbers in `MIND_MINDS` (`src/mind/rival.ts`): matches for points need larger steps between the levels (6, 14 and 7 points measured, 8 asked), and Hard should answer to the player's position in at least 25% of the cases (24% measured) with the same strength. Tools: `tools/lab/levels.mjs --set australia --goal challenges`, `tools/lab/sense.mjs`; tuning seeds only (`--from` below 1000000).
+2. Judge again on seeds that were never used: levels for points, money and net worth from 1010000, sense from 1010000, `tools/lab/trial.mjs` and `gate.mjs` from 1300000 (all six measures of P5 with the new rival). If no set of rules passes all six by V12.0, the plan's fallback (candidate A) applies.
+3. Record the new golden set: `node tools/live/golden.mjs --set planning --record` (until then the check "golden" stops at this set).
+4. Run `npm test` as a whole, write the results into `V12_TEST_RESULTS.md` and the decisions from 77 on into `V12_DECISIONS.md`, build the release, commit and push.
+5. Then V12.0 beta 2 (Atlas for the whole game: setup, settings, everyday windows, first match, Grand Tour, scenarios, optional systems). Its work began in parallel and follows as the next commits.
 
 ## Open defects
 

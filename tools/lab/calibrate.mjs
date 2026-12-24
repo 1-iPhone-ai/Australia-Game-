@@ -2,7 +2,7 @@
 //   node tools/lab/calibrate.mjs --matches a.jsonl[,b.jsonl] [--fit]      matches of the mounted game, kept by  tools/lab/advice.mjs --out
 //   node tools/lab/calibrate.mjs [--games 200] [--from 0] [--goals money,…] [--levels easy,…] [--players adviser,fast,step,casual,hazy,…]
 //     [--foe old|rival] [--rules '{"set":"classic"}'] [--jobs 3] [--fit]  its own quick matches on the rulebook (seeds 40000 + from + number)
-//     The rival is V11.0's (old) or, under contested rules, its own brain (rival).
+//     The rival is V11.0's (old), as in matches started before V12.0, or the one that thinks for itself (rival).
 //   node tools/lab/calibrate.mjs --rows a.jsonl[,b.jsonl] [--fit]         positions kept by an earlier run with --json
 // All: [--days 1,3,6,…] [--jobs 3] [--json out.jsonl].  --fit also prints the numbers of the forecast's tables that suit these
 // positions best, and how they do when they are found on one half of the matches and judged on the other.
@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import { flag, generator, inParts, lab, mean, option, PEOPLE } from './match.mjs';
 
-const kept = option('matches'), games = Number(option('games', '200')), from = Number(option('from', '0')), asked = JSON.parse(option('rules', '{}')), contested = !['classic', 'balanced', undefined].includes(asked.set), foe = option('foe', contested ? 'rival' : 'old');
+const kept = option('matches'), games = Number(option('games', '200')), from = Number(option('from', '0')), asked = JSON.parse(option('rules', '{}')), contested = !['classic', 'balanced', undefined].includes(asked.set), foe = option('foe', ['classic', undefined].includes(asked.set) ? 'old' : 'rival');
 const goals = option('goals', 'money').split(','), levels = option('levels', 'easy,medium,hard,expert').split(','), players = option('players', 'adviser').split(',');
 const rowsOf = names => names.split(',').flatMap(file => fs.readFileSync(file, 'utf8').split('\n').filter(line => line.startsWith('{')).map(line => JSON.parse(line)));
 const wanted = option('days') ? new Set(option('days').split(',').map(Number)) : null;
@@ -21,7 +21,7 @@ async function work(part, parts) {
   if (option('rows')) return part === 0 ? rowsOf(option('rows')) : [];
   const { g, rules, player, play } = await lab(), rows = [];
   const say = (match, s, habits) => {
-    const t0 = performance.now(), said = g.mindForecast(s, match.level, habits), ms = performance.now() - t0, today = g.mindToday(g.kernelCopy(s)), later = g.mindLater(today), add = i => [0, 1].map(k => s.over ? 0 : g.kernelGoalValue(s, k, match.goal) + today.gain[k] + later.gains.at(i)[k]);
+    const t0 = performance.now(), said = g.mindForecast(s, match.level, habits), ms = performance.now() - t0, foe = g.mindFoe(s, match.level), today = g.mindToday(g.kernelCopy(s), g.MIND_STEADY, foe), later = g.mindLater(today, g.MIND_STEADY, foe), add = i => [0, 1].map(k => s.over ? 0 : g.kernelGoalValue(s, k, match.goal) + today.gain[k] + later.gains.at(i)[k]);
     return { ...match, day: s.day, now: said.now, chance: said.chance, end: said.end, ahead: said.ahead.map(x => x.map(v => Math.round(v * 100) / 100)), tonight: add(0), raw: add(-1), dice: [today.dice, [0, 1].map(k => today.dice[k] + later.dice.at(-1)[k])], known: { days: habits.days, quality: habits.quality }, spare: g.mindSpare(s), cash: s.sides.map(x => x.cash), ms };
   };
   const finish = (list, s, leads, goal) => { for (const row of list) rows.push({ ...row, won: s.over.winner === 0 ? 1 : 0, early: s.over.reason !== 'days', real: [0, 1].map(seat => g.kernelGoalValue(s, seat, goal)), then: leads.slice(row.day + 1) }); };

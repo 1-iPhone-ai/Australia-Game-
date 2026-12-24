@@ -45,10 +45,14 @@ export const MIND_SOLITARY: MindReach = { land: 1, haze: 0.4, drift: 0.4, carry:
 const MIND_EARLY = [1, 0.35, 0.02, 0];
 /** What a dollar that comes in chapter `then` is worth beside one in hand now. */
 const mindDollar = (reach: MindReach, now: number, then: number): number => (1 + reach.early * (MIND_EARLY[then] ?? 0)) / (1 + reach.early * (MIND_EARLY[now] ?? 0));
-/** What a dollar on every night from tonight to the end is worth now. */
+const mindNights = { rules: null as KernelState['rules'] | null, day: 0, chapter: 0, early: 0, sum: 0 };
+/** What a dollar on every night from tonight to the end is worth now. The last answer is kept: it changes only with the day. */
 function mindNightly(s: KernelState, reach: MindReach): number {
+  const last = mindNights;
+  if (last.rules === s.rules && last.day === s.day && last.chapter === s.chapter && last.early === reach.early) return last.sum;
   let sum = 0;
   for (let day = s.day; day < s.rules.totalDays; day++) sum += mindDollar(reach, s.chapter, kernelChapterOn(s.rules, day));
+  last.rules = s.rules; last.day = s.day; last.chapter = s.chapter; last.early = reach.early; last.sum = sum;
   return sum;
 }
 
@@ -84,14 +88,29 @@ function mindForesee(s: KernelState, seat: KernelSeat, style: MindStyle): void {
 /** The income a region brings over the rest of the chapter for a lead: what it pays you, minus what it pays the other side. */
 const mindHold = (lead: number, need: number, width: number): number => 1 / (1 + Math.exp((need - 0.5 - lead) / width)) - 1 / (1 + Math.exp((need - 0.5 + lead) / width));
 
+/**
+ * What `up` more influence changes about who holds a region: until the season turns, and after it, when `keep` of the lead is left.
+ * A planner asks before every move it thinks of, and mostly nothing has changed there: the last answer for each region, side and size is kept.
+ */
+interface MindShift { lead: number; up: number; need: number; width: number; keep: number; now: number; later: number }
+const mindShifts: MindShift[] = Array.from({ length: 256 }, () => ({ lead: NaN, up: NaN, need: NaN, width: NaN, keep: NaN, now: 0, later: 0 }));
+function mindShift(region: number, seat: KernelSeat, lead: number, up: number, need: number, width: number, keep: number): MindShift {
+  const kept = mindShifts[((region & 31) << 3) | (seat << 2) | (up & 3)];
+  if (kept.lead === lead && kept.up === up && kept.width === width && kept.need === need && kept.keep === keep) return kept;
+  kept.lead = lead; kept.up = up; kept.need = need; kept.width = width; kept.keep = keep;
+  kept.now = mindHold(lead + up, need, width) - mindHold(lead, need, width);
+  kept.later = mindHold((lead + up) * keep, need, 0.8) - mindHold(lead * keep, need, 0.8);
+  return kept;
+}
+
 /** What more influence is worth: a function of the region and of how much more (below 0: the other side gains it). */
 function mindGround(s: KernelState, seat: KernelSeat, reach: MindReach): (region: number, up: number) => number {
   const c = s.rules.contest!, nights = kernelNightsLeft(s.rules, s.day), width = reach.haze + reach.drift * Math.sqrt(nights), other = seat === 0 ? 1 : 0;
   const more = s.day + nights < s.rules.totalDays, held = reach.land * mindHoldWorth(s, seat); // a match for regions counts who holds them on the last evening
   const later = more ? (reach.land * kernelRise(s.rules, c.income, s.chapter + 1) * 7 * mindDollar(reach, s.chapter, s.chapter + 1) + held) * reach.carry : 0;
   return (r, up) => {
-    const lead = s.sides[seat].influence[r] - s.sides[other].influence[r], pay = reach.land * (kernelIncome(s, r) * nights) + (more ? 0 : held);
-    return pay * (mindHold(lead + up, c.lead, width) - mindHold(lead, c.lead, width)) + (later > 0 ? later * (mindHold((lead + up) * c.keep, c.lead, 0.8) - mindHold(lead * c.keep, c.lead, 0.8)) : 0);
+    const pay = reach.land * (kernelIncome(s, r) * nights) + (more ? 0 : held), shift = mindShift(r, seat, s.sides[seat].influence[r] - s.sides[other].influence[r], up, c.lead, width, c.keep);
+    return pay * shift.now + (later > 0 ? later * shift.later : 0);
   };
 }
 /**
@@ -101,14 +120,17 @@ function mindGround(s: KernelState, seat: KernelSeat, reach: MindReach): (region
 export function mindMapPays(s: KernelState, evenings: number): Array<[number, number]> {
   const c = s.rules.contest!, all = s.rules.tables.regions.length, ends = kernelNightsLeft(s.rules, s.day), { haze, drift, carry } = MIND_SOLITARY, sums: Array<[number, number]> = [[0, 0]];
   const hold = (lead: number, width: number): number => 1 / (1 + Math.exp((c.lead - 0.5 - lead) / width)), next = kernelRise(s.rules, c.income, s.chapter + 1);
+  const lands = Array.from({ length: all }, (_, r) => { // what does not change from night to night
+    const owner = s.owners[r], lead = s.sides[0].influence[r] - s.sides[1].influence[r], turns = c.lead > 0 && evenings - 1 > ends;
+    return { owner, lead, pay: kernelIncome(s, r), holder: c.lead > 0 ? null : kernelHolder(s, r), shop: owner >= 0 && s.levels[r] > 0 ? kernelBusinessPay(s, r, owner as KernelSeat) * s.levels[r] : 0, later: turns ? carry * next * hold(lead * c.keep, 0.8) : 0, laterTheirs: turns ? carry * next * hold(-lead * c.keep, 0.8) : 0 };
+  });
   for (let night = 1; night < evenings; night++) {
     const sum: [number, number] = [...sums[night - 1]], width = haze + drift * Math.sqrt(night);
-    for (let r = 0; r < all; r++) {
-      const owner = s.owners[r], holder = c.lead > 0 ? null : kernelHolder(s, r), lead = s.sides[0].influence[r] - s.sides[1].influence[r];
-      if (owner >= 0 && s.levels[r] > 0) sum[owner] += kernelBusinessPay(s, r, owner as KernelSeat) * s.levels[r];
-      if (holder !== null) sum[holder] += kernelIncome(s, r) * MIND_KEEPS;
-      if (c.lead > 0 && night <= ends) { const pay = kernelIncome(s, r); sum[0] += pay * hold(lead, width); sum[1] += pay * hold(-lead, width); }
-      if (c.lead > 0 && night > ends && night <= ends + 7) { sum[0] += carry * next * hold(lead * c.keep, 0.8); sum[1] += carry * next * hold(-lead * c.keep, 0.8); }
+    for (const { owner, lead, pay, holder, shop, later, laterTheirs } of lands) {
+      if (shop !== 0) sum[owner] += shop;
+      if (holder !== null) sum[holder] += pay * MIND_KEEPS;
+      if (c.lead > 0 && night <= ends) { sum[0] += pay * hold(lead, width); sum[1] += pay * hold(-lead, width); }
+      if (c.lead > 0 && night > ends && night <= ends + 7) { sum[0] += later; sum[1] += laterTheirs; }
     }
     sums.push(sum);
   }
@@ -270,12 +292,12 @@ export function mindOneStep(s: KernelState, seat: KernelSeat, style: MindStyle =
   const site = (k: number): number => (mindWins[k] > 0 ? (c ? mindReward(s, k) : mindGain[k]) + mindWins[k] * tip(t.sites[k].region) : 0);
   let move: KernelMove = { t: 'work' }, value: number = V101_WORK_WAGE;
   for (const k of t.sitesIn[here]) if (site(k) > value) { value = site(k); move = mindChallenge(s, side, k, sure); }
-  if (left < 1) { const price = kernelExtraPrice(s, seat); return value > price * style.extra && side.cash > price * 4 ? { t: 'extra' } : null; }
+  if (left < 1) { const price = kernelExtraPrice(s, seat); return style.extra > 0 && value > price * style.extra && side.cash > price * 4 ? { t: 'extra' } : null; }
   if (c && claims(here) && s.levels[here] < c.owners && (s.owners[here] === -1 || s.owners[here] === seat) && kernelBusinessPrice(s, here, seat) <= spare) { const v = kernelBusinessPay(s, here, seat) * all - kernelBusinessPrice(s, here, seat); if (v > value) { value = v; move = { t: 'invest', region: here }; } }
   if (c && c.lead > 0 && claims(here) && backing <= spare && !(c.once && kernelBackedToday(side, here))) { const v = tip(here, c.push) - backing; if (v > value) { value = v; move = { t: 'back', region: here }; } }
   if (c && c.lead <= 0 && claims(here) && kernelStakeToTake(s, seat, here) <= spare) { const v = mindClaim(s, seat, here); if (v > value) { value = v; move = { t: 'stake', region: here, amount: mindRegionStake(s, seat, here) }; } }
   for (let r = 0; r < t.regions.length; r++) {
-    if (r === here) continue;
+    if (r === here || side.mods.grounded) continue;
     const fare = kernelFare(s, seat, r);
     if (fare > side.cash) continue;
     let top = 0;

@@ -14,6 +14,7 @@ import {
 import { sanitizeRulesVersion } from '../data/foundations-v100';
 import { dailyRulesForDate, describeV101DailyRules, isV101DailyCode, type V101DailyChallengeRecord, type V101DailyRules, v101DailyStartFor } from '../rules/content-and-daily';
 import { CONTESTED_RULES_VERSION, V115_RULES_VERSION } from '../data/foundations-v115';
+import { V120_CONTESTED_RULES_VERSION, V120_RULES_VERSION } from '../data/foundations-v120';
 // </imports>
 // ============================================================================
 // SECTION 20AW: V9.9 MATCH JOURNAL & DAILY SEED (new feature, off by default)
@@ -565,15 +566,17 @@ export function matchJournalEndCauseLabel(cause: MatchEndCause | null): string {
     default: return '';
   }
 }
+/** The rules a match was played by, where they are not the ones every older match had. */
+const matchJournalRulesLabel = (rules: number): string => (rules >= V120_CONTESTED_RULES_VERSION ? V115_CONTESTED_LABEL : rules >= CONTESTED_RULES_VERSION ? `${V115_CONTESTED_LABEL} (V11.5)` : rules >= V120_RULES_VERSION ? 'V12.0 rival' : rules >= V115_RULES_VERSION ? 'V11.5 rules' : '');
 /** "AI Opponent · Medium · Tourist · Most Money · 29-day match" — what a personal best is a best OF. */
 export function matchJournalSetupLabel(entry: Pick<MatchJournalEntry, 'mode' | 'difficulty' | 'character' | 'winMetric' | 'matchLength' | 'rules'>): string {
   const rules = entry.rules ?? 0;
   return [
-    matchJournalModeLabel(entry.mode), rules >= CONTESTED_RULES_VERSION ? V115_CONTESTED_LABEL : '',
+    matchJournalModeLabel(entry.mode), rules >= CONTESTED_RULES_VERSION ? matchJournalRulesLabel(rules) : '',
     entry.mode === 'single' || !entry.difficulty ? '' : matchJournalDifficultyLabel(entry.difficulty),
     entry.character,
     matchJournalMetricLabel(entry.winMetric),
-    entry.matchLength > 0 ? `${entry.matchLength}-day match` : '', rules >= V115_RULES_VERSION && rules < CONTESTED_RULES_VERSION ? 'V11.5 rules' : ''
+    entry.matchLength > 0 ? `${entry.matchLength}-day match` : '', rules < CONTESTED_RULES_VERSION ? matchJournalRulesLabel(rules) : ''
   ].filter(Boolean).join(' · ');
 }
 /** "$5,200 vs $3,100" (or the score alone when there was no rival). */

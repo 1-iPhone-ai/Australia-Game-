@@ -61,7 +61,11 @@ test('a question that can mean two things gets a line on the other one, too, and
 });
 
 test('counting the examples goes in small steps, so typing never waits for it', () => {
-  const steps = g.askCounting(g.ASK_CARDS.flatMap(([, , examples], topic) => examples.split('|').map(text => [topic, text])), g.ASK_CARDS.length); let count = 0, total = 0, longest = 0;
-  for (let done = false; !done; count++) { const t0 = performance.now(); done = steps.next().done === true; const ms = performance.now() - t0; total += ms; longest = Math.max(longest, ms); }
-  assert.ok(count > 10, `${count} steps`); assert.ok(longest < 60, `longest ${longest.toFixed(1)} ms of ${total.toFixed(0)}`);
+  const examples = g.ASK_CARDS.flatMap(([, , texts], topic) => texts.split('|').map(text => [topic, text])), best = [];
+  for (let run = 0; run < 3; run++) { // the same work each time: the best time of a step is its own, whatever else the computer does meanwhile
+    const steps = g.askCounting(examples, g.ASK_CARDS.length);
+    for (let done = false, i = 0; !done; i++) { const t0 = performance.now(); done = steps.next().done === true; best[i] = Math.min(best[i] ?? Infinity, performance.now() - t0); }
+  }
+  const total = best.reduce((sum, ms) => sum + ms, 0), longest = Math.max(...best);
+  assert.ok(best.length > 10, `${best.length} steps`); assert.ok(longest < 60, `longest ${longest.toFixed(1)} ms of ${total.toFixed(0)}`);
 });

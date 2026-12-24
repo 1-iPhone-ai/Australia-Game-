@@ -1,12 +1,14 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { BANKRUPTCY_THRESHOLD } from '../data/regions-challenges-goods';
 import { V101_WORK_WAGE } from '../advice/advice-you-can-trust';
+import { v120LevelText } from '../data/foundations-v120';
 import { atlasPercent } from '../../atlas/layout';
 import { type KernelSeat, type KernelState } from '../../kernel/state';
 import { kernelDebt, kernelFare, kernelGoalValue, kernelHolder } from '../../kernel/play';
 import { type KernelPast } from '../../kernel/chronicle';
 import { mindForecast, type MindLevel } from '../../mind/forecast';
 import { MIND_TRIP, mindTripFacts } from '../../mind/heading';
+import { mindPlans } from '../../mind/rival';
 import { atlasCash, atlasList, atlasMany, atlasPlus, atlasValue } from '../play/atlas-quotes';
 import {
   atlasAbout, atlasBetween, atlasChance, atlasDayLines, atlasEnding, atlasGoalWords, atlasGoods, atlasLead, atlasNext, atlasPoints, atlasRegionName,
@@ -256,17 +258,17 @@ export function askSayRival(c: AskTable, r: AskRequest): AskSaid {
   return { ...atlasNext(scene), next: [scene.heading.length > 0 ? 'Why?' : next[1], `What did ${foe} do last?`, `Is ${foe} a threat?`] };
 }
 
-const ASK_LEVELS: Readonly<Record<MindLevel, string>> = { easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert' };
+export const ASK_LEVELS: Readonly<Record<MindLevel, string>> = { easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert' };
 /** Who the other side is: its character, how well it plays, and that it follows the same rules. */
 function askSayOpponent(c: AskTable): AskSaid {
-  const { s, scene, foe } = c, side = s.sides[1], { who, stats } = side, able = ['strength', 'charisma', 'luck', 'intelligence'].map((name, i) => ({ name, n: stats[i] })).sort((a, b) => b.n - a.n), level = ASK_LEVELS[scene.level ?? 'medium'];
+  const { s, scene, foe } = c, side = s.sides[1], { who, stats } = side, able = ['strength', 'charisma', 'luck', 'intelligence'].map((name, i) => ({ name, n: stats[i] })).sort((a, b) => b.n - a.n), level = ASK_LEVELS[scene.level ?? 'medium'], plays = v120LevelText(s.rules.version, scene.level ?? 'medium');
   return {
     title: `The ${who.name}, played by the computer at "${level}".`,
     blocks: [
       askFacts([
         askRow('What it can do', askTalentsOf(who, false) || who.ability), askRow('Its abilities', able.map(({ name, n }) => `${name} ${Math.round(n)}`).join(', ')), askRow('Its level', `${side.level}; you are at level ${s.sides[0].level}`),
         askRow(s.over ? 'At the end' : 'Now', `in ${atlasRegionName(s, side.region)}, with ${atlasCash(Math.floor(side.cash))}`)
-      ]), askText(`"${level}" only says how well it chooses. Its odds, prizes and fares follow the same rules as yours.`)
+      ]), askText(`${plays ? `"${level}": ${plays}` : `"${level}" only says how well it chooses.`} Its odds, prizes and fares follow the same rules as yours.`)
     ],
     next: [`What will ${foe} do next?`, `How does ${foe} earn so much?`, 'Can I make the rival easier?']
   };
@@ -296,7 +298,7 @@ function askSayHarm(c: AskTable): AskSaid {
 
 /** What a region is called good for when it stands out by more or by less of something, in the order of mindTripFacts. */
 const ASK_TRIP_WORDS: readonly (readonly [more: string, less: string])[] = [['a dear trip', 'a cheap trip'], ['many open sites', 'few open sites'], ['places it knows already', 'places it has not seen yet'], ['goods that sell well', 'goods that sell for little'], ['a site that pays well', 'no site that pays well'], ['a region it can take', 'no region it can take']];
-/** Whether more of each of them draws somebody there (1), keeps them away (−1) or does not matter (0): for a contested map, where no weights were measured. */
+/** Whether more of each of them draws somebody there (1), keeps them away (−1) or does not matter (0; the last one does where money staked on regions decides): for a rival that thinks for itself, where no weights were measured. */
 const ASK_TRIP_SIGNS: readonly number[] = [-1, 1, 0, 1, 1, 0], askSpread = (list: readonly number[]): number => { const mean = atlasSum(list) / Math.max(1, list.length); return Math.sqrt(atlasSum(list.map(x => (x - mean) ** 2)) / Math.max(1, list.length)); };
 /** Why it goes where it goes, as far as everybody can see it. */
 function askSayReasons(c: AskTable, r: AskRequest): AskSaid {
@@ -309,7 +311,7 @@ function askSayReasons(c: AskTable, r: AskRequest): AskSaid {
       blocks: [askFacts([came ? askRow('The trip', came.out.cash < 0 ? atlasCash(-came.out.cash) : 'free') : null, askRow('Won there since', won.length === 0 ? 'nothing yet' : `${atlasList(won.map(x => t.sites[x.site].name))}, ${atlasPlus(atlasSum(won.map(x => x.cash)))}`), askRow('Still open for it', open.length === 0 ? 'nothing' : atlasMany(open.length, 'site'))]), askText(hidden)], next
     };
   }
-  const facts = mindTripFacts(s, 1), own = facts.find(x => x.region === region), weights = s.rules.contest ? ASK_TRIP_SIGNS.map((sign, i) => sign / Math.max(0.01, askSpread(facts.map(x => x.values[i])))) : MIND_TRIP[scene.level ?? 'medium'], least = s.rules.contest ? 0.6 : 0.15;
+  const facts = mindTripFacts(s, 1), own = facts.find(x => x.region === region), alike = s.rules.contest !== null || mindPlans(s), weights = alike ? ASK_TRIP_SIGNS.map((sign, i) => (i === 5 && s.rules.goal === 'regions' && !s.rules.contest ? 1 : sign) / Math.max(0.01, askSpread(facts.map(x => x.values[i])))) : MIND_TRIP[scene.level ?? 'medium'], least = alike ? 0.6 : 0.15;
   if (!own) return { title: `${foe} cannot pay the trip to ${name} now.`, blocks: [askFacts([askRow('The trip', atlasCash(kernelFare(s, 1, region))), askRow(`${foe} has`, atlasCash(Math.floor(side.cash)))]), askText(hidden)], next };
   const [fare, sites, been, price, best] = own.values, mean = (i: number): number => atlasSum(facts.map(x => x.values[i])) / facts.length, counts = own.values.map((x, i) => ({ i, more: x > mean(i), n: weights[i] * (x - mean(i)) })).sort((a, b) => b.n - a.n);
   const good = counts.filter(x => x.n > least).slice(0, 2), bad = counts.filter(x => x.n < -least).slice(-2).reverse(), words = (list: typeof counts): string[] => list.map(x => ASK_TRIP_WORDS[x.i][x.more ? 0 : 1]), draws = [...askLandDraws(c, region), ...words(good)].slice(0, 2), against = atlasList(words(bad));

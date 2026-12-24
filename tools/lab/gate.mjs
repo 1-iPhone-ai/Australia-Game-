@@ -10,7 +10,7 @@ import { about, aside, inParts, lab, mean, money, option, PEOPLE, share, without
 
 const read = (name, otherwise = '{}') => JSON.parse(option(name, otherwise));
 const set = option('set', 'australia'), matches = Number(option('matches', '40')), from = Number(option('from', '0')), only = option('only', 'pairs,step,best').split(','), positions = Number(option('positions', '40')), playouts = Number(option('playouts', '200'));
-const talents = option('talents') ? read('talents') : undefined, style = read('style');
+const talents = option('talents') ? read('talents') : undefined, style = read('style'), spots = option('spots', 'fast'); // spots: who plays until the position that is looked at
 const TOURIST = 0;
 
 /** Every move that makes sense here, one per site, region, recipe and so on. */
@@ -50,7 +50,7 @@ await inParts(import.meta.url, Number(option('jobs', '3')), async (part, parts) 
   }
   if (only.includes('best')) for (let k = part; k < positions; k += parts) {
     const seed = 250000 + from + k, day = 2 + (k * 11) % 26, a = k % 4, b = [0, 1, 2, 3].filter(x => x !== a)[(k >> 2) % 3]; let spot = null, skip = k % 3;
-    const think = player('fast', { style }), stop = (s, seat) => { if (spot) return null; const move = think(s, seat); if (seat === 0 && s.day === day && move && !aside(move) && g.kernelActionsLeft(s, 0) >= 1 && skip-- <= 0) { spot = g.kernelCopy(s); return null; } return move; };
+    const think = player('fast', { style }), there = player(spots, { style }), stop = (s, seat) => { if (spot) return null; const move = there(s, seat); if (seat === 0 && s.day === day && move && !aside(move) && g.kernelActionsLeft(s, 0) >= 1 && skip-- <= 0) { spot = g.kernelCopy(s); return null; } return move; };
     play({ seed, who: [names[a], names[b]], players: [stop, stop], rules: rule, talents });
     if (!spot) continue;
     const list = options(g, spot, 0, how).map(move => ({ move, other: move.t !== 'challenge' && move.t !== 'travel', x: [] })), calm = player('fast', { style, reach: alone });

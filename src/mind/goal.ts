@@ -26,6 +26,10 @@ export function mindRegionStake(s: KernelState, seat: KernelSeat, region: number
   return Math.min(Math.floor(cash), price + Math.max(0, Math.floor((cash - price) * MIND_GOAL.end * late / 10) * 10));
 }
 
+/** The most a side gives for one region now. One that grabs keeps a reserve; one that weighs gives a share of its cash that grows towards the end. */
+export const mindRegionLimit = (s: KernelState, seat: KernelSeat, grabs = false): number =>
+  (grabs ? s.sides[seat].cash - MIND_GOAL.reserve : s.sides[seat].cash * (MIND_GOAL.most + (MIND_GOAL.all - MIND_GOAL.most) * mindProgress(s) ** 2));
+
 /**
  * What each region offers a side that plays for regions: a region nobody holds counts once, one of the other side twice, because it also
  * loses it. A side that grabs does not wait or weigh: it takes the region where it stands as soon as it can pay.
@@ -33,8 +37,8 @@ export function mindRegionStake(s: KernelState, seat: KernelSeat, region: number
 export function mindRegionOffer(s: KernelState, seat: KernelSeat, region: number, grabs = false): number {
   const cash = s.sides[seat].cash, holder = kernelHolder(s, region), late = mindProgress(s) ** 2;
   if (holder === seat) return 0;
-  if (grabs) return cash - kernelStakeToTake(s, seat, region) < MIND_GOAL.reserve ? 0 : region === s.sides[seat].region ? 1e6 : MIND_GOAL.lure;
-  const price = kernelStakeToTake(s, seat, region), dares = MIND_GOAL.most + (MIND_GOAL.all - MIND_GOAL.most) * late;
-  if (price > cash * dares) return 0;
+  const price = kernelStakeToTake(s, seat, region);
+  if (price > mindRegionLimit(s, seat, grabs)) return 0;
+  if (grabs) return region === s.sides[seat].region ? 1e6 : MIND_GOAL.lure;
   return Math.max(0, (holder === null ? 1 : 2) * cash * (MIND_GOAL.early + (MIND_GOAL.late - MIND_GOAL.early) * late) - price);
 }

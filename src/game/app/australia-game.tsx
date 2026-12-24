@@ -21,9 +21,9 @@ import {
 import {
   ACTION_GROUPS, ACTION_POINT_CATEGORIES, ADAPTIVE_AI_MODIFIERS, ADJACENT_REGIONS, afterNextPaint, AI_DIFFICULTY_PROFILES, AI_MOOD_STATES,
   AI_PERSONALITY_PROFILES_V63, AI_SAFETY_BUFFER, AI_SPECIAL_ABILITY_EFFECTS, AI_STIPEND_AMOUNT, AI_STIPEND_COOLDOWN, BANKRUPTCY_STREAK_DAYS,
-  BANKRUPTCY_THRESHOLD, CHARACTERS, COMEBACK_EVENT_CHANCE, CRAFTING_RECIPES, DEFAULT_ACTION_POINT_COSTS, DEFAULT_CAREER_ACHIEVEMENTS, DEFAULT_DONT_ASK,
-  DEFAULT_PERSONAL_RECORDS, diag2CountMount, diag2MountCounter, EMERGENCY_ACTIONS, EQUIPMENT_SHOP_REGIONS, EXPEDITION_RISK_PROFILES, EXTERNAL_TERRITORIES,
-  GAME_VERSION, getBuiltinExpeditionCampaigns, getBuiltinExpeditionTargets, getBuiltinRegionalContracts, GRAND_TOUR_FINAL_CHALLENGE,
+  BANKRUPTCY_THRESHOLD, BUILD_STAGE, CHARACTERS, COMEBACK_EVENT_CHANCE, CRAFTING_RECIPES, DEFAULT_ACTION_POINT_COSTS, DEFAULT_CAREER_ACHIEVEMENTS,
+  DEFAULT_DONT_ASK, DEFAULT_PERSONAL_RECORDS, diag2CountMount, diag2MountCounter, EMERGENCY_ACTIONS, EQUIPMENT_SHOP_REGIONS, EXPEDITION_RISK_PROFILES,
+  EXTERNAL_TERRITORIES, GAME_VERSION, getBuiltinExpeditionCampaigns, getBuiltinExpeditionTargets, getBuiltinRegionalContracts, GRAND_TOUR_FINAL_CHALLENGE,
   GRAND_TOUR_FINAL_REGION, hashCoPilotLiveState, isCoPilotWaitingShellEnabled, LOAN_AMOUNT, LOAN_INTEREST_RATE, LOAN_TIERS, MAX_ACTIVE_LOANS,
   MAX_INVENTORY, MINIMUM_WAGER, NOTIFICATION_TYPES, OVERRIDE_DAILY_CAP, OVERRIDE_FATIGUE_DECAY, PRESET_CAMPAIGN_CHAPTERS, PRESET_EXPEDITION_TARGETS,
   PRIMARY_3LEG_EXPEDITION_CAMPAIGN, recordDiag2Event, REGION_CONTROL_MAJORITY, REGIONAL_EVENTS, REGIONAL_INVESTMENTS, REGIONAL_RESOURCES, REGIONS,
@@ -663,9 +663,10 @@ import {
   v111WithEdits, v111WorldBlocker, type V111WorldButton, type V111WorldParams, v111WorldPrice,
 } from '../data/foundations-v111';
 import { isKernelMatch } from '../data/foundations-v113';
-import { isContestedMatch, V115_RELEASES, V115_RETRY_LABEL, v115CharacterFor, v115RulesVersionForNewMatch, v115TermsForNewMatch } from '../data/foundations-v115';
+import { isContestedMatch, V115_RETRY_LABEL, v115CharacterFor, v115TermsForNewMatch } from '../data/foundations-v115';
+import { V120_RELEASES, v120LevelText, v120PlanningRival, v120RivalStart, v120RulesVersionForNewMatch } from '../data/foundations-v120';
 import { kernelReadRules, kernelTalentsOf } from '../../kernel/state';
-import { kernelExtraPrice, kernelGoalValue, kernelHolder, kernelRefusal } from '../../kernel/play';
+import { kernelActionsLeft, kernelExtraPrice, kernelGoalValue, kernelHolder, kernelRefusal } from '../../kernel/play';
 import { kernelMatchDice } from '../../kernel/dice';
 import { kernelNewBoard } from '../../kernel/live';
 import { kernelNightStory } from '../../kernel/story';
@@ -673,7 +674,7 @@ import { mindLevel } from '../../mind/forecast';
 import { KERNEL_NOTE_TYPES, KERNEL_READY_ABILITIES, type KernelHands, KernelPlay } from '../play/kernel-play';
 import { kernelChangedFields, kernelOptionalNight } from '../play/kernel-extras';
 import { KernelQuotes } from '../play/kernel-quotes';
-import { kernelRivalDecision } from '../play/rival-turn';
+import { KERNEL_RIVAL_EXTRAS, kernelRivalHasExtras, kernelRivalPlans, kernelRivalSpeaks } from '../play/rival-turn';
 import { atlasDeal, atlasMoves } from '../play/atlas-quotes';
 import { matchOutlook, type MatchOutlook, MatchOutlookCard } from '../play/match-outlook';
 import { adviserForCoPilot, adviserKnows, adviserMoveOf, adviserMoves, type AdviserPromise, adviserRanked, adviserWhy } from '../play/adviser-moves';
@@ -1777,6 +1778,8 @@ export function AustraliaGame() {
   useEffect(() => { if (gameState.gameMode === 'end') kernelGame.settle(); }, [gameState, kernelGame]); // the journal ends where the match does, world events of the last night included
   // V11.3: the Atlas. The desk remembers what is open on it for as long as the game runs; what its buttons need from the rest of the game is written down as atlasHandsRef, below.
   const [atlasDesk] = useState(() => new AtlasDesk(kernelGame));
+  const rivalOpensRef = useRef(false); // V12.0: a match has just been set up, and its rival may say something about it
+  useEffect(() => { if (rivalOpensRef.current && gameState.gameMode === 'game') { rivalOpensRef.current = false; kernelGame.open(); } }, [gameState, kernelGame]);
   const [askTalk] = useState(() => new AskTalk(kernelGame)); // V11.4: questions typed on the old page
   const outlookHere = (): MatchOutlook | null => (gameState.gameMode === 'game' || gameState.gameMode === 'end' ? matchOutlook(kernelGame, askWaitRef.current === '' && atlasMisfit(gameState, gameSettings, false) === '', atlasDesk.read().stake) : null); // V11.4: the one forecast, for the older windows
   const atlasHandsRef = useRef<AtlasHands | null>(null);
@@ -2351,6 +2354,7 @@ export function AustraliaGame() {
 
   const runPhase5ProactiveIntelligence = useCallback((memoriesOverride?: AiMemoriesByActor) => {
     if (gameSettings.aiCommunicationEnabled === false || gameSettings.aiCommunicationProactiveEnabled === false) return;
+    if (kernelRivalSpeaks(gameState)) return; // V12.0: there the rival's words come from its own notes (kernelGame.words)
     if (!shouldEmitLiveCommunication({
       isLiveIntentMatch: gameState.gameMode === 'game',
       isolatedReplayRuntime: Boolean(isolatedReplayRuntime)
@@ -3581,8 +3585,8 @@ function dispatchGameSettingsChange(
     pauseExecution: Boolean(uiState.showSettings) || coPilotArmedPendingStart || coPilotPumpHold,
     playMove: (type: string, data: Readonly<Record<string, unknown>>) => kernelGame.automatic(type, data), // V11.3: the shared rulebook
     // V11.5: its own brain does not know the contested rules, so in such a match the Co-Pilot plays the adviser's moves
-    generateCandidates: (...given: Parameters<typeof generateCoPilotPlayerActionCandidates>) => (isContestedMatch(gameStateLiveRef.current) ? adviserForCoPilot(kernelGame) : generateCoPilotPlayerActionCandidates(...given))
-  }), [kernelGame, appendGameActivityLedgerEvent, dispatchAuthoritativeGameActivityLedgerEvent, dispatchPlayer, addNotification, setCoPilotDeduplicationSet, coPilotDeduplicationSet, coPilotManualOverride, uiState.showSettings, coPilotArmedPendingStart, coPilotPumpHold]);
+    generateCandidates: (...given: Parameters<typeof generateCoPilotPlayerActionCandidates>) => (isContestedMatch(gameStateLiveRef.current) ? adviserForCoPilot(kernelGame, gameSettings.coPilotSettings?.spendingCaps?.minimumCashReserve ?? 250) : generateCoPilotPlayerActionCandidates(...given))
+  }), [kernelGame, appendGameActivityLedgerEvent, dispatchAuthoritativeGameActivityLedgerEvent, dispatchPlayer, addNotification, setCoPilotDeduplicationSet, coPilotDeduplicationSet, coPilotManualOverride, uiState.showSettings, coPilotArmedPendingStart, coPilotPumpHold, gameSettings.coPilotSettings?.spendingCaps?.minimumCashReserve]);
 
   const canStartCoPilot = Boolean(
     !uiState.showSettings
@@ -8032,9 +8036,11 @@ function dispatchGameSettingsChange(
         };
       }
 
-      // V11.5: under the contested rules the rival thinks with the rulebook (rival-turn.ts); in the other matches started on V11.5 it only adds its character's second try, and the chooser below decides the rest.
-      const ownChoice = kernelGame.on ? kernelRivalDecision(kernelGame.look(), mindLevel(difficulty), aiRandom) : undefined;
-      if (ownChoice !== undefined) return ownChoice || { type: 'end_turn', description: 'Ending turn', data: null, score: 0 };
+      // V12.0: in a match started on it, and always under the contested rules, the rival thinks with the rulebook (rival-turn.ts). In the other matches started on V11.5 it only adds its character's second try.
+      // The chooser below decides in older matches; in a new one it is asked for the moves that lie outside the rulebook, where their rules are switched on.
+      const ownChoice = kernelGame.on ? kernelGame.rivalThinks(mindLevel(difficulty), aiRandom) : undefined, ownEnd = { type: 'end_turn', description: 'Ending turn', data: null, score: 0 };
+      const askExtras = ownChoice !== undefined && kernelRivalHasExtras(gameSettings) && !isContestedMatch(gameState) && kernelActionsLeft(kernelGame.look(), 1) >= 1;
+      if (ownChoice !== undefined && !askExtras) return ownChoice || ownEnd;
 
       const tuningWeights = resolveLiveAiGenomeWeights(gameSettings, tuningArchiveRef.current, aiState?.id);
       const tuningCanonical = canonicalStateFromLiveRuntime({
@@ -8058,6 +8064,7 @@ function dispatchGameSettingsChange(
           live: rivalLiveHooksFor({ options: decisionOptions, aiState, gameState, playerState, settings: gameSettings, difficultyKey: difficulty, onRuleError: reportRivalRuleError, fareBoost: wp6TravelMultRef.current?.('ai') ?? 1, themes: wp3LiveThemesRef.current /* V10.1 (SECTION 20BC): the challenge board's themes */ })
         }
       );
+      if (ownChoice !== undefined && !(tuningChoice && KERNEL_RIVAL_EXTRAS.has(tuningChoice.type))) return ownChoice || ownEnd;
       return tuningChoice || {
         type: 'end_turn',
         description: 'Ending turn',
@@ -9828,8 +9835,8 @@ function dispatchGameSettingsChange(
     const isSessionStale = () => soloAiTurnSessionTokenRef.current !== turnSessionToken || v95MatchEpochRef.current !== epochAtStart;
 
     const profile = AI_DIFFICULTY_PROFILES[liveAtStart.aiDifficulty] || AI_DIFFICULTY_PROFILES.medium;
-    // V11.5: under the contested rules the rulebook counts the rival's actions and its own brain says when it is done, so the loop's budget is only a ceiling.
-    const ownBrain = isContestedMatch(liveAtStart);
+    // V11.5: where the rival's own brain makes every move, the rulebook counts its actions and the brain says when it is done, so the loop's budget is only a ceiling.
+    const ownBrain = isContestedMatch(liveAtStart) || (kernelRivalPlans(liveAtStart) && resolveAiDecisionEngineForActor('ai') === 'classic_layered');
     const rt = createSoloAiTurnRuntime(turnKey, ownBrain ? V96_SOLO_AI_LIMITS.MAX_ACTION_COMMITS_PER_TURN : gameSettings.aiActionsPerDay, Date.now());
     // V9.9 (SECTION 20AT): the first rival turn after loading a save made in the middle of that turn continues with the
     // actions it had left (it used to restart with a full budget). No effect in normal play.
@@ -9906,7 +9913,7 @@ function dispatchGameSettingsChange(
     }
     await finalizeSoloAiTurnRef.current(rt, reason, epochAtStart);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gameSettings.aiActionsPerDay, addNotification, aiRandom, v96Flow, v99RivalWait]);
+  }, [gameSettings.aiActionsPerDay, addNotification, aiRandom, resolveAiDecisionEngineForActor, v96Flow, v99RivalWait]);
 
   // Always call the freshest performAiTurn without making the scheduler below
   // depend on its identity.
@@ -10770,11 +10777,11 @@ function dispatchGameSettingsChange(
 
     // V9.6 (SECTION 20AN): the guided first run brings its own character and start region.
     const wp8CharacterIndex = wp8Start ? wp8Start.characterIndex : uiState.selectedCharacter;
-    // V11.5: the rules this match plays by, once and for all: 1150 for one player, 1200 where the contested rules were chosen, 1110 for a team, 1000 with the classic V10.0 rules.
-    const newRules = v115RulesVersionForNewMatch({ ...wpMfSettings, contestedRules: wpMfOverrides?.contested ?? wpMfSettings.contestedRules }, mode, wp8Start?.firstRun === true);
-    const selectedCharacter = v115CharacterFor(CHARACTERS[wp8CharacterIndex] || CHARACTERS[0], newRules);
-    const aiCharacters = pickRandomCharacters(3, [wp8CharacterIndex]).map(one => v115CharacterFor(one, newRules));
-    const newTerms = v115TermsForNewMatch(newRules, selectedCharacter.name, aiCharacters[0].name);
+    // V12.0: the rules this match plays by, once and for all: 1160 against one rival, 1210 where the contested rules were chosen, 1150 for other one-player matches, 1110 for a team, 1000 with the classic V10.0 rules.
+    const newRules = v120RulesVersionForNewMatch({ ...wpMfSettings, contestedRules: wpMfOverrides?.contested ?? wpMfSettings.contestedRules }, mode, wp8Start?.firstRun === true);
+    const chosen = CHARACTERS[wp8CharacterIndex] || CHARACTERS[0], others = pickRandomCharacters(3, [wp8CharacterIndex]);
+    const newTerms = v115TermsForNewMatch(newRules, chosen.name, others[0].name);
+    const selectedCharacter = v115CharacterFor(chosen, newRules, newTerms?.talents?.player), aiCharacters = others.map((one, i) => v115CharacterFor(one, newRules, i === 0 ? newTerms?.talents?.ai : undefined));
     // V9.6 (SECTION 20AL): the match-shape deal seed comes from the same stream as the AI characters. V9.9 (SECTION
     // 20AS): that stream is this match's own TeamDraft stream (no in-match system draws from it; no draw while the flag is off).
     const wp6DealSeed = wpMfSettings.matchShapeEnabled === true ? Math.floor(drawGameplayRandom('TeamDraft') * 2147483646) + 1 : 0;
@@ -10795,7 +10802,8 @@ function dispatchGameSettingsChange(
       teamId: TEAM_OPPONENT_ID,
       kind: 'ai',
       role: 'leader',
-      character: aiCharacters[0]
+      character: aiCharacters[0],
+      currentRegion: v120RivalStart(newRules, wp8Start?.startRegion ?? 'QLD')
     });
 
     let nextAdditionalActors: Record<string, ActorState> = {};
@@ -11043,6 +11051,7 @@ function dispatchGameSettingsChange(
       addNotification('Welcome to Australia! 🦘', 'info', true);
     } else if (mode === 'ai') {
       addNotification(`AI Battle started! Difficulty: ${AI_DIFFICULTY_PROFILES[difficulty]?.name || difficulty}`, 'ai', true);
+      rivalOpensRef.current = true;
     } else if (mode === 'grand_tour') {
       addNotification(`Grand Tour Rival Race started! Difficulty: ${AI_DIFFICULTY_PROFILES[difficulty]?.name || difficulty}`, 'ai', true);
     } else if (mode === 'team_human_ai_vs_ai_ai') {
@@ -22508,7 +22517,7 @@ function dispatchGameSettingsChange(
     dispatchGameState({ type: 'SET_AI_MOOD', payload: newMood });
 
     // AI taunt based on mood
-    const tauntsEnabled = (gameSettings.adaptiveAiTauntsEnabled || gameSettings.opponentPersonalityEnabled === true) && gameState.selectedMode === 'ai';
+    const tauntsEnabled = (gameSettings.adaptiveAiTauntsEnabled || gameSettings.opponentPersonalityEnabled === true) && gameState.selectedMode === 'ai' && !kernelRivalSpeaks(gameState);
     if (tauntsEnabled) {
       const moodState = AI_MOOD_STATES[newMood];
       // V10.1 (SECTION 20BC): a taunt is flavour text — in a V10.1 match its draws come from the Opponent stream, never the rival's AIReasoning stream (so turning taunts on cannot change how the rival plays).
@@ -38735,9 +38744,9 @@ function dispatchGameSettingsChange(
               </SettingsSection>
               <SettingsSection id="interface.changelog" tab="interfaceAcc" title="What's New" chips={['UX only']}>
                 {/* The present release leads the list; V11.0 and older follow with entries of their own. */}
-                {V115_RELEASES.map(([version, lines]) => (
+                {V120_RELEASES.map(([version, lines]) => (
                   <div key={version} className="mb-3 pb-3 border-b border-current border-opacity-10" data-testid="whats-new">
-                    <div className="text-sm font-semibold mb-1">{lines[0]} <span className="text-xs font-normal opacity-60">· v{version}</span></div>
+                    <div className="text-sm font-semibold mb-1">{lines[0]} <span className="text-xs font-normal opacity-60">· v{version}{version === GAME_VERSION && BUILD_STAGE !== '' ? ` ${BUILD_STAGE}` : ''}</span></div>
                     <div className="text-xs opacity-80">{lines.slice(1).map(item => <div key={item}>- {item}</div>)}</div>
                   </div>
                 ))}
@@ -49874,7 +49883,7 @@ function dispatchGameSettingsChange(
             <div className={`${themeStyles.border} border rounded-lg p-4`}>
               <h4 className="font-bold mb-2">Difficulty: {AI_DIFFICULTY_PROFILES[gameState.aiDifficulty]?.name || gameState.aiDifficulty}</h4>
               <p className="text-sm opacity-75">
-                {AI_DIFFICULTY_PROFILES[gameState.aiDifficulty]?.description || ""}
+                {v120LevelText(readRulesVersion(gameState) ?? 0, gameState.aiDifficulty) ?? AI_DIFFICULTY_PROFILES[gameState.aiDifficulty]?.description ?? ""}
               </p>
             </div>
 
@@ -50711,8 +50720,9 @@ function dispatchGameSettingsChange(
     addNotification(v116ClassicToggleMessage(next), 'info');
   };
   const renderMenu = () => {
+    const setupStamp = v120RulesVersionForNewMatch(gameSettings, uiState.pendingMode); // V12.0: the rules the match that is being set up would get
     const isDark = resolveIsDarkSurface(uiState.theme, systemPrefersDark); // V9.9 (SECTION 20AU): Retro is a dark surface
-    const menuStamp = v115RulesVersionForNewMatch(gameSettings, uiState.pendingMode || 'single'), menuCharacters = CHARACTERS.map(one => v115CharacterFor(one, menuStamp)); // V11.5: described as the match that is being set up will play them
+    const menuStamp = v120RulesVersionForNewMatch(gameSettings, uiState.pendingMode || 'single'), menuCharacters = CHARACTERS.map(one => v115CharacterFor(one, menuStamp)); // V11.5: described as the match that is being set up will play them
 
     return (
       <div className={`min-h-screen ${themeStyles.menuBackground} ${themeStyles.text} flex items-start justify-center p-6 py-10 relative overflow-x-hidden overflow-y-auto`}>
@@ -50997,6 +51007,7 @@ function dispatchGameSettingsChange(
                   onChoose={next => updateGameSetting('contestedRules', next, { settingLabel: V115_CONTESTED_LABEL, section: 'Gameplay → Contested Australia', source: 'direct_player_change' })} />
               )}
 
+              {v120PlanningRival(setupStamp) && <p className={`${themeStyles.textMuted} text-xs mb-3`} data-testid="same-for-both">Every level has the same odds, prices, cash and dice as you.</p>}
               <div className="space-y-3">
                 {Object.entries(AI_DIFFICULTY_PROFILES).map(([key, profile]) => {
                   const difficultyColors: Record<string, { bg: string, border: string, glow: string }> = {
@@ -51021,7 +51032,7 @@ function dispatchGameSettingsChange(
                       glow: isDark ? 'shadow-purple-500/20' : 'shadow-purple-400/30'
                     }
                   };
-                  const colors = difficultyColors[key] || difficultyColors.medium;
+                  const colors = difficultyColors[key] || difficultyColors.medium, plans = v120LevelText(setupStamp, key);
                   return (
                     <button
                       key={key}
@@ -51031,8 +51042,8 @@ function dispatchGameSettingsChange(
                       <div className="flex items-start justify-between">
                         <div className="flex-1">
                           <div className={`font-bold text-base mb-1 ${themeStyles.text}`}>{profile.name}{V101_FIRST_MATCH_DIFFICULTY === key && <span className="ml-2 px-2 py-0.5 text-[11px] font-bold rounded-full border border-sky-500/50 bg-sky-500/15 text-sky-300" data-testid="v101-good-first-choice">{V101_GOOD_FIRST_CHOICE_LABEL}</span> /* V10.1 (SECTION 20BE): a newcomer's pick */}</div>
-                          <p className={`text-xs ${themeStyles.textSecondary} mb-2`}>{profile.description}</p>
-                          <div className={`grid grid-cols-2 gap-2 text-xs ${themeStyles.textMuted}`}>
+                          <p className={`text-xs ${themeStyles.textSecondary} mb-2`}>{plans ?? profile.description}</p>
+                          {!plans && <div className={`grid grid-cols-2 gap-2 text-xs ${themeStyles.textMuted}`}>
                             <div className="flex items-center gap-1">
                               <span className="text-blue-500">🎯</span> Decision: {Math.round(profile.decisionQuality * 100)}%
                             </div>
@@ -51045,7 +51056,7 @@ function dispatchGameSettingsChange(
                             <div className="flex items-center gap-1">
                               <span className="text-red-500">❌</span> Mistakes: {Math.round(profile.mistakeChance * 100)}%
                             </div>
-                          </div>
+                          </div>}
                         </div>
                         <div className={`px-3 py-1 rounded-lg text-xs font-bold ml-3 text-white shrink-0 ${
                           key === 'easy' ? 'bg-gradient-to-r from-green-500 to-emerald-500' :

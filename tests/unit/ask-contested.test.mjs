@@ -14,6 +14,9 @@ const BALANCED = Array.from({ length: 6 }, (_, k) => scene(k, { kind: 'balanced'
 const table = x => ({ s: x.s, scene: x, bet: g.atlasStakes(x.s, null).bet, best: about(x).best, alone: false, foe: x.rival, offered: [], old: false });
 const lines = said => texts(said).join(' | ').replace(/\u2060/g, '');
 
+/** Whether the player can still go to a region and back it today. */
+const canBack = (s, region) => { const c = g.kernelCopy(s); if (c.sides[0].region !== region) g.kernelPlay(c, 0, { t: 'travel', to: region }, () => 0.999); return c.sides[0].region === region && g.kernelRefusal(c, 0, { t: 'back', region }) === null; };
+
 // True under the classic rules only.
 const CLASSIC = /larger stake holds|\$300 at least|Each side can win a site once|sites of (your|its) own|[Yy]ou cannot take anything|Holding .* pays nothing|20 points better odds|puts? (money|\$[\d,]+) into (a|the) region to hold/;
 
@@ -48,7 +51,7 @@ test('influence, the star region, backing and businesses are told as the ruleboo
     const business = lines(ask(x, `Should I buy the business in ${g.atlasRegionName(s, here)}?`).said); assert.ok(business.startsWith(T.business[here].name), business); assert.ok(!business.includes('$0 a night'), business);
     for (let r = 0; r < T.regions.length; r++) {
       const who = lines(ask(x, `who holds ${g.atlasRegionName(s, r)}`).said), holder = g.kernelHolder(s, r); assert.ok(who.includes(holder === 0 ? 'you hold it' : holder === 1 ? `${rival} holds it` : 'nobody holds it') && who.includes(of(r)), who);
-      if (holder !== 0) { const take = lines(ask(x, `how do I take ${g.atlasRegionName(s, r)}`).said), more = 2 - (s.sides[0].influence[r] - s.sides[1].influence[r]), late = Math.ceil(more / 2) > 29 - s.day; assert.ok(take.includes(`takes ${more} more influence`) && take.includes(late ? 'Too late for' : more > 2 ? `on ${Math.ceil(more / 2)} days` : 'back it once'), take); }
+      if (holder !== 0) { const take = lines(ask(x, `how do I take ${g.atlasRegionName(s, r)}`).said), more = 2 - (s.sides[0].influence[r] - s.sides[1].influence[r]), late = Math.ceil(more / 2) > 29 - s.day + (canBack(s, r) ? 1 : 0); assert.ok(take.includes(`takes ${more} more influence`) && take.includes(late ? 'Too late for' : more > 2 ? `on ${Math.ceil(more / 2)} days` : 'back it once'), take); }
     }
   }
 });

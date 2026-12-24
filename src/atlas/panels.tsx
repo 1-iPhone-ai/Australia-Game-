@@ -115,6 +115,7 @@ function AtlasAdviserSheet({ adviser, question, on }: { adviser: AtlasAdviser; q
     <p className="atlas-reason">{adviser.reason}</p>
     {adviser.move && <div className="atlas-choice"><AtlasButton move={adviser.move} style="main" onPlay={on.play} />{adviser.others?.map(move => <AtlasButton key={move.key} move={move} style="plain" onPlay={on.play} />)}</div>}
     {adviser.today && adviser.today.length > 0 && <div className="atlas-today" role="group" aria-label="Decision today"><AtlasBlocks blocks={adviser.today} on={on} /></div>}
+    {adviser.quote && <p className="atlas-quote">{adviser.quote}</p>}
     <div className="atlas-questions" role="group" aria-label="Ask the adviser">{adviser.questions.map(q => <button type="button" key={q.key} aria-pressed={question === q.key} onClick={() => { fresh.current = 'pressed'; on.ask(question === q.key ? null : q.key); }}>{q.label}</button>)}</div>
     {ask && on.askOwn && <AtlasAskField hint={ask} onAsk={own} onSoon={on.askSoon} />}
     <div className="atlas-answer" aria-live="polite" ref={place} tabIndex={-1}>{answer && <>
@@ -132,6 +133,7 @@ function AtlasPlanSheet({ plan, on }: { plan: AtlasPlan; on: AtlasCommands }) {
     {plan.about && <p>{plan.about}</p>}
     {plan.chart && <><h4>{plan.chartTitle}</h4><AtlasLeadChart chart={plan.chart} /></>}
     <AtlasBlocks blocks={plan.blocks} on={on} />
+    {plan.fold && <details className="atlas-more"><summary>{plan.fold.title}</summary><AtlasBlocks blocks={plan.fold.blocks} on={on} /></details>}
   </div>;
 }
 
@@ -215,9 +217,9 @@ export function AtlasResult({ reveal, onClose }: { reveal: AtlasReveal; onClose:
   </div></div>;
 }
 
-/** What a move did, in a line that leaves by itself. */
+/** What a move did, or what the rival says, in a line that leaves by itself; a press takes it away at once. It is no control: nothing depends on it. */
 export function AtlasNoticeLine({ notice, onClose }: { notice: AtlasNotice; onClose: () => void }) {
-  return <button type="button" className="atlas-notice" data-tone={notice.tone} tabIndex={-1} onClick={onClose}>{notice.text}</button>;
+  return <div className="atlas-notice" data-tone={notice.tone} onClick={onClose}>{notice.text}</div>;
 }
 
 /** The list behind the menu button. It takes the focus and gives it back; Escape closes it. */

@@ -79,12 +79,12 @@ const pages = {
     assert.ok(await t.waitFor(() => t.over(), 240000), `the Co-Pilot is stuck on day ${t.L().gameState.day}`); stop();
     const entries = replayAgrees(t, cash), s = t.L().kernelGame.look(), g = t.g, odd = [];
     // every one of its moves is what the adviser recommends in the same position, unless that would break into the $250 the player lets it never touch
-    const journal = t.L().gameStateLiveRef.current.journal, habits = new g.MindHabits(), past = new g.KernelChronicle(habits); let shown = null, seen = 0, cash_ = 0, kept = false;
+    const journal = t.L().gameStateLiveRef.current.journal, habits = new g.MindHabits(), past = new g.KernelChronicle(habits); let shown = null, seen = 0, had = '', kept = false;
     g.kernelReplay(journal, step => {
-      if (step.entry?.[0] === 'm' && step.entry[2] === 0 && step.entry[1] === 'copilot' && shown) { seen++; if (g.atlasKey(step.entry[3]) !== shown && !kept) odd.push(`day ${step.state.day}: ${g.atlasKey(step.entry[3])} instead of ${shown} with ${cash_}`); }
+      if (step.entry?.[0] === 'm' && step.entry[2] === 0 && step.entry[1] === 'copilot' && shown) { seen++; if (g.atlasKey(step.entry[3]) !== shown && !kept) odd.push(`day ${step.state.day}: ${g.atlasKey(step.entry[3])} instead of ${shown} for ${had}`); }
       past.follow({ ...journal, entries: journal.entries.slice(0, journal.entries.indexOf(step.entry) + 1) });
       const x = step.state; if (x.over || x.turn !== 0) { shown = null; return; }
-      const foresee = (state, style, anew) => { if (!past.first) habits.begins(x); return g.mindForecast(state, g.mindLevel(difficulty), habits, style, anew); }, move = g.atlasAdvice({ s: x, stake: null, ahead: foresee(x), foresee }); shown = move ? g.atlasKey(move) : null; cash_ = x.sides[0].cash; kept = move?.t === 'challenge' && cash_ - move.stake < 250;
+      const foresee = (state, style, anew) => { if (!past.first) habits.begins(x); return g.mindForecast(state, g.mindLevel(difficulty), habits, style, anew); }, move = g.atlasAdvice({ s: x, stake: null, ahead: foresee(x), foresee }); const cost = move ? g.kernelMoveCost(x, 0, move) : 0; shown = move ? g.atlasKey(move) : null; had = `${Math.round(cost)} of ${Math.round(x.sides[0].cash)}`; kept = cost > 0 && x.sides[0].cash - cost < 250;
     }, new g.GameplayRngRegistry(journal.seed));
     return { kinds: kindsOf(entries), odd, seen, days: s.day, won: s.over?.winner, by: [...new Set(entries.filter(e => e[0] === 'm' && e[2] === 0).map(e => e[1]))] };
   }
@@ -97,8 +97,8 @@ else test('contested matches in the real game', { concurrency: 3 }, async all =>
     one('both sets of rules stand side by side at the setup, Classic chosen, and the choice counts', async () => {
       const { result: { first, second }, errors } = await page('setup'); assert.deepEqual(errors, []);
       assert.deepEqual([first.before, first.after], [['classic'], ['contested']]); assert.match(first.text, /Played on the Atlas/);
-      assert.deepEqual([first.stamp, first.contest, first.days, first.star, first.atlas], [1200, 'australia', 3, 'string', true]); assert.match(first.standing, /influence/i);
-      assert.deepEqual(second, { stamp: 1150, contest: null });
+      assert.deepEqual([first.stamp, first.contest, first.days, first.star, first.atlas], [1210, 'australia', 3, 'string', true]); assert.match(first.standing, /influence/i);
+      assert.deepEqual(second, { stamp: 1160, contest: null });
     }),
     one('a whole match: both sides hold regions, buy and decide, and a save in the middle of a day changes nothing', async () => {
       const given = { who: 1, seed: 7301, difficulty: 'hard' }, [plain, saved] = await Promise.all([page('whole', { ...given, investments: true }), page('whole', { ...given, investments: true, reload: 11 })]);
@@ -107,13 +107,13 @@ else test('contested matches in the real game', { concurrency: 3 }, async all =>
       for (const kind of ['challenge', 'travel', 'back', 'decide', 'sell']) for (const side of ['you', 'rival']) assert.ok(result.kinds[`${side} ${kind}`] > 0, `${side} ${kind}: ${JSON.stringify(result.kinds)}`);
       assert.equal(result.talk.length, 4, 'a decision every season'); for (const [day, text] of result.talk) assert.match(text, /^Decision today: .*Choose.*Choose/, `day ${day}`);
       assert.deepEqual(result.content, { dilemma: null, crises: 0, events: 0 }, 'nothing of the older content');
-      assert.deepEqual(result.filed, [1200, 7301], 'the journal knows the rules'); assert.deepEqual(result.next, { stamp: 1200, seed: 7301, chosen: true }, 'the same seed again, by the same rules');
+      assert.deepEqual(result.filed, [1210, 7301], 'the journal knows the rules'); assert.deepEqual(result.next, { stamp: 1210, seed: 7301, chosen: true }, 'the same seed again, by the same rules');
       assert.ok(result.old.same); assert.match(result.old.said.join(' '), /businesses belong to the map/, 'the old window sells no business here');
     }),
     one('a match for regions: every screen counts them as the rulebook does, and a runaway lead does not end it early', async () => {
       const { result, errors } = await page('regions', { who: 0, seed: 7303, difficulty: 'easy', totalDays: 22 }); assert.deepEqual(errors, []);
       assert.ok(result.most >= 5, `far ahead for ${result.most} nights in a row`); assert.deepEqual([result.reason, result.days, result.said], ['days', 22, []], 'it goes on to the last day all the same');
-      assert.deepEqual(result.filed, [result.won === 0 ? 'win' : 'loss', 'regions', ...result.score, 1200], 'the results and the journal'); assert.ok(result.score[0] > 0);
+      assert.deepEqual(result.filed, [result.won === 0 ? 'win' : 'loss', 'regions', ...result.score, 1210], 'the results and the journal'); assert.ok(result.score[0] > 0);
       assert.match(result.shown, result.won === 0 ? /You (won|win)/i : /won/i);
     }),
     one('the Co-Pilot plays the adviser\'s moves to the last day', async () => {

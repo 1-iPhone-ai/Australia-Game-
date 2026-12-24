@@ -29,7 +29,7 @@ for (const { name, who, seed, atlasPlayScreen, settings, mode = 'ai' } of [
 ]) test(name, async () => {
   const begin = async over => { await toMenu(t); await t.act(l => l.updateUiState({ selectedCharacter: who })); await t.start({ mode, seed, settings: { winCondition: 'money', ...settings, atlasPlayScreen, ...over } }); };
   await begin(); const whole = await play(); replayAgrees(t, whole); const end = matchNow(t);
-  assert.equal(t.L().gameState.rulesVersion, t.g.V115_RULES_VERSION);
+  assert.equal(t.L().gameState.rulesVersion, mode === 'ai' ? t.g.V120_RULES_VERSION : t.g.V115_RULES_VERSION);
 
   await begin(); await play({}, (day, n) => day === 6 && n === 2); assert.ok(!t.over(), 'the match is still going on when it is saved');
   const text = JSON.stringify(t.L().buildSaveData('In the middle'), null, 2), there = matchNow(t), size = Math.round(text.length / 1024);

@@ -45,15 +45,17 @@ function kernelRunAfter(run: KernelRun, open: number, p: number): KernelRun {
   return kernelRunOf(next);
 }
 
+/** What the streak and the wins at a site add to a prize, when both are only probable. */
+export const kernelMeanStreak = (side: KernelSide): number => { const run = kernelRun(side); return 1 + (side.perks & PERK_LUCKY ? run.lucky : run.pay); };
+export const kernelMeanMastery = (side: KernelSide, site: number): number => (side.wins[site] === 0 ? 1 : 1 + kernelBetween(RULE_MASTERY_PAY, side.wins[site] + 1));
 /** rulePrize without rounding, for a streak and a mastery that are only probable. */
 export function kernelMeanPrize(s: KernelState, seat: KernelSeat, site: number, stake: number, chance: number, handicap = 0): number {
   const side = s.sides[seat], who = side.who;
   let pay = stake * s.rules.tables.sites[site].reward * (s.rules.payCurve ? rulePayShare(chance) : 1);
   pay *= who.talents.prize;
   if (handicap === 2) pay *= 0.9;
-  const run = kernelRun(side);
-  pay *= 1 + (side.perks & PERK_LUCKY ? run.lucky : run.pay);
-  return pay * (1 + kernelBetween(RULE_MASTERY_PAY, side.wins[site] + 1));
+  pay *= kernelMeanStreak(side);
+  return pay * kernelMeanMastery(side, site);
 }
 
 function kernelMeanGrow(side: KernelSide, raw: number): void {

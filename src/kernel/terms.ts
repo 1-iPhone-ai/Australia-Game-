@@ -20,8 +20,8 @@ export const KERNEL_BALANCE: Readonly<Record<string, KernelTalents>> = {
 /** The same four where regions are contested: businesses, influence and rising stakes shift what a strength is worth. */
 export const KERNEL_CONTEST_BALANCE: Readonly<Record<string, KernelTalents>> = {
   Tourist: { ...KERNEL_BALANCE.Tourist, second: 0.15 },
-  Businessman: { ...KERNEL_BALANCE.Businessman, prize: 1.6, sale: 1.6, trade: 0.5, claim: 0 },
-  Explorer: KERNEL_BALANCE.Explorer,
+  Businessman: { ...KERNEL_BALANCE.Businessman, prize: 1.75, sale: 1.75, trade: 0.5, claim: 0 },
+  Explorer: { ...KERNEL_BALANCE.Explorer, fare: 0.75 },
   Scientist: { ...KERNEL_BALANCE.Scientist, xp: 1.1, sure: 1 }
 };
 /** Days of weather and events both sides see ahead. */

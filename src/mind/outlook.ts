@@ -6,6 +6,8 @@ import { kernelExpect, kernelExpectNight, type KernelSpread } from '../kernel/ex
 import { MIND_STEADY, mindForage, type MindStyle } from './forage';
 import { MIND_SOLITARY } from './contend';
 import { mindTour } from './tour';
+import { MIND_FAR, mindLook } from './plan';
+import { mindPlans } from './rival';
 // </imports>
 // What a match is heading for. The rest of the match is played on averages (expect.ts) by sensible players, and the
 // spread of the dice is added up on the way. Not one random number is drawn: the same position always gets the same answer.
@@ -36,7 +38,7 @@ const MIND_FIRM = { haze: 0.35, drift: 0.12 };
  * What a side has on the goal of the match `evenings` from now. A region held by influence is counted by how firmly it is held:
  * a lead that is just enough may be gone by then, and one that is just short may do.
  */
-function mindValue(s: KernelState, seat: KernelSeat, evenings: number): number {
+export function mindValue(s: KernelState, seat: KernelSeat, evenings: number): number {
   const c = s.rules.contest;
   if (s.rules.goal !== 'regions' || !c || c.lead <= 0) return kernelGoalValue(s, seat, s.rules.goal);
   const mine = s.sides[seat].influence, theirs = s.sides[seat === 0 ? 1 : 0].influence, width = MIND_FIRM.haze + MIND_FIRM.drift * Math.sqrt(evenings);
@@ -56,13 +58,22 @@ function mindDay(s: KernelState, seat: KernelSeat, next: () => KernelMove | null
 export const mindSteadily = (s: KernelState, seat: KernelSeat, style?: MindStyle): KernelMove | null => mindForage(s, seat, style, undefined, MIND_SOLITARY);
 
 /** What regions and businesses bring in the very last night still counts, so a forecast that reaches the last evening takes it along. */
-function mindLastNight(s: KernelState): void {
+export function mindLastNight(s: KernelState): void {
   if (s.rules.contest && s.day + 1 >= s.rules.totalDays) kernelLandPay(s).forEach((pay, seat) => { s.sides[seat].cash += pay; });
 }
 
-/** Finishes the player's own day on averages, as the adviser says. */
+/**
+ * Finishes the player's own day on averages, as the adviser of this match says. Where it looks ahead (on a contested map, since V12.0),
+ * its next move comes first, and then the day goes on as it expects it to when it weighs that move. Another way to play (`style`) is
+ * played as it is described.
+ */
 export function mindOwnDay(s: KernelState, style: MindStyle = MIND_STEADY, spread: KernelSpread = { v: [0, 0], strict: true }): void {
-  mindDay(s, 0, () => (s.rules.contest ? mindForage(s, 0, style) : mindTour(s, 0, style)), spread);
+  if (!s.rules.contest || style !== MIND_STEADY || !mindPlans(s)) { mindDay(s, 0, () => (s.rules.contest ? mindForage(s, 0, style) : mindTour(s, 0, style)), spread); return; }
+  for (let n = 0; n < 30; n++) { // selling and loans are no real choice: they come before it
+    const move = mindLook(s, 0, MIND_FAR, style); if (move === null) return;
+    kernelExpect(s, 0, move, spread); if (move.t !== 'sell' && move.t !== 'repay' && move.t !== 'borrow') break;
+  }
+  mindDay(s, 0, () => mindSteadily(s, 0, style), spread);
 }
 
 /** Finishes today on averages: the player as the adviser says, the other side in the style of `foe`. `s` is used up (pass a copy). */

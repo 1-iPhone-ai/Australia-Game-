@@ -11,7 +11,7 @@ const left = () => t.g.getRemainingActionPoints(t.L().player, t.L().gameSettings
 const now = () => { const p = t.L().player; return JSON.stringify([t.L().gameState.day, p.money, p.currentRegion, (p.inventory || []).length, p.actionsUsedThisTurn]); };
 
 test('following "Accept Top Move" to the end of a match leaves no goods unsold', async () => {
-  for (const seed of [4300]) {
+  for (const seed of [4301]) { // 4300 since V11.1; against the rival of V12.0 that match ends by the mercy rule on day 5
     await t.start({ seed, experience: 'full' });
     await chooseControl(t, 'Advisor'); await t.press(/INTELLIGENCE/);
     const early = []; let bag = 0, presses = 0;

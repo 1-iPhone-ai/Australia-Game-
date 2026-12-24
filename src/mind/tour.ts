@@ -109,6 +109,7 @@ export function mindTour(s: KernelState, seat: KernelSeat, style: MindStyle = MI
   for (let g = 0; g < side.goods.length; g++) if (side.goods[g] >= 1) return { t: 'sell', good: g, units: Math.floor(side.goods[g]) };
   const owed = mindRepay(s, seat) ?? mindBorrow(s, seat);
   if (owed) return owed;
+  if (side.mods.grounded) return mindForage(s, seat, style, undefined, reach); // sabotage keeps it here today: whatever pays in this region
   const left = kernelActionsLeft(s, seat), freeTry = (side.perks & PERK_FREE_TRY) !== 0 && !side.freeTryUsed && s.rules.limited;
   const mayBuy = style.extra > 0 && s.rules.extraAllowed && side.bought < s.rules.extraMax;
   const trip = side.who.talents.stride && side.trips < 1 ? 0 : 1;

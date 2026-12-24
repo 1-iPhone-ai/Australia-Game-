@@ -15,7 +15,7 @@ import { loads } from './loads.mjs';
 const check = process.argv.includes('--check'), sha = t => crypto.createHash('sha256').update(t).digest('hex'), started = Date.now();
 const text = await joinGame({ tests: false });
 if (sha(text) !== sha(await joinGame({ tests: false }))) throw new Error('two joins of the same source differ');
-const version = /GAME_VERSION:\s*"([^"]+)"/.exec(text)[1], label = `V${version.split('.').slice(0, 2).join('.')}${/-(.+)$/.exec(version)?.[1] ? ` ${/-(.+)$/.exec(version)[1]}` : ''}`;
+const version = /GAME_VERSION:\s*"([^"]+)"/.exec(text)[1], stage = /BUILD_STAGE: string = "([^"]*)"/.exec(text)[1], short = `V${version.split('.').slice(0, 2).join('.')}`, label = `${short}${stage ? ` ${stage}` : ''}`;
 const tsx = `// Aussie Adventure ${label}: the whole game in one file. Built from src/ by \`npm run release\`; edit the files there, not this one.\n${text}`;
 
 const page = async () => {
@@ -39,7 +39,7 @@ if (sha(html) !== sha(await page())) throw new Error('two builds of the same sou
 const stops = await loads(tsx);
 if (stops) throw new Error(`the source file does not start as it stands: ${stops}`);
 
-const files = [[path.join(ROOT, `(${label}) australia-game-with-ai.tsx`), tsx], [path.join(ROOT, 'release', 'australia-game.html'), html]];
+const files = [[path.join(ROOT, `(${short}) australia-game-with-ai.tsx`), tsx], [path.join(ROOT, 'release', 'australia-game.html'), html]];
 for (const [file, content] of files) {
   const same = fs.existsSync(file) && fs.readFileSync(file, 'utf8') === content;
   if (!check && !same) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, content); }
@@ -47,4 +47,4 @@ for (const [file, content] of files) {
   console.log(`${path.relative(ROOT, file)}  ${(Buffer.byteLength(content) / 1e6).toFixed(2)} MB  sha256 ${sha(content).slice(0, 16)}  ${same ? 'unchanged' : check ? 'OUT OF DATE' : 'written'}`);
 }
 const outside = [...html.matchAll(/(?:src|href)=["'](https?:\/\/[^"']+)["']/g)].map(m => m[1]).filter(u => !/^https?:\/\/(www\.)?w3\.org/.test(u));
-console.log(`version ${version}, ${((Date.now() - started) / 1000).toFixed(0)} s${outside.length ? `; links in the text of the game: ${[...new Set(outside)].slice(0, 5).join(', ')}` : ''}`);
+console.log(`version ${version}${stage ? ` ${stage}` : ''}, ${((Date.now() - started) / 1000).toFixed(0)} s${outside.length ? `; links in the text of the game: ${[...new Set(outside)].slice(0, 5).join(', ')}` : ''}`);

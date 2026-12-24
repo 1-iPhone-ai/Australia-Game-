@@ -2713,7 +2713,9 @@ export const VERSION_CONSTANTS = {
   // V11.2 (SECTION 20BX): bumped from 11.1.0. Nothing in a match or a save changes: V11.2 is the same game, built from many files.
   // V11.3 (SECTION 20BY): bumped from 11.2.0. New one-player matches are played by the shared rulebook (rules stamp 1130); running matches and team matches go on as they were.
   // V11.4: bumped from 11.3.0. The rules of a match and its save are those of V11.3; new are the forecast, the plan comparison and questions in the player's own words.
-  GAME_VERSION: "11.5.0",
+  // V11.5: bumped from 11.4.0. New one-player matches have balanced characters (1150) or the contested rules (1200).
+  // V12.0: bumped from 11.5.0, once for all its betas (BUILD_STAGE). New one-player matches have a rival that plans (1160, contested 1210).
+  GAME_VERSION: "12.0.0",
   SCHEMA_VERSION: "7.1",
   SAVE_SCHEMA_VERSION: "7.1",
   SETTINGS_SCHEMA_VERSION: "7.1",
@@ -2727,6 +2729,8 @@ export const VERSION_CONSTANTS = {
 } as const;
 
 export const GAME_VERSION = VERSION_CONSTANTS.GAME_VERSION;
+/** What follows the version where the player reads it, while V12.0 is still being finished. */
+export const BUILD_STAGE: string = "beta 1";
 /** V9.9 (SECTION 20AQ): the short label shown to the player ("V9.9"), derived from GAME_VERSION so the two cannot drift. */
 
 /**

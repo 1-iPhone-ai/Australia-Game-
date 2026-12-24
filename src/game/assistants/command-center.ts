@@ -94,6 +94,13 @@ import { type KernelDone } from '../play/kernel-play';
 // ============================================================================
 // SECTION 15: AI COMMAND CENTER
 // ============================================================================
+/**
+ * What counts for the Co-Pilot's limits "actions a turn" and "actions in all". On the shared rulebook (V11.3) selling, a free trip and
+ * a repayment use no action, so there the actions that were used count, not the moves; elsewhere every move counts, as before.
+ */
+export const coPilotActionsSpent = (session: CoPilotTakeoverSession | null | undefined): { readonly turn: number; readonly total: number } => ({
+  turn: session?.actionsSpentThisTurn ?? session?.actionsThisHumanTurn ?? 0, total: session?.actionsSpentCount ?? session?.actionsExecutedCount ?? 0
+});
 export function updateTakeoverSession(
   session: CoPilotTakeoverSession,
   actionExecutedCost: number,
@@ -104,7 +111,9 @@ export function updateTakeoverSession(
     appendReplayEvent?: (category: ReplayEventCategory, fields: any) => void;
     dispatchLedgerEvent?: (category: any, fields: any) => void;
   },
-  isSuccess: boolean = true
+  isSuccess: boolean = true,
+  /** The actions the shared rulebook took for this move; left out where another engine made it. */
+  used?: number
 ): CoPilotTakeoverSession {
   if (!session) {
     return session;
@@ -124,6 +133,7 @@ export function updateTakeoverSession(
   const updatedActionsCount = (session.actionsExecutedCount || 0) + (isSuccess ? 1 : 0);
   const updatedActionsThisHumanTurn = (isTurnRollover ? 0 : (session.actionsThisHumanTurn || 0)) + (isSuccess ? 1 : 0);
   const updatedTurnCount = session.currentTurnCount || 0;
+  const before = coPilotActionsSpent(session), spent = used === undefined ? {} : { actionsSpentThisTurn: (isTurnRollover ? 0 : before.turn) + used, actionsSpentCount: before.total + used };
 
   const updatedActionHistory = [...(session.executedActionTypes || [])];
   if (executedActionType && isSuccess) {
@@ -137,7 +147,7 @@ export function updateTakeoverSession(
     if (session.scope === 'single_action' && updatedActionsCount >= 1) {
       updatedStatus = 'completing';
       returnReason = 'max_actions_reached';
-    } else if (Number.isFinite(session.maxActionsAllowed) && session.maxActionsAllowed > 0 && updatedActionsCount >= session.maxActionsAllowed) {
+    } else if (Number.isFinite(session.maxActionsAllowed) && session.maxActionsAllowed > 0 && (spent.actionsSpentCount ?? updatedActionsCount) >= session.maxActionsAllowed) {
       updatedStatus = 'completing';
       returnReason = 'max_actions_reached';
     } else if (Number.isFinite(session.maxSpendAllowed) && session.maxSpendAllowed > 0 && updatedSpent >= session.maxSpendAllowed) {
@@ -153,6 +163,7 @@ export function updateTakeoverSession(
     totalSpentThisTakeover: updatedTotalSpentThisTakeover,
     actionsExecutedCount: updatedActionsCount,
     actionsThisHumanTurn: updatedActionsThisHumanTurn,
+    ...spent,
     currentTurnCount: updatedTurnCount,
     lastUpdatedTurn: updatedTurnIndex,
     executedActionTypes: updatedActionHistory,
@@ -256,11 +267,11 @@ export function evaluateControlReturnRules(
     };
   }
 
-  if (session.maxActionsAllowed > 0 && Number.isFinite(session.maxActionsAllowed) && session.actionsExecutedCount >= session.maxActionsAllowed) {
+  if (session.maxActionsAllowed > 0 && Number.isFinite(session.maxActionsAllowed) && coPilotActionsSpent(session).total >= session.maxActionsAllowed) {
     return {
       shouldReturnControl: true,
       reason: 'max_actions_reached',
-      returnSummary: `Maximum allowed actions reached (${session.actionsExecutedCount}/${session.maxActionsAllowed}).`
+      returnSummary: `Maximum allowed actions reached (${coPilotActionsSpent(session).total}/${session.maxActionsAllowed}).`
     };
   }
 

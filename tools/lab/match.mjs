@@ -38,7 +38,7 @@ export async function inParts(url, jobs, work, total) {
 
 /** The position as it would be without the other side: its wins (`theirs`, sites) reopened, its influence, stakes and businesses gone. */
 export function without(g, s, seat, theirs) {
-  const c = g.kernelCopy(s), other = 1 - seat, n = c.rules.tables.regions.length;
+  const c = Object.assign(g.kernelCopy(s), { rules: { ...s.rules, duel: false } }), other = 1 - seat, n = c.rules.tables.regions.length;
   if (c.rules.contest?.shared) for (const site of theirs) c.sides[seat].closed[site] = 0;
   for (let r = 0; r < n; r++) { c.sides[other].influence[r] = 0; c.stakes[other * n + r] = 0; if (c.owners[r] === other) { c.owners[r] = -1; c.levels[r] = 0; } }
   return c;
@@ -54,7 +54,7 @@ export async function lab(options) {
   const sets = { classic: null, balanced: null, races: g.CONTEST_RACES, sites: g.CONTEST_SITES, australia: g.CONTEST_AUSTRALIA }, people = new WeakMap();
   /** Rules for a match: a rule set by name, a goal, and any other change. The mercy rule is off unless asked for, because a match cut short measures nothing. The characters are the ones a new match under these rules has. */
   const rules = ({ set = 'classic', goal = 'money', contest = {}, ...change } = {}) => {
-    const contested = sets[set] !== null, version = contested ? g.CONTESTED_RULES_VERSION : set === 'balanced' ? g.V115_RULES_VERSION : g.V113_RULES_VERSION;
+    const contested = sets[set] !== null, version = contested ? g.V120_CONTESTED_RULES_VERSION : set === 'balanced' ? g.V120_RULES_VERSION : g.V113_RULES_VERSION;
     const made = g.kernelRules({ version, mercy: false, goal, ties: [...new Set([goal, 'money', 'netWorth', 'regions', 'challenges'])], contest: contested ? { ...sets[set], ...contest } : null, forecast: set === 'classic' ? 0 : g.KERNEL_DAYS_AHEAD, ...change });
     if (set !== 'classic') people.set(made, Object.fromEntries(PEOPLE.map(name => [name, g.kernelNewTalents(name, contested)])));
     return made;
@@ -65,10 +65,12 @@ export async function lab(options) {
   const refused = new Map();
   /** One match. `players[seat](state, seat)` names the next move or null to end the turn. A failed site is tried again when the second chance is there and pays; a player with `plain` set leaves it in matches of V11.4 and before. `talents` = other characters than the rules' own. */
   const play = ({ seed, who, players, rules: r, talents = people.get(r), watch }) => {
-    const s = g.kernelNewMatch(who[0], who[1], r, undefined, talents), dice = new g.KernelFutureDice(seed), roll = dice.roll;
-    dice.at(0, 2, 0); g.kernelOpen(s, roll);
+    const s = g.kernelNewMatch(who[0], who[1], r, ['QLD', g.v120RivalStart(r.version, 'QLD')], talents), dice = new g.KernelFutureDice(seed), roll = dice.roll;
+    dice.at(0, 2, 0); g.kernelOpen(s, roll); for (const p of players) p.reader?.start(s); // a player with a reader follows the match like the rival's notes do in the game
     while (!s.over) {
       for (const seat of [0, 1]) {
+        const says = players[seat].says?.(s, seat) ?? -1; // the region it announces for its next trip, true or not
+        if (says >= 0) for (const p of players) p.reader?.read({ state: s, entry: ['s', seat, says] });
         for (let n = 0; n < 60 && !s.over; n++) {
           dice.at(s.day, seat, n);
           const move = (players[seat].plain && r.version < g.V115_RULES_VERSION ? null : g.mindAgain(s, seat)) ?? players[seat](s, seat);
@@ -76,10 +78,12 @@ export async function lab(options) {
           const before = watch?.before?.(s, seat, move), out = g.kernelPlay(s, seat, move, roll);
           watch?.move?.(s, seat, move, out, before);
           if (!out.ok) { const why = `${move.t}: ${out.why}`; refused.set(why, (refused.get(why) ?? 0) + 1); break; }
+          for (const p of players) p.reader?.read({ state: s, outcome: out, entry: ['m'] });
         }
         g.kernelEndTurn(s, seat); watch?.end?.(s, seat);
       }
       dice.at(s.day, 2, 0); const night = g.kernelNight(s, roll);
+      for (const p of players) p.reader?.read({ state: s, night, entry: ['n'] });
       watch?.night?.(s, night);
     }
     return s;
@@ -89,7 +93,7 @@ export async function lab(options) {
 
 /**
  * Ways to play by name. adviser (or adviser:<difficulty of the rival>) = the Atlas's own advice, fast, tour, step (sees one move), casual (picks among sensible moves at
- * random), rival:<difficulty> (the rival under contested rules), old:<difficulty> (the rival of V11.0), and fast players with a habit of
+ * random), rival:<difficulty>, rival115:<difficulty> (that of V11.5 under contested rules), old:<difficulty> (that of V11.0), and fast players with a habit of
  * their own (HABITS). Each returns `(state, seat) => the next move, or null to end the turn`.
  * In a match for regions, step and casual take the region where they stand when it costs less than 30% of their cash (casual: half the time).
  */
@@ -98,16 +102,18 @@ const HABITS = {
   careful: { nerve: 0.4, low: 0.04, high: 0.2, extra: 0 }, bold: { nerve: 1.6, low: 0.3, high: 1 }, // stakes little, stakes much
   settled: { leave: 0.35 }, thrifty: { extra: 0, land: 0 } // stays where it is as long as anything pays, puts no money into the map or into extra actions
 };
-export function chooser(g, name, { style = {}, reach = {}, seed = 1, habits = null } = {}) {
+export function chooser(g, name, { style = {}, reach = {}, sight = {}, seed = 1, habits = null, side = 1 } = {}) {
   const how = { ...g.MIND_STEADY, ...style }, far = { ...g.MIND_REACH, ...reach }, [kind, level] = name.split(':');
   const own = kind === 'adviser' ? new g.MindHabits() : null; let day = 0; // without `habits` the adviser knows this morning's plan, but not how the player has done so far
   if (kind === 'adviser') return (s, seat) => { if (seat !== 0) throw new Error('The adviser speaks to the player: use "tour" for the other seat.'); if (!habits && s.day !== day) { day = s.day; own.start(s); } if (!g.atlasAsked(s)) return g.atlasBest(s, g.atlasStakes(s, null).bet); const foresee = state => g.mindForecast(state, level ?? 'expert', habits ?? own); return g.atlasAdvice({ s, stake: null, ahead: foresee(s), foresee }); };
   if (kind === 'fast') return (s, seat) => g.mindForage(s, seat, how, undefined, far);
   if (HABITS[kind]) { const habit = { ...how, ...HABITS[kind] }, noise = generator(seed); return (s, seat) => claim(g, s, seat) ?? g.mindForage(s, seat, habit, habit.blur ? noise : undefined, g.MIND_SOLITARY); }
+  if (kind === 'look') return (s, seat) => g.mindLook(s, seat, { ...g.MIND_FAR, ...sight }, how); // looks some evenings ahead
   if (kind === 'tour') return (s, seat) => g.mindTour(s, seat, how, far);
   if (kind === 'step') return (s, seat) => claim(g, s, seat) ?? g.mindOneStep(s, seat, how);
   if (kind === 'casual') return casual(g, generator(seed));
-  if (kind === 'rival') { const noise = generator(seed); return (s, seat) => g.mindRival(s, seat, level ?? 'expert', noise); }
+  if (kind === 'rival') { const noise = generator(seed), notes = new g.MindNotes(level ?? 'expert', side); return Object.assign((s, seat) => g.mindRivalMove(s, seat, level ?? 'expert', notes, noise), { reader: notes }); } // it sits on `side`
+  if (kind === 'rival115') { const noise = generator(seed); return (s, seat) => g.mindRival(s, seat, level ?? 'expert', noise); } // the rival of V11.5
   if (kind === 'old') return oldRival(g, level ?? 'expert', seed);
   throw new Error(`Who plays like "${name}"?`);
 }

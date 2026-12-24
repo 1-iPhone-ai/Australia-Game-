@@ -56,7 +56,7 @@ export class AskTalk {
     if (!mine || !askIsQuestion(text) && !['pick', 'because', 'others'].includes(request.kind)) return null;
     const best = wait === '' && !s.over ? this.game.advice() : null, region = s.rules.tables.regions[s.sides[0].region];
     const scene: AtlasScene = {
-      s, past: this.game.past(), ui: { region: atlasRegionKnown(region) ? region : 'QLD', tab: 'adviser', layer: 'hold', question: null }, stake: null, rival, level: this.game.level, wait, status: '', heading: rival === '' || s.over ? [] : atlasHeading(s, this.game.level), that: null,
+      s, past: this.game.past(), ui: { region: atlasRegionKnown(region) ? region : 'QLD', tab: 'adviser', layer: 'hold', question: null }, stake: null, rival, level: this.game.level, wait, status: '', heading: rival === '' || s.over ? [] : atlasHeading(s, this.game.level, this.game.words()), that: null,
       ahead: s.over ? this.game.foresee(s) : this.game.outlook(), foresee: (state, style, anew) => this.game.foresee(state, style, anew)
     };
     const said = askAnswer(scene, request, best, this.offers.length > 0 ? this.offers : best ? [atlasMoveOf(s, best, wait)] : [], true), id = `ask_${++this.count}`;

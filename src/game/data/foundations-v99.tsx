@@ -8,6 +8,7 @@ import { migrateSaveTo1100 } from './foundations-v110';
 import { migrateSaveTo1110 } from './foundations-v111';
 import { migrateSaveTo1130 } from './foundations-v113';
 import { migrateSaveTo1150 } from './foundations-v115';
+import { migrateSaveTo1200 } from './foundations-v120';
 // </imports>
 // ============================================================================
 // SECTION 20AQ: V9.9 FOUNDATIONS — VERSION LADDER, SETTINGS, SHARED HELPERS
@@ -284,6 +285,12 @@ export function runSaveMigrationLadder(data: SaveGameData, sourceVersion: string
   // V11.5: a save written before V11.5 never carries its stamps, terms or board (migrateSaveTo1150).
   if (compareSemVer(sourceVersion, '11.5.0') < 0) {
     const step = migrateSaveTo1150(current);
+    current = step.data;
+    changed = changed || step.changed;
+  }
+  // V12.0: a save written before V12.0 never carries its stamps (migrateSaveTo1200).
+  if (compareSemVer(sourceVersion, '12.0.0') < 0) {
+    const step = migrateSaveTo1200(current);
     current = step.data;
     changed = changed || step.changed;
   }

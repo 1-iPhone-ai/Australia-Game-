@@ -219,3 +219,48 @@ Newest milestone last. Each entry says what changed, where, and how it was check
 - With two players who look only one step ahead, the side that moves first wins 36% of contested matches, because the other one can take a region back just before the night pays. For players who look further it is 50 to 56%.
 - In matches for regions about 5% end level and are decided by cash.
 - Above a chance of about 70% the prize falls faster than the chance grows (the pay curve of V10.1), so a better ability is not worth money for everybody.
+
+## V12.0 beta 1, The rival (in progress)
+
+**A rival that plans** (`src/mind/plan.ts`). Every sensible first move is carried out on averages, then both sides play on in averages for two to four evenings like steady players, and those evenings are valued: cash, what the map will pay, what the other side is kept from. The best move of that comparison is played, and the next one is worked out anew. It counts simulated moves and never milliseconds, so a slow computer plays the same match as a fast one. On Classic maps the Expert keeps the season-tour planner of V11.3 (`tour.ts`), which stays the strongest there.
+
+**One campaign a season** (`campaign.ts`). When the season turns, or after it lost a region, the rival compares nine aims (five parts of the country, income, your regions, the star region, a sprint for cash), commits to one and changes only when another is better by a clear margin. The aim bends how it values moves and forbids none. A character is a taste for aims and a way of remembering, never a bonus.
+
+**Memory** (`memory.ts`, `notes.ts`). It reads your trips from the journal, half as heavy after five days, and tests three habits (along the coast, back home, after me). It uses a habit only when that habit is right clearly more often than a guess, and then expects your next trips there. It remembers a region you took from it, what you announced and whether you kept your word.
+
+**What it says.** Once a day the rival says what it is after, or what it noticed about you. Remarks about your habits, your regions and your word come from its notes and are always true. Only an announced campaign may be a bluff, and only on the two upper levels. The Plan tab keeps "It says" apart from "It did", the rival layer of the map draws a claim as a dashed outline, and you can announce your own next trip there, truly or not.
+
+**Difficulty by foresight.** Easy weighs only its next move, keeps out of your regions and slips now and then; Medium plans two days ahead; Hard three, with half the memory and a bluff now and then; Expert up to four, with all of its memory. Odds, prices, cash and dice are the same for everybody, and the setup says so in the place where V11.0 showed percentages. The numbers inside a level depend on what the match counts (money, net worth, points, regions), because a level that is strong for one is weak for another.
+
+**The adviser looks ahead in the same way** on the contested map, and so does the first step of the forecast. The forecast and the arrows were fitted again for the two new kinds of matches. An arrow now mixes sixteen quick guesses with one full look of the level's own judgement in the rival's place; it knows public facts and the rival's announcement, never its aim or its notes.
+
+**New numbers for the contested map** (`src/kernel/contest.ts`): a held region pays $500, $700, $1,100 and $2,200 a night in the four seasons, backing costs $300, $420, $650 and $1,300, stakes go up to $400, $600, $900 and $1,900. The Businessman earns 75% more from wins and sales there, the Explorer pays a quarter less for trips instead of half. Matches started with V11.5's numbers keep them: a match carries its own copy.
+
+**Two new rules stamps**, 1160 for new Classic matches against one rival and 1210 for new contested ones. Grand Tour, scenarios and matches alone stay on 1150, and every older match keeps the rival it was started with. In the two new kinds of matches the rival starts next door instead of beside you (New South Wales, or Queensland when you begin in New South Wales), so that the two markers stand apart on the first day as in the concept.
+
+**One version for all of V12.0**: 12.0.0, with the stage ("beta 1") in the What's New page, in the first line of the file and in the page's title.
+
+**What was tried and dropped**
+
+- Risk by position all match long (bolder when behind, careful when ahead): 19 wins in a hundred fewer. It now applies to the last two days only.
+- A season plan for the adviser: in matches for regions 53.2% with it, 54.6% without.
+- A fourth evening for the Expert in matches for regions: it became weaker than Hard.
+- Counting money fully in matches for points: the look-ahead chased money. A dollar counts 0.3 there.
+- Whole own days by look-ahead inside the forecast: far too slow; only the next move is looked at that way.
+- Six ways of choosing the adviser's stake: no difference that 480 matches could show, so it stayed as it was.
+
+**Repairs found on the way**
+
+- The game placed both sides in Queensland, the lab the rival in New South Wales. The simulated numbers of V11.4 and V11.5 were therefore measured from another first day than the game's. Game and lab now use one function. Measured with both starts, the side that moves first wins 51 and 53 of 100 Classic matches and 55 and 56 contested ones: no difference that 160 matches could show.
+- The tool that fits the forecast assumed another way of playing for regions than the forecast itself. Both now ask the same function (`mindFoe`).
+- The Co-Pilot stood still in a contested match as soon as its cash was just above the $250 it has to keep, for up to 20 days (V11.5 has this fault). It now plays what the adviser would do without that cash.
+- The Co-Pilot's limits per turn and in all counted moves instead of actions, so sales and free trips used them up (V11.3 to V11.5).
+- The planners did not know that sabotage can forbid travelling and planned trips on such days.
+- V11.5's Easy rival bought every extra action it could pay for. Matches started on V11.5 keep that rival.
+
+**Seen and left for later**
+
+- With the same abilities and talents for all four, a simple classifier names the character in only 29% of matches (guessing: 25%). With their real abilities it is 97%. So a character is recognised by what it can do, hardly by what it likes.
+- On the contested map the step from Easy to Medium is large for people who play from move to move: they beat Easy nearly always and Medium hardly ever.
+- An Explorer rival often travels back and forth between two regions all day and sells what it finds. That is allowed and strong, and looks odd.
+- Against a player who does almost nothing the rival's cash in a contested match runs away to $230,000 and more.

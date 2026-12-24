@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { game } from '../../tools/lab/game.mjs';
+import { position } from './scenes.mjs';
 import { CHARACTERS, makers } from './sides.mjs';
 
 const g = await game(), T = g.kernelTables(false), { person, match, settings, bothSeats } = makers(g);
@@ -76,4 +77,24 @@ test('purchases and crafted goods, on both seats', t => {
     for (const [s, seat] of bothSeats(m, p, person('Tourist'))) list.is(g.kernelUnitSale(s, seat, r.output, 0), want, `${name} sells ${good} in ${region}, seat ${seat}`);
   }
   list.end(t, 2 * 1664);
+});
+
+test("the planner's quick lists say what the rulebook says one by one, whatever was asked before", t => {
+  const list = table(), into = new Float64Array(64), all = [], goals = ['money', 'netWorth', 'challenges', 'regions'];
+  ['classic', 'balanced', 'contested', 'apart', 'meeting'].forEach((kind, j) => { for (let i = 0; i < 8; i++) {
+    const { s } = position(g, { kind, day: 2 + 3 * i, who: (i + j) % 4, foe: (i + j + 1) % 4, n: 700 + 10 * j + i, goal: goals[i % 4] }), half = g.kernelCopy(s);
+    for (const seat of [0, 1]) for (let n = 0; n < 5; n++) { const move = g.mindForage(half, seat); if (move) g.kernelExpect(half, seat, move, { v: [0, 0] }); } // on averages: parts of wins, of influence and of actions
+    const eased = Object.assign(g.kernelCopy(half), { rules: { ...s.rules, handicap: true } }); all.push(s, half, eased);
+  } });
+  for (const s of all) for (const seat of [0, 1]) {
+    g.kernelChances(s, seat, into); g.mindSurvey(s, seat, g.MIND_STEADY, 0);
+    T.sites.forEach((site, k) => {
+      if (s.sides[seat].closed[k] > 0.95) return;
+      const one = g.kernelChance(s, seat, k), stake = g.mindStake(s, seat, k, one, g.MIND_STEADY); list.is(into[k], one, `the chance at ${site.name}`);
+      if (stake > 0) list.is(g.mindChallenge(s, s.sides[seat], k, 0).stake, stake, `the stake at ${site.name}`);
+    });
+  }
+  const say = s => JSON.stringify([0, 1].map(seat => [g.mindForage(s, seat), s.rules.contest ? g.mindEvening(s, seat) : 0])), once = all.map(say);
+  assert.deepEqual([...all].reverse().map(say).reverse(), once, 'what is kept between two questions never changes an answer');
+  list.end(t, 5000);
 });

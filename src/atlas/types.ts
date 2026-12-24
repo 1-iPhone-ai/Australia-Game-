@@ -45,6 +45,8 @@ export interface AtlasMapRegion {
   readonly worthText: string;
   /** Chance that the rival is there next, 0 to 1. */
   readonly rival: number;
+  /** The rival says that it is going there. Drawn on its own layer, as a dashed line: it was said, not seen. */
+  readonly claimed?: boolean;
   /** The region that pays most in this part of a contested match. */
   readonly star?: boolean;
   /** One line for the screen reader, for example "Queensland, you hold it, 3 open sites". */
@@ -119,6 +121,8 @@ export interface AtlasAdviser {
   readonly others?: readonly AtlasMove[];
   /** Something that waits for an answer today, between the recommendation and the questions. */
   readonly today?: readonly AtlasBlock[];
+  /** What the rival said today, in its own words. */
+  readonly quote?: string;
   readonly questions: readonly { readonly key: string; readonly label: string }[];
   /** The hint in the field for questions of one's own. Without it there is no field. */
   readonly ask?: string;
@@ -140,8 +144,8 @@ export interface AtlasChart {
   /** The word at the zero line, "Level" unless it says something else. */
   readonly zero?: string;
 }
-/** `about` is one text on the steps, drawn right under them; the blocks follow the chart. */
-export interface AtlasPlan { readonly title: string; readonly steps: readonly AtlasStep[]; readonly empty: string; readonly about?: string; readonly blocks: readonly AtlasBlock[]; readonly chartTitle: string; readonly chart: AtlasChart | null }
+/** `about` is one text on the steps, drawn right under them; the blocks follow the chart, and `fold` is folded away behind its title at the end. */
+export interface AtlasPlan { readonly title: string; readonly steps: readonly AtlasStep[]; readonly empty: string; readonly about?: string; readonly blocks: readonly AtlasBlock[]; readonly chartTitle: string; readonly chart: AtlasChart | null; readonly fold?: { readonly title: string; readonly blocks: readonly AtlasBlock[] } }
 
 export interface AtlasDock {
   /** Actions left and actions a day. A total of 0 = the match has no limit, and no dots are drawn. */

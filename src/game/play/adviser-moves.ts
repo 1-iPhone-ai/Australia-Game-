@@ -84,10 +84,13 @@ export function adviserMoves(s: KernelState, rival: string, stake: number | null
 
 /**
  * What the Co-Pilot chooses from in a contested match, whose rules its own brain does not know: the adviser's move, then the others
- * that pay. A stake counts as spent for the limits the player set it. No valid entry = the day is over for it.
+ * that pay. A stake counts as spent for the limits the player set it. When the adviser's move would break into the cash it must
+ * `keep`, what the adviser would do without that cash comes first: it goes on with the rest, and works for wages if need be,
+ * instead of standing still. No valid entry = the day is over for it.
  */
-export function adviserForCoPilot(game: KernelPlay): CoPilotCandidateEvaluationResult {
-  const s = game.look(), best = game.advice(), list = best ? adviserMoves(s, atlasRivalOf(s), null, best) : [];
+export function adviserForCoPilot(game: KernelPlay, keep = 0): CoPilotCandidateEvaluationResult {
+  const s = game.look(), best = game.advice(), dear = best !== null && keep > 0 && kernelMoveCost(s, 0, best) > Math.max(0, s.sides[0].cash - keep), rest = dear ? game.adviceWithout(keep) : null;
+  const list = [...(rest ? [adviserCard(s, rest, atlasReason({ s, rival: atlasRivalOf(s) }, rest), 100, false)] : []), ...(best ? adviserMoves(s, atlasRivalOf(s), null, best) : [])].filter((card): card is ContextualRecommendation => card !== null);
   const candidates = list.map(({ candidate }) => { const move = atlasMoves(s, String(kernelRecord(candidate.parameters).rulebook))?.[0]; return move?.t === 'challenge' ? { ...candidate, costEstimate: move.stake } : candidate; });
   if (candidates.length === 0) candidates.push({ id: 'adviser_rest', category: 'turn_management', categoryIndex: 12, categoryName: 'Turn Management', title: 'End the day', description: '', actionType: 'end_turn', apCost: 0, costEstimate: 0, expectedOutcome: '', utilityScore: 0, riskFactor: 0, rewardScore: 0, longTermScore: 0, expectedStateDelta: { cashDelta: 0, apDelta: 0 }, isValid: false, invalidationReason: 'Nothing left today is worth its price.' });
   return { candidates, topRecommendation: candidates[0].isValid ? candidates[0] : null, saferAlternative: null, bestLongTermAlternative: null, aggressiveAlternative: null, categoriesEvaluatedCount: new Set(candidates.map(candidate => candidate.categoryIndex)).size };

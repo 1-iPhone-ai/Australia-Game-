@@ -7634,6 +7634,9 @@ export interface CoPilotTakeoverSession {
 
   /** Actions executed during the current human player turn (reset on human-turn resume) */
   actionsThisHumanTurn?: number;
+  /** V12.0: the actions its moves used on the shared rulebook, in this turn and since the hand-over (see coPilotActionsSpent). */
+  actionsSpentThisTurn?: number;
+  actionsSpentCount?: number;
 
   /** Idempotency key for counting a human player-day/turn exactly once */
   lastHumanTurnResumeKey?: string;

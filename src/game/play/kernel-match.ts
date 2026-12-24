@@ -99,6 +99,12 @@ export function kernelTakeMove(live: KernelSource, inHand: KernelThread | null, 
 /** The thread with everything that changed outside the rulebook since the last step written down. */
 export function kernelSettled(live: KernelSource, inHand: KernelThread | null, dice: KernelRegistry): KernelThread { return kernelReading(live, inHand, dice).thread; }
 
+/** Writes down that a side has announced where it goes next. Nothing else changes. */
+export function kernelAnnounced(live: KernelSource, inHand: KernelThread | null, seat: KernelSeat, region: number, dice: KernelRegistry): KernelThread {
+  const { thread } = kernelReading(live, inHand, dice);
+  return { journal: { ...thread.journal, entries: [...thread.journal.entries, ['s', seat, region]] }, mark: thread.mark };
+}
+
 /** Ends a side's turn. */
 export function kernelCloseTurn(live: KernelSource, inHand: KernelThread | null, seat: KernelSeat, dice: KernelRegistry): KernelWrite {
   const { s: before, thread } = kernelReading(live, inHand, dice), after = kernelCopy(before);

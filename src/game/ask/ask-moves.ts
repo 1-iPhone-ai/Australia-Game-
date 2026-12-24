@@ -11,7 +11,7 @@ import {
 } from '../../kernel/play';
 import { kernelExpect, kernelExpectNight, kernelMeanFind, type KernelSpread } from '../../kernel/expect';
 import { MIND_STEADY, mindForage, mindRepay, type MindStyle } from '../../mind/forage';
-import { MIND_GRABBER, mindIf } from '../../mind/forecast';
+import { mindFoe, mindIf, type MindLevel } from '../../mind/forecast';
 import { kernelCheapestLoan } from '../play/kernel-match';
 import { atlasBlocked, atlasCash, atlasKey, atlasList, atlasMany, atlasMoves, atlasOffer, type AtlasOffer, atlasPlus, atlasSales, atlasStakes, atlasValue } from '../play/atlas-quotes';
 import {
@@ -395,8 +395,8 @@ function askBrief(c: AskTable, moves: readonly KernelMove[]): string {
 }
 
 /** The day of the other side and the night, on average: for a plan that goes on tomorrow. */
-function askSleep(x: KernelState): void {
-  const spread: KernelSpread = { v: [0, 0], strict: true }, style = x.rules.goal === 'regions' && !x.rules.contest ? MIND_GRABBER : MIND_STEADY;
+function askSleep(x: KernelState, level: MindLevel): void {
+  const spread: KernelSpread = { v: [0, 0], strict: true }, style = mindFoe(x, level);
   if (x.rules.duel) for (let n = 0; n < 60; n++) { const move = mindForage(x, 1, style); if (move === null) break; kernelExpect(x, 1, move, spread); }
   kernelExpectNight(x);
 }
@@ -410,7 +410,7 @@ function askSayOwn(c: AskTable, r: AskRequest): AskSaid {
   const x = kernelCopy(s), spread: KernelSpread = { v: [0, 0], strict: true }, days = new Map<number, string[]>(), today: KernelMove[] = [];
   let nights = 0, stop = '', anew = false;
   const note = (text: string): void => { days.set(x.day, [...(days.get(x.day) ?? []), text]); };
-  const sleep = (): boolean => { if (nights >= ASK_NIGHTS || x.day >= last) { stop = x.day >= last ? 'The match ends before the rest of it.' : `I look ${ASK_NIGHTS} nights ahead at most, so the rest is not counted.`; return false; } askSleep(x); nights++; return true; };
+  const sleep = (): boolean => { if (nights >= ASK_NIGHTS || x.day >= last) { stop = x.day >= last ? 'The match ends before the rest of it.' : `I look ${ASK_NIGHTS} nights ahead at most, so the rest is not counted.`; return false; } askSleep(x, scene.level ?? 'medium'); nights++; return true; };
   const play = (moves: readonly KernelMove[]): boolean => {
     for (const move of moves) {
       if (x.rules.limited && kernelMoveActions(x, 0, move) > 0 && kernelActionsLeft(x, 0) < 1 && !sleep()) return false;
@@ -453,7 +453,7 @@ function askSayOwn(c: AskTable, r: AskRequest): AskSaid {
   if (nights === 0) said = askOutcome(atlasImagine(scene, x, anew));
   else { // the same nights with my own moves, and the difference put on the chance that is on the screen
     const y = kernelCopy(s);
-    for (let n = 0; n < nights; n++) { for (let k = 0; k < 30; k++) { const then = atlasBest(y, atlasStakes(y, scene.stake).bet, n === 0 ? undefined : 0), move = n === 0 && best?.t === 'decide' && atlasAsked(y) && !(then && atlasBeforeAll.has(then.t)) ? best : then; if (!move) break; for (const one of move.t === 'sell' ? atlasSales(y) : [move]) kernelExpect(y, 0, one, spread); } askSleep(y); }
+    for (let n = 0; n < nights; n++) { for (let k = 0; k < 30; k++) { const then = atlasBest(y, atlasStakes(y, scene.stake).bet, n === 0 ? undefined : 0), move = n === 0 && best?.t === 'decide' && atlasAsked(y) && !(then && atlasBeforeAll.has(then.t)) ? best : then; if (!move) break; for (const one of move.t === 'sell' ? atlasSales(y) : [move]) kernelExpect(y, 0, one, spread); } askSleep(y, scene.level ?? 'medium'); }
     const is = askOutcome(scene.foresee(x, MIND_STEADY, true)), was = askOutcome(scene.foresee(y, MIND_STEADY, true)), now = askOutcome(scene.ahead), by = (i: number): number => now.last[i] + is.last[i] - was.last[i];
     said = { chance: now.chance === null ? null : Math.max(0, Math.min(1, now.chance + is.chance! - was.chance!)), end: [now.end[0] + is.end[0] - was.end[0], now.end[1] + is.end[1] - was.end[1]], last: [by(0), by(1), by(2)] };
   }

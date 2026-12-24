@@ -216,8 +216,9 @@ export function askSayDecisions(c: AskTable): AskSaid {
 
 /** What it takes to hold a region, and what that brings. */
 function askSayTaking(c: AskTable, region: number): AskSaid {
-  const { s, scene, foe } = c, { lead, push, once } = s.rules.contest!, name = atlasRegionName(s, region), more = lead - askGrip(s, region), times = Math.ceil(more / push), price = kernelBackingPrice(s, 0), trip = askTrip(s, region), open = atlasOpen(s, region).length, wait = scene.wait !== '', late = once && times > s.rules.totalDays - s.day;
+  const { s, scene, foe } = c, { lead, push, once } = s.rules.contest!, name = atlasRegionName(s, region), more = lead - askGrip(s, region), times = Math.ceil(more / push), price = kernelBackingPrice(s, 0), trip = askTrip(s, region), open = atlasOpen(s, region).length, wait = scene.wait !== '';
   const backs = Array.from({ length: once ? 1 : times }, (): KernelMove => ({ t: 'back', region })), trial = wait ? null : askPlayed(c, '', [...trip, ...backs], true), button = wait ? [] : [askButton(c, trip[0] ?? backs[0])], next = ['Which region should I take next?', 'How does influence work?', 'What should I do now?'];
+  const late = once && times > s.rules.totalDays - s.day - (s.turn !== 0 || trial?.said === null ? 1 : 0); // today counts as long as it can still be backed today
   return {
     title: late ? `Too late for ${name} by backing alone: it takes ${more} more influence.` : `${name} takes ${more} more influence: back it ${askTimes(times, once)}${price > 0 ? `, ${atlasCash(times * price)}` : ''}${open > 0 ? ', or win sites there' : ''}.`,
     blocks: [

@@ -113,9 +113,9 @@ export const AtlasMap = React.memo(function AtlasMap({ view, layer, selected, ne
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view.sites, view.visitors, view.arrows, selected, grow, narrow, starred]);
 
-  const outline = (r: AtlasRegionId, colour: string, width: number) => r === 'ACT'
-    ? <circle cx={spot.x} cy={spot.y} r={spot.r + 4} fill="none" stroke={colour} strokeWidth={width} pointerEvents="none" />
-    : <path d={ATLAS_OUTLINES[r].d} fill="none" stroke={colour} strokeWidth={width} strokeLinejoin="round" pointerEvents="none" />;
+  const outline = (r: AtlasRegionId, colour: string, width: number, dash?: string) => r === 'ACT'
+    ? <circle key={r} cx={spot.x} cy={spot.y} r={spot.r + 4} fill="none" stroke={colour} strokeWidth={width} strokeDasharray={dash} pointerEvents="none" />
+    : <path key={r} d={ATLAS_OUTLINES[r].d} fill="none" stroke={colour} strokeWidth={width} strokeDasharray={dash} strokeLinejoin="round" pointerEvents="none" />;
   const labelSize = (r: AtlasRegionId): number => text(r === 'TAS' || r === 'VIC' ? 26 : 32);
 
   return <svg viewBox={narrow ? '-20 -46 1100 1000' : '-74 -96 1346 1080'} preserveAspectRatio="xMidYMid meet" role="group" aria-label={name} onKeyDown={keys}>
@@ -141,6 +141,7 @@ export const AtlasMap = React.memo(function AtlasMap({ view, layer, selected, ne
       {starred === 'ACT' && <AtlasStarArt x={spot.x} y={spot.y + spot.r} size={text(32) / 24} />}
     </g>
     {outline(selected, atlasColour('on-dark'), 6)}
+    {layer === 'rival' && !over && view.regions.map(r => r.claimed && outline(r.id, atlasColour('foe-ink'), 5, '16 11'))}
     {focus && <>{outline(focus, atlasColour('ink'), 14)}{outline(focus, atlasColour('glow'), 7)}</>}
     <g pointerEvents="none" aria-hidden="true">
       {!over && view.arrows.map((arrow, i) => <AtlasArrowArt key={arrow.to} arrow={arrow} at={signs[i]!} tip={`${id}-tip`} size={text(20)} grow={grow} />)}

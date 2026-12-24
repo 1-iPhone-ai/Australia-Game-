@@ -1,0 +1,110 @@
+{
+ "about": "What V11.5 gave a new contested match (stamp 1200). Such a match keeps these numbers until it ends; the golden matches of that stamp begin with them.",
+ "forecast": 3,
+ "contest": {
+  "name": "australia",
+  "shared": true,
+  "lead": 2,
+  "keep": 0.5,
+  "income": [
+   600,
+   800,
+   1100,
+   1450
+  ],
+  "backing": [
+   400,
+   550,
+   750,
+   1000
+  ],
+  "cap": [
+   400,
+   600,
+   900,
+   1250
+  ],
+  "star": 2,
+  "ground": 0.05,
+  "push": 2,
+  "once": true,
+  "extra": [
+   600,
+   1100,
+   1800,
+   2500
+  ],
+  "owners": 3,
+  "ownerPrice": 1,
+  "ownerPay": 1.5,
+  "retake": 1,
+  "decide": [
+   400,
+   600,
+   800,
+   1100
+  ]
+ },
+ "talents": {
+  "Tourist": {
+   "prize": 1,
+   "fare": 1,
+   "sale": 1,
+   "xp": 1,
+   "chance": 0,
+   "second": 0.15,
+   "sure": 0,
+   "find": 0,
+   "stride": false,
+   "expert": 0.3,
+   "trade": 1,
+   "yield": 1,
+   "claim": 1
+  },
+  "Businessman": {
+   "prize": 1.6,
+   "fare": 1,
+   "sale": 1.6,
+   "xp": 1,
+   "chance": 0,
+   "second": -1,
+   "sure": 0,
+   "find": 0,
+   "stride": false,
+   "expert": 0.3,
+   "trade": 0.5,
+   "yield": 1,
+   "claim": 0
+  },
+  "Explorer": {
+   "prize": 1,
+   "fare": 0.5,
+   "sale": 1,
+   "xp": 1,
+   "chance": 0,
+   "second": -1,
+   "sure": 0,
+   "find": 1,
+   "stride": true,
+   "expert": 0.3,
+   "trade": 1,
+   "yield": 1,
+   "claim": 1
+  },
+  "Scientist": {
+   "prize": 1,
+   "fare": 1,
+   "sale": 1,
+   "xp": 1.1,
+   "chance": 0,
+   "second": -1,
+   "sure": 1,
+   "find": 0,
+   "stride": false,
+   "expert": 0.3,
+   "trade": 1,
+   "yield": 1,
+   "claim": 1
+  }
+ }
+}

@@ -1,12 +1,17 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { LOAN_AMOUNT, LOAN_INTEREST_RATE, MINIMUM_WAGER } from '../game/data/regions-challenges-goods';
 import { V101_WORK_WAGE } from '../game/advice/advice-you-can-trust';
+import { rulePayShare } from '../kernel/arithmetic';
 import { type KernelSeat, type KernelSide, type KernelState, PERK_FREE_TRY } from '../kernel/state';
-import { kernelActionsLeft, kernelAttempt, kernelChance, kernelExtraPrice, kernelFare, kernelLoanDue, type KernelMove, kernelRefusal, kernelStakeLimit } from '../kernel/play';
-import { kernelMeanFind, kernelMeanPrize } from '../kernel/expect';
+import {
+  kernelActionsLeft, kernelAttempt, kernelChance, kernelChances, kernelExtraPrice, kernelFare, kernelLoanDue, type KernelMove, kernelRefusal,
+  kernelStakeLimit,
+} from '../kernel/play';
+import { kernelMeanFind, kernelMeanMastery, kernelMeanPrize, kernelMeanStreak } from '../kernel/expect';
 import { mindPointWorth, mindRegionOffer, mindRegionStake } from './goal';
 import { MIND_REACH, mindDecide, type MindReach, mindStillThere, mindSurveyMap } from './contend';
 import { MIND_TUNE } from './tour';
+import { type MindRoad, mindRoadTo } from './memory';
 // </imports>
 // A fast, sensible player: it always takes the move that brings the most per action, counting what waits elsewhere.
 // Forecasts use it for both sides, because a forecast has to play thousands of moves; the planner (plan.ts) looks further.
@@ -34,6 +39,10 @@ export interface MindStyle {
   readonly land?: number;
   /** In a match for regions: takes the one where it stands as soon as it can pay, instead of waiting for a good moment. */
   readonly grabs?: boolean;
+  /** A habit that decides where its trips go. */
+  readonly road?: MindRoad;
+  /** How much it likes to be in each region (1 = no more than what waits there). */
+  readonly taste?: readonly number[];
 }
 export const MIND_STEADY: MindStyle = { nerve: 1, low: 0.12, high: 0.5, extra: 1.25, blur: 0, cap: 2000, leave: 1 };
 
@@ -75,16 +84,17 @@ export function mindAgain(s: KernelState, seat: KernelSeat): KernelMove | null {
   return p * kernelMeanPrize(s, seat, site, stake, shown) > (1 - p) * stake ? again : null;
 }
 
-/** The stake a player of this style puts on a challenge: a share of the cash that grows with the odds, in round tens. */
-export function mindStake(s: KernelState, seat: KernelSeat, site: number, chance: number, style: MindStyle): number {
-  const side = s.sides[seat], cash = side.cash;
-  const most = Math.min(style.cap, cash, kernelStakeLimit(s, seat, site));
+/** A share of the cash that grows with the odds, in round tens. `most` = the most that can be staked, `pays` = what a dollar brings when it wins. */
+function mindShare(cash: number, most: number, pays: number, chance: number, style: MindStyle): number {
   if (most < MINIMUM_WAGER) return 0;
-  const pays = kernelMeanPrize(s, seat, site, 1, chance);
   const ideal = chance - (1 - chance) / Math.max(0.05, pays); // Kelly: the share of the cash that makes it grow fastest
   const share = Math.max(style.low, Math.min(style.high, ideal * style.nerve));
   return Math.max(MINIMUM_WAGER, Math.floor(Math.min(most, cash * share) / 10) * 10);
 }
+/** The stake a player of this style puts on a challenge. */
+export const mindStake = (s: KernelState, seat: KernelSeat, site: number, chance: number, style: MindStyle): number => {
+  const { cash } = s.sides[seat]; return mindShare(cash, Math.min(style.cap, cash, kernelStakeLimit(s, seat, site)), kernelMeanPrize(s, seat, site, 1, chance), chance, style);
+};
 
 /** Per site: what one attempt brings, the stake, how many attempts it takes on average until it is won, and the chance that one attempt closes it. */
 export const mindGain = new Float64Array(64), mindBet = new Float64Array(64), mindTries = new Float64Array(64), mindWins = new Float64Array(64);
@@ -92,17 +102,20 @@ export const mindGain = new Float64Array(64), mindBet = new Float64Array(64), mi
 export const mindWorth = new Float64Array(64), mindOffer = new Float64Array(16);
 export const mindOfferKind: Array<'back' | 'invest' | 'stake' | null> = [];
 
+const mindChances = new Float64Array(64);
 /** Fills the lists for every site a side could go for now. */
 export function mindSurvey(s: KernelState, seat: KernelSeat, style: MindStyle, sure: number, noise?: () => number): void {
-  const t = s.rules.tables, side = s.sides[seat], talents = side.who.talents;
+  const t = s.rules.tables, side = s.sides[seat], { cash, who: { talents } } = side, streak = kernelMeanStreak(side), curved = s.rules.payCurve, limit = s.rules.contest ? kernelStakeLimit(s, seat, 0) : -1; // on a contested map every site has the same
+  kernelChances(s, seat, mindChances);
   for (let k = 0; k < t.sites.length; k++) {
     const open = 1 - side.closed[k];
     mindGain[k] = 0; mindTries[k] = 0; mindWins[k] = 0; mindWorth[k] = 0;
     if (open < 0.05) continue;
-    const shown = kernelChance(s, seat, k), stake = mindStake(s, seat, k, shown, style);
+    const shown = mindChances[k], most = Math.min(style.cap, cash, limit < 0 ? kernelStakeLimit(s, seat, k) : limit), { reward, difficulty } = t.sites[k], part = curved ? rulePayShare(shown) : 1, mastery = kernelMeanMastery(side, k);
+    const stake = mindShare(cash, most, reward * part * talents.prize * streak * mastery, shown, style); // the prize for a dollar: kernelMeanPrize, factor by factor
     if (stake <= 0) continue;
-    const p = t.sites[k].difficulty <= sure ? 1 : shown, bet = p === 1 ? Math.floor(Math.min(style.cap, side.cash, kernelStakeLimit(s, seat, k)) / 10) * 10 : stake;
-    const prize = kernelMeanPrize(s, seat, k, bet, shown);
+    const p = difficulty <= sure ? 1 : shown, bet = p === 1 ? Math.floor(most / 10) * 10 : stake;
+    const prize = bet * reward * part * talents.prize * streak * mastery;
     let gain = p * prize - (1 - p) * bet, wins = p;
     if (talents.second >= 0 && side.abilityLeft > 0) { const again = Math.min(0.95, shown + talents.second), use = Math.min(1, side.abilityLeft) * (1 - p); gain += use * (again * prize - (1 - again) * bet); wins += use * again; }
     mindTries[k] = open / wins;
@@ -149,13 +162,14 @@ export function mindForage(s: KernelState, seat: KernelSeat, style: MindStyle = 
   if (mindOffer[here] > stay) { stay = mindOffer[here]; offer = mindOfferMove(s, seat, here); }
   const more = left - trip + (lastDay ? 0 : (s.rules.totalDays - 1 - s.day) * s.rules.actions[seat]); // actions that remain after a trip
   let go = -1, rate = 0;
-  if (more > 0 && (left >= 1 || trip === 0)) for (let r = 0; r < t.regions.length; r++) {
+  if (more > 0 && (left >= 1 || trip === 0) && !side.mods.grounded) for (let r = 0; r < t.regions.length; r++) { // sabotage may keep it here today
     if (r === here || r === style.avoid) continue;
     const fare = kernelFare(s, seat, r);
     if (fare > side.cash) continue;
-    const value = mindTrip(s, seat, r, kernelMeanFind(s, seat, r) - fare, trip, more, contest ? reach : null);
+    const value = mindTrip(s, seat, r, kernelMeanFind(s, seat, r) - fare, trip, more, contest ? reach : null) * (style.taste ? style.taste[r] / style.taste[here] : 1);
     if (value > rate) { rate = value; go = r; }
   }
+  if (style.road && go >= 0) { const to = mindRoadTo(s, seat, style.road); if (to >= 0) go = to; }
   const act = (): KernelMove => offer ?? mindChallenge(s, side, best, sure);
   if (left < 1) { // out of actions: a free attempt, a free trip, one more action, or the end of the day
     if (freeTry && best >= 0) return mindChallenge(s, side, best, sure);

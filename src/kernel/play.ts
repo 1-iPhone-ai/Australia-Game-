@@ -143,6 +143,21 @@ export function kernelChance(s: KernelState, seat: KernelSeat, site: number, han
     s.rules.contest && s.rules.contest.lead > 0 ? s.rules.contest.ground * (kernelGrip(s, seat, c.region) - kernelGrip(s, seat === 0 ? 1 : 0, c.region)) : 0);
 }
 
+const kernelStatsNow = new Float64Array(5), kernelGroundNow = new Float64Array(32);
+/** kernelChance for every site that is not closed, at once: planners ask for all of them before every move they think of. */
+export function kernelChances(s: KernelState, seat: KernelSeat, into: Float64Array): void {
+  const { rules, events } = s, { tables: t, contest, ceiling } = rules, side = s.sides[seat], { closed, level, tired, mods: { jitters, gearChance } } = side, talent = side.who.talents.chance, hand = kernelHandicap(s, seat);
+  const weather = t.weatherChance[s.weather], season = t.seasonChance[s.season], land = contest !== null && contest.lead > 0, other: KernelSeat = seat === 0 ? 1 : 0, underdog = hand === 1 ? 0.1 : 0, leader = hand === 2 ? 0.05 : 0;
+  for (let i = 0; i < 5; i++) kernelStatsNow[i] = kernelStat(side, i);
+  for (let r = 0; r < t.regions.length; r++) kernelGroundNow[r] = land ? contest.ground * (kernelGrip(s, seat, r) - kernelGrip(s, other, r)) : 0;
+  for (let k = 0; k < t.sites.length; k++) {
+    if (closed[k] >= 1) continue;
+    const c = t.sites[k]; let event = 0;
+    for (let i = 0; i < events.length; i++) event += events[i].chance[k];
+    into[k] = ruleChance(kernelStatsNow[c.stat], c.difficulty, talent, level, weather[k], season[k], event, underdog, leader, tired, jitters, gearChance ? gearChance[c.type] || 0 : 0, ceiling, kernelGroundNow[c.region]);
+  }
+}
+
 /** The chance of one attempt when the character's own ability is in play: a sure thing for the Scientist at an easy site, a better second try for the Tourist. */
 export const kernelAttempt = (who: KernelTalents, shown: number, difficulty: number, ability: boolean, again: boolean): number =>
   !ability && !again ? shown : ability && who.sure >= difficulty ? 1 : who.second > 0 ? Math.min(0.95, shown + who.second) : shown;

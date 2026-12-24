@@ -1,13 +1,14 @@
 // Golden matches: whole matches played through the real component, with a fingerprint of every day. There is one set for every set of rules:
 //   older      the rules before the shared rulebook (stamp 1110 and lower), as a match from an older save plays them: tests/golden/golden.json, recorded from V11.1
 //   rulebook   the same matches by the shared rulebook as V11.3 and V11.4 started them (stamp 1130): tests/golden/rulebook.json
-//   balanced   matches as they start now (stamp 1150: balanced characters, three days of weather and events known): tests/golden/balanced.json
-//   contested  matches on the contested map (stamp 1200): tests/golden/contested.json
+//   balanced   matches as V11.5 started them (stamp 1150: balanced characters, three days of weather and events known): tests/golden/balanced.json
+//   contested  matches on the contested map as V11.5 started them (stamp 1200, with that version's numbers from contested-v115.json): tests/golden/contested.json
+//   planning   matches as they start now, against the rival that plans, Classic (stamp 1160) and contested (1210): tests/golden/planning.json
 // From the shared rulebook on the journal of every match is replayed, too, and must have the live cash every day.
 //   node tools/live/golden.mjs                                play all sets and compare with the stored fingerprints
 //   node tools/live/golden.mjs --set rulebook --record        play one set and store it
 //   node tools/live/golden.mjs --against "<other game .tsx>"  play both files now and name every state key and day that differs
-// Options: --set older|rulebook|balanced|contested  --only name,name  --jobs 4  --file "<game .tsx>"  --verbose
+// Options: --set older|rulebook|balanced|contested|planning  --only name,name  --jobs 4  --file "<game .tsx>"  --verbose
 // A day's fingerprint has a readable core (cash, places, levels, weather, prices, dice drawn) and one hash per top-level state key,
 // so a difference can be traced to the system that caused it. Clock times are left out, and the rules stamp is reported apart; nothing else is left out. The matches run on the
 // harness's virtual clock (clock.mjs), so a busy computer cannot change the order in which the actors' pauses end.
@@ -27,7 +28,8 @@ const SETS = {
   older: { store: path.join(ROOT, 'tests', 'golden', 'golden.json'), rules: OLDER, has: spec => !spec.set },
   rulebook: { store: path.join(ROOT, 'tests', 'golden', 'rulebook.json'), rules: 1130, has: spec => !spec.set && !/^team/.test(spec.mode ?? '') && !spec.settings?.classicRulesV100 }, // one-player matches only
   balanced: { store: path.join(ROOT, 'tests', 'golden', 'balanced.json'), rules: 1150, has: spec => spec.set === 'balanced' },
-  contested: { store: path.join(ROOT, 'tests', 'golden', 'contested.json'), rules: 1200, has: spec => spec.set === 'contested' },
+  contested: { store: path.join(ROOT, 'tests', 'golden', 'contested.json'), rules: 1200, terms: path.join(ROOT, 'tests', 'golden', 'contested-v115.json'), has: spec => spec.set === 'contested' },
+  planning: { store: path.join(ROOT, 'tests', 'golden', 'planning.json'), rules: null, has: spec => spec.set === 'planning' },
 };
 
 /**
@@ -57,6 +59,14 @@ export const MATCHES = {
   mapBusinessman: { set: 'contested', who: 1, experience: 'full', difficulty: 'hard', seed: 932, settings: { contestedRules: true }, play: 'map' },
   mapTraveller: { set: 'contested', who: 2, experience: 'nation', difficulty: 'easy', seed: 933, settings: { contestedRules: true, winCondition: 'regions' }, play: 'map' },
   mapScientist: { set: 'contested', who: 3, experience: 'explorer', difficulty: 'expert', seed: 934, settings: { contestedRules: true, winCondition: 'netWorth' }, play: 'map' },
+  rivalEasy: { set: 'planning', who: 1, experience: 'explorer', difficulty: 'easy', seed: 941, settings: { contestedRules: true, winCondition: 'regions' }, play: 'map' },
+  rivalMedium: { set: 'planning', who: 2, experience: 'nation', seed: 942, settings: { contestedRules: true }, play: 'map' },
+  rivalHard: { set: 'planning', who: 3, experience: 'full', difficulty: 'hard', seed: 943, settings: { contestedRules: true, winCondition: 'challenges' }, play: 'map' },
+  rivalExpert: { set: 'planning', who: 0, experience: 'explorer', difficulty: 'expert', seed: 944, settings: { contestedRules: true, winCondition: 'netWorth' }, play: 'map' },
+  apartEasy: { set: 'planning', who: 0, experience: 'explorer', difficulty: 'easy', seed: 945, settings: { winCondition: 'challenges' }, play: 'mixed' },
+  apartMedium: { set: 'planning', who: 1, experience: 'full', seed: 946, play: 'mixed' },
+  apartHard: { set: 'planning', who: 2, experience: 'nation', difficulty: 'hard', seed: 947, settings: { winCondition: 'regions' }, play: 'mixed' },
+  apartExpert: { set: 'planning', who: 3, experience: 'explorer', difficulty: 'expert', seed: 948, play: 'map' },
 };
 
 const CLOCK = /^(timestamp|timestampMs|createdAt|updatedAt|at|lastUpdated|lastUpdatedAt|startedAt|endedAt|capturedAt|generatedAt|completedAt|recordedAt|exportedAt|savedAt|createdAtMs|updatedAtMs|expiresAt|matchStartedAt|time|lastSavedAt|computeMs|lastMs|ms|matchId)$/; // the last five: save clock, three stopwatch readings, and a random label for the memory file
@@ -121,9 +131,10 @@ function replayFault(t, cash) {
   return wrong[0] ?? (differ.length ? `the end differs: ${JSON.stringify(differ).slice(0, 300)}` : '');
 }
 
-async function worker(name, file, out, rules) {
-  const { boot } = await import('./boot.mjs');
+async function worker(name, file, out, set) {
+  const { boot } = await import('./boot.mjs'), { rules, terms } = SETS[set] ?? {};
   if (rules) globalThis.__newestRules = rules; // new matches begin by the rules of this set, whatever is the newest by now
+  if (terms) { const old = JSON.parse(fs.readFileSync(terms, 'utf8')); globalThis.__oldTerms = (stamp, player, rival) => (stamp === rules ? { talents: { player: old.talents[player], ai: old.talents[rival] }, forecast: old.forecast, contest: old.contest } : undefined); } // and with that version's numbers
   const spec = MATCHES[name], started = Date.now(), t = await boot({ file, clock: process.env.LIVE_CLOCK || 'virtual' }), days = [], watching = spec.mode === 'team_ai_vs_ai';
   if (watching) { // nobody to press a button: each day is read on the first screen that shows it
     const next = globalThis.__onLive;
@@ -144,11 +155,11 @@ async function worker(name, file, out, rules) {
   process.exit(0);
 }
 
-export async function playAll(file, names, jobs, rules = 0) {
+export async function playAll(file, names, jobs, set = '') {
   const { liveBundle } = await import('./bundle.mjs'); await liveBundle({ file });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'aussie-golden-')), queue = [...names], done = {};
   const one = name => new Promise(resolve => {
-    const out = path.join(tmp, `${name}.json`), child = spawn(process.execPath, [self, '--worker', name, file, out, String(rules)], { stdio: ['ignore', 'ignore', 'pipe'] }); let err = '';
+    const out = path.join(tmp, `${name}.json`), child = spawn(process.execPath, [self, '--worker', name, file, out, set], { stdio: ['ignore', 'ignore', 'pipe'] }); let err = '';
     child.stderr.on('data', d => { err = (err + d).slice(-3000); });
     child.on('close', () => { done[name] = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : { name, failed: err.trim().split('\n').slice(0, 6).join(' / ') || 'no result', days: [] }; resolve(); });
   });
@@ -173,7 +184,7 @@ export function differences(a, b) {
   return out;
 }
 
-if (args[0] === '--worker') await worker(args[1], args[2], args[3], Number(args[4] ?? 0));
+if (args[0] === '--worker') await worker(args[1], args[2], args[3], args[4] ?? '');
 else if (process.argv[1] && path.resolve(process.argv[1]) === self) {
   const file = path.resolve(opt('file', currentGameFile())), jobs = Number(opt('jobs', Math.min(4, os.cpus().length))), against = opt('against', ''), chosen = opt('set', '');
   if (chosen && !SETS[chosen]) { console.log(`no set called ${chosen}: ${Object.keys(SETS).join(', ')}`); process.exit(2); }
@@ -185,14 +196,14 @@ else if (process.argv[1] && path.resolve(process.argv[1]) === self) {
 
 /** Plays one set; returns how many of its matches are not as they should be. */
 async function check(set, file, jobs, against) {
-  const { store, rules, has } = SETS[set], t0 = Date.now(), names = (opt('only', '') ? opt('only').split(',') : Object.keys(MATCHES)).filter(n => has(MATCHES[n]));
+  const { store, has } = SETS[set], t0 = Date.now(), names = (opt('only', '') ? opt('only').split(',') : Object.keys(MATCHES)).filter(n => has(MATCHES[n]));
   const seconds = () => `${((Date.now() - t0) / 1000).toFixed(0)} s`;
   if (!names.length) return 0;
-  const plays = await playAll(file, names, jobs, rules); let bad = 0;
+  const plays = await playAll(file, names, jobs, set); let bad = 0;
   for (const n of names) if (plays[n].failed || plays[n].errors?.length) { bad++; console.log(`${set} ${n}: ${plays[n].failed ? 'FAILED ' + plays[n].failed : `${plays[n].errors.length} errors, first: ${plays[n].errors[0].slice(0, 300)}`}`); }
   if (args.includes('--verbose')) for (const n of names) console.log(set, n.padEnd(11), `${plays[n].days.length} days`, `${(plays[n].ms / 1000).toFixed(1)} s`, plays[n].end, 'rules', plays[n].rules, 'final', JSON.stringify(plays[n].days.at(-1)?.core.you?.slice(0, 2)), JSON.stringify(plays[n].days.at(-1)?.core.rival?.slice(0, 2)));
   if (against) {
-    const other = await playAll(path.resolve(against), names, jobs, rules), total = new Map();
+    const other = await playAll(path.resolve(against), names, jobs, set), total = new Map();
     for (const n of names) { const d = differences(plays[n], other[n]); for (const [k, v] of d) total.set(k, [...(total.get(k) || []), `${n} ${v}`]); }
     console.log(`${set}: ${path.basename(file)} against ${path.basename(against)}: ${names.length} matches, ${total.size} differing keys, ${seconds()}`);
     for (const [k, v] of total) console.log(`  ${k}: ${v.join(', ')}`);

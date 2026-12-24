@@ -29,7 +29,9 @@ export type KernelEntry =
   /** Something outside the rulebook changed these values. */
   | readonly ['o', ReadonlyArray<readonly [string, KernelPlain]>]
   /** Something else rolled dice of the match: how many of each stream. */
-  | readonly ['d', Readonly<Record<string, number>>];
+  | readonly ['d', Readonly<Record<string, number>>]
+  /** A side announced where it goes next, true or not: which seat, which region. It changes nothing but what the other side expects. */
+  | readonly ['s', KernelSeat, number];
 
 export interface KernelJournal {
   readonly v: 1;
@@ -169,6 +171,7 @@ export class KernelReplayer {
     switch (entry[0]) {
       case 'm': return { entry, state: s, outcome: kernelPlay(s, entry[2], entry[3], this.dice) };
       case 'e': kernelEndTurn(s, entry[1]); return { entry, state: s };
+      case 's': return { entry, state: s };
       case 'd': this.skip(entry[1]); return { entry, state: s };
       case 'o': this.state = kernelUnpack(kernelPatch(kernelPack(s), entry[1])); return { entry, state: this.state };
       default: {

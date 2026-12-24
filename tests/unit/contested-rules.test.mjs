@@ -109,8 +109,8 @@ test('a save from before V11.5 cannot smuggle in the new rules, and one of V11.5
 });
 
 test("What's New leads with this release, and no release is missing", () => {
-  assert.equal(g.V115_RELEASES[0][0], g.VERSION_CONSTANTS.GAME_VERSION);
-  for (const [version, lines] of g.V115_RELEASES) { assert.ok(lines[0].startsWith(`V${version.replace(/\.0$/, '')} - `), lines[0]); assert.equal(new Set(lines).size, lines.length); }
+  assert.equal(g.V120_RELEASES[0][0], g.VERSION_CONSTANTS.GAME_VERSION); assert.deepEqual(g.V120_RELEASES.slice(1), g.V115_RELEASES);
+  for (const [version, lines] of g.V120_RELEASES) { assert.ok(lines[0].startsWith(`V${version.replace(/\.0$/, '')} - `), lines[0]); assert.equal(new Set(lines).size, lines.length); }
 });
 
 test('influence fades to whole points, and parts of points in a forecast lie between them', () => {

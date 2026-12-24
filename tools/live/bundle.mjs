@@ -37,7 +37,9 @@ export function hookGameSource(source) {
   // (Since V11.5 the version is worked out once, before the match is made; older game files name it where the match is stored.)
   const stamp = /(const newRules = |rulesVersion: )(v\d+RulesVersionForNewMatch\([^()]*\))/, hooked = source.slice(0, mark) + hook + source.slice(mark);
   if (!stamp.test(hooked)) throw new Error('live bundle: the place that stamps a new match with its rules is gone from AustraliaGame');
-  return hooked.replace(stamp, (_, head, call) => `${head}Math.min(${call}, (globalThis as any).__newestRules ?? Infinity)`);
+  // And with the numbers an earlier version gave a new match: globalThis.__oldTerms = (stamp, player, rival) => terms, or undefined for today's.
+  const terms = /(const newTerms = )(v\d+TermsForNewMatch\(([^()]*)\))/;
+  return hooked.replace(stamp, (_, head, call) => `${head}Math.min(${call}, (globalThis as any).__newestRules ?? Infinity)`).replace(terms, (_, head, call, args) => `${head}(globalThis as any).__oldTerms?.(${args}) ?? ${call}`);
 }
 
 /** Every value declared at the top level of one source file (declarations start in the first column in this code base). */
