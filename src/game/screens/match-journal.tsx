@@ -92,6 +92,8 @@ export interface MatchJournalEntry {
   actionsPerDay?: number;
   /** V11.5: the stamp of the rules the match was played by; absent in an entry filed before V11.5. */
   rules?: number;
+  /** V12.0: the rival's character, by name, so that the match can be dealt again exactly; absent without a rival of one's own and in older entries. */
+  rival?: string;
 }
 /** An entry before it is filed: everything but the id and the display timestamp. */
 export type MatchJournalDraft = Omit<MatchJournalEntry, 'id' | 'at'>;
@@ -202,6 +204,7 @@ export function sanitizeMatchJournalEntry(raw: unknown): MatchJournalEntry | nul
   const rules = sanitizeRulesVersion(r.rules);
   const scenarioId = matchJournalText(r.scenarioId, 80);
   return {
+    ...matchJournalRival(r.rival),
     id,
     at: at !== null && at >= 0 ? Math.floor(at) : null,
     mode,
@@ -374,7 +377,10 @@ export interface MatchJournalDraftInput {
   actionsPerDay?: number | null;
   /** V11.5: the match's rules stamp (the bests are kept apart by it too). */
   rules?: unknown;
+  /** V12.0: the rival's character. */
+  rivalName?: unknown;
 }
+const matchJournalRival = (name: unknown): { rival?: string } => { const rival = matchJournalText(name, 40); return rival === '' ? {} : { rival }; };
 
 /** The journal entry of a finished match, without id and timestamp. Null when the mode is unknown. */
 export function buildMatchJournalDraft(input: MatchJournalDraftInput): MatchJournalDraft | null {
@@ -407,7 +413,8 @@ export function buildMatchJournalDraft(input: MatchJournalDraftInput): MatchJour
     ...(input.dailyChallenge ? { dailyCode: input.dailyChallenge.code } : {}),
     campaign: input.campaignChapter === true,
     ...(typeof input.actionsPerDay === 'number' && Number.isFinite(input.actionsPerDay) && input.actionsPerDay >= 1 ? { actionsPerDay: Math.min(50, Math.floor(input.actionsPerDay)) } : {}),
-    ...(rules !== null ? { rules } : {})
+    ...(rules !== null ? { rules } : {}),
+    ...(mode === 'ai' || mode === 'grand_tour' ? matchJournalRival(input.rivalName) : {})
   };
 }
 
@@ -500,15 +507,15 @@ export function matchJournalDailySummary(entries: readonly MatchJournalEntry[], 
 
 // ---- Starting a match from the journal ------------------------------------------------------------------------------------
 /** A match the journal can start: a mode, a rival, an exact seed, and (for "play it again") the character it was played with. */
-export interface MatchJournalStart { mode: GameModeSelection; difficulty: string; seed: number; character: string | null; dailyRules?: V101DailyRules; contested?: true; asChosen?: true } // V10.1 (SECTION 20BJ): dailyRules = the fixed-rules Daily (the match runs on those rules)
+export interface MatchJournalStart { mode: GameModeSelection; difficulty: string; seed: number; character: string | null; dailyRules?: V101DailyRules; contested?: true; asChosen?: true; /** V12.0: the rival's character. */ rival?: string } // V10.1 (SECTION 20BJ): dailyRules = the fixed-rules Daily (the match runs on those rules)
 /** (V11.5: contested = it was a contested match; asChosen = by the rules chosen at the setup. Neither = Classic, which today's match is for everybody.) */
 /** The modes a seed can be started in from the journal (a scenario starts from Scenario Mode, on its authored seed). */
 export const MATCH_JOURNAL_START_MODES: readonly GameModeSelection[] = ['single', 'ai', 'grand_tour', 'team_human_ai_vs_ai_ai', 'team_ai_vs_ai'];
 
 /** "Play this seed again" for an entry: the same mode, rival, character and seed. Null without a seed and for scenarios. */
-export function matchJournalReplayStart(entry: Pick<MatchJournalEntry, 'mode' | 'difficulty' | 'seed' | 'character' | 'rules'>): MatchJournalStart | null {
+export function matchJournalReplayStart(entry: Pick<MatchJournalEntry, 'mode' | 'difficulty' | 'seed' | 'character' | 'rules' | 'rival'>): MatchJournalStart | null {
   if (entry.seed === null || !MATCH_JOURNAL_START_MODES.includes(entry.mode)) return null;
-  return { mode: entry.mode, difficulty: entry.difficulty || 'medium', seed: entry.seed, character: entry.character || null, ...((entry.rules ?? 0) >= CONTESTED_RULES_VERSION ? { contested: true as const } : {}) };
+  return { mode: entry.mode, difficulty: entry.difficulty || 'medium', seed: entry.seed, character: entry.character || null, ...((entry.rules ?? 0) >= CONTESTED_RULES_VERSION ? { contested: true as const } : {}), ...(entry.rival ? { rival: entry.rival } : {}) };
 }
 
 /** Today's daily match as a start: the daily mode and rival on the date's seed, with whichever character is selected. */
@@ -518,7 +525,7 @@ export function matchJournalDailyStart(dateKey: unknown): MatchJournalStart | nu
 }
 
 /** What initializeGameMode is called with for a start: a known mode and difficulty, a valid seed, and the character's index (null = keep the selected one). */
-export function resolveMatchJournalStart(start: MatchJournalStart | null | undefined, characterNames: readonly string[] = CHARACTERS.map(c => c.name), difficultyKeys: readonly string[] = Object.keys(AI_DIFFICULTY_PROFILES)): { mode: GameModeSelection; difficulty: string; seed: number; characterIndex: number | null; dailyRules?: V101DailyRules; contested?: true; asChosen?: true } | null {
+export function resolveMatchJournalStart(start: MatchJournalStart | null | undefined, characterNames: readonly string[] = CHARACTERS.map(c => c.name), difficultyKeys: readonly string[] = Object.keys(AI_DIFFICULTY_PROFILES)): { mode: GameModeSelection; difficulty: string; seed: number; characterIndex: number | null; dailyRules?: V101DailyRules; contested?: true; asChosen?: true; rival?: number } | null {
   if (!start) return null;
   const mode = MATCH_JOURNAL_START_MODES.find(m => m === start.mode);
   const seed = sanitizeMatchSeed(start.seed);
@@ -529,7 +536,7 @@ export function resolveMatchJournalStart(start: MatchJournalStart | null | undef
   if (daily && daily.seed === seed && daily.code === start.dailyRules?.code && mode === 'ai') {
     return { mode, difficulty: daily.difficulty, seed, characterIndex: characterNames.indexOf(daily.character) >= 0 ? characterNames.indexOf(daily.character) : null, dailyRules: daily };
   }
-  return { mode, difficulty: difficultyKeys.includes(start.difficulty) ? start.difficulty : 'medium', seed, characterIndex: index >= 0 ? index : null, ...(start.contested && mode === 'ai' ? { contested: true as const } : start.asChosen ? { asChosen: true as const } : {}) };
+  return { mode, difficulty: difficultyKeys.includes(start.difficulty) ? start.difficulty : 'medium', seed, characterIndex: index >= 0 ? index : null, ...(start.contested && mode === 'ai' ? { contested: true as const } : start.asChosen ? { asChosen: true as const } : {}), ...(start.rival && characterNames.includes(start.rival) ? { rival: characterNames.indexOf(start.rival) } : {}) };
 }
 
 // ---- Wording -------------------------------------------------------------------------------------------------------------

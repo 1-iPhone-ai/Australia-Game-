@@ -71,6 +71,10 @@ export function kernelSidePatch(raw: KernelLive, before: KernelSide, after: Kern
     const kept = open ? kernelNames(raw.completedThisSeason).filter(name => t.siteOf[name] !== undefined && after.closed[t.siteOf[name]] === 1) : kernelNames(raw.completedThisSeason);
     out.completedThisSeason = [...kept, ...t.sites.filter((site, k) => after.closed[k] === 1 && won.includes(site.name) && !kept.includes(site.name)).map(site => site.name)];
   }
+  if (after.assets !== before.assets) {
+    const known = kernelNames(raw.investments);
+    out.investments = [...known, ...t.regions.filter((code, r) => ((after.assets ?? 0) & (1 << r)) !== 0 && !known.includes(code))];
+  }
   if (after.loans !== before.loans) {
     const known = new Map((Array.isArray(raw.loans) ? raw.loans : []).map(loan => [String(kernelRecord(loan).id ?? ''), kernelRecord(loan)] as const));
     out.loans = after.loans.map(loan => ({ ...(known.get(loan.id) ?? {}), ...loan }));

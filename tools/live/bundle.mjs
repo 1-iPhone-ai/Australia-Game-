@@ -23,7 +23,7 @@ export const LIVE_NAMES = `gameState player aiPlayer gameSettings teamsById addi
  handleDilemmaChoice resolveDilemma guardianSnapshot replayRecordingRef loadedReplayFile startBranchFromReplay seekIsolatedReplay
  handleReturnToMenu requestManualAction handleTakeControl handleResumeCoPilot persistBackgroundAI experienceLayer setExperienceLayer
  depositInRegion buyInvestment activateSpecialAbility useSabotage retryFailedChallenge takeAdvancedLoan repayAdvancedLoan chooseContentDilemma
- confirmationDialog handleConfirm closeConfirmation kernelGame atlasDesk setAiPlayer
+ confirmationDialog handleConfirm closeConfirmation kernelGame atlasDesk setAiPlayer createProposal evaluateGrandTourOutcome
  canCraftRecipe handlePlayerResourceMarketPurchase getActorDisplayName handleExecuteUiRescue wp8State advanceDay failedChallengeData regionDeposits teamOsView v9IntelFeed v9Cohesion
  ${process.env.LIVE_EXTRA || ''}`.split(/\s+/).filter(Boolean);
 
@@ -39,7 +39,8 @@ export function hookGameSource(source) {
   if (!stamp.test(hooked)) throw new Error('live bundle: the place that stamps a new match with its rules is gone from AustraliaGame');
   // And with the numbers an earlier version gave a new match: globalThis.__oldTerms = (stamp, player, rival) => terms, or undefined for today's.
   const terms = /(const newTerms = )(v\d+TermsForNewMatch\(([^()]*)\))/;
-  return hooked.replace(stamp, (_, head, call) => `${head}Math.min(${call}, (globalThis as any).__newestRules ?? Infinity)`).replace(terms, (_, head, call, args) => `${head}(globalThis as any).__oldTerms?.(${args}) ?? ${call}`);
+  // A test that presses the start and play pages of earlier versions begins with them, first launch included: globalThis.__olderPages = true before the game is loaded.
+  return hooked.replace(/\batlasPlayScreen: true,/, 'atlasPlayScreen: !(globalThis as any).__olderPages,').replace(stamp, (_, head, call) => `${head}Math.min(${call}, (globalThis as any).__newestRules ?? Infinity)`).replace(terms, (_, head, call, args) => `${head}(globalThis as any).__oldTerms?.(${args}) ?? ${call}`);
 }
 
 /** Every value declared at the top level of one source file (declarations start in the first column in this code base). */

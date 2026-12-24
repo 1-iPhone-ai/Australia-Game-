@@ -14,7 +14,8 @@ export const ATLAS_COLOURS = {
   land: '#e6b878', edge: '#fff3dc', label: '#3a2008', relief: '#9a5a26', drop: '#063a42', grid: '#2d7f88',
   'coast-1': '#17707a', 'coast-2': '#2a8b91', 'coast-3': '#5fb4b0', 'sea-1': '#0d626c', 'sea-2': '#073d47',
   'worth-0': '#f1dcb8', 'worth-1': '#eac07e', 'worth-2': '#dd9a4c', 'worth-3': '#c26f28', 'worth-4': '#8e4413',
-  shade: '#04282ecc', glow: '#ffc21a',
+  shade: '#04282ecc', glow: '#ffc21a', glass: '#ffffffe6', touch: '#0b232714',
+  'cast-1': '#0003', 'cast-2': '#0004', 'cast-3': '#0005', 'cast-4': '#0006',
 } as const;
 export type AtlasColour = keyof typeof ATLAS_COLOURS;
 /** A colour by name, for SVG attributes and inline styles. */

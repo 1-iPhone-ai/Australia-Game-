@@ -135,6 +135,8 @@ export interface KernelMods {
   readonly tariff: readonly number[] | null;
   /** Reputation by region (challenge approaches). */
   readonly reputation: readonly number[] | null;
+  /** The same after the next night, when sabotage changes it then (V12.0). */
+  readonly later?: KernelMods;
 }
 export const KERNEL_NO_MODS: KernelMods = { fare: 1, interest: 1, gearFare: 0, gearXp: 0, gearChance: null, jitters: 0, rumours: 1, grounded: false, standingFare: null, tariff: null, reputation: null };
 
@@ -243,9 +245,11 @@ export interface KernelSide {
   aheadNights: number;
   /** Nights until the rival may borrow from its emergency fund again. */
   fundWait: number;
-  readonly mods: KernelMods;
+  mods: KernelMods;
   /** Contested matches: influence per region. */
   influence: number[];
+  /** The regions whose business this side owns under the older rule, one bit each (left out while there is none). */
+  assets?: number;
 }
 
 export interface KernelCosts { readonly challenge: number; readonly travel: number; readonly sell: number; readonly buy: number; readonly work: number; readonly craft: number; readonly stake: number }
@@ -269,6 +273,10 @@ export interface KernelRules {
   readonly extraMax: number;
   /** The largest stake on one challenge; null = it grows with the level and the difficulty. */
   readonly stakeCap: number | null;
+  /** Negotiation mode: regions change hands by agreement, so nobody stakes on them or cashes them out. Only written when it is on. */
+  readonly talks?: true;
+  /** The older rule of businesses: each side may own one in every region, from anywhere, for good. How many actions buying one takes, per side. Only written when it is on; contested matches have businesses of their own. */
+  readonly assets?: readonly [number, number];
   readonly ceiling: number;
   readonly payCurve: boolean;
   readonly handicap: boolean;
@@ -316,7 +324,7 @@ const kernelCopySide = (a: KernelSide): KernelSide => ({
   who: a.who, cash: a.cash, region: a.region, level: a.level, xp: a.xp, stats: a.stats, perks: a.perks, used: a.used, granted: a.granted, bought: a.bought,
   tired: a.tired, streak: a.streak, run: a.run, goods: a.goods.slice(), held: a.held, wins: a.wins.slice(), closed: a.closed.slice(), points: a.points, visited: a.visited,
   abilityLeft: a.abilityLeft, freeTryUsed: a.freeTryUsed, trips: a.trips, retry: a.retry, loans: a.loans, otherWorth: a.otherWorth, otherDebt: a.otherDebt,
-  brokeNights: a.brokeNights, aheadNights: a.aheadNights, fundWait: a.fundWait, mods: a.mods, influence: a.influence.length === 0 ? a.influence : a.influence.slice(), backed: a.backed, answer: a.answer
+  brokeNights: a.brokeNights, aheadNights: a.aheadNights, fundWait: a.fundWait, mods: a.mods, influence: a.influence.length === 0 ? a.influence : a.influence.slice(), backed: a.backed, answer: a.answer, assets: a.assets
 });
 
 /** An independent copy: playing the copy ahead never touches the original. */
@@ -378,7 +386,7 @@ export function kernelNewMatch(player: string, rival: string, rules: KernelRules
   };
 }
 
-const kernelList = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
+export const kernelList = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 
 /** The values of a live match the rulebook reads. */
 export interface KernelSource {
@@ -389,23 +397,30 @@ export interface KernelSource {
   /** The Tourist's failed attempt that may be retried. */
   readonly retry?: { readonly name: string; readonly stake: number } | null;
   readonly boosts?: readonly [{ readonly fare: number; readonly interest: number }, { readonly fare: number; readonly interest: number }];
+  /** The final of a Grand Tour was lost a moment ago and may be tried once more. It is no site of the rulebook. */
+  readonly again?: boolean;
 }
 
-function kernelReadMods(actor: Record<string, unknown>, live: Record<string, unknown>, settings: Record<string, unknown>, tables: KernelTables, boost?: { readonly fare: number; readonly interest: number }): KernelMods {
-  const debuffs = Array.isArray(actor.debuffs) ? (actor.debuffs as Array<{ type: string; remainingDays: number }>) : undefined;
-  const sabotage = Boolean(settings.sabotageEnabled);
-  const gear = settings.equipmentShopEnabled && !(sabotage && isEquipmentJammed(debuffs)) ? getEquipmentEffects(kernelList(actor.equipment) as string[]) : null;
+/** What the optional systems do to this side now and on the days that sabotage still lasts. */
+export function kernelReadMods(actor: Record<string, unknown>, seat: KernelSeat, live: Record<string, unknown>, settings: Record<string, unknown>, tables: KernelTables, boost?: { readonly fare: number; readonly interest: number }): KernelMods {
+  const sabotage = Boolean(settings.sabotageEnabled), active = sabotage ? (kernelList(actor.debuffs) as Array<{ type: string; remainingDays: number }>).filter(one => kernelNumber(one?.remainingDays) > 0) : [];
+  const equipped = settings.equipmentShopEnabled ? getEquipmentEffects(kernelList(actor.equipment) as string[]) : null;
   const standing = settings.regionalStandingEnabled ? tables.regions.map(code => getRegionalStandingMultipliers(getActorRegionalStanding(live, String(actor.id ?? 'player'), code))) : null;
   const approaches = settings.challengeApproachesEnabled === true;
-  if (!gear && !standing && !approaches && !sabotage && (!boost || (boost.fare === 1 && boost.interest === 1))) return KERNEL_NO_MODS;
-  return {
+  if (!equipped && !standing && !approaches && !sabotage && (!boost || (boost.fare === 1 && boost.interest === 1))) return KERNEL_NO_MODS;
+  const under = (debuffs: typeof active): KernelMods => { const gear = isEquipmentJammed(debuffs) ? null : equipped; return {
     fare: boost?.fare ?? 1, interest: boost?.interest ?? 1,
     gearFare: gear?.travelDiscount ?? 0, gearXp: gear?.xpBonus ?? 0, gearChance: gear?.challengeBonus ?? null,
-    jitters: sabotage ? getSabotageChallengePenalty(debuffs) : 0, rumours: sabotage ? getSabotageSellMultiplier(debuffs) : 1, grounded: sabotage && isTravelBlocked(debuffs),
+    jitters: getSabotageChallengePenalty(debuffs), rumours: getSabotageSellMultiplier(debuffs), grounded: isTravelBlocked(debuffs),
     standingFare: standing ? standing.map(s => s.travelCost) : null,
     tariff: standing ? tables.regions.map(code => calculateRegionalTariffRate(String(actor.id ?? 'player'), code, live)) : null,
     reputation: approaches ? tables.regions.map(code => getActorRegionalReputation(actor as { regionalReputation?: unknown }, code)) : null
-  };
+  }; };
+  // The player's days are counted when the player ends a turn, the rival's at night: while the rival plays, the next night takes none off the player's.
+  const counted = seat === 0 && live.currentTurn === 'ai' ? 1 : 0;
+  let mods = under([]);
+  for (let night = Math.max(0, ...active.map(one => one.remainingDays)) - 1 + (active.length > 0 ? counted : 0); night >= 0; night--) mods = { ...under(active.filter(one => one.remainingDays > Math.max(0, night - counted))), later: mods };
+  return mods;
 }
 
 /** What a side owns beside cash and goods, and owes beside its emergency loans (businesses, equipment, the bank's loans …). */
@@ -444,7 +459,7 @@ function kernelReadSide(raw: unknown, seat: KernelSeat, live: Record<string, unk
     retry: retrySite !== undefined && source.retry ? { site: retrySite, stake: source.retry.stake } : null,
     loans, otherWorth: beside.worth, otherDebt: beside.debt,
     brokeNights: kernelNumber(tracker[key]), aheadNights: kernelNumber(lead[key]), fundWait: kernelNumber(a.stipendCooldown),
-    mods: kernelReadMods(a, live, settings, tables, source.boosts?.[seat]), influence: []
+    mods: kernelReadMods(a, seat, live, settings, tables, source.boosts?.[seat]), influence: []
   };
 }
 
@@ -474,7 +489,8 @@ export function kernelReadRules(gameState: unknown, settings: unknown): KernelRu
     limited: set.actionLimitsEnabled !== false, actions: [kernelNumber(set.playerActionsPerDay, 3) || 3, kernelNumber(set.aiActionsPerDay, 3) || 3], costs: [costs(false), costs(true)],
     extraAllowed: set.allowActionOverride !== false, extraPrice: kernelNumber(set.overrideCost ?? set.actionOverrideCost, 250), extraMax: kernelNumber(set.maxDailyOverrides, 3) || 3, stakeCap: set.dynamicWagerEnabled ? null : 500,
     ceiling: v101OddsCeilingFor(live) ?? 0.95, payCurve: isV101Match(live), handicap: mode === 'ai' && allowsAdaptiveHandicap(set), cashOut: set.allowCashOut === true,
-    contest, forecast: kernelNumber(terms.forecast)
+    contest, forecast: kernelNumber(terms.forecast), ...(set.negotiationMode === true && contest === null ? { talks: true as const } : {}),
+    ...(set.investmentsEnabled && contest === null ? { assets: [getActionPointCost('investments', set, false), getActionPointCost('investments', set, true)] as const } : {})
   };
 }
 
@@ -489,6 +505,10 @@ export function kernelRead(source: KernelSource, rules: KernelRules = kernelRead
   const stakes = kernelZeros(2 * n);
   t.regions.forEach((code, r) => { stakes[r] = Math.floor(deposits[code]?.player || 0); stakes[n + r] = Math.floor(deposits[code]?.ai || 0); });
   const sides: [KernelSide, KernelSide] = [kernelReadSide(source.player, 0, live, set, t, source), kernelReadSide(source.ai, 1, live, set, t, source)];
+  if (rules.assets) for (const [side, raw] of [[sides[0], source.player], [sides[1], source.ai]] as const) {
+    const owned = kernelList(kernelRecord(raw).investments).reduce<number>((bits, code) => { const r = t.regionOf[String(code)]; return r === undefined ? bits : bits | (1 << r); }, 0);
+    if (owned > 0) side.assets = owned;
+  }
   const board = kernelRecord(live.matchBoard), plots = kernelRecord(board.regions), plot = t.regions.map(code => kernelRecord(plots[code]) as KernelPlot);
   if (rules.contest) {
     if (rules.contest.shared) kernelShareClosed(sides[0], sides[1]);

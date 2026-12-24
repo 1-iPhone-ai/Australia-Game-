@@ -25,6 +25,7 @@ import { type ExperienceLayer } from '../screens/play-experience';
 import { type V113GroupId } from '../screens/settings-layers';
 import { type V114Filter } from '../screens/whats-in-the-game';
 import { type V115DockTab, type V115MarketSide } from '../screens/docked-panel';
+import { type SettingsStart } from '../settings/settings-host';
 // </imports>
 // ============================================================================
 // SECTION 16: STRATEGY PLANNER AND RELATED ASSISTANTS
@@ -1538,6 +1539,9 @@ export interface UIState {
   experienceLayer?: ExperienceLayer;
   /** V11.0 (SECTION 20BM): Find Anything's dialog is open (only ever set while findAnythingEnabled is on). Transient — never saved. */
   showFindAnything?: boolean;
+  /** V12.0: the settings open on the older page with every setting, not in the window of the new look; and where that window opens. Transient — never saved. */
+  settingsEverything?: boolean;
+  settingsStart?: SettingsStart | null;
   /** V11.0 (SECTION 20BN): the layered Settings' chosen group, the tab it was chosen on, and Show inactive. Transient — never saved. */
   v113Group?: V113GroupId;
   v113GroupTab?: string;

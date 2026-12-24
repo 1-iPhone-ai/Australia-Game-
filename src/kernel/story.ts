@@ -89,7 +89,7 @@ export function kernelStory(before: KernelState, after: KernelState, out: Kernel
       break;
     }
     case 'invest': {
-      const step = after.levels[move.region], name = t.business[move.region].name;
+      const step = after.levels[move.region] ?? 1, name = after.rules.contest ? t.business[move.region].name : `${t.business[move.region].name} in ${kernelRegionName(t, move.region)}`;
       say(`${step > 1 ? `Expanded ${name} to step ${step}` : `Bought ${name}`} for ${cash}.`, `${step > 1 ? `expanded ${name} to step ${step}` : `bought ${name}`} for ${cash}.`, 'money');
       break;
     }
@@ -147,8 +147,10 @@ export function kernelNightStory(before: KernelState, after: KernelState, night:
   if (night.event) say(`Event: ${String(night.event.source.name ?? night.event.id)} in ${night.event.region >= 0 ? kernelRegionName(t, night.event.region) : 'Australia'}!`, 'info', true);
   if (mine.income > 0) say(`Overnight income: +${fmtMoney(mine.income)}.`, 'money');
   if (mine.interest > 0) say(`Loan interest: -${fmtMoney(mine.interest)}.`, 'warning', true);
+  if (night.bank && night.bank[0] > 0) say(`The bank took ${fmtMoney(Math.round(night.bank[0]))} back: the days of that loan are over.`, 'warning', true);
   if (mine.forced > 0) say(`Funds critically low: goods were sold overnight for ${fmtMoney(mine.forced)}, a quarter below their price.`, 'warning', true);
   if (theirs.income > 0) say(`🤖 ${rival} earned ${fmtMoney(theirs.income)} overnight.`, 'rival');
+  if (night.bank && night.bank[1] > 0) say(`🤖 The bank took ${fmtMoney(Math.round(night.bank[1]))} back from ${rival}.`, 'rival');
   if (theirs.borrowed > 0) say(`🤖 ${rival} took an emergency loan (${fmtMoney(theirs.borrowed)}).`, 'rival');
   if (theirs.forced > 0) say(`🤖 ${rival} liquidated inventory for ${fmtMoney(theirs.forced)} to stay afloat.`, 'rival');
   if (!night.ending) {

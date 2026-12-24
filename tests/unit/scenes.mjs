@@ -2,17 +2,17 @@
 import { CHARACTERS, generator } from './sides.mjs';
 
 /** The rules and characters of a new match: `classic` = V11.3 and V11.4, `balanced` and `contested` = V11.5 and its trial rules, `apart` and `meeting` = the same two since V12.0, against the rival that plans. */
-export function newRules(g, kind, { goal = 'money', alone = false } = {}) {
+export function newRules(g, kind, { goal = 'money', alone = false, assets = false } = {}) {
   const contested = kind === 'contested' || kind === 'meeting', version = { classic: g.V113_RULES_VERSION, balanced: g.V115_RULES_VERSION, contested: g.CONTESTED_RULES_VERSION, apart: g.V120_RULES_VERSION, meeting: g.V120_CONTESTED_RULES_VERSION }[kind];
   return {
-    rules: g.kernelRules({ version, goal, duel: !alone, ...(kind === 'classic' ? {} : { forecast: g.KERNEL_DAYS_AHEAD }), ...(contested ? { contest: g.CONTEST_AUSTRALIA, mercy: false } : {}) }),
+    rules: g.kernelRules({ version, goal, duel: !alone, ...(kind === 'classic' ? {} : { forecast: g.KERNEL_DAYS_AHEAD }), ...(contested ? { contest: g.CONTEST_AUSTRALIA, mercy: false } : {}), ...(assets ? { assets: [1, 1] } : {}) }),
     talents: kind === 'classic' ? undefined : Object.fromEntries(CHARACTERS.map(name => [name, g.kernelNewTalents(name, contested)]))
   };
 }
 
-/** The match on the morning of `day` (or finished, with `over`), after `spent` moves of the player on that day. With `adviser` the player has followed the adviser from the start. `told` = the regions the player announces, by day. */
-export function position(g, { day = 6, who = 0, foe = (who + 1) % 4, goal = 'money', alone = false, n = 1, spent = 1, over = false, level = 'medium', wait = '', loans = 0, adviser = false, kind = 'classic', told = {} } = {}) {
-  const { rules, talents } = newRules(g, kind, { goal, alone }), registry = new g.GameplayRngRegistry(9000 + n), dice = g.kernelMatchDice(registry);
+/** The match on the morning of `day` (or finished, with `over`), after `spent` moves of the player on that day. With `adviser` the player has followed the adviser from the start. `told` = the regions the player announces, by day; `assets` = with businesses to buy. */
+export function position(g, { day = 6, who = 0, foe = (who + 1) % 4, goal = 'money', alone = false, n = 1, spent = 1, over = false, level = 'medium', wait = '', loans = 0, adviser = false, kind = 'classic', told = {}, assets = false } = {}) {
+  const { rules, talents } = newRules(g, kind, { goal, alone, assets }), registry = new g.GameplayRngRegistry(9000 + n), dice = g.kernelMatchDice(registry);
   const s = g.kernelNewMatch(CHARACTERS[who], CHARACTERS[foe], rules, ['QLD', 'NSW'], talents); g.kernelOpen(s, dice);
   const start = g.kernelJournal(s, registry), entries = [], habits = new g.MindHabits(), notes = new g.MindNotes(level), past = new g.KernelChronicle(habits, notes);
   // Since V12.0 the rival thinks for itself, with notes it takes while the match runs (`mind`); `notes` are the ones read back from the journal, as after loading a save.
@@ -31,5 +31,5 @@ export function position(g, { day = 6, who = 0, foe = (who + 1) % 4, goal = 'mon
   const rival = alone ? '' : CHARACTERS[foe], foresee = (state, style, anew) => g.mindForecast(state, level, habits, style, anew);
   /** Plays one more move of the player's for real and returns the forecast after it. */
   const play = move => { if (!make(0, move)) throw new Error(`refused: ${JSON.stringify(move)}`); follow(); return foresee(s); };
-  return { play, s, past, ui: { region: 'QLD', tab: 'adviser', layer: 'hold', question: null }, stake: null, rival, wait, status: '', heading: alone || s.over ? [] : g.atlasHeading(s, level, words), that: null, ahead: foresee(s), foresee, registry, notes, mind, say, level, words };
+  return { play, s, past, ui: { region: 'QLD', tab: 'adviser', layer: 'hold', question: null }, stake: null, rival, wait, status: '', heading: alone || s.over ? [] : g.atlasHeading(s, level, words), that: null, ahead: foresee(s), foresee, registry, notes, mind, say, level, words, journal: () => ({ ...start, entries: [...entries] }) };
 }

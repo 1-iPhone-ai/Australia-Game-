@@ -38,15 +38,17 @@ export const SAVES = {
 const readStore = name => JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(STORE, `${name}.json.gz`))).toString('utf8'));
 const core = t => { const { day, core: c } = fingerprint(t); return { day, ...c }; };
 
+/** The button that loads the save in the preview: the older window's, or the one of the start and play page with the map (V12.0). */
+const loadButton = () => document.querySelector('[data-testid="v99-load-confirm"], [data-testid="atlas-save-file"] [data-move=load]');
 /** Puts a save file into the game the way a player does: the hidden file input, then the preview's button. */
 export async function loadFile(t, text, name = 'save.json') {
   const input = [...document.querySelectorAll('input[type=file]')].find(x => /application\/json,\s*\.json/.test(x.accept) && x.className.includes('hidden'));
   if (!input) throw new Error('the file input for saves is gone');
   Object.defineProperty(input, 'files', { configurable: true, value: [{ name, text: async () => text }] });
   await t.act(() => { input.dispatchEvent(new window.Event('change', { bubbles: true })); }, 40);
-  if (!await t.waitFor(() => document.querySelector('[data-testid="v99-load-confirm"]'), 30000)) throw new Error(`no preview of the save: ${t.messages.at(-1)?.text ?? ''}`);
-  await t.act(() => { document.querySelector('[data-testid="v99-load-confirm"]').click(); }, 60);
-  if (!await t.waitFor(() => t.L().gameState.gameMode === 'game' && !document.querySelector('[data-testid="v99-load-confirm"]'), 30000)) throw new Error('the save was not loaded');
+  if (!await t.waitFor(loadButton, 30000)) throw new Error(`no preview of the save: ${t.messages.at(-1)?.text ?? ''}`);
+  await t.act(() => { loadButton().click(); }, 60);
+  if (!await t.waitFor(() => t.L().gameState.gameMode === 'game' && !loadButton(), 30000)) throw new Error('the save was not loaded');
   await t.settle(60);
 }
 

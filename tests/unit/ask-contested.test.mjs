@@ -11,7 +11,7 @@ const g = await game(), T = g.kernelTables(false), { about, texts, ask } = askin
 const scene = (k, more = {}) => position(g, { kind: 'contested', day: 1 + (k * 5) % 29, who: k % 4, foe: (k + 1 + (k >> 2) % 3) % 4, goal: ['money', 'money', 'regions', 'challenges', 'netWorth'][k % 5], n: 200 + k, spent: k % 4, level: ['easy', 'medium', 'hard', 'expert'][k % 4], ...more });
 const CONTESTED = [...Array.from({ length: 14 }, (_, k) => scene(k)), scene(14, { over: true }), scene(15, { wait: 'Rival is playing' }), scene(3, { loans: 1 })];
 const BALANCED = Array.from({ length: 6 }, (_, k) => scene(k, { kind: 'balanced', over: k === 5 }));
-const table = x => ({ s: x.s, scene: x, bet: g.atlasStakes(x.s, null).bet, best: about(x).best, alone: false, foe: x.rival, offered: [], old: false });
+const table = x => ({ s: x.s, scene: x, bet: g.atlasStakes(x.s, null).bet, best: about(x).best, alone: false, own: false, foe: x.rival, offered: [], old: false });
 const lines = said => texts(said).join(' | ').replace(/\u2060/g, '');
 
 /** Whether the player can still go to a region and back it today. */

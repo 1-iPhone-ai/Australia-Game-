@@ -3,7 +3,6 @@ import React from 'react';
 import { type KernelPlay } from './kernel-play';
 import { atlasStakes, atlasValue } from './atlas-quotes';
 import { atlasAbout, atlasBetween, atlasChance, atlasFinish, atlasLead, atlasMoveOf, atlasOptions } from './atlas-view';
-import { atlasRivalOf } from './atlas-host';
 // </imports>
 // ============================================================================
 // THE FORECAST IN THE OLD WINDOWS
@@ -28,7 +27,7 @@ export interface MatchOutlook {
 /** Null where the shared rulebook does not run: older matches and team matches. `stake` = the stake the player chose, or null. */
 export function matchOutlook(game: KernelPlay, canPlay: boolean, stake: number | null = null): MatchOutlook | null {
   if (!game.on) return null;
-  const s = game.look(), rival = atlasRivalOf(s), ahead = game.outlook(), alone = rival === '', lead = Math.round(atlasLead(s, rival)), last = ahead.ahead[ahead.ahead.length - 1];
+  const s = game.look(), rival = game.opponent(s), ahead = game.outlook(), alone = ahead.chance === null, lead = Math.round(atlasLead(s, rival)), last = ahead.ahead[ahead.ahead.length - 1];
   const bet = atlasStakes(s, stake).bet, best = canPlay && !s.over ? game.advice(stake) : null, named = best ? atlasMoveOf(s, best, '') : null;
   const side = (name: string, i: 0 | 1) => ({ name, now: atlasValue(s, Math.floor(ahead.now[i])), end: atlasAbout(s, ahead.end[i]) });
   return {

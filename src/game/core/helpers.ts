@@ -3449,14 +3449,14 @@ export const SMART_CONTROLLABLE_SETTINGS_REGISTRY: SmartControllableSettingDefin
     isLiveSafe: true,
     affectsFairness: false,
   },
-  // V11.3: the Atlas (new, off by default, profile).
+  // V11.3: the Atlas (profile). V12.0: on by default.
   {
     key: 'atlasPlayScreen',
     category: 'interface',
     label: 'Atlas play screen',
-    description: 'Play on one large map with a single panel beside it, instead of the old play page. For ordinary matches, alone or against one rival. Nothing about how a match plays changes.',
+    description: 'Play on one large map with a single panel beside it. Off brings back the start and play pages of earlier versions, until V12.1. Nothing about how a match plays changes.',
     valueType: 'boolean',
-    defaultValue: false,
+    defaultValue: true,
     validate: (v: unknown) => typeof v === 'boolean',
     isLiveSafe: true,
     affectsFairness: false,

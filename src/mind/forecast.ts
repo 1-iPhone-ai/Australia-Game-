@@ -5,8 +5,10 @@ import { kernelActionsLeft, kernelGoalValue, type KernelMove, kernelPlay } from 
 import { kernelPrint, type KernelStep } from '../kernel/journal';
 import { type KernelReader } from '../kernel/chronicle';
 import { MIND_STEADY, type MindStyle } from './forage';
+import { mindOnTheseAssets } from './assets';
 import { MIND_DECIDE, mindAbilityWorth, mindMapPays, mindTriesLeft } from './contend';
 import { mindCourse, type MindCourse, mindLater, type MindLater, mindNormal, mindToday, type MindToday } from './outlook';
+import { mindOnTheseTerms } from './gear';
 import { MindJudge } from './judge';
 import { MindPace } from './pace';
 import { mindPlans } from './rival';
@@ -275,7 +277,8 @@ function mindOnThisMap(later: MindLater, then: readonly KernelState[], tonight: 
 /**
  * How both sides go on from here. The days after today are the ones this morning's plan comes to: a new plan after every move would
  * take other roads and tip the numbers for no reason. In a contested match for money the map is counted as it stands tonight, so
- * something that can only help never seems to hurt; in a match for regions the count itself says what has changed.
+ * something that can only help never seems to hurt; in a match for regions the count itself says what has changed. Equipment and
+ * sabotage since this morning are counted by themselves (gear.ts), and so are businesses that were bought otherwise than planned (assets.ts).
  */
 function mindGoingOn(s: KernelState, level: MindLevel, usual: MindCourse | null, habits: MindHabits | null, style: MindStyle, anew: boolean): MindCourse {
   const foe = mindFoe(s, level);
@@ -284,7 +287,7 @@ function mindGoingOn(s: KernelState, level: MindLevel, usual: MindCourse | null,
   const told = mindToday(kernelCopy(s), style, foe), later = style === MIND_STEADY ? usual.later : mindLater(usual.today, style, foe), was = usual.today.gain[1], most = MIND_SWAY * Math.max(MIND_DAY, Math.abs(was));
   const calm = s.rules.contest && s.rules.goal === 'challenges' && s.sides[1].used === 0 && s.day + 1 < s.rules.totalDays;
   const today: MindToday = calm ? { ...told, gain: [told.gain[0], was + most * Math.tanh((told.gain[1] - was) / most)] } : told;
-  return { today, later: s.rules.contest && s.rules.goal !== 'regions' ? mindOnThisMap(later, usual.today.dusks, today.dusks) : later };
+  return { today, later: mindOnTheseTerms(s.rules.contest && s.rules.goal !== 'regions' ? mindOnThisMap(later, usual.today.dusks, today.dusks) : mindOnTheseAssets(later, usual.today.dusks[0], today.dusks[0], style.builds !== false), usual.today.evening, today.evening) };
 }
 
 /**

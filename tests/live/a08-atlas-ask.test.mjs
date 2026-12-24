@@ -39,10 +39,10 @@ test('on the Atlas: questions, follow-ups and the button that plays the move', a
 
 test('a question that is really about a setting leads to the search, and the search leads questions to the adviser', async () => {
   const lost = await type('blorp zork fnord'); assert.equal(lost.title, 'I am not sure what you mean.');
-  await click(t, lost.moves[0], 30); const field = () => document.querySelector('[data-testid="v110-find-input"]');
+  await click(t, lost.moves[0], 30); const field = () => document.querySelector('[data-testid="atlas-find"] input');
   assert.ok(field(), 'the search opens'); assert.equal(field().value, 'blorp zork fnord', 'with the same words');
   fill(field(), 'how far behind am i?'); await t.settle(20);
-  const row = [...document.querySelectorAll('[data-testid^="v110-find-result-"]')].find(r => /Ask the game/.test(r.textContent)); assert.ok(row, 'the search offers to ask');
+  const row = document.querySelector('[data-testid="atlas-find"] [data-spot^="ask:"]'); assert.ok(row, 'the search offers to ask');
   await click(t, row, 60); await t.settle(20);
   assert.equal(field(), null, 'the search closes'); assert.equal(atlas.tab(), 'Adviser'); assert.equal(answer().asked, 'how far behind am i?'); assert.match(answer().text, /[Ww]in chance/);
   assert.deepEqual(t.errors, []);

@@ -961,8 +961,8 @@ export const DEFAULT_GAME_SETTINGS: GameSettingsState = {
   dockedPanelEnabled: true,
   /** V11.0 (SECTION 20BU): the classic layout — on = the four switches above read as off (their values are kept) and the game looks and works as V10.1 did. New, off by default (profile). */
   classicLayoutV101: false,
-  /** V11.3: the Atlas, the play screen with the map in the middle (profile). Off by default until it replaces the old play page. */
-  atlasPlayScreen: false,
+  /** V11.3: the Atlas, the play screen with the map in the middle (profile). V12.0: on by default; off brings back the start and play pages of earlier versions, until V12.1. */
+  atlasPlayScreen: true,
   /** V11.5: true = a new match against the AI is played by the contested rules, a trial (match rule). Off = Classic. */
   contestedRules: false,
   v93StartingPackage: 'standard',

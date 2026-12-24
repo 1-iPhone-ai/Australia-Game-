@@ -65,5 +65,5 @@ export const kernelRivalPlans = (gameState: unknown): boolean => isContestedMatc
 /** True when what the rival says comes from its own notes: on a contested map since V12.0. The older remarks are silent there. */
 export const kernelRivalSpeaks = (gameState: unknown): boolean => isContestedMatch(gameState) && kernelRivalPlans(gameState) && v120PlanningRival(readRulesVersion(gameState) ?? 0);
 /** Moves outside the rulebook that only V11.0's chooser knows. A rival that thinks for itself leaves them to it where the player has switched their rules on. */
-export const KERNEL_RIVAL_EXTRAS: ReadonlySet<string> = new Set(['invest', 'buy_equipment', 'sabotage']);
-export const kernelRivalHasExtras = (settings: { readonly investmentsEnabled?: unknown; readonly equipmentShopEnabled?: unknown; readonly sabotageEnabled?: unknown }): boolean => Boolean(settings.investmentsEnabled || settings.equipmentShopEnabled || settings.sabotageEnabled);
+export const KERNEL_RIVAL_EXTRAS: ReadonlySet<string> = new Set(['buy_equipment', 'sabotage']);
+export const kernelRivalHasExtras = (settings: { readonly equipmentShopEnabled?: unknown; readonly sabotageEnabled?: unknown }): boolean => Boolean(settings.equipmentShopEnabled || settings.sabotageEnabled);

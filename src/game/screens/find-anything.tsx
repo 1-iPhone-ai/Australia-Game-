@@ -17,7 +17,9 @@ import { v114IndexFor, v114IsPagePhrase, v114SynonymTargets } from './whats-in-t
 import { v115IndexFor, v115SynonymTargets } from './docked-panel';
 import { V116_UI } from './one-look';
 import { v116SynonymTargets } from './switch-over';
+import { type AtlasFindCommands, type AtlasFindView } from '../../atlas/find';
 import { askPrepare } from '../ask/ask-reader';
+import { type FindSpot, findStatus } from '../windows/find-page';
 // </imports>
 // ============================================================================
 // SECTION 20BM: V11.0 FIND ANYTHING — ONE SEARCH BOX OVER ACTIONS, SCREENS, SETTINGS, SHORTCUTS AND LAB CARDS
@@ -1348,6 +1350,14 @@ export interface V110FindAnythingProps {
   trapFocus: boolean;
   /** A decision is waiting (a confirmation, Leave match?): Ctrl/⌘+K does not open over it. */
   blocked: boolean;
+  /** V12.0: the search of the map, with results and a window of its own. */
+  look?: V120FindLook;
+}
+/** What the map's search finds, what a result does, and how the window is drawn. */
+export interface V120FindLook {
+  search: (query: string) => readonly FindSpot[];
+  open: (spot: FindSpot) => void;
+  draw: (view: AtlasFindView, on: AtlasFindCommands) => React.ReactElement;
 }
 export interface V110FindAnythingHandle { on: boolean; open: (words?: unknown) => void; node: React.ReactElement | null }
 
@@ -1410,9 +1420,18 @@ export function useV110FindAnything(props: V110FindAnythingProps): V110FindAnyth
     return () => window.removeEventListener('keydown', onKey);
   }, [on, openFinder, setOpen]);
 
-  const results = useMemo(() => (visible ? v110FindResults(v110FindIndex(), query, props.context) : []), [visible, query, props.context]);
+  const { look } = props;
+  const results = useMemo(() => (visible && !look ? v110FindResults(v110FindIndex(), query, props.context) : []), [visible, !look, query, props.context]);
 
   if (!visible) return { on, open: openFinder, node: null };
+  if (look) {
+    const spots = look.search(query), active = Math.max(0, Math.min(activeIndex, spots.length - 1)), open = (i: number): void => { const spot = spots[i]; if (spot && !spot.blocked) look.open(spot); };
+    const keys = (e: React.KeyboardEvent<HTMLElement>): void => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp'].includes(e.key)) { e.preventDefault(); setActiveIndex(v110FindKeyStep(e.key, active, spots.length)); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) open(active); }
+    };
+    return { on, open: openFinder, node: look.draw({ query, hint: 'A place, a good, a setting, a question', rows: spots, active, status: findStatus(spots, query) }, { ask: q => { setQuery(q); setActiveIndex(0); }, mark: setActiveIndex, open, keys, close: () => setOpen(false) }) };
+  }
 
   const router: V110FindRouter = { ...props.router, afterPaint: v110AfterPaint, scrollTo: v110ScrollTo, press: v110Press };
   const pick = (index: number) => {

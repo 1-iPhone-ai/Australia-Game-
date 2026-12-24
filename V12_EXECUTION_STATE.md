@@ -24,19 +24,19 @@ Carry out the whole Transformational roadmap of `V12.0_MASTER_PLAN.md` (section 
 | 4 | V11.4 Foresight | done, all checks passed; one criterion is open: "Ask" answered 67.5% of new questions in full (87.5% at least in part) instead of 80% |
 | 5 | V11.5 Contested Australia | done, all checks passed; two criteria are open: the contested rules meet five of the six measures of P5 (something other than a challenge or a trip is the best move in 18.5% of positions instead of 20%), so they stay an optional trial with Classic preselected; the forecast scores 0.107 instead of 0.10 on stored live matches of V11.4 |
 | 6 | V12.0 beta 1, Rival | in progress: the new rival is in the game (interim commit). Import blocks, load order, types, action types, styles, unit tests, all recorded matches of older rules and the 12 old saves pass on this content. Two of its numbers are still being tuned (matches for points; how strongly Hard answers to your position), then the evaluation on fresh seeds is finished, and self-tests, all mounted tests, pictures and the release follow |
-| 7 | V12.0 beta 2, Atlas | the Atlas components and their picture check exist (`src/atlas`, `tools/atlas`) |
+| 7 | V12.0 beta 2, Atlas | in progress: the development is complete and in the repository (interim commit). On this content all 47 files of mounted tests, 199 unit tests, the self-tests, the recorded matches, the 12 old saves and the five browser checks passed. What is left: the final numbers of beta 1 (they touch the same files), a last look at the pictures, the release |
 | 8 | V12.0 beta 3, Co-Pilot | not started |
 | 9 | V12.0, final integration | not started |
 
 ## Exact next step
 
-V12.0 beta 1 (plan section P8 and the first half of P9). What it does is described in `V12_IMPLEMENTATION_LOG.md`.
+V12.0 beta 1 (plan section P8 and the first half of P9) waits only for its last numbers. What it does is described in `V12_IMPLEMENTATION_LOG.md`.
 
-1. Set the last numbers in `MIND_MINDS` (`src/mind/rival.ts`): matches for points need larger steps between the levels (6, 14 and 7 points measured, 8 asked), and Hard should answer to the player's position in at least 25% of the cases (24% measured) with the same strength. Tools: `tools/lab/levels.mjs --set australia --goal challenges`, `tools/lab/sense.mjs`; tuning seeds only (`--from` below 1000000).
-2. Judge again on seeds that were never used: levels for points, money and net worth from 1010000, sense from 1010000, `tools/lab/trial.mjs` and `gate.mjs` from 1300000 (all six measures of P5 with the new rival). If no set of rules passes all six by V12.0, the plan's fallback (candidate A) applies.
-3. Record the new golden set: `node tools/live/golden.mjs --set planning --record` (until then the check "golden" stops at this set).
-4. Run `npm test` as a whole, write the results into `V12_TEST_RESULTS.md` and the decisions from 77 on into `V12_DECISIONS.md`, build the release, commit and push.
-5. Then V12.0 beta 2 (Atlas for the whole game: setup, settings, everyday windows, first match, Grand Tour, scenarios, optional systems). Its work began in parallel and follows as the next commits.
+1. The four characters as rivals are not equally strong yet: with the rival's own mind in both seats the richest has 1.26 to 1.28 times the cash of the poorest (at most 1.25 asked), and the Explorer wins about 69% of its matches, the Scientist about 35%. The cause is in the characters' bonuses (`KERNEL_CONTEST_BALANCE`, `src/kernel/terms.ts`), not in their likings: without likings it is the same. Tool: `tools/lab/trial.mjs --sides equal --talents '{...}'`, tuning seeds only (`--from` below 1000000).
+2. Matches for points: Medium and Expert answer a change of the player's place in 23 and 24% of the cases instead of 25%. For the Expert the evenings `[0.4, 0.35, 0.25]` answer in 27% with the same strength; Medium is being measured. (`MIND_MINDS`, `src/mind/rival.ts`.)
+3. Judge once more on seeds that were never used: levels from 1030000, sense and memory from 1020000, calibrate from 1220000, gate and trial from 1700000.
+4. Record the golden set `planning` again if these numbers touch it, run `npm test` as a whole, write the results into `V12_TEST_RESULTS.md`, build the release, commit and push.
+5. V12.0 beta 2 is in the repository as an interim state; beta 3 (Co-Pilot) is well under way and follows as the next commits.
 
 ## Open defects
 

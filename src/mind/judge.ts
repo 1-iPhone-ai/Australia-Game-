@@ -4,6 +4,7 @@ import { kernelCopy, type KernelState } from '../kernel/state';
 import { kernelActionsLeft, kernelFare, type KernelMove, type KernelOutcome, kernelWorth } from '../kernel/play';
 import { kernelMeanFind } from '../kernel/expect';
 import { MIND_STEADY, mindBet, mindGain, mindOffer, mindSurvey, mindTries, mindTrip, mindWorth } from './forage';
+import { mindAssetWorth } from './assets';
 import { MIND_SOLITARY, mindBack, mindInvest, mindSurveyMap } from './contend';
 import { mindTour } from './tour';
 import { mindLook } from './plan';
@@ -54,7 +55,7 @@ export class MindJudge {
     for (let k = 0; k < t.sites.length; k++) { this.money[k] = mindGain[k]; this.stakes[k] = mindBet[k]; this.beyond[k] = mindWorth[k] - mindGain[k]; }
     for (const k of t.sitesIn[here]) top = Math.max(top, mindWorth[k] * Math.min(1, mindTries[k]));
     for (let r = 0; r < t.regions.length; r++) {
-      this.offers.back[r] = s.rules.contest ? mindBack[r] : 0; this.offers.invest[r] = s.rules.contest ? mindInvest[r] : 0;
+      this.offers.back[r] = s.rules.contest ? mindBack[r] : 0; this.offers.invest[r] = s.rules.contest ? mindInvest[r] : s.rules.assets && s.rules.goal !== 'challenges' ? mindAssetWorth(s, 0, r) : 0;
       this.trips[r] = r === here || kernelFare(s, 0, r) > side.cash ? 0 : mindTrip(s, 0, r, kernelMeanFind(s, 0, r) - kernelFare(s, 0, r), trip, Math.max(1, more), s.rules.contest ? MIND_SOLITARY : null);
       if (more > 0) top = Math.max(top, this.trips[r]);
     }

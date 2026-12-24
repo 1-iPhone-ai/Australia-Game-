@@ -28,7 +28,7 @@ export function mindRegionStake(s: KernelState, seat: KernelSeat, region: number
 
 /** The most a side gives for one region now. One that grabs keeps a reserve; one that weighs gives a share of its cash that grows towards the end. */
 export const mindRegionLimit = (s: KernelState, seat: KernelSeat, grabs = false): number =>
-  (grabs ? s.sides[seat].cash - MIND_GOAL.reserve : s.sides[seat].cash * (MIND_GOAL.most + (MIND_GOAL.all - MIND_GOAL.most) * mindProgress(s) ** 2));
+  s.rules.talks ? 0 : (grabs ? s.sides[seat].cash - MIND_GOAL.reserve : s.sides[seat].cash * (MIND_GOAL.most + (MIND_GOAL.all - MIND_GOAL.most) * mindProgress(s) ** 2));
 
 /**
  * What each region offers a side that plays for regions: a region nobody holds counts once, one of the other side twice, because it also

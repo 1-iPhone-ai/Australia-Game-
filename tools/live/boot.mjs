@@ -6,8 +6,8 @@ import { installDom } from './dom.mjs';
 
 const TIMER_SCALE = 0.03; // real clock: the rival's pauses, 33 times shorter. Both clocks take a test's waits in these short milliseconds
 
-/** The game runs on a clock that waits for it (see clock.mjs), so a busy computer changes nothing; `cost` is the game time one step of work takes. `clock: 'real'` (or LIVE_CLOCK=real) uses the computer's own clock. */
-export async function boot({ file, env = 'production', timerScale = TIMER_SCALE, width = 1440, height = 900, storage = {}, quiet = true, clock = process.env.LIVE_CLOCK || 'virtual', cost = Number(process.env.LIVE_COST) || 0 } = {}) {
+/** `atlas: false` (the default here) = the start and play pages of earlier versions, which most of these tests press; true = the game as a new player finds it. The game runs on a clock that waits for it (see clock.mjs), so a busy computer changes nothing; `cost` is the game time one step of work takes. `clock: 'real'` (or LIVE_CLOCK=real) uses the computer's own clock. */
+export async function boot({ file, env = 'production', timerScale = TIMER_SCALE, width = 1440, height = 900, storage = {}, quiet = true, clock = process.env.LIVE_CLOCK || 'virtual', cost = Number(process.env.LIVE_COST) || 0, atlas = false } = {}) {
   const bundle = await liveBundle({ file, env });
   installDom({ width, height, storage });
   const realTimeout = globalThis.setTimeout, own = clock === 'virtual' ? virtualClock({ cost }) : null;
@@ -17,6 +17,7 @@ export async function boot({ file, env = 'production', timerScale = TIMER_SCALE,
     console.error = (...a) => { errors.push(a.map(x => (x instanceof Error ? x.stack : String(x))).join(' ').slice(0, 600)); };
     console.warn = console.log = console.info = console.debug = () => {};
   }
+  globalThis.__olderPages = !atlas; // read once, when the game is loaded (bundle.mjs)
   const m = await import(pathToFileURL(bundle).href);
   const messages = []; let listed = new Set(); // what the last render's list held: ids start again with every match, so an id alone does not name a message
   globalThis.__onLive = live => {
@@ -33,6 +34,7 @@ export async function boot({ file, env = 'production', timerScale = TIMER_SCALE,
   const settle = own ? async (ms = 12) => { for (let k = 0, last; k < 400; k++) { last = globalThis.__renders; if (!await own.run(() => globalThis.__renders !== last, ms / timerScale)) return; } }
     : async (ms = 12) => { let last = globalThis.__renders, calm = 0; while (calm < ms) { await sleep(3); if (globalThis.__renders === last) calm += 3; else { last = globalThis.__renders; calm = 0; } } };
   await settle(30);
+  if (!atlas && L().gameSettings.atlasPlayScreen === true) { m.flushSync(() => L().setGameSettings(now => ({ ...now, atlasPlayScreen: false }))); await settle(30); }
 
   const t = {
     m, L, g: m.__all, errors, messages, log: out, sleep, waitFor, settle, clock: own,

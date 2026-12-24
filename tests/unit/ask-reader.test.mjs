@@ -17,7 +17,7 @@ const plain = (question, rival) => question.replace('{rival}', rival).replace(/\
 test('the examples in the game are the ones their sources give', () => {
   const body = text => text.slice(text.indexOf('// </imports>'));
   assert.ok(body(readFileSync(new URL('../../src/game/ask/ask-cards.ts', import.meta.url), 'utf8')) === body(build(g)), 'out of date: run node tools/ask/build.mjs, then npm run imports');
-  assert.equal(topics.length, 179); assert.equal(new Set(topics.map(([topic]) => topic)).size, 179);
+  assert.equal(topics.length, 183); assert.equal(new Set(topics.map(([topic]) => topic)).size, 183);
 });
 
 test('every standing question is read as its own topic, whoever the rival is', () => {
@@ -54,7 +54,7 @@ test('a question that can mean two things gets a line on the other one, too, and
     const r = g.askUnderstand(text, names, null), said = g.askAnswer(scene, r, best), notes = said.blocks.filter(b => /^If you meant “.+” \S/.test(b.text ?? ''));
     assert.ok((r.maybe ?? []).length > 0, `"${text}" -> ${topicOf(r)} without a doubt`); assert.equal(notes.length > 0, r.kind !== 'unknown', `"${text}": ${said.title}`); assert.ok(notes.length <= 2, text); if (notes.length > 0) unsure++; else guesses++;
     const start = question => question.split('{')[0].trim(); // "What will {rival} do next?" is asked with the rival's name
-    const stands = topic => g.askStandsFor({ s: scene.s, scene, bet: g.atlasStakes(scene.s, null).bet, best, alone: false, foe: scene.rival, offered: [], old: false }, topic, r) !== null; // a topic of the contested rules is not offered in a classic match
+    const stands = topic => g.askStandsFor({ s: scene.s, scene, bet: g.atlasStakes(scene.s, null).bet, best, alone: false, own: false, foe: scene.rival, offered: [], old: false }, topic, r) !== null; // a topic of the contested rules is not offered in a classic match
     for (const topic of r.maybe.filter(stands).slice(0, 3)) assert.ok(said.next.some(next => next.startsWith(start(standing.get(topic)))), `"${text}": ${topic} is not offered, only ${said.next.join(' | ')}`);
   }
   assert.ok(unsure >= 3 && guesses >= 3, `${unsure} doubtful, ${guesses} not understood`);

@@ -9,7 +9,7 @@ import { V99_LIQUIDATION_PRICE_SHARE, V99_SUPPLY_RECOVERY_KEEP } from '../game/s
 import { type KernelEvent, kernelSeasonOn, type KernelTables } from './tables';
 import { kernelChapterOn, type KernelEnding, type KernelGoal, type KernelLoan, type KernelSeat, type KernelSide, type KernelState, PERK_MOGUL } from './state';
 import { kernelAskLater } from './decisions';
-import { kernelBusinessPay, type KernelDice, kernelGoalValue, kernelGrip, kernelHolder, kernelIncome, kernelWorth } from './play';
+import { kernelAssetNight, kernelBusinessPay, type KernelDice, kernelGoalValue, kernelGrip, kernelHolder, kernelIncome, kernelWorth } from './play';
 // </imports>
 // The night: the calendar moves on, the market and the weather change, interest is due, and the match may end. The steps
 // run in the order the live match has always used, because each one reads what the one before it left behind.
@@ -24,8 +24,10 @@ export interface KernelNight {
   event?: KernelEvent;
   /** Per seat, in the order it happened. */
   readonly sides: readonly [KernelNightSide, KernelNightSide];
-  /** What each side's regions and businesses paid, in a contested match. It is part of the income. */
+  /** What each side's regions and businesses paid. It is part of the income. */
   land?: readonly [number, number];
+  /** What the bank took back from each side, because the days of a loan were over. */
+  bank?: readonly [number, number];
   ending: KernelEnding | null;
 }
 export interface KernelNightSide {
@@ -162,7 +164,7 @@ export function kernelOpen(s: KernelState, dice: KernelDice): void {
 }
 
 /** What an optional system pays or takes at night, after the loan interest: cash, and the new worth and debt it stands for. */
-export interface KernelExtra { readonly cash: number; readonly worth: number; readonly debt: number }
+export interface KernelExtra { readonly cash: number; readonly worth: number; readonly debt: number; /** What of the cash the side's businesses paid, and what the bank took back (left out when nothing). */ readonly paid?: number; readonly bank?: number }
 export type KernelExtras = (s: KernelState, night: KernelNight) => readonly [KernelExtra, KernelExtra] | null;
 
 /** Turns the day. `s` is changed in place. */
@@ -178,6 +180,7 @@ export function kernelNight(s: KernelState, dice: KernelDice, extras?: KernelExt
   for (const side of s.sides) {
     side.used = 0; side.granted = 0; side.bought = 0; side.freeTryUsed = false; side.trips = 0; side.backed = undefined; side.answer = undefined; side.retry = null;
     side.tired *= OVERRIDE_FATIGUE_DECAY;
+    if (side.mods.later) side.mods = side.mods.later;
   }
   s.sides[1].abilityLeft = s.sides[1].who.abilityUses;
   if (season !== s.season) night.season = season;
@@ -200,6 +203,10 @@ export function kernelNight(s: KernelState, dice: KernelDice, extras?: KernelExt
   mine.interest = kernelInterest(me);
   theirs.interest = kernelInterest(rival);
   const more = extras?.(s, night);
+  const paid = more ? [more[0].paid ?? 0, more[1].paid ?? 0] as const : !extras && s.rules.assets ? [Math.round(kernelAssetNight(s, 0)), Math.round(kernelAssetNight(s, 1))] as const : null; // the live match pays its businesses together with its other optional systems
+  if (paid && !more) { me.cash += paid[0]; rival.cash += paid[1]; }
+  if (paid && paid[0] + paid[1] > 0) { night.land = paid; mine.income += paid[0]; theirs.income += paid[1]; }
+  if (more && (more[0].bank ?? 0) + (more[1].bank ?? 0) > 0) night.bank = [more[0].bank ?? 0, more[1].bank ?? 0];
   if (more) for (const seat of [0, 1] as const) { s.sides[seat].cash = Math.max(0, s.sides[seat].cash + more[seat].cash); s.sides[seat].otherWorth = more[seat].worth; s.sides[seat].otherDebt = more[seat].debt; }
   if (me.perks & PERK_MOGUL) { me.cash += 100; mine.income += 100; }
   if (rival.perks & PERK_MOGUL) { rival.cash += 100; theirs.income += 100; }

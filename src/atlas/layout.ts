@@ -61,6 +61,25 @@ export function atlasArrowTags(arrows: readonly { readonly from: AtlasRegionId; 
   });
 }
 
+/** Where the words of a layer go: under the letters of their region, or beside or above them when a marker, a site or the edge of the picture is in the way. Gives the middle of the line the text stands on. */
+export function atlasWordSpots(words: readonly { readonly text: string; /** The box around the letters and the line they stand on. */ readonly label: AtlasBox; readonly line: number; /** The letters stand below their region, not in it: nothing goes above them. */ readonly below?: boolean }[], size: number, taken: readonly AtlasBox[], sites: readonly AtlasSitePoint[], grow: number, clear: AtlasBox): readonly (readonly [number, number])[] {
+  const done: AtlasBox[] = [];
+  return words.map(({ text, label, line, below = false }, own) => {
+    const w = text.length * size * 0.58, h = size * 0.86, middle = label.x + label.w / 2, gap = size * 0.4, places: readonly (readonly [number, number])[] = [[middle, line + size + 5], [label.x + label.w + w / 2 + gap, line], [label.x - w / 2 - gap, line], [middle, label.y - 4]];
+    let best = places[0]!, least = Infinity;
+    places.slice(0, below ? 3 : 4).forEach(([x, y], i) => {
+      const box = { x: x - w / 2, y: y - h * 0.9, w, h };
+      let cost = i === 0 ? 0 : 60 + i * 15;
+      for (const other of [...taken, ...done, ...words.filter((_, k) => k !== own).map(one => one.label)]) cost += atlasOverlap(box, other, 2) * 4;
+      for (const site of sites) cost += atlasOverlap(box, atlasAround(site.at, 8 * grow), 2) * 3;
+      cost += Math.max(0, atlasOutside(box, clear) - 4) * 200;
+      if (cost < least - 1e-6) { least = cost; best = [x, y]; }
+    });
+    done.push({ x: best[0] - w / 2, y: best[1] - h * 0.9, w, h });
+    return best;
+  });
+}
+
 /** Odds labels for the open sites of the selected region: to the right if there is room, else wherever they cover least. */
 export function atlasLayoutTags(shown: readonly AtlasSitePoint[], sites: readonly AtlasSitePoint[], visitors: readonly AtlasBox[], labels: readonly AtlasBox[], grow: number, clear: AtlasBox): readonly AtlasTag[] {
   const w = 58 * grow, h = 28 * grow, size = 19 * grow, step = Math.min(1.35, grow), done: AtlasTag[] = [];

@@ -165,6 +165,8 @@ export function kernelMovesFor(s: KernelState, seat: KernelSeat, type: string, d
     case 'region_deposit': case 'regional_deposit': case 'stake': { const at = region() ?? side.region; return at < 0 ? null : [{ t: 'stake', region: at, amount: Math.max(1, Math.floor(count(0, 'amount', 'investmentAmount', 'cost'))) }]; }
     case 'cashout_region': { const at = region(); return at === undefined ? null : [{ t: 'cashout', region: at }]; }
     case 'region_backing': case 'region_business': return [{ t: type === 'region_backing' ? 'back' : 'invest', region: region() ?? side.region }];
+    // A business under the older rule. A contested map has its own.
+    case 'invest': case 'buy_investment': { const at = region(); return at === undefined || !s.rules.assets ? null : [{ t: 'invest', region: at }]; }
     case 'match_decision': return [{ t: 'decide', option: Math.floor(count(-1, 'option')) }];
     // A loan with an amount of its own belongs to the optional bank.
     case 'take_loan': if (data.principal !== undefined || data.amount !== undefined) return null; return [{ t: 'borrow' }];

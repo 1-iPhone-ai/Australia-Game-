@@ -1,22 +1,24 @@
 // <imports> written by `npm run imports`: do not edit this block
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  type AtlasAdviser, type AtlasBlock, type AtlasBriefing, type AtlasChart, type AtlasCommands, type AtlasDock, type AtlasLayer, type AtlasMenuList,
-  type AtlasMove, type AtlasNotice, type AtlasPlan, type AtlasRegionPanel, type AtlasReveal, type AtlasRow, type AtlasSegments, type AtlasSite,
-  type AtlasSummary, type AtlasTab, type AtlasUi,
+  type AtlasAdviser, type AtlasBlock, type AtlasBriefing, type AtlasChart, type AtlasCommands, type AtlasDock, type AtlasLayer, type AtlasLesson,
+  type AtlasMenuList, type AtlasMove, type AtlasNotice, type AtlasPlan, type AtlasRegionPanel, type AtlasReveal, type AtlasRow, type AtlasSegments,
+  type AtlasSite, type AtlasSummary, type AtlasTab, type AtlasUi,
 } from './types';
 import { atlasColour } from './theme';
 import { ATLAS_OUTLINES } from './geo';
 import { ATLAS_POSTCARDS } from './postcards';
 import { atlasPercent } from './layout';
+import { useAtlasTrap } from './frame';
 // </imports>
 // The cards around the map: summary, filters, the panel with three tabs, the action bar, the morning card and the result.
 
 type AtlasButtonStyle = 'main' | 'plain' | 'dark';
 
 /** One button for one action. A blocked action stays visible, switched off, and says why. */
-export function AtlasButton({ move, style, extra, onPlay, children }: { move: AtlasMove; style: AtlasButtonStyle; extra?: string; onPlay: (key: string) => void; children?: React.ReactNode }) {
-  return <button type="button" className={`atlas-${style}${extra ? ` ${extra}` : ''}`} disabled={!!move.blocked} title={move.blocked} aria-label={move.spoken} data-move={move.key} onClick={() => onPlay(move.key)}>{children ?? move.title}</button>;
+/** `first` = a window that opens puts the keyboard here. */
+export function AtlasButton({ move, style, extra, first, onPlay, children }: { move: AtlasMove; style: AtlasButtonStyle; extra?: string; first?: boolean; onPlay: (key: string) => void; children?: React.ReactNode }) {
+  return <button type="button" data-first={first || undefined} className={`atlas-${style}${extra ? ` ${extra}` : ''}`} disabled={!!move.blocked} title={move.blocked} aria-label={move.spoken} data-move={move.key} onClick={() => onPlay(move.key)}>{children ?? move.title}</button>;
 }
 
 export function AtlasSegmented({ choice, onChoose }: { choice: AtlasSegments; onChoose: (key: string, value: string) => void }) {
@@ -32,26 +34,41 @@ export const AtlasSummaryBar = React.memo(function AtlasSummaryBar({ summary }: 
   </section>;
 });
 
-export const AtlasStrip = React.memo(function AtlasStrip({ layer, rivalName, onLayer, onMenu }: { layer: AtlasLayer; rivalName: string; onLayer: (layer: AtlasLayer) => void; onMenu?: () => void }) {
-  const layers: readonly (readonly [AtlasLayer, string])[] = [['hold', 'Who holds it'], ['value', 'Best value'], ...(rivalName ? [['rival', rivalName] as const] : [])];
+export const AtlasStrip = React.memo(function AtlasStrip({ layer, rivalName, holdName = 'Who holds it', legend, onLayer, onMenu }: { layer: AtlasLayer; rivalName: string; holdName?: string; legend?: { readonly title: string; readonly text: string }; onLayer: (layer: AtlasLayer) => void; onMenu?: () => void }) {
+  const layers: readonly (readonly [AtlasLayer, string])[] = [['hold', holdName], ['value', 'Best value'], ...(rivalName ? [['rival', rivalName] as const] : [])];
   return <div className="atlas-strip">
-    <div className="atlas-segments" role="group" aria-label="Map shows">{layers.map(([key, label]) => <button type="button" key={key} aria-pressed={layer === key} onClick={() => onLayer(key)}>{label}</button>)}</div>
-    {onMenu && <button type="button" className="atlas-menu" aria-label="Menu" aria-haspopup="dialog" onClick={onMenu}><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 5.5H19M3 11H19M3 16.5H19" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" /></svg></button>}
+    <div className="atlas-segments" role="group" aria-label="Map shows">{layers.map(([key, label]) => <button type="button" key={key} aria-pressed={layer === key} data-group={layer === key ? 'layer' : undefined} onClick={() => onLayer(key)}>{label}</button>)}</div>
+    {onMenu && <AtlasMenuButton onMenu={onMenu} />}
+    <div className="atlas-legend" role="status">{legend && <p><span><b>{legend.title}.</b> {legend.text}</span><button type="button" data-group="layer" aria-label={`Close this layer: back to ${holdName}`} onClick={() => onLayer('hold')}><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5L17 17M17 5L5 17" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" /></svg></button></p>}</div>
   </div>;
 });
+export function AtlasMenuButton({ onMenu }: { onMenu: () => void }) {
+  return <button type="button" className="atlas-menu" aria-label="Menu" aria-haspopup="dialog" onClick={onMenu}><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 5.5H19M3 11H19M3 16.5H19" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" /></svg></button>;
+}
 
-const ATLAS_TABS: readonly AtlasTab[] = ['region', 'adviser', 'plan'];
-export function AtlasSheet({ ui, region, adviser, plan, nearSite, on }: { ui: AtlasUi; region: AtlasRegionPanel; adviser: AtlasAdviser; plan: AtlasPlan; nearSite: string | null; on: AtlasCommands }) {
-  const base = React.useId(), list = useRef<HTMLDivElement>(null);
+/** The tabs of a panel: arrow keys, Home and End move between them, Tab leads into the open one. */
+export function AtlasTabs({ tabs, open, base, label, onOpen }: { tabs: readonly { readonly key: string; readonly title: string; readonly spoken?: string }[]; open: string; base: string; label: string; onOpen: (key: string) => void }) {
+  const list = useRef<HTMLDivElement>(null);
   const move = (event: React.KeyboardEvent<HTMLDivElement>): void => {
-    const at = ATLAS_TABS.indexOf(ui.tab), to = event.key === 'ArrowRight' ? (at + 1) % 3 : event.key === 'ArrowLeft' ? (at + 2) % 3 : event.key === 'Home' ? 0 : event.key === 'End' ? 2 : -1;
+    const n = tabs.length, at = tabs.findIndex(tab => tab.key === open), to = event.key === 'ArrowRight' ? (at + 1) % n : event.key === 'ArrowLeft' ? (at + n - 1) % n : event.key === 'Home' ? 0 : event.key === 'End' ? n - 1 : -1;
     if (to < 0) return;
-    event.preventDefault(); on.openTab(ATLAS_TABS[to]!); list.current?.querySelectorAll<HTMLButtonElement>('[role=tab]')[to]?.focus();
+    event.preventDefault(); onOpen(tabs[to]!.key); list.current?.querySelectorAll<HTMLButtonElement>('[role=tab]')[to]?.focus();
   };
+  return <div className="atlas-tabs" role="tablist" aria-label={label} ref={list} onKeyDown={move}>
+    {tabs.map(tab => <button type="button" key={tab.key} role="tab" data-group={`tab ${tab.key}`} id={`${base}-${tab.key}`} aria-controls={`${base}-body`} aria-selected={open === tab.key} tabIndex={open === tab.key ? 0 : -1} aria-label={tab.spoken} onClick={() => onOpen(tab.key)}>{tab.title}</button>)}
+  </div>;
+}
+/** The idea of the day. It has no button: doing what it says is the whole lesson. */
+export function AtlasLessonLine({ lesson }: { lesson: AtlasLesson }) {
+  return <section className="atlas-lesson" aria-label="Your first match"><div aria-live="polite">{lesson.title && <b>{lesson.title}</b>}{lesson.text && <p>{lesson.text}</p>}</div>
+    {lesson.goal && <p className="atlas-goal"><span>{lesson.goal.text}</span><span className="atlas-track" aria-hidden="true"><i style={{ width: atlasPercent(lesson.goal.share) }} /></span></p>}</section>;
+}
+
+export function AtlasSheet({ ui, region, adviser, plan, lesson, nearSite, on }: { ui: AtlasUi; region: AtlasRegionPanel; adviser: AtlasAdviser; plan: AtlasPlan; lesson?: AtlasLesson | null; nearSite: string | null; on: AtlasCommands }) {
+  const base = React.useId();
   return <aside className="atlas-sheet" aria-label="Details">
-    <div className="atlas-tabs" role="tablist" aria-label="Details" ref={list} onKeyDown={move}>
-      {ATLAS_TABS.map(tab => <button type="button" key={tab} role="tab" id={`${base}-${tab}`} aria-controls={`${base}-body`} aria-selected={ui.tab === tab} tabIndex={ui.tab === tab ? 0 : -1} aria-label={tab === 'region' ? region.name : undefined} onClick={() => on.openTab(tab)}>{tab === 'region' ? region.id : tab === 'adviser' ? 'Adviser' : 'Plan'}</button>)}
-    </div>
+    <AtlasTabs tabs={[{ key: 'region', title: region.id, spoken: region.name }, { key: 'adviser', title: 'Adviser' }, { key: 'plan', title: 'Plan' }]} open={ui.tab} base={base} label="Details" onOpen={tab => on.openTab(tab as AtlasTab)} />
+    {lesson && <AtlasLessonLine lesson={lesson} />}
     <div className="atlas-body" role="tabpanel" id={`${base}-body`} aria-labelledby={`${base}-${ui.tab}`} key={ui.tab === 'region' ? `region-${region.id}` : ui.tab}>
       {ui.tab === 'region' ? <AtlasRegionSheet region={region} nearSite={nearSite} on={on} /> : ui.tab === 'adviser' ? <AtlasAdviserSheet adviser={adviser} question={ui.question} on={on} /> : <AtlasPlanSheet plan={plan} on={on} />}
     </div>
@@ -62,13 +79,14 @@ function AtlasRegionSheet({ region, nearSite, on }: { region: AtlasRegionPanel; 
   const here = region.standing;
   return <>
     <AtlasPostcard region={region} />
-    <div className="atlas-sign"><h3>{region.name}</h3><p>{region.sign}</p></div>
+    <div className="atlas-sign" data-group="region"><h3>{region.name}</h3><p>{region.sign}</p></div>
     <div className="atlas-pad">
       {here && <div><b>{here.title}</b><div className={here.you + here.foe > 0 ? 'atlas-tug' : 'atlas-tug atlas-even'} aria-hidden="true"><i style={{ flex: Math.max(0.02, here.you) }} /><i style={{ flex: Math.max(0.02, here.foe) }} /></div><small className="atlas-soft">{here.note}</small></div>}
+      {region.note && <p>{region.note}</p>}
       <div className="atlas-row"><h4>{region.sitesTitle}</h4>{region.stake && <AtlasSegmented choice={region.stake} onChoose={on.choose} />}</div>
       <ul>{region.sites.map(site => <AtlasSiteRow key={site.key} site={site} near={site.key === nearSite} onPlay={on.play} />)}</ul>
       {region.moves.length > 0 && <div className="atlas-moves">{region.moves.map((move, i) => <AtlasButton key={move.key} move={move} style={i === 0 && move.key.startsWith('travel') ? 'main' : 'plain'} onPlay={on.play}>{move.title}{move.detail ? `, ${move.detail}` : ''}</AtlasButton>)}</div>}
-      {region.more.length > 0 && <details className="atlas-more"><summary>More you can do here</summary>{region.more.map(group => <section key={group.key}><h4>{group.title}</h4>{group.note && <p className="atlas-soft"><small>{group.note}</small></p>}{group.rows.length > 0 && <AtlasFacts rows={group.rows} onPlay={on.play} />}{group.rest && <details className="atlas-more"><summary>{group.rest.title}</summary><AtlasFacts rows={group.rest.rows} onPlay={on.play} /></details>}</section>)}</details>}
+      {region.more.length > 0 && <details className="atlas-more"><summary>{region.moreTitle ?? 'More you can do here'}</summary>{region.more.map(group => <section key={group.key} data-group={group.key}><h4>{group.title}</h4>{group.note && <p className="atlas-soft"><small>{group.note}</small></p>}{group.rows.length > 0 && <AtlasFacts rows={group.rows} onPlay={on.play} />}{group.rest && <details className="atlas-more"><summary>{group.rest.title}</summary><AtlasFacts rows={group.rest.rows} onPlay={on.play} /></details>}</section>)}</details>}
     </div>
   </>;
 }
@@ -78,8 +96,8 @@ const AtlasPostcard = React.memo(function AtlasPostcard({ region }: { region: At
 }, (a, b) => a.region.id === b.region.id);
 
 function AtlasSiteRow({ site, near, onPlay }: { site: AtlasSite; near: boolean; onPlay: (key: string) => void }) {
-  if (site.state !== 'open') return <li className="atlas-site" data-state={site.state} data-near={near}><span className="atlas-site-name">{site.name}</span><span className="atlas-site-by">{site.closed}</span></li>;
-  return <li className="atlas-site" data-state="open" data-near={near}>
+  if (site.state !== 'open') return <li className="atlas-site" data-state={site.state} data-near={near} data-group={`site ${site.key}`}><span className="atlas-site-name">{site.name}</span><span className="atlas-site-by">{site.closed}</span></li>;
+  return <li className="atlas-site" data-state="open" data-near={near} data-group={`site ${site.key}`}>
     <span className="atlas-site-name">{site.name}</span>
     {site.chance !== null && <span className="atlas-track atlas-site-odds" aria-hidden="true"><i style={{ width: atlasPercent(site.chance) }} /></span>}
     <span className="atlas-site-text">{site.chance !== null && <b>{atlasPercent(site.chance)}</b>}{site.win && ` win ${site.win}`}{site.lose && `, lose ${site.lose}`}{site.note && <><br />{site.note}</>}</span>
@@ -118,7 +136,7 @@ function AtlasAdviserSheet({ adviser, question, on }: { adviser: AtlasAdviser; q
     {adviser.quote && <p className="atlas-quote">{adviser.quote}</p>}
     <div className="atlas-questions" role="group" aria-label="Ask the adviser">{adviser.questions.map(q => <button type="button" key={q.key} aria-pressed={question === q.key} onClick={() => { fresh.current = 'pressed'; on.ask(question === q.key ? null : q.key); }}>{q.label}</button>)}</div>
     {ask && on.askOwn && <AtlasAskField hint={ask} onAsk={own} onSoon={on.askSoon} />}
-    <div className="atlas-answer" aria-live="polite" ref={place} tabIndex={-1}>{answer && <>
+    <div className="atlas-answer" data-group="answer" aria-live="polite" ref={place} tabIndex={-1}>{answer && <>
       {answer.asked && <p className="atlas-asked">{answer.asked}</p>}
       <h4>{answer.title}</h4><AtlasBlocks blocks={answer.blocks} on={on} />
       {answer.next && answer.next.length > 0 && <div className="atlas-questions" role="group" aria-label="Ask next">{answer.next.map(text => <button type="button" key={text} onClick={() => own(text)}>{text}</button>)}</div>}
@@ -128,7 +146,7 @@ function AtlasAdviserSheet({ adviser, question, on }: { adviser: AtlasAdviser; q
 
 function AtlasPlanSheet({ plan, on }: { plan: AtlasPlan; on: AtlasCommands }) {
   return <div className="atlas-pad">
-    <h3>{plan.title}</h3>
+    {plan.goals ? <><h3>{plan.goals.title}</h3><AtlasBlocks blocks={plan.goals.blocks} on={on} /><h4>{plan.title}</h4></> : <h3>{plan.title}</h3>}
     <ol className="atlas-steps">{plan.steps.length ? plan.steps.map(step => <li key={step.key}><span>{step.when}</span><b>{step.title}</b><small>{step.detail}</small></li>) : <li style={{ display: 'block' }}><b>{plan.empty}</b></li>}</ol>
     {plan.about && <p>{plan.about}</p>}
     {plan.chart && <><h4>{plan.chartTitle}</h4><AtlasLeadChart chart={plan.chart} /></>}
@@ -137,12 +155,13 @@ function AtlasPlanSheet({ plan, on }: { plan: AtlasPlan; on: AtlasCommands }) {
   </div>;
 }
 
-function AtlasBlocks({ blocks, on }: { blocks: readonly AtlasBlock[]; on: AtlasCommands }) {
+export type AtlasBlockCommands = Pick<AtlasCommands, 'play' | 'choose'>;
+export function AtlasBlocks({ blocks, on }: { blocks: readonly AtlasBlock[]; on: AtlasBlockCommands }) {
   return <>{blocks.map((block, i) => <AtlasBlockView key={i} block={block} on={on} />)}</>;
 }
 
 /** The parts of an answer. Bars of one group share one scale and one zero line. */
-function AtlasBlockView({ block, on }: { block: AtlasBlock; on: AtlasCommands }) {
+function AtlasBlockView({ block, on }: { block: AtlasBlock; on: AtlasBlockCommands }) {
   switch (block.kind) {
     case 'title': return <h4>{block.text}</h4>;
     case 'text': return <p>{block.text}</p>;
@@ -156,6 +175,8 @@ function AtlasBlockView({ block, on }: { block: AtlasBlock; on: AtlasCommands })
       return <ul className="atlas-plans">{block.rows.map(r => <li key={r.label}><b>{r.label}</b><em>{r.text}</em><span className="atlas-range" aria-hidden="true"><i style={{ left: at(r.low), width: `calc(${at(r.high)} - ${at(r.low)})` }} /><u style={{ left: at(r.mid) }} /><s style={{ left: at(0) }} /></span><small>{r.note}</small>{r.move && <AtlasButton move={r.move} style="plain" onPlay={on.play} />}</li>)}</ul>;
     }
     case 'log': return <ol className="atlas-log">{block.rows.map((row, i) => <li key={i}>{row}</li>)}</ol>;
+    case 'events': return <ol className="atlas-events">{block.rows.map(row => <li key={row.id} data-tone={row.tone ?? undefined}>{row.key ? <button type="button" title={row.spoken} onClick={() => on.play(row.key!)}>{row.text}</button> : row.text}</li>)}</ol>;
+    case 'keys': return <dl className="atlas-keys">{block.rows.map(([key, text]) => <div key={key}><dt><kbd>{key}</kbd></dt><dd>{text}</dd></div>)}</dl>;
     case 'facts': return <AtlasFacts rows={block.rows} onPlay={on.play} />;
     case 'choices': return <div className="atlas-choices">{block.rows.map(c => <AtlasChoice key={c.key} choice={c} onChoose={on.choose} />)}</div>;
     case 'moves': return <div className="atlas-moves">{block.rows.map(m => <AtlasButton key={m.key} move={m} style={m.style ?? 'main'} onPlay={on.play} />)}</div>;
@@ -219,23 +240,12 @@ export function AtlasResult({ reveal, onClose }: { reveal: AtlasReveal; onClose:
 
 /** What a move did, or what the rival says, in a line that leaves by itself; a press takes it away at once. It is no control: nothing depends on it. */
 export function AtlasNoticeLine({ notice, onClose }: { notice: AtlasNotice; onClose: () => void }) {
-  return <div className="atlas-notice" data-tone={notice.tone} onClick={onClose}>{notice.text}</div>;
+  return notice.quiet ? <div className="atlas-hidden">{notice.text}</div> : <div className="atlas-notice" data-tone={notice.tone} onClick={onClose}>{notice.text}</div>;
 }
 
 /** The list behind the menu button. It takes the focus and gives it back; Escape closes it. */
 export function AtlasMenuCard({ menu, onPlay, onClose }: { menu: AtlasMenuList; onPlay: (key: string) => void; onClose: () => void }) {
-  const card = useRef<HTMLDivElement>(null), title = React.useId();
-  useEffect(() => {
-    const before = document.activeElement;
-    card.current?.querySelector<HTMLButtonElement>('button')?.focus();
-    return () => { if (before instanceof HTMLElement && before.isConnected) before.focus(); };
-  }, []);
-  const keys = (event: React.KeyboardEvent<HTMLDivElement>): void => {
-    if (event.key === 'Escape') { event.stopPropagation(); onClose(); return; }
-    if (event.key !== 'Tab') return;
-    const all = [...(card.current?.querySelectorAll<HTMLButtonElement>('button:enabled') ?? [])], first = all[0], last = all[all.length - 1];
-    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
-  };
+  const card = useRef<HTMLDivElement>(null), title = React.useId(), keys = useAtlasTrap(card, onClose);
   return <div className="atlas-reveal atlas-menu-shade" onClick={onClose}><div className="atlas-menu-card" role="dialog" aria-modal="true" aria-labelledby={title} ref={card} onKeyDown={keys} onClick={event => event.stopPropagation()}>
     <h3 id={title}>{menu.title}</h3>
     <ul>{menu.rows.map(row => <li key={row.key}><button type="button" disabled={!!row.blocked} title={row.blocked} data-move={row.key} onClick={() => onPlay(row.key)}><b>{row.title}</b>{row.detail && <small>{row.detail}</small>}</button></li>)}</ul>

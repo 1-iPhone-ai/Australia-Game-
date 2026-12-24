@@ -12,15 +12,16 @@ import { MIND_STEADY, mindStake } from '../../mind/forage';
 import { mindRivalGives } from '../../mind/rival';
 import { atlasCash, atlasList, atlasMany, atlasOffer, type AtlasOffer, atlasPlus, atlasSales, atlasStakes } from '../play/atlas-quotes';
 import {
-  atlasAbout, atlasActions, atlasBagWorth, atlasChance, atlasChange, atlasGoalWords, atlasGoods, atlasOpen, atlasPoints, atlasReason, atlasRecipes,
-  atlasRegionName, atlasSum, atlasTake, atlasTenths, atlasTitle, atlasWorth,
+  atlasAbout, atlasActions, atlasBagWorth, atlasChance, atlasGoalWords, atlasGoods, atlasOpen, atlasPoints, atlasReason, atlasRecipes, atlasRegionName,
+  atlasSum, atlasTake, atlasTenths, atlasTitle, atlasWorth,
 } from '../play/atlas-view';
 import { atlasByInfluence } from '../play/atlas-contest';
+import { atlasWantsLand } from '../play/atlas-aim';
 import { type AskRequest } from './ask-request';
 import {
-  askAttempted, askButton, askDo, askExtraPay, askFacts, askFails, askFare, askHead, askInstead, askLate, askMapped, askNextSeason, askOffer, askOffers,
-  type AskOutcome, askPlayed, askPriceIn, askRow, type AskSaid, askSaleIn, askShort, askSite, askStanding, type AskTable, askText, askTrend, askTries,
-  askTrip, askUpper, askVerdict, askWhere,
+  askAttempted, askButton, askChange, askCounts, askDo, askExtraPay, askFacts, askFails, askFare, askHead, askInstead, askLandCounts, askLate, askMapped,
+  askNextSeason, askOffer, askOffers, type AskOutcome, askPlayed, askPriceIn, askRow, type AskSaid, askSaleIn, askShort, askSite, askStanding,
+  type AskTable, askText, askTrend, askTries, askTrip, askUpper, askVerdict, askWhere,
 } from './ask-parts';
 import { askSaleButton, askSayMove } from './ask-moves';
 import { askSayFacts, askTalentsOf } from './ask-rules';
@@ -38,7 +39,7 @@ import { askSayChanged, askSayFares, askSaySold, askSayWait, askSayWay } from '.
 export function askSayRegion(c: AskTable, r: AskRequest): AskSaid {
   const { s, scene, alone, foe, best } = c, t = s.rules.tables, here = s.sides[0].region, region = askWhere(c, r), name = atlasRegionName(s, region), counts = s.rules.goal === 'regions', held = t.regions.map((_, i) => i).filter(i => kernelHolder(s, i) === 0);
   const holderOf = (i: number): string => { const h = kernelHolder(s, i); return h === 0 ? 'you hold it' : h === 1 ? `${foe} holds it` : 'nobody holds it'; };
-  const idle = `region you hold pays nothing by itself, and ${s.rules.cashOut ? 'only half of the stake comes back' : 'the stake does not come back'}.`, pointless = counts || s.rules.contest ? '' : ` This match counts ${atlasGoalWords(s)}: a ${idle}`;
+  const idle = `region you hold pays nothing by itself, and ${s.rules.cashOut ? 'only half of the stake comes back' : 'the stake does not come back'}.`, pointless = askLandCounts(c, r.region ?? -1);
   const way = r.about === 'fare' || r.about === 'cheap' || r.about === 'go' ? askSayWay(c, r) : askContestRegion(c, r);
   if (way) return way;
   if (r.about === 'cheap') return askSayCheap(c);
@@ -51,7 +52,7 @@ export function askSayRegion(c: AskTable, r: AskRequest): AskSaid {
     return { title: `${held.length === 0 ? 'You hold no region' : `You hold ${atlasList(held.map(i => atlasRegionName(s, i)))}`}${alone ? '' : `, ${foe} ${theirs === 0 ? 'none' : theirs}`}.`, blocks: [...(rows.length > 0 ? [askFacts(rows)] : []), askText(`The larger stake holds a region, ${atlasCash(REGION_MIN_CONTROL_STAKE)} at least.${pointless}`)], next: ['Which region should I take next?', ...(held.length > 0 ? ['Is my region safe?'] : ['What is a region good for?']), 'What should I do now?'] };
   }
   if (r.about === 'worth') return {
-    title: / (both|same|share|shared|together|two of us) /.test(` ${r.words} `) ? 'Only one side can hold a region.' : counts ? 'Regions decide this match: whoever holds more of them wins.' : s.rules.contest ? 'A region pays its holder every night.' : `Nothing in this match: it counts ${atlasGoalWords(s)}.`,
+    title: / (both|same|share|shared|together|two of us) /.test(` ${r.words} `) ? 'Only one side can hold a region.' : counts ? 'Regions decide this match: whoever holds more of them wins.' : s.rules.contest ? 'A region pays its holder every night.' : scene.aim ? `Nothing: ${askCounts(c)}.` : `Nothing in this match: it counts ${atlasGoalWords(s)}.`,
     blocks: [askText(`The larger stake holds a region, ${atlasCash(REGION_MIN_CONTROL_STAKE)} at least. With equal stakes nobody does.${s.rules.contest ? '' : ' Winning its sites changes nothing about that.'}${alone ? '' : ` ${foe} can take it back by staking more there.`}`), askText(counts ? 'Take the cheapest ones first, and win sites on the way to pay for them.' : s.rules.contest ? 'It also gives you better odds at its sites.' : `So the money is better used on sites: a stake on a region pays nothing by itself, and ${s.rules.cashOut ? 'only half of it comes back' : 'it does not come back'}.`)],
     next: counts ? ['Which region should I take next?', 'Is my region safe?', 'What should I do now?'] : ['What should I spend my money on?', 'Which site is best?', 'What should I do now?']
   };
@@ -61,12 +62,12 @@ export function askSayRegion(c: AskTable, r: AskRequest): AskSaid {
     const top = rows[0], target = counts && best?.t === 'stake' ? best.region : counts && best?.t === 'travel' && kernelHolder(s, best.to) !== 0 ? best.to : top?.i;
     if (target === undefined) return { title: 'You hold every region already.', blocks: [askText(askStanding(c))], next: ['Is my region safe?', 'What should I do now?'] };
     const facts = rows.map(({ i, cost }) => askRow(atlasRegionName(s, i), `${atlasCash(cost)}${i === here ? ', you are here' : ' with the trip'}; ${holderOf(i)}`, askShort(c, i === here ? { t: 'stake', region: i, amount: atlasTake(s, i) } : { t: 'travel', to: i }, i === here ? 'Hold it' : 'Travel')));
-    return { title: counts ? `${atlasRegionName(s, target)} next.` : `None is needed: this match counts ${atlasGoalWords(s)}.`, blocks: [askText(counts ? 'The side that holds more regions at the end wins this match. The cheapest ones to take now:' : `${s.rules.contest ? '' : `A ${idle} `}The cheapest ones, if you want one on the map:`), askFacts(facts)], offers: askOffers(facts), next: ['Where should I go?', 'What should I do now?', 'Which regions do I own?'] };
+    return { title: counts ? `${atlasRegionName(s, target)} next.` : `None is needed: ${askCounts(c)}.`, blocks: [askText(counts ? 'The side that holds more regions at the end wins this match. The cheapest ones to take now:' : `${s.rules.contest ? '' : `A ${idle} `}The cheapest ones, if you want one on the map:`), askFacts(facts)], offers: askOffers(facts), next: ['Where should I go?', 'What should I do now?', 'Which regions do I own?'] };
   }
   if (r.about === 'safe') {
     const list = (r.region !== null ? [region] : held).filter(i => kernelHolder(s, i) === 0), { cash } = s.sides[1], at = s.sides[1].region;
     if (list.length === 0) return { title: r.region !== null ? `You do not hold ${name}: ${holderOf(region)}.` : 'You hold no region, so there is none to lose.', blocks: [askText(`${r.region !== null ? `${atlasCash(atlasTake(s, region))} would take it. ` : ''}${pointless.trim()}`)], next: [`How do I take ${name}?`, 'What should I do now?', 'Am I winning?'] };
-    const rows = list.map(i => ({ i, need: kernelStakeToTake(s, 1, i), row: askRow(atlasRegionName(s, i), alone ? `you staked ${atlasCash(s.stakes[i])}` : `${foe} needs ${atlasCash(kernelStakeToTake(s, 1, i))} there and has ${atlasCash(Math.floor(cash))}`) })), sought = !alone && (counts || s.rules.contest !== null), there = rows.find(row => row.i === at);
+    const rows = list.map(i => ({ i, need: kernelStakeToTake(s, 1, i), row: askRow(atlasRegionName(s, i), alone ? `you staked ${atlasCash(s.stakes[i])}` : `${foe} needs ${atlasCash(kernelStakeToTake(s, 1, i))} there and has ${atlasCash(Math.floor(cash))}`) })), sought = !alone && (counts || s.rules.contest !== null || atlasWantsLand(scene.aim)), there = rows.find(row => row.i === at);
     // The other side takes a region only where it stands, and does not give all it has for it.
     const next = sought && there && there.need <= mindRivalGives(s, scene.level ?? 'medium') ? there : undefined;
     return { title: alone ? 'Nobody plays against you.' : !sought ? `${foe} does not go after regions in this match.` : next ? `${foe} is there and can take ${atlasRegionName(s, next.i)} on its next turn.` : there ? `For now: ${foe} is there, but it has to earn more first.` : `For now: ${foe} is in ${atlasRegionName(s, at)} and has to travel first.`, blocks: [askFacts(rows.map(row => row.row)), askText(`A larger stake of your own makes it dearer to take. You have to be there to raise it.${pointless}`)], next: [`What will ${foe} do next?`, `What if I put $100 into ${atlasRegionName(s, list[0])}?`, 'What should I do now?'] };
@@ -77,7 +78,7 @@ export function askSayRegion(c: AskTable, r: AskRequest): AskSaid {
     const need = atlasTake(s, region), trial = askPlayed(c, '', [...trip, { t: 'stake', region, amount: need }], true), offer = askButton(c, trip[0] ?? { t: 'stake', region, amount: need });
     return {
       title: `${trip.length > 0 ? `Travel to ${name} and stake` : 'Stake'} ${atlasCash(need)}${trip.length > 0 ? '' : ' here'}.`,
-      blocks: [askFacts([trip.length > 0 ? askRow('The trip', `${atlasCash(kernelFare(s, 0, region))}, ${atlasActions(s, trip[0])}`) : null, askRow('The stake', `${atlasCash(need)}, 1 action; ${holderOf(region)}`), askRow('Your cash', atlasCash(Math.floor(s.sides[0].cash)))]), askText(`${s.rules.contest || !/ (win|won|winning|sites|challenges) /.test(` ${r.words} `) ? '' : 'Winning its sites does not change who holds it: only the stakes count. '}${trial.said ? atlasChange(scene, scene.ahead, trial.said) : `Not today: ${trial.why}`}${pointless}`), askDo([offer])],
+      blocks: [askFacts([trip.length > 0 ? askRow('The trip', `${atlasCash(kernelFare(s, 0, region))}, ${atlasActions(s, trip[0])}`) : null, askRow('The stake', `${atlasCash(need)}, 1 action; ${holderOf(region)}`), askRow('Your cash', atlasCash(Math.floor(s.sides[0].cash)))]), askText(`${s.rules.contest || !/ (win|won|winning|sites|challenges) /.test(` ${r.words} `) ? '' : 'Winning its sites does not change who holds it: only the stakes count. '}${trial.said ? (atlasWantsLand(scene.aim, region) ? '' : askChange(c, trial)) : `Not today: ${trial.why}`}${pointless}`.trim()), askDo([offer])],
       offers: [offer], next: ['Which region should I take next?', `Should I go to ${name}?`, 'What should I do now?']
     };
   }
@@ -89,7 +90,7 @@ export function askSayRegion(c: AskTable, r: AskRequest): AskSaid {
   if (trip.length === 0) return { title: `You are in ${name} already.`, blocks: [facts, askText(best?.t === 'travel' ? `I would go on to ${atlasRegionName(s, best.to)}. ${atlasReason(scene, best)}` : `${askLate(s)}${atlasTitle(s, best)} ${atlasReason(scene, best)}`)], ...(best && scene.wait === '' ? { offers: [askButton(c, best)] } : {}), next: ['Where should I go?', 'What are my odds here?', 'What should I do now?'] };
   const wants = best?.t === 'travel' && best.to === region, trial = askPlayed(c, '', trip), offer = askButton(c, trip[0]);
   return {
-    title: wants ? `${name} is where I would go now.` : trial.said === null ? `Not today: the trip costs ${atlasCash(fare)}.` : sites.length === 0 && !counts ? `Nothing is open for you in ${name}.` : askVerdict(c, trial.said),
+    title: wants ? `${name} is where I would go now.` : trial.said === null ? `Not today: the trip costs ${atlasCash(fare)}.` : sites.length === 0 && !counts ? `Nothing is open for you in ${name}.` : askVerdict(c, trial),
     blocks: [facts, askText(wants ? atlasReason(scene, best) : trial.said === null ? trial.why : scene.wait === '' && best ? `I would rather do this first: ${askButton(c, best).title}. ${atlasReason(scene, best)}` : askStanding(c)), askDo([offer])],
     offers: [offer, ...(best && !wants && scene.wait === '' ? [askButton(c, best)] : [])], next: ['Where should I go?', `What is there in ${name}?`, 'What should I do now?']
   };
@@ -121,7 +122,7 @@ function askSayPlace(c: AskTable, region: number, holder: string): AskSaid {
 function askSayStop(c: AskTable, region: number): AskSaid {
   const { s, scene, alone, foe } = c, t = s.rules.tables, name = atlasRegionName(s, region), here = s.sides[0].region, mine = s.stakes[region], theirs = s.stakes[t.regions.length + region], cash = Math.floor(s.sides[1].cash), counts = s.rules.goal === 'regions';
   if (alone) return { title: 'You need not: nobody plays against you.', blocks: [askText(askStanding(c))], next: ['What should I do now?', 'How do I win?'] };
-  if (!counts && !s.rules.contest) return { title: `You need not: a region brings ${foe} nothing here.`, blocks: [askText(`This match counts ${atlasGoalWords(s)}, and ${foe} does not go after regions in it. Money you stake on ${name} would only be missing at the sites.`)], next: ['What should I do now?', `What will ${foe} do next?`, 'Am I winning?'] };
+  if (!counts && !s.rules.contest && !atlasWantsLand(scene.aim)) return { title: `You need not: a region brings ${foe} nothing here.`, blocks: [askText(`${scene.aim ? `${askUpper(askCounts(c))}.` : `This match counts ${atlasGoalWords(s)}, and ${foe} does not go after regions in it.`} Money you stake on ${name} would only be missing at the sites.`)], next: ['What should I do now?', `What will ${foe} do next?`, 'Am I winning?'] };
   const gives = mindRivalGives(s, scene.level ?? 'medium'), need = Math.max(atlasTake(s, region) > 10 ? atlasTake(s, region) : 0, Math.ceil(Math.max(0, gives + theirs - mine) / 10) * 10), there = region === here, button = need > 0 && need <= Math.floor(s.sides[0].cash) - (there ? 0 : kernelFare(s, 0, region)) ? askButton(c, there ? { t: 'stake', region, amount: need } : { t: 'travel', to: region }) : null;
   const own = Math.floor(s.sides[0].cash) - (there ? 0 : kernelFare(s, 0, region)), short = need > own;
   return {
@@ -204,13 +205,13 @@ function askSayPays(c: AskTable, r: AskRequest): AskSaid {
 
 /** How much to stake: for the cash there is, or one amount against another. */
 function askSayStake(c: AskTable, r: AskRequest): AskSaid {
-  const { s, scene, alone } = c, t = s.rules.tables, side = s.sides[0], stakes = atlasStakes(s, scene.stake), site = askSite(c, r), next = ['Which plan is best?', 'What happens if I lose?', 'What should I do now?'], has = / (have|got|with|own|left) /.test(` ${r.words} `);
+  const { s, scene } = c, t = s.rules.tables, side = s.sides[0], stakes = atlasStakes(s, scene.stake), site = askSite(c, r), next = ['Which plan is best?', 'What happens if I lose?', 'What should I do now?'], has = / (have|got|with|own|left) /.test(` ${r.words} `);
   const limit = Math.max(...t.sites.map((_, k) => kernelStakeLimit(s, 0, k))), two = r.amounts.filter(x => x >= MINIMUM_WAGER).slice(0, 2);
   if (site !== null && !side.closed[site] && atlasOffer(s, site, c.bet).chance < 1 && (two.length === 2 || (two.length === 1 && !has && two[0] !== stakes.bet))) { // one amount against another, or against the usual one
     const pair = (two.length === 2 ? two : [two[0], stakes.bet]).map(x => ({ asked: x, offer: atlasOffer(s, site, Math.min(x, Math.floor(side.cash))), trial: askAttempted(c, site, x) })), [a, b] = pair, name = t.sites[site].name;
     if (a.trial.said && b.trial.said && a.offer.move.stake !== b.offer.move.stake) {
-      const rank = (x: AskOutcome): number => (alone ? x.end[0] / Math.max(1, scene.ahead.end[0]) : x.chance!), gap = rank(a.trial.said) - rank(b.trial.said), top = gap >= 0 ? a : b, close = Math.abs(gap) < 0.01;
-      const rows = pair.map(({ asked, offer, trial }) => askRow(atlasCash(offer.move.stake), `${atlasPercent(offer.chance)} to win ${atlasCash(offer.prize)}; worth ${atlasPlus(offer.worth)}; ${alone ? `likely finish ${atlasAbout(s, trial.said!.end[0])}` : `win chance ${atlasChance(trial.won!.chance!)} or ${atlasChance(trial.lost!.chance!)}`}${asked > offer.move.stake ? ` (${atlasCash(asked)} is not possible)` : ''}`));
+      const rank = (x: AskOutcome): number => (c.own ? x.end[0] / Math.max(1, scene.ahead.end[0]) : x.chance!), gap = rank(a.trial.said) - rank(b.trial.said), top = gap >= 0 ? a : b, close = Math.abs(gap) < 0.01;
+      const rows = pair.map(({ asked, offer, trial }) => askRow(atlasCash(offer.move.stake), `${atlasPercent(offer.chance)} to win ${atlasCash(offer.prize)}; worth ${atlasPlus(offer.worth)}; ${c.own ? `likely finish ${atlasAbout(s, trial.said!.end[0])}` : `win chance ${atlasChance(trial.won!.chance!)} or ${atlasChance(trial.lost!.chance!)}`}${asked > offer.move.stake ? ` (${atlasCash(asked)} is not possible)` : ''}`));
       return { title: close ? `It hardly matters for the match: ${atlasCash(a.offer.move.stake)} or ${atlasCash(b.offer.move.stake)} on ${name}.` : `${atlasCash(top.offer.move.stake)} on ${name}.`, blocks: [askFacts(rows), askText(`More money wins more and loses more. I would not put more than about half of your cash on one attempt. The limit for one site is ${atlasCash(limit)}.`)], next };
     }
   }
@@ -275,7 +276,7 @@ function askSayMost(c: AskTable): AskSaid {
 function askSayPoints(c: AskTable, r: AskRequest): AskSaid {
   const { s, bet, old } = c, t = s.rules.tables, here = s.sides[0].region, by = [1, 2, 3].map(hard => ({ hard, all: t.sites.filter(site => site.difficulty === hard) })).filter(x => x.all.length > 0), from = Math.min(...t.sites.map(site => site.points)), to = Math.max(...t.sites.map(site => site.points)), words = ['easy', 'medium', 'hard'];
   if (s.rules.goal !== 'challenges') return {
-    title: `None: this match counts ${atlasGoalWords(s)}.`, blocks: [askText('A won site brings money, experience and a longer row of wins. There is another kind of match that counts points: 1 for an easy site, 3 for a hard one.'), askText(`What a match counts is chosen before it begins, in the settings under "How to win"${old ? '' : '; it stays fixed while a match runs'}.`)],
+    title: `None: ${askCounts(c)}.`, blocks: [askText('A won site brings money, experience and a longer row of wins. There is another kind of match that counts points: 1 for an easy site, 3 for a hard one.'), askText(`What a match counts is chosen before it begins, ${old ? 'in the settings under "How to win".' : 'in the setup under "What counts"; it stays fixed while a match runs.'}`)],
     next: ['What do I win at a site?', 'What counts in this match?', 'What should I do now?']
   };
   const named = r.site, offers = (named !== null && !s.sides[0].closed[named] ? [named] : atlasOpen(s, here)).map(site => atlasOffer(s, site, bet)).sort((a, b) => b.chance * atlasPoints(s, b.site) - a.chance * atlasPoints(s, a.site)), rows = offers.slice(0, 4).map(offer => askRow(t.sites[offer.site].name, `${atlasMany(atlasPoints(s, offer.site), 'point')}, ${atlasPercent(offer.chance)}: ${atlasTenths(offer.chance * atlasPoints(s, offer.site))} on average`, t.sites[offer.site].region === here && !s.over ? askShort(c, offer.move, 'Try it') : undefined));

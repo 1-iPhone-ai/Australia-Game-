@@ -28,10 +28,18 @@ const pages = {
     await toMenu(t); await t.press(/AI Opponent Mode/);
     const card = id => document.querySelector(`[data-testid="rules-${id}"]`), chosen = () => ['classic', 'contested'].filter(id => card(id)?.getAttribute('aria-pressed') === 'true');
     const before = chosen(); await click(t, card('contested')); const after = chosen(), text = tidy(card('contested').textContent);
-    await t.press(/^\S*\s*Medium/, { scope: document.querySelector('[data-testid="rules-chooser"]').parentElement }); await t.waitFor(() => t.L().gameState.gameMode === 'game'); await t.settle(20);
+    await t.press(/^\S*\s*Medium/, { scope: document.querySelector('[data-testid="rules-chooser"]').parentElement }); await agree(t); assert.ok(await t.waitFor(() => t.L().gameState.gameMode === 'game')); await t.settle(20);
     const g = t.L().gameState, first = { before, after, text, stamp: g.rulesVersion, contest: g.matchTerms?.contest?.name, days: g.matchBoard?.skies?.length, star: typeof g.matchBoard?.star, atlas: atlas.root() !== null, standing: tidy(document.querySelector('.atlas-tug')?.parentElement?.textContent) };
     await toMenu(t); await t.press(/AI Opponent Mode/); await click(t, card('classic')); await t.press(/^\S*\s*Medium/, { scope: document.querySelector('[data-testid="rules-chooser"]').parentElement }); await agree(t); assert.ok(await t.waitFor(() => t.L().gameState.gameMode === 'game')); await t.settle(20);
     const h = t.L().gameState; return { first, second: { stamp: h.rulesVersion, contest: h.matchTerms?.contest ?? null } };
+  },
+  /** The same on the start page with the map, as a new player finds it: the first match, back to the start page, one press on the rules, Start. */
+  async start(t) {
+    await toMenu(t); const page = () => document.querySelector('[data-testid="atlas-setup"]'), rule = text => [...page().querySelectorAll('[data-setting="contested"] label')].find(label => tidy(label.textContent).startsWith(text)), chosen = () => tidy(page().querySelector('[data-setting="contested"] input:checked')?.closest('label')?.textContent);
+    assert.ok(page(), 'the start page'); if (!rule('Contested')) await click(t, [...page().querySelectorAll('[role=tab]')].find(tab => tidy(tab.textContent) === 'Rival'));
+    const before = chosen(); await click(t, rule('Contested').querySelector('input') ?? rule('Contested')); const after = chosen();
+    await click(t, page().querySelector('[data-move=start]')); await agree(t); assert.ok(await t.waitFor(() => t.L().gameState.gameMode === 'game' && t.L().gameState.day === 1 && t.L().gameState.rulesVersion === 1210)); await t.settle(20);
+    return { before, after, stamp: t.L().gameState.rulesVersion, atlas: atlas.root() !== null, standing: tidy(document.querySelector('.atlas-tug')?.parentElement?.textContent), lesson: atlas.root().querySelector('.atlas-lesson') !== null };
   },
   /** A whole match. `reload` = the day on which the match is saved and loaded after the second move. */
   async whole(t, { who, seed, difficulty, reload = 0, investments = false }) {
@@ -92,13 +100,17 @@ const pages = {
 
 if (inPage) await playPage(pages);
 else test('contested matches in the real game', { concurrency: 3 }, async all => {
-  const one = (name, run) => all.test(name, run), page = (name, given) => openPage(import.meta.url, name, { given });
+  const one = (name, run) => all.test(name, run), page = (name, given, atlas = false) => openPage(import.meta.url, name, { given, atlas });
   await Promise.all([
     one('both sets of rules stand side by side at the setup, Classic chosen, and the choice counts', async () => {
       const { result: { first, second }, errors } = await page('setup'); assert.deepEqual(errors, []);
       assert.deepEqual([first.before, first.after], [['classic'], ['contested']]); assert.match(first.text, /Played on the Atlas/);
       assert.deepEqual([first.stamp, first.contest, first.days, first.star, first.atlas], [1210, 'australia', 3, 'string', true]); assert.match(first.standing, /influence/i);
       assert.deepEqual(second, { stamp: 1160, contest: null });
+    }),
+    one('the start page with the map offers both, too', async () => {
+      const { result, errors } = await page('start', {}, true); assert.deepEqual(errors, []);
+      assert.match(result.before, /^Classic/); assert.match(result.after, /^Contested Australia/); assert.deepEqual([result.stamp, result.atlas, result.lesson], [1210, true, false]); assert.match(result.standing, /influence/i);
     }),
     one('a whole match: both sides hold regions, buy and decide, and a save in the middle of a day changes nothing', async () => {
       const given = { who: 1, seed: 7301, difficulty: 'hard' }, [plain, saved] = await Promise.all([page('whole', { ...given, investments: true }), page('whole', { ...given, investments: true, reload: 11 })]);

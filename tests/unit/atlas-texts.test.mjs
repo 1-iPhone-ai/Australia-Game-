@@ -9,7 +9,7 @@ import { CHARACTERS, generator } from './sides.mjs';
 
 const g = await game(), T = g.kernelTables(false);
 const LAYERS = ['holder', 'value', 'rival'], DESK = { tab: 'region', layer: 'holder', question: null };
-const FREE_KEYS = /^(day:\d+|now|end-day|skip|new-match|results|sell:all|shop:\d+)$/;
+const FREE_KEYS = /^(menu:market|day:\d+|now|end-day|skip|new-match|results|sell:all|shop:\d+)$/;
 
 /** Every button, text and bar of a view. */
 function* parts(x, name = '') {
@@ -98,6 +98,36 @@ test('a day in lines: tries that failed at one site are one line, and so are the
   assert.deepEqual(g.atlasDayLines([lost, sale, lost], 'Explorer'), [`Explorer lost twice at ${name}: ${g.atlasPlus(-800)}`, 'Explorer sold goods for $150']);
   assert.deepEqual(g.atlasDayLines([lost, lost, lost, won, sale, sale], 'You'), [`You lost 3 times at ${name}: ${g.atlasPlus(-1200)}`, `You won ${name}: +$860`, 'You sold goods for $300']);
   assert.deepEqual(g.atlasDayLines([lost, won], 'You'), [`You lost at ${name}: ${g.atlasPlus(-400)}`, `You won ${name}: +$860`]);
+});
+
+test('the morning card tells the rival\'s turn in a few lines: attempts together, the way, what changed on the map', () => {
+  const { s } = position(g, { day: 9, n: 77, kind: 'contested' }), at = (move, cash, more = {}) => ({ after: s, out: { ok: true, seat: 1, move, cash, expected: 0, actions: 1, ...more } }), T = s.rules.tables, region = T.sites[6].region, there = g.atlasRegionName(s, region);
+  const win = (site, cash, more) => at({ t: 'challenge', site, stake: 400 }, cash, { won: true, ...more }), lost = site => at({ t: 'challenge', site, stake: 400 }, -400, { won: false }), sale = at({ t: 'sell', good: 3, units: 1 }, 150), more = at({ t: 'extra' }, -600), go = to => at({ t: 'travel', to }, -200), back = (r, holder = null) => at({ t: 'back', region: r }, -300, { holder });
+  const near = T.sitesIn[region], other = T.sites.findIndex(one => one.region !== region), away = g.atlasRegionName(s, T.sites[other].region), say = moves => g.atlasTurnLines(moves, 'Explorer');
+  assert.deepEqual(say([win(near[0], 860), sale, more]), [`Explorer won ${T.sites[near[0]].name}: +$860`], 'one attempt keeps its name; sales and extra actions stay in the log');
+  assert.deepEqual(say([win(near[0], 860), win(near[1], 640)]), [`Explorer won both attempts in ${there}: +$1,500`]);
+  assert.deepEqual(say([win(near[0], 860), lost(near[1]), win(near[2], 640, { took: true }), go(3)]), [`Explorer won 2 of 3 attempts in ${there}: +$1,100, and now holds ${there}`, `Explorer moved to ${g.atlasRegionName(s, 3)}`]);
+  assert.deepEqual(say([lost(near[0]), lost(other), lost(near[1])]), [`Explorer lost all 3 attempts in ${there} and ${away}: ${g.atlasPlus(-1200)}`]);
+  assert.deepEqual(say([lost(near[0]), lost(near[0])]), [`Explorer lost twice at ${T.sites[near[0]].name}: ${g.atlasPlus(-800)}`]);
+  assert.deepEqual(say([go(3), go(4)]), [`Explorer moved to ${g.atlasRegionName(s, 3)}, then ${g.atlasRegionName(s, 4)}`]);
+  assert.deepEqual(say([back(1)]), [`Explorer backed ${g.atlasRegionName(s, 1)}`]); assert.deepEqual(say([back(1, 1)]), [`Explorer backed ${g.atlasRegionName(s, 1)} and holds it`]);
+  assert.deepEqual(say([back(1, 1), back(3)]), [`Explorer backed ${g.atlasRegionName(s, 1)} and ${g.atlasRegionName(s, 3)} and holds ${g.atlasRegionName(s, 1)}`]); assert.deepEqual(say([back(1, 1), back(3, 1)]), [`Explorer backed ${g.atlasRegionName(s, 1)} and ${g.atlasRegionName(s, 3)} and holds both`]);
+  const put = (r, holder = null) => at({ t: 'stake', region: r, amount: 20 }, -20, { holder }); assert.deepEqual(say([put(1, 1), put(3, 1), put(4, 1)]), [`Explorer staked $60 on ${[1, 3, 4].map(r => g.atlasRegionName(s, r)).join(', ').replace(/, ([^,]*)$/, ' and $1')} and holds them all`]);
+  assert.deepEqual(say([sale, sale, more]), ['Explorer paid $600 for one more action', 'Explorer sold goods for $300'], 'a day without anything else still says something'); assert.deepEqual(say([]), []);
+});
+
+test('the last morning says what counts tonight', () => {
+  for (const [goal, words] of [['money', /only cash counts tonight/], ['netWorth', /what you own count tonight/], ['regions', /regions held tonight/], ['challenges', /points won today/]]) {
+    const { s } = position(g, { day: 9, n: 77, kind: 'apart', goal }), last = g.kernelCopy(s), eve = g.kernelCopy(s); last.day = s.rules.totalDays - 1; eve.day = last.day - 1;
+    assert.match(g.atlasMorningCard(eve, last, [{ text: 'Day' }], [], 'Explorer').lines[0], words); assert.ok(!g.atlasMorningCard(s, eve, [{ text: 'Day' }], [], 'Explorer').lines.some(line => /last day/.test(line)));
+  }
+});
+
+test('the morning card counts the nights until an early end, in its own words', () => {
+  const { s } = position(g, { day: 9, n: 77, kind: 'apart', alone: false }); s.rules = { ...s.rules, mercy: true }; const say = (mine, theirs, day = 9, goal = 'money') => { const c = g.kernelCopy(s); c.day = day; c.rules = { ...s.rules, goal }; c.sides[0].aheadNights = mine; c.sides[1].aheadNights = theirs; return g.atlasMercyLine(c, 'Explorer'); };
+  assert.equal(say(0, 0), ''); assert.equal(say(0, 2), 'Explorer has five times your cash: 3 more nights like this and the match is over'); assert.equal(say(4, 0), 'You have five times Explorer’s cash: 1 more night like this and you win early');
+  assert.equal(say(0, 1, 9, 'regions'), 'Explorer has far more regions than you: 4 more nights like this and the match is over'); assert.equal(say(1, 0, 9, 'challenges'), 'You have five times Explorer’s points: 4 more nights like this and you win early');
+  assert.equal(say(0, 1, s.rules.totalDays - 4), '', 'a count that cannot be completed is not told'); const c = g.kernelCopy(s); c.rules = { ...s.rules, mercy: false }; c.sides[1].aheadNights = 3; assert.equal(g.atlasMercyLine(c, 'Explorer'), '');
 });
 
 test('the morning card tells the weather once: what it is, and what is coming', () => {

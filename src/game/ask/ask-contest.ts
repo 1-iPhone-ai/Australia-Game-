@@ -14,6 +14,7 @@ import {
   atlasAnswers, atlasAsked, atlasBusiness, atlasByInfluence, atlasDecideReason, atlasDecisionName, atlasHoldingRule, atlasOptionDoes, atlasOptionName,
   atlasUntil,
 } from '../play/atlas-contest';
+import { regionalAdvice, regionalRows } from '../play/regional-decision';
 import { type AskRequest } from './ask-request';
 import {
   askButton, askDo, askFacts, askHead, askMapped, askOffers, askPlayed, askRow, type AskSaid, askShort, askStanding, type AskTable, askText,
@@ -21,6 +22,7 @@ import {
 } from './ask-parts';
 import { askSayWhatIf, askWaiting } from './ask-moves';
 import { askExplain } from './ask-rules';
+import { askSayAssets } from './ask-assets';
 // </imports>
 // ============================================================================
 // ASK: A CONTESTED MAP
@@ -138,7 +140,7 @@ export function askSayBacking(c: AskTable, r: AskRequest): AskSaid {
 /** Whether a business pays for itself: the one here, or the one somebody named, and better ones elsewhere. */
 export function askSayBusiness(c: AskTable, r: AskRequest): AskSaid {
   const { s, foe, scene } = c, { contest } = s.rules, t = s.rules.tables, here = s.sides[0].region, region = askWhere(c, r), next = ['Which region should I take next?', 'How does influence work?', 'What should I do now?'];
-  if (!contest || contest.owners < 1) return askExplain(c, 'investments', r);
+  if (!contest || contest.owners < 1) return s.rules.assets ? askSayAssets(c, r) : askExplain(c, 'investments', r);
   const nights = s.rules.totalDays - s.day, kept = s.rules.goal === 'netWorth', { name } = t.business[region], owner = s.owners[region], steps = s.levels[region];
   const of = (i: number): { i: number; price: number; pay: number; net: number } => { const price = kernelBusinessPrice(s, i, 0), pay = kernelBusinessPay(s, i, 0); return { i, price, pay, net: pay * nights - (kept ? 0 : price) - (i === here ? 0 : kernelFare(s, 0, i)) }; };
   const mine = of(region), can = owner !== 1 && steps < contest.owners, other = askMapped(s).filter(i => i !== region && s.owners[i] !== 1 && s.levels[i] < contest.owners).map(of).filter(x => x.net > 0).sort((a, b) => b.net - a.net).slice(0, 2);
@@ -169,7 +171,11 @@ function askNextDecision(s: KernelState): string {
 /** Today's decision: which option leads furthest and what each one does. On other days: when the next one comes. */
 export function askSayDecision(c: AskTable): AskSaid {
   const { s, scene, foe } = c, open = atlasAsked(s), next = ['How do the decisions work?', 'What should I do now?', 'Am I winning?'];
-  if (!s.rules.contest) return { title: 'There is no decision to make now.', blocks: [askText('A decision for both sides comes once a season in "Contested Australia", a trial you can choose before a match against one rival.')], next: next.slice(1) };
+  if (!s.rules.contest) {
+    const said = regionalAdvice(scene), asks = scene.regional?.open;
+    if (said && asks) { const rows = regionalRows(scene, asks); return { title: said.title, blocks: [askFacts(rows), askText(said.text)], offers: askOffers(rows), next: ['What is the plan for the next five days?', ...next.slice(1)] }; }
+    return { title: 'There is no decision to make now.', blocks: [askText(scene.regional ? `Now and then a region asks you to decide something. It then stands here, with what every answer costs and brings${scene.regional.owed.length > 0 ? '; what your earlier answers still pay is in the Plan tab' : ''}.` : 'A decision for both sides comes once a season in "Contested Australia", a trial you can choose before a match against one rival.')], next: next.slice(1) };
+  }
   if (!open) {
     const made = s.asked?.day === s.day ? s.sides[0].answer : undefined;
     return { title: made === undefined || made < 0 ? 'There is no decision to make today.' : `You have decided for today: “${atlasOptionName(s, made)}”.`, blocks: [askText(askNextDecision(s) || 'The match is over.')], next };

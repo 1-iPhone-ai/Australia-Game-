@@ -2770,6 +2770,8 @@ export interface Proposal {
   cancelledAt?: number;
   aiReasoning?: string;
   counterProposalOf?: string;
+  /** V12.0: who pays and gets the region, where that is not the one who made the offer (see deal-rules.ts). */
+  payer?: 'player' | 'ai';
 }
 
 export interface NegotiationCenterState {

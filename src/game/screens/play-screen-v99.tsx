@@ -1317,11 +1317,12 @@ export interface V99ChallengeAttemptAbility {
  * passes explicitly ("Retry Challenge" passes 'Tourist Luck'): V9.8 set the ability in React state and attempted in
  * the same click, so the retry ran at the old odds, cost a second action, and the +20% landed on the NEXT challenge.
  */
-export function resolveChallengeAttemptAbility(input: { activeAbility: string | null | undefined; override?: string | null; baseChance: number; difficulty: number }): V99ChallengeAttemptAbility {
+export function resolveChallengeAttemptAbility(input: { activeAbility: string | null | undefined; override?: string | null; baseChance: number; difficulty: number; /** V12.0: what the second try adds by the talents of this match; 0 = the same odds once more (V11.5's balanced characters). Left out: 20 points, as ever. */ second?: number }): V99ChallengeAttemptAbility {
   const ability = input.override || input.activeAbility || null;
   let chance = input.baseChance;
   if (ability === 'Calculate Odds' && input.difficulty <= 2) chance = 1.0;
-  if (ability === 'Tourist Luck') chance = Math.min(0.95, chance + 0.2);
+  const second = input.second ?? 0.2;
+  if (ability === 'Tourist Luck' && second > 0) chance = Math.min(0.95, chance + second);
   return { ability, chance, consumesUse: Boolean(ability), freeRetry: input.override === 'Tourist Luck' };
 }
 

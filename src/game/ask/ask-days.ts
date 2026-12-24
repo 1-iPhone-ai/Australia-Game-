@@ -17,6 +17,7 @@ import {
 import { askLines } from './ask-match';
 import { askSayGoods, askSaySite } from './ask-map';
 import { askExplain, askFareOf, askOddsList, askOddsOf, askOddsParts } from './ask-rules';
+import { askAimStands } from './ask-aim';
 // </imports>
 // ============================================================================
 // ASK: YESTERDAY, TODAY, TOMORROW
@@ -33,7 +34,7 @@ export function askSaySoFar(c: AskTable): AskSaid {
   const { s, scene, alone, foe, best } = c, side = s.sides[0], day = s.day - 1, tries = askTries(scene.past, 0), lead = Math.round(atlasLead(s, scene.rival)), left = Math.floor(Math.min(99, kernelActionsLeft(s, 0))), debt = kernelDebt(side);
   const did = (seat: KernelSeat, who: string): string[] => askLines(s, scene.past.moves.filter(m => m.day === day && m.out.seat === seat), who).slice(0, 5), lines = [...did(0, 'You'), ...(alone ? [] : did(1, foe))], button = best && scene.wait === '' ? [askButton(c, best)] : [];
   return {
-    title: `Day ${s.day} of ${s.rules.totalDays - 1}: ${alone ? `you have ${atlasValue(s, Math.floor(kernelGoalValue(s, 0, s.rules.goal)))}` : lead === 0 ? `you and ${foe} are level` : `you are ${atlasValue(s, Math.abs(lead))} ${lead > 0 ? 'ahead' : 'behind'}`}.`,
+    title: scene.aim ? `Day ${s.day} of ${s.rules.totalDays - 1}. ${askAimStands(scene)}` : `Day ${s.day} of ${s.rules.totalDays - 1}: ${alone ? `you have ${atlasValue(s, Math.floor(kernelGoalValue(s, 0, s.rules.goal)))}` : lead === 0 ? `you and ${foe} are level` : `you are ${atlasValue(s, Math.abs(lead))} ${lead > 0 ? 'ahead' : 'behind'}`}.`,
     blocks: [
       askFacts([
         askRow('You', `in ${atlasRegionName(s, side.region)}, with ${atlasCash(Math.floor(side.cash))}${atlasSales(s).length > 0 ? ` and goods for ${atlasCash(atlasBagWorth(s))}` : ''}${debt > 0 ? `; you owe ${atlasCash(debt)}` : ''}`),
@@ -81,8 +82,8 @@ export function askSayGap(c: AskTable): AskSaid {
 
 /** The best and the worst moment so far, and the day that changed most. */
 export function askSayPeak(c: AskTable): AskSaid {
-  const { s, scene, alone, foe } = c, { values, moves } = scene.past, money = askCountsMoney(s), next = [alone ? 'Where did my money go?' : 'Am I winning?', 'Why did the line go down?', 'What were my mistakes?'];
-  const past = values.map((v, i) => ({ day: i, n: Math.round(v[0] - (alone ? 0 : v[1])) })), now = { day: -1, n: Math.round(atlasLead(s, scene.rival)) }, all = s.over ? past : [...past, now]; // `day` 0 = the start, i = after day i, -1 = as it stands
+  const { s, scene, own: alone, foe } = c, { values, moves } = scene.past, money = askCountsMoney(s), next = [alone ? 'Where did my money go?' : 'Am I winning?', 'Why did the line go down?', 'What were my mistakes?'];
+  const past = values.map((v, i) => ({ day: i, n: Math.round(v[0] - (alone ? 0 : v[1])) })), now = { day: -1, n: Math.round(atlasLead(s, alone ? '' : scene.rival)) }, all = s.over ? past : [...past, now]; // `day` 0 = the start, i = after day i, -1 = as it stands
   if (past.length < 2) return { title: 'This is the first day, so there is nothing to compare yet.', blocks: [askText(askStanding(c))], next: ['What is the plan for the next five days?', 'How do I win?', 'What should I do now?'] };
   const top = all.reduce((a, b) => (b.n > a.n ? b : a)), low = all.reduce((a, b) => (b.n < a.n ? b : a)), steps = past.slice(1).map((x, i) => ({ day: x.day, n: x.n - past[i].n })), big = steps.reduce((a, b) => (Math.abs(b.n) > Math.abs(a.n) ? b : a));
   const when = (x: { day: number }): string => (x.day < 0 ? 'now' : x.day === 0 ? 'at the start' : `after day ${x.day}`), size = (n: number): string => (n === 0 ? 'level' : `${atlasValue(s, Math.abs(n))} ${n > 0 ? 'ahead' : 'behind'}`), were = (x: { day: number }): string => (x.day < 0 ? 'are' : 'were');
@@ -134,7 +135,7 @@ export function askSaySold(c: AskTable, r: AskRequest): AskSaid {
   const now = atlasSum(last.map(x => { const again = kernelCopy(s); again.sides[0].goods[x.good] = x.units; return atlasSum(kernelSale(again, 0, x.good, x.units)); })), more = now - got;
   return {
     title: fresh ? `It was right: ${goods} brought you ${atlasCash(got)}.` : more > 0.05 * got ? `Here they would bring ${atlasCash(more)} more today, but nobody could know that.` : `It was right: they would not bring more today.`,
-    blocks: [askFacts([askRow(`Sold on day ${day}`, `${goods} for ${atlasCash(got)}`), fresh ? null : askRow('Here and now', `${atlasCash(now)} for the same`)]), askText(`Selling uses no action, and the money can be staked the same day. That is mostly worth more than waiting for a better price${s.rules.goal === 'money' ? ', and goods do not count at the end' : ''}.`)], next
+    blocks: [askFacts([askRow(`Sold on day ${day}`, `${goods} for ${atlasCash(got)}`), fresh ? null : askRow('Here and now', `${atlasCash(now)} for the same`)]), askText(`Selling uses no action, and the money can be staked the same day. That is mostly worth more than waiting for a better price${s.rules.goal === 'money' && !scene.aim ? ', and goods do not count at the end' : ''}.`)], next
   };
 }
 

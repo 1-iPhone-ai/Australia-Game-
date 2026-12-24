@@ -12,6 +12,7 @@ import {
   MIND_STEADY, mindBet, mindChallenge, mindForage, mindGain, mindOffer, mindOfferKind, type MindStyle, mindSurvey, mindTries, mindTrip, mindWins,
   mindWorth,
 } from './forage';
+import { mindAsset } from './assets';
 // </imports>
 // What the map is worth under contested rules: influence and the income of a region, sites the other side is about to
 // take, and the businesses that only one side can own. The fast player (forage.ts) adds it to what a move pays.
@@ -276,7 +277,7 @@ export function mindSurveyMap(s: KernelState, seat: KernelSeat, style: MindStyle
 export function mindOneStep(s: KernelState, seat: KernelSeat, style: MindStyle = MIND_STEADY, noise?: () => number, claims: (region: number) => boolean = () => true): KernelMove | null {
   const t = s.rules.tables, c = s.rules.contest, side = s.sides[seat], here = side.region, last = s.day >= s.rules.totalDays - 1 && kernelActionsLeft(s, seat) <= 1;
   for (let g = 0; g < side.goods.length; g++) if (side.goods[g] >= 1) return { t: 'sell', good: g, units: Math.floor(side.goods[g]) };
-  const choice = mindDecide(s, seat, style, noise);
+  const choice = mindDecide(s, seat, style, noise) ?? mindAsset(s, seat, style, noise);
   if (choice) return choice;
   const left = kernelActionsLeft(s, seat);
   if (left < 1 && (!s.rules.extraAllowed || side.bought >= s.rules.extraMax)) return null;

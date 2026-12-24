@@ -11,7 +11,6 @@ import { type KernelPlay } from './kernel-play';
 import { atlasCash, atlasDeal, atlasMany, atlasMoves, atlasOffer, atlasStakes } from './atlas-quotes';
 import { atlasBest, atlasChoices, atlasMoveOf, atlasReason, atlasSameMove } from './atlas-view';
 import { matchOutlook } from './match-outlook';
-import { atlasRivalOf } from './atlas-host';
 // </imports>
 // ============================================================================
 // THE ADVISER'S MOVES ON THE OLDER PAGES
@@ -90,7 +89,7 @@ export function adviserMoves(s: KernelState, rival: string, stake: number | null
  */
 export function adviserForCoPilot(game: KernelPlay, keep = 0): CoPilotCandidateEvaluationResult {
   const s = game.look(), best = game.advice(), dear = best !== null && keep > 0 && kernelMoveCost(s, 0, best) > Math.max(0, s.sides[0].cash - keep), rest = dear ? game.adviceWithout(keep) : null;
-  const list = [...(rest ? [adviserCard(s, rest, atlasReason({ s, rival: atlasRivalOf(s) }, rest), 100, false)] : []), ...(best ? adviserMoves(s, atlasRivalOf(s), null, best) : [])].filter((card): card is ContextualRecommendation => card !== null);
+  const list = [...(rest ? [adviserCard(s, rest, atlasReason({ s, rival: game.opponent(s) }, rest), 100, false)] : []), ...(best ? adviserMoves(s, game.opponent(s), null, best) : [])].filter((card): card is ContextualRecommendation => card !== null);
   const candidates = list.map(({ candidate }) => { const move = atlasMoves(s, String(kernelRecord(candidate.parameters).rulebook))?.[0]; return move?.t === 'challenge' ? { ...candidate, costEstimate: move.stake } : candidate; });
   if (candidates.length === 0) candidates.push({ id: 'adviser_rest', category: 'turn_management', categoryIndex: 12, categoryName: 'Turn Management', title: 'End the day', description: '', actionType: 'end_turn', apCost: 0, costEstimate: 0, expectedOutcome: '', utilityScore: 0, riskFactor: 0, rewardScore: 0, longTermScore: 0, expectedStateDelta: { cashDelta: 0, apDelta: 0 }, isValid: false, invalidationReason: 'Nothing left today is worth its price.' });
   return { candidates, topRecommendation: candidates[0].isValid ? candidates[0] : null, saferAlternative: null, bestLongTermAlternative: null, aggressiveAlternative: null, categoriesEvaluatedCount: new Set(candidates.map(candidate => candidate.categoryIndex)).size };
@@ -117,7 +116,7 @@ export function adviserKnows(s: KernelState, candidate: { readonly actionType?: 
 /** "Why?" pressed on one of the adviser's moves: the reason with what it does to the win chance, where the match is heading, and the next best move. */
 export function adviserWhy(game: KernelPlay, candidate: AdviserCandidate, others: readonly { readonly label: string; readonly reasons: readonly string[] }[]): string[] {
   const s = game.look(), move = atlasMoves(s, candidate.rulebook.key)?.[0], outlook = matchOutlook(game, false), next = others[0];
-  const reason = move ? atlasReason({ s, rival: atlasRivalOf(s), ahead: game.outlook(), foresee: (then, style, anew) => game.foresee(then, style, anew) }, move) : candidate.description;
+  const reason = move ? atlasReason({ s, rival: game.opponent(s), ahead: game.outlook(), foresee: (then, style, anew) => game.foresee(then, style, anew), aim: game.aim() }, move) : candidate.description;
   return [
     reason,
     ...(outlook ? [`${outlook.standing}${outlook.chance === '' || /win chance/i.test(reason) ? '' : ` Win chance: ${outlook.chance}.`} ${outlook.finish}`] : []),

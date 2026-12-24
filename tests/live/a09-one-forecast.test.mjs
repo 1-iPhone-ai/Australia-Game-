@@ -28,7 +28,7 @@ async function follow(days) {
 
 test('the chance to win and the likely finish are the same in every place', async () => {
   await toMenu(t); await startOnAtlas(t, { who: 2, seed: 91 }); await follow(6);
-  const g = t.g, s = t.L().kernelGame.look(), said = t.L().kernelGame.outlook(), chance = g.atlasChance(said.chance), rival = tidy(g.atlasRivalOf(s)), end = tidy(g.atlasAbout(s, said.ahead.at(-1)[1], true)), mine = tidy(g.atlasAbout(s, said.end[0]));
+  const g = t.g, s = t.L().kernelGame.look(), said = t.L().kernelGame.outlook(), chance = g.atlasChance(said.chance), rival = tidy(t.L().kernelGame.opponent(s)), end = tidy(g.atlasAbout(s, said.ahead.at(-1)[1], true)), mine = tidy(g.atlasAbout(s, said.end[0]));
   const places = { 'the summary': atlas.text('.atlas-outlook') };
   await tab(1);
   places['the reason of the advice'] = atlas.text('.atlas-reason');

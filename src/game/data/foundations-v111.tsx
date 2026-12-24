@@ -345,7 +345,7 @@ export interface V111Deal { payDay: number; back: number; perWin: number; maxWin
 
 const v111RegionName = (code: string): string => REGIONS[code]?.name || code || 'Australia';
 const v111WinsIn = (gs: any, region: string, actorId: string): number => (Array.isArray(gs?.challengeCompletions) ? gs.challengeCompletions : []).filter((e: any) => e && String(e.playerId) === actorId && e.region === region).length;
-const v111DealWins = (deal: V111Deal, region: string, gs: any, actorId: string): number => Math.max(0, Math.min(Number(deal.maxWins) || 0, v111WinsIn(gs, region, actorId) - (Number(deal.winsBefore) || 0)));
+export const v111DealWins = (deal: V111Deal, region: string, gs: any, actorId: string): number => Math.max(0, Math.min(Number(deal.maxWins) || 0, v111WinsIn(gs, region, actorId) - (Number(deal.winsBefore) || 0)));
 export const v111ChoiceCost = (c: DilemmaChoiceDef): number => c.effects.reduce((sum, e) => sum + (e.k === 'cash' ? Math.max(0, -e.amount) : 0), 0);
 
 /** V11.1: what this paid option brings back, or null when nothing does: an older match, or no day left on which it could be paid. */

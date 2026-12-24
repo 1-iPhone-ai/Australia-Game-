@@ -3,18 +3,19 @@
 const { open, finish } = require('./open.cjs');
 
 (async () => {
-  const started = Date.now(), { browser, page, errors } = await open({ settings: { atlasPlayScreen: true, rivalTurnPace: 'instant' } });
+  const started = Date.now(), { browser, page, errors } = await open({ settings: { rivalTurnPace: 'instant' } });
   const problems = [], count = { tabs: 0, moves: 0, days: 0, asked: 0, stops: 0 };
   const note = text => { if (!problems.includes(text)) problems.push(text); };
   const key = name => page.keyboard.press(name), pause = ms => page.waitForTimeout(ms);
   /** What the keyboard is on. */
   const at = () => page.evaluate(() => {
     const e = document.activeElement; if (!e || e === document.body) return null;
-    const box = e.getBoundingClientRect(), look = getComputedStyle(e), inside = e.closest('[data-testid=atlas]'), mid = document.elementFromPoint(box.left + box.width / 2, box.top + Math.min(box.height / 2, 20));
+    const drawn = e.matches('input[type=radio], input[type=checkbox]') && e.labels && e.labels[0] ? e.nextElementSibling || e.labels[0] : e; // a choice is drawn beside its input
+    const box = drawn.getBoundingClientRect(), look = getComputedStyle(drawn), inside = e.closest('[data-testid^=atlas]'), mid = document.elementFromPoint(box.left + box.width / 2, box.top + Math.min(box.height / 2, 20));
     return {
       move: e.dataset ? e.dataset.move || '' : '', place: e.dataset ? e.dataset.place || '' : '', go: e.classList.contains('atlas-go'), role: e.getAttribute('role') || e.tagName.toLowerCase(),
-      text: (e.getAttribute('aria-label') || e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80), atlas: !!inside,
-      ring: (look.outlineStyle !== 'none' && parseFloat(look.outlineWidth) >= 2) || !!e.querySelector('[data-ring]') || e.namespaceURI.endsWith('svg'), shown: box.width > 0 && box.height > 0 && box.bottom > 0 && box.top < innerHeight && (!mid || e.contains(mid) || mid.contains(e) || e.namespaceURI.endsWith('svg'))
+      text: (e.getAttribute('aria-label') || (drawn === e ? (e.labels && e.labels[0]) || e : e.labels[0]).textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80), atlas: !!inside,
+      ring: (look.outlineStyle !== 'none' && parseFloat(look.outlineWidth) >= 2) || !!e.querySelector('[data-ring]') || e.namespaceURI.endsWith('svg'), shown: box.width > 0 && box.height > 0 && box.bottom > 0 && box.top < innerHeight && (!mid || (drawn === e ? e : e.labels[0]).contains(mid) || mid.contains(drawn) || e.namespaceURI.endsWith('svg'))
     };
   });
   const look = stop => { if (!stop || !stop.atlas) return; count.stops++; if (!stop.ring) note(`no visible focus on "${stop.text}"`); if (!stop.shown) note(`out of sight: "${stop.text}"`); };
@@ -30,9 +31,9 @@ const { open, finish } = require('./open.cjs');
   });
   const kept = async after => { const stop = await at(); if (!stop) note(`the focus is lost after ${after}`); };
 
-  // From the main menu to the first day.
-  await tabTo('AI Opponent Mode', s => /AI Opponent Mode/.test(s.text)); await key('Enter'); await pause(300);
-  await tabTo('Medium', s => /Medium/.test(s.text)); await key('Enter');
+  // From the setup to the first day: another character with the arrow keys, then the start.
+  await tabTo('the questions', s => s.role === 'tab'); await key('ArrowRight'); await tabTo('the characters', s => /Tourist/.test(s.text) && s.role === 'input'); await key('ArrowDown'); const who = await at(); look(who); if (!who || !/Businessman/.test(who.text)) note(`the arrow keys do not choose a character (${who && who.text})`);
+  await key('ArrowUp'); await tabTo('Start match', s => s.move === 'start'); await key('Enter');
   await page.waitForSelector('[data-testid=atlas]'); await pause(700);
 
   // The map: arrows go from place to place, Enter opens one.
@@ -57,7 +58,7 @@ const { open, finish } = require('./open.cjs');
     if (now.brief) { await tabTo('Start the day', s => /Start the day/.test(s.text), { limit: 40 }); await key('Enter'); await pause(60); await kept('the morning card'); continue; }
     if (now.go) {
       await tabTo('the adviser’s move', s => s.go); await key('Enter'); count.moves++;
-      await page.waitForFunction(() => document.querySelector('.atlas-reveal') || document.querySelector('[role=alertdialog],[role=dialog]') || document.querySelector('.atlas-notice'), null, { timeout: 700 }).catch(() => {});
+      await page.waitForFunction(() => document.querySelector('.atlas-reveal') || document.querySelector('[role=alertdialog],[role=dialog]') || document.querySelector('.atlas-news>*'), null, { timeout: 700 }).catch(() => {});
       if ((await state()).result) { await key('Escape'); await pause(40); if ((await state()).result) note('Escape does not close a result'); }
       if (!(await state()).ask) await kept('a move'); continue;
     }

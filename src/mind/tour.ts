@@ -1,14 +1,15 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { V101_WORK_WAGE } from '../game/advice/advice-you-can-trust';
-import { kernelSeasonOn } from '../kernel/tables';
-import { type KernelSeat, type KernelSide, type KernelState, PERK_FREE_TRY } from '../kernel/state';
+import { KERNEL_ANY_WEATHER, kernelSeasonOn } from '../kernel/tables';
+import { kernelChapterOn, kernelCopy, type KernelSeat, type KernelSide, type KernelState, PERK_FREE_TRY } from '../kernel/state';
 import { kernelActionsLeft, kernelExtraPrice, kernelFare, type KernelMove } from '../kernel/play';
 import { kernelMeanFind } from '../kernel/expect';
 import {
   MIND_REST, MIND_STEADY, mindBorrow, mindChallenge, mindForage, mindOffer, mindOfferMove, mindRepay, type MindStyle, mindSurvey, mindTries, mindTrip,
   mindWorth,
 } from './forage';
-import { MIND_REACH, type MindReach, mindStillThere, mindSurveyMap } from './contend';
+import { mindAsset } from './assets';
+import { MIND_REACH, MIND_SOLITARY, type MindReach, mindStillThere, mindSurveyMap } from './contend';
 // </imports>
 // The planner. It works out the best tour through the country for the rest of the season: which regions, in which order,
 // and which sites there. The answer hangs on one number, the price of an action: what the last action of the season still
@@ -103,11 +104,26 @@ function mindFindTour(s: KernelState, seat: KernelSeat, budget: number, trip: nu
   return { stops, price, value: found.value };
 }
 
+/**
+ * What a side can expect of `actions` more actions of the season that `day` belongs to, with every site open, in weather of every
+ * kind: the best tour, its fares paid, in dollars (points counted in money). `grown` = the levels it will have gained by then.
+ * Smooth, so two of them can be compared: the tour is valued together with the price of its actions, which does not jump when
+ * another road becomes the best.
+ */
+export function mindSeason(s: KernelState, seat: KernelSeat, style: MindStyle, day: number, actions: number, grown = 0): number {
+  const c = kernelCopy(s), side = c.sides[seat], reach = c.rules.contest ? MIND_SOLITARY : null;
+  c.season = kernelSeasonOn(day); c.chapter = kernelChapterOn(c.rules, day); c.weather = KERNEL_ANY_WEATHER; c.events = []; side.closed.fill(0); side.tired = 0; side.mods = side.mods.later ?? side.mods; side.level += grown; side.stats = side.stats.map(value => value + grown);
+  mindSurvey(c, seat, style, 0);
+  if (reach) mindSurveyMap(c, seat, style, reach);
+  const tour = mindFindTour(c, seat, actions, 1, reach);
+  return tour.value + tour.price * actions;
+}
+
 /** The planner's next move, or null to end the turn. */
 export function mindTour(s: KernelState, seat: KernelSeat, style: MindStyle = MIND_STEADY, reach: MindReach = MIND_REACH): KernelMove | null {
   const t = s.rules.tables, contest = s.rules.contest !== null, side = s.sides[seat], here = side.region;
   for (let g = 0; g < side.goods.length; g++) if (side.goods[g] >= 1) return { t: 'sell', good: g, units: Math.floor(side.goods[g]) };
-  const owed = mindRepay(s, seat) ?? mindBorrow(s, seat);
+  const owed = mindRepay(s, seat) ?? mindBorrow(s, seat) ?? mindAsset(s, seat, style);
   if (owed) return owed;
   if (side.mods.grounded) return mindForage(s, seat, style, undefined, reach); // sabotage keeps it here today: whatever pays in this region
   const left = kernelActionsLeft(s, seat), freeTry = (side.perks & PERK_FREE_TRY) !== 0 && !side.freeTryUsed && s.rules.limited;

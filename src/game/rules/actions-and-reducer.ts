@@ -63,6 +63,7 @@ import { isV101Match } from '../data/foundations-v101';
 import { v101AddPurchasePressure, v101DayPressurePatch } from './pay-and-challenge-balance';
 import { v101MatchRuleLocked } from './match-rules-and-endings';
 import { v101NextTimelineId } from '../core/engine-integrity';
+import { firstLessonsClean } from '../play/first-lessons';
 // </imports>
 // ============================================================================
 // SECTION 7: CORE GAMEPLAY SYSTEMS
@@ -77,7 +78,7 @@ export type GameStateActionType =
   | 'SET_AI_MOOD' | 'ADD_PRICE_HISTORY' | 'ADD_NET_WORTH_HISTORY' | 'UPDATE_BEST_DAY' | 'UPDATE_SUPPLY_DEMAND' | 'UPDATE_PURCHASE_PRESSURE' | 'SET_DOUBLE_OR_NOTHING' | 'UPDATE_ACTIVE_EVENTS'
   | 'SET_DYNAMIC_EVENT' | 'SET_BANKRUPTCY_TRACKER' | 'SET_DOMINANCE_TRACKER' | 'APPROVE_AUTO_MODE_PROPOSAL' | 'REJECT_AUTO_MODE_PROPOSAL' | 'DISMISS_AUTO_MODE_PROPOSAL' | 'SNOOZE_AUTO_MODE_PROPOSAL'
   | 'UPDATE_GAME_STATE' | 'EVALUATE_AUTO_MODE_TURN_STEP' | 'SET_ADAPTIVE_AI_PHASE' | 'SET_ADAPTIVE_AI_DAYS_TRIGGERED' | 'SET_PLAYER_DOMINANCE_DAYS' | 'UPDATE_AI_PATTERN_DATA'
-  | 'SET_AI_STRATEGY_FOCUS' | 'SET_REGION_CONTROL_DATA' | 'V96_FIRST_RUN_PATCH' | 'V96_MATCH_SHAPE_PATCH' | 'ADD_CHALLENGE_COMPLETION' | 'SET_GRAND_TOUR_STATE' | 'SET_NEGOTIATION_DATA'
+  | 'SET_AI_STRATEGY_FOCUS' | 'SET_REGION_CONTROL_DATA' | 'V96_FIRST_RUN_PATCH' | 'V120_FIRST_LESSONS' | 'V96_MATCH_SHAPE_PATCH' | 'ADD_CHALLENGE_COMPLETION' | 'SET_GRAND_TOUR_STATE' | 'SET_NEGOTIATION_DATA'
   | 'SET_DECISION_STATE' | 'RECORD_DECISION_TRACE' | 'UPDATE_DECISION_EXECUTION_RESULT' | 'SET_GAME_ACTIVITY_LEDGER_STATE' | 'EVALUATE_ACTIVITY_LEDGER_EXPECTATIONS'
   | 'RECORD_GAME_ACTIVITY_LEDGER_EVENT' | 'TOGGLE_BOOKMARK_GAME_ACTIVITY_LEDGER_EVENT' | 'ANNOTATE_GAME_ACTIVITY_LEDGER_EVENT' | 'TAG_GAME_ACTIVITY_LEDGER_EVENT' | 'CREATE_DIAGNOSTIC_COLLECTION'
   | 'UPDATE_DIAGNOSTIC_COLLECTION' | 'DELETE_DIAGNOSTIC_COLLECTION' | 'PRUNE_GAME_ACTIVITY_LEDGER' | 'CLEAR_ARCHIVED_GAME_ACTIVITY_LEDGER' | 'CLEAR_ARCHIVED_LEDGER_EVENTS' | 'RESET_GAME'
@@ -607,6 +608,8 @@ export function gameStateReducer(state: any, action: GameStateAction) {
     case 'V96_FIRST_RUN_PATCH':
       // V9.6 (SECTION 20AN): the guided first run's match state — a pure, serialisable patch.
       return { ...state, firstRun: applyFirstRunPatch(sanitizeFirstRunState((state as { firstRun?: unknown }).firstRun), action.payload) ?? undefined };
+    case 'V120_FIRST_LESSONS': // V12.0: what a new player has learned on the Atlas
+      return { ...state, firstLessons: firstLessonsClean(action.payload) };
     case 'V96_MATCH_SHAPE_PATCH':
       // V9.6 (SECTION 20AL): objectives, comeback and Final Stretch state — a pure, serialisable patch.
       return { ...state, matchShape: applyMatchShapePatch(sanitizeMatchShapeState((state as { matchShape?: unknown }).matchShape), action.payload) ?? undefined };

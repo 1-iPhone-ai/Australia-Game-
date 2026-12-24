@@ -15,7 +15,8 @@ import {
   askTries,
 } from './ask-parts';
 import { ASK_END_DAY, ASK_PILOT, ASK_TAKE_OVER } from './ask-moves';
-import { ASK_MENU } from './ask-rules';
+import { ASK_MENU, askStart } from './ask-rules';
+import { SETUP_KINDS } from '../setup/match-setup';
 // </imports>
 // ============================================================================
 // ASK: THE SCREEN AND THE PROGRAM
@@ -37,22 +38,23 @@ const ASK_SPOTS: readonly AskSpot[] = [
   { words: / (work\w*|wages?|jobs?) /, title: `${ASK_MORE_HERE}: "Work for wages".`, text: 'It takes an action.', move: c => askButton(c, { t: 'work' }) },
   { words: / (craft\w*|mak(e|ing)|build\w*|recipes?|workshop|buy\w*|parts?|ingredients?) /, title: `${ASK_MORE_HERE}: "Workshop".`, text: 'Every line there is something you can make. Its button buys the parts that are missing, or makes it when you have them all.' },
   { words: / (sell\w*|sale|goods|bag|carry\w*) /, title: 'In the tab of the region where you stand, below the sites: "Sell everything".', text: 'The button is there whenever you carry something. "More you can do here" sells one good at a time. Selling takes no action.', move: c => (atlasSales(c.s).length > 0 ? askButton(c, { t: 'sell', good: 0, units: 1 }) : null) },
+  { words: / (business(es)?|invest\w*|compan(y|ies)|shops? to buy) /, only: s => !!s.rules.assets, title: 'In the tab of any region, in the fold-out at its end: "Business".', text: 'Every region has one, and you can buy it from anywhere. "Businesses" in the menu compares them all.' },
   { words: / (business(es)?|invest\w*|compan(y|ies)|shops? to buy) /, only: atlasByInfluence, title: `${ASK_MORE_HERE}: "Business".`, text: 'Every region has one business. Its button shows the price and says what it pays every night.' },
   { words: / (hold\w*|claim\w*|own\w*|tak(e|ing) over|captur\w*|conquer\w*|control\w*|back(ing)?|influence) /, only: atlasByInfluence, title: 'In the tab of the region where you stand, below the sites: "Back this region".', text: 'It costs money and an action, can be done once a day in each region, and adds to your influence there. The block above the sites shows the influence of both sides.', move: c => askButton(c, { t: 'back', region: c.s.sides[0].region }) },
-  { words: / (hold\w*|claim\w*|own\w*|tak(e|ing) over|captur\w*|conquer\w*|control\w*) /, title: 'In the tab of the region where you stand.', text: 'In a match for regions the button "Hold this region" is right below the sites. In every other match it is under "More you can do here", because a region does not count there.' },
+  { words: / (hold\w*|claim\w*|own\w*|tak(e|ing) over|captur\w*|conquer\w*|control\w*) /, title: 'In the tab of the region where you stand.', text: 'Where regions count, the button "Hold this region" is right below the sites. In every other match it is under "More you can do here".' },
   { words: / (stakes?|staking|bets?|betting|wager\w*|amounts?|how much) /, title: 'Above the list of sites: "Most you will stake on one site".', text: c => `There are ${atlasStakes(c.s, null).options.length === 2 ? 'two' : 'three'} amounts to choose from. For another one tell me, for example: "try the best site here with $120".` },
   { words: / (travel\w*|trips?|fly\w*|driv\w*|flights?|go to|get to|going|mov(e|ing) to|leav(e|ing)) /, title: 'Select a region on the map, then press "Travel here" in its tab.', text: 'The button shows the fare. A trip takes an action, and it finds something to sell.', move: c => (c.best?.t === 'travel' ? askButton(c, c.best) : null) },
   { words: / (try\w*|tries|attempt\w*|challeng\w*|sites?|visit\w*|odds|chances?|gambl\w*) /, title: 'In the tab of a region: every open site there has its odds and a button "Try it".', text: 'You have to be in the region: otherwise travel first. The white tags on the map show the same odds.', move: c => (c.best?.t === 'challenge' ? askButton(c, c.best) : null) },
   { words: / (sav(e|ing)|load\w*|files?|resume) /, title: 'In the menu, under "Save or load".', text: 'The "Menu" button is above the map. The match is also saved by itself while you play.', move: () => ASK_MENU.save },
   { words: / (sounds?|music|volume|mute|text size|fonts?|letters|settings?|options?|preferences?|dark|difficulty) /, title: 'In the menu, under "Settings".', text: 'The "Menu" button is above the map. "Find anything" in the same menu searches every setting by its name.', move: () => ASK_MENU.settings },
   { words: / (help|manual|instructions?|keys|keyboard|shortcuts?) /, title: 'In the menu, under "Help".', text: 'It explains the game and lists the keys. You can also ask me here.', move: () => ASK_MENU.help },
-  { words: / (quit\w*|exit\w*|main menu|stop playing|get out) /, title: 'In the menu, at the bottom: "Leave the match".', text: 'The match stays saved, and "Resume match" in the main menu goes on where you stopped.', move: () => ASK_MENU.leave },
+  { words: / (quit\w*|exit\w*|main menu|stop playing|get out) /, title: 'In the menu, at the bottom: "Leave the match".', text: 'The match stays saved, and "Resume" on the start page goes on where you stopped.', move: () => ASK_MENU.leave },
   { words: / (co ?pilot|autopilot|play for me|automatic\w*) /, title: 'In the menu, under "Co-Pilot".', text: 'It plays for you within the limits you set, and you can take over at any time.', move: () => ({ key: 'menu:copilot', title: 'Open the Co-Pilot' }) },
-  { words: / (history|past|earlier|look(ing)? back|yesterday|messages?|log|happened) /, title: 'In the Plan tab, under "Look back, day by day".', text: 'Every message of the match is in the menu, under "Messages".', move: () => ({ key: 'menu:history', title: 'Open the messages' }) },
+  { words: / (history|past|earlier|look(ing)? back|yesterday|messages?|log|happened) /, title: 'In the menu, under "What happened".', text: 'It tells the match day by day, with every message in a second tab. "Look back, day by day" in the Plan tab shows how you stood on any earlier day.', move: () => ({ key: 'menu:history', title: 'Open what happened' }) },
   { words: / (plans?|charts?|graphs?|outlook|forecasts?|lines?) /, title: 'In the Plan tab.', text: 'It shows the next days, the chart of your lead, the outlook, other good moves and every earlier day.' },
   { words: / (advi\w+|ask\w*|questions?|hints?|tips?|recommend\w*) /, title: 'In the Adviser tab.', text: 'My recommendation is on top with its button, then come the questions, and the field where you type your own.' },
-  { words: / (map|colou?rs?|layers?|arrows?|value|zoom) /, title: 'The three buttons above the map change what its colours mean.', text: '"Who holds it", "Best value", and the third with the name of the other side: where it is likely to go next.' },
-  { words: / (score|money|cash|points|win chance|days?) /, title: 'At the top of the map.', text: 'The summary shows the day, the season, both sides and your win chance.' },
+  { words: / (map|colou?rs?|layers?|arrows?|value|zoom) /, title: 'The three buttons above the map change what its colours mean.', text: c => (c.scene.aim?.tour ? '"Stamps", "Best value", and the third with the name of the other side: the stamps it still needs.' : '"Who holds it", "Best value", and the third with the name of the other side: where it is likely to go next.') },
+  { words: / (score|money|cash|points|win chance|days?) /, title: 'At the top of the map.', text: c => `The summary shows the day, the season, ${c.alone ? 'your score and your likely finish' : `both sides and ${c.own ? 'what is still to be done' : 'your win chance'}`}.` },
   { words: / menu /, title: 'The "Menu" button is above the map.', text: 'It has saving and loading, the settings, help, the messages and the way out.' }
 ];
 
@@ -61,7 +63,7 @@ export function askSayScreen(c: AskTable, r: AskRequest): AskSaid {
   const { s, scene, alone, foe } = c, tab = scene.ui.region, next = ['What do the colours on the map mean?', 'What does the Plan tab show?', 'What should I do now?'];
   if (s.over) return {
     title: 'The match is over: you can look at everything, but not play on.',
-    blocks: [askFacts([askRow('Adviser tab', 'why it ended that way, "Look back", "Full results" and "New match"'), askRow('Plan tab', 'the chart, and every day as it was'), askRow('Menu', 'save this match, or go back to the main menu')])], next: ['How do I start a new match?', 'Where can I see what happened before?']
+    blocks: [askFacts([askRow('Adviser tab', 'why it ended that way, "Look back", "Full results" and "New match"'), askRow('Plan tab', 'the chart, and every day as it was'), askRow('Menu', `save this match, or go back to the ${askStart(c.old)}`)])], next: ['How do I start a new match?', 'Where can I see what happened before?']
   };
   const spot = ASK_SPOTS.find(({ words, only }) => words.test(` ${r.words} `) && (only === undefined || only(s))) ?? (r.site !== null ? ASK_SPOTS.find(({ words }) => words.test(' try ')) : r.region !== null ? ASK_SPOTS.find(({ words }) => words.test(' travel ')) : undefined), move = scene.wait === '' ? spot?.move?.(c) ?? null : null;
   if (spot) return { title: spot.title, blocks: [askText(typeof spot.text === 'string' ? spot.text : spot.text(c)), ...(move ? [askDo([move])] : [])], offers: move ? [move] : [], next: [next[2], next[0], next[1]] };
@@ -69,7 +71,7 @@ export function askSayScreen(c: AskTable, r: AskRequest): AskSaid {
     title: 'Select a region on the map; the panel beside or below it shows what you can do.',
     blocks: [
       askFacts([
-        askRow(`First tab, now ${tab}`, `the region you selected: its sites with "Try it", "Travel here", selling, and under "More you can do here" ${c.s.rules.contest ? 'wages, businesses, the workshop and loans' : 'wages, the workshop and loans'}`), askRow('Adviser tab', 'the move I recommend with its button, and your questions'),
+        askRow(`First tab, now ${tab}`, `the region you selected: its sites with "Try it", "Travel here", selling, and under "More you can do here" ${c.s.rules.contest || c.s.rules.assets ? 'wages, businesses, the workshop and loans' : 'wages, the workshop and loans'}`), askRow('Adviser tab', 'the move I recommend with its button, and your questions'),
         askRow('Plan tab', 'the next days, the outlook, and every earlier day'), askRow('At the bottom', `the actions you have left, and "End day"${alone ? '' : `; "Skip" while ${foe} plays`}`), askRow('Above the map', 'what its colours mean, and the menu with saving, settings and help')
       ]), askText('Nothing happens by looking around: only the buttons of a move play it.')
     ], next
@@ -78,13 +80,13 @@ export function askSayScreen(c: AskTable, r: AskRequest): AskSaid {
 
 /** What the Plan tab is good for. */
 export function askSayPlanTab(c: AskTable): AskSaid {
-  const { s, alone, foe } = c, left = s.rules.totalDays - s.day, days = left < 2 ? 'The last day' : left < 5 ? 'The rest of the match' : 'The next few days';
+  const { s, foe } = c, left = s.rules.totalDays - s.day, days = left < 2 ? 'The last day' : left < 5 ? 'The rest of the match' : 'The next few days';
   return {
     title: s.over ? 'What the match was like, day by day.' : 'How the match is likely to go on, and what it was like before.',
     blocks: [
       askFacts([
-        s.over ? null : askRow(days, 'the moves I would make, day by day, played with average luck'), askRow('The chart', `${alone ? 'what you had' : `your lead over ${foe}`} after every day${s.over ? '' : ', and the range it is likely to end in'}`),
-        s.over ? null : askRow('The outlook', `where ${alone ? 'you are' : 'both sides are'} likely to stand ${left < 5 ? 'at the end' : 'in five days'}`), s.over ? null : askRow('Other good moves', 'what else pays now'), atlasInSight(s).length === 0 ? null : askRow('Weather and events ahead', atlasInSight(s).length === 1 ? 'what tomorrow brings' : `what the next ${atlasInSight(s).length} days bring`), askRow('Look back', 'every earlier day as it was that morning')
+        s.over ? null : askRow(days, 'the moves I would make, day by day, played with average luck'), askRow('The chart', `${c.own ? 'what you had' : `your lead over ${foe}`} after every day${s.over ? '' : ', and the range it is likely to end in'}`),
+        s.over ? null : askRow('The outlook', `where ${c.own ? 'you are' : 'both sides are'} likely to stand ${left < 5 ? 'at the end' : 'in five days'}`), s.over ? null : askRow('Other good moves', 'what else pays now'), atlasInSight(s).length === 0 ? null : askRow('Weather and events ahead', atlasInSight(s).length === 1 ? 'what tomorrow brings' : `what the next ${atlasInSight(s).length} days bring`), askRow('Look back', 'every earlier day as it was that morning')
       ]), askText(s.over ? 'Point at a day of the chart, or tap it, to read what happened then.' : 'It is worked out again after every move, so it changes when something succeeds or fails. It plays nothing by itself.')
     ],
     next: [s.over ? 'What does the chart show?' : 'What is the plan for the next five days?', 'Which plan is best?', 'What does the chart show?']
@@ -168,7 +170,7 @@ export function askSayStuck(c: AskTable, r: AskRequest): AskSaid {
   return {
     title, blocks: [
       askText(text), ...(move ? [askDo([move])] : []),
-      askText(`${old ? '' : 'Point at a button that is off to read why, or ask me: "Why can I not go to Tasmania?" A window over the map closes with Escape. '}If nothing reacts at all, load the page again: ${s.over ? 'a finished match is kept only when you save it as a file' : 'the match is saved as you play, and "Resume match" in the main menu goes on from here'}.`)
+      askText(`${old ? '' : 'Point at a button that is off to read why, or ask me: "Why can I not go to Tasmania?" A window over the map closes with Escape. '}If nothing reacts at all, load the page again: ${s.over ? 'a finished match is kept only when you save it as a file' : 'the match is saved as you play, and "Resume match" goes on from here'}.`)
     ],
     offers: move ? [move] : [], next
   };
@@ -181,8 +183,9 @@ export function askSayPlayers(c: AskTable): AskSaid {
     title: 'One person plays: alone, or against the computer.',
     blocks: [
       askFacts([
-        askRow('Single Player Mode', 'you alone, for the best result'), askRow('AI Opponent Mode', 'you against one computer player: Easy, Medium, Hard or Expert'), askRow('Grand Tour Rival Race', 'a race against the computer to the final challenge'), askRow('Team Mode', 'you and a computer player against two others')
-      ]), askText(`${alone ? 'This match is a single one' : `This match is against ${foe}`}; you choose the mode in the main menu, before a match. Two people cannot play against each other. The game needs no internet once it is open.`)
+        ...(c.old ? [askRow('Single Player Mode', 'you alone, for the best result'), askRow('AI Opponent Mode', 'you against one computer player: Easy, Medium, Hard or Expert'), askRow('Grand Tour Rival Race', 'a race against the computer to the final challenge'), askRow('Team Mode', 'you and a computer player against two others')]
+          : SETUP_KINDS.map(kind => askRow(kind.title, `${kind.text.charAt(0).toLowerCase()}${kind.text.slice(1).replace(/\.$/, '')}`)))
+      ]), askText(`${alone ? 'This match is a single one' : `This match is against ${foe}`}; you choose the kind of match on the ${askStart(c.old)}, before it begins. Two people cannot play against each other. The game needs no internet once it is open.`)
     ],
     next: ['How do I start a new match?', 'Can I make the rival easier?', 'What should I do now?']
   };
@@ -191,10 +194,10 @@ export function askSayPlayers(c: AskTable): AskSaid {
 // ---- Looking back, saving, records -----------------------------------------------------------------------------------
 
 export function askSayHistory(c: AskTable): AskSaid {
-  const { s, scene } = c, played = scene.past.values.length - 1, day = Math.max(1, Math.min(played, s.over ? played : s.day - 1)), rows: AtlasMove[] = [...(played >= 1 ? [{ key: `day:${day}`, title: `Look at day ${day}` }] : []), { key: 'menu:history', title: 'Open the messages' }], next = ['What just happened?', 'Where were we?', 'What should I do now?'];
+  const { s, scene } = c, played = scene.past.values.length - 1, day = Math.max(1, Math.min(played, s.over ? played : s.day - 1)), rows: AtlasMove[] = [...(played >= 1 ? [{ key: `day:${day}`, title: `Look at day ${day}` }] : []), { key: 'menu:history', title: 'Open what happened' }], next = ['What just happened?', 'Where were we?', 'What should I do now?'];
   return {
     title: played < 1 ? 'Nothing yet: this is the first day.' : 'In the Plan tab, under "Look back, day by day".',
-    blocks: [askText(played < 1 ? 'From tomorrow on the Plan tab shows every earlier day as it was: the map, the odds, the prices and what happened.' : 'Choose a day, and the map shows it as it was that morning, with its odds and prices. The Adviser tab tells what happened on it.'), askText('Every message of the match is in the menu, under "Messages".'), askDo(rows)], next
+    blocks: [askText(played < 1 ? 'From tomorrow on the Plan tab shows every earlier day as it was: the map, the odds, the prices and what happened.' : 'Choose a day, and the map shows it as it was that morning, with its odds and prices. The Adviser tab tells what happened on it.'), askText('"What happened" in the menu tells the match day by day, with every message in a second tab.'), askDo(rows)], next
   };
 }
 
@@ -219,7 +222,7 @@ export function askSayLoad(c: AskTable): AskSaid {
   return {
     title: 'In the menu, under "Save or load".',
     blocks: [
-      askText('Choose a file that you saved before. The game shows what is in it first, and asks before it takes the place of this match.'), askText('A match that you only closed needs no file: the main menu shows "Resume match" and goes on where you stopped.'),
+      askText('Choose a file that you saved before. The game shows what is in it first, and asks before it takes the place of this match.'), askText(`A match that you only closed needs no file: the ${askStart(c.old)} shows "Resume match" and goes on where you stopped.`),
       askText('The dice are saved with the match, so loading it again does not bring other luck.'), askDo([ASK_MENU.save])
     ],
     next: ['How do I save the match?', c.s.over ? 'How do I start a new match?' : 'Can I take a move back?', 'What should I do now?']

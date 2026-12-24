@@ -26,8 +26,10 @@ const CLAIMS = [
   [/^Bought (\d+)x (.+?) for \$([\d,]+)\./, (c, m) => { c.money -= num(m[3]); add(c, m[2], Number(m[1])); }],
   [/^Paid \$([\d,]+) to override action limit for .+$/, (c, m) => { c.money -= num(m[1]); }],
   [/^Took emergency loan for \$([\d,]+)\./, (c, m) => { c.money += num(m[1]); }],
+  [/^The bank took \$([\d,]+) back: /, (c, m) => { c.money -= num(m[1]); }],
   [/^Repaid an emergency loan \(\$([\d,]+)\)\./, (c, m) => { c.money -= num(m[1]); }],
   [/^Purchased (.+) for \$([\d,]+)\.$/, (c, m) => { c.money -= num(m[2]); }],
+  [/^Bought ([A-Z].+) in (.+) for \$([\d,]+)\.$/, (c, m) => { c.money -= num(m[3]); }],
   [/^You deposited \$([\d,]+) in (.+)\./, (c, m) => { c.money -= num(m[1]); }],
   [/^You cashed out .*?\$([\d,]+)/, (c, m) => { c.money += num(m[1]); }],
   [/^Invested \$([\d,]+) into project/, (c, m) => { c.money -= num(m[1]); }], // the wording of V11.0
@@ -117,6 +119,7 @@ const RIVAL = [
   [/^failed (.+) and lost \$([\d,]+)$/, m => ({ money: -num(m[2]) })],
   [/^sold (?:\d+ × )?(.+) for \$([\d,]+)$/, m => ({ money: num(m[2]), less: m[1] })],
   [/^bought (\d+)x (.+?) for \$([\d,]+)\./, m => ({ money: -num(m[3]), more: [m[2]] })],
+  [/^bought ([A-Z].+) in (.+) for \$([\d,]+)\.$/, m => ({ money: -num(m[3]) })],
   [/^traveled to (.+?) for \$([\d,]+)(?: and found (.+?))?(?: \(inventory full.*)?$/, m => ({ money: -num(m[2]), region: m[1], more: m[3] ? goodsIn(m[3]) : [] })],
   [/^traveled to (.+) and found (.+)$/, m => ({ region: m[1], more: m[2].split(', ') })],
   [/^traveled to (.+?)( \(inventory full.*)?$/, m => ({ region: m[1] })],

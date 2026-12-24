@@ -4,7 +4,7 @@
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 process.env.LIVE_EXTRA = 'pf12State sc11State hh13State egState';
-const { boot } = await import('../../tools/live/boot.mjs');
+const { boot } = await import('../../tools/live/boot.mjs'), { agree } = await import('./atlas.mjs');
 after(() => setTimeout(() => process.exit(process.exitCode ?? 0), 50));
 
 const t = await boot({ file: process.env.GAME_FILE });
@@ -24,8 +24,8 @@ function quiet(where, names = CRISES) {
 
 test('Nation mode, opened with its own buttons, starts calm', async () => {
   await t.act(l => l.handleReturnToMenu());
-  await t.press(/Nation/); await t.press(/AI Opponent Mode/); await t.press(/^Medium/);
-  await t.waitFor(() => t.L().gameState.gameMode === 'game'); await t.settle(60);
+  await t.press(/Nation/); await t.press(/AI Opponent Mode/); await t.press(/^Medium/); await agree(t); // the first match is autosaved since V12.0: a second one asks before it takes its place
+  assert.ok(await t.waitFor(() => t.L().gameState.gameMode === 'game')); await t.settle(60);
   assert.equal(t.L().gameSettings.experienceMode, 'nation'); assert.equal(t.L().gameState.day, 1);
   assert.deepEqual([...new Set(chains().map(c => c.status))], ['inactive'], 'the four chains exist and are dormant');
   quiet('Nation, day 1');

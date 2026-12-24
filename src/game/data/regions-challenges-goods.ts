@@ -3364,6 +3364,7 @@ export const PRESET_GAME_SCENARIOS: PresetScenario[] = [
       worldRngSeed: 66321,
       governanceControlSurfaceEnabled: true,
       investmentsEnabled: true,
+      negotiationMode: true, // V12.0: without it no proposal can be made, and "Governance Accord" could never be reached
       scenarioEngineV73Enabled: true
     },
     objectives: [

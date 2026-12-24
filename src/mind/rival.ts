@@ -43,9 +43,9 @@ const mindMeeting = (medium: MindTuned, hard: MindTuned, expert: MindTuned): Rea
   return { easy: { sees: 'one', sight: MIND_NEAR, style: { ...MIND_TIMID, low: 0.08, high: 0.3, blur: 0.6 }, holds: 0, recalls: 0, shy: true, whims: 0.6, bluffs: 0 }, medium: far(medium, 0, 0), hard: far(hard, 0.5, 0.2), expert: far(expert, 1, 0.35) };
 };
 export const MIND_MINDS: Readonly<Record<KernelGoal, Readonly<Record<MindLevel, MindRivalMind>>>> = {
-  money: mindMeeting({ extra: 0, evenings: [0.15, 0.85] }, { extra: 11 }, { extra: 3, evenings: [0.3, 0.3, 0.2, 0.2] }),
-  netWorth: mindMeeting({ extra: 0, evenings: [0.15, 0.85] }, { extra: 11 }, { extra: 2.5, evenings: [0.3, 0.3, 0.2, 0.2] }),
-  challenges: mindMeeting({ extra: 15, evenings: [0.15, 0.85] }, { extra: 3.3 }, { extra: 1.25 }),
+  money: mindMeeting({ extra: 0, evenings: [0.15, 0.85] }, { extra: 7, evenings: [0.3, 0.4, 0.3] }, { extra: 3, evenings: [0.3, 0.3, 0.2, 0.2] }),
+  netWorth: mindMeeting({ extra: 0, evenings: [0.15, 0.85] }, { extra: 7, evenings: [0.3, 0.4, 0.3] }, { extra: 2.5, evenings: [0.3, 0.3, 0.2, 0.2] }),
+  challenges: mindMeeting({ extra: 5, evenings: [0.15, 0.85] }, { extra: 2, evenings: [0.3, 0.4, 0.3] }, { extra: 0.6 }),
   regions: mindMeeting({ extra: 10, evenings: [0.3, 0.7] }, { extra: 9 }, { extra: 5.3 })
 };
 /** The levels where the sides do not meet (Classic rules): nothing to read, nothing to deny. What counts decides what makes a level strong. */

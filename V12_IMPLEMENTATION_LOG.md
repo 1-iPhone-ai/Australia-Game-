@@ -264,3 +264,48 @@ Newest milestone last. Each entry says what changed, where, and how it was check
 - On the contested map the step from Easy to Medium is large for people who play from move to move: they beat Easy nearly always and Medium hardly ever.
 - An Explorer rival often travels back and forth between two regions all day and sells what it finds. That is allowed and strong, and looks odd.
 - Against a player who does almost nothing the rival's cash in a contested match runs away to $230,000 and more.
+
+## V12.0 beta 2, The Atlas for the whole game (in progress)
+
+Everything a match needs now happens in the one look of the Atlas, on desktop and phone. The older page stays available for what the map cannot show yet.
+
+**Start page and setup** (`src/game/setup/`, `src/atlas/setup.tsx`). Six kinds of match (against a rival, on your own, Grand Tour, scenario, with a partner, watch) in tabs "Match", "You", "Rival" or "Strength", with a small live map of the first day. "Adjust the rules" holds the optional rules in words. A waiting match is offered first ("Day 6 is waiting"), and starting another one asks before it replaces it. The map is the start and play page by default. Whoever had chosen V10.1's classic layout keeps the older pages; a returning player reads one note about the new page, once.
+
+**Everyday windows** (`src/game/windows/`, `src/atlas/page.tsx`). Settings, saves, help with keys and news, questions before a move, what happened day by day, contracts, deals with the rival, the market, past matches and the campaign are plain data drawn by one component. A question on a phone is a card at the bottom, other windows fill the screen. Focus goes back to where it came from.
+
+**Settings.** 36 settings that a player can explain, in six groups, each with a mounted test that changing it changes something. `docs/SETTINGS.md` lists all 606 settings of the game: 538 are only on the older page and go with it, 30 have no effect, 6 are kept by the game itself.
+
+**Find anything** (`src/game/windows/find-page.ts`): regions, sites, goods, tabs, map layers, menu rows, settings, on the start page also kinds of match, scenarios and characters. Names of earlier tools lead to where they went. Any text can also be asked as a question.
+
+**The first match teaches** one idea a day in one line, without a button: try a site, look at the rival, travel, sell, ask, plan. A ring marks the control it is about. What somebody finds out alone is not taught, nothing is locked, and the first goal is $6,000 by day 7.
+
+**Grand Tour and scenarios** have their own adviser: `src/mind/stamps.ts` plans the race for the stamps and the final, `src/mind/quest.ts` follows a scenario's goals (money first, then the missing regions in one cheapest round, debts as soon as enough stays in hand). The screen counts stamps or goals there and never names a win chance, because these matches are not decided against the rival alone.
+
+**Optional systems.** With the businesses rule on, buying a business is a move of the shared rulebook, so adviser, forecast, rival and Co-Pilot know it (`src/mind/assets.ts`). Equipment, sabotage, double or nothing and the bank keep their older handlers and have their own buttons, each with its real price and what it brings in win chance (`atlas-extras.ts`, `src/mind/gear.ts`). The adviser never recommends equipment or sabotage, because both cost more than they bring when measured. Contracts and deals show what they are worth beside an ordinary day.
+
+**The map** has four more layers in the menu (best odds, what your goods sell for, fares, events), a line that says what is shown, the planned route while the Plan tab is open, and the rival's last trip as a dotted line.
+
+**Accessibility.** A browser check walks 65 screens and measures names, finger-sized controls (44 px), contrast (WCAG AA), text size (13 px and more) and the reason behind every switched-off button. A match can be played with the keyboard alone. When the rival's turn begins, when a new morning comes and at the end, a phone goes back to the map.
+
+**What stays on the older page in V12.0**, said before the match starts: team matches, matches by older rules, the offshore territories, the extended challenge board, approaches to a challenge and "match shape". These four rule families change the map itself or the final score.
+
+**Repairs found on the way** (faults of V11.x, repaired for new matches unless said otherwise)
+
+- The forecast never let sabotage wear off (V11.4, V11.5).
+- Adviser, forecast and rival did not know the businesses a player could buy (V11.4, V11.5).
+- The Tourist's second try at the final of a Grand Tour added 20 points although the button named the same odds (V11.5).
+- "Renewable Energy Revolution" could not be won, because its goal of three accepted proposals needs the negotiation mode, which it did not switch on, and offers were refused in scenarios (V11.0).
+- Deals: a counter-offer that asked for more made the rival pay and take the region; a region nobody held was paid for but not held afterwards; the rival looked into its own purse to see whether the player could pay; it made the same offer twice and paid twice; money and regions of a deal settled at the end of a turn reached the night too late (V11.0).
+- In negotiation mode the shared rulebook still allowed stakes on regions and cashing out (V11.3).
+- "Double or nothing" told the two win chances the wrong way round, and the bank window named a rate that was not the one charged.
+- The rival's comments, its teasing and "match of the day with set rules" were forgotten when the page was reloaded (V11.0).
+- "Play again" in the list of past matches did not deal the same match when the rival had been chosen (V11.0).
+
+**Seen and left for later**
+
+- The named rival of the campaign never comes into a match and none of its choices is ever offered (V9.8). The new page does not promise them; a real campaign is planned for V12.3.
+- Six items of the equipment shop change nothing in ordinary play. They are shown as such.
+- With regional standing switched off, contracts pay far more than ordinary play: $10,000 in hand earn $28,000 for five nights in Tasmania. For the balancing of V12.1.
+- In negotiation mode the rival still pays for regions in matches where regions do not count.
+- "Outback Siege" switches sabotage on, which scenarios never allowed.
+- The labels of some scenarios do not fit their difficulty ("Regional Cold War" is Hard and won around day 4).

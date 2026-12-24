@@ -15,7 +15,7 @@ const OPTIONS = {
 /** Presses a button of the old play page, if it is there. */
 const pressIfThere = async label => { if (!t.buttons(label).some(b => !b.disabled)) return false; await t.press(label); return true; };
 
-// Seeds whose matches last to day 30 with V12.0's rival (the mercy rule ends 914 early) and lead through a region with a shop.
+// Seeds whose matches last to day 30 with V12.0's rival (the mercy rule ends 914 early).
 for (const [who, seed, difficulty] of [[0, 916, 'medium'], [1, 912, 'hard'], [3, 913, 'expert']]) test(`${['Tourist', 'Businessman', 'Explorer', 'Scientist'][who]} against ${difficulty}: a whole match with all of them`, async () => {
   await toMenu(t); await t.act(l => l.updateUiState({ selectedCharacter: who })); await t.start({ mode: 'ai', seed, difficulty, experience: 'full', settings: { ...OPTIONS, atlasPlayScreen: false } });
   const game = t.L().kernelGame, play = game.rival.bind(game), refused = [], asked = [], cash = {}, done = { double: 0, invest: 0, shop: 0, sabotage: 0, loan: 0, cashout: 0 }; let shopping = 3;
@@ -30,11 +30,13 @@ for (const [who, seed, difficulty] of [[0, 916, 'medium'], [1, 912, 'hard'], [3,
       const before = game.journal()?.entries.length ?? 0, told = lines().length;
       await t.act(l => { l.kernelGame.press(move); }); await agree(t);
       const mine = (game.journal()?.entries ?? []).slice(before).filter(e => e[0] === 'm' && e[2] === 0).length;
+      if (move.t === 'invest') done.invest++; // since V12.0 the adviser buys businesses itself
       assert.equal(lines().length - told, mine, `one line in the ledger for each of ${mine} moves (${JSON.stringify(move)})`);
       if (move.t === 'challenge' && t.L().gameState.doubleOrNothingAvailable && day % 2 === 0) { const had = money(), at = lines().length; if (await pressIfThere(/Double or Nothing/)) { assert.notEqual(money(), had); assert.equal(lines().length - at, 1, 'double or nothing is booked once'); done.double++; } }
       if (n === 0 && day % 5 === 2 && money() > 4500) await outside('invest', l => l.buyInvestment(l.playerRef.current.currentRegion));
-      // The shop is in two regions only, so it is visited when the way leads there (V11.5: with other characters the adviser goes another way).
-      if (day >= shopping && money() > 2500 && ['NSW', 'VIC'].includes(t.L().playerRef.current.currentRegion)) { await outside('shop', l => l.buyEquipment(t.g.SHOP_ITEMS[day % t.g.SHOP_ITEMS.length].id)); shopping = day + 5; }
+      // The shop is in two regions only: it is visited when the way leads there, and from day 10 on once on purpose.
+      if (n === 0 && day >= 10 && done.shop === 0 && money() > 3500 && !['NSW', 'VIC'].includes(t.L().playerRef.current.currentRegion)) { await t.act(l => { l.kernelGame.press({ t: 'travel', to: s.rules.tables.regionOf.NSW }, true); }); await agree(t); }
+      if (day >= shopping && money() > 1800 && ['NSW', 'VIC'].includes(t.L().playerRef.current.currentRegion)) { const own = t.L().playerRef.current.equipment ?? [], item = [...t.g.SHOP_ITEMS].filter(one => !own.includes(one.id)).sort((a, b) => a.cost - b.cost)[0]; await outside('shop', l => l.buyEquipment(item.id)); shopping = day + 5; }
       if (n === 0 && day % 5 === 4 && money() > 2500) await outside('sabotage', l => l.useSabotage(t.g.SABOTAGE_ACTIONS[day % t.g.SABOTAGE_ACTIONS.length].id, 'ai'));
       if (n === 0 && day === 6) await outside('loan', l => l.takeAdvancedLoan('quick_cash'));
       // A stake every fifth day, and the oldest one is sold back a few days later, where it lies.

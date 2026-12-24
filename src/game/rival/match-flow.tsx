@@ -75,7 +75,7 @@ export type MatchSeedSettingsView = Partial<Pick<GameSettingsState, 'worldRngMod
  * seed, a campaign chapter's seed, "play this seed again"); `settings` are the settings the new match starts with when
  * they are not the live ones yet (a scenario applies its settings in the same tick it starts the match).
  */
-export interface MatchStartOverrides { seed?: number | null; settings?: GameSettingsState; dailyChallenge?: V101DailyChallengeRecord; /** V11.5: by the contested rules or never by them (a campaign chapter), whatever is chosen at the setup */ contested?: boolean } // V10.1 (SECTION 20BJ): dailyChallenge = the fixed-rules Daily the match is started as
+export interface MatchStartOverrides { /** V12.0: who plays, as chosen at the setup (numbers of CHARACTERS); without a rival the match draws one. */ character?: number; rival?: number | null; seed?: number | null; settings?: GameSettingsState; dailyChallenge?: V101DailyChallengeRecord; /** V11.5: by the contested rules or never by them (a campaign chapter), whatever is chosen at the setup */ contested?: boolean } // V10.1 (SECTION 20BJ): dailyChallenge = the fixed-rules Daily the match is started as
 /** The versioned record behind MATCH_SERIAL_STORAGE_KEY. */
 export interface MatchSerialRecord { version: 1; serial: number }
 

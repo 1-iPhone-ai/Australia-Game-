@@ -141,7 +141,7 @@ import {
   TEAM_SYNC_EFFECTIVE_MAX, TEAMMATE_PERFORMANCE_SYNC_MAX, TEAMMATE_PERFORMANCE_SYNC_STATUS_THRESHOLD, TEAMMATE_PERFORMANCE_SYNC_WINDOW,
 } from '../rules/actions-and-reducer';
 import {
-  calculateActorOutstandingDebt, calculateCreditScore, calculateNetWorth, computeTeamTreasuryReserve, evaluateEconomySpendingApproval,
+  advancedLoanRate, calculateActorOutstandingDebt, calculateCreditScore, calculateNetWorth, computeTeamTreasuryReserve, evaluateEconomySpendingApproval,
   getActorScaledInvestmentReturn, getActorSpendableCash, getActorStats, getCreditScoreRange, getEarlyRepaymentDiscount, getEffectiveItemCost,
   getVaultMilestoneLadder, isEndgamePeriod, processAdvancedLoans, selectTreasuryBalance,
 } from '../rules/economy-and-teams';
@@ -636,11 +636,11 @@ import {
 import { V110_ESCAPE_FLAGS, V110_FIND_LABEL, V110_FIND_SECTION_ID, V110_FIND_SECTION_TITLE, v110SyncState, v110WindowSurfaceId } from '../data/foundations-v110';
 import {
   useV110FindAnything, V110_FIND_REASONS, v110AfterPaint, v110AskDrawerKeyActive, type V110FindAnythingProps, V110FindButton, type V110FindContext,
-  V110FindSettingsBody, v110ScrollTo,
+  v110FindIndex, V110FindSettingsBody, v110Press, v110RunRoute, v110ScrollTo, type V120FindLook,
 } from '../screens/find-anything';
 import { V113_LABEL, V113_SECTION_ID, V113_SECTION_TITLE, v113GroupForNav, V113LayoutSettingsBody, v113LearningModeSettings, v113SettingsLayers } from '../screens/settings-layers';
 import { RulesChoice, SettingSwitch, SetupChoice } from '../screens/setup-choices';
-import { v113HelpShortcuts } from '../screens/find-anything-words';
+import { v113HelpShortcuts, v113LayeredEntry } from '../screens/find-anything-words';
 import {
   useV114WhatsInTheGame, V114_ESCAPE_FLAGS, V114_LABEL, V114_SECTION_ID, V114_SECTION_TITLE, V114MenuButton, V114MoreEntry, V114NavButton,
   v114SectionFieldKeys, V114SettingsBody, v114SyncState,
@@ -664,11 +664,17 @@ import {
 } from '../data/foundations-v111';
 import { isKernelMatch } from '../data/foundations-v113';
 import { isContestedMatch, V115_RETRY_LABEL, v115CharacterFor, v115TermsForNewMatch } from '../data/foundations-v115';
-import { V120_RELEASES, v120LevelText, v120PlanningRival, v120RivalStart, v120RulesVersionForNewMatch } from '../data/foundations-v120';
-import { kernelReadRules, kernelTalentsOf } from '../../kernel/state';
+import { V120_RELEASES, V120_RULES_VERSION, v120LevelText, v120PlanningRival, v120RivalStart, v120RulesVersionForNewMatch } from '../data/foundations-v120';
+import { dealAsked, dealRegionValue, dealsRepaired, dealStyle, dealThreshold, proposalPayer } from '../rules/deal-rules';
+import { type AtlasFieldValue, type AtlasPage } from '../../atlas/types';
+import { AtlasOver } from '../../atlas/window';
+import { atlasRegionKnown } from '../../atlas/panels';
+import { AtlasFind } from '../../atlas/find';
+import { kernelReadRules, type KernelState, kernelTalentsOf } from '../../kernel/state';
 import { kernelActionsLeft, kernelExtraPrice, kernelGoalValue, kernelHolder, kernelRefusal } from '../../kernel/play';
 import { kernelMatchDice } from '../../kernel/dice';
 import { kernelNewBoard } from '../../kernel/live';
+import { CONTEST_AUSTRALIA } from '../../kernel/contest';
 import { kernelNightStory } from '../../kernel/story';
 import { mindLevel } from '../../mind/forecast';
 import { KERNEL_NOTE_TYPES, KERNEL_READY_ABILITIES, type KernelHands, KernelPlay } from '../play/kernel-play';
@@ -676,11 +682,27 @@ import { kernelChangedFields, kernelOptionalNight } from '../play/kernel-extras'
 import { KernelQuotes } from '../play/kernel-quotes';
 import { KERNEL_RIVAL_EXTRAS, kernelRivalHasExtras, kernelRivalPlans, kernelRivalSpeaks } from '../play/rival-turn';
 import { atlasDeal, atlasMoves } from '../play/atlas-quotes';
+import { atlasRegionName, type AtlasTurn } from '../play/atlas-view';
+import { ATLAS_ASK_BUSINESS, ATLAS_ASK_GEAR, ATLAS_ASK_HARM, ATLAS_ASK_LOAN, sabotageChance } from '../play/atlas-extras';
 import { matchOutlook, type MatchOutlook, MatchOutlookCard } from '../play/match-outlook';
 import { adviserForCoPilot, adviserKnows, adviserMoveOf, adviserMoves, type AdviserPromise, adviserRanked, adviserWhy } from '../play/adviser-moves';
 import { askPrepare } from '../ask/ask-reader';
 import { AskTalk } from '../ask/ask-talk';
-import { atlasAnswersKey, AtlasDesk, type AtlasHands, atlasMenuEntries, atlasMisfit, AtlasPlay, atlasRivalOf, AtlasSettingRow } from '../play/atlas-host';
+import { type FirstLessons, firstLessonsBegin, firstLessonsClean } from '../play/first-lessons';
+import { ATLAS_ASK_LEVEL, atlasAnswersKey, AtlasDesk, type AtlasHands, atlasMenuEntries, atlasMisfit, AtlasPlay, AtlasSettingRow } from '../play/atlas-host';
+import { endOfDayWords, gameWords, pageHowItGoes, pageOfLeaving, pageOfQuestion, pageOfSaveFile, pageOfSaves } from '../windows/game-pages';
+import { type DealPress, dealRules, type DealWorld } from '../windows/deal-pages';
+import { DaysWindow, GameNotices, GamePage, type GamePageHands, HelpWindow } from '../windows/windows-host';
+import { ContractsWindow, OffersWindow } from '../windows/deal-windows';
+import { MarketWindow } from '../windows/market-window';
+import { campaignLine } from '../windows/past-matches';
+import { CampaignWindow, PastMatchesWindow } from '../windows/past-windows';
+import { PLAYER_SETTINGS, playerSettingPut, playerSettingUsual } from '../settings/player-settings';
+import { findResults } from '../windows/find-page';
+import { settingsOpened, SettingsPlay, settingsStartFor } from '../settings/settings-host';
+import { mapScreenBoot, type MapScreenBoot } from '../setup/moved-over';
+import { SETUP_MODES, type SetupScenario, setupWaitingFor } from '../setup/match-setup';
+import { SetupDesk, type SetupHands, setupMenuEntries, SetupPlay } from '../setup/setup-host';
 // </imports>
 // ============================================================================
 // SECTION 21: MAIN COMPONENT
@@ -803,7 +825,9 @@ export function AustraliaGame() {
   const [v99ProfileBoot] = useState<ProfileSettingsBoot>(() => bootProfileSettings(createDefaultGameSettings(), v99BrowserStorage(), readCampaignSlot(campaignStorage())));
   // V11.0 (SECTION 20BU): the switch-over: a returning player is moved to the new layout once (the main menu says so once); a new player starts in it.
   const [v116Boot] = useState<V116SwitchOverBoot>(() => v116BootSwitchOver(v99ProfileBoot.settings, v99BrowserStorage(), v116IsReturningProfile(v99BrowserStorage())));
-  const [gameSettings, setGameSettings] = useState<GameSettingsState>(() => v116Boot.settings); // V11.0 (SECTION 20BU): was v99ProfileBoot.settings (the same object unless the switch-over moved a returning player)
+  const [mapBoot] = useState<MapScreenBoot>(() => mapScreenBoot(v116Boot.settings, v99BrowserStorage(), v116IsReturningProfile(v99BrowserStorage()))); // V12.0: the map is the start and the play screen; somebody who played an earlier version here is told so once
+  const [mapNews, setMapNews] = useState<boolean>(() => mapBoot.news);
+  const [gameSettings, setGameSettings] = useState<GameSettingsState>(() => mapBoot.settings); // V11.0 (SECTION 20BU): was v99ProfileBoot.settings (the same object unless a switch-over moved a returning player)
   const [v116NoticeOpen, setV116NoticeOpen] = useState<boolean>(() => v116Boot.noticeDue); // V11.0 (SECTION 20BU): the one-time notice, drawn on the main menu
   useEffect(() => { if (v116NoticeOpen && gameState.gameMode === 'menu') v116MarkNoticeSeen(v99BrowserStorage()); }, [v116NoticeOpen, gameState.gameMode]); // V11.0 (SECTION 20BU): drawn on the menu = shown: it never shows again
   // V10.1 (SECTION 20BD): when the player is back on the menu or start screen, the Victory Goal / Game Length choices made while the
@@ -1021,6 +1045,7 @@ export function AustraliaGame() {
     showNotifications: false,
     showProgress: false,
     showHelp: false,
+    startWindow: '' as '' | 'past' | 'campaign', // V12.0: the window over the start page
     showSettings: false,
     showNegotiationCenter: false,
     showOverseerDashboard: false,
@@ -1783,6 +1808,10 @@ export function AustraliaGame() {
   const [askTalk] = useState(() => new AskTalk(kernelGame)); // V11.4: questions typed on the old page
   const outlookHere = (): MatchOutlook | null => (gameState.gameMode === 'game' || gameState.gameMode === 'end' ? matchOutlook(kernelGame, askWaitRef.current === '' && atlasMisfit(gameState, gameSettings, false) === '', atlasDesk.read().stake) : null); // V11.4: the one forecast, for the older windows
   const atlasHandsRef = useRef<AtlasHands | null>(null);
+  // V12.0: the setup of a match in the same look. It keeps its answers while the page is open.
+  const [setupDesk] = useState(() => new SetupDesk());
+  const setupHandsRef = useRef<SetupHands | null>(null);
+  const [setupHands] = useState(() => (): SetupHands => setupHandsRef.current as SetupHands);
   const [atlasHands] = useState(() => (): AtlasHands => atlasHandsRef.current as AtlasHands);
   const [atlasEndView, setAtlasEndView] = useState<{ round: number; map: boolean } | null>(null); // the page somebody chose at the end of a match: the map, or the full results
   const additionalActorsRef = useRef<Record<string, ActorState>>(additionalActors);
@@ -2219,6 +2248,8 @@ export function AustraliaGame() {
   const effectiveTeamOverviewDensity = teamOverviewDensitySessionOverride ?? gameSettings.teamOverviewDensity ?? 'comfortable';
   const isCompactOverview = effectiveTeamOverviewDensity === 'compact';
   const isCompetitiveMode = useMemo(() => isCompetitiveModeSelection(gameState.selectedMode), [gameState.selectedMode]);
+  // V12.0: a scenario has a rival, too, and "Renewable Energy Revolution" asks for three offers it accepts. Until now every offer was refused there.
+  const offersPossible = isCompetitiveMode || gameState.selectedMode === 'scenario';
   const currentActorId = gameState.currentActorId || (gameState.currentTurn === 'ai' ? 'ai' : 'player');
   const currentActor = actorsById[currentActorId] || (player as ActorState);
   const currentActorTeam = currentActor?.teamId ? teamsById[currentActor.teamId] : null;
@@ -3376,7 +3407,7 @@ function dispatchGameSettingsChange(
     // V11.4: where the Atlas can show the match, the older pages recommend the adviser's moves too. A strategy or a goal of the player's own comes first.
     const adviserSpeaks = atlasMisfit(gameState, gameSettings, false) === '' && gi3Stored?.active?.status !== 'active' && !gameState.playerTrackedObjective;
     const now = adviserSpeaks ? kernelGame.look() : null;
-    const told = !now ? null : now.turn === 0 ? adviserRanked(now, adviserMoves(now, atlasRivalOf(now), adviserStake, kernelGame.advice(adviserStake)), contextualRanked) : []; // the rival's turn: nothing can be done now
+    const told = !now ? null : now.turn === 0 ? adviserRanked(now, adviserMoves(now, kernelGame.opponent(now), adviserStake, kernelGame.advice(adviserStake)), contextualRanked) : []; // the rival's turn: nothing can be done now
     return {
       actor,
       objective,
@@ -10093,6 +10124,13 @@ function dispatchGameSettingsChange(
   const atlasShown = atlasFits && (gameState.gameMode === 'game' ? atlasOn : gameState.gameMode === 'end' && (atlasEndView?.round === v95MatchEpochRef.current ? atlasEndView.map : atlasOn));
   const atlasShownRef = useRef(false);
   atlasShownRef.current = atlasShown;
+  // On the map these windows have a place of their own: the adviser compares equipment, sabotage, businesses and the bank and explains the level, the rest stands in the region's tab. The older windows belong to the older page.
+  useLayoutEffect(() => {
+    const asked = uiState.showShop ? ATLAS_ASK_GEAR : uiState.showSabotage ? ATLAS_ASK_HARM : uiState.showInvestments ? ATLAS_ASK_BUSINESS : uiState.showAdvancedLoans ? ATLAS_ASK_LOAN : uiState.showProgress ? ATLAS_ASK_LEVEL : null, place = uiState.showWorkshop ? 'workshop' : uiState.showMarket ? 'bag' : uiState.showChallenges || uiState.showTravelModal ? '' : null;
+    if (!atlasShown || (asked === null && place === null)) return;
+    updateUiState({ showShop: false, showSabotage: false, showInvestments: false, showAdvancedLoans: false, showProgress: false, showWorkshop: false, showMarket: false, showChallenges: false, showTravelModal: false });
+    if (asked !== null) atlasDesk.ask(asked); else atlasDesk.lead(String(playerRef.current.currentRegion || ''), place ?? '');
+  }, [atlasShown, uiState.showShop, uiState.showSabotage, uiState.showInvestments, uiState.showAdvancedLoans, uiState.showProgress, uiState.showWorkshop, uiState.showMarket, uiState.showChallenges, uiState.showTravelModal]); // eslint-disable-line react-hooks/exhaustive-deps
   const v115Mode = v115DockMode(gameSettings, gameState.gameMode === 'game' && !atlasOn, v115Wide); // the Atlas has a panel of its own
   const v115DockRef = useRef<V115DockMode>('off');
   v115DockRef.current = v115Mode;
@@ -10197,7 +10235,7 @@ function dispatchGameSettingsChange(
 	      }
 	      if (atlasOn && atlasAnswersKey(atlasDesk, shortcutDecision.action, String(playerRef.current.currentRegion || ''))) return; // V11.3: on the Atlas these are places on the screen, not windows
 
-      if (contested && atlasOn && shortcutDecision.action === 'openNegotiations') { addNotification(V110_FIND_REASONS.contested, 'info'); return; } // V11.5: deals belong to the older rules
+      if (shortcutDecision.action === 'openNegotiations' && noDealsHere()) return; // V11.5: deals belong to the older rules
 
       switch (shortcutDecision.action) {
         case 'endTurn':
@@ -10378,7 +10416,7 @@ function dispatchGameSettingsChange(
   // updater ran twice so surfaces were opened/closed twice. The effect below
   // performs the same sync at the correct time.
   const updateUiState = useCallback((updates: any) => {
-    setUiState(prev => v115DockNormalize(prev, (typeof updates === 'function' ? updates(prev) : { ...prev, ...updates }), v115DockRef.current)); // V11.0 (SECTION 20BR): off, the very same state; docked, one of the six windows at a time (the one just opened), its tab remembered
+    setUiState(prev => v115DockNormalize(prev, settingsOpened(prev, typeof updates === 'function' ? updates(prev) : { ...prev, ...updates }, typeof updates !== 'function' && updates.settingsActiveTab !== undefined), v115DockRef.current)); // V11.0 (SECTION 20BR): off, the very same state; docked, one of the six windows at a time (the one just opened), its tab remembered
   }, []);
 
   /** V11.4: plays a move by its key if it still offers what the button showed. False = it did not run, and the player has been told why. */
@@ -10584,6 +10622,8 @@ function dispatchGameSettingsChange(
     setUiState(prev => {
       const updates: Partial<typeof prev> = {
         showSettings: true,
+        settingsStart: settingsStartFor(options?.fieldKey),
+        settingsEverything: settingsStartFor(options?.fieldKey) === null,
         settingsActiveTab: targetTab,
         v113Group: v113GroupForNav(resolvedSectionId, options?.fieldKey, targetTab), // V11.0 (SECTION 20BN): the layered view opens the group of the setting or section
         v113GroupTab: targetTab,
@@ -10706,10 +10746,11 @@ function dispatchGameSettingsChange(
   const wpMfCampaignEpochRef = useRef(-1);
   // V9.9 (SECTION 20AS): a Rematch asked for on the end screen; the match is started by a layout effect once the reset
   // has rendered, so it starts from the reset state (not from the end screen's closure) and the menu is never painted.
-  const [wpMfPendingRematch, setWpMfPendingRematch] = useState<{ mode: GameModeSelection; difficulty: keyof typeof AI_DIFFICULTY_PROFILES } | null>(null);
+  const [wpMfPendingRematch, setWpMfPendingRematch] = useState<{ mode: GameModeSelection; difficulty: keyof typeof AI_DIFFICULTY_PROFILES; rival: number | null } | null>(null);
+  const chosenRivalRef = useRef<{ round: number; rival: number | null }>({ round: -1, rival: null });
   // V9.9 (SECTION 20AS): wpMfOverrides carries an explicit seed (scenario, campaign chapter, "play this seed again")
   // and/or the settings the new match starts with (a scenario's settings are not in this closure's gameSettings yet).
-  const initializeGameMode = useCallback((mode: GameModeSelection, difficulty: keyof typeof AI_DIFFICULTY_PROFILES = 'medium', wp8Start?: { characterIndex: number; startRegion: string; firstRun: boolean }, wpMfOverrides?: MatchStartOverrides) => {
+  const initializeGameMode = useCallback((mode: GameModeSelection, difficulty: keyof typeof AI_DIFFICULTY_PROFILES = 'medium', wp8Start?: { characterIndex: number; startRegion: string; firstRun: boolean; lessons?: boolean }, wpMfOverrides?: MatchStartOverrides) => {
       if (!skipPersistentAbandonPromptRef.current && shouldAskPersistentAbandon({
         settings: gameSettings,
         selectedMode: gameState.selectedMode,
@@ -10776,10 +10817,12 @@ function dispatchGameSettingsChange(
     setRngMasterSeed(wpMfMatchSeed, true);
 
     // V9.6 (SECTION 20AN): the guided first run brings its own character and start region.
-    const wp8CharacterIndex = wp8Start ? wp8Start.characterIndex : uiState.selectedCharacter;
+    const wp8CharacterIndex = wp8Start ? wp8Start.characterIndex : wpMfOverrides?.character ?? uiState.selectedCharacter;
     // V12.0: the rules this match plays by, once and for all: 1160 against one rival, 1210 where the contested rules were chosen, 1150 for other one-player matches, 1110 for a team, 1000 with the classic V10.0 rules.
     const newRules = v120RulesVersionForNewMatch({ ...wpMfSettings, contestedRules: wpMfOverrides?.contested ?? wpMfSettings.contestedRules }, mode, wp8Start?.firstRun === true);
-    const chosen = CHARACTERS[wp8CharacterIndex] || CHARACTERS[0], others = pickRandomCharacters(3, [wp8CharacterIndex]);
+    // V12.0: a rival chosen at the setup steps to the front of the draw, which is made either way: everything after it is dealt the same.
+    const chosen = CHARACTERS[wp8CharacterIndex] || CHARACTERS[0], drawn = pickRandomCharacters(3, [wp8CharacterIndex]), wanted = wpMfOverrides?.rival == null ? undefined : drawn.find(one => one.name === CHARACTERS[wpMfOverrides.rival!]?.name);
+    const others = wanted ? [wanted, ...drawn.filter(one => one !== wanted)] : drawn;
     const newTerms = v115TermsForNewMatch(newRules, chosen.name, others[0].name);
     const selectedCharacter = v115CharacterFor(chosen, newRules, newTerms?.talents?.player), aiCharacters = others.map((one, i) => v115CharacterFor(one, newRules, i === 0 ? newTerms?.talents?.ai : undefined));
     // V9.6 (SECTION 20AL): the match-shape deal seed comes from the same stream as the AI characters. V9.9 (SECTION
@@ -10972,14 +11015,15 @@ function dispatchGameSettingsChange(
         teamStrategicPlansByTeam: {},
         // V9.6 (SECTIONS 20AK / 20AL): the rival's line history and the match shape start fresh every match.
         opponentDialogue: undefined,
-        matchShape: createMatchShapeState({
+        matchShape: newTerms?.contest ? undefined : createMatchShapeState({
           mode, seed: wp6DealSeed, totalDays: Number(wpMfSettings.totalDays) || 30, settings: wpMfSettings,
           actors: nextTurnOrder.map(id => ({ id, side: ((id === 'player' ? playerActor : id === 'ai' ? enemyLeader : nextAdditionalActors[id])?.teamId === TEAM_OPPONENT_ID ? 'opponent' : 'player') as MatchShapeSide })),
           sideKeys: isTeamModeSelection(mode) ? { player: TEAM_PLAYER_ID, opponent: TEAM_OPPONENT_ID } : { player: 'player', opponent: 'ai' },
           v101: v101RulesVersionForNewMatch(wpMfSettings) >= V101_RULES_VERSION // V10.1 (SECTION 20BJ): the same stamp the match is given below
         }) ?? undefined,
         // V9.6 (SECTION 20AN): only the guided first run carries tutorial state; every other match starts without it.
-        firstRun: wp8Start?.firstRun ? createFirstRunState(0) : undefined
+        firstRun: wp8Start?.firstRun && !wp8Start.lessons ? createFirstRunState(0) : undefined,
+        firstLessons: wp8Start?.lessons ? firstLessonsBegin() : undefined // V12.0: on the Atlas the first match teaches one idea a day
       }
     });
     setAiActionQueue([]);
@@ -11110,7 +11154,7 @@ function dispatchGameSettingsChange(
     }
   }, [dispatchAuthoritativeGameActivityLedgerEvent, gameSettings, gameState?.day, gameState?.turnCounter, savedPreScenarioSettings]);
 
-  const startScenario = useCallback((scenario: GameScenario) => {
+  const startScenario = useCallback((scenario: GameScenario, character?: number) => {
     if (!savedPreScenarioSettings && !gameSettings.scenarioModeEnabled) {
       setSavedPreScenarioSettings({ ...gameSettings });
     }
@@ -11149,7 +11193,7 @@ function dispatchGameSettingsChange(
     };
     const diffKey = diffMap[scenario.difficulty] || 'medium';
 
-    initializeGameMode('scenario', diffKey, undefined, { seed: scenario.forcedSeed, settings: scenarioSettings });
+    initializeGameMode('scenario', diffKey, undefined, { seed: scenario.forcedSeed, settings: scenarioSettings, character });
 
     dispatchPlayer({
       type: 'UPDATE_MONEY',
@@ -11402,7 +11446,7 @@ function dispatchGameSettingsChange(
     setV99LeaveMatchOpen(false);
     // A scenario left mid-match gives the player's own rules back first, as its end screen does.
     const backToMenu = () => { if (leavingRestoresPreScenarioRules(gameState.selectedMode, gameSettings.scenarioModeEnabled)) restorePreScenarioSettings(); handleReturnToMenu(); };
-    if (wp8State?.active) {
+    if (wp8State?.active || firstLessonsClean(gameState.firstLessons)?.over === false) {
       // Leaving the guided first match ends the tutorial; without a record it would start again at every launch.
       writeFirstRunRecord(firstRunStorage(), 'skipped', Date.now());
       setGameSettings(prev => settingsAfterLeavingFirstRun(prev)); // W3S (finding q3-04): … and its tour ends with it
@@ -11976,6 +12020,12 @@ function dispatchGameSettingsChange(
     if (!writeCampaignSlot(storage, { ...readCampaignSlot(storage), campaign: next })) addNotification(CAMPAIGN_NOT_STORED_MESSAGE, 'warning', true, 'system');
     setWp98SlotRevision(v => v + 1);
   }, [gameSettings.rivalryCampaignEnabled, addNotification]);
+  /** Starts a match and remembers a chosen rival for as long as it is this match: "New match" brings the same one back. */
+  const startAgainst = (mode: GameModeSelection, difficulty: keyof typeof AI_DIFFICULTY_PROFILES, with_: MatchStartOverrides) => {
+    const before = v95MatchEpochRef.current;
+    initializeGameMode(mode, difficulty, undefined, with_);
+    chosenRivalRef.current = { round: v95MatchEpochRef.current === before ? before + 1 : v95MatchEpochRef.current, rival: with_.rival ?? null };
+  };
   const wp98LaunchChapter = useCallback((state: CampaignState) => {
     const epochBefore = v95MatchEpochRef.current;
     // V9.9 (SECTION 20AS): each chapter runs on its own seed, derived from the campaign seed (all eight used to share one).
@@ -11995,7 +12045,7 @@ function dispatchGameSettingsChange(
     setWp98Campaign(created);
     setWp98SlotRevision(v => v + 1);
     wp98ChapterBindingRef.current = null;
-    addNotification(`New campaign: ${created.rivalProfile.name} will be your rival in all ${CAMPAIGN_CHAPTER_COUNT} chapters.`, 'info', false, 'system');
+    if (gameSettings.atlasPlayScreen !== true) addNotification(`New campaign: ${created.rivalProfile.name} will be your rival in all ${CAMPAIGN_CHAPTER_COUNT} chapters.`, 'info', false, 'system');
   }, [gameSettings, addNotification]);
   const wp98StoredCampaign = useMemo<CampaignState | null>(() => {
     if (gameSettings.rivalryCampaignEnabled !== true) return null;
@@ -12005,11 +12055,11 @@ function dispatchGameSettingsChange(
   const wp98NewCampaign = useCallback(() => {
     const existing = wp98StoredCampaign;
     if (existing && existing.chapterStatus !== 'complete') {
-      showConfirmation('campaignNew', 'Start a new campaign?', `This replaces the campaign in progress — chapter ${existing.chapterIndex + 1} of ${CAMPAIGN_CHAPTER_COUNT} against ${existing.rivalProfile.name}.`, 'Start new campaign', wp98StartNewCampaign);
+      showConfirmation('campaignNew', 'Start a new campaign?', gameSettings.atlasPlayScreen === true ? `This replaces the one that has come to chapter ${existing.chapterIndex + 1} of ${CAMPAIGN_CHAPTER_COUNT}, with its results.` : `This replaces the campaign in progress — chapter ${existing.chapterIndex + 1} of ${CAMPAIGN_CHAPTER_COUNT} against ${existing.rivalProfile.name}.`, 'Start new campaign', wp98StartNewCampaign);
       return;
     }
     wp98StartNewCampaign();
-  }, [wp98StoredCampaign, showConfirmation, wp98StartNewCampaign]);
+  }, [wp98StoredCampaign, showConfirmation, wp98StartNewCampaign, gameSettings.atlasPlayScreen]);
   const wp98ContinueCampaign = useCallback(() => {
     const current = wp98StoredCampaign;
     if (gameSettings.rivalryCampaignEnabled !== true || !current) return;
@@ -14689,7 +14739,7 @@ function dispatchGameSettingsChange(
   useLayoutEffect(() => {
     if (!wpMfPendingRematch) return;
     setWpMfPendingRematch(null);
-    initializeGameMode(wpMfPendingRematch.mode, wpMfPendingRematch.difficulty);
+    startAgainst(wpMfPendingRematch.mode, wpMfPendingRematch.difficulty, { rival: wpMfPendingRematch.rival });
   }, [wpMfPendingRematch]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // V9.9 (SECTION 20AS): a scenario victory is written to this device's scenario records — once, and only when the
@@ -14723,7 +14773,7 @@ function dispatchGameSettingsChange(
   const v101DailyRestoreRef = useRef<{ values: Partial<GameSettingsState>; armed: boolean } | null>(null); // V10.1 (SECTION 20BJ): the player's own rules while the fixed-rules Daily runs
   const wpMjFiledRef = useRef<MatchJournalFiledMark | null>(null);
   const wpMjLiveEpochRef = useRef(-1);
-  const [wpMjPendingStart, setWpMjPendingStart] = useState<{ mode: GameModeSelection; difficulty: string; seed: number; dailyRules?: V101DailyRules; contested?: boolean } | null>(null); // V10.1 (SECTION 20BJ): dailyRules = the fixed-rules Daily
+  const [wpMjPendingStart, setWpMjPendingStart] = useState<{ mode: GameModeSelection; difficulty: string; seed: number; dailyRules?: V101DailyRules; contested?: boolean; rival?: number } | null>(null); // V10.1 (SECTION 20BJ): dailyRules = the fixed-rules Daily
   const wpMjOnMenu = gameState.gameMode === 'menu';
   // V10.1 (SECTION 20BJ): today's fixed-rules Daily, computed once per date key (the clock is read here, in the UI layer, only), not rebuilt on every menu render.
   const v101DailyDateKey = matchJournalDateKeyOf(new Date());
@@ -14759,7 +14809,8 @@ function dispatchGameSettingsChange(
     campaignChapter: gameSettings.rivalryCampaignEnabled === true && wpMfCampaignEpochRef.current === v95MatchEpochRef.current,
     dailyChallenge: readV101DailyChallenge(gameState), // V10.1 (SECTION 20BJ): a match started as the fixed-rules Daily files under its rules code
     actionsPerDay: Number(gameSettings.playerActionsPerDay), // V10.1 (SECTION 20BD): bests compare like with like
-    rules: gameState.rulesVersion
+    rules: gameState.rulesVersion,
+    rivalName: aiPlayer?.character?.name
   }) : null;
   const wpMjDraftText = wpMjDraft ? JSON.stringify(wpMjDraft) : '';
   useEffect(() => {
@@ -14783,7 +14834,7 @@ function dispatchGameSettingsChange(
       if (resolved.dailyRules && resolved.characterIndex !== null && v101DailyCharacterRef.current === null) v101DailyCharacterRef.current = uiState.selectedCharacter;
       if (resolved.characterIndex !== null && resolved.characterIndex !== uiState.selectedCharacter) updateUiState({ selectedCharacter: resolved.characterIndex });
       if (gameState.gameMode !== 'menu') { handleRestartGame(); dispatchGameState({ type: 'SET_GAME_MODE', payload: 'menu' }); }
-      setWpMjPendingStart({ mode: resolved.mode, difficulty: resolved.difficulty, seed: resolved.seed, ...(resolved.dailyRules ? { dailyRules: resolved.dailyRules } : {}), ...(resolved.asChosen ? {} : { contested: resolved.contested === true }) });
+      setWpMjPendingStart({ mode: resolved.mode, difficulty: resolved.difficulty, seed: resolved.seed, ...(resolved.dailyRules ? { dailyRules: resolved.dailyRules } : {}), ...(resolved.asChosen ? {} : { contested: resolved.contested === true }), ...(resolved.rival === undefined ? {} : { rival: resolved.rival }) });
     });
   }, [gameState.gameMode, handleRestartGame, uiState.selectedCharacter, updateUiState]);
   useLayoutEffect(() => {
@@ -14806,7 +14857,7 @@ function dispatchGameSettingsChange(
     // V11.5: a match from the journal is played by the rules it had, today's match by Classic; a typed seed by the rules chosen at the setup.
     const rules = wpMjPendingStart.contested ?? gameSettings.contestedRules === true;
     if (rules !== (gameSettings.contestedRules === true)) updateGameSetting('contestedRules', rules, { settingLabel: V115_CONTESTED_LABEL, section: 'Match Journal', source: 'direct_player_change' });
-    initializeGameMode(wpMjPendingStart.mode, wpMjPendingStart.difficulty, undefined, { seed: wpMjPendingStart.seed, contested: rules });
+    startAgainst(wpMjPendingStart.mode, wpMjPendingStart.difficulty, { seed: wpMjPendingStart.seed, contested: rules, rival: wpMjPendingStart.rival ?? null });
   }, [wpMjPendingStart]); // eslint-disable-line react-hooks/exhaustive-deps
   // V10.1 (SECTION 20BJ): the player's own rules come back once the Daily's match is over and they are at the menu (armed when the match was seen running). A reload mid-Daily
   // leaves the snapshot in storage; it is restored the next time the menu shows.
@@ -14824,7 +14875,8 @@ function dispatchGameSettingsChange(
     trackedSetGameSettings('direct_player_change', 'Daily Challenge rules (restored)', prev => ({ ...prev, ...values }));
   }, [gameState.gameMode]); // eslint-disable-line react-hooks/exhaustive-deps
   const wpMjClear = useCallback(() => {
-    showConfirmation('clearAiMemory', 'Clear the Match Journal?', 'This removes every recorded result, personal best, daily result and scenario tick from this device. It cannot be undone. Your saves and settings are not affected.', 'Clear journal', () => {
+    const words = gameSettings.atlasPlayScreen === true ? ['Clear your past matches?', 'Every result, your bests and the ticks of the scenarios go from this device. This cannot be undone. Your saves and settings stay.', 'Clear the list'] : ['Clear the Match Journal?', 'This removes every recorded result, personal best, daily result and scenario tick from this device. It cannot be undone. Your saves and settings are not affected.', 'Clear journal'];
+    showConfirmation('clearAiMemory', words[0], words[1], words[2], () => {
       const removed = clearMatchJournal(v99BrowserStorage());
       setWpMjScenarioCount(0); // V9.9 (SECTION 20AW, W4A — f2-05): the scenario ticks go with the journal
       wpMjFiledRef.current = null;
@@ -14832,7 +14884,7 @@ function dispatchGameSettingsChange(
       setWpMjJournal(emptyMatchJournal());
       addNotification(removed ? '📓 Match Journal cleared.' : '📓 Match Journal cleared for this session — it could not be removed from this device (storage is blocked).', removed ? 'info' : 'warning', false, 'system');
     });
-  }, [addNotification, showConfirmation]);
+  }, [addNotification, showConfirmation, gameSettings.atlasPlayScreen]);
 
   const handlePersistentMemoryToggle = useCallback(() => {
     if (gameSettings.aiPersistentMemoryEnabled) {
@@ -15201,14 +15253,7 @@ function dispatchGameSettingsChange(
     return cashValue + resourceValue + challengeValue;
   }, []);
 
-  const estimateRegionValue = useCallback((regionCode: string) => {
-    const region = REGIONS[regionCode];
-    if (!region) return 300;
-    const resourceBase = (REGIONAL_RESOURCES[regionCode] || []).reduce((sum, resource) => sum + getResourceMarketPrice(resource), 0);
-    const challengeBase = (region.challenges || []).reduce((sum: any, challenge: any) => sum + Math.floor(challenge.reward * 120), 0);
-    const adjacency = ((ADJACENT_REGIONS as Record<string, string[]>)[regionCode] || []).length * 70;
-    return Math.floor(220 + (resourceBase * 0.95) + (challengeBase * 0.35) + adjacency);
-  }, []);
+  const estimateRegionValue = dealRegionValue;
 
   const hasChallengeCompletionSince = useCallback((playerId: 'player' | 'ai', challengeName: string, acceptedAt?: number) => {
     const minTimestamp = typeof acceptedAt === 'number' ? acceptedAt : 0;
@@ -15237,7 +15282,7 @@ function dispatchGameSettingsChange(
     const resourcesOk = resourceChecks.every(check => check.ok);
 
     const challengeChecks = (proposal.termDetails?.challengeNames || []).map(challengeName => {
-      const actorId: 'player' | 'ai' = proposal.from === 'player' ? 'player' : 'ai';
+      const actorId = proposalPayer(proposal);
       const ok = hasChallengeCompletionSince(actorId, challengeName, proposal.acceptedAt);
       return { challengeName, ok };
     });
@@ -15337,19 +15382,13 @@ function dispatchGameSettingsChange(
     const regionValue = estimateRegionValue(proposal.region);
     const snapshot = getRegionControlSnapshot((currentDeposits || {})[proposal.region] || {});
     const currentlyAiControlled = snapshot.controllerId === 'ai';
-    const affordability = getProposalProgress(proposal, aiState);
+    const affordability = getProposalProgress(proposal, dealsRepaired(gameState) && proposalPayer(proposal) === 'player' ? playerRef.current : aiState);
     const isAffordable = affordability.completable || proposal.termType === 'custom';
     const valueRatio = regionValue > 0 ? (offerValue / regionValue) : 0;
     const aiControlCount = computeRegionControlStats(currentDeposits, []).totalControlled.ai || 0;
     const needsMoreRegions = aiControlCount < REGION_CONTROL_MAJORITY;
 
-    const negProfile = WIN_METRIC_PROFILES[gameSettings.winCondition]?.negotiation;
-    let acceptThreshold = negProfile?.acceptThreshold ?? 0.8;
-    if (style.key === 'aggressive') acceptThreshold -= 0.1;
-    if (style.key === 'defensive') acceptThreshold += 0.12;
-    if (style.key === 'economic') acceptThreshold += 0.08;
-    if (needsMoreRegions && (negProfile?.needsRegionAcceptBonus ?? 0) > 0) acceptThreshold -= negProfile.needsRegionAcceptBonus;
-    if (currentlyAiControlled) acceptThreshold += 0.16;
+    let acceptThreshold = dealThreshold(gameSettings.winCondition, dealStyle(aiState?.character?.aiStrategy), needsMoreRegions, currentlyAiControlled);
 
     const evaluatorId = resolveAiMemoryActorId(proposal.to) || resolveAiMemoryActorId(aiState?.id) || 'ai';
     const evaluatorActor = getActorState(proposal.to) || getActorState(evaluatorId) || getActorById(gameState, proposal.to) || aiState;
@@ -15402,9 +15441,10 @@ function dispatchGameSettingsChange(
       createdTurn: gameState.turnCounter || gameState.day || 1,
       timestamp: Date.now(),
       aiReasoning: `Counter generated by ${aiState.name || 'AI'}: ${REGIONS[original.region]?.name || original.region} requires stronger compensation.`,
-      counterProposalOf: original.id
+      counterProposalOf: original.id,
+      ...(dealsRepaired(gameState) ? { payer: 'player' as const } : {}) // it asks for more: the other side pays
     };
-  }, [createProposalId, gameState.turnCounter, gameState.day]);
+  }, [createProposalId, gameState.turnCounter, gameState.day, gameState.rulesVersion, gameState.selectedMode]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const buildAiProposal = useCallback((aiState: any, currentDeposits: RegionDeposits) => {
     if (gameState.selectedMode !== 'ai') return null;
@@ -15418,7 +15458,8 @@ function dispatchGameSettingsChange(
     if (pendingByAi >= maxPendingByAi) return null;
     if (aiRandom() > style.proposalVolume) return null;
 
-    const candidateRegions = Object.keys(REGIONS)
+    const asked = dealsRepaired(gameState) ? dealAsked(proposalsRef.current || [], 'ai') : null; // one offer for a region at a time
+    const candidateRegions = Object.keys(REGIONS).filter(regionCode => !asked?.has(regionCode))
       .map(regionCode => {
         const snapshot = getRegionControlSnapshot((currentDeposits || {})[regionCode] || {});
         const controlledByAi = snapshot.controllerId === 'ai';
@@ -15486,7 +15527,7 @@ function dispatchGameSettingsChange(
       timestamp: Date.now(),
       aiReasoning: `${aiState.name || 'AI'} proposes to secure ${REGIONS[best.regionCode]?.name || best.regionCode} (${style.label} style, ${winProfile.weights.spendingFocusName}).`
     } as Proposal;
-  }, [createProposalId, estimateRegionValue, gameSettings.winCondition, gameState.selectedMode, gameState.turnCounter, gameState.day, getAiNegotiationStyle, aiRandom]);
+  }, [createProposalId, estimateRegionValue, gameSettings.winCondition, gameState.selectedMode, gameState.rulesVersion, gameState.turnCounter, gameState.day, getAiNegotiationStyle, aiRandom]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const completeProposal = useCallback((
     proposal: Proposal,
@@ -15496,7 +15537,7 @@ function dispatchGameSettingsChange(
     workingHistory: RegionControlStats['controlHistory'],
     options?: { manual?: boolean; silent?: boolean }
   ) => {
-    const actorId = proposal.from === 'ai' ? 'ai' : 'player';
+    const actorId = proposalPayer(proposal);
     const receiverId = actorId === 'player' ? 'ai' : 'player';
     const actorState = actorId === 'player' ? workingPlayer : workingAi;
     const receiverState = receiverId === 'player' ? workingPlayer : workingAi;
@@ -15552,7 +15593,7 @@ function dispatchGameSettingsChange(
     const regionEntry = { ...(nextDeposits[proposal.region] || {}) };
     const beforeSnapshot = getRegionControlSnapshot(regionEntry);
     const highestDeposit = beforeSnapshot.highestDeposit;
-    regionEntry[actorId] = Math.max(Math.floor(regionEntry[actorId] || 0), highestDeposit + 1);
+    regionEntry[actorId] = Math.max(Math.floor(regionEntry[actorId] || 0), highestDeposit + 1, dealsRepaired(gameState) ? REGION_MIN_CONTROL_STAKE : 0);
     nextDeposits[proposal.region] = regionEntry;
     const afterSnapshot = getRegionControlSnapshot(regionEntry);
 
@@ -15609,6 +15650,8 @@ function dispatchGameSettingsChange(
     gameSettings.negotiationOptions.autoCompleteReadyTasks,
     gameSettings.negotiationOptions.confirmExpensiveTasks,
     gameState.day,
+    gameState.rulesVersion,
+    gameState.selectedMode,
     getControllerDisplayName,
     getProposalProgress
   ]);
@@ -15624,14 +15667,15 @@ function dispatchGameSettingsChange(
     if (gameSettings?.autoModeSettings?.autoModeEnabled) {
       dispatchGameState({ type: 'EVALUATE_AUTO_MODE_TURN_STEP', payload: { settings: gameSettings, options: { actorId: _sourcePlayer, boundaryType: 'actor_turn_completed' } } });
     }
-    if (!gameSettings.negotiationMode || !isCompetitiveMode || gameState.selectedMode === 'team_ai_vs_ai') {
+    if (!gameSettings.negotiationMode || !offersPossible || gameState.selectedMode === 'team_ai_vs_ai') {
       updatePendingProposalCount(proposalsRef.current || []);
       return;
     }
 
     let proposals = [...(proposalsRef.current || [])];
     let logs = [...(negotiationLogsRef.current || [])];
-    let workingPlayer = { ...player };
+    const startPlayer = kernelGame.on ? playerRef.current : player; // V12.0: as it is now, not as it was last drawn
+    let workingPlayer = { ...startPlayer };
     let workingAi = { ...aiPlayerRef.current };
     let workingDeposits = sanitizeRegionDeposits(regionDepositsRef.current);
     let workingHistory = [...(regionControlHistoryRef.current || [])];
@@ -15742,7 +15786,7 @@ function dispatchGameSettingsChange(
       addNotification(`New proposal from ${workingAi.name}: ${REGIONS[generatedProposal.region]?.name || generatedProposal.region}.`, 'info', true, 'proposal_received');
     }
 
-    const activeAiProposals = proposals.filter(proposal => proposal.status === 'accepted' && proposal.from === 'ai');
+    const activeAiProposals = proposals.filter(proposal => proposal.status === 'accepted' && proposalPayer(proposal) === 'ai');
     activeAiProposals.forEach(activeProposal => {
       const valuation = getProposalTermValue(activeProposal);
       const regionValue = estimateRegionValue(activeProposal.region);
@@ -15791,7 +15835,7 @@ function dispatchGameSettingsChange(
     // Subsystem B: Task Completion
     const activeAccepted = proposals.filter(proposal => proposal.status === 'accepted');
     activeAccepted.forEach(activeProposal => {
-      const actorId = activeProposal.from === 'ai' ? 'ai' : 'player';
+      const actorId = proposalPayer(activeProposal);
       const actorState = actorId === 'player' ? workingPlayer : workingAi;
       const progress = getProposalProgress(activeProposal, actorState);
       if (progress.completable || activeProposal.termType === 'custom') {
@@ -15866,7 +15910,7 @@ function dispatchGameSettingsChange(
       });
     }
 
-    if (workingPlayer.money !== player.money || workingPlayer.inventory !== player.inventory) {
+    if (workingPlayer.money !== startPlayer.money || workingPlayer.inventory !== startPlayer.inventory) {
       dispatchPlayer({ type: 'MERGE_STATE', payload: { money: workingPlayer.money, inventory: workingPlayer.inventory } });
     }
     if (workingAi.money !== aiPlayerRef.current.money || workingAi.inventory !== aiPlayerRef.current.inventory) {
@@ -15878,6 +15922,12 @@ function dispatchGameSettingsChange(
     }
 
     updateRegionControlData(workingDeposits, workingHistory);
+    // V12.0: the night, and with it the count at the end of a match, may follow in this same instant, before anything is drawn. It reads the mirrors, so they move now.
+    if (kernelGame.on) {
+      playerRef.current = { ...playerRef.current, money: workingPlayer.money, inventory: workingPlayer.inventory };
+      aiPlayerRef.current = { ...aiPlayerRef.current, money: workingAi.money, inventory: workingAi.inventory };
+      gameStateLiveRef.current = { ...gameStateLiveRef.current, regionDeposits: workingDeposits };
+    }
 
     const nextCenter: NegotiationCenterState = {
       ...(negotiationCenterRef.current || createDefaultNegotiationCenterState()),
@@ -15908,7 +15958,7 @@ function dispatchGameSettingsChange(
     gameState.day,
     gameState.turnCounter,
     gameState.selectedMode,
-    isCompetitiveMode,
+    offersPossible,
     getProposalProgress,
     getProposalTermValue,
     player,
@@ -15934,7 +15984,7 @@ function dispatchGameSettingsChange(
       addNotification('Negotiations are disabled during full AI simulation.', 'warning', false, 'system');
       return false;
     }
-    if (!isCompetitiveMode) {
+    if (!offersPossible) {
       addNotification('Negotiations are available in competitive modes only.', 'warning', false, 'system');
       return false;
     }
@@ -16004,7 +16054,7 @@ function dispatchGameSettingsChange(
     });
     addNotification(`Proposal sent to ${getControllerDisplayName(payload.to)}.`, 'success', false, 'system');
     return true;
-  }, [addNotification, buildNegotiationStats, createProposalId, gameSettings.negotiationMode, gameState.day, gameState.turnCounter, gameState.selectedMode, getActorTeamId, getControllerDisplayName, isCompetitiveMode, updateNegotiationData]);
+  }, [addNotification, buildNegotiationStats, createProposalId, gameSettings.negotiationMode, gameState.day, gameState.turnCounter, gameState.selectedMode, getActorTeamId, getControllerDisplayName, offersPossible, updateNegotiationData]);
 
   const respondToProposal = useCallback((proposalId: string, action: 'accept' | 'decline') => {
     const proposal = (proposalsRef.current || []).find(candidate => candidate.id === proposalId);
@@ -16041,10 +16091,10 @@ function dispatchGameSettingsChange(
     commitProposalMemory(proposal, action === 'accept');
   }, [addNotification, buildNegotiationStats, commitProposalMemory, gameState.day, updateNegotiationData, updatePendingProposalCount]);
 
-  const cancelProposal = useCallback((proposalId: string) => {
+  const cancelProposal = useCallback((proposalId: string, sure = false) => {
     const proposal = (proposalsRef.current || []).find(candidate => candidate.id === proposalId);
     if (!proposal || !['pending', 'accepted'].includes(proposal.status)) return;
-    if (gameSettings.negotiationOptions.confirmCancelProposal && !window.confirm('Cancel this proposal?')) {
+    if (!sure && gameSettings.negotiationOptions.confirmCancelProposal && !window.confirm('Cancel this proposal?')) {
       return;
     }
     const proposals: Proposal[] = (proposalsRef.current || []).map(candidate =>
@@ -16133,6 +16183,12 @@ function dispatchGameSettingsChange(
     updateRegionControlData
   ]);
 
+  /** V12.0: true when this match on the Atlas has no deals. The line on the map says why. */
+  const noDealsHere = (): boolean => {
+    if (!atlasShownRef.current || dealRules({ gameState, settings: gameSettings }).offers) return false;
+    atlasDesk.say(contested ? 'There are no deals in this match: influence decides who holds a region.' : isCompetitiveMode || gameState.selectedMode === 'scenario' ? 'There are no deals in this match: "Regions by agreement" is off.' : 'There is nobody to make a deal with in this match.', 'plain');
+    return true;
+  };
   const setNegotiationCenterOpen = useCallback((isOpen: boolean) => {
     updateUiState({ showNegotiationCenter: isOpen });
     updateNegotiationData({
@@ -18662,10 +18718,8 @@ function dispatchGameSettingsChange(
       return false;
     }
 
-    const creditScore = gameSettings.creditScoreEnabled ? (actor.creditScore || 50) : 50;
-    const creditRange = getCreditScoreRange(creditScore);
     // V9.6 (SECTION 20AL): an underdog locks in a lighter rate (× 1 while inactive).
-    const actualInterestRate = tier.baseInterestRate * creditRange.multiplier * gameSettings.loanTierUnlockSpeedMultiplier * (wp6LoanMultRef.current ? wp6LoanMultRef.current(actorId) : 1);
+    const actualInterestRate = advancedLoanRate(tier, actor.creditScore, gameSettings, wp6LoanMultRef.current ? wp6LoanMultRef.current(actorId) : 1);
     const newLoan: AdvancedLoan = {
       id: nextCorrelationId(globalDeterministicCounters, 'loan'),
       tierId: tier.id,
@@ -18798,14 +18852,14 @@ function dispatchGameSettingsChange(
     return true;
   }, [addNotification, gameSettings.creditScoreEnabled, gameSettings.earlyRepaymentEnabled, gameState, getActorDisplayName, getActorState, isAdvancedLoansEnabledForActor, updateActorState, dispatchAuthoritativeGameActivityLedgerEvent]);
 
-  const takeAdvancedLoan = useCallback((tierId: string, isEvent: boolean = false, eventId?: string) => {
-    if (!isEvent && v96BlockHumanAction('Taking a loan')) return;
-    takeAdvancedLoanForActor('player', tierId, isEvent, eventId, { closeModal: true });
+  const takeAdvancedLoan = useCallback((tierId: string, isEvent: boolean = false, eventId?: string): boolean | null => {
+    if (!isEvent && v96BlockHumanAction('Taking a loan')) return null;
+    return takeAdvancedLoanForActor('player', tierId, isEvent, eventId, { closeModal: true }) || null; // null: the game has said why not
   }, [takeAdvancedLoanForActor]);
 
-  const repayAdvancedLoan = useCallback((loanId: string, isEarlyRepayment: boolean = false) => {
-    if (v96BlockHumanAction('Loan repayment')) return;
-    repayAdvancedLoanForActor('player', loanId, isEarlyRepayment);
+  const repayAdvancedLoan = useCallback((loanId: string, isEarlyRepayment: boolean = false): boolean | null => {
+    if (v96BlockHumanAction('Loan repayment')) return null;
+    return repayAdvancedLoanForActor('player', loanId, isEarlyRepayment) || null;
   }, [repayAdvancedLoanForActor]);
 
   // V9.9 (SECTION 20AU): the bankruptcy safety net sells only what gets the actor back over the line, dearest goods
@@ -19058,13 +19112,15 @@ function dispatchGameSettingsChange(
   }, [player.level]);
 
   // Handle double or nothing
-  const handleDoubleOrNothing = useCallback(() => {
-    if (v96BlockHumanAction('Double or Nothing')) return;
-    if (!gameState.doubleOrNothingAvailable || gameState.lastChallengeReward <= 0) return;
+  /** True = the draw was won, false = lost, null = there was none. */
+  const handleDoubleOrNothing = useCallback((): boolean | null => {
+    let drawn: boolean | null = null;
+    if (v96BlockHumanAction('Double or Nothing')) return drawn;
+    if (!gameState.doubleOrNothingAvailable || gameState.lastChallengeReward <= 0) return drawn;
     // V9.9 (SECTION 20AU): the reward at risk must still be in hand — with less cash a loss took only what was there.
     if (!v99DoubleOrNothingStakeCovered(Number(player.money) || 0, gameState.lastChallengeReward)) {
       addNotification(`Double or Nothing risks the ${fmtMoney(Number(gameState.lastChallengeReward))} you just won — you need that much cash in hand.`, 'warning');
-      return;
+      return drawn;
     }
 
     executeUniversalActionPipeline(
@@ -19089,6 +19145,7 @@ function dispatchGameSettingsChange(
       (attempt) => {
         const doubleReward = gameState.lastChallengeReward * 2;
         const success = drawGameplayRandom('Combat') < 0.5; // 50/50 chance
+        drawn = success;
 
         if (success) {
           dispatchPlayer({ type: 'UPDATE_MONEY', payload: gameState.lastChallengeReward }); // Add the extra amount
@@ -19103,10 +19160,11 @@ function dispatchGameSettingsChange(
         updateUiState({ showDoubleOrNothing: false });
       }
     );
+    return drawn;
   }, [gameState.doubleOrNothingAvailable, gameState.lastChallengeReward, addNotification, updatePersonalRecords, player, isTeamMode, dispatchAuthoritativeGameActivityLedgerEvent]);
 
     // V9.6 (SECTION 20AL): match-shape bridges (re-assigned every render; inert while the flag is off or outside rival modes).
-    const wp6Tuning = resolveMatchShapeTuning(gameSettings);
+    const wp6Tuning = resolveMatchShapeTuning(contested && v120PlanningRival(gameState.rulesVersion) ? { ...gameSettings, matchShapeEnabled: false } : gameSettings); // V12.0: the contested rules shape a match themselves; its objectives would change a result that the screen has already told
     const wp6Live = wp6Tuning.enabled && wp6State !== null && isMatchShapeMode(gameState.selectedMode);
     const wp6Turn = Number(gameState.turnCounter) || 0;
     const wp6HumanId = String(player.id || 'player');
@@ -19336,7 +19394,8 @@ function dispatchGameSettingsChange(
         boosts: [
           { fare: wp6TravelMultRef.current?.('player') ?? 1, interest: wp6LoanMultRef.current?.('player') ?? 1 },
           { fare: wp6TravelMultRef.current?.('ai') ?? 1, interest: wp6LoanMultRef.current?.('ai') ?? 1 }
-        ]
+        ],
+        again: failedChallengeData?.challenge?.name === GRAND_TOUR_FINAL_CHALLENGE.name
       }),
       dice: () => globalRngRegistry,
       write: ({ player: mine, ai: theirs, cash, match }) => {
@@ -19415,7 +19474,7 @@ function dispatchGameSettingsChange(
     // V9.9 (SECTION 20AU): the ability of THIS attempt (resolveChallengeAttemptAbility — the same two rules that were
     // written out here). "Retry Challenge" names it explicitly: the React state it used to set had not been rendered
     // yet when the attempt ran, so the retry got no bonus and the +20% landed on the next challenge instead.
-    const v99Attempt = resolveChallengeAttemptAbility({ activeAbility: activeSpecialAbility, override: v99AbilityOverride, baseChance: successChance, difficulty: challenge.difficulty });
+    const v99Attempt = resolveChallengeAttemptAbility({ activeAbility: activeSpecialAbility, override: v99AbilityOverride, baseChance: successChance, difficulty: challenge.difficulty, second: kernelTalentsOf(player.character).second });
     const v99Ability = v99Attempt.ability;
     // Calculate Odds: Guarantee success on challenges under difficulty 2
     const hasCalculateOdds = v99Ability === 'Calculate Odds';
@@ -19931,6 +19990,7 @@ function dispatchGameSettingsChange(
   const buyInvestment = useCallback((regionCode: string, options?: { rootEventId?: string; parentEventId?: string; correlationChain?: string[] }) => {
     if (!gameSettings.investmentsEnabled || !isHumanPlayerTurn(gameState)) return;
     if (isContestedMatch(gameState)) { addNotification('In this match businesses belong to the map: buy one in the region where you stand, under "More you can do here".', 'info'); return; } // V11.5
+    if (kernelGame.button('buy_investment', { regionCode }) !== null) return; // V12.0: the shared rulebook
     const investment = REGIONAL_INVESTMENTS[regionCode];
     if (!investment) return;
 
@@ -19996,10 +20056,12 @@ function dispatchGameSettingsChange(
     );
   }, [gameSettings.investmentsEnabled, gameState.currentTurn, player, addNotification, incrementAction, isTeamMode, getActorState, dispatchAuthoritativeGameActivityLedgerEvent, evaluateEconomySpendingApproval, getEffectiveGameSettingsForTeam, gameState]);
 
-  const buyEquipment = useCallback((itemId: string, options?: { rootEventId?: string; parentEventId?: string; correlationChain?: string[] }) => {
-    if (!gameSettings.equipmentShopEnabled || !isHumanPlayerTurn(gameState)) return;
+  /** True = bought, null = it could not be. */
+  const buyEquipment = useCallback((itemId: string, options?: { rootEventId?: string; parentEventId?: string; correlationChain?: string[] }): boolean | null => {
+    let bought: boolean | null = null;
+    if (!gameSettings.equipmentShopEnabled || !isHumanPlayerTurn(gameState)) return bought;
     const item = SHOP_ITEMS.find(candidate => candidate.id === itemId || candidate.name === itemId || candidate.id.toLowerCase() === itemId.toLowerCase());
-    if (!item) return;
+    if (!item) return bought;
     // V9.6 (SECTION 20AH): regional reputation moves shop prices ±10% (unchanged while approaches are off).
     const effectiveCost = applyReputationToShopPrice(getEffectiveItemCost(item, player, gameState), player, player.currentRegion, gameSettings);
 
@@ -20007,7 +20069,7 @@ function dispatchGameSettingsChange(
     const { afford: apAfford, remaining: apRemaining } = canActorAffordActionPoints(player, 'equipment_purchase', gameSettings);
     if (!apAfford) {
       addNotification(`Action limit reached. Equipment purchase requires ${equipApCost} AP (${apRemaining} remaining).`, 'warning');
-      return;
+      return bought;
     }
 
     executeUniversalActionPipeline(
@@ -20065,6 +20127,7 @@ function dispatchGameSettingsChange(
         }
       },
       (_attempt) => {
+        bought = true;
         dispatchPlayer({ type: 'UPDATE_MONEY', payload: -effectiveCost });
         dispatchPlayer({ type: 'MERGE_STATE', payload: { equipment: [...(player.equipment || []), itemId] } });
         addNotification(`Purchased ${item.name} for ${fmtMoney(effectiveCost)}.`, 'success', true);
@@ -20073,6 +20136,7 @@ function dispatchGameSettingsChange(
         }
       }
     );
+    return bought;
   }, [gameSettings.equipmentShopEnabled, gameState.currentTurn, gameState.turnCounter, gameState.weather, gameState.season, player, addNotification, incrementAction, isTeamMode, getActorState, dispatchAuthoritativeGameActivityLedgerEvent, evaluateEconomySpendingApproval, getEffectiveGameSettingsForTeam, gameState]);
 
   // V9.9 (SECTION 20AR): what a recommendation's "Do It" runs when the player presses it — the handlers above, i.e.
@@ -20220,42 +20284,37 @@ function dispatchGameSettingsChange(
     v99CommitCraft();
   }, [gameState.currentTurn, player, gameSettings, canCraftRecipe, addNotification, incrementAction, requestActionOverrideForAction]);
 
-  const useSabotage = useCallback((sabotageId: string, targetActorId?: string) => {
-    if (!gameSettings.sabotageEnabled || !isCompetitiveMode || !isHumanPlayerTurn(gameState)) return;
+  /** True = it works, false = it failed and the money is gone, null = it could not be tried. */
+  const useSabotage = useCallback((sabotageId: string, targetActorId?: string): boolean | null => {
+    if (!gameSettings.sabotageEnabled || !isCompetitiveMode || !isHumanPlayerTurn(gameState)) return null;
     const sabotage = SABOTAGE_ACTIONS.find(candidate => candidate.id === sabotageId);
-    if (!sabotage) return;
+    if (!sabotage) return null;
 
     const sabotageApCost = getActionPointCost('sabotage', gameSettings, false);
     const { afford: apAfford, remaining: apRemaining } = canActorAffordActionPoints(player, 'sabotage', gameSettings);
     if (!apAfford) {
       addNotification(`Action limit reached. Sabotage requires ${sabotageApCost} AP (${apRemaining} remaining).`, 'warning');
-      return;
+      return null;
     }
     const resolvedTargetId = targetActorId || sabotageTargetId || primaryOpponentActor?.id || 'ai';
     const targetActor = getActorState(resolvedTargetId);
-    if (!targetActor || targetActor.teamId === player.teamId) return;
+    if (!targetActor || targetActor.teamId === player.teamId) return null;
     if (hasActiveDebuff(targetActor.debuffs, sabotageId)) {
       addNotification('That sabotage effect is already active.', 'warning');
-      return;
+      return null;
     }
     if (player.money < sabotage.cost) {
       addNotification('Not enough money for sabotage.', 'error');
-      return;
+      return null;
     }
     if (gameSettings.regionalStandingEnabled) {
-      const targetRegion = targetActor.currentRegion || 'NSW';
-      const targetStanding = getActorRegionalStanding(gameState, resolvedTargetId, targetRegion);
-      const attackerStanding = getActorRegionalStanding(gameState, player.id, targetRegion);
-      const sabotageResistance = Math.min(0.50, Math.max(0, targetStanding * 0.005));
-      const attackerBonus = Math.min(0.25, Math.max(0, attackerStanding * 0.0025));
-      const successChance = 0.70 - sabotageResistance + attackerBonus;
-      if (drawGameplayRandom('Sabotage') > successChance) {
+      if (drawGameplayRandom('Sabotage') > sabotageChance(gameState, player.id, { id: resolvedTargetId, currentRegion: targetActor.currentRegion })) {
         dispatchPlayer({ type: 'UPDATE_MONEY', payload: -sabotage.cost });
         addNotification(`Sabotage attempt failed! ${targetActor.name}'s regional standing resisted the attempt.`, 'warning', true);
         if (sabotageApCost > 0) {
           dispatchPlayer({ type: 'CONSUME_ACTION_POINTS', payload: { cost: sabotageApCost, actionId: 'sabotage' } });
         }
-        return;
+        return false;
       }
     }
     updateActorState(resolvedTargetId, (prev: any) => ({
@@ -20268,6 +20327,7 @@ function dispatchGameSettingsChange(
     if (sabotageApCost > 0) {
       dispatchPlayer({ type: 'CONSUME_ACTION_POINTS', payload: { cost: sabotageApCost, actionId: 'sabotage' } });
     }
+    return true;
   }, [gameSettings.sabotageEnabled, isCompetitiveMode, gameState.currentTurn, sabotageTargetId, primaryOpponentActor, getActorState, player.teamId, player.money, addNotification, updateActorState, incrementAction]);
 
   const retryFailedChallenge = useCallback(() => {
@@ -20359,7 +20419,8 @@ function dispatchGameSettingsChange(
       finalDay: isFinalPlayableDay(gameState.day, gameSettings.totalDays) // V9.9 (SECTION 20AS, W3F1): the question says that this ends the match
     });
     if (prompt.type) {
-      showConfirmation(prompt.type, prompt.title, prompt.message, prompt.confirmText, confirmEndTurn);
+      const words = prompt.type === 'endDay' && atlasShownRef.current ? endOfDayWords({ actions: getRemainingActionPoints(player, gameSettings), goods: unsoldCount, last: isFinalPlayableDay(gameState.day, gameSettings.totalDays) }) : prompt;
+      showConfirmation(prompt.type, words.title, words.message, words.confirmText, confirmEndTurn);
     } else {
       confirmEndTurn();
     }
@@ -22128,7 +22189,7 @@ function dispatchGameSettingsChange(
       projectedPlayer = playerRef.current;
       projectedAi = aiPlayerRef.current;
       const story = kernelNightStory(turned.before, turned.after, turned.night, String(projectedAi.name || 'The rival'));
-      [...(gameSettings.showDayTransition ? story.slice(1) : story), ...(optional?.notes ?? [])].forEach(note => hands.say(note));
+      (gameSettings.showDayTransition ? story.slice(1) : story).forEach(note => hands.say(note));
     } else {
       // Build projected states for daily maintenance before committing
 
@@ -22527,6 +22588,7 @@ function dispatchGameSettingsChange(
         const wp5Taunt = wp5SpeakRef.current?.('taunt', String(projectedAi?.id || 'ai'), { mood: newMood }) || null;
         const taunt = wp5Taunt || moodState.messages[Math.floor(tauntRandom() * moodState.messages.length)];
         addNotification(`${moodState.emoji} ${wp5Taunt ? String(projectedAi?.name || 'AI') : 'AI'}: "${taunt}"`, 'ai', false);
+        atlasDesk.speak(newDay, `${String(projectedAi?.name || 'Your rival').replace(/ AI$/u, '')}: “${taunt}”`);
       }
     }
 
@@ -35572,6 +35634,26 @@ function dispatchGameSettingsChange(
   const v94MotionMode = resolveUiMotionMode(gameSettings);
   // V10.1 (SECTION 20BF): Text size. accessibilitySettings.textScaleMultiplier was sanitised and read by nothing; 1.0 changes nothing, anything else scales <html>'s font size (and the 9/10/11 px text, see v101TextScaleCss).
   const v101TextScale = v101TextScaleClamp(gameSettings.accessibilitySettings?.textScaleMultiplier);
+  // V12.0: with the new look every window of the game is drawn like the Atlas; it is opened by the same flags as before.
+  const newLook = gameSettings.atlasPlayScreen === true || atlasShown;
+  const lookReader = { calm: resolveFeelMotion(gameSettings, wp4OsReduced) === 'reduced', textSize: v101TextScale };
+  const dealWorld: DealWorld = { gameState, settings: gameSettings, you: player, foe: aiPlayer };
+  const atlasTurn: AtlasTurn = playerControlState.copilotHoldsControl ? 'copilot' : isHumanPlayerTurn(gameState, player) ? 'you' : 'rival';
+  // The presses of contracts and deals on the map, from their windows and from the Adviser tab.
+  /** A purchase from a window over the map: the map's own button, with everything that belongs to it. */
+  const buyOnMap = (key: string, shown: KernelState): void => { if (atlasHandsRef.current) atlasDesk.press(key, shown, atlasHandsRef.current); };
+  const pressDeal = (kind: DealPress, id: string, cash = 0): void => {
+    switch (kind) {
+      case 'accept': case 'deliver': case 'fulfil': v111PressWorldButton(kind, { contractId: id }); return;
+      case 'agree': respondToProposal(id, 'accept'); return;
+      case 'deal': respondToProposal(id, 'accept'); completeProposalManually(id); return;
+      case 'decline': respondToProposal(id, 'decline'); return;
+      case 'settle': completeProposalManually(id); return;
+      case 'withdraw': cancelProposal(id, true); return;
+      case 'offer': createProposal({ to: 'ai', region: id, termType: 'cash', termDetails: { cashAmount: cash } });
+    }
+  };
+  const drawPage = (surface: string, page: AtlasPage, on: GamePageHands) => <GamePage page={page} on={on} level={globalUISurfaceManager.getZIndex(surface)} reader={lookReader} />;
   useEffect(() => v101ApplyTextScale(v101TextScale), [v101TextScale]);
   // V10.1 (SECTION 20BF): the Strategy Planner modal's own plan state, for this session only (the game does not run plans, so nothing is written into the match or its saves); cleared when a match ends.
   const [v101PlannerSession, setV101PlannerSession] = useState<StrategyPlannerState | null>(null);
@@ -35714,10 +35796,20 @@ function dispatchGameSettingsChange(
   const wp8StartFirstRun = useCallback(() => {
     const characterIndex = firstRunCharacterIndex(CHARACTERS);
     updateUiState({ selectedCharacter: characterIndex });
-    initializeGameMode('ai', FIRST_RUN_DIFFICULTY, { characterIndex, startRegion: FIRST_RUN_START_REGION, firstRun: true });
+    // V12.0: on the Atlas the match itself teaches, one idea a day; the older page keeps its tour.
+    const lessons = gameSettings.atlasPlayScreen === true && atlasMisfit({ selectedMode: 'ai', rulesVersion: V120_RULES_VERSION }, gameSettings, false) === '';
+    initializeGameMode('ai', FIRST_RUN_DIFFICULTY, { characterIndex, startRegion: FIRST_RUN_START_REGION, firstRun: true, lessons });
+    if (lessons) return;
     glDispatch([{ kind: 'welcome', welcome: 'basics', turn: 0 }]);
     addNotification(`🎓 Welcome! Your first match: ${FIRST_RUN_GOAL.text}. Travel, challenges and selling are all you need — more tools unlock as they become useful.`, 'info', true, 'system');
-  }, [addNotification, glDispatch, initializeGameMode, updateUiState]);
+  }, [addNotification, gameSettings, glDispatch, initializeGameMode, updateUiState]);
+  /** V12.0: what the first match has taught so far stays with it. After the first week the browser remembers that it is done. */
+  const keepLessons = (lessons: FirstLessons) => {
+    dispatchGameState({ type: 'V120_FIRST_LESSONS', payload: lessons });
+    if (!lessons.over) return;
+    writeFirstRunRecord(firstRunStorage(), 'completed', Date.now());
+    setGameSettings(prev => (prev.guidedFirstRunEnabled === false ? prev : { ...prev, guidedFirstRunEnabled: false }));
+  };
   const wp8LaunchCheckedRef = useRef(false);
   useEffect(() => {
     // First launch only: skip the menu and start the guided match. A record means this browser has seen the tour.
@@ -36342,10 +36434,33 @@ function dispatchGameSettingsChange(
     ];
   };
 
+  /** One of the settings of the short list, changed in its window or in the setup of a match. */
+  const changePlayerSetting = (key: string, value: AtlasFieldValue, where: string): void => {
+    if (key === 'theme') updateUiState({ theme: value });
+    else if (key === 'experienceMode' || key === 'guidedFirstRunEnabled') wp8SimpleSettingChange(key, value);
+    else trackedSetGameSettings('direct_player_change', where, prev => playerSettingPut(prev, key, value));
+    if (key === 'atlasPlayScreen') updateUiState({ showSettings: false });
+  };
+  const drawSettings = () => {
+    const running = gameState.gameMode === 'game';
+    return <AtlasOver level={globalUISurfaceManager.getZIndex('settings_hub')} reader={lookReader}>
+      <SettingsPlay settings={gameSettings} theme={uiState.theme} running={running} contested={contested} quiet={Object.values(dontAskAgain).filter(Boolean).length} start={uiState.settingsStart} hands={{
+        set: (key, value) => changePlayerSetting(key, value, 'Settings'),
+        usual: () => showConfirmation('settingsPreset', 'Put these settings back?', `Every setting of this window goes back to how the game comes${running ? ', except the rules of the match you are playing' : ''}. Your saves stay.`, 'Put back', () => {
+          updateUiState({ theme: 'dark' });
+          trackedSetGameSettings('direct_player_change', 'Settings', prev => PLAYER_SETTINGS.filter(one => one.key !== 'theme' && !(one.rule && running)).reduce((all, one) => playerSettingPut(all, one.key, playerSettingUsual(one)), prev));
+        }),
+        askAgain: () => setDontAskAgain({ ...DEFAULT_DONT_ASK }),
+        older: query => navigateToSettings('home', undefined, { searchQuery: query }),
+        close: () => updateUiState({ showSettings: false })
+      }} />
+    </AtlasOver>;
+  };
+
   // Settings Modal
   const renderSettingsModal = () => {
     if (!uiState.showSettings) return null;
-
+    if (newLook && !uiState.settingsEverything) return drawSettings();
 
     let depReport: SettingsDependencyReport;
     try {
@@ -39230,7 +39345,7 @@ function dispatchGameSettingsChange(
                 </div>
               </SettingsSection>
 
-              <SettingsSection id="interface.atlas" tab="interfaceAcc" title="🗺️ Atlas play screen" chips={['Off by default']} fieldKeys={['atlasPlayScreen']}>
+              <SettingsSection id="interface.atlas" tab="interfaceAcc" title="🗺️ Atlas play screen" chips={['On by default']} fieldKeys={['atlasPlayScreen']}>
                 <AtlasSettingRow
                   on={gameSettings.atlasPlayScreen === true}
                   misfit={gameState.gameMode === 'game' ? atlasMisfit(gameState, gameSettings, wp8State?.active === true) : ''}
@@ -48202,6 +48317,27 @@ function dispatchGameSettingsChange(
   // Save/Load Game Modal
   const renderSaveLoadModal = () => {
     if (!uiState.showSaveLoadModal) return null;
+    if (newLook) {
+      const close = () => updateUiState({ showSaveLoadModal: false }), line = autosaveLineShown(v99mr.status) ? describeAutosaveLine(v99mr.status, gameState.gameMode === 'game', Date.now()) : null;
+      const needsSetting = v101ReplayStudioNeedsSetting({ recordingOn: gameSettings.aiReplayRecordingEnabled === true, hasRecording: Boolean(replayRecordingRef.current), hasLoadedReplay: Boolean(loadedReplayFile) });
+      return drawPage('save_load_modal', pageOfSaves({
+        running: gameState.gameMode === 'game', over: gameState.gameMode === 'end', name: saveDescription, hint: `Day ${gameState.day}, ${player.name}`, waits: saveTimingForTurn(gameState) === 'after_rival_turn', problem: v99LoadProblem ?? '',
+        autosave: gameSettings.matchRecoveryEnabled !== true ? { text: 'Matches are not kept by themselves.', turnOn: true } : line ? { text: [line.text, line.tail].filter(Boolean).join(' '), turnOn: false } : null,
+        replay: { has: Boolean(replayRecordingRef.current), note: needsSetting ? V101_REPLAY_OFF_NOTE : '' }
+      }), {
+        close, set: (key, value) => { if (key === 'name') setSaveDescription(String(value)); },
+        press: key => {
+          if (key === 'load') { setV99LoadProblem(null); openLoadDialog(); return; }
+          if (key === 'autosave') { changePlayerSetting('matchRecoveryEnabled', true, 'Save or load'); return; }
+          close();
+          if (key === 'save') handleSaveGame(saveDescription);
+          else if (key === 'replay') openReplayStudio(replayRecordingRef.current || loadedReplayFile);
+          else if (key === 'replay-import') openReplayLoadDialog();
+          else if (key === 'replay-export' && replayRecordingRef.current) downloadReplayFile(replayRecordingRef.current);
+          else if (key === 'replay-setting') navigateToSettings('replayDiag', 'advancedSystems.replaySafety');
+        }
+      });
+    }
 
     return (
       <div
@@ -49357,6 +49493,8 @@ function dispatchGameSettingsChange(
     const maxVisibleLimit = v101ToastLaneLimit(settings.maxVisible, ordered.length); // V10.1 (SECTION 20BF): 5, 10 and 20 all showed 3 (hard cap); the setting is now honoured (default 3 is unchanged)
     const visibleNotifications = ordered.slice(0, Math.max(0, maxVisibleLimit));
 
+    if (newLook) return <GameNotices rows={visibleNotifications.map(n => ({ id: n.id, text: gameWords(n.message), tone: n.type === 'error' || n.type === 'warning' ? 'bad' as const : n.type === 'success' ? 'good' as const : 'plain' as const }))} level={globalUISurfaceManager.getZIndex('approval_dialog') + 30} reader={lookReader} onClose={dismissToast} />;
+
     // V9.9 (SECTION 20AU): with nothing to show the lane used to unmount; it now stays as an empty live region so a
     // screen reader announces the next toast (a region that appears together with its first message is not announced).
     if (visibleNotifications.length === 0) return <div className="sr-only" role="log" aria-live="polite" aria-relevant="additions" data-testid="notification-toast-live-region" />;
@@ -49493,6 +49631,13 @@ function dispatchGameSettingsChange(
       : 'Player';
     // V9.9 (SECTION 20AT): the campaign the file carries, against the one stored in this browser.
     const v99LoadedCampaign = data.campaign ? describeLoadedCampaign(data.campaign, wp98StoredCampaign, gameSettings.rivalryCampaignEnabled === true) : null;
+    if (newLook) {
+      const guard = v101ReplaceAutosaveGuard({ autosaveOn: gameSettings.matchRecoveryEnabled === true, card: v99mr.card });
+      return drawPage('save_load_modal', pageOfSaveFile(data, {
+        file: loadPreview.filename ?? '', health: loadPreview.health, running: gameState.gameMode === 'game', autosaved: gameState.gameMode !== 'game' && guard.needed ? guard.dayLabel : '',
+        campaign: v99LoadedCampaign && { summary: v99LoadedCampaign.summary, warning: v99LoadedCampaign.warning, offer: v99LoadedCampaign.offerCampaignMode }
+      }), { close: closeLoadPreview, press: key => { if (key === 'load') confirmLoadGame(); else if (key === 'load-campaign') confirmLoadGame(true); else closeLoadPreview(); } });
+    }
 
     return (
       <div
@@ -50762,6 +50907,9 @@ function dispatchGameSettingsChange(
             <p className={`${themeStyles.textMuted} text-sm`}>
               Explore Australia, take on challenges, and become the ultimate adventurer!
             </p>
+            <button data-testid="to-the-map" onClick={() => updateGameSetting('atlasPlayScreen', true, { settingLabel: 'Atlas play screen', section: 'Interface → Atlas play screen', source: 'direct_player_change' })} className={`${themeStyles.buttonSecondary} mt-3 px-3 py-1.5 rounded-lg text-sm font-semibold`}>
+              🗺️ New start page, with the map
+            </button>
           </div>
           {v116NoticeOpen ? v116SwitchOverNotice({ isDark, onKeep: () => setV116NoticeOpen(false), onClassic: () => { setV116NoticeOpen(false); v116ToggleClassic(true); } }) : null}{/* V11.0 (SECTION 20BU): the one-time notice for a player the switch-over moved */}
 
@@ -55389,7 +55537,7 @@ function dispatchGameSettingsChange(
         {renderWhatIfTimelinesModal()}
         
         {/* Travel Modal */}
-        {uiState.showTravelModal && v115Dock.slot('travel', ( // V11.0 (SECTION 20BR): docked, drawn in the side panel's ✈️ Travel tab (otherwise this very element)
+        {!atlasShown && uiState.showTravelModal && v115Dock.slot('travel', ( // V11.0 (SECTION 20BR): docked, drawn in the side panel's ✈️ Travel tab (otherwise this very element)
           <div className={`fixed inset-0 ${(!surfaceState.backdropOwner || surfaceState.backdropOwner === "travel_modal") ? "bg-black bg-opacity-50" : "bg-transparent"} flex items-center justify-center p-4`} style={{ zIndex: globalUISurfaceManager.getZIndex("travel_modal") }} onClick={() => updateUiState({ showTravelModal: false })}>
             <div className={`${themeStyles.card} ${themeStyles.border} border rounded-xl p-6 max-w-2xl w-full max-h-[calc(100dvh-2rem)] flex flex-col overflow-hidden ${themeStyles.scrollbar}`} onClick={(e) => e.stopPropagation()} {...v101DialogProps('travel', gameSettings.accessibilitySettings?.trapFocusInModals !== false)}>
               <div className="flex justify-between items-center mb-4 shrink-0">
@@ -55630,7 +55778,7 @@ function dispatchGameSettingsChange(
         })()}
 
         {/* Challenges Modal */}
-        {uiState.showChallenges && v115Dock.slot('challenges', ( // V11.0 (SECTION 20BR): docked, drawn in the side panel's 🎯 Challenges tab (otherwise this very element)
+        {!atlasShown && uiState.showChallenges && v115Dock.slot('challenges', ( // V11.0 (SECTION 20BR): docked, drawn in the side panel's 🎯 Challenges tab (otherwise this very element)
           <div className={`fixed inset-0 ${(!surfaceState.backdropOwner || surfaceState.backdropOwner === "challenges_modal") ? "bg-black bg-opacity-50" : "bg-transparent"} flex items-center justify-center p-4`} style={{ zIndex: globalUISurfaceManager.getZIndex("challenges_modal") }} onClick={() => updateUiState({ showChallenges: false })}>
             <div className={`${themeStyles.card} ${themeStyles.border} border rounded-xl p-6 max-w-2xl w-full max-h-[calc(100dvh-2rem)] flex flex-col overflow-hidden`} onClick={(e) => e.stopPropagation()} {...v101DialogProps('challenges', gameSettings.accessibilitySettings?.trapFocusInModals !== false)}>
               <div className="flex justify-between items-center mb-4 shrink-0">
@@ -55793,7 +55941,7 @@ function dispatchGameSettingsChange(
         ))}{/* V11.0 (SECTION 20BR): the end of v115Dock.slot */}
         
         {/* Market Modal */}
-        {uiState.showMarket && v115Dock.slot('sell', ( // V11.0 (SECTION 20BR): docked, drawn in the side panel's 💰 Market tab, Sell (otherwise this very element)
+        {!atlasShown && uiState.showMarket && v115Dock.slot('sell', ( // V11.0 (SECTION 20BR): docked, drawn in the side panel's 💰 Market tab, Sell (otherwise this very element)
           <div
             className={`fixed inset-0 ${(!surfaceState.backdropOwner || surfaceState.backdropOwner === "market_modal") ? "bg-black bg-opacity-50" : "bg-transparent"} flex items-center justify-center p-4 overflow-hidden`} style={{ zIndex: globalUISurfaceManager.getZIndex("market_modal") }}
             onClick={() => updateUiState({ showMarket: false })}
@@ -56093,7 +56241,8 @@ function dispatchGameSettingsChange(
 	        ))}{/* V11.0 (SECTION 20BR): the end of v115Dock.slot */}
 
 	        {/* Resource Purchase Market Modal (V5.0) */}
-	        {uiState.showResourceMarket && v115Dock.slot('buy', ( // V11.0 (SECTION 20BR): docked, drawn in the side panel's 💰 Market tab, Buy (otherwise this very element)
+        {atlasShown && uiState.showResourceMarket && <MarketWindow game={kernelGame} world={dealWorld} turn={atlasTurn} buy={buyOnMap} close={() => updateUiState({ showResourceMarket: false })} level={globalUISurfaceManager.getZIndex('resource_market_modal')} reader={lookReader} />}
+	        {!atlasShown && uiState.showResourceMarket && v115Dock.slot('buy', ( // V11.0 (SECTION 20BR): docked, drawn in the side panel's 💰 Market tab, Buy (otherwise this very element)
 	          <div
 	            className={`fixed inset-0 ${(!surfaceState.backdropOwner || surfaceState.backdropOwner === "resource_market_modal") ? "bg-black bg-opacity-50" : "bg-transparent"} flex items-center justify-center p-4 overflow-hidden`} style={{ zIndex: globalUISurfaceManager.getZIndex("resource_market_modal") }}
 	            onClick={() => updateUiState({ showResourceMarket: false })}
@@ -56228,7 +56377,7 @@ function dispatchGameSettingsChange(
 	        ))}{/* V11.0 (SECTION 20BR): the end of v115Dock.slot */}
 
 	        {/* Equipment Shop Modal */}
-	        {uiState.showShop && (
+	        {uiState.showShop && !atlasShown && (
           <div
             className={`fixed inset-0 ${(!surfaceState.backdropOwner || surfaceState.backdropOwner === "shop_modal") ? "bg-black bg-opacity-50" : "bg-transparent"} flex items-center justify-center p-4 overflow-hidden`} style={{ zIndex: globalUISurfaceManager.getZIndex("shop_modal") }}
             onClick={() => updateUiState({ showShop: false })}
@@ -56319,7 +56468,7 @@ function dispatchGameSettingsChange(
         )}
 
         {/* Workshop Modal (Crafting System) */}
-        {uiState.showWorkshop && v115Dock.slot('workshop', ( // V11.0 (SECTION 20BR): docked, drawn in the side panel's 🔨 Workshop tab (otherwise this very element)
+        {!atlasShown && uiState.showWorkshop && v115Dock.slot('workshop', ( // V11.0 (SECTION 20BR): docked, drawn in the side panel's 🔨 Workshop tab (otherwise this very element)
           <div
             className={`fixed inset-0 ${(!surfaceState.backdropOwner || surfaceState.backdropOwner === "workshop_modal") ? "bg-black bg-opacity-50" : "bg-transparent"} flex items-center justify-center p-4 overflow-hidden`} style={{ zIndex: globalUISurfaceManager.getZIndex("workshop_modal") }}
             onClick={() => updateUiState({ showWorkshop: false })}
@@ -56469,7 +56618,7 @@ function dispatchGameSettingsChange(
         ))}{/* V11.0 (SECTION 20BR): the end of v115Dock.slot */}
 
         {/* Investments Modal */}
-        {uiState.showInvestments && v115Dock.slot('investments', ( // V11.0 (SECTION 20BR): docked, drawn in the side panel's 🏦 Investments tab (otherwise this very element)
+        {uiState.showInvestments && !atlasShown && v115Dock.slot('investments', ( // V11.0 (SECTION 20BR): docked, drawn in the side panel's 🏦 Investments tab (otherwise this very element)
           <div
             className={`fixed inset-0 ${(!surfaceState.backdropOwner || surfaceState.backdropOwner === "investments_modal") ? "bg-black bg-opacity-50" : "bg-transparent"} flex items-center justify-center p-4 overflow-hidden`} style={{ zIndex: globalUISurfaceManager.getZIndex("investments_modal") }}
             onClick={() => updateUiState({ showInvestments: false })}
@@ -56574,7 +56723,7 @@ function dispatchGameSettingsChange(
         ))}{/* V11.0 (SECTION 20BR): the end of v115Dock.slot */}
 
         {/* Sabotage Modal */}
-        {uiState.showSabotage && (
+        {uiState.showSabotage && !atlasShown && (
           <div
             className={`fixed inset-0 ${(!surfaceState.backdropOwner || surfaceState.backdropOwner === "sabotage_modal") ? "bg-black bg-opacity-50" : "bg-transparent"} flex items-center justify-center p-4 overflow-hidden`} style={{ zIndex: globalUISurfaceManager.getZIndex("sabotage_modal") }}
             onClick={() => updateUiState({ showSabotage: false })}
@@ -56677,7 +56826,7 @@ function dispatchGameSettingsChange(
         )}
 
         {/* Advanced Loans Modal */}
-        {uiState.showAdvancedLoans && (
+        {uiState.showAdvancedLoans && !atlasShown && (
           <div
             className={`fixed inset-0 ${(!surfaceState.backdropOwner || surfaceState.backdropOwner === "approval_dialog") ? "bg-black bg-opacity-50" : "bg-transparent"} flex items-center justify-center p-4 overflow-hidden`} style={{ zIndex: globalUISurfaceManager.getZIndex("approval_dialog") }}
             onClick={() => updateUiState({ showAdvancedLoans: false })}
@@ -56780,7 +56929,7 @@ function dispatchGameSettingsChange(
                 <div className="space-y-3">
                   {LOAN_TIERS.map(tier => {
                     const creditRange = getCreditScoreRange(player.creditScore || 50);
-                    const actualRate = tier.baseInterestRate * creditRange.multiplier;
+                    const actualRate = advancedLoanRate(tier, player.creditScore, gameSettings, wp6LoanMultRef.current?.('player') ?? 1);
                     const meetsLevel = player.level >= tier.levelRequired;
                     const underLimit = activePlayerLoans.length < gameSettings.maxSimultaneousLoans;
                     const loanBlocked = !playerLoanAccessEnabled || !meetsLevel || !underLimit;
@@ -56869,7 +57018,7 @@ function dispatchGameSettingsChange(
             ))}
           </div>
         )}
-        <KeyboardShortcutsHelpModal
+        {newLook ? drawHelp() : <KeyboardShortcutsHelpModal
           isOpen={uiState.showHelp}
           onClose={wp7Kit.fn('helpClose', () => updateUiState({ showHelp: false }))}
           themeStyles={themeStyles}
@@ -56877,14 +57026,33 @@ function dispatchGameSettingsChange(
           keyboardShortcuts={v113HelpShortcuts(gameSettings)} // V11.0 (SECTION 20BO): + Ctrl/⌘+K while Find Anything is on
           gameSettings={gameSettings}
           onOpenRules={wp7Kit.fn('helpOpenRules', () => { updateUiState({ showHelp: false }); openMechanicsEntry('win'); })} /* V10.1 (SECTION 20BE): the "How to play" section's link to the full rules */
-        />
+        />}
       </>
     );
+  };
+
+  const drawHelp = () => {
+    if (!uiState.showHelp) return null;
+    const s = atlasShown ? kernelGame.look() : null, close = () => updateUiState({ showHelp: false });
+    return <HelpWindow releases={V120_RELEASES} find={v110Find.on} deals={gameState.gameMode === 'game' && atlasShown && dealRules({ gameState, settings: gameSettings }).offers} rules={gameState.gameMode === 'game'} level={globalUISurfaceManager.getZIndex(v110WindowSurfaceId('help_shortcuts_modal', gameSettings))} reader={lookReader}
+      lines={pageHowItGoes({
+        goal: String(gameSettings.winCondition), rival: s ? s.rules.duel : true, actions: gameSettings.actionLimitsEnabled === false ? null : Number(gameSettings.playerActionsPerDay) || 3,
+        lead: s ? s.rules.contest?.lead ?? null : gameSettings.contestedRules === true ? CONTEST_AUSTRALIA.lead : null, autosave: gameSettings.matchRecoveryEnabled === true
+      })} on={{ close, press: key => { if (key === 'rules') { close(); openMechanicsEntry('win'); } } }} />;
   };
 
   // Confirmation Dialog Component
   const renderConfirmationDialog = () => {
     if (!confirmationDialog.isOpen) return null;
+    if (newLook && confirmationDialog.type !== 'aiActionApprovalRequest' && confirmationDialog.type !== 'teamAiOverrideRequest') { // the two questions of a team keep their own window
+      const { type, data } = confirmationDialog, once = isDontAskConfirmationType(type) ? type : null;
+      const risk = type === 'endDay' || type === 'endTurnLiquidation' ? evaluateGuardianRiskPipeline(v111GuardianContext(gameState, player, gameSettings, 'end_turn'))?.risks?.[0] : undefined;
+      return drawPage('approval_dialog', pageOfQuestion(confirmationDialog, {
+        quiet: once ? dontAskAgain[once] === true : null, warning: risk ? `${risk.title}. ${risk.description}` : '',
+        facts: data && type === 'travel' ? [{ key: 'to', label: String(REGIONS[data.region]?.name ?? data.region), text: `The trip costs ${fmtMoney(Number(data.cost))}` }]
+          : data && type === 'challenge' ? [{ key: 'chance', label: `${Math.round(data.successChance * 100)}% chance`, text: `Your stake is ${fmtMoney(Number(data.wager))}` }] : []
+      }), { close: closeConfirmation, set: (key, value) => { if (key === 'quiet' && once) setDontAskAgain(prev => ({ ...prev, [once]: value === true })); }, press: key => { if (key === 'confirm') handleConfirm(); else closeConfirmation(); } });
+    }
     
     return (
       <div className={`fixed inset-0 ${(!surfaceState.backdropOwner || surfaceState.backdropOwner === "approval_dialog") ? "bg-black bg-opacity-70" : "bg-transparent"} flex items-center justify-center p-4`} style={{ zIndex: globalUISurfaceManager.getZIndex("approval_dialog") }} onClick={() => { if (confirmationNeedsAnAnswer(confirmationDialog.type)) return; /* V9.9 (SECTION 20AT, W3S — q3-03) */ if (confirmationDialog.type === 'teamAiOverrideRequest' && typeof confirmationDialog.data?.onDeny === 'function') { confirmationDialog.data.onDeny(); } closeConfirmation(); }}>
@@ -61002,6 +61170,7 @@ function dispatchGameSettingsChange(
 
   const renderNegotiationCenter = () => {
     if (!uiState.showNegotiationCenter) return null;
+    if (atlasShown) return <OffersWindow game={kernelGame} world={dealWorld} turn={atlasTurn} region={atlasDesk.read().ui.region} press={pressDeal} close={() => setNegotiationCenterOpen(false)} level={globalUISurfaceManager.getZIndex('negotiation_center')} reader={lookReader} />;
 
     const center = gameState.negotiationCenter || createDefaultNegotiationCenterState();
     const proposals = Array.isArray(gameState.proposals) ? gameState.proposals : [];
@@ -61089,7 +61258,7 @@ function dispatchGameSettingsChange(
                 <button
                   onClick={() => {
                     activeProposals.forEach((proposal: any) => {
-                      const actor = proposal.from === 'player' ? player : aiPlayer;
+                      const actor = proposalPayer(proposal) === 'player' ? player : aiPlayer;
                       const ready = getProposalProgress(proposal, actor).completable || proposal.termType === 'custom';
                       if (ready) completeProposalManually(proposal.id);
                     });
@@ -61099,7 +61268,7 @@ function dispatchGameSettingsChange(
                   Complete All Ready
                 </button>
                 {activeProposals.length === 0 ? <div className="opacity-70 text-sm">No active proposals.</div> : activeProposals.map((proposal: any) => {
-                  const actor = proposal.from === 'player' ? player : aiPlayer;
+                  const actor = proposalPayer(proposal) === 'player' ? player : aiPlayer;
                   const progress = getProposalProgress(proposal, actor);
                   return (
                     <div key={proposal.id} className={`${themeStyles.border} border rounded-lg p-3`}>
@@ -61134,7 +61303,7 @@ function dispatchGameSettingsChange(
                     <div className="flex gap-2">
                       <button
                         onClick={() => incomingPending.forEach((proposal: any) => {
-                          const favorable = getProposalTermValue(proposal) >= Math.floor(estimateRegionValue(proposal.region) * 0.7);
+                          const favorable = proposalPayer(proposal) === 'ai' && getProposalTermValue(proposal) >= Math.floor(estimateRegionValue(proposal.region) * 0.7);
                           if (favorable) respondToProposal(proposal.id, 'accept');
                         })}
                         className={`${themeStyles.button} text-white px-2 py-1 rounded text-xs`}
@@ -61147,7 +61316,7 @@ function dispatchGameSettingsChange(
                   <div className="space-y-2">
                     {incomingPending.map((proposal: any) => (
                       <div key={proposal.id} className={`${themeStyles.border} border rounded p-2`}>
-                        <div className="font-semibold">{getControllerDisplayName(proposal.from)} requests {REGIONS[proposal.region]?.name || proposal.region}</div>
+                        <div className="font-semibold">{getControllerDisplayName(proposal.from)} {proposalPayer(proposal) === 'player' ? 'asks you to pay for' : 'requests'} {REGIONS[proposal.region]?.name || proposal.region}</div>
                         <div className="text-xs opacity-75">
                           Value ${getProposalTermValue(proposal)} | {proposal.termType}
                           {gameSettings.negotiationOptions.proposalExpirationTurns > 0 && (
@@ -61414,6 +61583,17 @@ function dispatchGameSettingsChange(
   // Notification History Modal
 	  const renderNotificationHistory = () => {
 	    if (!uiState.showNotifications) return null;
+    if (newLook) {
+      const close = () => updateUiState({ showNotifications: false }), s = isKernelMatch(gameState) ? kernelGame.look() : null;
+      return <DaysWindow journal={() => (s ? kernelGame.journal() : null)} rival={s ? kernelGame.opponent(s) : ''} regionName={region => (s ? atlasRegionName(s, region) : '')} messages={notifications} level={globalUISurfaceManager.getZIndex('notification_drawer')} reader={lookReader} on={{
+        close, press: key => {
+          if (key === 'clear') { clearAllNotifications(true); return; }
+          const region = s?.rules.tables.regions[Number(key.slice(3))] ?? '';
+          if (atlasRegionKnown(region)) atlasDesk.look({ region, tab: 'region', question: null });
+          close();
+        }
+      }} />;
+    }
 	    
 	    const filteredNotifications = notifications
 	      .filter(n => gameSettings.notificationSettings?.typeFilters?.[n.notificationType || 'system'] !== false)
@@ -62617,6 +62797,7 @@ function dispatchGameSettingsChange(
   // Regional Contracts Modal Drawer Component
   const renderRegionalContractsModal = () => {
     if (!uiState.showRegionalContractsModal) return null;
+    if (atlasShown) return <ContractsWindow game={kernelGame} world={dealWorld} turn={atlasTurn} closed={v101WorldEntryGate(gameState, gameSettings, 'contracts_modal').reason || ''} press={pressDeal} buy={buyOnMap} close={() => updateUiState({ showRegionalContractsModal: false })} level={globalUISurfaceManager.getZIndex('regional_contracts_modal')} reader={lookReader} />;
     // V10.1 (SECTION 20BI): a V10.1 match with contracts switched off answers "switched off" instead of opening a working screen.
     const v101ContractsGate = v101WorldEntryGate(gameState, gameSettings, 'contracts_modal');
     if (!v101ContractsGate.allowed && !listRegionalContracts(gameState).some((c: { status?: unknown } | null) => Boolean(c && c.status && c.status !== 'available'))) return <V101WorldSwitchedOffCard title="Regional Contracts" reason={v101ContractsGate.reason || ''} zIndex={globalUISurfaceManager.getZIndex("regional_contracts_modal")} onClose={() => updateUiState({ showRegionalContractsModal: false })} />;
@@ -64124,7 +64305,7 @@ function dispatchGameSettingsChange(
         clearNotifications: () => clearAllNotifications(),
         uiRescue: () => handleExecuteUiRescue({ type: 'full_rescue', source: 'find_anything' }),
         toggleMap: () => updateUiState({ showMap: !uiState.showMap }),
-        openNegotiations: () => setNegotiationCenterOpen(true),
+        openNegotiations: () => { if (!noDealsHere()) setNegotiationCenterOpen(true); },
         openTuningLab: () => setShowTuningLab(true),
         openPipelineInspector: () => setShowAiPipelineInspector(true),
         openReplayStudio: () => openReplayStudio(),
@@ -64138,7 +64319,27 @@ function dispatchGameSettingsChange(
       ask: query => { void submitIntelligenceQuery(query, true); },
       notify: message => addNotification(message, 'info'),
     };
+  // V12.0: on the map the search finds the map's own places, and says where the older ones went.
+  const findRows = () => (gameState.gameMode === 'menu' ? setupHandsRef.current?.menu() : atlasHandsRef.current?.menu()) ?? [];
+  const findLook: V120FindLook | undefined = atlasShown || (gameState.gameMode === 'menu' && gameSettings.atlasPlayScreen === true) ? {
+    search: query => findResults(query, { s: gameState.gameMode === 'menu' ? null : kernelGame.look(), menu: findRows(), scenarios: getUnifiedPlayableScenarios(builderState?.savedScenarios), older: !contested }, v110FindIndex()),
+    open: ({ key }) => {
+      updateUiState({ showFindAnything: false });
+      // The window has to be gone first: it gives the keyboard back to where it was.
+      setTimeout(() => {
+      if (gameState.gameMode === 'menu' ? setupDesk.visit(key) : atlasDesk.visit(key, String(player.currentRegion || ''))) return;
+      const [kind] = key.split(':'), name = key.slice(kind.length + 1), entry = kind === 'old' ? v110FindIndex().find(one => one.id === name) : undefined;
+      if (key === 'end-day') { if (isHumanPlayerTurn(gameState)) handleEndTurn(); }
+      else if (kind === 'menu') findRows().find(one => one.key === name)?.run();
+      else if (kind === 'page') setupHandsRef.current?.open(name as 'load' | 'settings' | 'help');
+      else if (kind === 'set') navigateToSettings('home', undefined, { fieldKey: name });
+      else if (entry) v110RunRoute(v113LayeredEntry(entry, gameSettings as unknown as Record<string, unknown>).route, { ...v110FindRouter, afterPaint: v110AfterPaint, scrollTo: v110ScrollTo, press: v110Press });
+      }, 0);
+    },
+    draw: (view, on) => <AtlasOver level={globalUISurfaceManager.getZIndex('find_anything') + 5} reader={lookReader}><AtlasFind view={view} on={on} /></AtlasOver>
+  } : undefined;
   const v110Find = useV110FindAnything({
+    look: findLook,
     settings: gameSettings,
     open: uiState.showFindAnything === true,
     context: v110FindContext,
@@ -64199,26 +64400,78 @@ function dispatchGameSettingsChange(
     // Reset now, start the match once the reset has rendered (the layout effect on wpMfPendingRematch).
     handleRestartGame();
     dispatchGameState({ type: 'SET_GAME_MODE', payload: 'menu' });
-    setWpMfPendingRematch({ mode, difficulty });
+    setWpMfPendingRematch({ mode, difficulty, rival: chosenRivalRef.current.round === v95MatchEpochRef.current ? chosenRivalRef.current.rival : null });
   };
+  /** Back to the menu after a match. A scenario gives the player's own rules back first, as its older end page does. */
+  const leaveForMenu = () => { if (leavingRestoresPreScenarioRules(gameState.selectedMode, gameSettings.scenarioModeEnabled)) restorePreScenarioSettings(); handleReturnToMenu(); };
+  const firstLessons = useMemo(() => firstLessonsClean(gameState.firstLessons) ?? null, [gameState.firstLessons]);
+  /** "Chapter 2 of 8" after a match of the campaign: from there the way leads back to it. */
+  const chapterDone = gameState.gameMode === 'end' && gameSettings.rivalryCampaignEnabled === true && wpMfCampaignEpochRef.current === v95MatchEpochRef.current ? campaignLine(wp98StoredCampaign) : '';
   atlasHandsRef.current = {
     endDay: () => { if (gameState.day < gameSettings.totalDays) handleEndTurn(); },
     skip: () => v99RivalSleeperRef.current?.wake(),
     takeOver: handleTakeControl,
-    newMatch: startRematch,
+    final: (stake, again) => { takeChallenge(GRAND_TOUR_FINAL_CHALLENGE, stake, null, again ? 'Tourist Luck' : undefined); },
+    choose: (decision, option) => contentEnabled && (gameStateLiveRef.current as any)?.contentState?.activeDilemma?.id === decision && chooseContentDilemma(option) === null,
+    extra: (kind, id) => (kind === 'double' ? handleDoubleOrNothing() : kind === 'gear' ? buyEquipment(id) : kind === 'loan' ? takeAdvancedLoan(id) : kind === 'pay' ? repayAdvancedLoan(id, gameSettings.earlyRepaymentEnabled) : useSabotage(id, 'ai')),
+    deal: pressDeal,
+    newMatch: () => (chapterDone !== '' ? (leaveForMenu(), updateUiState({ startWindow: 'campaign' })) : gameState.selectedMode === 'scenario' ? v99RestartScenario(findActiveScenario(gameSettings.selectedScenarioId, gameState.customScenarioBuilder?.savedScenarios)) : startRematch()),
     results: () => setAtlasEndView({ round: v95MatchEpochRef.current, map: false }),
-    leave: handleReturnToMenu,
+    leave: leaveForMenu,
+    learn: keepLessons,
     find: v110Find.on ? v110Find.open : null,
     menu: () => atlasMenuEntries({
-      over: gameState.gameMode === 'end', contested, settings: gameSettings, open: patch => updateUiState(patch), find: v110Find.on ? v110Find.open : null,
+      rivalry: isCompetitiveMode,
+      over: gameState.gameMode === 'end', contested, settings: gameSettings, contracts: !contested && v101WorldEntryGate(gameState, gameSettings, 'region_contracts').allowed, offers: dealRules({ gameState, settings: gameSettings }).offers, talk: () => setNegotiationCenterOpen(true), ask: question => atlasDesk.ask(question), open: patch => updateUiState(patch), layers: () => atlasDesk.menu('map'), find: v110Find.on ? v110Find.open : null,
       oldPage: () => updateGameSetting('atlasPlayScreen', false, { settingLabel: 'Atlas play screen', section: 'Interface → Atlas play screen', source: 'direct_player_change' }),
-      results: () => setAtlasEndView({ round: v95MatchEpochRef.current, map: false }), leave: v99OpenLeaveMatch, toMenu: handleReturnToMenu
+      results: () => setAtlasEndView({ round: v95MatchEpochRef.current, map: false }), leave: v99OpenLeaveMatch, toMenu: leaveForMenu,
+      lessonsOff: firstLessons && !firstLessons.over ? () => keepLessons({ ...firstLessons, over: true }) : null
     })
+  };
+  setupHandsRef.current = {
+    start: draft => v101GuardedStart(() => {
+      updateUiState({ selectedCharacter: draft.who });
+      if (draft.kind === 'scenario') { const all = getUnifiedPlayableScenarios(builderState?.savedScenarios); startScenario((all.find(one => one.id === draft.scenario) ?? all[0]) as GameScenario, draft.who); return; }
+      startAgainst(SETUP_MODES[draft.kind], draft.level, { character: draft.who, rival: draft.rival, seed: draft.deal === '' ? null : Number(draft.deal) || null });
+    }),
+    resume: v99mr.resume,
+    drop: () => showConfirmation('campaignNew', 'Discard this match?', 'The autosaved match cannot be brought back.', 'Discard', v99mr.discard),
+    seen: () => setMapNews(false),
+    set: (key, value) => changePlayerSetting(key, value, 'Match setup'),
+    call: playerName => updateUiState({ playerName }),
+    open: window => updateUiState(window === 'load' ? { showSaveLoadModal: true } : window === 'settings' ? { showSettings: true } : { showHelp: true }),
+    menu: () => setupMenuEntries({
+      find: v110Find.on ? v110Find.open : null, first: () => v101GuardedStart(wp8StartFirstRun), past: wpMjJournal ? () => updateUiState({ startWindow: 'past' }) : null,
+      campaign: wp98MenuView.entries.length > 0 ? { line: campaignLine(wp98StoredCampaign), open: () => updateUiState({ startWindow: 'campaign' }) } : null,
+      oldPage: () => updateGameSetting('atlasPlayScreen', false, { settingLabel: 'Atlas play screen', section: 'Interface → Atlas play screen', source: 'direct_player_change' })
+    })
+  };
+  const setupScenarios = useMemo(() => getUnifiedPlayableScenarios(builderState?.savedScenarios).map((one): SetupScenario => ({ id: one.id, title: one.title, difficulty: String(one.difficulty ?? 'Medium'), goals: (one.objectives ?? []).map(goal => String(goal.description ?? goal.label ?? '')).filter(goal => goal !== '') })), [builderState?.savedScenarios]);
+  const setupWaiting = useMemo(() => setupWaitingFor(v99mr.found, v99mr.now), [v99mr.found, v99mr.now]);
+  /** The words of the "Leave this match?" question. V9.9 (SECTION 20AV): with autosave on, they say what Resume match brings back. */
+  const leavePrompt = () => describeLeaveMatchWithRecovery(describeLeaveMatch({
+    day: Number(gameState.day) || 1, totalDays: Number(gameSettings.totalDays) || 1, unsavedProgress: v99UnsavedProgress, rivalTurn: saveTimingForTurn(gameState) === 'after_rival_turn',
+    firstRunActive: Boolean(wp8State?.active), campaignChapter: wp98ChapterBindingRef.current ? wp98ChapterBindingRef.current.chapterIndex + 1 : null
+  }), v99mr.coverage, v99mr.status.day);
+  const drawSetup = () => (
+    <SetupPlay desk={setupDesk} settings={gameSettings} contested={gameSettings.contestedRules === true} version={`Version ${GAME_VERSION.replace(/\.0$/, '')}${BUILD_STAGE === '' ? '' : ` ${BUILD_STAGE}`}`} scenarios={setupScenarios} waiting={setupWaiting} news={mapNews} name={uiState.playerName}
+      calm={resolveFeelMotion(gameSettings, wp4OsReduced) === 'reduced'} textSize={v101TextScale} hands={setupHands} />
+  );
+  /** The windows of the start page that stand on their own: the kept results and the campaign. */
+  const drawStartWindow = () => {
+    const close = () => updateUiState({ startWindow: '' }), level = globalUISurfaceManager.getZIndex('save_load_modal');
+    if (uiState.startWindow === 'past' && wpMjJournal) return (
+      <PastMatchesWindow scene={{ record: wpMjJournal, today: v101DailyDateKey, goal: gameSettings.winCondition, scenarios: wpMjScenarioCount, daily: v101DailyRulesToday }} who={CHARACTERS[setupDesk.read().draft.who].name}
+        start={wpMjStart} clear={wpMjClear} close={close} level={level} reader={lookReader} />
+    );
+    if (uiState.startWindow !== 'campaign' || wp98MenuView.entries.length === 0) return null;
+    const starts = wp98StoredCampaign !== null && /^(begin|restart)$/.test(campaignNextStep(wp98StoredCampaign));
+    return <CampaignWindow campaign={wp98StoredCampaign} begin={wp98NewCampaign} go={() => (starts ? v101GuardedStart(wp98ContinueCampaign) : wp98ContinueCampaign())} pick={wp98ChooseOption} close={close} level={level} reader={lookReader} />;
   };
   const drawAtlas = () => (
     <AtlasPlay
-      desk={atlasDesk} game={kernelGame} match={gameState} you={player} foe={aiPlayer} settings={gameSettings} round={v95MatchEpochRef.current} ended={gameState.gameMode === 'end'}
-      turn={playerControlState.copilotHoldsControl ? 'copilot' : isHumanPlayerTurn(gameState, player) ? 'you' : 'rival'}
+      desk={atlasDesk} game={kernelGame} match={gameState} you={player} foe={aiPlayer} settings={gameSettings} lessons={firstLessons} round={v95MatchEpochRef.current} ended={gameState.gameMode === 'end'} chapter={chapterDone}
+      turn={atlasTurn}
       calm={resolveFeelMotion(gameSettings, wp4OsReduced) === 'reduced'} textSize={v101TextScale} hands={atlasHands}
     />
   );
@@ -64263,7 +64516,7 @@ function dispatchGameSettingsChange(
           to { opacity: 1; }
         }
       `}</style>
-      {gameState.gameMode === "menu" && !uiState.showCampaignSelect && renderMenu()}
+      {gameState.gameMode === "menu" && !uiState.showCampaignSelect && (gameSettings.atlasPlayScreen === true ? drawSetup() : renderMenu())}
       {gameState.gameMode === "menu" && uiState.showCampaignSelect && renderCampaignSelect()}
       {/* V9.9 (SECTION 20AT): the settings hub outside a match (a match mounts it inside renderGame). */}
       {gameState.gameMode === "menu" && renderSettingsModal()}
@@ -64275,11 +64528,12 @@ function dispatchGameSettingsChange(
       {replayStudioDrawnAtTopLevel(gameState.gameMode) && renderReplayDashboard() /* W3S: … and on the main menu, where "Open Replay Studio" (Save / Load) opened nothing */}
       {renderSaveLoadModal()}
       {renderLoadPreviewModal()}
+      {gameState.gameMode === "menu" && gameSettings.atlasPlayScreen === true && drawStartWindow()}
       {/* V9.9 (SECTION 20AT): toasts, confirmations and the shortcuts help also exist outside a match (a match mounts its
           own inside renderGame) — a failed load, "New campaign?" and the end-of-match messages used to be invisible. */}
       {gameState.gameMode !== "game" && renderNotificationBar()}
       {gameState.gameMode !== "game" && renderConfirmationDialog()}
-      {gameState.gameMode !== "game" && (
+      {gameState.gameMode !== "game" && (newLook ? drawHelp() : (
         <KeyboardShortcutsHelpModal
           isOpen={uiState.showHelp}
           onClose={wp7Kit.fn('v99HelpCloseOutsideMatch', () => updateUiState({ showHelp: false }))}
@@ -64289,20 +64543,20 @@ function dispatchGameSettingsChange(
           gameSettings={gameSettings}
           onOpenRules={wp7Kit.fn('v101HelpOpenRulesOutsideMatch', () => { updateUiState({ showHelp: false }); openMechanicsEntry('win'); })} /* V10.1 (SECTION 20BE) */
         />
-      )}
+      ))}
       {v110Find.node /* V11.0 (SECTION 20BM): Find Anything's dialog (null while it is off or closed) */}
       {v114Whats.node /* V11.0 (SECTION 20BP): What's in the game (null while it is off or closed) */}
       {v115Dock.node() /* V11.0 (SECTION 20BR): the side panel, drawn once after renderGame handed it the open window's content (null unless docked with a tab open) */}
-      {v99LeaveMatchOpen && gameState.gameMode === "game" && (
+      {v99LeaveMatchOpen && gameState.gameMode === "game" && (newLook ? drawPage('approval_dialog', pageOfLeaving(leavePrompt(), Number(gameState.day) || 1, Math.max(1, (Number(gameSettings.totalDays) || 2) - 1)), { close: () => setV99LeaveMatchOpen(false), press: key => { if (key === 'save') v99SaveAndLeaveMatch(); else if (key === 'leave') v99LeaveMatchNow(); else setV99LeaveMatchOpen(false); } }) : (
         <V99LeaveMatchDialog
-          prompt={describeLeaveMatchWithRecovery(describeLeaveMatch({ day: Number(gameState.day) || 1, totalDays: Number(gameSettings.totalDays) || 1, unsavedProgress: v99UnsavedProgress, rivalTurn: saveTimingForTurn(gameState) === 'after_rival_turn', firstRunActive: Boolean(wp8State?.active), campaignChapter: wp98ChapterBindingRef.current ? wp98ChapterBindingRef.current.chapterIndex + 1 : null }), v99mr.coverage, v99mr.status.day) /* V9.9 (SECTION 20AV): with autosave on, say what Resume match brings back */}
+          prompt={leavePrompt()}
           theme={themeStyles}
           zIndex={globalUISurfaceManager.getZIndex("approval_dialog")}
           onSaveAndLeave={v99SaveAndLeaveMatch}
           onLeave={v99LeaveMatchNow}
           onStay={() => setV99LeaveMatchOpen(false)}
         />
-      )}
+      ))}
       {/* Milestone 5: UI Modals & Drawers */}
       {(uiState.showAutoModeDiagnosticsDrawer || gameSettings.autoModeDiagnosticsDrawerOpen) && (
         <AutoModeDiagnosticsDrawer

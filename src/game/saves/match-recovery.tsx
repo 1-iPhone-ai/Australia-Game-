@@ -797,6 +797,9 @@ export interface V99MatchRecoveryHost {
 export interface V99MatchRecoveryApi {
   /** The menu card, or null (setting off, not on the menu, or nothing stored). */
   card: MatchRecoveryCardView | null;
+  /** The same as data, and the moment it was looked at (V12.0: the setup words it itself). */
+  found: MatchRecoveryCard | null;
+  now: number;
   status: MatchRecoveryStatus;
   coverage: RecoveryCoverage;
   resume: () => void;
@@ -1010,7 +1013,7 @@ export function useV99MatchRecovery(host: V99MatchRecoveryHost): V99MatchRecover
   const epochNow = host.epochRef.current;
   const status = recoveryStatusOf(session, host.enabled, epochNow);
   const coverage: RecoveryCoverage = host.enabled && gs.gameMode === 'game' ? recoveryCoverageOf(session, epochNow, `${epochNow}|${position}`, recoveryWriteAllowed(viewOf(host))) : 'none';
-  return { card: host.enabled && card ? buildRecoveryCardView(card.card, card.now) : null, status, coverage, resume, discard };
+  return { card: host.enabled && card ? buildRecoveryCardView(card.card, card.now) : null, found: host.enabled && card ? card.card : null, now: card?.now ?? 0, status, coverage, resume, discard };
 }
 
 // ---- Self-tests (v99mr) ---------------------------------------------------------------------------------------------------

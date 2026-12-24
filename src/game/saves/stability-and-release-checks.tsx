@@ -102,6 +102,7 @@ import { v115CharacterFor } from '../data/foundations-v115';
 import { kernelTermsOf } from '../../kernel/state';
 import { kernelCleanBoard, kernelCleanTerms } from '../../kernel/terms';
 import { kernelReduceTurnEnd } from '../play/kernel-reduce';
+import { firstLessonsClean } from '../play/first-lessons';
 // </imports>
 // ============================================================================
 // SECTION 20Q: V9.5 STABILITY, PERFORMANCE & RELEASE READINESS — HARDEN • STRESS • LOSE NOTHING
@@ -579,6 +580,7 @@ export function validateSaveDataCore(raw: any): SaveGameData {
         ...(stateData.matchShape !== undefined ? { matchShape: sanitizeMatchShapeState(stateData.matchShape) ?? undefined } : {}),
         // V9.6 (SECTION 20AN): guided first-run state (optional; absent in V9.5 saves).
         ...(stateData.firstRun !== undefined ? { firstRun: sanitizeFirstRunState(stateData.firstRun) ?? undefined } : {}),
+        ...(stateData.firstLessons !== undefined ? { firstLessons: firstLessonsClean(stateData.firstLessons) } : {}), // V12.0: the lessons of a first match on the Atlas
         // V9.9 (SECTION 20AS): the seed the match runs on (optional; absent in saves made before V9.9).
         ...(stateData.matchSeed !== undefined ? { matchSeed: sanitizeMatchSeed(stateData.matchSeed) ?? undefined } : {}),
         // V9.9 (SECTION 20AS): how the match ended (optional; absent in live matches and in saves made before V9.9).

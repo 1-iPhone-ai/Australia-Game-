@@ -124,11 +124,11 @@ export function atlasThere(s: KernelState, rival: string, to: number): string {
 }
 
 /** What both sides' regions and businesses paid last night, in one line; '' when nothing did. */
-export function atlasPaidLastNight(night: { readonly land?: readonly [number, number] } | undefined, rival: string): string {
-  const [mine, theirs] = night?.land ?? [0, 0];
+export function atlasPaidLastNight(night: { readonly land?: readonly [number, number] } | undefined, rival: string, map = true): string {
+  const [mine, theirs] = night?.land ?? [0, 0], what = map ? 'regions and businesses' : 'businesses';
   if (mine <= 0 && theirs <= 0) return '';
-  if (mine <= 0) return `${atlasOther(rival)}’s regions and businesses paid ${atlasCash(theirs)}`;
-  return `Your regions and businesses paid ${atlasCash(mine)}${theirs > 0 ? `, ${atlasOther(rival)}’s ${atlasCash(theirs)}` : ''}`;
+  if (mine <= 0) return `${atlasOther(rival)}’s ${what} paid ${atlasCash(theirs)}`;
+  return `Your ${what} paid ${atlasCash(mine)}${theirs > 0 ? `, ${atlasOther(rival)}’s ${atlasCash(theirs)}` : ''}`;
 }
 
 // ---- Decisions ---------------------------------------------------------------------------------------------------------
@@ -181,8 +181,8 @@ export function atlasAnswers({ s, ahead, foresee }: AtlasOutlook): AtlasAnswers 
   return answers;
 }
 /** What the adviser recommends now. Today's decision goes to the option with the best forecast, which is what its tab shows beside it. */
-export function atlasAdvice(scene: AtlasOutlook & Pick<AtlasScene, 'stake'>): KernelMove | null {
-  const { s } = scene, bet = atlasStakes(s, scene.stake).bet, move = atlasBest(s, bet);
+export function atlasAdvice(scene: AtlasOutlook & Pick<AtlasScene, 'stake' | 'aim'>): KernelMove | null {
+  const { s, aim } = scene, bet = atlasStakes(s, scene.stake).bet, move = atlasBest(s, bet, undefined, undefined, undefined, aim ?? null);
   if (!atlasAsked(s) || (move && atlasBeforeAll.has(move.t))) return move;
   const answer = atlasAnswers(scene)!.best;
   if (answer) return answer;

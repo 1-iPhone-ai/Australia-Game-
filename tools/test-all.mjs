@@ -12,6 +12,7 @@ const CHECKS = [
   ['types', 'strict type check of the source files and the self-tests', [node, '--max-old-space-size=8192', 'node_modules/typescript/bin/tsc', '-p', 'tsconfig.json', '--pretty', 'false']],
   ['actions', 'no action type without a handler', [node, 'tools/check-action-types.mjs']],
   ['styles', 'no more styles than before', [node, 'tools/build/style-census.mjs']],
+  ['settings', 'the table of every setting in the docs is up to date', [node, 'tools/settings-table.mjs', '--check']],
   ['self', 'the self-tests and the release check', [node, 'tools/selftest/parallel.mjs', '--jobs', jobs]],
   ...(fs.existsSync(unit) ? [['unit', 'tests of the rules, the forecast and the planner', [node, '--test', `--test-concurrency=${jobs}`, 'tests/unit/*.test.mjs']]] : []),
   ['live', 'the real buttons in the mounted game', [node, '--test', `--test-concurrency=${jobs}`, 'tests/live/*.test.mjs']],

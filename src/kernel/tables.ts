@@ -66,6 +66,9 @@ export interface KernelTables {
   readonly weatherFare: readonly number[];
   readonly seasonChance: readonly (readonly number[])[];
   readonly seasonFare: readonly number[];
+  /** Factor on what a business earns, by weather (the last row again the average) and by season. */
+  readonly weatherPay: readonly number[];
+  readonly seasonPay: readonly number[];
   /** seasonPrice[season][good]. */
   readonly seasonPrice: readonly (readonly number[])[];
   readonly events: readonly KernelEvent[];
@@ -155,6 +158,8 @@ function buildKernelTables(territories: boolean): KernelTables {
     weatherFare: kernelWithAverage(KERNEL_WEATHERS.map(w => [kernelNumber(WEATHER_EFFECTS[w].travelCostModifier, 1)])).map(row => row[0]),
     seasonChance: KERNEL_SEASONS.map(n => sites.map(s => kernelNumber(SEASON_EFFECTS[n].challengeModifier[s.type]))),
     seasonFare: KERNEL_SEASONS.map(n => kernelNumber(SEASON_EFFECTS[n].travelCostModifier, 1)),
+    weatherPay: kernelWithAverage(KERNEL_WEATHERS.map(w => [1 + kernelNumber(WEATHER_EFFECTS[w].resourceBonus)])).map(row => row[0]),
+    seasonPay: KERNEL_SEASONS.map(n => 1 + kernelNumber(SEASON_EFFECTS[n].bonusResourceChance)),
     seasonPrice: KERNEL_SEASONS.map(n => goods.map(g => kernelNumber(kernelRecord(SEASON_EFFECTS[n].resourcePriceModifier)[RESOURCE_CATEGORIES[g]], 1) || 1)),
     events: REGIONAL_EVENTS.map(e => kernelEvent(e, base, e.duration)),
     business: regions.map(code => { const b = REGIONAL_INVESTMENTS[code]; return b ? { name: b.name, cost: b.cost, pay: b.dailyIncome } : { name: '', cost: 0, pay: 0 }; })

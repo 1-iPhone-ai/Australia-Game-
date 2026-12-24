@@ -4,24 +4,24 @@ import assert from 'node:assert/strict';
 import { boot } from '../../tools/live/boot.mjs';
 import { agree, atlas, click, matchNow, startOnAtlas, tidy, toMenu } from './atlas.mjs';
 
-const t = await boot({});
+const t = await boot({ atlas: true });
 after(() => setTimeout(() => process.exit(process.exitCode ?? 0), 50));
 const BASE = { winCondition: 'money', allowCashOut: false, dynamicWagerEnabled: false, externalTerritoriesEnabled: false, classicRulesV100: false, atlasPlayScreen: true };
 const offered = () => !!document.querySelector('[data-testid="atlas-open"]');
 const settingText = () => { const l = t.L(); return t.g.atlasMisfit(l.gameState, l.gameSettings, l.wp8State?.active === true); };
 
-test('the guided first match, scenarios, the Grand Tour, team matches, older rules and the territories stay on the old page', async () => {
-  assert.equal(t.L().gameState.gameMode, 'game', 'a new browser begins with the guided first match');
-  await t.act(l => l.setGameSettings({ ...l.gameSettings, atlasPlayScreen: true }));
-  assert.equal(atlas.root(), null); assert.equal(offered(), false); assert.match(settingText(), /guided first match/);
-  const places = [
-    [{ scenario: 'gold_rush' }, /Scenarios/], [{ mode: 'grand_tour' }, /Grand Tour/], [{ mode: 'team_human_ai_vs_ai_ai' }, /team matches/],
-    [{ settings: { classicRulesV100: true } }, /older rules/], [{ settings: { externalTerritoriesEnabled: true } }, /territories/]
-  ];
+test('every match against one rival, alone, on tour or in a scenario is played on the Atlas; team matches, older rules and the territories stay on the old page', async () => {
+  assert.equal(t.L().gameState.gameMode, 'game', 'a new browser begins with its first match');
+  assert.ok(atlas.root(), 'on the Atlas'); assert.ok(atlas.root().querySelector('.atlas-lesson'), 'which teaches it'); assert.equal(settingText(), '');
+  for (const match of [{ mode: 'ai' }, { mode: 'ai', settings: { contestedRules: true } }, { mode: 'single' }, { mode: 'grand_tour' }, ...t.g.PRESET_GAME_SCENARIOS.map(one => ({ scenario: one.id }))]) {
+    await toMenu(t); await t.start({ seed: 77, ...match, settings: { ...BASE, contestedRules: false, ...match.settings } });
+    assert.ok(atlas.root(), `on the Atlas: ${JSON.stringify(match)}`); assert.equal(settingText(), ''); assert.equal(atlas.root().querySelector('.atlas-lesson'), null, 'without lessons');
+    assert.equal(tidy(atlas.root().querySelector('[role=tab]').textContent), t.L().playerRef.current.currentRegion, 'and the panel shows where you stand');
+  }
+  const places = [[{ mode: 'team_human_ai_vs_ai_ai' }, /Team matches/], [{ settings: { classicRulesV100: true } }, /older rules/], [{ settings: { externalTerritoriesEnabled: true } }, /territories/]];
   for (const [match, why] of places) {
     await toMenu(t);
-    const scenario = match.scenario ? t.g.PRESET_GAME_SCENARIOS[0].id : undefined;
-    await t.start({ seed: 77, ...match, scenario, settings: { ...BASE, ...match.settings } });
+    await t.start({ seed: 77, ...match, settings: { ...BASE, contestedRules: false, ...match.settings } });
     assert.equal(atlas.root(), null, `no Atlas: ${JSON.stringify(match)}`);
     assert.equal(offered(), false, 'and no button that leads there');
     assert.match(settingText(), why);

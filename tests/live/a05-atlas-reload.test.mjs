@@ -1,4 +1,4 @@
-// Closing the tab: a match that is shut in the middle of a day, with a second chance open, or while the rival plays, goes on from the main menu and ends exactly as it would have.
+// Closing the tab: a match that is shut in the middle of a day, with a second chance open, or while the rival plays, goes on from the start page and ends exactly as it would have.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { agree, atlas, click, matchNow, replayAgrees, startOnAtlas, tidy, toMenu } from './atlas.mjs';
@@ -34,11 +34,11 @@ const pages = {
     if (moment === 'rival plays') { await t.act(l => l.handleEndTurn({ skipConfirm: true }), 2); const busy = await t.waitFor(() => t.L().gameState.currentTurn === 'ai' && (t.L().aiPlayerRef.current.actionsUsedThisTurn > 0 || t.L().gameState.isAiThinking), 3000); assert.ok(busy, 'the rival is playing'); }
     return { day, open, moves: matchNow(t).journal, cash: [t.L().playerRef.current.money, t.L().aiPlayerRef.current.money] };
   },
-  /** A new tab: the main menu offers the match, and it goes on. */
+  /** A new tab: the start page offers the match, and it goes on. */
   async again(t) {
-    const cash = {}, card = document.querySelector('[data-testid="v99mr-resume-card"], [data-testid*="resume"]') ?? document.body;
-    assert.match(tidy(card.textContent), /Resume match/);
-    await t.press(/^Resume$/); await t.waitFor(() => t.L().gameState.gameMode === 'game'); await t.settle(20);
+    const cash = {}, start = document.querySelector('[data-testid="atlas-setup"]'); assert.ok(start, 'the start page with the map');
+    assert.match(tidy(start.textContent), /Day \d+ is waiting/);
+    await click(t, start.querySelector('[data-move=resume]')); await t.waitFor(() => t.L().gameState.gameMode === 'game'); await t.settle(20);
     assert.ok(atlas.root(), 'on the Atlas, as before');
     const first = { day: t.L().gameState.day, open: t.L().kernelGame.secondChance(), offer: atlas.moves().some(b => /:again$/.test(b.dataset.move)), cash: [t.L().playerRef.current.money, t.L().aiPlayerRef.current.money] };
     await play(t, cash);
@@ -54,7 +54,7 @@ else {
     { who: 0, seed: 615, mode: 'ai', moment: 'second chance', contested: true }, { who: 3, seed: 616, mode: 'ai', moment: 'rival plays', contested: true }];
   test('a closed tab loses nothing', { concurrency: 2 }, async all => { await Promise.all(MATCHES.map(given => all.test(`${['Tourist', 'Businessman', 'Explorer', 'Scientist'][given.who]}${given.mode === 'single' ? ' alone' : given.contested ? ' on a contested map' : ''}: the tab closes (${given.moment}) and the match ends as if it had not`, async () => {
     const [whole, shut] = await Promise.all([openPage(import.meta.url, 'whole', { given }), openPage(import.meta.url, 'until', { given })]);
-    const again = await openPage(import.meta.url, 'again', { storage: shut.storage });
+    const again = await openPage(import.meta.url, 'again', { storage: shut.storage, atlas: true });
     const { first } = again.result;
     assert.equal(first.day, shut.result.day, 'the same day');
     assert.deepEqual(first.open, shut.result.open, 'the same second chance');

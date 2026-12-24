@@ -71,14 +71,14 @@ test('a card that is out of date plays nothing', async () => {
   assert.equal(journal().length, before); assert.match(t.messages.slice(from).map(m => m.text).join(' '), /changed a moment ago/);
 });
 
-test('a goal or a strategy of your own, older rules and other modes keep their own advice', async () => {
+test('a goal or a strategy of your own, older rules and team matches keep their own advice; a tour has the race planner', async () => {
   const l = () => t.L(), own = () => (l().intentRecCandidates ?? []).length >= 0 && l().intentLayerComputed.contextualRanked.some(r => r.candidate.rulebook);
   assert.equal(own(), true);
   await t.act(x => x.dispatchGameState({ type: 'UPDATE_GAME_STATE', payload: { playerTrackedObjective: { id: 'grow_cash', title: 'Grow cash', source: 'player', setAt: 1 } } })); await t.settle(12); assert.equal(own(), false, 'a goal set by hand');
   await t.act(x => x.dispatchGameState({ type: 'UPDATE_GAME_STATE', payload: { playerTrackedObjective: null } })); await t.settle(12); assert.equal(own(), true);
-  for (const [mode, more] of [['ai', { rules: 1110 }], ['grand_tour', {}], ['team_human_ai_vs_ai_ai', {}]]) {
+  for (const [mode, more, planned] of [['ai', { rules: 1110 }, false], ['grand_tour', {}, true], ['team_human_ai_vs_ai_ai', {}, false]]) {
     globalThis.__newestRules = more.rules; await toMenu(t); await t.start({ mode, seed: 614, settings: { atlasPlayScreen: false } }); await t.settle(20); globalThis.__newestRules = undefined;
-    assert.equal(own(), false, `${mode} ${more.rules ?? ''}`);
+    assert.equal(own(), planned, `${mode} ${more.rules ?? ''}`); if (planned) { const s = l().kernelGame.look(), best = l().kernelGame.advice(); assert.equal(named(), t.g.atlasMoveOf(s, best, '').title, 'the card names the race planner\'s move'); }
   }
   assert.deepEqual(t.errors, []);
 });

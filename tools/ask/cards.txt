@@ -49,7 +49,7 @@ region/worth | What is it good for to hold a region? | What holding a region is 
 region/influence | How does influence work? | What influence is, how to get more of it, what a lead of two means, when it fades (contested matches).
 region/star | What does the star on the map mean? | Which region is the star region, what the white star on the map means, when it moves (contested matches).
 region/back | Should I back {region|this region}? | Whether to back a region with money, what backing does and costs (contested matches; name a region or its main city).
-region/business | Should I buy the business in {region|this region}? | Whether to buy or expand a region's business, what it pays, which business is the best (contested matches).
+region/business | Should I buy the business in {region|this region}? | Whether to buy or expand a region's business, what it pays, which business is the best.
 site/odds | What are my odds at {site|this site}? | Their chance to win at a certain site (name one), or at the one just recommended.
 site/good | Is {percent|60%} good enough? | Whether a chance of a certain percentage is good enough to risk money on (with a number).
 site/best | Which site is best? | Which site is the best one to try, here, close by or on the whole map.
@@ -85,6 +85,10 @@ facts/actions | How many actions do I have left? | How many actions they have le
 explain/actions | What uses up an action? | What uses up an action and what does not, and whether unused actions are lost.
 whatif/extra | Should I buy one more action? | Whether to buy an extra action and what it costs.
 facts/goal | What counts in this match? | What counts in this match, what decides who wins.
+facts/goals | How far am I with the goals? | How far the goals of a scenario are met, and what is still missing for them.
+facts/final | How does the final work? | The final challenge of a Grand Tour: where it is, when it opens, the odds, trying again.
+facts/stamps | Which stamps do I still need? | The stamps of a Grand Tour: which regions are still missing, how to get one.
+rival/needs | What does {rival} still need? | Which stamps the rival is still missing in a Grand Tour, and how close it is to the final.
 facts/tie | Who wins if we are equal? | Who wins when both end up equal.
 facts/broke | What happens when I have no money left? | What happens when they have no money left.
 facts/cash | How much money do I have? | How much money they have, all in all.

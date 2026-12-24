@@ -5,10 +5,10 @@ import { atlasRegionKnown } from '../../atlas/panels';
 import { type KernelPlay } from '../play/kernel-play';
 import { atlasDeal, atlasMoves } from '../play/atlas-quotes';
 import { atlasHeading, atlasMoveOf, type AtlasScene } from '../play/atlas-view';
+import { atlasFinalAdvised } from '../play/atlas-aim';
 import { askNamesIn } from './ask-words';
 import { askIsQuestion, type AskKind, type AskRequest, askUnderstand } from './ask-request';
 import { askAnswer } from './ask-answers';
-import { atlasRivalOf } from '../play/atlas-host';
 // </imports>
 // ============================================================================
 // ASK ON THE OLD PLAY PAGE
@@ -51,15 +51,15 @@ export class AskTalk {
   /** Null = the older engine should answer. `wait` = why the player cannot play now, or ''; `planned` = a strategy of the player's own is running. */
   answer(text: string, wait: string, planned: boolean): GameIntelligenceAnswer | null {
     if (!this.game.on || planned && ASK_OWN_STRATEGY.test(text)) return null;
-    const s = this.game.look(), rival = atlasRivalOf(s), request = askUnderstand(text, askNamesIn(s, rival), this.request);
+    const s = this.game.look(), rival = this.game.opponent(s), request = askUnderstand(text, askNamesIn(s, rival), this.request);
     const mine = ASK_OLD_PAGE.has(request.kind) ? !(request.kind === 'region' && request.about === 'safe') && request.about !== 'problem' && !(request.kind === 'facts' && ASK_OF_THE_PAGE.includes(request.about)) : request.kind === 'explain' && ASK_OLD_TOPICS.includes(request.about);
     if (!mine || !askIsQuestion(text) && !['pick', 'because', 'others'].includes(request.kind)) return null;
     const best = wait === '' && !s.over ? this.game.advice() : null, region = s.rules.tables.regions[s.sides[0].region];
     const scene: AtlasScene = {
       s, past: this.game.past(), ui: { region: atlasRegionKnown(region) ? region : 'QLD', tab: 'adviser', layer: 'hold', question: null }, stake: null, rival, level: this.game.level, wait, status: '', heading: rival === '' || s.over ? [] : atlasHeading(s, this.game.level, this.game.words()), that: null,
-      ahead: s.over ? this.game.foresee(s) : this.game.outlook(), foresee: (state, style, anew) => this.game.foresee(state, style, anew)
+      ahead: s.over ? this.game.foresee(s) : this.game.outlook(), foresee: (state, style, anew) => this.game.foresee(state, style, anew), aim: this.game.aim()
     };
-    const said = askAnswer(scene, request, best, this.offers.length > 0 ? this.offers : best ? [atlasMoveOf(s, best, wait)] : [], true), id = `ask_${++this.count}`;
+    const said = askAnswer(scene, request, best, this.offers.length > 0 ? this.offers : [atlasFinalAdvised(scene, best) ?? (best ? atlasMoveOf(s, best, wait) : null)].filter(move => move !== null), true), id = `ask_${++this.count}`;
     this.request = request; this.offers = said.offers;
     return {
       id, query: text, kind: 'next_step', title: said.title, lines: askPlain(said.blocks), evidence: [], sourceSystems: ['Rules', 'Match record', 'Forecast'], grounded: true,

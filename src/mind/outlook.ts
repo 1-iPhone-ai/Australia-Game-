@@ -23,8 +23,8 @@ export interface MindToday {
   /** And when the other side has finished the day too: on a contested map in every way to travel, by the older rules in one. */
   readonly dusks: readonly KernelState[];
 }
-/** The same for the days after today, added up: one entry per evening, from tonight (nothing yet) to the last. */
-export interface MindLater { readonly gains: ReadonlyArray<readonly [number, number]>; readonly dice: ReadonlyArray<readonly [number, number]> }
+/** The same for the days after today, added up: one entry per evening, from tonight (nothing yet) to the last. `owned` = the businesses each side has bought by the end (one bit per region), where they can be bought. */
+export interface MindLater { readonly gains: ReadonlyArray<readonly [number, number]>; readonly dice: ReadonlyArray<readonly [number, number]>; readonly owned?: readonly [number, number] }
 
 /**
  * The ways to travel: a region is left when it offers less than this share of the best average elsewhere. Some soon move on,
@@ -96,6 +96,7 @@ export function mindToday(s: KernelState, style: MindStyle = MIND_STEADY, foe: M
 export function mindLater({ evening, dusks }: MindToday, style: MindStyle = MIND_STEADY, foe: MindStyle = MIND_STEADY): MindLater {
   const seats: readonly KernelSeat[] = evening.rules.duel ? [0, 1] : [0], part = 1 / MIND_WAYS.length;
   const gains: Array<[number, number]> = [[0, 0]], dice: Array<[number, number]> = [[0, 0]];
+  let owned: MindLater['owned'];
   for (const [i, way] of MIND_WAYS.entries()) {
     const done = dusks.length > 1, c = kernelCopy(done ? dusks[i] : evening), styles = [{ ...style, leave: style.leave * way }, { ...foe, leave: foe.leave * way }], spread: KernelSpread = { v: [0, 0] };
     if (seats.length > 1 && !done) mindDay(c, 1, () => mindSteadily(c, 1, styles[1]), { v: [0, 0] });
@@ -107,8 +108,9 @@ export function mindLater({ evening, dusks }: MindToday, style: MindStyle = MIND
       if (gains.length === day) { gains.push([0, 0]); dice.push([0, 0]); }
       for (const seat of seats) { gains[day][seat] += part * (mindValue(c, seat, day + 1) - from[seat]); dice[day][seat] += part * spread.v[seat]; }
     }
+    if (i === 0 && c.rules.assets) owned = [c.sides[0].assets ?? 0, c.sides[1].assets ?? 0];
   }
-  return { gains, dice };
+  return { gains, dice, ...(owned ? { owned } : {}) };
 }
 
 /** The rest of the match from a position on (`s` is not changed). */

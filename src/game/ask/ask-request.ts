@@ -50,10 +50,10 @@ type AskMake = (kind: AskKind, about?: string, more?: Partial<AskRequest>) => As
 
 /** Systems beside the core rules, by the words that name them. They are explained, not looked up in the examples. */
 const ASK_SYSTEMS: readonly (readonly [string, RegExp])[] = [
-  ['guardian', / guardian /], ['contracts', / contracts? /], ['fog', / fog /], ['sabotage', / sabotag\w+ /], ['diplomacy', / (diplomacy|treat(y|ies)|alliances?|non aggression) /], ['projects', / (mega ?projects?|rail hub|expeditions?) /], ['team', / (teammates?|allies|ally) /]
+  ['guardian', / guardian /], ['contracts', / contracts? /], ['fog', / fog /], ['sabotage', / (sabotag\w+|customs hold|border lockdown|market panic|challenge jitters|gear jam) /], ['equipment', / (equipment|gear) /], ['double', / double (or|and) (nothing|quits) /], ['diplomacy', / (diplomacy|treat(y|ies)|alliances?|non aggression) /], ['projects', / (mega ?projects?|rail hub|expeditions?) /], ['team', / (teammates?|allies|ally) /]
 ];
 /** Words that name such a system only when the question fits nothing else well. */
-const ASK_SYSTEMS_MAYBE: readonly (readonly [string, RegExp])[] = [['team', / (teams?|partner) /], ['diplomacy', / (deals?|agreements?|negotiat\w+) /], ['projects', / projects? /], ['equipment', / (equipment|shop|gear) /], ['investments', / (investments?|business(es)?|passive income) /]];
+const ASK_SYSTEMS_MAYBE: readonly (readonly [string, RegExp])[] = [['team', / (teams?|partner) /], ['diplomacy', / (deals?|agreements?|negotiat\w+) /], ['projects', / projects? /], ['equipment', / (shop|shops) /], ['investments', / (investments?|business(es)?|passive income) /]];
 
 /** Somebody asks for something, and does not only say what they intend ("my plan is to hold Queensland"). */
 export const askIsQuestion = (text: string): boolean => /\?\s*$/.test(text) || (/^\s*(and |but |so |ok |okay |then |hey |please )*(what|whats|wat|who|whos|whose|which|where|when|why|how|is|are|am|do|does|did|can|could|should|shud|will|would|was|were|has|have|any|best|help|tell|show|explain|give|compare|i dont know|i do not know|idk)\b/i.test(text) && !/^\s*(my|the|our) (plan|strategy|goal|aim) is\b/i.test(text));

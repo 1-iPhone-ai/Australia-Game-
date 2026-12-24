@@ -9,7 +9,7 @@ The game is one page that runs in the browser: no server, no account, no network
 | `npm install` | once, before anything else |
 | `npm run dev` | the game at http://localhost:5173, joined again after every edit, with the self-tests |
 | `npm run release` | writes what is delivered: `(V…) australia-game-with-ai.tsx` and `release/australia-game.html` |
-| `npm test` | every check, one after the other (about 30 minutes on four cores); `npm test -- --only types,self` runs some of them |
+| `npm test` | every check, one after the other (about 40 minutes on four cores); `npm test -- --only types,self` runs some of them |
 | `npm run imports` | writes the import block at the top of every source file, after an edit that uses a new name |
 | `npm run build` | a normal Vite build in `dist/` |
 
@@ -19,7 +19,7 @@ The game is one page that runs in the browser: no server, no account, no network
 
 ```
 src/order.json ──► tools/build/join.mjs ──► .build/game.tsx            dev server and self-tests
-  about 170 modules   + the stylesheet  └─► .build/game.delivery.tsx   build, golden matches, mounted tests
+  about 210 modules   + the stylesheet  └─► .build/game.delivery.tsx   build, golden matches, mounted tests
 tests/selftest/order.json (development only)          │
                                                       └─► tools/build/release.mjs ──► (V…) australia-game-with-ai.tsx
                                                                                   └─► release/australia-game.html
@@ -46,10 +46,13 @@ tests/selftest/order.json (development only)          │
 | `src/game/screens` | settings, play screen, Find Anything, first run, journal, shared parts |
 | `src/game/lab` | the Balance Lab |
 | `src/game/app` | `australia-game.tsx`, the main component that ties everything together, and `root.tsx`, the error boundary around it |
-| `src/atlas` | the Atlas play screen: map, panels, layout, theme. It draws plain data and reports key strings; it knows no rule |
+| `src/atlas` | everything that is drawn in the Atlas's design: the play screen (map, panels, layout, theme), the setup, the settings, every window and the search. It draws plain data and reports key strings; it knows no rule |
 | `src/kernel` | the rulebook: every rule of a match for one player, as pure functions over a small numeric state. No React, no text except refusals and stories |
-| `src/mind` | what thinks with the rulebook: the adviser's planner, the value of a goal, where the rival is heading, the forecast |
+| `src/mind` | what thinks with the rulebook: the adviser's planner, the value of a goal, the rival, where it is heading, the forecast |
 | `src/game/play` | the bridge between the live match and the rulebook (`kernel-*.ts`), between the match and the Atlas (`atlas-*.ts`), and between the adviser and the older pages (`adviser-moves.ts`, `match-outlook.tsx`) |
+| `src/game/setup` | the setup of a match and the start page as plain data (`match-setup.ts`), and what connects it to the game |
+| `src/game/settings` | the one list of settings a player can explain (`player-settings.ts`); the window, the search and the setup's "Adjust the rules" are made from it |
+| `src/game/windows` | every other window of the Atlas as plain data: questions, saves, help, what happened, contracts, deals, market, past matches, campaign, the search |
 | `src/game/ask` | "Ask": reads a typed question and answers it from the rulebook, the journal and the forecast |
 | `src/attic` | code that nothing uses, kept until the retire list of V12.1 is settled. Not part of any build |
 
@@ -72,9 +75,11 @@ KernelPlay (src/game/play/kernel-play.ts)
 - **The state in React stays the truth.** The numeric state is read from it before every move and only the changed fields are written back. Systems outside the rulebook (world events, contracts, the shop) may change the match between two moves; the journal notes such a change as it finds it.
 - **The journal** (`src/kernel/journal.ts`) holds the seed, the start and every move, end of turn and night. Playing it again gives the same match. Looking back on the Atlas, the reasons and the replay check all use it.
 - **Advice never throws the match's dice.** It works with averages (`expect.ts`) or with dice of its own.
+- **What is not in the rulebook** stands beside it and is carried out by the older handlers: equipment, sabotage, double or nothing, the bank, contracts and deals. `atlas-extras.ts` and `deal-pages.ts` say for each button what will happen (money, chance, how long), the older handler does it, and the journal notes the change. Businesses (`investmentsEnabled`) are moves of the rulebook since V12.0, so everybody who plans knows them.
+- **Four rule families stay on the older play page in V12.0**: offshore territories, the extended challenge board, ways to take on a site, and secret objectives with the final stretch. They are off unless a player switches them on, no part of the rulebook or the forecast knows them, and `atlasMisfit` (`atlas-host.tsx`) says why such a match is played there. Team matches stay there, too.
 - **The Atlas knows no rule.** `atlas-view.ts` turns a state into plain data with the texts and one key per button (`try:12:350`); `atlas-host.tsx` turns a pressed key back into a move, and refuses it when the price or the odds on the button are no longer true.
 
-## Where a chance to win comes from (V11.4, extended in V11.5)
+## Where a chance to win comes from (V11.4, extended in V11.5 and V12.0)
 
 ```
 this morning's position ─► outlook.ts   the rest of the match on averages, both sides, four ways to go on
@@ -88,9 +93,10 @@ moves already made      ─► judge.ts, pace.ts   how well does this player pla
 ```
 
 - `mindForecast` is the only place that estimates how a match ends. A screen that wants a chance asks `KernelPlay.outlook()` (the match as it stands) or `foresee()` (another position or another way of playing).
-- Nobody plays exactly like the average player, so what is worked out is scaled by measured numbers: `MIND_RACES` for money, net worth and points, `MIND_LANDS` for regions, each once for the classic characters, the balanced ones and the contested map. `tools/lab/calibrate.mjs` measures them. **After a change of the rules, of the planner or of the rival these numbers must be fitted again** on one set of matches and judged on another.
+- Nobody plays exactly like the average player, so what is worked out is scaled by measured numbers: `MIND_RACES` for money, net worth and points, `MIND_LANDS` for regions, each once for every kind of match that can still be running (`mindEra`: classic, balanced, contested with V11.5's rival, and since V12.0 Classic and contested matches against the rival that plans). `tools/lab/calibrate.mjs` measures them. **After a change of the rules, of the planner or of the rival these numbers must be fitted again** on one set of matches and judged on another.
 - How well the player plays is learned from the moves and never from their luck: every move is compared with the best one at hand (`judge.ts`); in a match for points by the older rules the finished days are compared with the adviser's (`pace.ts`).
 - In matches since V11.5 the days whose weather and events are known are worked out with them.
+- What changes a side's terms counts: equipment bought today, sabotage for as long as it lasts (`gear.ts`), businesses and what they pay until the end (`assets.ts`). A match without any of these is worked out exactly as before.
 - It reads a `KernelState`, the difficulty and the journal. The state holds nothing that the player cannot see, so there is nothing to hide from it.
 
 ## How a question is answered (V11.4)
@@ -102,7 +108,7 @@ question ─► ask-words.ts      words, regions, goods, sites, amounts, days (m
          ─► ask-answers.ts    the topic's speaker (ask-moves, -match, -map, -rules, -days, -screen, -story)
 ```
 
-- A topic is one kind of question (`move`, `region/go`, `whatif/stake` ...). `tools/ask/cards.txt` lists the 173 topics with their standing question; `tools/ask/examples/` holds the sentences they are learned from. `node tools/ask/build.mjs` writes `src/game/ask/ask-cards.ts` from them; `node tools/ask/judge.mjs` measures the reader with one writer left out at a time.
+- A topic is one kind of question (`move`, `region/go`, `whatif/stake` ...). `tools/ask/cards.txt` lists the 183 topics with their standing question; `tools/ask/examples/` holds the sentences they are learned from. `node tools/ask/build.mjs` writes `src/game/ask/ask-cards.ts` from them; `node tools/ask/judge.mjs` measures the reader with one writer left out at a time.
 - To teach it a new way of asking, add a line to `tools/ask/examples/short.json` or `asked.json` and build. To add a topic, add it to `cards.txt`, write examples for it (the present ones have 57 on average) and give it a speaker in `ask-answers.ts`.
 - A speaker takes every number from the rulebook, the journal or the forecast and returns plain blocks; it never writes to the match. The Atlas and the old page draw the same answer.
 
@@ -114,9 +120,52 @@ question ─► ask-words.ts      words, regions, goods, sites, amounts, days (m
 - **What a place is worth on such a map** is worked out in `src/mind/contend.ts`: income for the nights that are left, what the other side loses, what fades at the next season, what a decision brings. The adviser, the forecast, the arrows and the rival (`rival.ts`) use the same numbers.
 - `node tools/lab/gate.mjs` measures whether such rules make a better game, `trial.mjs` plays them in bulk, `decide.mjs` measures the options of the decisions, `whatif.mjs` compares what a preview says with what then happens.
 
+## How the rival thinks (V12.0)
+
+```
+journal ─► MindNotes (notes.ts)
+             memory.ts    your trips ─► a habit, and how sure it is of it
+             campaign.ts  what it is after this season; chosen when the season turns or a region was lost
+             what it said, what you said, who kept their word
+                   │
+position ──────────┼─► how it judges (its character's taste, its campaign, a grudge)
+                   ├─► what it expects of you (a steady player, your habit, or where you said you would go)
+                   ▼
+             plan.ts   mindLook: every sensible first move, then both sides play on in averages for two to four evenings
+                   ▼
+             one move ─► the same rulebook, odds, prices and dice as yours
+```
+
+- **A level is a row in a table** (`MIND_MINDS` for the contested map, `MIND_MINDS_APART` for Classic matches, both in `rival.ts`): how many evenings it looks ahead, how long it remembers, how often it bluffs, what it stakes. Nothing else differs: no level gets better odds, prices, cash or information. Only Easy slips.
+- **It is a pure function** of the position, its notes and, for Easy alone, a number from the match's own stream. It counts simulated moves, never milliseconds, so a slow computer plays the same match as a fast one.
+- **It sees what you can see.** A `KernelState` holds nothing hidden, the notes are read from the journal, and no part of either knows what you asked, planned or were advised. A test swaps all of that and expects the same move.
+- **What it says comes from its notes** (`atlas-rival.ts` puts it into words). Remarks about your habits, your lands and your word are always true. Only an announced campaign may be a bluff, on the two upper levels, and the screen keeps what it says apart from what it did.
+- **Announcing a trip** writes a line into the journal and changes nothing else. The rival believes you as long as you mostly keep your word.
+- The new mind plays matches that began with the stamps 1160 and 1210. V11.5's contested rival (`MIND_RIVALS`) and V11.0's chooser stay for matches that began with them.
+- **After changing a level, a campaign or the planner:** `node tools/lab/levels.mjs` (how hard is each level for the same player), `sense.mjs` (does it answer to your position), `rival.mjs` (against V11.0's Expert, memory, announcements, characters, the adviser on the same seat); then fit the forecast again (`calibrate.mjs`) and measure the arrows (`arrows.mjs`).
+
+## The screens of the Atlas (V12.0)
+
+```
+gameState, settings, journal ─► *-page.ts, match-setup.ts, player-settings.ts, atlas-view.ts    plain data: texts, fields, buttons with a key
+                                        │
+                                        ▼
+                      src/atlas (page.tsx, setup.tsx, settings.tsx, index.tsx, find.tsx)      draws it
+                                        │  key of the pressed button: `agree:p12`, `set:totalDays`, `menu:save`
+                                        ▼
+                      *-host.tsx, *-windows.tsx, australia-game.tsx                           does it
+```
+
+- **A window is data.** `AtlasPage` holds a title, tabs, parts (texts, tables, fields) and buttons; one component draws them all, with the way in and out for the keyboard, a name for screen readers and the same look. A new window needs a function that returns such a page and nothing else on the screen's side.
+- **A place on the map can be led to.** Regions, sites, tabs, layers and the groups of the fold-out carry `data-group`; `AtlasDesk.visit('go:TAS:14')` or `lead(region, group)` opens, scrolls and gives the focus. The search ("Find anything"), the keys and the older windows' flags all use these two, so nothing opens an older window over the map.
+- **Settings** are one typed list of the 36 a player can explain: label, what it does, kind of control, when it can be changed. The window, the setup's rules and the search are made from it. All 606 names are listed in `docs/SETTINGS.md`, which `node tools/settings-table.mjs` writes from the running game; the check "settings" fails when it is out of date. Every setting that is offered has a test that shows it changing something (`tests/live/a19-settings-work.test.mjs`).
+- **What stays on the device** over a reload and is not replaced by a loaded save: everything about display, sound and reading, and the keys in `V120_DEVICE_KEPT_KEYS` (`session-safety.tsx`). A match's rules are chosen for each match and never remembered.
+- **The first match teaches by playing** (`first-lessons.ts`): one idea a day in a line of its own with a ring on the control it is about. It is learned by doing it, no step waits for a button, and it is kept in the match (`gameState.firstLessons`).
+- **The older start and play page** is one press away and draws team matches and matches by older rules. It is kept through V12.0.
+
 ## Two rules that keep old matches safe
 
-1. **A match is played to its end under the rules it started with.** Every match carries `rulesVersion`: 1000 Classic (V10.0), 1010 (V10.1 and V11.0), 1110 (V11.1 and V11.2, and team matches), 1130 (V11.3 and V11.4: the shared rulebook, for one player), 1150 (since V11.5: balanced characters, three days in sight), 1200 (the contested rules). A repair that changes what happens in a match asks for the stamp first (`isV111Match`, `isKernelMatch`).
+1. **A match is played to its end under the rules it started with.** Every match carries `rulesVersion`: 1000 Classic (V10.0), 1010 (V10.1 and V11.0), 1110 (V11.1 and V11.2, and team matches), 1130 (V11.3 and V11.4: the shared rulebook, for one player), 1150 (since V11.5: balanced characters, three days in sight), 1160 (V12.0: the same against the rival that plans), 1200 (V11.5's contested rules), 1210 (V12.0's: other numbers and the rival that plans, remembers and talks). A repair that changes what happens in a match asks for the stamp first (`isV111Match`, `isKernelMatch`).
 2. **Chance comes from named dice.** Each purpose has its own stream (`RNG_STREAM_NAMES`); the n-th throw of a stream depends only on the match's seed, the stream's name and n. Looking at a screen throws nothing.
 
 ## Tests
@@ -126,12 +175,12 @@ question ─► ask-words.ts      words, regions, goods, sites, amounts, days (m
 | `tests/selftest` | the 3,216 self-tests the game used to carry in its own file, unchanged. They are joined to the game only for development and testing |
 | `tests/unit` | the rulebook, the journal, the planner, the forecast, "Ask" and the Atlas's texts on their own, on thousands of positions, without the page |
 | `tests/live` | the real buttons: the whole game is mounted in Node, a test presses a button and then reads the real player. `tests/live/README.md` explains the harness |
-| `tests/golden` | recorded matches: every day's cash, places, goods, weather, prices, dice and messages. 14 with the rules of V11.1, recorded from V11.1; 11 with the shared rulebook, 4 with the characters of V11.5 and 4 contested ones, whose journals are replayed as well. A release may change one only where the log says why |
-| `tests/saves` | eight save files made by V11.0, V11.1 and V11.2, with the days those versions played on from there. The current version has to play exactly the same days |
-| `tests/browser` | Chromium: a whole match with the keyboard only, and the one-page build without a network. Skipped, and reported as skipped, where Playwright is not installed |
+| `tests/golden` | recorded matches: every day's cash, places, goods, weather, prices, dice and messages. 14 with the rules of V11.1, recorded from V11.1; 11 with the shared rulebook, 4 with the characters of V11.5, 4 of V11.5's contested ones and 8 against the rival that plans, whose journals are replayed as well. A release may change one only where the log says why |
+| `tests/saves` | twelve save files made by V11.0 to V11.5, with the days those versions played on from there. The current version has to play exactly the same days |
+| `tests/browser` | Chromium: a whole match with the keyboard only, the one-page build without a network, the first screens within their budget of controls and words, and on every screen and window names for screen readers, sizes for fingers, contrast, and a reason behind every switched-off button. Skipped, and reported as skipped, where Playwright is not installed |
 | `tests/atlas` | pictures of the Atlas at ten sizes, compared with the concept and with the last accepted pictures |
 
-Measurements that are not tests are in `tools/lab`: players against each other on the rulebook alone (`duel.mjs`), the adviser against the live rival (`advice.mjs`), the Co-Pilot against the same moves by hand (`autopilot.mjs`), the forecast against what really happened (`calibrate.mjs`), the rival's arrows (`heading.mjs`, `arrows.mjs`), positions with little cash (`broke.mjs`), how calmly the shown chance moves (`steady.mjs`), the characters against each other (`balance.mjs`) and the contested rules (`gate.mjs`, `trial.mjs`, `decide.mjs`, `whatif.mjs`).
+Measurements that are not tests are in `tools/lab`: players against each other on the rulebook alone (`duel.mjs`), the adviser against the live rival (`advice.mjs`), the Co-Pilot against the same moves by hand (`autopilot.mjs`), the forecast against what really happened (`calibrate.mjs`), the rival's arrows (`heading.mjs`, `arrows.mjs`), positions with little cash (`broke.mjs`), how hard every level is for the same player (`levels.mjs`), whether the rival answers to the player's position (`sense.mjs`), its memory, words and character (`rival.mjs`), how calmly the shown chance moves (`steady.mjs`), the characters against each other (`balance.mjs`) and the contested rules (`gate.mjs`, `trial.mjs`, `decide.mjs`, `whatif.mjs`).
 
 The game never names a test. Its developer screens call `gameSelfTests.<name>()` in `src/game/core/self-tests-door.ts`; in the delivered game that answers "The self-tests are not part of the delivered game."
 

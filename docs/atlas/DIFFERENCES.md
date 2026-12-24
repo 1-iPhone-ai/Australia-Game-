@@ -31,6 +31,8 @@ NODE_PATH=$(npm root -g):$PWD/node_modules node tools/atlas/compare.cjs
 7. **Keyboard.** The map is one stop for the Tab key and the arrow keys move between places. The focus ring is drawn around the whole
    place in ink and gold; the concept's thin gold line cannot be seen on gold land.
 8. **Phone summary figures** are 16 px instead of 17 px, so that the whole interface keeps to seven text sizes.
+9. **Victoria can be pressed on the sea at its coast** as Tasmania can: on the small map of the setup its shape alone is a pixel too low
+   for a finger.
 
 ## What the real game adds or says differently
 
@@ -44,6 +46,13 @@ The concept plays a small match of its own. The real game has more rules, so som
 | A text field, "Ask in your own words", under the adviser's questions (V11.4) | The plan asks for free questions, and the concept has no place for them. It is one line high and only in the Adviser tab. |
 | An answer ends with up to three questions that follow from it | No answer is a dead end. The three take the place of the usual questions, so the panel does not grow. |
 | "Play for me" is missing among the questions; the Co-Pilot is in the menu | Mandates arrive with beta 3. A button that does nothing yet is not shown. |
+| While the Plan tab is open the map shows the planned route, numbered, instead of the rival's arrows (V12.0) | Both at once cross each other. The arrows are back with the other tabs and on the rival's own layer. |
+| Four more map layers, chosen in the menu under "What the map shows": odds, goods, fares, events. A line under the filters says what is shown, with a cross that leads back (V12.0) | The plan asks for map layers that recolour the map. The three filters of the concept stay the only permanent ones. |
+| The words of a layer stand beside or above the letters of a region where a marker or a site is in the way, with an edge in the region's colour | They must be readable in every region at every width. |
+| The rival's last trip is a dotted line on its own layer; what it says it is after has a dashed outline (V12.0) | What was seen and what was only claimed are told apart. |
+| A quote of the rival in the Adviser tab in contested matches (V12.0) | The new rival announces what it is after. It is one line and only today's. |
+| A line with the idea of the day above the panel in the first match (V12.0) | The plan asks for a first match that teaches by playing. It has no button and goes away by itself. |
+| Setup, settings, help, saves, contracts, deals, market and the search in the same design (V12.0) | The concept shows the match only. They use its panel, its fields and its colours. |
 | "Why am I behind?" on the first morning has no bars | Nobody has moved yet. The only reason is the cash both sides begin with, and one sentence says so. |
 | The bars are "Luck on sites", "Sites tried" and "Regions, fares, wages" | The corrected accounting of the concept. They add up to the lead to the dollar. |
 | A menu button beside the map filters | Messages, saving, settings, help and the old page need one way in. It opens a card over the map; nothing is added to the play screen. |

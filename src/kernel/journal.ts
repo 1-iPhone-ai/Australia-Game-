@@ -50,9 +50,10 @@ export function kernelPack(s: KernelState): KernelPlain {
   const { tables, ...rules } = s.rules;
   const usual = new Map(tables.events.map(event => [event.id, event] as const));
   const event = (e: KernelEvent): KernelPlain => (usual.get(e.id)?.source === e.source || kernelSameEvent(usual.get(e.id), e) ? [e.id, e.left] : [e.source as KernelPlain, e.left]);
+  const days = (mods: KernelMods): KernelMods => (mods.later === undefined ? mods : { ...mods, later: mods.later ? days(mods.later) : undefined }); // sabotage that has worn off leaves no trace
   const side = (a: KernelSide): KernelPlain => ({
     ...a, who: a.who.talents === KERNEL_TALENTS[a.who.name] ? a.who.name : [a.who.name, a.who.talents as unknown as KernelPlain], run: null, retry: a.retry as unknown as KernelPlain, loans: a.loans as unknown as KernelPlain,
-    mods: a.mods === KERNEL_NO_MODS ? null : (a.mods as unknown as KernelPlain)
+    mods: a.mods === KERNEL_NO_MODS ? null : (days(a.mods) as unknown as KernelPlain)
   });
   return JSON.parse(JSON.stringify({
     ...s, rules: { ...(rules as unknown as Record<string, KernelPlain>), territories: tables.regions.length > 8 }, events: s.events.map(event),

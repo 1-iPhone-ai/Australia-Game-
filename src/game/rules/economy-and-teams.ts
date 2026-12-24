@@ -69,6 +69,10 @@ const calculateLoanInterest = (loan: AdvancedLoan, creditScoreMultiplier: number
   return loan.amount * dailyRate * accrualRate;
 };
 
+/** The interest a loan of the bank gets for its whole term. `ease` = the lighter terms of a side that is far behind (match shape). */
+export const advancedLoanRate = (tier: { readonly baseInterestRate: number }, creditScore: number | undefined, settings: Pick<GameSettingsState, 'creditScoreEnabled' | 'loanTierUnlockSpeedMultiplier'>, ease = 1): number =>
+  tier.baseInterestRate * getCreditScoreRange(settings.creditScoreEnabled ? (creditScore || 50) : 50).multiplier * settings.loanTierUnlockSpeedMultiplier * ease;
+
 export const getEarlyRepaymentDiscount = (): number => {
   return 0.5; // 50% discount on interest for early repayment
 };

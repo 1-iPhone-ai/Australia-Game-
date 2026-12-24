@@ -10,6 +10,7 @@ import { askSayLast, askSayMoney, askSayRival, askSayStanding, askSayWhy } from 
 import { askSayGoods, askSayRegion, askSaySite } from './ask-map';
 import { askExplain, askSayChat, askSayFacts, askSayUnknown, askStandsFor } from './ask-rules';
 import { askInShort } from './ask-screen';
+import { askAimed } from './ask-aim';
 // </imports>
 // ============================================================================
 // ASK: WHO ANSWERS WHAT
@@ -23,6 +24,8 @@ const ASK_SPEAKERS: Readonly<Record<AskKind, (c: AskTable, r: AskRequest) => Ask
   standing: askSayStanding, why: askSayWhy, money: askSayMoney, last: askSayLast, rival: askSayRival, region: askSayRegion, site: askSaySite, goods: askSayGoods,
   facts: askSayFacts, explain: (c, r) => askExplain(c, r.about, r), chat: askSayChat, unknown: askSayUnknown
 };
+/** A match with goals of its own answers some questions in its own way. */
+const askTold = (c: AskTable, r: AskRequest): AskSaid => askAimed(c, r) ?? ASK_SPEAKERS[r.kind](c, r);
 /** What can still be answered when the match is over. */
 const ASK_AFTER: ReadonlySet<AskKind> = new Set<AskKind>(['standing', 'why', 'money', 'rival', 'last', 'facts', 'explain', 'because', 'chat', 'unknown']);
 /** And what can although its kind cannot: it speaks of places, goods and rules, not of a move. */
@@ -42,7 +45,7 @@ const ASK_ONLY_WHOLE = /^(do|pick|handover|chat|because|others)\/|^(because|othe
 function askAlso(c: AskTable, topic: string, question: string, r: AskRequest): AtlasBlock[] {
   if (ASK_ONLY_WHOLE.test(topic)) return [];
   const [kind, about = ''] = topic.split('/') as [AskKind, string?];
-  return [askText(`If you meant “${question}” ${ASK_SPEAKERS[kind](c, { ...r, kind, about, options: [], maybe: [] }).title}`)];
+  return [askText(`If you meant “${question}” ${askTold(c, { ...r, kind, about, options: [], maybe: [] }).title}`)];
 }
 
 /** The moves on the screen when no typed question is open: those in the open answer, or the adviser's own. */
@@ -53,9 +56,9 @@ export function askOffered(adviser: AtlasAdviser, best: AtlasMove | null): reado
 
 /** Answers a request about this match. `offered` = the moves of the answer before. */
 export function askAnswer(scene: AtlasScene, request: AskRequest, best: KernelMove | null, offered: readonly AtlasMove[] = [], old = false): AskReply {
-  const { s, rival } = scene, c: AskTable = { scene, s, bet: atlasStakes(s, scene.stake).bet, best, alone: rival === '', foe: rival || 'the other side', offered, old };
+  const { s, rival } = scene, c: AskTable = { scene, s, bet: atlasStakes(s, scene.stake).bet, best, alone: rival === '', own: scene.ahead.chance === null, foe: rival || 'the other side', offered, old };
   const asked = `${request.kind}/${request.about}`, late = s.over !== null && (!(ASK_AFTER.has(request.kind) || ASK_ALSO_AFTER.has(asked)) || ASK_ONLY_BEFORE.has(asked));
-  const said = late ? askSayStanding(c, { ...request, about: '' }) : asked === 'chat/again' && request.of ? askInShort(c, askAnswer(scene, request.of, best, offered, old)) : ASK_SPEAKERS[request.kind](c, request);
+  const said = late ? askTold(c, { ...request, kind: 'standing', about: '' }) : asked === 'chat/again' && request.of ? askInShort(c, askAnswer(scene, request.of, best, offered, old)) : askTold(c, request);
   // A question that can mean two things: the other one is answered in one sentence, and its whole answer is a press away.
   const others = request.kind === 'unknown' || late ? [] : (request.maybe ?? []).flatMap(topic => { const question = askStandsFor(c, topic, request); return question === null ? [] : [{ topic, question }]; }), other = others.map(({ question }) => question);
   const topic = late ? 'standing/' : asked, why = s.over && !c.alone && topic !== 'why/' ? [`Why did I ${s.over.winner === 0 ? 'win' : 'lose'}?`] : [], next = s.over === null ? said.next ?? [] : [...(said.next ?? []).filter(question => ASK_STILL.test(question)), ...why, ...ASK_AT_THE_END.filter(([about]) => about !== topic).map(([, question]) => question)];

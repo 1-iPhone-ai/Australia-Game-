@@ -13,7 +13,7 @@ import { isKernelMatch } from '../data/foundations-v113';
 import { V115_RULES_VERSION } from '../data/foundations-v115';
 import { ruleOversupply } from '../../kernel/arithmetic';
 import { kernelNumber, kernelRecord, type KernelSite, kernelTables, type KernelTables } from '../../kernel/tables';
-import { kernelCopy, type KernelSeat, type KernelSource, type KernelState } from '../../kernel/state';
+import { kernelCopy, type KernelGoal, type KernelSeat, type KernelSource, type KernelState } from '../../kernel/state';
 import { kernelDecision } from '../../kernel/decisions';
 import {
   kernelActionsLeft, kernelAttempt, kernelChance, kernelExtraPrice, kernelFare, kernelHolder, type KernelMove, kernelMoveActions, kernelMoveCost,
@@ -22,7 +22,7 @@ import {
 import { type KernelExtras, type KernelNight } from '../../kernel/night';
 import { type KernelBy, type KernelJournal, type KernelRegistry } from '../../kernel/journal';
 import { type KernelNote, kernelOneMessage, kernelStory } from '../../kernel/story';
-import { KernelChronicle } from '../../kernel/chronicle';
+import { KernelChronicle, kernelCounted } from '../../kernel/chronicle';
 import { type MindStyle } from '../../mind/forage';
 import { mindForecast, type MindForecast, MindHabits, mindLevel, type MindLevel } from '../../mind/forecast';
 import { type MindClaim, MindNotes, type MindRemark, type MindTold } from '../../mind/notes';
@@ -34,6 +34,7 @@ import {
 import { kernelRivalDecision } from './rival-turn';
 import { atlasRivalSays } from './atlas-rival';
 import { atlasAdvice } from './atlas-contest';
+import { type AtlasAim, atlasAimOf } from './atlas-aim';
 // </imports>
 // ============================================================================
 // V11.3 THE PLAY SCREEN AND THE SHARED RULEBOOK
@@ -215,6 +216,9 @@ export type KernelNews =
 /** What was said across the table: the rival's remarks and its last announcement, and yours. `listens` = a rival of this level takes notice of what you say, `bluffs` = it does not always mean what it says. */
 export interface KernelWords { readonly said: readonly MindRemark[]; readonly claim: MindClaim | null; readonly told: readonly MindTold[]; readonly listens: boolean; readonly bluffs: boolean }
 
+/** What the values of a match are counted in when its score does not decide it: a tour is a race for stamps and a scenario has goals of its own, whatever "What counts" was set to last. Null = the goal of the match. */
+export const kernelCountsIn = (gameState: unknown): KernelGoal | null => { const mode = kernelRecord(gameState).selectedMode; return mode === 'grand_tour' || mode === 'scenario' ? 'money' : null; };
+const kernelSame = (a: KernelSource, b: KernelSource): boolean => a.gameState === b.gameState && a.player === b.player && a.ai === b.ai && a.settings === b.settings && a.again === b.again;
 const kernelNameOf = (actor: unknown, otherwise: string): string => { const name = kernelRecord(actor).name; return typeof name === 'string' && name !== '' ? name : otherwise; };
 
 export class KernelPlay {
@@ -224,6 +228,7 @@ export class KernelPlay {
   private readonly notes = new MindNotes(() => this.level);
   private readonly chronicle = new KernelChronicle(this.habits, this.notes);
   private told: { readonly live: KernelSource; readonly outlook: MindForecast } | null = null;
+  private aimed: { readonly live: KernelSource; readonly aim: AtlasAim | null } | null = null;
   private readonly watchers = new Set<(news: KernelNews) => void>();
   /** `hands` is read anew at every step: the screen replaces them whenever it draws. */
   constructor(private readonly hands: () => KernelHands) {}
@@ -243,19 +248,32 @@ export class KernelPlay {
   }
 
   /** The match as the rulebook sees it now: for quotes. Nothing is written and no die is rolled. */
-  look(): KernelState { const live = this.source(); return kernelSee(live, this.thread); }
+  look(): KernelState { return this.see(this.source()); }
+  private see(live: KernelSource): KernelState { return kernelCounted(kernelSee(live, this.thread), kernelCountsIn(live.gameState)); }
+
+  /** The other side's name, or '' when the player is alone. In a tour or a scenario a rival plays, too, although the two scores decide nothing there. */
+  opponent(s: KernelState = this.look()): string { return s.rules.duel || kernelCountsIn(this.hands().live().gameState) !== null ? s.sides[1].who.name || 'Rival' : ''; }
+
+  /** What this match is about beside its score: the stamps of a tour, the goals of a scenario. Null in every other match. */
+  aim(): AtlasAim | null {
+    const live = this.source();
+    if (this.aimed && kernelSame(this.aimed.live, live)) return this.aimed.aim;
+    const aim = kernelCountsIn(live.gameState) === null ? null : atlasAimOf(live, this.see(live));
+    this.aimed = { live, aim };
+    return aim;
+  }
 
   /** The journal of the match on the table, or null before the first move. */
   journal(): KernelJournal | null { return kernelJournalOf(this.hands().live().gameState); }
 
   /** The match so far, read from its journal. Every screen that looks back asks here. */
-  past(): KernelChronicle { return this.chronicle.follow(this.journal()); }
+  past(): KernelChronicle { return this.chronicle.follow(this.journal(), kernelCountsIn(this.hands().live().gameState)); }
 
   /** The forecast of the match as it stands. It is worked out once for a position, so every screen that looks ahead shows the same numbers. */
   outlook(): MindForecast {
     const live = this.source(), known = this.told;
-    if (known && known.live.gameState === live.gameState && known.live.player === live.player && known.live.ai === live.ai && known.live.settings === live.settings) return known.outlook;
-    const outlook = this.foresee(kernelSee(live, this.thread));
+    if (known && kernelSame(known.live, live)) return known.outlook;
+    const outlook = this.foresee(this.see(live));
     this.told = { live, outlook };
     return outlook;
   }
@@ -264,11 +282,11 @@ export class KernelPlay {
   foresee(s: KernelState, style?: MindStyle, anew?: boolean): MindForecast { if (!this.past().first) this.habits.begins(this.look()); return mindForecast(s, this.level, this.habits, style, anew); }
 
   /** What the adviser recommends to the player now, for the stake that was chosen. Null = end the day. */
-  advice(stake: number | null = null): KernelMove | null { return atlasAdvice({ s: this.look(), stake, ahead: this.outlook(), foresee: (state, style, anew) => this.foresee(state, style, anew) }); }
+  advice(stake: number | null = null): KernelMove | null { return atlasAdvice({ s: this.look(), stake, ahead: this.outlook(), foresee: (state, style, anew) => this.foresee(state, style, anew), aim: this.aim() }); }
   /** What it would do if this much of the cash were not there: for somebody who must not spend it. */
   adviceWithout(keep: number): KernelMove | null {
     const s = kernelCopy(this.look()); s.sides[0].cash = Math.max(0, s.sides[0].cash - keep);
-    return atlasAdvice({ s, stake: null, ahead: this.foresee(s), foresee: (state, style, anew) => this.foresee(state, style, anew) });
+    return atlasAdvice({ s, stake: null, ahead: this.foresee(s), foresee: (state, style, anew) => this.foresee(state, style, anew), aim: this.aim() });
   }
 
   /** The rival's notes, brought up to this moment. */

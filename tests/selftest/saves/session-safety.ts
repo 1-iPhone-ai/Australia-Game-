@@ -42,8 +42,8 @@ import {
   settingsAfterLeavingFirstRun, settingsChangedFromDefaults, settingValueFitsDefault, settledProgressBaseline, shouldAdoptStoredCampaign,
   shouldLeaveAfterDeferredSave, shouldStartRecordingAfterLoad, stampLoadNotifications, stampOpeningNotifications, strayStateKeyCount,
   stripLeakedStateKeys, stripPersistedProfileSettings, tagRestoredNotifications, takePendingRecovery, teamAiTurnIsStale, teamAiTurnMayFinish,
-  teamSystemsRunOnScreen, unloadGuardPlan, V99_CORE_SETTING_RANGES, V99_DEVICE_KEPT_SAVE_SCOPED_KEYS, V99_LEAKED_STATE_KEYS, V99_MATCH_DIALOG_FLAGS,
-  V99_MATCH_ONLY_DIALOG_FLAGS, V99_OBJECT_LIST_STATE_KEYS, V99_PERSISTED_PROFILE_SETTING_KEYS, V99_PROFILE_KEYS_NOT_PERSISTED,
+  teamSystemsRunOnScreen, unloadGuardPlan, V120_DEVICE_KEPT_KEYS, V99_CORE_SETTING_RANGES, V99_DEVICE_KEPT_SAVE_SCOPED_KEYS, V99_LEAKED_STATE_KEYS,
+  V99_MATCH_DIALOG_FLAGS, V99_MATCH_ONLY_DIALOG_FLAGS, V99_OBJECT_LIST_STATE_KEYS, V99_PERSISTED_PROFILE_SETTING_KEYS, V99_PROFILE_KEYS_NOT_PERSISTED,
   V99_SIMPLE_NEW_CARD_SELECTOR, type V99DialogTheme, type V99EmergencyHolder, v99EnforceSettingTypes, V99LeaveMatchDialog, V99LeaveMatchEntry,
   v99RegistrySearchTab, V99RootErrorBoundary, V99RootErrorScreen, V99ScenarioCompletedBadge, V99SimpleNewCard, V99SimpleNewJump, v99UsableCustomPresets,
   withoutMatchScopedUi, writeProfileSettings,
@@ -94,14 +94,14 @@ export function runV99SessionSafetySelfTests(): V9SelfTestResult[] {
 
   // ---- Profile settings store (c2-01) ----------------------------------------------------------------------------------
   check('v99ss_01_allowlist', 'The stored keys are profile-scoped preferences only: no match-scoped key, none of the six state/rule keys, every key has a default', () => {
-    const notProfile = persisted.filter(k => !V95_PROFILE_SCOPED_SETTING_KEYS.includes(k) && !V99_DEVICE_KEPT_SAVE_SCOPED_KEYS.includes(k)); // W3S: showDayTransition is kept on the device too
-    const matchScoped = persisted.filter(k => (V95_MATCH_SCOPED_SETTING_KEYS as readonly string[]).includes(k));
+    const notProfile = persisted.filter(k => !V95_PROFILE_SCOPED_SETTING_KEYS.includes(k) && !V99_DEVICE_KEPT_SAVE_SCOPED_KEYS.includes(k) && !V120_DEVICE_KEPT_KEYS.includes(k)); // W3S: showDayTransition is kept on the device too; V12.0: so are the player's own choices of the settings window
+    const matchScoped = persisted.filter(k => (V95_MATCH_SCOPED_SETTING_KEYS as readonly string[]).includes(k) && !V120_DEVICE_KEPT_KEYS.includes(k)); // V12.0's keys change what the rival says and how the next match of the day is dealt, never a running match
     const excluded = V99_PROFILE_KEYS_NOT_PERSISTED.filter(k => persisted.includes(k) || !V95_PROFILE_SCOPED_SETTING_KEYS.includes(k));
     const noDefault = persisted.filter(k => !(k in defaults));
     const wanted = ['soundEnabled', 'soundVolume', 'reducedMotion', 'visualMode', 'accessibilitySettings', 'rivalryCampaignEnabled', ...V99_SETTING_KEYS].filter(k => !persisted.includes(k));
     const rules = ['totalDays', 'winCondition', 'experienceMode', 'playerActionsPerDay', 'sabotageEnabled', 'guidedFirstRunEnabled', 'aiDifficulty', 'infrastructureEnabled', 'aiPersistentMemoryEnabled'].filter(k => persisted.includes(k));
     return (notProfile.length === 0 && matchScoped.length === 0 && excluded.length === 0 && noDefault.length === 0 && wanted.length === 0 && rules.length === 0
-      && persisted.length === V95_PROFILE_SCOPED_SETTING_KEYS.length - V99_PROFILE_KEYS_NOT_PERSISTED.length + V99_DEVICE_KEPT_SAVE_SCOPED_KEYS.length) || json({ notProfile, matchScoped, excluded, noDefault, wanted, rules });
+      && persisted.length === V95_PROFILE_SCOPED_SETTING_KEYS.length - V99_PROFILE_KEYS_NOT_PERSISTED.length + V99_DEVICE_KEPT_SAVE_SCOPED_KEYS.length + V120_DEVICE_KEPT_KEYS.length) || json({ notProfile, matchScoped, excluded, noDefault, wanted, rules });
   });
   check('v99ss_02_no_record_is_base', 'With nothing stored the session starts from the very object it was given (the defaults), and nothing is written', () => {
     const base = fresh();
@@ -244,8 +244,8 @@ export function runV99SessionSafetySelfTests(): V9SelfTestResult[] {
   check('v99ss_16_load_keeps_preferences', 'A loaded save carries no stored preference; a raw settings block (replay branch) has them stripped; match rules pass through', () => {
     const validated = validateSaveDataCore(JSON.parse(JSON.stringify(createV95SaveFixture())) as SaveGameData);
     // W3S: the device-kept presentation switch (showDayTransition) is still written into a save; the apply step strips it.
-    const carried = persisted.filter(k => k in bag(validated.gameSettings) && !V99_DEVICE_KEPT_SAVE_SCOPED_KEYS.includes(k));
-    const deviceKeptInSave = V99_DEVICE_KEPT_SAVE_SCOPED_KEYS.filter(k => k in bag(validated.gameSettings)).length;
+    const carried = persisted.filter(k => k in bag(validated.gameSettings) && !V99_DEVICE_KEPT_SAVE_SCOPED_KEYS.includes(k) && !V120_DEVICE_KEPT_KEYS.includes(k));
+    const deviceKeptInSave = [...V99_DEVICE_KEPT_SAVE_SCOPED_KEYS, ...V120_DEVICE_KEPT_KEYS].filter(k => k in bag(validated.gameSettings)).length;
     const raw = withSettings({ soundEnabled: false, visualMode: 'classic', totalDays: 45, infrastructureEnabled: !defaults.infrastructureEnabled });
     const stripped = bag(stripPersistedProfileSettings(raw));
     const left = persisted.filter(k => k in stripped);

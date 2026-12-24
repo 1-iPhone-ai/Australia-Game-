@@ -9,6 +9,7 @@ import {
 } from '../kernel/play';
 import { kernelMeanFind, kernelMeanMastery, kernelMeanPrize, kernelMeanStreak } from '../kernel/expect';
 import { mindPointWorth, mindRegionOffer, mindRegionStake } from './goal';
+import { mindAsset } from './assets';
 import { MIND_REACH, mindDecide, type MindReach, mindStillThere, mindSurveyMap } from './contend';
 import { MIND_TUNE } from './tour';
 import { type MindRoad, mindRoadTo } from './memory';
@@ -39,6 +40,8 @@ export interface MindStyle {
   readonly land?: number;
   /** In a match for regions: takes the one where it stands as soon as it can pay, instead of waiting for a good moment. */
   readonly grabs?: boolean;
+  /** Under the older rule of businesses: buys them when they pay for themselves (yes, when left out). */
+  readonly builds?: boolean;
   /** A habit that decides where its trips go. */
   readonly road?: MindRoad;
   /** How much it likes to be in each region (1 = no more than what waits there). */
@@ -148,7 +151,7 @@ export function mindForage(s: KernelState, seat: KernelSeat, style: MindStyle = 
   for (let g = 0; g < side.goods.length; g++) if (side.goods[g] >= 1) return { t: 'sell', good: g, units: Math.floor(side.goods[g]) };
   const owed = mindRepay(s, seat) ?? mindBorrow(s, seat);
   if (owed) return owed;
-  const choice = mindDecide(s, seat, style, noise, reach);
+  const choice = mindDecide(s, seat, style, noise, reach) ?? mindAsset(s, seat, style, noise);
   if (choice) return choice;
   const left = kernelActionsLeft(s, seat), freeTry = (side.perks & PERK_FREE_TRY) !== 0 && !side.freeTryUsed && s.rules.limited;
   const mayBuy = style.extra > 0 && s.rules.extraAllowed && side.bought < s.rules.extraMax;

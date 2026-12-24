@@ -11,8 +11,8 @@ import {
 } from './state';
 import { kernelDecision, kernelDoDeed } from './decisions';
 import {
-  kernelActionsLeft, kernelAttempt, kernelBackingPrice, kernelBusinessPrice, kernelChance, kernelExtraPrice, kernelFare, kernelHolder, kernelLoanDue,
-  type KernelMove, kernelMoveActions, kernelPurchase, kernelSale, kernelUnitSale,
+  kernelActionsLeft, kernelAssetNight, kernelAttempt, kernelBackingPrice, kernelBuyBusiness, kernelChance, kernelExtraPrice, kernelFare, kernelHolder,
+  kernelLoanDue, type KernelMove, kernelMoveActions, kernelPurchase, kernelSale, kernelUnitSale,
 } from './play';
 import { kernelFaded, kernelLandPay } from './night';
 // </imports>
@@ -144,7 +144,7 @@ export function kernelExpect(s: KernelState, seat: KernelSeat, move: KernelMove,
     case 'repay': side.cash -= kernelLoanDue(side.loans[move.loan]); side.loans = side.loans.filter((_, i) => i !== move.loan); break;
     case 'extra': side.cash = Math.max(0, side.cash - kernelExtraPrice(s, seat)); side.granted += move.actions ?? 1; side.tired += ruleExtraActionTires(side.bought); side.bought++; break;
     case 'back': side.cash -= kernelBackingPrice(s, seat); side.backed = (side.backed ?? 0) | (1 << move.region); side.influence[move.region] += s.rules.contest!.push; break;
-    case 'invest': side.cash -= kernelBusinessPrice(s, move.region, seat); s.owners[move.region] = seat; s.levels[move.region]++; break;
+    case 'invest': kernelBuyBusiness(s, seat, move.region); break;
     case 'cashout': { const at = seat * t.regions.length + move.region; side.cash += s.stakes[at] * 0.5; s.stakes[at] = 0; break; }
   }
 }
@@ -162,6 +162,7 @@ export function kernelExpectNight(s: KernelState): void {
   if (sky && sky.event && s.events.length < 3) s.events = [...s.events, sky.event];
   for (const side of s.sides) {
     side.used = 0; side.granted = 0; side.bought = 0; side.freeTryUsed = false; side.trips = 0; side.backed = undefined; side.answer = undefined; side.tired *= OVERRIDE_FATIGUE_DECAY; side.abilityLeft = side.who.abilityUses;
+    if (side.mods.later) side.mods = side.mods.later; // sabotage wears off
     if (season !== s.season) for (let k = 0; k < side.closed.length; k++) side.closed[k] = 0;
     if (turned) for (let r = 0; r < side.influence.length; r++) side.influence[r] = kernelFaded(side.influence[r], contest!.keep);
     if (side.loans.length > 0) {
@@ -174,4 +175,5 @@ export function kernelExpectNight(s: KernelState): void {
   if (turned) { s.star = -1; s.asked = undefined; } // nobody knows yet which region will pay most, and what will be asked
   s.chapter = chapter;
   s.season = season;
+  if (s.rules.assets) { s.sides[0].cash += kernelAssetNight(s, 0); s.sides[1].cash += kernelAssetNight(s, 1); }
 }
