@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { gameSelfTests } from '../core/self-tests-door';
 import { type PublicStabilityState } from '../data/types';
+import { fnv1aHashString } from '../assistants/guardian';
 import { type V9SelfTestResult } from '../screens/play-experience';
 import { claim, type GIAnswerShape, type GIComposePart, type GIWorld } from '../advice/game-intelligence-2';
 import { type LivingRegionsState } from './living-regions';
@@ -869,6 +870,12 @@ export interface PublicFinanceSystemInputs {
   governmentGrantsResourceIgnored?: number;
   researchFundsResourceIgnored?: number;
 }
+
+/** V12.0 (P17): the text the inputs make is about 36 KB long. A save holds only its number. */
+export function publicFinanceMark(hash: string): string { return hash.length < 60 ? hash : `#${fnv1aHashString(hash)}`; }
+
+/** Whether the inputs are the ones a record was made from, whichever of the two forms it holds. */
+export function publicFinanceUnchanged(kept: string | null | undefined, hash: string): boolean { return kept === hash || (Boolean(kept) && kept === publicFinanceMark(hash)); }
 
 export function publicFinanceInputHash(
   inputs: PublicFinanceSystemInputs,
@@ -2659,7 +2666,7 @@ export function computeNationalPublicFinance(
   const nextPersisted: PublicFinancePersisted = {
     ...persisted,
     schemaVersion: V1012_SCHEMA_VERSION,
-    revision: persisted.lastInputHash === hash ? persisted.revision : persisted.revision + 1,
+    revision: publicFinanceUnchanged(persisted.lastInputHash, hash) ? persisted.revision : persisted.revision + 1,
     debtEnabled,
     debtLevel,
     revenuePolicy,

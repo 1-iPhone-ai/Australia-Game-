@@ -1,5 +1,6 @@
 // <imports> written by `npm run imports`: do not edit this block
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useCallback } from '../core/use-callback';
 import { CRAFTING_RECIPES, KEYBOARD_SHORTCUTS, RESOURCE_CATEGORIES } from '../data/regions-challenges-goods';
 import {
   applyCommittedStayProgress, applySimpleLoanTick, applyTransitProgress, calculateActionPointOverrideCost, getActionPointCost, getRemainingActionPoints,

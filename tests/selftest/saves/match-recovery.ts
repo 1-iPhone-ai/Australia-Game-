@@ -3,6 +3,7 @@ import React from 'react';
 import { DEFAULT_GAME_SETTINGS } from '../../../src/game/data/default-settings';
 import { type SaveGameData } from '../../../src/game/saves/save-load-replay';
 import { type V9SelfTestResult } from '../../../src/game/screens/play-experience';
+import { savedFacts } from '../../../src/game/saves/saved-facts';
 import { createV95SaveFixture, prepareSaveLoadTransaction, V95_EXISTING_SUITES, V95_PROFILE_SCOPED_SETTING_KEYS } from '../../../src/game/saves/stability-and-release-checks';
 import { extractCampaignFromSave } from '../../../src/game/saves/campaign';
 import { v99StableStringify, type V99StorageLike } from '../../../src/game/data/foundations-v99';
@@ -90,9 +91,9 @@ export function runV99MatchRecoverySelfTests(): V9SelfTestResult[] {
     const body = text.slice(lineEnd + 1);
     const parsed = parseRecoverySlotText(text);
     const header = parsed ? parsed.header : null;
-    return (written.ok && written.generations === 1 && !written.retried && Object.keys(store.data).length === 1 && lineEnd > 0 && lineEnd < 600 && body === JSON.stringify(bundle) && !body.includes('\n')
+    return (written.ok && written.generations === 1 && !written.retried && Object.keys(store.data).length === 1 && lineEnd > 0 && lineEnd < 600 && body === JSON.stringify(savedFacts(bundle)) && !body.includes('\n')
       && header !== null && header.bytes === body.length && header.seq === 1 && header.matchId === 'm1' && header.savedAt === bundle.metadata.timestamp && written.chars === text.length
-      && json(header.summary) === json(describeRecoveryBundle(bundle)) && json(JSON.parse(body)) === json(JSON.parse(JSON.stringify(bundle, null, 2)))) || json({ lineEnd, header, keys: Object.keys(store.data) });
+      && json(header.summary) === json(describeRecoveryBundle(bundle)) && json(JSON.parse(body)) === json(JSON.parse(JSON.stringify(savedFacts(bundle), null, 2)))) || json({ lineEnd, header, keys: Object.keys(store.data) });
   });
   check('v99mr_03_two_generations_rotate', 'Two generations are kept: each write replaces the OLDER copy, never the newest one', () => {
     const store = createV99MemoryStorage();

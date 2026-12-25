@@ -3884,7 +3884,7 @@ let presetSeqCounter = 0;
 
 export function getCustomSettingsPresets(storageOverride?: V99StorageLike | null): CustomSettingsPreset[] { // V10.1 (SECTION 20BG): optional storage so tests (and a refused write) can be exercised
   try {
-    const storage = storageOverride !== undefined ? storageOverride : (typeof localStorage !== 'undefined' ? localStorage : (typeof window !== 'undefined' ? window.localStorage : null));
+    const storage = storageOverride !== undefined ? storageOverride : v99BrowserStorage();
     if (storage) {
       const raw = storage.getItem(CUSTOM_SETTINGS_PRESETS_STORAGE_KEY);
       if (raw) {
@@ -3923,7 +3923,7 @@ export function clearCustomSettingsPresetsCache(): void {
   memoryPresetCache = [];
   v101ForgetSessionPreset(null); // V10.1 (SECTION 20BG): nothing is left to merge back
   try {
-    const storage = typeof localStorage !== "undefined" ? localStorage : (typeof window !== "undefined" ? window.localStorage : null);
+    const storage = v99BrowserStorage();
     if (storage) {
       storage.removeItem(CUSTOM_SETTINGS_PRESETS_STORAGE_KEY);
     }
@@ -3936,7 +3936,7 @@ export function deleteCustomSettingsPreset(presetId: string): boolean {
   memoryPresetCache = filtered;
   v101ForgetSessionPreset(presetId); // V10.1 (SECTION 20BG): a deleted preset is not merged back
   try {
-    const storage = typeof localStorage !== 'undefined' ? localStorage : (typeof window !== 'undefined' ? window.localStorage : null);
+    const storage = v99BrowserStorage();
     if (storage) {
       storage.setItem(CUSTOM_SETTINGS_PRESETS_STORAGE_KEY, JSON.stringify(filtered));
     }

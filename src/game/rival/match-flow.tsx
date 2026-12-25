@@ -1339,8 +1339,8 @@ export function rivalThinkTimeMs(profile: { thinkingTimeMin: number; thinkingTim
 export interface RivalSettleProbe { renders: number; flushed: number }
 export interface RivalSettleState { firstRenders: number; lastRenders: number; quiet: number }
 export const RIVAL_SETTLE_LIMITS = {
-  /** Pause between two checks. */
-  GAP_MS: 16,
+  /** Pause between two checks: long enough that whatever a step still has to draw or to work out comes first (V12.0: 4 ms, before 16; a turn has a dozen of these waits). */
+  GAP_MS: 4,
   /** Checks in a row that must find nothing moving. */
   QUIET_CHECKS: 2,
   /** A screen that re-renders without end must not hold the rival's turn: stop after this many renders… */

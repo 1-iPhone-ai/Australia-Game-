@@ -350,3 +350,26 @@ What an assistant may do now has one form, one place and one check, whoever asks
 - Counting all cash for one region on the last day of contested matches too: 5.0 ±2.1 points fewer wins.
 - Planning tomorrow with the quicker player: in 45 of 105 mornings the plan had changed without any cause in the match.
 - Fitting the safety check to what single writers thought: right with one writer, wrong with the next.
+
+## V12.0, Final integration (in progress)
+
+**Quick, small, and never lost (P17).** The numbers are in `V12_TEST_RESULTS.md` when the milestone is finished; the way it works is in `docs/ARCHITECTURE.md`, "What keeps it quick and small".
+
+- *End Turn.* Most of the wait was not thinking but waiting: between the rival's steps the game asked every 16 ms whether the page had come to rest, now every 4 ms. Then came what was worked out for nothing: the older page's adviser, ranking and teaching cards behind the map, a forecast that was made again for a position it already knew (three to five times for a move), and national systems that came to the result they had. A result is now compared by what it says.
+- *Standing still.* A match starts in a task of its own, its size on the screen is known before it is drawn, and it sets only what is not clean already. The start page uses its idle time to play three days of a practice match, on tables and dice of its own, so the browser has translated the planner before it counts.
+- *Memory.* React keeps every version of a callback, and each one kept the whole drawing it was made in. Versions now share a cell with the newest one.
+- *The rival's turn on the map* is a short scene with a budget for the whole turn. One press skips the rest.
+- *Saves* leave out what can be worked out again: four summaries of the national systems, the text behind a checksum, usual values of the world's entries.
+- *The browser's storage has a second home.* Closing or reloading a page that was opened from the disk lost the match in progress now and then in the browser used here: the storage came back empty. A copy in a small database of the same browser brings it back. Whether an ordinary computer loses it as well is not known.
+
+**Found on the way**
+
+- The teaching cards of the older page ticked themselves off while the map was on, and changed the settings with every move (since V11.3).
+- A message on the map could be held back because a card on the older page, which nobody saw, said the same.
+- The first version of the lighter callbacks changed one V11.0 save: in a team match the rival had $580 instead of $400 on day 7. The check of old saves found it. In matches under older rules callbacks are React's own again.
+- The map read both sides, while it was drawn, from copies that were renewed only after the drawing. A needless second drawing had covered that up since V11.3. When that drawing was gone, "Try again" at the final of a Grand Tour did nothing (`a13` found it). The copies are now renewed before the map is drawn. The older page keeps its own order, because its adviser would otherwise look at the match at other moments (the golden set `rulebook` showed it).
+- With the rival's turn so much shorter, the result card of the last attempt could still be up in the new morning, and it held back the day and both scores (`a04` found it). It now goes with the rival's first move, or with the night. Neither of these two faults was ever in a pushed state.
+
+**Tools.** `tools/speed.cjs` measures the budgets of P17 in Chromium, on V11.0's page as well. New checks: `tests/browser/closed-tab.cjs` (a tab closed, crashed or reloaded in the middle of a match), `tests/browser/same-match.cjs` (the same match on a computer four times slower), `tests/live/a26` (what a save leaves out is there again), `tests/live/a27` (a move is drawn and thought through once), and unit tests for all of it.
+
+**Changed expectations.** The self-test `v99mr_02` compares the text of an autosave with the shorter save (`savedFacts`) instead of the whole one. The golden sets `contested` and `planning` are recorded again: the older page's adviser and ranking rest behind the map, so its own state (`match.backgroundAI`), its messages and a running number in the ids of completed challenges differ. With that page kept awake both sets are identical to the old recordings (4 of 4 and 8 of 8), so no move, roll or dollar changed.

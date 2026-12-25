@@ -206,7 +206,7 @@ export function atlasBest(s: KernelState, bet: number, extra = MIND_STEADY.extra
   if (move?.t === 'extra' && mindPlans(s) && guardVain(s)) return null; // on the last evening it buys nothing that cannot count any more
   return mindStaysIn(s, 0, move && kernelRefusal(s, 0, move) === null ? move : null);
 }
-const ATLAS_NO_PROMISES: GuardMore = { promises: [], land: true, final: -1 };
+export const ATLAS_NO_PROMISES: GuardMore = { promises: [], land: true, final: -1 };
 
 /** A move as a button: what it is, and the price or the odds beside it. */
 export function atlasMoveOf(s: KernelState, move: KernelMove, wait: string): AtlasMove {

@@ -1,5 +1,6 @@
 // <imports> written by `npm run imports`: do not edit this block
 import React from 'react';
+import { gameStorage } from '../core/second-home';
 import { compareSemVer } from './types';
 import { type SaveGameData } from '../saves/save-load-replay';
 import { migrateSaveTo1000 } from './foundations-v100';
@@ -194,7 +195,7 @@ export interface V99StorageLike { getItem(key: string): string | null; setItem(k
 
 /** This browser's localStorage, or null when storage is blocked or absent (private mode, sandboxed frame, no window). */
 export function v99BrowserStorage(): V99StorageLike | null {
-  try { return typeof window !== 'undefined' && window.localStorage ? window.localStorage : null; } catch { return null; }
+  return gameStorage(); // V12.0: with its second home
 }
 
 /** Reads and parses one key. Missing key, blocked storage, corrupt JSON or a throwing storage all read as null — the caller sanitises the shape. */

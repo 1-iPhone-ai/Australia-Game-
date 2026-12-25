@@ -1,5 +1,6 @@
 // <imports> written by `npm run imports`: do not edit this block
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useCallback } from '../core/use-callback';
 import { EXTERNAL_TERRITORIES, REGIONS } from '../data/regions-challenges-goods';
 import { classifyNotificationPriority } from '../assistants/guardian';
 import { v9NotificationClass } from '../advice/cohesion';

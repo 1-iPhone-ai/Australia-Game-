@@ -1,5 +1,6 @@
 // <imports> written by `npm run imports`: do not edit this block
 import React from 'react';
+import { gameStorage } from '../core/second-home';
 import { VERSION_CONSTANTS } from '../data/regions-challenges-goods';
 import { type WinMetric } from '../data/types';
 import { type AiPersonalityV63, GameplayRngRegistry } from '../core/helpers';
@@ -513,7 +514,7 @@ export const CAMPAIGN_STORAGE_KEY = 'aussie-adventure.v98.campaign';
 export interface CampaignSlotRecord { version: 1; serial: number; campaign: CampaignState | null }
 export type CampaignStorage = FirstRunStorage;
 export function campaignStorage(): CampaignStorage | null {
-  try { return typeof window !== 'undefined' && window.localStorage ? window.localStorage : null; } catch { return null; }
+  return gameStorage(); // V12.0: with its second home
 }
 /** This browser's campaign slot (the "Continue Campaign" source). Missing or unreadable → an empty slot. */
 export function readCampaignSlot(storage: CampaignStorage | null): CampaignSlotRecord {

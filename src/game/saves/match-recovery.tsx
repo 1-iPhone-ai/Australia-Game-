@@ -3,6 +3,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { type NotificationType } from '../core/helpers';
 import { type SaveGameData } from './save-load-replay';
 import { isTeamModeSelection } from '../rules/actions-and-reducer';
+import { savedFacts } from './saved-facts';
 import { prepareSaveLoadTransaction, type SaveHealthReport, v95Now } from './stability-and-release-checks';
 import { fmtMoney, v99BrowserStorage, type V99StorageLike } from '../data/foundations-v99';
 import { isSpectatorMatch, readMatchEnd } from '../rival/match-flow';
@@ -184,7 +185,7 @@ export function buildRecoverySlotText(bundle: SaveGameData, seq: number, matchId
   if (!summary) return null;
   let body = '';
   try {
-    const text = JSON.stringify(bundle);
+    const text = JSON.stringify(savedFacts(bundle));
     if (typeof text !== 'string') return null;
     body = text;
   } catch { return null; }
@@ -971,7 +972,7 @@ export function useV99MatchRecovery(host: V99MatchRecoveryHost): V99MatchRecover
 
   // The main menu looks the stored match up (before the menu is painted, so the card does not pop in afterwards).
   useLayoutEffect(() => {
-    if (!host.enabled || gs.gameMode !== 'menu' || host.rematchPending) { setCard(previous => (previous === null ? previous : null)); return undefined; }
+    if (!host.enabled || gs.gameMode !== 'menu' || host.rematchPending) { if (card !== null) setCard(null); return undefined; }
     const found = describeRecoverySlots(v99BrowserStorage());
     setCard(found ? { card: found, now: Date.now() } : null);
     if (!found || typeof window === 'undefined') return undefined;

@@ -24,6 +24,8 @@ npm run test:live
 | `a22` | the safety check: one question before a risky move, by button and by key, with a safer move; the same reason is not asked about twice; the setting; the line in the morning; the sentence that says why the plan changed over night |
 | `a23`, `a24` | the Co-Pilot: days, a region, the money and today's steps are handed over with limits, it stops where it was told to, and the player takes over at any moment; what it knows about the player is learned, shown and erased; a tab closed while it plays |
 | `a25` | one authority on the map: the older rescue, automation rules and Auto Mode rest there, a running older Co-Pilot gives the match back when the map opens, and its limits are where the first hand-over begins |
+| `a26` | a save holds facts only: what was left out is there again after loading, and two days later the match is the one that was never closed |
+| `a27` | the calm screen: a move is drawn once and thought through once, and what only the older page shows rests until that page is opened |
 | `k01-save-file` | a save file in the middle of a match: loaded after something else was played, the match ends exactly as if nothing had happened |
 | `k02-replay-studio` | the older Replay Studio shows the live cash of every day |
 | `k03-optional-rules` | whole matches with every optional rule on: the replay agrees, every move has one ledger line, no move of the rival is refused |

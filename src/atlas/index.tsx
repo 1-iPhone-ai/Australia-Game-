@@ -1,5 +1,6 @@
 // <imports> written by `npm run imports`: do not edit this block
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback } from '../game/core/use-callback';
 import { type AtlasCommands, type AtlasRegionId, type AtlasUi, type AtlasView } from './types';
 import { AtlasMap } from './map';
 import { type AtlasReader, atlasReaderStyle, AtlasStyles, atlasWhyOff, useAtlasSize } from './frame';
@@ -56,7 +57,7 @@ function useAtlasLead(frame: { readonly current: HTMLElement | null }, led: Atla
 }
 
 export function Atlas({ view, ui, on, calm = false, textSize }: AtlasProps) {
-  const frame = useRef<HTMLDivElement>(null), map = useRef<HTMLDivElement>(null), size = useAtlasSize(frame, map);
+  const frame = useRef<HTMLDivElement>(null), map = useRef<HTMLDivElement>(null), size = useAtlasSize(frame, map, true);
   const [near, setNear] = useState<{ readonly region: AtlasRegionId; readonly site: string } | null>(null);
   const nearSite = near && near.region === ui.region ? near.site : ui.more?.group.startsWith('site ') ? ui.more.group.slice(5) : null;
   const { select, closeReveal, closeNotice, closeBriefing, endDay } = on;

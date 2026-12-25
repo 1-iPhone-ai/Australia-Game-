@@ -1,5 +1,6 @@
 // <imports> written by `npm run imports`: do not edit this block
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
+import { useCallback } from '../core/use-callback';
 import { createDefaultAutoModeGlobalSettings, DEFAULT_GAME_SETTINGS, V115_CONTESTED_LABEL } from '../data/default-settings';
 import { type TeamBrainModeV63, type UISurfaceDefinition } from '../core/helpers';
 import { type GameSettingsState } from '../saves/save-load-replay';

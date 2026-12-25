@@ -1,5 +1,6 @@
 // <imports> written by `npm run imports`: do not edit this block
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useSteadyMemo } from '../core/steady';
 import { GRAND_TOUR_FINAL_CHALLENGE, MINIMUM_WAGER } from '../data/regions-challenges-goods';
 import { type GameSettingsState } from '../saves/save-load-replay';
 import { isChallengeBoardActive } from '../rules/challenge-expansion';
@@ -17,6 +18,7 @@ import { kernelRecord } from '../../kernel/tables';
 import { kernelCopy, type KernelState } from '../../kernel/state';
 import { type KernelMove, type KernelOutcome, kernelRefusal } from '../../kernel/play';
 import { kernelCount } from '../../kernel/night';
+import { type KernelJournal, kernelText } from '../../kernel/journal';
 import { kernelNightStory } from '../../kernel/story';
 import { kernelExpect, type KernelSpread } from '../../kernel/expect';
 import { mindFinalChance } from '../../mind/stamps';
@@ -30,7 +32,7 @@ import {
   type AtlasScene, atlasSummary, type AtlasTurn, atlasWait,
 } from './atlas-view';
 import { atlasAdvice } from './atlas-contest';
-import { atlasAimThen, atlasBroughtStamp, atlasFinalAdvised, atlasFinalMove, atlasNewStamps } from './atlas-aim';
+import { type AtlasAim, atlasAimThen, atlasBroughtStamp, atlasFinalAdvised, atlasFinalMove, atlasNewStamps } from './atlas-aim';
 import {
   ATLAS_ASK_BUSINESS, ATLAS_ASK_GEAR, ATLAS_ASK_HARM, ATLAS_ASK_LOAN, ATLAS_EXTRA_KEY, ATLAS_EXTRA_WORDS, atlasExtraBlocked, atlasExtraDone,
   type AtlasExtraKind, atlasExtras, type AtlasExtras, atlasExtrasKey, atlasSuffered,
@@ -48,6 +50,7 @@ import { AtlasPilot, PILOT_DRAFT, pilotAnswer, pilotAsked, pilotBusy, type Pilot
 import { knownAsked, knownClean, knownDraft, knownForget, knownHanded, knownLearn, knownRead, knownStake } from './atlas-known';
 import { atlasHint, type AtlasHint, atlasHintDone, atlasHintsWanted } from './atlas-hint';
 import { type AtlasHoped } from './atlas-replan';
+import { TurnScene } from './turn-scene';
 import { DEAL_ANSWERS, DEAL_KEY, DEAL_TOLD, dealMorning, type DealPress, dealPromises, dealsKey, type DealWorld } from '../windows/deal-pages';
 import { playerSetting } from '../settings/player-settings';
 // </imports>
@@ -164,6 +167,8 @@ export class AtlasDesk {
   private hoped: AtlasHoped | null = null;
   /** Who plays in the player's place when the player allows it. */
   readonly pilot: AtlasPilot;
+  /** How long the map rests at each step of the rival's turn. */
+  readonly scene = new TurnScene();
   /** The messages of this match that the Atlas tells itself. */
   private readonly told = new Set<string>();
   /** What the player has said "Do it anyway" to: the same is not asked twice on a day, and that regions do not count not twice in a match. */
@@ -400,7 +405,7 @@ export class AtlasDesk {
       const hint = tour ? null : atlasHint(after, rival), again = hint !== null && hint.key === this.pointed;
       this.pointed = hint?.key ?? '';
       this.set({
-        steps, status: '', skipping: false, day: null, notice: null, hint: again ? null : hint, briefing: over ? null : atlasMorningCard(news.before, after, story, moves, rival, news.night, [...words, ...news.words]),
+        steps, status: '', skipping: false, day: null, reveal: null, notice: null, hint: again ? null : hint, briefing: over ? null : atlasMorningCard(news.before, after, story, moves, rival, news.night, [...words, ...news.words]),
         // The final map stays, with the reason for the result beside it.
         ...(over ? { ui: { ...ui, layer: atlasExtraLayer(ui.layer) ? 'hold' as const : ui.layer, tab: 'adviser' as const, question: rival === '' ? null : 'why' }, menu: null } : {})
       });
@@ -410,7 +415,8 @@ export class AtlasDesk {
     }
     const { out, notes } = news;
     for (const note of news.said) this.told.add(note.text);
-    if (out.seat === 1) { this.theirs.push({ out, after }); this.set({ steps, status: atlasRivalLine(after, out, rival) ?? this.state.status }); return; }
+    // The day has gone on: the result of the last attempt no longer stands before the map, nor before the scores.
+    if (out.seat === 1) { this.scene.hear(out.move.t); this.theirs.push({ out, after }); this.set({ steps, reveal: null, status: atlasRivalLine(after, out, rival) ?? this.state.status }); return; }
     this.cash += out.cash;
     // Who leaves the plan is not told tomorrow that it changed.
     if (out.move.t !== 'sell' && this.hoped && !this.hoped.after.some(move => atlasSameMove(move, out.move))) this.hoped = null;
@@ -465,11 +471,14 @@ const ATLAS_PILOT_PACE: Readonly<Record<string, number>> = { normal: 900, fast: 
 
 export const AtlasPlay = React.memo(function AtlasPlay({ desk, game, match, you, foe, settings, lessons, round, ended, chapter, turn, calm, textSize, hands }: AtlasPlayProps) {
   const open = React.useSyncExternalStore(desk.subscribe, desk.read, desk.read);
+  // The position keeps its object as long as nothing has changed that the rulebook knows, and so does everything that is worked out from it below.
+  const kept = useRef<{ readonly text: string; readonly journal: KernelJournal | null; readonly live: KernelState; readonly goals: AtlasAim | null } | null>(null);
   const { live, goals } = useMemo(() => {
     const now = game.look(), about = game.aim();
     // A match can also be ended from outside the rulebook: by the final of a tour or the goals of a scenario. Without those the scores decide, as on the last evening.
     if (about?.over) now.over = { reason: 'days', winner: about.over.won ? 0 : 1, decidedBy: null }; else if (ended && !now.over) now.over = { reason: 'days', ...kernelCount(now) };
-    return { live: now, goals: about };
+    const text = kernelText(now), at = game.journal(), was = kept.current;
+    return was && was.text === text && was.journal === at && was.goals === about ? was : (kept.current = { text, journal: at, live: now, goals: about });
   }, [game, open.steps, match, you, foe, settings, ended]); // eslint-disable-line react-hooks/exhaustive-deps
   const journal = game.journal(), whole = game.past(), rival = game.opponent(live), { ui } = open;
   // Looking back: the same screen, built from the journal as it was on that morning. A day that is over does not change any more.
@@ -478,7 +487,7 @@ export const AtlasPlay = React.memo(function AtlasPlay({ desk, game, match, you,
   const knows = kernelRecord(match).knows, known = useMemo(() => knownClean(knows), [knows]), stake = open.stake ?? knownStake(s, known);
   const aim = useMemo(() => (goals && that ? atlasAimThen(goals, that.s, that.past) : goals), [goals, that]);
   const wait = s.over || that ? '' : atlasWait(s, turn, rival);
-  const words = useMemo(() => (that ? null : game.words()), [game, that, live]), claim = words?.claim, regional = useMemo(() => (that ? null : regionalDesk(match, settings)), [that, match, settings]);
+  const words = useMemo(() => (that ? null : game.words()), [game, that, live]), claim = words?.claim, regional = useSteadyMemo(() => (that ? null : regionalDesk(match, settings)), [that, match, settings]);
   const ease = live.sides[0].mods.interest, extraKey = that ? '' : atlasExtrasKey(match, you, foe, settings, ease), extras = useMemo(() => (extraKey === '' ? null : atlasExtras(match, you, foe, settings, ease)), [extraKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const world: DealWorld = { gameState: match, settings, you, foe }, dealKey = that ? '' : dealsKey(world), deals = useMemo(() => (dealKey === '' ? null : world), [dealKey]); // eslint-disable-line react-hooks/exhaustive-deps
   useLayoutEffect(() => { desk.regional = regional?.open ?? null; desk.extras = extras; }, [desk, regional, extras]);

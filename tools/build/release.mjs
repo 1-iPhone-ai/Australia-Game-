@@ -3,7 +3,7 @@
 //   release/australia-game.html         the same game as one page: open it with a double-click, no server and no internet needed
 //   npm run release            writes both, and checks that a second run gives exactly the same files and that the source file starts as it stands
 //   npm run release -- --check writes nothing, fails when the files in the repository are not what src/ gives
-//   npm run release -- --page <file>  only the one page, to that file: for a look at work in progress and for the browser checks
+//   npm run release -- --page <file>  only the one page, to that file: for a look at work in progress and for the browser checks (with --names every function keeps its name: for a profile)
 import { build } from 'esbuild';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -12,7 +12,7 @@ import { ROOT } from './modules.mjs';
 import { joinGame } from './join.mjs';
 import { loads } from './loads.mjs';
 
-const check = process.argv.includes('--check'), sha = t => crypto.createHash('sha256').update(t).digest('hex'), started = Date.now();
+const check = process.argv.includes('--check'), names = process.argv.includes('--names'), sha = t => crypto.createHash('sha256').update(t).digest('hex'), started = Date.now();
 const text = await joinGame({ tests: false });
 if (sha(text) !== sha(await joinGame({ tests: false }))) throw new Error('two joins of the same source differ');
 const version = /GAME_VERSION:\s*"([^"]+)"/.exec(text)[1], stage = /BUILD_STAGE: string = "([^"]*)"/.exec(text)[1], short = `V${version.split('.').slice(0, 2).join('.')}`, label = `${short}${stage ? ` ${stage}` : ''}`;
@@ -22,7 +22,7 @@ const page = async () => {
   const entry = path.join(ROOT, '.build', 'game.delivery.tsx'); fs.mkdirSync(path.dirname(entry), { recursive: true }); if (!fs.existsSync(entry) || fs.readFileSync(entry, 'utf8') !== text) fs.writeFileSync(entry, text);
   const out = await build({
     stdin: { contents: `import { createRoot } from 'react-dom/client';\nimport { createElement } from 'react';\nimport Game from ${JSON.stringify(entry)};\ncreateRoot(document.getElementById('root')!).render(createElement(Game));\n`, resolveDir: ROOT, loader: 'tsx' },
-    bundle: true, write: false, minify: true, format: 'iife', target: 'es2022', jsx: 'automatic', charset: 'utf8', legalComments: 'none', logLevel: 'error',
+    bundle: true, write: false, minify: !names, minifySyntax: true, format: 'iife', target: 'es2022', jsx: 'automatic', charset: 'utf8', legalComments: 'none', logLevel: 'error',
     define: { 'process.env.NODE_ENV': '"production"', 'import.meta.env.DEV': 'false', 'import.meta.env.PROD': 'true', 'import.meta.env.MODE': '"production"' }, nodePaths: [path.join(ROOT, 'node_modules')], absWorkingDir: ROOT,
   });
   const script = out.outputFiles[0].text.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');

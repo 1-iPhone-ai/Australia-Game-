@@ -1,5 +1,5 @@
 // <imports> written by `npm run imports`: do not edit this block
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ATLAS_FONT_CSS } from './font';
 import { ATLAS_POSTCARD_DEFS } from './postcards';
 import { ATLAS_CSS } from './styles';
@@ -29,16 +29,24 @@ export const atlasReaderStyle = ({ textSize = 1 }: AtlasReader): React.CSSProper
 
 /** `narrow` = the layout without a panel beside the map, `column` = everything below the map (not a phone on its side), `scale` = how large the map is drawn. */
 export interface AtlasSize { readonly narrow: boolean; readonly column: boolean; readonly scale: number }
-export function useAtlasSize(frame: { readonly current: HTMLElement | null }, map: { readonly current: HTMLElement | null }): AtlasSize {
-  const [size, setSize] = useState<AtlasSize>(() => { const wide = typeof window === 'undefined' || window.innerWidth >= ATLAS_NARROW; return { narrow: !wide, column: !wide, scale: wide ? 0.72 : 0.35 }; });
+/** What the measurement will find on the play screen in a window of this size, by the styles' own numbers; null = it has to be measured (a phone on its side). */
+export function atlasSizeIn(width: number, height: number): AtlasSize | null {
+  if (width >= ATLAS_NARROW) return { narrow: false, column: false, scale: Math.round(Math.min((width - (width <= 1080 ? 346 : 388)) / 1346, Math.max(560, height) / 1080) * 100) / 100 };
+  return width >= 600 && height <= 520 ? null : { narrow: true, column: true, scale: Math.round(Math.min(width / 1100, Math.min(width / 1.08, height * 0.62) / 1000) * 100) / 100 };
+}
+/** `known` = the play screen: its size follows from the window's, so it is drawn right at once and only watched afterwards. Measuring it before the first picture would make the browser lay everything out, and draw it a second time, in the same breath. */
+export function useAtlasSize(frame: { readonly current: HTMLElement | null }, map: { readonly current: HTMLElement | null }, known = false): AtlasSize {
+  const guess = useRef<AtlasSize | null | undefined>(undefined); if (guess.current === undefined) guess.current = known && typeof window !== 'undefined' ? atlasSizeIn(window.innerWidth, window.innerHeight) : null;
+  const [size, setSize] = useState<AtlasSize>(() => { const wide = typeof window === 'undefined' || window.innerWidth >= ATLAS_NARROW; return guess.current ?? { narrow: !wide, column: !wide, scale: wide ? 0.72 : 0.35 }; });
   useLayoutEffect(() => {
     const measure = (): void => {
       const width = frame.current?.clientWidth ?? 0, box = map.current; if (!width || !box) return;
       const narrow = width < ATLAS_NARROW, column = narrow && !(width >= 600 && window.innerHeight <= 520), scale = narrow ? Math.min(box.clientWidth / 1100, box.clientHeight / 1000) : Math.min(box.clientWidth / 1346, box.clientHeight / 1080), kept = Math.round(scale * 100) / 100;
       if (kept > 0) setSize(old => old.narrow === narrow && old.column === column && old.scale === kept ? old : { narrow, column, scale: kept });
     };
-    measure();
-    if (typeof ResizeObserver === 'undefined' || !frame.current) return undefined;
+    const watched = typeof ResizeObserver !== 'undefined';
+    if (guess.current === null || !watched) measure();
+    if (!watched || !frame.current) return undefined;
     const watch = new ResizeObserver(measure); watch.observe(frame.current); if (map.current) watch.observe(map.current);
     return () => watch.disconnect();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps

@@ -106,9 +106,11 @@ export function kernelPatch(plain: KernelPlain, changes: ReadonlyArray<readonly 
   return out;
 }
 
+/** A state as a text: the same text = the same state. */
+export const kernelText = (s: KernelState): string => JSON.stringify(kernelPack(s));
 /** A short fingerprint of a state: two states that would play on differently have different ones. */
 export function kernelPrint(s: KernelState): string {
-  const text = JSON.stringify(kernelPack(s));
+  const text = kernelText(s);
   let a = 0x811c9dc5, b = 0x1b873593;
   for (let i = 0; i < text.length; i++) { const c = text.charCodeAt(i); a = Math.imul(a ^ c, 0x01000193); b = Math.imul(b ^ (c + i), 0x85ebca6b); }
   return ((a >>> 0).toString(36) + (b >>> 0).toString(36)).padStart(12, '0');

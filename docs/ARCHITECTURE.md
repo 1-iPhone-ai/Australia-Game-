@@ -19,7 +19,7 @@ The game is one page that runs in the browser: no server, no account, no network
 
 ```
 src/order.json ──► tools/build/join.mjs ──► .build/game.tsx            dev server and self-tests
-  about 210 modules   + the stylesheet  └─► .build/game.delivery.tsx   build, golden matches, mounted tests
+  about 235 modules   + the stylesheet  └─► .build/game.delivery.tsx   build, golden matches, mounted tests
 tests/selftest/order.json (development only)          │
                                                       └─► tools/build/release.mjs ──► (V…) australia-game-with-ai.tsx
                                                                                   └─► release/australia-game.html
@@ -206,6 +206,20 @@ The Plan tab says how the next morning would begin. Whoever looks at it in the e
 - **Five habits** (`atlas-known.ts`): how much you stake, what you keep in hand, what you like to do, how often you ask, how many days you hand over. They are read from the journal of finished matches, only from your own moves, and used from the second match on. They decide where things begin (a stake one button lower, the cash the Co-Pilot leaves alone, the order of options that are worth about the same), never what is recommended.
 - **A match keeps its own copy** from its first day (`gameState.knows`), so the same match and the same choices always get the same advice. All of it stands in the settings in words and can be erased there or by asking for it.
 
+## What keeps it quick and small (V12.0)
+
+`node tools/speed.cjs <page.html>` plays whole matches in Chromium and measures what the plan has a budget for: from "End Turn" until you can act again, the longest time the page stands still, the rival's turn, and the memory after every ten days. `--mode full`, `--contested`, `--pace normal`, `--slow 4` and `--older` (V11.0's page) measure the other cases.
+
+- **Results that say the same stay the same object** (`core/steady.ts`). React compares objects, not what they say, and after every move the match is a new object. So a position is recognised by its text (`kernelText`), and the national systems' inputs by their content: the forecast, the recommendation and the map's texts are worked out once for each position.
+- **What nobody sees rests.** While a match stands on the map, the older page's adviser, ranking, teaching cards and feedback are not worked out (`olderPageRests` in the component), and `renderOlderGame` is not even translated by the browser. They wake up when the older page is opened.
+- **Old drawings can be let go** (`core/use-callback.ts`). React keeps every version of a callback, and a version keeps the whole drawing it was made in. All versions of one callback now share a cell with the newest one. In matches under V11.2's rules and older they stay what they were, because a team's turn goes on with the callbacks it began with.
+- **The rival's turn on the map is a short scene** (`play/turn-scene.ts`): all pauses of a turn share one budget, what shows on the map gets time, sales and purchases go by quickly. One press skips the rest. The older page keeps V11.0's timers.
+- **Practice while the start page is idle** (`play/warm-up.ts`, `play/warm-world.ts`): the browser translates the planner, the screen's texts and the national systems while three days of a match nobody sees are played, on tables and dice of their own.
+- **A save holds facts only** (`saves/saved-facts.ts`). Summaries that can be worked out again are left out and are there again after loading; `metadata.facts` marks such a save. Older versions' saves are read as before.
+- **What the browser keeps has a second home** (`core/second-home.ts`). A page opened from the disk can find its storage empty after a reload. The same entries are copied to a small database of the same browser and come back when that copy is the newer one. Everything the game keeps goes through `gameStorage()`, except the rival's memory across matches: it is not copied, because the player's consent was for the first place only.
+
+Two checks in the browser belong to it: `tests/browser/closed-tab.cjs` closes, crashes and reloads the page in the middle of a match, and `tests/browser/same-match.cjs` plays the same match at full and at a quarter of the speed.
+
 ## Two rules that keep old matches safe
 
 1. **A match is played to its end under the rules it started with.** Every match carries `rulesVersion`: 1000 Classic (V10.0), 1010 (V10.1 and V11.0), 1110 (V11.1 and V11.2, and team matches), 1130 (V11.3 and V11.4: the shared rulebook, for one player), 1150 (since V11.5: balanced characters, three days in sight), 1160 (V12.0: the same against the rival that plans), 1200 (V11.5's contested rules), 1210 (V12.0's: other numbers and the rival that plans, remembers and talks). A repair that changes what happens in a match asks for the stamp first (`isV111Match`, `isKernelMatch`).
@@ -220,7 +234,7 @@ The Plan tab says how the next morning would begin. Whoever looks at it in the e
 | `tests/live` | the real buttons: the whole game is mounted in Node, a test presses a button and then reads the real player. `tests/live/README.md` explains the harness |
 | `tests/golden` | recorded matches: every day's cash, places, goods, weather, prices, dice and messages. 14 with the rules of V11.1, recorded from V11.1; 11 with the shared rulebook, 4 with the characters of V11.5, 4 of V11.5's contested ones and 8 against the rival that plans, whose journals are replayed as well. A release may change one only where the log says why |
 | `tests/saves` | twelve save files made by V11.0 to V11.5, with the days those versions played on from there. The current version has to play exactly the same days |
-| `tests/browser` | Chromium: a whole match with the keyboard only, the one-page build without a network, the first screens within their budget of controls and words, and on every screen and window names for screen readers, sizes for fingers, contrast, and a reason behind every switched-off button. Skipped, and reported as skipped, where Playwright is not installed |
+| `tests/browser` | Chromium: a whole match with the keyboard only, the one-page build without a network, the first screens within their budget of controls and words, and on every screen and window names for screen readers, sizes for fingers, contrast, and a reason behind every switched-off button; a match that is there again after the tab was closed, crashed or reloaded, and the same match on a computer four times slower. Skipped, and reported as skipped, where Playwright is not installed |
 | `tests/atlas` | pictures of the Atlas at ten sizes, compared with the concept and with the last accepted pictures |
 
 Measurements that are not tests are in `tools/lab`: players against each other on the rulebook alone (`duel.mjs`), the adviser against the live rival (`advice.mjs`), the Co-Pilot against the same moves by hand (`autopilot.mjs`), the forecast against what really happened (`calibrate.mjs`), the rival's arrows (`heading.mjs`, `arrows.mjs`), positions with little cash (`broke.mjs`), how hard every level is for the same player (`levels.mjs`), whether the rival answers to the player's position (`sense.mjs`), its memory, words and character (`rival.mjs`), how calmly the shown chance moves (`steady.mjs`), the Co-Pilot's limits (`pilot.mjs`), the safety check (`guard.mjs`), the line in the morning (`hints.mjs`), the characters against each other (`balance.mjs`) and the contested rules (`gate.mjs`, `trial.mjs`, `decide.mjs`, `whatif.mjs`).

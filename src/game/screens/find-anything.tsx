@@ -1,5 +1,6 @@
 // <imports> written by `npm run imports`: do not edit this block
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback } from '../core/use-callback';
 import { DEFAULT_GAME_SETTINGS, SETTINGS_HUB_FIELD_META } from '../data/default-settings';
 import { SMART_CONTROLLABLE_SETTINGS_REGISTRY } from '../core/helpers';
 import { type GameSettingsState } from '../saves/save-load-replay';

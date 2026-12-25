@@ -65,6 +65,7 @@ import { sanitizeRegionalFactionsState } from '../world/factions';
 import { sanitizeLearningState } from '../screens/guided-learning';
 import { sanitizeMatchContentState } from '../rules/scenarios-and-dilemmas';
 import { UI_FEEDBACK_LIMITS } from '../screens/feedback-and-polish';
+import { savedWhole } from './saved-facts';
 import { sanitizeNationalSystemsPersisted } from '../world/national-systems';
 import { sanitizeIndustriesPersisted } from '../world/industries';
 import { sanitizeInfraNetworksPersisted } from '../world/infrastructure';
@@ -361,10 +362,11 @@ export function verifySaveLoadCandidate(data: any): { ok: boolean; errors: strin
  * transaction, SaveHealthReport and release tests exercise the exact code the Load button runs.
  * It never touches live state; callers should pass a clone (it fills defaults on the object it is given).
  */
-export function validateSaveDataCore(raw: any): SaveGameData {
-    if (!raw || typeof raw !== 'object') {
+export function validateSaveDataCore(text: any): SaveGameData {
+    if (!text || typeof text !== 'object') {
       throw new Error('Save file is empty or corrupted.');
     }
+    const raw: any = savedWhole(text); // V12.0: a save is written without what says nothing
 
     const metadata = raw.metadata || {};
     if (typeof metadata.timestamp !== 'number') {

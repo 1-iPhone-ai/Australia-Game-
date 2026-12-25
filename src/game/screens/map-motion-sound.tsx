@@ -274,6 +274,8 @@ class GameAudioEngine {
   private unlocked = false;
   private noiseBuffer: AudioBuffer | null = null;
   isUnlocked(): boolean { return this.unlocked; }
+  /** V12.0: makes the AudioContext ready between two presses (it takes the browser about 25 ms), once the page was pressed at all; the next press only has to resume it where the browser still asks for that. */
+  prepare(): void { if (!this.ctx && typeof navigator !== 'undefined' && (navigator as { userActivation?: { hasBeenActive?: boolean } }).userActivation?.hasBeenActive === true) this.unlock(); }
   /** Call from a user gesture (pointerdown / keydown) — creates or resumes the AudioContext. */
   unlock(): void {
     if (typeof window === 'undefined') return;
@@ -363,7 +365,8 @@ export const GameFeelLayer = React.memo(function GameFeelLayer(p: GameFeelLayerP
     const unlock = () => gameAudio.unlock();
     window.addEventListener('pointerdown', unlock, { once: true });
     window.addEventListener('keydown', unlock, { once: true });
-    return () => { window.removeEventListener('pointerdown', unlock); window.removeEventListener('keydown', unlock); };
+    const early = setTimeout(() => { if (sound.current.soundEnabled !== false) gameAudio.prepare(); }, 900);
+    return () => { clearTimeout(early); window.removeEventListener('pointerdown', unlock); window.removeEventListener('keydown', unlock); };
   }, []);
   useEffect(() => subscribeGameFeel(e => {
     gameAudio.play(e.success ? 'success' : 'fail', sound.current);

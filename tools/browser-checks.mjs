@@ -1,5 +1,5 @@
 // The checks that need a real browser. Playwright is not a dependency of the game; without it they are skipped (exit code 3).
-//   node tools/browser-checks.mjs [--only pictures,keyboard,offline,day-one,readable]
+//   node tools/browser-checks.mjs [--only pictures,keyboard,offline,day-one,readable,closed-tab,same-match]
 import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -14,7 +14,7 @@ try { createRequire(import.meta.url).resolve('playwright', { paths: places }); }
 const page = path.join(ROOT, '.build', 'page', 'australia-game.html'), out = path.join(ROOT, '.build', 'checks'), env = { ...process.env, NODE_PATH: places.join(path.delimiter), GAME_PAGE: page };
 fs.mkdirSync(out, { recursive: true });
 execFileSync(node, ['tools/build/release.mjs', '--page', page], { cwd: ROOT, stdio: 'inherit' }); // the page these checks look at is made from the source as it is now
-const CHECKS = { pictures: ['tools/atlas/compare.cjs', path.join(out, 'atlas')], keyboard: ['tests/browser/keyboard.cjs'], offline: ['tests/browser/offline.cjs', path.join(out, 'offline')], 'day-one': ['tests/browser/day-one.cjs', path.join(out, 'day-one')], readable: ['tests/browser/readable.cjs'] };
+const CHECKS = { pictures: ['tools/atlas/compare.cjs', path.join(out, 'atlas')], keyboard: ['tests/browser/keyboard.cjs'], offline: ['tests/browser/offline.cjs', path.join(out, 'offline')], 'day-one': ['tests/browser/day-one.cjs', path.join(out, 'day-one')], readable: ['tests/browser/readable.cjs'], 'closed-tab': ['tests/browser/closed-tab.cjs'], 'same-match': ['tests/browser/same-match.cjs'] };
 const results = await Promise.all(Object.entries(CHECKS).filter(([name]) => !only || only.includes(name)).map(([name, args]) => new Promise(resolve => {
   const started = Date.now(), child = spawn(node, args, { cwd: ROOT, env }); let text = '';
   for (const stream of [child.stdout, child.stderr]) stream.on('data', data => { text += data; });

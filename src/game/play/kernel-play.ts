@@ -1,4 +1,5 @@
 // <imports> written by `npm run imports`: do not edit this block
+import { sameContent } from '../core/steady';
 import { type CommittedMemoryAction } from '../rival/memory';
 import { AI_SAFETY_BUFFER, LOAN_AMOUNT, LOAN_INTEREST_RATE } from '../data/regions-challenges-goods';
 import { type ChallengeCompletionLogEntry, type RegionControlStats, type RegionDeposits } from '../data/types';
@@ -20,7 +21,7 @@ import {
   kernelNeedsAction, type KernelOutcome, kernelRefusal, kernelRegionName, kernelSale, kernelWorth,
 } from '../../kernel/play';
 import { type KernelExtras, type KernelNight } from '../../kernel/night';
-import { type KernelBy, type KernelJournal, type KernelRegistry } from '../../kernel/journal';
+import { type KernelBy, type KernelJournal, type KernelRegistry, kernelText } from '../../kernel/journal';
 import { type KernelNote, kernelOneMessage, kernelStory } from '../../kernel/story';
 import { KernelChronicle, kernelCounted } from '../../kernel/chronicle';
 import { type MindStyle } from '../../mind/forage';
@@ -230,7 +231,7 @@ export class KernelPlay {
   /** What the player does with their own hand (atlas-known.ts). */
   private readonly own = new KnownReader();
   private readonly chronicle = new KernelChronicle(this.habits, this.notes, this.own);
-  private told: { readonly live: KernelSource; readonly outlook: MindForecast } | null = null;
+  private told: { readonly live: KernelSource; readonly text: string; readonly journal: KernelJournal | null; readonly level: MindLevel; readonly outlook: MindForecast } | null = null;
   private aimed: { readonly live: KernelSource; readonly aim: AtlasAim | null } | null = null;
   private readonly watchers = new Set<(news: KernelNews) => void>();
   /** `hands` is read anew at every step: the screen replaces them whenever it draws. */
@@ -261,7 +262,7 @@ export class KernelPlay {
   aim(): AtlasAim | null {
     const live = this.source();
     if (this.aimed && kernelSame(this.aimed.live, live)) return this.aimed.aim;
-    const aim = kernelCountsIn(live.gameState) === null ? null : atlasAimOf(live, this.see(live));
+    const now = kernelCountsIn(live.gameState) === null ? null : atlasAimOf(live, this.see(live)), aim = this.aimed && sameContent(this.aimed.aim, now) ? this.aimed.aim : now;
     this.aimed = { live, aim };
     return aim;
   }
@@ -282,12 +283,13 @@ export class KernelPlay {
   /** The match so far, read from its journal. Every screen that looks back asks here. */
   past(): KernelChronicle { return this.chronicle.follow(this.journal(), kernelCountsIn(this.hands().live().gameState)); }
 
-  /** The forecast of the match as it stands. It is worked out once for a position, so every screen that looks ahead shows the same numbers. */
+  /** The forecast of the match as it stands. It is worked out once for a position, so every screen that looks ahead shows the same numbers. What else changes in the match (a message, a setting of the screen) changes no position. */
   outlook(): MindForecast {
     const live = this.source(), known = this.told;
     if (known && kernelSame(known.live, live)) return known.outlook;
-    const outlook = this.foresee(this.see(live));
-    this.told = { live, outlook };
+    const s = this.see(live), text = kernelText(s), journal = this.journal(), { level } = this;
+    const outlook = known && known.text === text && known.journal === journal && known.level === level ? known.outlook : this.foresee(s);
+    this.told = { live, text, journal, level, outlook };
     return outlook;
   }
 

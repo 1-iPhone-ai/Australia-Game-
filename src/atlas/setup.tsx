@@ -1,5 +1,6 @@
 // <imports> written by `npm run imports`: do not edit this block
-import React, { useCallback, useRef } from 'react';
+import React, { useRef } from 'react';
+import { useCallback } from '../game/core/use-callback';
 import { type AtlasRegionId, type AtlasSetupView } from './types';
 import { AtlasMap } from './map';
 import { type AtlasReader, atlasReaderStyle, AtlasStyles, useAtlasSize } from './frame';

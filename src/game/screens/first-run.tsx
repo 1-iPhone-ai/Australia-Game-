@@ -1,5 +1,6 @@
 // <imports> written by `npm run imports`: do not edit this block
 import React from 'react';
+import { gameStorage } from '../core/second-home';
 import { LOAN_AMOUNT, LOAN_INTEREST_RATE } from '../data/regions-challenges-goods';
 import { type GameSettingsState } from '../saves/save-load-replay';
 import { type ContextualActionCandidate, type ContextualActionSet } from './play-experience';
@@ -184,7 +185,7 @@ export type FirstRunRecordStatus = 'completed' | 'skipped' | 'disabled' | 'retur
 export interface FirstRunRecord { version: 1; status: FirstRunRecordStatus; at: number }
 export interface FirstRunStorage { getItem(key: string): string | null; setItem(key: string, value: string): void; removeItem(key: string): void }
 export function firstRunStorage(): FirstRunStorage | null {
-  try { return typeof window !== 'undefined' && window.localStorage ? window.localStorage : null; } catch { return null; }
+  return gameStorage(); // V12.0: with its second home
 }
 export function readFirstRunRecord(storage: FirstRunStorage | null): FirstRunRecord | null {
   if (!storage) return null;

@@ -1,4 +1,5 @@
 // <imports> written by `npm run imports`: do not edit this block
+import { gameStorage, type GameStorage } from '../core/second-home';
 import { type AtlasRow } from '../../atlas/types';
 import { kernelRecord } from '../../kernel/tables';
 import { type KernelState } from '../../kernel/state';
@@ -53,7 +54,7 @@ export function knownClean(raw: unknown): Known | null {
   if (k.version !== 1 || !(knownCount(k.matches) >= 1)) return null;
   return { version: 1, matches: Math.floor(knownCount(k.matches)), stake: k.stake === null ? null : knownWithin(k.stake, -1, 1), reserve: k.reserve === null ? null : knownWithin(k.reserve, 0, KNOWN.rich), likes: k.likes === null ? null : Object.fromEntries(KNOWN_KINDS.map(kind => [kind, knownShare(likes[kind])])) as Record<KnownKind, number>, asks: knownCount(k.asks), handed: knownCount(k.handed) };
 }
-const knownStore = (): Storage | null => { try { return typeof window === 'undefined' ? null : window.localStorage; } catch { return null; } };
+const knownStore = (): GameStorage | null => gameStorage();
 /** What is kept on this device. Storage that is blocked or was edited never stops the game: then nothing is known. */
 export function knownRead(storage: Pick<Storage, 'getItem'> | null = knownStore()): KnownRecord {
   try {
@@ -66,15 +67,15 @@ export function knownKeep(record: KnownRecord, storage: Pick<Storage, 'setItem' 
   try { if (record.known === null && record.last === '' && record.open === null && Object.keys(record.limits).length === 0) storage?.removeItem(KNOWN_STORAGE_KEY); else storage?.setItem(KNOWN_STORAGE_KEY, JSON.stringify(record)); } catch { /* nothing is kept then */ }
 }
 /** Keeps the limits of a hand-over for the next one. The stake, the region and the sums belong to their moment. */
-export function knownHanded({ task, days, extra, spare, borrow, chance, floor, land }: PilotDraft, storage: Storage | null = knownStore()): void { knownKeep({ ...knownRead(storage), limits: { ...(task === 'region' ? {} : { task }), days, extra, spare, borrow, chance, floor, land } }, storage); }
+export function knownHanded({ task, days, extra, spare, borrow, chance, floor, land }: PilotDraft, storage: GameStorage | null = knownStore()): void { knownKeep({ ...knownRead(storage), limits: { ...(task === 'region' ? {} : { task }), days, extra, spare, borrow, chance, floor, land } }, storage); }
 /** One more question in this match. */
-export function knownAsked(match: string, storage: Storage | null = knownStore()): void { const was = knownRead(storage); knownKeep({ ...was, open: { match, asks: (was.open?.match === match ? was.open.asks : 0) + 1 } }, storage); }
+export function knownAsked(match: string, storage: GameStorage | null = knownStore()): void { const was = knownRead(storage); knownKeep({ ...was, open: { match, asks: (was.open?.match === match ? was.open.asks : 0) + 1 } }, storage); }
 /** A match is over: what it said goes into the habits, once. `end` = the same match with the same moves. */
-export function knownLearn(match: string, end: string, own: KnownMatch, storage: Storage | null = knownStore()): void {
+export function knownLearn(match: string, end: string, own: KnownMatch, storage: GameStorage | null = knownStore()): void {
   const was = knownRead(storage);
   if (was.last !== end) knownKeep({ ...was, known: knownAfter(was.known, own, was.open?.match === match ? was.open.asks : 0), last: end, open: null }, storage);
 }
-export const knownForget = (storage: Storage | null = knownStore()): void => { knownKeep(KNOWN_NOTHING, storage); };
+export const knownForget = (storage: GameStorage | null = knownStore()): void => { knownKeep(KNOWN_NOTHING, storage); };
 
 /** What one match says. Null = it said nothing about that. */
 export interface KnownMatch { readonly stake: number | null; readonly reserve: number | null; readonly likes: Readonly<Record<KnownKind, number>> | null; readonly handed: number }

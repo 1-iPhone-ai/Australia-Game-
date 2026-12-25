@@ -1,5 +1,6 @@
 // <imports> written by `npm run imports`: do not edit this block
-import React, { useCallback, useState } from 'react';
+import React, { useState } from 'react';
+import { useCallback } from '../core/use-callback';
 import {
   type AiCommunicationResponse, type AiMemoriesByActor, answerMemoryAwareQuery, appendCommunicationMessage, buildAuthorizedSnapshotFromGame,
   classifyCommunicationIntent, communicationToAskGameAnswer, createEmptyCommunicationState, isMemoryAwareAskIntent, isPersistenceConsentActive,
