@@ -36,8 +36,9 @@ test('a match rule cannot be changed while a match runs, and what needs another 
   const view = change => g.playerSettingsView({ settings: g.DEFAULT_GAME_SETTINGS, theme: 'dark', running: false, group: 'match', query: '', quiet: 0, known: null, ...change }), fields = v => v.sections.flatMap(section => section.fields);
   for (const group of g.PLAYER_SETTING_GROUPS) for (const running of [false, true]) for (const one of fields(view({ group: group.key, running })).filter(field => !['ask-again', 'forget-me'].includes(field.key))) {
     const setting = g.playerSetting(one.key), needs = setting.needs && g.playerSettingUsual(g.playerSetting(setting.needs.key)) !== true;
-    assert.equal(one.blocked, setting.rule && running ? 'Part of this match. Choose it in the setup of the next one.' : needs ? setting.needs.why : undefined, `${one.key}, running ${running}`);
+    assert.equal(one.blocked, setting.rule && running ? (group.key === 'match' ? '' : 'Part of this match. Choose it in the setup of the next one.') : needs ? setting.needs.why : undefined, `${one.key}, running ${running}`);
   }
+  assert.match(view({ running: true }).note, /^The rules of this match stay as they are until it is over\. You choose those of the next one at its setup\.$/, 'said once above the rules'); assert.equal(fields(view({ running: true, query: 'Length' }))[0].blocked, 'Part of this match. Choose it in the setup of the next one.', 'and in the row the search finds');
   assert.deepEqual(new Set(g.PLAYER_SETTING_GROUPS.flatMap(group => fields(view({ group: group.key })).map(field => field.key))), new Set([...g.PLAYER_SETTINGS.map(one => one.key), 'ask-again', 'forget-me']), 'every setting stands in its group');
   assert.equal(fields(view({ group: 'sound', settings: { ...g.DEFAULT_GAME_SETTINGS, soundEnabled: true } })).find(field => field.key === 'soundVolume').blocked, undefined);
   const quiet = fields(view({ group: 'help', quiet: 2 })).find(field => field.key === 'ask-again'); assert.match(quiet.text, /^You switched 2 questions off\.$/); assert.equal(quiet.blocked, undefined);

@@ -52,10 +52,10 @@ export async function lab(options) {
   const g = await game(options);
   // classic = one-player matches of V11.3 and V11.4; balanced = those started since V11.5; the others are the three candidates for contested rules.
   const sets = { classic: null, balanced: null, races: g.CONTEST_RACES, sites: g.CONTEST_SITES, australia: g.CONTEST_AUSTRALIA }, people = new WeakMap();
-  /** Rules for a match: a rule set by name, a goal, and any other change. The mercy rule is off unless asked for, because a match cut short measures nothing. The characters are the ones a new match under these rules has. */
+  /** Rules for a match: a rule set by name, a goal, and any other change. Today's Classic matches (`balanced`) can end early when one side is far ahead for five nights, as in the game; contested ones never do, and for the older set it has to be asked for. The characters are the ones a new match under these rules has. */
   const rules = ({ set = 'classic', goal = 'money', contest = {}, ...change } = {}) => {
     const contested = sets[set] !== null, version = contested ? g.V120_CONTESTED_RULES_VERSION : set === 'balanced' ? g.V120_RULES_VERSION : g.V113_RULES_VERSION;
-    const made = g.kernelRules({ version, mercy: false, goal, ties: [...new Set([goal, 'money', 'netWorth', 'regions', 'challenges'])], contest: contested ? { ...sets[set], ...contest } : null, forecast: set === 'classic' ? 0 : g.KERNEL_DAYS_AHEAD, ...change });
+    const made = g.kernelRules({ version, mercy: set === 'balanced', goal, ties: [...new Set([goal, 'money', 'netWorth', 'regions', 'challenges'])], contest: contested ? { ...sets[set], ...contest } : null, forecast: set === 'classic' ? 0 : g.KERNEL_DAYS_AHEAD, ...change });
     if (set !== 'classic') people.set(made, Object.fromEntries(PEOPLE.map(name => [name, g.kernelNewTalents(name, contested)])));
     return made;
   };

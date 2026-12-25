@@ -17,6 +17,8 @@ export interface KernelNote {
   readonly kind: 'win' | 'loss' | 'money' | 'trip' | 'find' | 'market' | 'level' | 'info' | 'warning' | 'rival';
   /** Worth interrupting for (the rest goes to the history and the log). */
   readonly loud?: boolean;
+  /** Changes what can be done today: it stands first on the morning's card. */
+  readonly first?: boolean;
   /** Who made the move for the player; the Co-Pilot's messages follow the player's settings for it. */
   readonly by?: 'copilot';
 }
@@ -135,15 +137,15 @@ const KERNEL_TRENDS: Readonly<Record<string, string>> = { stable: 'prices are st
 /** The sentences about a night, for the player: the new day, what came in and went out without a press, and what to watch. */
 export function kernelNightStory(before: KernelState, after: KernelState, night: KernelNight, rival: string): KernelNote[] {
   const t = after.rules.tables, notes: KernelNote[] = [], [mine, theirs] = night.sides;
-  const say = (text: string, kind: KernelNote['kind'], loud?: boolean): void => { notes.push({ text, kind, ...(loud ? { loud } : {}) }); };
+  const say = (text: string, kind: KernelNote['kind'], loud?: boolean, first?: boolean): void => { notes.push({ text, kind, ...(loud ? { loud } : {}), ...(first ? { first } : {}) }); };
   say(`Day ${night.day} begins. ${t.weathers[night.weather]}; ${KERNEL_TRENDS[night.trend] ?? 'prices moved'}.`, 'info', true);
-  if (night.season !== undefined) say(`${t.seasons[night.season]} begins: every challenge is open again.`, 'info', true);
+  if (night.season !== undefined) say(`${t.seasons[night.season]} begins: every challenge is open again.`, 'info', true, true);
   if (after.chapter !== before.chapter && after.rules.contest) {
     const { lead, keep } = after.rules.contest, star = after.star >= 0 ? `${kernelRegionName(t, after.star)} is the star region now and pays double.` : '', faded = lead > 0 && keep < 1 ? `${kernelCapital(kernelFadingShare(keep))} of all influence has faded.` : '';
-    if (star + faded !== '') say([star, faded].filter(Boolean).join(' '), 'info', true);
+    if (star + faded !== '') say([star, faded].filter(Boolean).join(' '), 'info', true, true);
   }
   const asked = kernelAsked(after);
-  if (asked) say(`Decision today: ${kernelDecision(asked).title}. ${kernelDecisionText(kernelDecision(asked).story, asked, r => kernelRegionName(t, r))}`, 'info', true);
+  if (asked) say(`Decision today: ${kernelDecision(asked).title}. ${kernelDecisionText(kernelDecision(asked).story, asked, r => kernelRegionName(t, r))}`, 'info', true, true);
   if (night.event) say(`Event: ${String(night.event.source.name ?? night.event.id)} in ${night.event.region >= 0 ? kernelRegionName(t, night.event.region) : 'Australia'}!`, 'info', true);
   if (mine.income > 0) say(`Overnight income: +${fmtMoney(mine.income)}.`, 'money');
   if (mine.interest > 0) say(`Loan interest: -${fmtMoney(mine.interest)}.`, 'warning', true);
@@ -154,7 +156,7 @@ export function kernelNightStory(before: KernelState, after: KernelState, night:
   if (theirs.borrowed > 0) say(`🤖 ${rival} took an emergency loan (${fmtMoney(theirs.borrowed)}).`, 'rival');
   if (theirs.forced > 0) say(`🤖 ${rival} liquidated inventory for ${fmtMoney(theirs.forced)} to stay afloat.`, 'rival');
   if (!night.ending) {
-    if (mine.brokeNights > 0) say(`Below ${fmtMoney(BANKRUPTCY_THRESHOLD)} for ${mine.brokeNights === 1 ? 'one night' : `${mine.brokeNights} nights`}. ${BANKRUPTCY_STREAK_DAYS - mine.brokeNights === 1 ? 'One more ends the match' : `${BANKRUPTCY_STREAK_DAYS} in a row end the match`}: work, sell or borrow.`, 'warning', true);
+    if (mine.brokeNights > 0) say(`Below ${fmtMoney(BANKRUPTCY_THRESHOLD)} for ${mine.brokeNights === 1 ? 'one night' : `${mine.brokeNights} nights`}. ${BANKRUPTCY_STREAK_DAYS - mine.brokeNights === 1 ? 'One more ends the match' : `${BANKRUPTCY_STREAK_DAYS} in a row end the match`}: work, sell or borrow.`, 'warning', true, true);
     if (theirs.brokeNights > 0 && after.rules.duel) say(`🤖 ${rival} is out of money${BANKRUPTCY_STREAK_DAYS - theirs.brokeNights === 1 ? ' and has one day left' : ''}.`, 'rival');
   }
   return notes;

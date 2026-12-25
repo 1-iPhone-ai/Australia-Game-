@@ -84,7 +84,8 @@ export function firstLessonNow(state: FirstLessons, s: KernelState, rival: strin
   }
   const goal = !counts ? undefined : state.reached !== null ? { text: `First goal reached on day ${state.reached}: ${atlasCash(FIRST_GOAL.cash)}`, share: 1 } : { text: `First goal: ${atlasCash(FIRST_GOAL.cash)} by day ${FIRST_GOAL.byDay}`, share: Math.max(0, Math.min(1, cash / FIRST_GOAL.cash)) };
   const today = state.day === s.day ? state.taught[state.taught.length - 1] : undefined, open = today !== undefined && !state.done.includes(today) ? firstWords(today, s, rival) : null;
-  const evening = s.day === 1 && wait === '' && kernelActionsLeft(s, 0) < 1 ? { title: 'End the day', text: `Your actions are used. ${rival === '' ? 'The night brings new prices and new weather.' : `${rival} plays next, then a new day begins.`}`, point: 'end' as const } : null;
+  // A free second try takes no action and stands on the main button: the day is not over yet.
+  const evening = s.day === 1 && wait === '' && kernelActionsLeft(s, 0) < 1 && s.sides[0].retry === null ? { title: 'End the day', text: `Your actions are used. ${rival === '' ? 'The night brings new prices and new weather.' : `${rival} plays next, then a new day begins.`}`, point: 'end' as const } : null;
   const autumn = s.day === FIRST_GOAL.byDay ? { title: `${s.rules.tables.seasons[kernelSeasonOn(s.day + 1)]} begins tomorrow`, text: 'Then every site is open again, and the chances change with the season.' } : null;
   return { ...(open ?? evening ?? autumn ?? {}), ...(goal ? { goal } : {}) };
 }

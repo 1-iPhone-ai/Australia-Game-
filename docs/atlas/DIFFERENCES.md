@@ -41,11 +41,12 @@ The concept plays a small match of its own. The real game has more rules, so som
 | In the game | Why |
 |---|---|
 | The adviser's title is the move itself: "Explore Daintree Rainforest.", not "Go for Daintree Rainforest." | The game's sites are named as activities. |
+| The morning's card tells first what changes today: a warning, a new season, a decision, the last day; then what the rival did (V12.0) | On a phone only its first lines are in view. Beside the map it never covers the filters: a long morning scrolls inside the card. |
 | "Win chance" is the concept's place and form; alone, it reads "Likely finish" (V11.4) | Without a rival there is nothing to win against. |
 | While the result of a move is shown, the summary keeps the numbers from before it | As in the concept: the change is seen when the card closes. |
 | A text field, "Ask in your own words", under the adviser's questions (V11.4) | The plan asks for free questions, and the concept has no place for them. It is one line high and only in the Adviser tab. |
 | An answer ends with up to three questions that follow from it | No answer is a dead end. The three take the place of the usual questions, so the panel does not grow. |
-| "Play for me" is missing among the questions; the Co-Pilot is in the menu | Mandates arrive with beta 3. A button that does nothing yet is not shown. |
+| "Play for me" opens a short form with the limits, and the menu has a window with all of them (V12.0) | The concept only names the button. The plan asks for a mandate with limits, a preview and a way to take over. |
 | While the Plan tab is open the map shows the planned route, numbered, instead of the rival's arrows (V12.0) | Both at once cross each other. The arrows are back with the other tabs and on the rival's own layer. |
 | Four more map layers, chosen in the menu under "What the map shows": odds, goods, fares, events. A line under the filters says what is shown, with a cross that leads back (V12.0) | The plan asks for map layers that recolour the map. The three filters of the concept stay the only permanent ones. |
 | The words of a layer stand beside or above the letters of a region where a marker or a site is in the way, with an edge in the region's colour | They must be readable in every region at every width. |
@@ -54,12 +55,13 @@ The concept plays a small match of its own. The real game has more rules, so som
 | A line with the idea of the day above the panel in the first match (V12.0) | The plan asks for a first match that teaches by playing. It has no button and goes away by itself. |
 | Setup, settings, help, saves, contracts, deals, market and the search in the same design (V12.0) | The concept shows the match only. They use its panel, its fields and its colours. |
 | "Why am I behind?" on the first morning has no bars | Nobody has moved yet. The only reason is the cash both sides begin with, and one sentence says so. |
-| The bars are "Luck on sites", "Sites tried" and "Regions, fares, wages" | The corrected accounting of the concept. They add up to the lead to the dollar. |
+| The bars are "Luck on sites", "Sites tried" and "Regions, fares, wages"; on a contested map regions and businesses have a bar of their own | The corrected accounting of the concept. They add up to the lead to the dollar. |
 | A menu button beside the map filters | Messages, saving, settings, help and the old page need one way in. It opens a card over the map; nothing is added to the play screen. |
 | "More you can do here" in the region tab, closed until it is asked for | Wages, one more action, workshop, goods, stakes and loans exist in the real rules. |
-| The stake has three amounts that follow the cash and the match's limit | The concept always bets 45% of the cash. The adviser's bet is still never more than that. |
+| The stake has three amounts that follow the cash and the match's limit | The concept always bets 45% of the cash. The adviser's bet is still never more than that, only in a Classic match for regions up to half (V12.0): there it decides matches. |
 | Percentages on the rival's arrows may stand beside the arrow | They cover no site, name or odds label. |
 | Look back: a bar with "Day before", "Day after" and "Back to today" replaces the action bar while an earlier day is shown | The map, all three tabs and the summary show that day. Nothing can be played from there. |
-| After the match: "New match", "Look back", "Full results" | The map stays; the old results page is one press away and leads back. |
+| After the match: "New match", "Play on from day N", "Look back", "Full results" | The map stays and shows who holds what; the old results page is one press away and leads back. The plan asks for a replay from the day on which the match turned: the button names it, and while looking back the action bar offers every other day that was kept. |
+| Under the bars of a finished match: the day it turned, and one line on the player's own choices | The plan asks for luck, choices and the turning point. The bars stay exact; what the choices cost is an estimate, so it stands beside them and is called one. |
 | Short news above the action bar, for a few seconds | Levels, unlocked skills and refused presses. Everything is also in the message history. |
 | In a match for regions or points the sentences, the chart and the "Best value" layer use that unit | The match is decided by it. |

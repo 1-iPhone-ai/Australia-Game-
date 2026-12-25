@@ -92,6 +92,7 @@ import {
   cleanLoadedMatchState, describeLegacyRivalRepair, describeObjectListRepairs, finalizeLoadedGameState, restoredActorIdentity, sanitizeLoadedObjectList,
   strayStateKeyCount,
 } from './session-safety';
+import { matchPlayedOn } from '../screens/match-journal';
 import { readRulesVersion, sanitizeRulesVersion } from '../data/foundations-v100';
 import { sanitizeRivalRacesState } from '../rules/rival-races';
 import { sanitizePurchasePressure } from '../rules/pay-and-challenge-balance';
@@ -588,6 +589,7 @@ export function validateSaveDataCore(text: any): SaveGameData {
         ...(stateData.firstLessons !== undefined ? { firstLessons: firstLessonsClean(stateData.firstLessons) } : {}), // V12.0: the lessons of a first match on the Atlas
         ...(stateData.delegation !== undefined ? { delegation: delegationClean(stateData.delegation) } : {}), // V12.0: what the Co-Pilot was allowed to do; whoever was playing has handed back
         ...(stateData.knows !== undefined ? { knows: knownClean(stateData.knows) ?? undefined } : {}), // V12.0: the player's habits this match goes by
+        ...(stateData.playedOn !== undefined ? { playedOn: matchPlayedOn(stateData.playedOn).playedOn } : {}), // V12.0: a finished match that was taken up again on the morning of this day
         // V9.9 (SECTION 20AS): the seed the match runs on (optional; absent in saves made before V9.9).
         ...(stateData.matchSeed !== undefined ? { matchSeed: sanitizeMatchSeed(stateData.matchSeed) ?? undefined } : {}),
         // V9.9 (SECTION 20AS): how the match ended (optional; absent in live matches and in saves made before V9.9).

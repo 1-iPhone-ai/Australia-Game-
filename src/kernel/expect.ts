@@ -11,10 +11,10 @@ import {
 } from './state';
 import { kernelDecision, kernelDoDeed } from './decisions';
 import {
-  kernelActionsLeft, kernelAssetNight, kernelAttempt, kernelBackingPrice, kernelBuyBusiness, kernelChance, kernelExtraPrice, kernelFare, kernelHolder,
-  kernelLoanDue, type KernelMove, kernelMoveActions, kernelPurchase, kernelSale, kernelUnitSale,
+  kernelActionsLeft, kernelAssetNight, kernelAttempt, kernelBackingPrice, kernelBuyBusiness, kernelChance, kernelExtraPrice, kernelFare, kernelGoalValue,
+  kernelHolder, kernelLoanDue, type KernelMove, kernelMoveActions, kernelPurchase, kernelSale, kernelUnitSale,
 } from './play';
-import { kernelFaded, kernelLandPay } from './night';
+import { kernelFaded, kernelLandPay, kernelLeads } from './night';
 // </imports>
 // The rules without dice: what a move or a night brings on average. A plan is judged on these averages, because one
 // lucky throw says nothing about a plan. The state keeps its shape; cash, experience, wins and closed sites become
@@ -170,6 +170,10 @@ export function kernelExpectNight(s: KernelState): void {
       side.loans = side.loans.map(l => (l.accrued > 0 ? l : { ...l, accrued: (l.principal ?? l.amount) * LOAN_INTEREST_RATE })); // from now on it can be paid back without another night's interest
     }
     if (side.perks & PERK_MOGUL) side.cash += 100;
+  }
+  if (s.rules.mercy && s.rules.goal === 'regions') { // the nights a side has been far ahead: the planners look at this count (mind/ground.ts)
+    const held = [kernelGoalValue(s, 0, 'regions'), kernelGoalValue(s, 1, 'regions')];
+    s.sides.forEach((side, k) => { side.aheadNights = kernelLeads('regions', held[k], held[1 - k]) ? side.aheadNights + 1 : 0; });
   }
   if (land) { s.sides[0].cash += land[0]; s.sides[1].cash += land[1]; }
   if (turned) { s.star = -1; s.asked = undefined; } // nobody knows yet which region will pay most, and what will be asked

@@ -28,6 +28,13 @@ for (const [set, goal] of [['classic', 'money'], ['balanced', 'challenges'], ['a
   assert.ok(late.adviser > late.casual + 0.1);
 });
 
+test('caution on the first days hardly counts against somebody where the sides do not meet', t => {
+  // The button the adviser marks on the first day is $350 of $1,000, the best stake would be $500. From the third day on both can pay the highest one.
+  const first = name => Array.from({ length: 12 }, (_, i) => marks({ seed: 562100 + i, name, set: 'balanced', goal: i % 2 ? 'netWorth' : 'money' })[0]), adviser = first('adviser'), careful = first('careful');
+  t.diagnostic(`after the first day: adviser at least ${(100 * Math.min(...adviser)).toFixed(0)}%, careful ${(100 * mean(careful)).toFixed(0)}% on average`);
+  assert.ok(Math.min(...adviser) > 0.94, 'whoever does what the adviser says is told so on the first evening'); assert.ok(mean(careful) > 0.8);
+});
+
 test('the dice have no say: a day of failed tries is marked like a day of won ones', () => {
   // the first day begins the same whatever the dice bring later, so the same first moves are made and only their luck differs
   const first = new Set(), won = new Set();

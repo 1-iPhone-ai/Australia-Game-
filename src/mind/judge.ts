@@ -1,14 +1,15 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { V101_WORK_WAGE } from '../game/advice/advice-you-can-trust';
+import { v120PlanningRival } from '../game/data/foundations-v120';
 import { kernelCopy, type KernelState } from '../kernel/state';
 import { kernelActionsLeft, kernelFare, type KernelMove, type KernelOutcome, kernelWorth } from '../kernel/play';
 import { kernelMeanFind } from '../kernel/expect';
+import { mindLooksAhead } from './ground';
 import { MIND_STEADY, mindBet, mindGain, mindOffer, mindSurvey, mindTries, mindTrip, mindWorth } from './forage';
 import { mindAssetWorth } from './assets';
 import { MIND_SOLITARY, mindBack, mindInvest, mindSurveyMap } from './contend';
 import { mindTour } from './tour';
 import { mindLook } from './plan';
-import { mindPlans } from './rival';
 // </imports>
 // How good somebody's moves are. Every move is weighed as a steady player weighs it, against the best one at hand, so a
 // bold try that fails is as good a move as the same try that works. The forecast learns from it how a player will probably
@@ -31,6 +32,8 @@ export class MindJudge {
   private readonly money = new Float64Array(64);
   private readonly stakes = new Float64Array(64);
   private again = false;
+  /** How much a smaller stake than the best one counts against somebody. Where the sides do not meet, caution costs next to nothing: from the third day on everybody can pay the highest stake there is. */
+  private caution = 1;
   private readonly beyond = new Float64Array(64);
   private readonly trips = new Float64Array(16);
   private readonly offers = { back: new Float64Array(16), invest: new Float64Array(16) };
@@ -45,7 +48,7 @@ export class MindJudge {
     this.top = 0;
     if (s.over || (left < 1 && trip > 0)) return;
     const regions = s.rules.goal === 'regions', plan = s.rules.contest || regions ? null : mindTour(s, 0);
-    this.advice = plan ? mindTarget(plan) : ''; this.before = s.rules.contest && mindPlans(s) ? kernelCopy(s) : null;
+    this.advice = plan ? mindTarget(plan) : ''; this.caution = plan && v120PlanningRival(s.rules.version) ? 0.25 : 1; this.before = mindLooksAhead(s) ? kernelCopy(s) : null;
     this.again = side.who.talents.second >= 0 && side.abilityLeft > 0;
     mindSurvey(s, 0, MIND_STEADY, side.abilityLeft >= 1 ? side.who.talents.sure : 0);
     if (s.rules.contest) mindSurveyMap(s, 0, MIND_STEADY, MIND_SOLITARY);
@@ -68,7 +71,8 @@ export class MindJudge {
     const { move } = out;
     if (this.top <= 0 || move.t === 'sell' || move.t === 'repay' || move.t === 'borrow' || move.t === 'extra' || move.t === 'stake' || move.t === 'cashout' || move.t === 'decide' || (move.t === 'challenge' && move.retry)) return;
     // An attempt brings what the rulebook expects of it; with a second chance in hand it brings more, which the survey has counted.
-    const money = move.t !== 'challenge' ? 0 : this.again && this.stakes[move.site] > 0 ? this.money[move.site] * move.stake / this.stakes[move.site] : out.expected;
+    let money = move.t !== 'challenge' ? 0 : this.again && this.stakes[move.site] > 0 ? this.money[move.site] * move.stake / this.stakes[move.site] : out.expected;
+    if (move.t === 'challenge' && this.caution < 1 && money > 0 && money < this.money[move.site]) money = this.money[move.site] - this.caution * (this.money[move.site] - money);
     const advised = this.top * (move.t === 'challenge' ? (money + this.beyond[move.site]) / Math.max(1, this.money[move.site] + this.beyond[move.site]) : 1);
     let worth = mindTarget(move) === this.advice ? advised : move.t === 'challenge' ? money + this.beyond[move.site] : move.t === 'travel' ? this.trips[move.to] : move.t === 'back' ? this.offers.back[move.region] : move.t === 'invest' ? this.offers.invest[move.region]
       : move.t === 'work' ? V101_WORK_WAGE : kernelWorth(s, 0) - this.wealth;

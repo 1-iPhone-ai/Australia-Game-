@@ -92,7 +92,8 @@ export function kernelForcedSale(s: KernelState, side: KernelSide, prices: reado
   return got;
 }
 
-const kernelLeads = (goal: KernelGoal, mine: number, theirs: number): boolean =>
+/** Far enough ahead to win early, if it stays so for MERCY_STREAK_DAYS nights in a row. */
+export const kernelLeads = (goal: KernelGoal, mine: number, theirs: number): boolean =>
   goal === 'regions' ? mine >= Math.max(REGION_CONTROL_MAJORITY, theirs + 4)
     : goal === 'challenges' ? theirs > 0 && mine / theirs >= MERCY_RATIO
       : mine > 0 && mine >= MERCY_RATIO * Math.max(theirs, 1);

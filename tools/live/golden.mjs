@@ -73,7 +73,7 @@ const CLOCK = /^(timestamp|timestampMs|createdAt|updatedAt|at|lastUpdated|lastUp
 export const hash = v => crypto.createHash('sha1').update(JSON.stringify(v, (k, x) => (CLOCK.test(k) ? undefined : typeof x === 'function' ? undefined : x)) ?? 'undefined').digest('hex').slice(0, 10);
 
 /** State keys that came with later rules. An older match does not have them, so they only count where they hold something. */
-const LATER = new Set(['journal', 'matchTerms', 'matchBoard', 'firstLessons', 'delegation', 'knows']);
+const LATER = new Set(['journal', 'matchTerms', 'matchBoard', 'firstLessons', 'delegation', 'knows', 'playedOn']);
 
 export function fingerprint(t, s = t.L()) {
   const gs = s.gameState, who = a => (a ? [a.money, a.currentRegion, a.level, a.xp, (a.inventory || []).length, hash(a.inventory)] : null);

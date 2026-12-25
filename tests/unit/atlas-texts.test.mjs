@@ -109,6 +109,7 @@ test('the morning card tells the rival\'s turn in a few lines: attempts together
   assert.deepEqual(say([win(near[0], 860), lost(near[1]), win(near[2], 640, { took: true }), go(3)]), [`Explorer won 2 of 3 attempts in ${there}: +$1,100, and now holds ${there}`, `Explorer moved to ${g.atlasRegionName(s, 3)}`]);
   assert.deepEqual(say([lost(near[0]), lost(other), lost(near[1])]), [`Explorer lost all 3 attempts in ${there} and ${away}: ${g.atlasPlus(-1200)}`]);
   assert.deepEqual(say([lost(near[0]), lost(near[0])]), [`Explorer lost twice at ${T.sites[near[0]].name}: ${g.atlasPlus(-800)}`]);
+  assert.deepEqual(say([go(region), win(near[0], 860), lost(near[1])]), [`Explorer moved to ${there}`, `Explorer won 1 of 2 attempts in ${there}: +$460`], 'in the order in which it happened');
   assert.deepEqual(say([go(3), go(4)]), [`Explorer moved to ${g.atlasRegionName(s, 3)}, then ${g.atlasRegionName(s, 4)}`]);
   assert.deepEqual(say([back(1)]), [`Explorer backed ${g.atlasRegionName(s, 1)}`]); assert.deepEqual(say([back(1, 1)]), [`Explorer backed ${g.atlasRegionName(s, 1)} and holds it`]);
   assert.deepEqual(say([back(1, 1), back(3)]), [`Explorer backed ${g.atlasRegionName(s, 1)} and ${g.atlasRegionName(s, 3)} and holds ${g.atlasRegionName(s, 1)}`]); assert.deepEqual(say([back(1, 1), back(3, 1)]), [`Explorer backed ${g.atlasRegionName(s, 1)} and ${g.atlasRegionName(s, 3)} and holds both`]);
@@ -120,6 +121,16 @@ test('the last morning says what counts tonight', () => {
   for (const [goal, words] of [['money', /only cash counts tonight/], ['netWorth', /what you own count tonight/], ['regions', /regions held tonight/], ['challenges', /points won today/]]) {
     const { s } = position(g, { day: 9, n: 77, kind: 'apart', goal }), last = g.kernelCopy(s), eve = g.kernelCopy(s); last.day = s.rules.totalDays - 1; eve.day = last.day - 1;
     assert.match(g.atlasMorningCard(eve, last, [{ text: 'Day' }], [], 'Explorer').lines[0], words); assert.ok(!g.atlasMorningCard(s, eve, [{ text: 'Day' }], [], 'Explorer').lines.some(line => /last day/.test(line)));
+  }
+});
+
+test('a new season stands first on the morning card, before what the rival did', () => {
+  const dice = () => 0.5; dice.at = () => 0.5; let decided = 0;
+  for (const kind of ['contested', 'apart']) for (let n = 0; n < 6; n++) {
+    const { s } = position(g, { day: 7 * (1 + n % 3), n: 90 + n, kind }), before = g.kernelCopy(s), after = g.kernelCopy(s); if (s.over) continue; const night = g.kernelNight(after, dice); if (after.over) continue;
+    const move = { out: { ok: true, seat: 1, move: { t: 'travel', to: 3 }, cash: -200, expected: 0, actions: 1 }, after: before }, { lines } = g.atlasMorningCard(before, after, g.kernelNightStory(before, after, night, 'Explorer'), [move], 'Explorer', night), at = lines.findIndex(line => /^Explorer moved to/.test(line));
+    assert.match(lines[0], /(Autumn|Winter|Spring) begins: every challenge is open again$/); if (kind === 'contested') assert.match(lines[1], /star region now and pays double.* faded$/); decided += lines.slice(0, at).some(line => /^Decision today/.test(line)) ? 1 : 0;
+    assert.equal(lines.slice(at + 1).some(line => /every challenge is open|star region now|^Decision today|^Below/.test(line)), false, lines.join(' | '));
   }
 });
 

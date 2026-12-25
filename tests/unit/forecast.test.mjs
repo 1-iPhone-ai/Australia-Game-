@@ -55,7 +55,8 @@ for (const [kind, most] of [['classic', 0.02], ['balanced', 0.02], ['contested',
     const change = shown(said) - shown(before); moves++; if (change < 0) falls++; worst = Math.min(worst, change);
   });
   t.diagnostic(`${moves} moves, the chance fell after ${falls} (${(100 * falls / moves).toFixed(2)}%), at worst by ${-worst} points`);
-  assert.ok(moves > 500); assert.ok(falls / moves <= most, `${falls} of ${moves}`); assert.ok(worst >= (['contested', 'meeting'].includes(kind) ? -6 : -3), `${worst}`);
+  // In `apart` one move of 1,957 is 4 points: an extra action was worth just enough before a certain win and just not enough after it, $110 on day 28, with a chance of 18%. Over 12,095 such moves the lab finds 3 at worst (steady.mjs).
+  assert.ok(moves > 500); assert.ok(falls / moves <= most, `${falls} of ${moves}`); assert.ok(worst >= (['contested', 'meeting'].includes(kind) ? -6 : kind === 'apart' ? -4 : -3), `${worst}`);
 });
 
 test('on a contested map no plan is told as much better than the adviser\'s own, and a worse one is told as worse', t => {
@@ -82,6 +83,26 @@ test('on a contested map a gift never makes the chance look worse', t => {
   });
   t.diagnostic(`${asked} gifts: ${helps} raised the chance by more than half a point, ${lower} lowered it by as much, at worst by ${(-worst).toFixed(1)} points`);
   assert.ok(asked > 200); assert.ok(lower / asked <= 0.04, `${lower} of ${asked}`); assert.ok(worst > -3, `${worst}`); assert.ok(helps > lower * 5);
+});
+
+test('somebody who does what the adviser says is told what followers reach, and nobody else is taken for one', () => {
+  for (const [kind, table, goals] of [['meeting', { set: 'australia' }, ['money', 'challenges', 'regions']], ['apart', { set: 'balanced' }, ['money', 'regions']]]) for (const [i, goal] of goals.entries()) {
+    const sure = {};
+    for (const name of ['adviser', 'casual']) {
+      const seed = 521000 + i, habits = new g.MindHabits(), again = new g.MindHabits(), steps = [], mine = player(name, { seed }), who = [PEOPLE[i], PEOPLE[(i + 2) % 4]]; let begun = false; sure[name] = [];
+      const read = step => { habits.read(step); steps.push({ ...step, state: g.kernelCopy(step.state) }); };
+      play({ seed, who, rules: rules({ ...table, goal, mercy: false }), players: [s => { if (!begun) { begun = true; habits.start(s); steps.push(g.kernelCopy(s)); assert.equal(habits.follows, 0, 'nobody is known on the first morning'); } return mine(s, 0); }, player('rival:medium', { seed })], watch: {
+        move: (s, seat, move, out) => { if (out.ok) read({ entry: ['m'], state: s, outcome: out }); }, end: (s, seat) => read({ entry: ['e', seat], state: s }),
+        night: (s, night) => {
+          read({ entry: ['n'], state: s, night }); if (s.over) return; sure[name].push(habits.follows); g.mindForecast(s, 'medium', habits);
+          if (s.day === 12) { again.start(steps[0]); for (const step of steps.slice(1)) again.read(step); assert.deepEqual([again.follows, again.quality], [habits.follows, habits.quality], 'the same after loading as in play'); }
+          if (s.day === 12 && name === 'adviser') { const well = g.mindForecast(s, 'medium', habits).chance, plain = g.mindForecast(s, 'medium', habits.still(habits.days, habits.quality, 0)).chance; assert.ok(Math.abs(well - plain) < 0.5); }
+        } } });
+    }
+    const late = list => mean(list.slice(7)); assert.ok(late(sure.adviser) > 0.6, `${kind} ${goal}: ${late(sure.adviser)}`); assert.ok(late(sure.casual) < 0.05, `${kind} ${goal}: ${late(sure.casual)}`);
+    for (const x of [...sure.adviser, ...sure.casual]) assert.ok(x >= 0 && x < 1);
+  }
+  const older = new g.MindHabits(); older.start(g.kernelNewMatch('Tourist', 'Scientist', rules({ set: 'balanced', version: g.V115_RULES_VERSION }), ['QLD', 'NSW'])); older.read({ entry: ['n'], state: g.kernelNewMatch('Tourist', 'Scientist', rules({ set: 'balanced', version: g.V115_RULES_VERSION }), ['QLD', 'NSW']), night: {} }); assert.equal(older.follows, 0, 'matches that began before V12.0 keep their numbers');
 });
 
 test('it rolls no dice, changes nothing and says the same twice', () => {

@@ -68,10 +68,12 @@ export function Atlas({ view, ui, on, calm = false, textSize }: AtlasProps) {
   useEffect(() => { if (noticed === null || !closeNotice) return undefined; const timer = setTimeout(closeNotice, ATLAS_NOTICE_MS); return () => clearTimeout(timer); }, [noticed, closeNotice]);
   // While a result covers the screen, a key that would press a button only takes the result away: the button under it is out of sight.
   const cover = (event: React.KeyboardEvent): void => { if (view.reveal && ['Escape', 'Enter', ' '].includes(event.key)) { event.preventDefault(); event.stopPropagation(); closeReveal(); } };
-  const escape = (event: React.KeyboardEvent): void => { if (event.key !== 'Escape') return; if (view.briefing) closeBriefing(); else if (view.dock.end.key === 'now') endDay(); };
-  // On a phone everything stands below the map. What the rival does, the new morning and the end of the match are shown there, so the page goes back to its top.
+  // On a phone everything stands below the map. What the rival does, the new morning and the end of the match are shown there, so the page goes back to its top. So it does when the day begins: its button stands at the end of the morning's card.
+  const top = (): void => { if (size.column) frame.current?.scrollIntoView?.({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); };
   const moment = view.over ? 'over' : view.briefing?.title ?? (view.dock.end.key === 'skip' ? 'theirs' : '');
-  useEffect(() => { if (size.column && moment !== '') frame.current?.scrollIntoView?.({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); }, [moment]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (moment !== '') top(); }, [moment]); // eslint-disable-line react-hooks/exhaustive-deps
+  const begin = (): void => { closeBriefing(); top(); };
+  const escape = (event: React.KeyboardEvent): void => { if (event.key !== 'Escape') return; if (view.briefing) begin(); else if (view.dock.end.key === 'now') endDay(); };
   const held = useAtlasFocus(frame, view.over);
   useAtlasLead(frame, ui.more);
   return <div className="atlas-frame" data-calm={calm} data-over={view.over} data-point={view.lesson?.point} ref={frame} onFocus={held} onKeyDownCapture={cover} onKeyDown={escape} onClick={event => { const why = atlasWhyOff(event); if (why !== '') on.explain?.(why); }} style={atlasReaderStyle({ textSize })}>
@@ -81,7 +83,7 @@ export function Atlas({ view, ui, on, calm = false, textSize }: AtlasProps) {
       <AtlasStrip layer={ui.layer} rivalName={view.rivalName} holdName={view.holdName} legend={view.map.legend} onLayer={on.showLayer} onMenu={on.openMenu} />
       <div className="atlas-map" ref={map}><AtlasMap view={view.map} layer={ui.layer} selected={ui.region} nearSite={nearSite} scale={size.scale} narrow={size.narrow} name="Map of Australia. Arrow keys move between places, Enter opens one." over={view.over} onSelect={press} /></div>
       {size.column && view.lesson && <AtlasLessonLine lesson={view.lesson} />}
-      {view.briefing && <AtlasMorning briefing={view.briefing} onClose={on.closeBriefing} onPlay={on.play} />}
+      {view.briefing && <AtlasMorning briefing={view.briefing} onClose={begin} onPlay={on.play} />}
       <div className="atlas-news" role="status">{view.notice && !view.reveal && <AtlasNoticeLine key={view.notice.key} notice={view.notice} onClose={() => closeNotice?.()} />}</div>
       <AtlasSheet ui={ui} region={view.region} adviser={view.adviser} plan={view.plan} lesson={size.column ? null : view.lesson} nearSite={nearSite} on={on} />
       <AtlasActionBar dock={view.dock} onPlay={on.play} onEnd={on.endDay} />

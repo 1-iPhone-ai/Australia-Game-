@@ -8,6 +8,8 @@ import { prepareSaveLoadTransaction, type SaveHealthReport, v95Now } from './sta
 import { fmtMoney, v99BrowserStorage, type V99StorageLike } from '../data/foundations-v99';
 import { isSpectatorMatch, readMatchEnd } from '../rival/match-flow';
 import { type LeaveMatchPrompt, loadedMatchScreen, matchProgressMarker, rememberEmergencySave, V99_EMERGENCY_SAVE, v99IsPlainObject } from './session-safety';
+import { type Mornings } from './mornings';
+import { knownRead } from '../play/atlas-known';
 // </imports>
 // ============================================================================
 // SECTION 20AV: V9.9 MATCH RECOVERY — AUTOSAVE AND RESUME (on by default since V11.3)
@@ -276,7 +278,7 @@ export function describeRecoverySlots(storage: V99StorageLike | null): MatchReco
 export type MatchRecoveryWriteReason = 'ok' | 'no_storage' | 'not_a_live_match' | 'storage_full';
 
 /** What a write did. `generations` = how many copies of this match are stored afterwards; `retried` = two did not fit, one is kept. */
-export interface MatchRecoveryWriteResult { ok: boolean; reason: MatchRecoveryWriteReason; header: MatchRecoveryHeader | null; generations: number; retried: boolean; chars: number }
+export interface MatchRecoveryWriteResult { ok: boolean; reason: MatchRecoveryWriteReason; header: MatchRecoveryHeader | null; generations: number; retried: boolean; chars: number; /** V12.0: what was stored. */ text?: string }
 
 /**
  * Stores `bundle` as the newest copy of match `matchId`. Never throws.
@@ -310,10 +312,10 @@ export function writeRecoveryCopy(storage: V99StorageLike | null, bundle: SaveGa
   const target = MATCH_RECOVERY_SLOT_KEYS.find(key => !newest || key !== newest.key) ?? MATCH_RECOVERY_SLOT_KEYS[0];
   if (put(target)) {
     slots.forEach(slot => { if (slot.key !== target && (slot.header === null || slot.header.matchId !== matchId)) drop(slot.key); });
-    return { ok: true, reason: 'ok', header: built.header, generations: newest ? 2 : 1, retried: false, chars };
+    return { ok: true, reason: 'ok', header: built.header, generations: newest ? 2 : 1, retried: false, chars, text: built.text };
   }
   MATCH_RECOVERY_SLOT_KEYS.forEach(key => { if (!newest || key !== newest.key) drop(key); });
-  if (put(newest ? newest.key : target)) return { ok: true, reason: 'ok', header: built.header, generations: 1, retried: true, chars };
+  if (put(newest ? newest.key : target)) return { ok: true, reason: 'ok', header: built.header, generations: 1, retried: true, chars, text: built.text };
   return failed('storage_full', chars, true);
 }
 
@@ -786,8 +788,10 @@ export interface V99MatchRecoveryHost {
   aiThinkingRef: { readonly current: boolean };
   /** Always the latest buildSaveData (the manual save's builder). */
   buildSaveDataRef: { readonly current: (description?: string) => SaveGameData };
-  applyLoadedState: (data: SaveGameData) => boolean;
+  applyLoadedState: (data: SaveGameData, said?: string) => boolean;
   adoptLoadedCampaign: (data: SaveGameData) => void;
+  /** V12.0: every morning of the match is kept beside the autosave (mornings.ts). */
+  mornings: Pick<Mornings, 'note' | 'clear'>;
   notify: (message: string, type?: 'info' | 'success' | 'warning' | 'error', persistent?: boolean, subtype?: NotificationType) => void;
   /** Gives the messages a Resume raised the loaded match's day (they are raised while the menu's state is still current). */
   stampLoadMessages: (day: number) => void;
@@ -805,6 +809,8 @@ export interface V99MatchRecoveryApi {
   coverage: RecoveryCoverage;
   resume: () => void;
   discard: () => void;
+  /** V12.0: takes a match up again on the morning this text holds. False = it could not be opened, and nothing has changed. */
+  playOn: (day: number, text: string) => boolean;
 }
 
 /**
@@ -881,7 +887,7 @@ export function useV99MatchRecovery(host: V99MatchRecoveryHost): V99MatchRecover
         return bundle;
       },
     });
-    if (outcome.wrote) copiedRef.current = { state: stateOf(h), build: builder };
+    if (outcome.wrote) { copiedRef.current = { state: stateOf(h), build: builder }; void h.mornings.note(outcome.result?.text ?? ''); }
     if (outcome.result) {
       const stats = V99_MATCH_RECOVERY_STATS;
       if (outcome.wrote) { stats.writes += 1; if (unmoved) stats.stateWrites += 1; } else stats.failures += 1;
@@ -912,6 +918,7 @@ export function useV99MatchRecovery(host: V99MatchRecoveryHost): V99MatchRecover
     wasEnabledRef.current = host.enabled;
     if (!was || host.enabled) return;
     copiedRef.current = null;
+    void hostRef.current.mornings.clear();
     // Said as a kept warning: a plain info line is filtered out of the lane in the quieter guidance modes, and this one
     // answers what the player just did in the settings window (it is drawn over it — see v99ToastShowsOverModal).
     if (switchOffMatchRecovery(session, v99BrowserStorage())) hostRef.current.notify(describeRecoverySwitchedOff(hostRef.current.gameState.gameMode === 'game'), 'warning', true, 'system');
@@ -1005,16 +1012,30 @@ export function useV99MatchRecovery(host: V99MatchRecoveryHost): V99MatchRecover
     const h = hostRef.current;
     if (!h.enabled) return;
     clearRecoveryCopies(v99BrowserStorage());
+    void h.mornings.clear();
     forgetRecoveryCopy(session);
     copiedRef.current = null;
     setCardRevision(v => v + 1);
     h.notify('Autosaved match discarded.', 'info');
   };
+  const playOn = (day: number, text: string): boolean => {
+    const h = hostRef.current, body = parseRecoverySlotText(text)?.body ?? '';
+    let tx: ReturnType<typeof prepareSaveLoadTransaction> | null = null;
+    try { tx = prepareSaveLoadTransaction(body); } catch { tx = null; }
+    if (!tx || !tx.ok || !tx.data || !describeRecoveryBundle(tx.data)) return false;
+    const again: Readonly<Record<string, unknown>> = { playedOn: day, ...(knownRead().known === null ? { knows: undefined } : {}) }; // what was forgotten since stays forgotten
+    const data: SaveGameData = { ...tx.data, gameState: { ...tx.data.gameState, ...again } };
+    if (!h.applyLoadedState(data, `Back on the morning of day ${day}. From here on everything is open again.`)) return false;
+    h.adoptLoadedCampaign(data);
+    forgetRecoveryCopy(session); copiedRef.current = null; // its first autosave is a new match's: the one that was finished has none any more
+    setRevision(v => v + 1);
+    return true;
+  };
 
   const epochNow = host.epochRef.current;
   const status = recoveryStatusOf(session, host.enabled, epochNow);
   const coverage: RecoveryCoverage = host.enabled && gs.gameMode === 'game' ? recoveryCoverageOf(session, epochNow, `${epochNow}|${position}`, recoveryWriteAllowed(viewOf(host))) : 'none';
-  return { card: host.enabled && card ? buildRecoveryCardView(card.card, card.now) : null, found: host.enabled && card ? card.card : null, now: card?.now ?? 0, status, coverage, resume, discard };
+  return { card: host.enabled && card ? buildRecoveryCardView(card.card, card.now) : null, found: host.enabled && card ? card.card : null, now: card?.now ?? 0, status, coverage, resume, discard, playOn };
 }
 
 // ---- Self-tests (v99mr) ---------------------------------------------------------------------------------------------------

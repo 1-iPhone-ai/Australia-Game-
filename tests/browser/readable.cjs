@@ -27,6 +27,10 @@ const look = touch => {
   const walk = document.createTreeWalker(top, NodeFilter.SHOW_TEXT); let texts = 0;
   while (walk.nextNode()) { const e = walk.currentNode.parentElement, words = walk.currentNode.data.replace(/\s+/g, ' ').trim(); if (words === '' || e.matches('style, script, option') || !shown(e)) continue; texts++; check(e, read(getComputedStyle(e).color), words); }
   for (const e of top.querySelectorAll('input[placeholder]')) if (shown(e) && e.value === '') check(e, read(getComputedStyle(e, '::placeholder').color), e.placeholder);
+  // Beside the map the morning's card leaves the score, the filters and the actions free, however much there is to tell.
+  const card = touch ? null : top.querySelector('.atlas-brief'); if (card && shown(card)) for (const name of ['.atlas-summary', '.atlas-strip', '.atlas-dock']) {
+    const e = top.querySelector(name), a = card.getBoundingClientRect(), b = e?.getBoundingClientRect(); if (b && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1) bad.add(`the morning's card covers ${name}`);
+  }
   const ids = [...document.querySelectorAll('[id]')].map(e => e.id), twice = ids.filter((id, i) => id !== '' && ids.indexOf(id) !== i); if (twice.length > 0) bad.add(`the id ${twice[0]} stands twice`);
   return { bad: [...bad], texts, wide: document.documentElement.scrollWidth - innerWidth };
 };
@@ -35,7 +39,7 @@ const NAMED = new Set(['button', 'link', 'textbox', 'searchbox', 'combobox', 'li
 (async () => {
   const found = new Map(), facts = [], problems = { push: (...list) => { for (const [where, what] of list) found.set(what, [...(found.get(what) ?? []), where]); } }; // each fault once, with the screens it stands on
   for (const form of process.argv[2] ? [process.argv[2]] : ['phone', 'desktop']) {
-    const phone = form === 'phone', { browser, context, page, errors } = await open(phone ? { phone } : { width: 1360, height: 1000 }), ax = await context.newCDPSession(page); let screens = 0, texts = 0, controls = 0;
+    const phone = form === 'phone', { browser, context, page, errors } = await open({ ...(phone ? { phone } : { width: 1366, height: 768 }), settings: { rivalTurnPace: 'instant' } }), ax = await context.newCDPSession(page); let screens = 0, texts = 0, controls = 0;
     const all = async (where, open = true) => {
       if (open) await page.evaluate(() => { for (const more of document.querySelectorAll('details')) more.open = true; }); await page.waitForTimeout(120);
       const { nodes } = await ax.send('Accessibility.getFullAXTree'), x = await page.evaluate(look, phone); screens++; texts += x.texts;
@@ -68,7 +72,13 @@ const NAMED = new Set(['button', 'link', 'textbox', 'searchbox', 'combobox', 'li
     for (const kind of ['every rule', 'contested']) {
       if (kind === 'contested') { await choose('Contested Australia'); await page.locator('.atlas-setup [role=tab]').nth(2).click(); await choose('Hard'); }
       await press('.atlas-setup [data-move="start"]', 1200); await page.evaluate(() => document.querySelector('.atlas-window [data-move=confirm]')?.click()); await page.waitForSelector('[data-testid="atlas"]'); await page.waitForTimeout(500);
-      await tabs(`${kind}, day 1`, '.atlas-frame'); await page.locator('.atlas-frame [role=tab]').nth(1).click();
+      await tabs(`${kind}, day 1`, '.atlas-frame');
+      if (kind === 'contested') { // to the island and no money for the way back: one question, and the way out of it changes nothing
+        await page.locator('[data-place="TAS"]').first().dispatchEvent('click'); await page.waitForTimeout(250); await page.locator('.atlas-frame [role=tab]').first().click(); await press('.atlas-body [data-move^="travel:"]', 350);
+        if (await page.locator('[data-testid="atlas-question"]').count()) await all('the question before a risky move'); else problems.push([form, 'no question before a trip without the money for the way back']); await leave();
+        if (!/of 29/.test(await page.evaluate(() => document.querySelector('.atlas-day').textContent)) || !await page.locator('.atlas-body [data-move^="travel:"]').count()) problems.push([form, 'the trip was made although the question was closed']);
+      }
+      await page.locator('.atlas-frame [role=tab]').nth(1).click();
       for (let q = 0; q < await page.locator('.atlas-questions button').count(); q++) { await page.locator('.atlas-questions button').nth(q).click(); await page.waitForTimeout(150); await all(`${kind}, question ${q + 1}`); }
       await press('.atlas-strip .atlas-menu'); await all(`${kind}, menu`); const rows = await page.locator('.atlas-menu-card [data-move^="menu:"]').evaluateAll(list => list.filter(b => !b.disabled).map(b => b.dataset.move)); await leave();
       for (const row of rows.filter(key => !/find|help|settings|save|copilot|old-page|main-menu/.test(key))) { await press('.atlas-strip .atlas-menu'); await press(`.atlas-menu-card [data-move="${row}"]`, 350); await all(`${kind}, ${row.slice(5)}`); await leave(); }
@@ -84,6 +94,35 @@ const NAMED = new Set(['button', 'link', 'textbox', 'searchbox', 'combobox', 'li
       await press('.atlas-strip .atlas-menu'); await press('.atlas-menu-card [data-move="menu:leave"]', 350); await all(`${kind}, the question before leaving`); await page.locator('.atlas-window footer button').first().click(); await page.waitForSelector('.atlas-setup'); await page.waitForTimeout(400); await all('setup, a match is waiting');
       await page.evaluate(() => document.querySelector('.atlas-setup [data-move=drop]')?.click()); await page.waitForTimeout(300); await page.evaluate(() => document.querySelector('.atlas-window [data-move=confirm]')?.click()); await page.waitForTimeout(300);
     }
+    // A match whose fourth morning has a warning (the same number is the same match in every browser), and the Co-Pilot's own window.
+    const agree = () => page.evaluate(() => { document.querySelector('.atlas-window [data-move=confirm]')?.click(); }), dawn = async n => page.waitForFunction(k => new RegExp(`Day ${k}(?!\\d)`).test(document.querySelector('.atlas-day')?.textContent ?? ''), n, { timeout: 30000 });
+    await page.locator('.atlas-setup [role=tab]').first().click(); await choose('Contested Australia'); await page.evaluate(() => { document.querySelector('.atlas-setup details').open = true; }); await page.waitForTimeout(150); await page.locator('[data-setting="deal"] input').fill('7302');
+    await page.locator('.atlas-setup [role=tab]').nth(1).click(); await choose('Businessman'); await page.locator('.atlas-setup [role=tab]').nth(2).click(); await choose('Medium');
+    await press('.atlas-setup [data-move="start"]', 1200); await agree(); await page.waitForSelector('[data-testid="atlas"]'); await page.waitForTimeout(500);
+    for (let now = 1; now < 4; now++) {
+      for (let k = 0; k < 9; k++) { const go = page.locator('.atlas-dock .atlas-go:enabled:not([data-move^="extra"]):not([data-move="end-day"])'); if (!await go.count()) break; await go.first().click(); await page.waitForTimeout(250); await agree(); await page.waitForTimeout(phone ? 1700 : 1500); }
+      await page.evaluate(() => document.querySelector('.atlas-dock [data-move="end-day"]').click()); await page.waitForTimeout(350); await agree(); await dawn(now + 1); await page.waitForTimeout(500);
+    }
+    if (!await page.locator('.atlas-brief .atlas-hint button').count()) problems.push([form, 'the fourth morning of match 7302 has no warning']); await tabs('a morning with a warning', '.atlas-frame');
+    if (phone) { const [line, bar] = await page.evaluate(() => { document.querySelector('.atlas-brief').scrollIntoView({ block: 'start', behavior: 'instant' }); return ['.atlas-hint', '.atlas-dock'].map(s => document.querySelector(s).getBoundingClientRect()).map(r => [r.top, r.bottom]); }); if (line[1] > bar[0]) problems.push([form, 'the warning is hidden behind the action bar']); }
+    await press('.atlas-hint button', 350); await all('where the warning leads'); await press('.atlas-strip .atlas-menu'); await press('.atlas-menu-card [data-move="menu:copilot"]', 350);
+    for (const task of ['Play my days', 'Win a region', 'Look after my money']) { const pick = page.locator('.atlas-window label', { hasText: task }).first(); if (await pick.count()) { await pick.click(); await page.waitForTimeout(150); } else problems.push([form, `the Co-Pilot's window has no "${task}"`]); await all(`the Co-Pilot's window, ${task}`); } await leave();
+    await press('.atlas-strip .atlas-menu'); await press('.atlas-menu-card [data-move="menu:leave"]', 350); await page.locator('.atlas-window footer button').first().click(); await page.waitForSelector('.atlas-setup'); await page.waitForTimeout(400);
+    await page.evaluate(() => document.querySelector('.atlas-setup [data-move=drop]')?.click()); await page.waitForTimeout(300); await agree(); await page.waitForTimeout(300);
+
+    // A day by hand, then the Co-Pilot plays to the end; and what a finished match says.
+    await page.locator('.atlas-setup [role=tab]').first().click(); await choose('Classic'); await press('.atlas-setup [data-move="start"]', 1200); await page.evaluate(() => document.querySelector('.atlas-window [data-move=confirm]')?.click()); await page.waitForSelector('[data-testid="atlas"]'); await page.waitForTimeout(500); const confirm = () => page.evaluate(() => { document.querySelector('.atlas-window [data-move=confirm]')?.click(); document.querySelector('.atlas-brief button.atlas-plain')?.click(); });
+    await page.keyboard.press('Space'); await page.waitForTimeout(300); await confirm(); await page.waitForFunction(() => /Day 2/.test(document.querySelector('.atlas-day')?.textContent ?? ''), null, { timeout: 30000 }); await page.waitForTimeout(500); await confirm();
+    const over = () => page.evaluate(() => /won the match|ran out/.test(document.querySelector('.atlas-dock')?.textContent ?? '')); let flown = 0;
+    for (let k = 0; k < 900 && !await over(); k++) {
+      if (await page.locator('[data-move="take-over"]').count()) { if (flown++ === 1) await all('the Co-Pilot plays', false); await page.waitForTimeout(100); continue; }
+      await confirm(); await page.locator('.atlas-frame [role=tab]').nth(1).click(); if (!await page.locator('.atlas-body [data-move="pilot:go"]').count()) { await page.locator('.atlas-questions button').last().click(); await page.waitForTimeout(150); }
+      if (flown === 0) await all('the form for handing over'); const end = page.locator('.atlas-answer .atlas-segments button', { hasText: 'To the end' }); if (await end.count()) await end.first().click(); await press('.atlas-body [data-move="pilot:go"]', 200);
+    }
+    if (!await over()) problems.push([form, 'the Co-Pilot does not play the match to its end']);
+    await page.waitForFunction(() => /decisions? (were|was) not/.test(document.querySelector('.atlas-body')?.textContent ?? ''), null, { timeout: 20000 }).catch(() => problems.push([form, 'the finished match is not read']));
+    await tabs('the end', '.atlas-frame'); await page.locator('.atlas-frame [role=tab]').nth(1).click(); for (let q = 0; q < await page.locator('.atlas-questions button').count(); q++) { await page.locator('.atlas-questions button').nth(q).click(); await page.waitForTimeout(150); await all(`the end, question ${q + 1}`); }
+    await press('.atlas-body [data-move="day:1"]', 400); await tabs('looking back from the end', '.atlas-frame'); await press('.atlas-dock [data-move^="play-on:"]', 900); await all('played on');
     problems.push(...errors.slice(0, 3).map(e => [form, e])); facts.push(`${form}: ${screens} screens, ${controls} named controls, ${texts} texts${asked > 0 ? `, ${asked} switched-off buttons asked why` : ''}`); await browser.close();
   }
   await finish({ close: async () => {} }, 'names, sizes and contrast', [...found].map(([what, where]) => `${what}: ${where[0]}${where.length > 1 ? ` and ${where.length - 1} more` : ''}`), facts.join('; '));

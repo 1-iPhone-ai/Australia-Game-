@@ -26,14 +26,18 @@ const secondHomeReal = (): Storage | null => { try { return typeof window !== 'u
 const secondHomeOpens = (): boolean => { try { return typeof indexedDB !== 'undefined' && indexedDB !== null && secondHomeReal() !== null; } catch { return false; } };
 const secondHomeOwn = (real: Storage): string[] => Array.from({ length: real.length }, (_, i) => real.key(i)).filter((key): key is string => key !== null && key !== SECOND_HOME.stamp && SECOND_HOME.ours.test(key));
 
-let secondHomeDoor: Promise<IDBDatabase> | null = null;
-const secondHomeDatabase = (): Promise<IDBDatabase> => secondHomeDoor ??= new Promise<IDBDatabase>((done, fail) => {
-  const ask = indexedDB.open(SECOND_HOME.name, 1);
-  ask.onupgradeneeded = () => { ask.result.createObjectStore(SECOND_HOME.store); };
-  ask.onsuccess = () => { const shut = (): void => { ask.result.close(); secondHomeDoor = null; }; ask.result.onversionchange = shut; ask.result.onclose = shut; done(ask.result); };
-  ask.onerror = () => { secondHomeDoor = null; fail(ask.error); };
-});
-const secondHomeAsk = <T,>(ask: IDBRequest<T>): Promise<T> => new Promise((done, fail) => { ask.onsuccess = () => done(ask.result); ask.onerror = () => fail(ask.error); });
+/** The way into one of the game's databases in this browser. The door is opened with the first use and stays open. */
+export function gameDatabase(name: string, store: string): () => Promise<IDBDatabase> {
+  let door: Promise<IDBDatabase> | null = null;
+  return () => door ??= new Promise<IDBDatabase>((done, fail) => {
+    const ask = indexedDB.open(name, 1);
+    ask.onupgradeneeded = () => { ask.result.createObjectStore(store); };
+    ask.onsuccess = () => { const shut = (): void => { ask.result.close(); door = null; }; ask.result.onversionchange = shut; ask.result.onclose = shut; done(ask.result); };
+    ask.onerror = () => { door = null; fail(ask.error); };
+  });
+}
+export const gameDatabaseAsk = <T,>(ask: IDBRequest<T>): Promise<T> => new Promise((done, fail) => { ask.onsuccess = () => done(ask.result); ask.onerror = () => fail(ask.error); });
+const secondHomeDatabase = gameDatabase(SECOND_HOME.name, SECOND_HOME.store);
 
 let secondHomeKept: ReadonlyMap<string, string> | null = null, secondHomeMark = 0, secondHomeDue: ReturnType<typeof setTimeout> | null = null, secondHomeLate = false;
 
@@ -74,9 +78,9 @@ export function gameStorage(): GameStorage | null {
 /** Puts the copy back where it is newer than what localStorage holds. */
 export async function secondHomeRestore(): Promise<boolean> {
   const real = secondHomeReal(); if (real === null) return false;
-  const store = (await secondHomeDatabase()).transaction(SECOND_HOME.store).objectStore(SECOND_HOME.store), mark = Number(await secondHomeAsk(store.get(SECOND_HOME.stamp)) ?? 0);
+  const store = (await secondHomeDatabase()).transaction(SECOND_HOME.store).objectStore(SECOND_HOME.store), mark = Number(await gameDatabaseAsk(store.get(SECOND_HOME.stamp)) ?? 0);
   if (!(mark > Number(real.getItem(SECOND_HOME.stamp) ?? 0))) return false;
-  const keys = store.getAllKeys(), texts = store.getAll(); await secondHomeAsk(texts); const copy = new Map(keys.result.map((key, i) => [String(key), String(texts.result[i])]));
+  const keys = store.getAllKeys(), texts = store.getAll(); await gameDatabaseAsk(texts); const copy = new Map(keys.result.map((key, i) => [String(key), String(texts.result[i])]));
   if (secondHomeLate) return false; // the game has begun without it
   for (const key of secondHomeOwn(real)) if (!copy.has(key)) real.removeItem(key);
   for (const [key, text] of copy) try { real.setItem(key, text); } catch { /* no room for this one: the others may fit */ }

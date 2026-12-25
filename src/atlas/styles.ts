@@ -46,7 +46,7 @@ export const ATLAS_CSS = `
 
 .atlas-strip{position:absolute;left:18px;top:88px;display:flex;gap:8px;align-items:stretch}
 .atlas-segments{display:inline-flex;border-radius:9px;background:var(--atlas-chip);padding:3px;gap:2px}
-.atlas-segments button{border:0;background:none;border-radius:7px;min-height:44px;padding:0 11px;font-weight:600;font-size:var(--atlas-t-small)}
+.atlas-segments button{border:0;background:none;border-radius:7px;min-height:44px;min-width:44px;padding:0 11px;font-weight:600;font-size:var(--atlas-t-small)}
 .atlas-segments [aria-pressed=true]{background:var(--atlas-surface);box-shadow:0 1px 3px var(--atlas-cast-1)}
 .atlas-strip .atlas-segments{background:var(--atlas-glass);box-shadow:0 4px 14px var(--atlas-cast-1)}
 .atlas-strip .atlas-segments [aria-pressed=true]{background:var(--atlas-ink);color:var(--atlas-on-dark)}
@@ -146,6 +146,7 @@ export const ATLAS_CSS = `
 .atlas-answer .atlas-moves button{width:auto}
 .atlas-bars li,.atlas-odds li{display:grid;gap:10px;align-items:center;font-size:var(--atlas-t-small);padding:4px 0;font-variant-numeric:tabular-nums}
 .atlas-bars li{grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 4.6em}
+.atlas-bars[data-long=true] li{grid-template-columns:minmax(0,10em) minmax(0,1fr) 5.4em}
 .atlas-bars b{text-align:right}
 .atlas-bars span:nth-child(2){position:relative;display:block;height:12px}
 .atlas-bars span:nth-child(2)::before{content:'';position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1.5px solid var(--atlas-axis)}
@@ -180,12 +181,14 @@ export const ATLAS_CSS = `
 .atlas-pips{display:inline-flex;gap:5px;vertical-align:middle}
 .atlas-pips i{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 2.5px currentColor}
 .atlas-pips i[data-on=true]{background:currentColor}
-.atlas-go{display:grid;text-align:left;line-height:1.15;padding-block:9px}
+.atlas-go{display:grid;align-content:center;text-align:left;line-height:1.15;padding-block:9px}
 .atlas-go small{font-weight:600}
 .atlas-status{font-weight:700;padding-inline:4px}
-.atlas-brief{position:absolute;left:18px;bottom:104px;width:min(380px,calc(100% - 36px));background:var(--atlas-surface);border-radius:16px;padding:18px 20px;box-shadow:0 10px 30px var(--atlas-cast-4)}
+.atlas-brief{position:absolute;left:18px;bottom:104px;width:min(380px,calc(100% - 36px));max-height:calc(100% - 252px);display:flex;flex-direction:column;align-items:flex-start;background:var(--atlas-surface);border-radius:16px;padding:18px 20px;box-shadow:0 10px 30px var(--atlas-cast-4)}
 .atlas-brief li{padding:6px 0;border-top:1px solid var(--atlas-rule);font-size:var(--atlas-t-line)}
-.atlas-brief ul{margin:10px 0 14px}
+.atlas-brief ul{align-self:stretch;min-height:0;overflow:auto;margin:10px -4px 14px;padding:0 4px}
+.atlas-brief:has(li:nth-child(6)){width:min(400px,calc(100% - 36px));padding-block:16px}
+.atlas-brief:has(li:nth-child(6)) li{padding:5px 0}
 .atlas-hint{display:flex;align-items:center;gap:12px;font-weight:600}
 .atlas-hint span{flex:1}
 .atlas-hint button{flex:none;max-width:46%}
@@ -344,7 +347,7 @@ export const ATLAS_CSS = `
 .atlas-dock[data-days=true] button{flex:1;padding-inline:8px}
 .atlas-dock[data-days=true] .atlas-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .atlas-status{flex:1}
-.atlas-brief{position:static;width:auto;border-radius:0;box-shadow:none;background:var(--atlas-note);z-index:0}
+.atlas-brief,.atlas-brief:has(li:nth-child(6)){position:static;width:auto;max-height:none;border-radius:0;box-shadow:none;background:var(--atlas-note);z-index:0}
 .atlas-news{position:sticky;left:auto;bottom:calc(84px + env(safe-area-inset-bottom));order:9;height:0;max-width:none;display:grid;align-content:end;padding-inline:12px}
 .atlas-dock{order:10}
 .atlas-reveal,.atlas-shade{position:fixed}
@@ -356,7 +359,7 @@ export const ATLAS_CSS = `
 }
 @container atlas (max-width:619px){.atlas-shade{padding:0}.atlas-shade:has(>[data-asks=true]){place-items:end stretch}.atlas-window{width:100%;height:100%;border-radius:0}.atlas-window[data-asks=true]{width:100%;height:auto;border-radius:16px 16px 0 0}.atlas-window[data-asks=true]>footer>*{flex:1 1 auto}.atlas-window>header{padding-top:max(8px,env(safe-area-inset-top))}.atlas-window-body{padding-inline:16px}.atlas-window>footer{padding-inline:16px;padding-bottom:max(12px,env(safe-area-inset-bottom))}}
 @container atlas (max-width:459px){.atlas-summary[data-tight=true] .atlas-outlook{display:block;text-align:right}.atlas-summary[data-tight=true] .atlas-outlook .atlas-track{display:none}}
-@container atlas (max-width:374px){.atlas-summary{gap:6px;padding-inline:10px}.atlas-score{column-gap:6px}.atlas-outlook{display:block;text-align:right}.atlas-outlook .atlas-track{display:none}.atlas-segments button{padding-inline:9px}.atlas-dock{padding-inline:10px;gap:8px}.atlas-pips{gap:3px}.atlas-pips i{width:11px;height:11px}.atlas-strip{justify-content:flex-start;padding-right:50px}.atlas-legend{margin-right:-46px}.atlas-picks[data-pair=true]:has(svg){grid-template-columns:1fr}.atlas-dock[data-days=true] button{padding-inline:2px;white-space:nowrap}}
+@container atlas (max-width:374px){.atlas-summary{gap:6px;padding-inline:10px}.atlas-score{column-gap:6px}.atlas-outlook{display:block;text-align:right}.atlas-outlook .atlas-track{display:none}.atlas-segments button{padding-inline:9px}.atlas-dock{padding-inline:10px;gap:8px}.atlas-pips{gap:3px}.atlas-pips i{width:11px;height:11px}.atlas-strip{justify-content:flex-start;padding-right:50px}.atlas-legend{margin-right:-46px}.atlas-picks[data-pair=true]:has(svg){grid-template-columns:1fr}.atlas-dock[data-days=true] button{padding-inline:2px;white-space:nowrap}.atlas-dock[data-days=true]:has(.atlas-go) button{white-space:normal}}
 @container atlas (max-width:979px){.atlas-sheet :is(button,summary,[data-group]){scroll-margin-block:16px 112px}}
 @media (max-height:520px){@container atlas (min-width:600px) and (max-width:979px){
 .atlas{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,39%,340px);grid-template-rows:auto auto minmax(0,1fr) auto;height:var(--atlas-height,100dvh);overflow:clip}
@@ -373,8 +376,7 @@ export const ATLAS_CSS = `
 .atlas-pips{gap:3px}
 .atlas-pips i{width:11px;height:11px}
 .atlas-go span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.atlas-brief{position:absolute;left:8px;bottom:8px;width:min(340px,58%);max-height:calc(100% - 124px);display:flex;flex-direction:column;align-items:flex-start;border-radius:14px;box-shadow:0 10px 30px var(--atlas-cast-4)}
-.atlas-brief ul{overflow:auto;min-height:0;align-self:stretch}
+.atlas-brief,.atlas-brief:has(li:nth-child(6)){position:absolute;left:8px;bottom:8px;width:min(340px,58%);max-height:calc(100% - 124px);border-radius:14px;box-shadow:0 10px 30px var(--atlas-cast-4)}
 .atlas-sheet :is(button,summary,[data-group]){scroll-margin-block:12px}
 }}
 .atlas-frame[data-calm=true] *{transition:none!important;animation:none!important}

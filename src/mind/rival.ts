@@ -44,9 +44,9 @@ const mindMeeting = (medium: MindTuned, hard: MindTuned, expert: MindTuned): Rea
 };
 export const MIND_MINDS: Readonly<Record<KernelGoal, Readonly<Record<MindLevel, MindRivalMind>>>> = {
   money: mindMeeting({ extra: 0, evenings: [0.15, 0.85] }, { extra: 7, evenings: [0.3, 0.4, 0.3] }, { extra: 3, evenings: [0.3, 0.3, 0.2, 0.2] }),
-  netWorth: mindMeeting({ extra: 0, evenings: [0.15, 0.85] }, { extra: 7, evenings: [0.3, 0.4, 0.3] }, { extra: 2.5, evenings: [0.3, 0.3, 0.2, 0.2] }),
-  challenges: mindMeeting({ extra: 0, evenings: [0, 1] }, { extra: 3.5, evenings: [0.3, 0.4, 0.3] }, { extra: 0.6, evenings: [0.4, 0.35, 0.25] }),
-  regions: mindMeeting({ extra: 10, evenings: [0.3, 0.7] }, { extra: 9 }, { extra: 5.3 })
+  netWorth: mindMeeting({ extra: 0, evenings: [0.15, 0.85] }, { extra: 6, evenings: [0.3, 0.4, 0.3] }, { extra: 2.5, evenings: [0.3, 0.3, 0.2, 0.2] }),
+  challenges: mindMeeting({ extra: 5.5, evenings: [0, 1] }, { extra: 2.8, evenings: [0.3, 0.4, 0.3] }, { extra: 0.6, evenings: [0.4, 0.35, 0.25] }), // between Easy and Expert lie 26 points of the adviser's wins: three steps of not quite nine
+  regions: mindMeeting({ extra: 10, evenings: [0.3, 0.7] }, { extra: 8.5 }, { extra: 5.3 })
 };
 /** The levels where the sides do not meet (Classic rules): nothing to read, nothing to deny. What counts decides what makes a level strong. */
 const mindApart = (sees: MindRivalMind['sees'], style: Partial<MindStyle> = {}, whims = 0): MindRivalMind => ({ sees, sight: MIND_NEAR, style: { ...MIND_STEADY, ...style }, holds: 0, recalls: 0, shy: false, whims, bluffs: 0 });
@@ -54,8 +54,8 @@ const MIND_APART_MONEY: Readonly<Record<MindLevel, MindRivalMind>> = { easy: min
 export const MIND_MINDS_APART: Readonly<Record<KernelGoal, Readonly<Record<MindLevel, MindRivalMind>>>> = {
   money: MIND_APART_MONEY,
   netWorth: MIND_APART_MONEY,
-  challenges: { easy: mindApart('far', { extra: 0 }, 0.6), medium: mindApart('far', { extra: 4 }), hard: mindApart('far', { extra: 3 }), expert: mindApart('tour') }, // one more action is one more site
-  regions: { easy: mindApart('far', { extra: 0, cap: 350, grabs: true }, 0.3), medium: mindApart('far', { grabs: true }), hard: mindApart('far'), expert: mindApart('tour') } // `grabs`: it takes a region as soon as it stands there and can pay for it
+  challenges: { easy: mindApart('far', { extra: 0 }, 0.6), medium: mindApart('far', { extra: 4 }), hard: mindApart('far', { extra: 2.5 }), expert: mindApart('tour') }, // one more action is one more site
+  regions: { easy: mindApart('far', { extra: 0, cap: 350, grabs: true }, 0.3), medium: mindApart('far', { grabs: true }), hard: mindApart('far'), expert: { ...mindApart('far'), sight: MIND_FAR } } // `grabs`: it takes a region as soon as it stands there and can pay for it. The other side answers every evening, so a look ahead beats the best tour
 };
 /** True when the rival of this match is the one below: it plans, remembers and speaks from its notes. */
 export const mindPlans = (s: KernelState): boolean => v120PlanningRival(s.rules.version);

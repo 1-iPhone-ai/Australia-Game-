@@ -5,9 +5,12 @@
 //     The rival is V11.0's (old), as in matches started before V12.0, or the one that thinks for itself (rival).
 //   node tools/lab/calibrate.mjs --rows a.jsonl[,b.jsonl] [--fit]         positions kept by an earlier run with --json
 // All: [--days 1,3,6,…] [--jobs 3] [--json out.jsonl].  --fit also prints the numbers of the forecast's tables that suit these
-// positions best, and how they do when they are found on one half of the matches and judged on the other.
+// positions best, and how they do when they are found on one half of the matches and judged on the other. It starts from the row of
+// the tables that belongs to the positions (--era classic|balanced|contested|apart|meeting for positions that do not say so).
 // --alike  counts four groups of players alike, whatever their numbers: the adviser's, those who look ahead (fast and the six
 //          habits), those who see one step (step) and those who play as it comes (casual). Without it every position counts alike.
+// --sides 0.4  makes the fit care more about what each side ends with on its own (0.05 without it): the chance to win hardly notices
+//          when both sides are told too little by the same share, but the likely finish on the screen does.
 // Fit on one set of matches, judge on another.
 import fs from 'node:fs';
 import { flag, generator, inParts, lab, mean, option, PEOPLE } from './match.mjs';
@@ -22,7 +25,7 @@ async function work(part, parts) {
   const { g, rules, player, play } = await lab(), rows = [];
   const say = (match, s, habits) => {
     const t0 = performance.now(), said = g.mindForecast(s, match.level, habits), ms = performance.now() - t0, foe = g.mindFoe(s, match.level), today = g.mindToday(g.kernelCopy(s), g.MIND_STEADY, foe), later = g.mindLater(today, g.MIND_STEADY, foe), add = i => [0, 1].map(k => s.over ? 0 : g.kernelGoalValue(s, k, match.goal) + today.gain[k] + later.gains.at(i)[k]);
-    return { ...match, day: s.day, now: said.now, chance: said.chance, end: said.end, ahead: said.ahead.map(x => x.map(v => Math.round(v * 100) / 100)), tonight: add(0), raw: add(-1), dice: [today.dice, [0, 1].map(k => today.dice[k] + later.dice.at(-1)[k])], known: { days: habits.days, quality: habits.quality }, spare: g.mindSpare(s), cash: s.sides.map(x => x.cash), ms };
+    return { ...match, era: g.mindEra(s), day: s.day, now: said.now, chance: said.chance, end: said.end, ahead: said.ahead.map(x => x.map(v => Math.round(v * 100) / 100)), tonight: add(0), raw: add(-1), dice: [today.dice, [0, 1].map(k => today.dice[k] + later.dice.at(-1)[k])], ...(g.mindFights(s) ? { ground: g.mindGroundSigns(s) } : {}), known: { days: habits.days, quality: habits.quality, follows: habits.follows }, spare: g.mindSpare(s), cash: s.sides.map(x => x.cash), ms };
   };
   const finish = (list, s, leads, goal) => { for (const row of list) rows.push({ ...row, won: s.over.winner === 0 ? 1 : 0, early: s.over.reason !== 'days', real: [0, 1].map(seat => g.kernelGoalValue(s, seat, goal)), then: leads.slice(row.day + 1) }); };
   if (kept) {
@@ -53,9 +56,14 @@ async function work(part, parts) {
 }
 
 const tenth = n => (Math.abs(n) >= 100 ? Math.round(n) : Math.round(n * 10) / 10), brier = (list, f = r => r.chance) => mean(list.map(r => (f(r) - r.won) ** 2)).toFixed(3), leads = r => (r.now[0] > r.now[1] ? 1 : r.now[0] < r.now[1] ? 0 : 0.5);
+/** The same with every day of a match alike, also where only some days were kept (those between are filled in). */
+const everyDay = (list, f = r => r.chance) => {
+  const days = [...new Set(list.map(r => r.day))].sort((a, b) => a - b), score = days.map(day => mean(list.filter(r => r.day === day).map(r => (f(r) - r.won) ** 2)));
+  return mean(Array.from({ length: days.at(-1) }, (_, i) => { const k = days.findIndex(day => day > i); return days[k] === i + 1 || k === 0 ? score[k] : score[k - 1] + (i + 1 - days[k - 1]) / (days[k] - days[k - 1]) * (score[k] - score[k - 1]); })).toFixed(4);
+};
 export function report(rows) {
   const matches = new Set(rows.map(r => `${r.player} ${r.goal} ${r.level} ${r.who} ${r.seed}`)).size, sorted = rows.map(r => r.ms).sort((a, b) => a - b);
-  console.log(`${rows.length} positions of ${matches} matches, won ${(mean(rows.map(r => r.won)) * 100).toFixed(0)}%. Brier score ${brier(rows)} (whoever leads: ${brier(rows, leads)}). One forecast ${sorted[sorted.length >> 1].toFixed(2)} ms, longest ${sorted.at(-1).toFixed(1)} ms`);
+  console.log(`${rows.length} positions of ${matches} matches, won ${(mean(rows.map(r => r.won)) * 100).toFixed(0)}%. Brier score ${brier(rows)}, every day alike ${everyDay(rows)} (whoever leads: ${brier(rows, leads)}). One forecast ${sorted[sorted.length >> 1].toFixed(2)} ms, longest ${sorted.at(-1).toFixed(1)} ms`);
   for (const key of ['goal', 'player', 'level', 'who', 'foe', 'day']) {
     const values = [...new Set(rows.map(r => r[key]))]; if (values.length < 2) continue;
     if (key === 'day') values.sort((a, b) => a - b);
@@ -71,8 +79,8 @@ export function report(rows) {
 
 const LEVELS = ['easy', 'medium', 'hard', 'expert'], short = n => Math.round(n * 100) / 100, pair = f => [f(0), f(1)];
 /** What the game's formulas are handed for the last evening of a row's match. */
-const facts = r => ({ who: [r.who, r.foe], level: r.level, duel: true, now: r.now, today: pair(k => r.tonight[k] - r.now[k]), dice: r.dice[0], later: pair(k => r.raw[k] - r.tonight[k]), laterDice: pair(k => r.dice[1][k] - r.dice[0][k]), spare: r.spare ?? r.cash, evenings: r.ahead.length, days: r.known.days, quality: r.known.quality });
-const whole = r => r.goal === 'regions' || r.goal === 'challenges';
+const facts = r => ({ who: [r.who, r.foe], level: r.level, duel: true, now: r.now, today: pair(k => r.tonight[k] - r.now[k]), dice: r.dice[0], later: pair(k => r.raw[k] - r.tonight[k]), laterDice: pair(k => r.dice[1][k] - r.dice[0][k]), spare: r.spare ?? r.cash, evenings: r.ahead.length, days: r.known.days, quality: r.known.quality, follows: r.known.follows ?? 0, ...(r.ground ? { ground: r.ground } : {}) });
+const whole = r => r.goal === 'regions' || r.goal === 'challenges', sides = Number(option('sides', '0.05'));
 const alike = flag('alike'), groupOf = r => (['adviser', 'step', 'casual'].includes(r.player) ? r.player : 'ahead');
 /** How much a position counts. */
 function weigh(rows) {
@@ -92,53 +100,60 @@ function wrong(list, tell, g) {
   return { loss: log / sum + 2 * mean(parts.map(([hit, all]) => (all ? (hit / all - 0.8) ** 2 : 0))), brier: square / sum, inside: parts.reduce((a, x) => a + x[0], 0) / Math.max(1, parts.reduce((a, x) => a + x[1], 0)) };
 }
 
-/** Matches for money, net worth and points: tries the numbers one after the other; the paces follow from each try by least squares. */
-function fitRace(list, g, start) {
-  const grid = { lapse: [0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.7, 2, 2.4, 2.9], bend: [0.7, 0.85, 1, 1.2, 1.4, 1.7, 2], leaves: [0, 0.15, 0.3, 0.45, 0.6, 0.8, 1, 1.3], stranger: [0.75, 0.8, 0.85, 0.9, 0.95, 1], known: [0.1, 0.2, 0.4, 0.7, 1, 1.5, 2.5], dice: [0.4, 0.7, 1, 1.3, 1.7, 2.1], play: [0.03, 0.06, 0.1, 0.14, 0.18, 0.22], daily: [0.1, 0.2, 0.3, 0.45, 0.6], doubt: [0.3, 0.4, 0.5, 0.65, 0.8] };
-  const flat = x => ({ you: PEOPLE.map(() => x), rival: Object.fromEntries(LEVELS.map(level => [level, PEOPLE.map(() => x)])) }), full = list.filter(({ r }) => !r.early);
-  const paced = N => { // both sides' results are linear in their paces, so two looks at the formula are enough for the best ones
-    const none = { ...N, ...flat(0) }, plain = { ...N, ...flat(1) }, sums = new Map(), add = (key, x, y, n) => { const at = sums.get(key) ?? [0, 0]; at[0] += n * x * y; at[1] += n * x * x; sums.set(key, at); }, best = key => { const [xy, xx] = sums.get(key) ?? [1, 1]; return xx > 0 ? xy / xx : 1; };
-    for (const { r, f } of full) { const a = g.mindRace(none, f).side, b = g.mindRace(plain, f).side; add(r.who, b[0] - a[0], r.real[0] - a[0], r.weight ?? 1); add(`${r.level} ${r.foe}`, b[1] - a[1], r.real[1] - a[1], r.weight ?? 1); }
-    return { ...N, you: PEOPLE.map(best), rival: Object.fromEntries(LEVELS.map(level => [level, PEOPLE.map(foe => best(`${level} ${foe}`))])) };
-  };
-  const told = N => f => { const e = g.mindRace(N, f); return { lead: e.side[0] - e.side[1], wide: e.wide }; };
-  let best = paced(start ?? { lapse: 1, bend: 1.2, leaves: 0.6, stranger: 0.9, known: 0.7, dice: 1, play: 0.1, daily: 0.3, doubt: 0.5 }), loss = wrong(list, told(best), g).loss;
-  for (let round = 0, moved = true; round < 3 && moved; round++) {
-    moved = false;
-    for (const key of Object.keys(grid)) for (const value of grid[key]) { const N = paced({ ...best, [key]: value }), x = wrong(list, told(N), g).loss; if (x < loss - 1e-6) { loss = x; best = N; moved = true; } }
-  }
-  return { N: best, told: told(best) };
+/** How each number may move: those that stay above zero by shares, those between 0 and 1 by their odds, the others as they are. */
+const WAYS = {
+  share: [x => Math.log(Math.max(0.01, x)), Math.exp], odds: [x => Math.log(Math.min(0.99, Math.max(0.01, x)) / (1 - Math.min(0.99, Math.max(0.01, x)))), x => 1 / (1 + Math.exp(-x))], plain: [x => x, x => x]
+};
+const wayOf = key => (['leaves', 'level', 'skill', 'plan', 'ground'].includes(key) ? 'plain' : ['stranger', 'near'].includes(key) ? 'odds' : 'share');
+
+/** A row of the forecast's tables as a list of numbers that can move freely, and the way back. What the game's own row has by level or by character stays by level or by character. */
+function loose(row) {
+  const spots = [];
+  const walk = (x, path) => { if (typeof x === 'number') { if (path.join(' ') !== 'hold medium') spots.push({ path, way: WAYS[wayOf(path[0])], x }); } else for (const key of Object.keys(x)) walk(x[key], [...path, key]); };
+  walk(row, []);
+  const back = v => { const made = structuredClone(row); spots.forEach(({ path, way }, i) => { let at = made; for (const key of path.slice(0, -1)) at = at[key]; at[path.at(-1)] = way[1](v[i]); }); return made; };
+  return { start: spots.map(({ way, x }) => way[0](x)), back };
 }
 
-/** Matches for regions: goes a step up or down with every number as long as that helps, then halves the steps. */
-function fitLand(list, g, start) {
-  const step = { easy: 1, medium: 1, hard: 1, expert: 1, skill: 3, plan: 0.2, near: 0.15, long: 4, bend: 0.5, spread: 0.15, grow: 0.12, most: 0.4, stranger: 0.08, known: 0.4, doubt: 0.8 };
-  const least = { skill: 0, plan: 0, near: 0, long: 2, bend: 0.3, spread: 0.2, grow: 0.05, most: 0.5, stranger: 0.4, known: 0.05, doubt: 0 }, most = { near: 1, grow: 1.2, long: 29, bend: 4, stranger: 1 };
-  const table = ({ easy, medium, hard, expert, ...N }) => ({ level: { easy, medium, hard, expert }, ...N }), told = w => { const N = table(w); return f => g.mindLand(N, f); };
-  const rate = w => wrong(list, told(w), g).loss + 0.005 * mean(list.filter(({ r }) => !r.early).map(({ r, f }) => Math.abs(r.real[0] - r.real[1] - told(w)(f).lead)));
-  let best = start ?? { easy: 3, medium: 3, hard: 1, expert: 1, skill: 10, plan: 0.6, near: 0.3, long: 14, bend: 1.2, spread: 0.8, grow: 0.5, most: 2.7, stranger: 0.88, known: 0.3, doubt: 2.5 }, loss = rate(best);
-  for (let round = 0; round < 14; round++) {
-    let moved = false;
-    for (const key of Object.keys(step)) for (const way of [1, -1]) {
-      const w = { ...best, [key]: Math.max(least[key] ?? -99, Math.min(most[key] ?? 99, best[key] + way * step[key])) }, x = rate(w);
-      if (x < loss - 1e-6) { loss = x; best = w; moved = true; break; }
+/**
+ * The numbers that suit these positions best, found by going downhill on all of them at once from the game's own row. Counted are the
+ * surprise about who won, and a little how far the result lay from what was said (so the sums and the ranges stay honest).
+ */
+function descend(list, row, tell, g, steps = 220) {
+  const { start, back } = loose(row), every = Math.max(1, Math.floor(list.length / 6000)), some = list.filter((_, i) => i % every === 0), scale = mean(some.map(({ r }) => Math.abs(r.real[0] - r.real[1]))), sum = some.reduce((a, { r }) => a + (r.weight ?? 1), 0);
+  const loss = v => {
+    const N = back(v); let all = 0;
+    for (const { r, f } of some) {
+      const { lead, wide, side } = tell(N, f), chance = Math.max(0.005, Math.min(0.995, g.mindToWin(lead, wide, whole(r), f))), miss = (r.real[0] - r.real[1] - lead) / wide;
+      let x = -Math.log(r.won ? chance : 1 - chance) + 0.12 * (Math.min(miss * miss / 2, 8) + Math.log(wide / scale));
+      if (side) for (const k of [0, 1]) x += sides * Math.min(((r.real[k] - side[k]) / (0.35 * scale + Math.abs(side[k]))) ** 2, 2);
+      all += (r.weight ?? 1) * x;
     }
-    if (!moved) for (const key of Object.keys(step)) step[key] /= 2;
+    return all / sum + 1e-3 * mean(v.map((x, i) => (x - start[i]) ** 2));
+  };
+  let v = [...start], best = v, least = Infinity; const slow = v.map(() => 0), size = v.map(() => 0);
+  for (let k = 1; k <= steps; k++) {
+    const here = loss(v); if (here < least) { least = here; best = v; }
+    const slope = v.map((x, i) => { const w = [...v]; w[i] = x + 1e-3; return (loss(w) - here) / 1e-3; }), rate = (whole(some[0].r) && !row.you ? 0.06 : 0.03) * (k > steps * 0.6 ? 0.3 : 1);
+    v = v.map((x, i) => { slow[i] = 0.9 * slow[i] + 0.1 * slope[i]; size[i] = 0.99 * size[i] + 0.01 * slope[i] ** 2; return x - rate * (slow[i] / (1 - 0.9 ** k)) / (Math.sqrt(size[i] / (1 - 0.99 ** k)) + 1e-8); });
   }
-  return { N: table(best), told: told(best), w: best };
+  return back(best);
 }
 
 /** The numbers of the forecast's tables that suit these rows best, and how they do on matches they were not found on. */
 function fit(rows, g) {
-  const text = N => `{ ${Object.entries(N).map(([key, x]) => `${key}: ${Array.isArray(x) ? `[${x.map(short).join(', ')}]` : typeof x === 'object' ? text(x) : short(x)}`).join(', ')} }`;
-  for (const [name, goals, best] of [['cash', ['money', 'netWorth'], fitRace], ['points', ['challenges'], fitRace], ['regions', ['regions'], fitLand]]) {
+  const text = N => `{ ${Object.entries(N).map(([key, x]) => `${key}: ${Array.isArray(x) ? `[${x.map(short).join(', ')}]` : typeof x === 'object' ? text(x) : short(x)}`).join(', ')} }`, rounded = x => (typeof x === 'number' ? short(x) : Array.isArray(x) ? x.map(rounded) : Object.fromEntries(Object.entries(x).map(([key, y]) => [key, rounded(y)])));
+  const race = (N, f) => { const e = g.mindRace(N, f); return { lead: e.side[0] - e.side[1], wide: e.wide, side: e.side }; }, land = (N, f) => g.mindLand(N, f);
+  for (const [name, goals, tell] of [['cash', ['money', 'netWorth'], race], ['points', ['challenges'], race], ['regions', ['regions'], land]]) {
     const list = weigh(rows.filter(r => goals.includes(r.goal))).map(r => ({ r, f: facts(r) })); if (!list.length) continue;
-    const all = best(list, g), halves = [0, 1].map(h => list.filter(({ r }) => Math.floor(r.seed / 64) % 2 === h)), judged = [];
-    halves.forEach((half, h) => { const { told } = best(halves[1 - h], g, name === 'regions' ? all.w : all.N); for (const x of half) { const { lead, wide } = told(x.f); judged.push({ ...x.r, chance: Math.max(0.005, Math.min(0.995, g.mindToWin(lead, wide, whole(x.r), x.f))), hit: Math.abs(x.r.real[0] - x.r.real[1] - lead) <= 1.2816 * wide }); } });
-    const said = wrong(list, all.told, g);
-    console.log(`\n  ${name}: ${text(all.N)}\n  // from ${new Set(list.map(({ r }) => `${r.seed} ${r.level} ${r.player}`)).size} matches; Brier ${said.brier.toFixed(4)}, inside "8 in 10" ${(said.inside * 100).toFixed(0)}%`);
+    const era = option('era', list[0].r.era), row = name === 'regions' ? g.MIND_LANDS[era] : g.MIND_RACES[era][name], best = part => rounded(descend(part, row, tell, g));
+    const all = best(list), halves = [0, 1].map(h => list.filter(({ r }) => Math.floor(r.seed / 64) % 2 === h)), judged = [];
+    halves.forEach((half, h) => { const N = best(halves[1 - h]); for (const x of half) { const { lead, wide, side } = tell(N, x.f); judged.push({ ...x.r, side, said: x.r.chance, chance: Math.max(0.005, Math.min(0.995, g.mindToWin(lead, wide, whole(x.r), x.f))), hit: Math.abs(x.r.real[0] - x.r.real[1] - lead) <= 1.2816 * wide }); } });
+    const said = wrong(list, f => tell(all, f), g);
+    console.log(`\n  ${era} ${name}: ${text(all)}\n  // from ${new Set(list.map(({ r }) => `${r.seed} ${r.level} ${r.player}`)).size} matches; Brier ${said.brier.toFixed(4)}, inside "8 in 10" ${(said.inside * 100).toFixed(0)}%`);
     const groups = [...new Set(judged.map(groupOf))];
-    console.log(`  // found on one half, judged on the other: Brier ${brier(judged)}, the four groups alike ${mean(groups.map(name => Number(brier(judged.filter(r => groupOf(r) === name))))).toFixed(3)}, inside ${(mean(judged.filter(r => !r.early).map(r => (r.hit ? 1 : 0))) * 100).toFixed(0)}%`);
+    console.log(`  // found on one half, judged on the other: Brier ${brier(judged)}, every day alike ${everyDay(judged)} (as the game said it: ${everyDay(judged, r => r.said)}), the four groups alike ${mean(groups.map(name => Number(brier(judged.filter(r => groupOf(r) === name))))).toFixed(3)}, inside ${(mean(judged.filter(r => !r.early).map(r => (r.hit ? 1 : 0))) * 100).toFixed(0)}%`);
+    if (name !== 'regions') console.log(`  // found on one half, judged on the other: what each side really gained, of what was forecast: ${[0, 1].map(k => { const some = judged.filter(r => !r.early); return (mean(some.map(r => r.real[k] - r.now[k])) / mean(some.map(r => r.side[k] - r.now[k]))).toFixed(2); }).join(' and ')}`);
     for (const key of ['player', 'level', 'day']) console.log(`  //   ${[...new Set(judged.map(r => r[key]))].sort((a, b) => (key === 'day' ? a - b : 0)).map(value => { const part = judged.filter(r => r[key] === value); return `${value} ${brier(part)}`; }).join('  ')}`);
   }
 }

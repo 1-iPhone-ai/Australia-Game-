@@ -112,7 +112,7 @@ export const playerSettingUsual = (one: PlayerSetting): AtlasFieldValue => playe
 
 /** The control of a setting, as data. */
 export function playerField(one: PlayerSetting, value: AtlasFieldValue, blocked?: string, key = one.key): AtlasField {
-  const base = { key, label: one.label, ...(one.text ? { text: one.text } : {}), ...(blocked ? { blocked } : {}) };
+  const base = { key, label: one.label, ...(one.text ? { text: one.text } : {}), ...(blocked !== undefined ? { blocked } : {}) };
   if (one.kind === 'switch') return { ...base, kind: 'switch', on: value === true };
   if (one.kind === 'range') return { ...base, kind: 'range', value: Number(value), min: one.min ?? 0, max: one.max ?? 1, step: one.step ?? 1, shown: (one.shown ?? String)(Number(value)) };
   return { ...base, kind: one.kind, value: String(value), options: one.options ?? [] };
@@ -132,6 +132,7 @@ export interface PlayerSettingsScene {
   /** What the Co-Pilot has learned about the player. */
   readonly known: Known | null;
 }
+/** Said in every row a search finds, and in groups that hold other settings as well. The group of the rules says it once, above them all. */
 const PLAYER_RULE_FIXED = 'Part of this match. Choose it in the setup of the next one.';
 /** Settings whose name, text or words hold every word of the question. */
 const playerWords = (text: string): string[] => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(word => word !== '');
@@ -145,7 +146,7 @@ export function playerSettingsFound(query: string): readonly PlayerSetting[] {
 export function playerSettingsView({ settings, theme, running, group, query, quiet, known }: PlayerSettingsScene): AtlasSettingsView {
   const field = (one: PlayerSetting): AtlasField => {
     const needs = one.needs && playerSettingValue(playerSetting(one.needs.key)!, settings, theme) !== true ? one.needs.why : undefined;
-    return playerField(one, playerSettingValue(one, settings, theme), one.rule && running ? PLAYER_RULE_FIXED : needs);
+    return playerField(one, playerSettingValue(one, settings, theme), one.rule && running ? (group === 'match' && query.trim() === '' ? '' : PLAYER_RULE_FIXED) : needs);
   };
   const asking = query.trim() !== '', found = asking ? playerSettingsFound(query) : [], wanted = playerWords(query), title = (key: PlayerSettingGroup): string => PLAYER_SETTING_GROUPS.find(one => one.key === key)!.spoken;
   const again: AtlasField = { kind: 'press', key: 'ask-again', label: 'Questions you switched off', text: quiet === 0 ? 'None: the game asks wherever it can.' : `You switched ${atlasMany(quiet, 'question')} off.`, title: 'Ask me again', ...(quiet === 0 ? { blocked: '' } : {}) };
@@ -157,7 +158,7 @@ export function playerSettingsView({ settings, theme, running, group, query, qui
     : [{ key: group, title: '', fields: [...PLAYER_SETTINGS.filter(one => one.group === group).map(field), ...(group === 'help' ? beside : [])] }];
   return {
     title: 'Settings', query, hint: 'Search the settings', groups: PLAYER_SETTING_GROUPS.map(one => ({ key: one.key, title: one.title, spoken: one.spoken })), open: group, sections,
-    note: asking ? (found.length + beside.length === 0 ? 'Nothing here goes by that name. The older settings page has hundreds more.' : atlasMany(found.length + beside.length, 'setting')) : group === 'match' ? (running ? 'The rules of this match stay as they are until it is over.' : 'These rules count for the next match. The setup offers the same ones.') : '',
+    note: asking ? (found.length + beside.length === 0 ? 'Nothing here goes by that name. The older settings page has hundreds more.' : atlasMany(found.length + beside.length, 'setting')) : group === 'match' ? (running ? 'The rules of this match stay as they are until it is over. You choose those of the next one at its setup.' : 'These rules count for the next match. The setup offers the same ones.') : '',
     actions: [{ key: 'older', title: asking ? 'Search the older settings' : 'All older settings' }, { key: 'usual', title: 'Back to the usual' }]
   };
 }

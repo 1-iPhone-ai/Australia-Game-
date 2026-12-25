@@ -19,6 +19,7 @@ import { askLines } from './ask-match';
 import { askSayGoods, askSaySite } from './ask-map';
 import { askExplain, askFareOf, askOddsList, askOddsOf, askOddsParts } from './ask-rules';
 import { askAimStands } from './ask-aim';
+import { endingReason } from '../play/atlas-ending';
 // </imports>
 // ============================================================================
 // ASK: YESTERDAY, TODAY, TOMORROW
@@ -103,7 +104,7 @@ export function askSayPeak(c: AskTable): AskSaid {
     blocks: [
       askFacts([
         askRow(alone ? 'Most' : 'Best moment', `${alone ? atlasValue(s, top.n) : size(top.n)}, ${when(top)}`), askRow(alone ? 'Least' : 'Worst moment', `${alone ? atlasValue(s, low.n) : size(low.n)}, ${when(low)}`),
-        askRow(`Day ${big.day} changed most`, `${alone ? '' : 'your lead '}${atlasValue(s, big.n, true)}${tell === '' ? '' : ` (${tell})`}`), askRow(s.over ? 'At the end' : 'Now', alone ? atlasValue(s, now.n) : size(now.n))
+        askRow(`Day ${big.day} changed most`, `${alone ? '' : 'your lead '}${atlasValue(s, big.n, true)}${tell === '' ? '' : ` (${tell})`}`), askRow(s.over ? 'At the end' : 'Now', alone ? atlasValue(s, now.n) : size(now.n)), ...(s.over && endingReason(scene) !== '' ? [askRow('Your chance to win', endingReason(scene))] : [])
       ]), askDo([look])
     ],
     offers: [look], next

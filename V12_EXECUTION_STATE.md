@@ -5,7 +5,7 @@ Read this first after any interruption. It says where the work stands and what t
 | | |
 |---|---|
 | Branch | `claude/blissful-archimedes-oy4g94` (commit and push here only; no pull request, no merge into main, no force push) |
-| Current milestone | V12.0, final integration (P17 is built). The three betas are developed on one state of the source and are judged together; interim commits hold it |
+| Current milestone | V12.0, final integration (everything is built). The three betas are developed on one state of the source and are judged together; interim commits hold it |
 | Source of the game | `src/`, joined in the order of `src/order.json` (see `docs/ARCHITECTURE.md`); `node tools/current-file.mjs` prints the joined file and its version |
 | Last verified game | V11.5 (`(V11.5) australia-game-with-ai.tsx` and `release/australia-game.html`); V11.0 is kept unchanged (md5 `55c3c595f7ef114d64f6f92e09aab65b`) |
 | Last verified commit | the commit "V11.5: Contested Australia as an optional trial" (all checks of `npm test` passed on its content, see `V12_TEST_RESULTS.md`); before it `54d0f6f0`, V11.4 |
@@ -23,19 +23,18 @@ Carry out the whole Transformational roadmap of `V12.0_MASTER_PLAN.md` (section 
 | 3 | V11.3 One rulebook | done, all checks passed |
 | 4 | V11.4 Foresight | done, all checks passed; one criterion is open: "Ask" answered 67.5% of new questions in full (87.5% at least in part) instead of 80% |
 | 5 | V11.5 Contested Australia | done, all checks passed; two criteria are open: the contested rules meet five of the six measures of P5 (something other than a challenge or a trip is the best move in 18.5% of positions instead of 20%), so they stay an optional trial with Classic preselected; the forecast scores 0.107 instead of 0.10 on stored live matches of V11.4 |
-| 6 | V12.0 beta 1, Rival | in progress: complete and in the repository (interim commit). Its numbers were set again after the planner's repair (beta 3) and hold on tuning seeds: every level at least 8 points harder for all four goals, the characters within 1.14. What is left: one judgement of everything on seeds that were never used, then the records and the release |
-| 7 | V12.0 beta 2, Atlas | in progress: complete and in the repository (interim commit). What is left: a last look at some pictures, the records and the release |
-| 8 | V12.0 beta 3, Co-Pilot | in progress: hand-overs under a mandate, the safety check, the morning line, what the Co-Pilot knows about you, one authority on the map and the plan's news are in the repository (interim commit). The safety check passed its fifth judgement by others (45 of 48, 93.8%; asked 90%). One criterion is open: "Ask" answered 56 of 100 new practice questions in full (asked 80%); it was widened since and is still to be judged |
-| 9 | V12.0, final integration | in progress: the performance budgets (P17) are built and met in the last measurements (one kind of machine, headless Chromium); a last quiet run beside V11.0 is still to come. On the content of this commit 3,216 self-tests, 255 unit tests, 53 files of mounted tests, the recorded matches, the 12 old saves and the browser checks pass |
+| 6 | V12.0 beta 1, Rival | in progress: complete and in the repository (interim commit). Classic matches for regions have a planner of their own now, for the rival and for the adviser. On tuning seeds every level is at least 8 points harder for all four goals, Classic and contested, with the early end that real Classic matches have. What is left: the judgement of everything on seeds that were never used, then the records and the release |
+| 7 | V12.0 beta 2, Atlas | in progress: complete and in the repository (interim commit). The screens were looked through again on desktop, phone and tablet, and six faults were repaired (see the log). What is left: the records and the release |
+| 8 | V12.0 beta 3, Co-Pilot | in progress: complete and in the repository (interim commit). The safety check passed its fifth judgement by others (45 of 48, 93.8%; asked 90%). One criterion is not met yet: "Ask" was judged on 100 new questions of two writers by an independent judge: 62 answered in full, 92 at least in part (asked: 80 in full). These questions are practice material now; it is repaired and judged once more on new ones |
+| 9 | V12.0, final integration | in progress: the end of a match tells the day it turned and what the choices cost, and any morning of it can be played on from. The performance budgets (P17) are built and met in the last measurements (one kind of machine, headless Chromium); a last quiet run beside V11.0 is still to come. On the content of this commit 3,216 self-tests, 277 unit tests, 54 files of mounted tests, the recorded matches, the 12 old saves and the eight browser checks pass |
 
 ## Exact next step
 
-1. Beta 1: the levels are settled (`src/mind/rival.ts`). Fit the forecast again to today's rival and characters: `tools/lab/calibrate.mjs --fit` on tuning seeds below 1000000 (750000 to 793000 are used), rows `meeting` and `apart` of `MIND_RACES` and `MIND_LANDS` in `src/mind/forecast.ts`. Then check the sensitivity for points (`sense.mjs --from 9200`) and record the golden set `planning` again.
-2. "Ask" (P11, at least 80% of 100 new questions): the final judgement on a frozen version. Two new independent writers, 50 questions each, opened once; an independent judge.
-3. Beta 1: judge everything once on seeds that were never used: levels from 1030000, sense and memory from 1020000, calibrate from 1220000, gate and trial from 1700000.
-4. Beta 2 and 3: pictures of the new screens on desktop, phone and 320 px; hints and hand-overs once on unseen seeds (both from 1000000).
-5. Write the results of all three into `V12_TEST_RESULTS.md`, run `npm test` as a whole, build the release, commit and push.
-6. V12.0, final integration: the ending with the turning point and "play on from that day" (P7), a last quiet measurement of P17 beside V11.0 (`tools/speed.cjs`), then the rest of section E.
+1. Judge everything once on seeds that were never used, on a frozen copy of this commit: levels from 1030000 (contested) and 1040000 (Classic), sense, seat and memory from 1020000, calibrate from 1220000 (contested) and 1230000 (Classic), gate and trial from 1700000, hints, guard, pilot and steady from 1000000, arrows from 1050000 (`tools/lab/*.mjs`, options at the head of each file). What fails is changed on tuning seeds (below 1000000) and judged again on others.
+2. "Ask" (P11, at least 80% of 100 new questions): the judgement on the frozen copy gave 62 in full. Repair what those questions showed (more answers about the thing that was named, a plan for a named wish, a purchase that is a few dollars away, a sure win at a named site), then judge once more with new situations, new writers and a new judge. Nothing of this touches the rival or the adviser, so the results of step 1 stay valid.
+3. P17 once more on a quiet machine beside V11.0 (`tools/speed.cjs`): both modes, contested, the normal pace, four times slower, the save on day 29 for other seeds.
+4. Write the results of the three betas and of the final integration into `V12_TEST_RESULTS.md`, set `BUILD_STAGE` to an empty text, run `npm test` as a whole, build the release, commit and push.
+5. The final report: every criterion of section E as PASS, FAIL or UNVERIFIED, V11.0 beside V12.0, what is unresolved, a recommendation for V12.1.
 
 ## Open defects
 

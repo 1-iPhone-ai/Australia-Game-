@@ -51,6 +51,8 @@ import { knownAsked, knownClean, knownDraft, knownForget, knownHanded, knownLear
 import { atlasHint, type AtlasHint, atlasHintDone, atlasHintsWanted } from './atlas-hint';
 import { type AtlasHoped } from './atlas-replan';
 import { TurnScene } from './turn-scene';
+import { EndingReading } from './ending';
+import { type AtlasEnded } from './atlas-ending';
 import { DEAL_ANSWERS, DEAL_KEY, DEAL_TOLD, dealMorning, type DealPress, dealPromises, dealsKey, type DealWorld } from '../windows/deal-pages';
 import { playerSetting } from '../settings/player-settings';
 // </imports>
@@ -100,6 +102,10 @@ export interface AtlasHands {
   pays(kind: string, id: string): number;
   /** A window or a question is open over the map: the Co-Pilot waits. */
   busy(): boolean;
+  /** The days whose mornings this browser has kept of the match on the table. */
+  mornings(): Promise<readonly number[]>;
+  /** Plays the finished match on from the morning of that day. */
+  playOn(day: number): void;
   /** Opens the game's search with these words, or null while it is switched off. */
   readonly find: ((words: string) => void) | null;
   menu(): readonly AtlasMenuEntry[];
@@ -131,20 +137,24 @@ interface AtlasDeskState {
   readonly voice: { readonly day: number; readonly text: string } | null;
   /** The answers in the form for handing over. */
   readonly draft: PilotDraft;
+  /** What has been read about the finished match so far; null while it is being played. */
+  readonly ending: AtlasEnded | null;
 }
 export interface AtlasAsked { readonly text: string; readonly request: AskRequest; readonly offered: readonly AtlasMove[] }
 const ATLAS_TYPED = 'typed';
 /** The question "Play for me": its answer is the form, what is being done, or what was done. */
 export const ATLAS_PILOT = 'auto';
 /** Answers to a button or a key that show nowhere else. */
-const ATLAS_ANSWERS = /^(💾 )?(Game saved!|Saving as soon as|Loaded save from|Replay loaded|Comparison replay loaded|Applied |Imported |Autosave & Resume is on)/u;
+const ATLAS_ANSWERS = /^(💾 )?(Game saved!|Saving as soon as|Loaded save from|Replay loaded|Comparison replay loaded|Applied |Imported |Autosave & Resume is on|Back on the morning of )/u;
 /** Moves that do just what their button says, to the dollar. What they did shows in the cash, the actions and the panel. */
 const ATLAS_CERTAIN: ReadonlySet<KernelMove['t']> = new Set(['sell', 'extra', 'back', 'stake', 'cashout', 'borrow', 'repay', 'work']);
 /** What the key for the older progress window asks here. */
 export const ATLAS_ASK_LEVEL = 'What level am I?';
 /** What the adviser's own buttons ask, for a "why?" typed after one of them. */
-const ATLAS_BUTTON_ASKS: Readonly<Record<string, readonly [AskKind, string]>> = { why: ['why', ''], foe: ['rival', 'next'], best: ['compare', 'plans'], here: ['whatif', 'stake'] };
-const ATLAS_EMPTY_DESK: AtlasDeskState = { ui: { region: 'QLD', tab: 'region', layer: 'hold', question: null }, stake: null, reveal: null, briefing: null, hint: null, notice: null, menu: null, status: '', skipping: false, day: null, steps: 0, asked: null, voice: null, draft: PILOT_DRAFT };
+const ATLAS_BUTTON_ASKS: Readonly<Record<string, readonly [AskKind, string]>> = { why: ['why', ''], foe: ['rival', 'next'], best: ['compare', 'plans'], here: ['whatif', 'stake'], lesson: ['why', 'mistake'] };
+/** A finished match is read again in pieces of this many milliseconds. */
+const ATLAS_READING_MS = 8;
+const ATLAS_EMPTY_DESK: AtlasDeskState = { ui: { region: 'QLD', tab: 'region', layer: 'hold', question: null }, stake: null, reveal: null, briefing: null, hint: null, notice: null, menu: null, status: '', skipping: false, day: null, steps: 0, asked: null, voice: null, draft: PILOT_DRAFT, ending: null };
 
 export class AtlasDesk {
   private state = ATLAS_EMPTY_DESK;
@@ -228,8 +238,28 @@ export class AtlasDesk {
   private get match(): string { return String(kernelRecord(this.game.live).matchSeed ?? ''); }
   /** One of the question buttons, or none of them any more. */
   wonder(question: string | null): void { if (question !== null && question !== ATLAS_PILOT) knownAsked(this.match); this.look({ question }); }
-  /** The match is over: what it said about the player's habits is kept on this device. */
-  learn(): void { const s = this.game.look(); if (this.game.past().moves.length > 0) knownLearn(this.match, `${this.match}/${this.game.past().moves.length}/${Math.round(s.sides[0].cash)}`, this.game.shown()); }
+  /** The match is over: what it said about the player's habits is kept on this device. A match that was played on from an earlier morning says nothing new. */
+  learn(): void { if (kernelRecord(this.game.live).playedOn !== undefined) return; const s = this.game.look(); if (this.game.past().moves.length > 0) knownLearn(this.match, `${this.match}/${this.game.past().moves.length}/${Math.round(s.sides[0].cash)}`, this.game.shown()); }
+  /**
+   * The match is over: the mornings from which it can be played on are looked up (`offers`), and it is read once more for its story (ending.ts), in small
+   * steps, so that the page can be used meanwhile.
+   */
+  recall(hands: AtlasHands, offers: boolean): void {
+    if (this.state.ending) return;
+    const { round } = this, s = this.game.look(), journal = this.game.journal(), from = kernelRecord(this.game.live).playedOn, story = journal && s.rules.duel && !this.game.aim() ? new EndingReading(journal, this.game.level) : null;
+    const tell = (news: Partial<AtlasEnded>): boolean => { const { ending } = this.state; if (this.round !== round || !ending) return false; this.set({ ending: { ...ending, ...news } }); return true; };
+    this.set({ ending: { reading: story !== null, told: story ? story.told : null, kept: offers ? null : [], from: typeof from === 'number' ? from : null } });
+    if (offers) void hands.mornings().then(kept => { tell({ kept }); });
+    if (!story) return;
+    const steps = story.read(), go = (): void => {
+      if (this.round !== round) return;
+      let news = false, over = false;
+      try { for (const until = performance.now() + ATLAS_READING_MS; !over && performance.now() < until;) { const step = steps.next(); news = news || step.value === true; over = step.done === true || story.told.done; } } catch { over = true; }
+      if ((news || over) && !tell({ reading: !over, told: story.told })) return;
+      if (!over) setTimeout(go, 0);
+    };
+    setTimeout(go, ATLAS_READING_MS);
+  }
   /** What stands on the screen, for a question that quotes it. */
   private shows(): Pick<AtlasScene, 's' | 'rival' | 'stake' | 'ahead' | 'heading'> {
     const s = this.game.look(), rival = this.game.opponent(s);
@@ -276,7 +306,7 @@ export class AtlasDesk {
   skip(): void { this.set({ skipping: true }); }
   private hurry(hands: AtlasHands): void { if (!this.state.skipping) { this.skip(); hands.skip(); } }
   /** The match is over, by the final of a tour or the goals of a scenario: the map stays, with the reason for the result beside it. */
-  finish(): void { const { ui } = this.state; this.set({ briefing: null, menu: null, day: null, status: '', skipping: false, ui: { ...ui, layer: atlasExtraLayer(ui.layer) ? 'hold' : ui.layer, tab: 'adviser', question: 'why' } }); }
+  finish(): void { const { ui } = this.state; this.set({ briefing: null, menu: null, day: null, status: '', skipping: false, ui: { ...ui, layer: 'hold', tab: 'adviser', question: 'why' } }); }
   /** The final of a tour was tried. The rulebook knows nothing about it, so the older path tells it. */
   feel(event: GameFeelEvent): void {
     if (event.label !== GRAND_TOUR_FINAL_CHALLENGE.name) return;
@@ -292,6 +322,7 @@ export class AtlasDesk {
   press(key: string, shown: KernelState, hands: AtlasHands, sure = false): void {
     if (key === 'new-match') { hands.newMatch(); return; }
     if (key === 'results') { hands.results(); return; }
+    if (key.startsWith('play-on:')) { hands.playOn(Number(key.slice(8))); return; }
     if (key === 'leave') { hands.leave(); return; }
     if (key === 'take-over') { hands.takeOver(); return; }
     if (key === 'end-day') { this.evening(hands); return; } // the same questions as the button in the corner
@@ -407,7 +438,7 @@ export class AtlasDesk {
       this.set({
         steps, status: '', skipping: false, day: null, reveal: null, notice: null, hint: again ? null : hint, briefing: over ? null : atlasMorningCard(news.before, after, story, moves, rival, news.night, [...words, ...news.words]),
         // The final map stays, with the reason for the result beside it.
-        ...(over ? { ui: { ...ui, layer: atlasExtraLayer(ui.layer) ? 'hold' as const : ui.layer, tab: 'adviser' as const, question: rival === '' ? null : 'why' }, menu: null } : {})
+        ...(over ? { ui: { ...ui, layer: 'hold' as const, tab: 'adviser' as const, question: rival === '' ? null : 'why' }, menu: null } : {})
       });
       // It hands back before the new day is shown: the morning card begins with that.
       if (over) this.pilot.end({ why: 'over', day: news.before.day }); else if (this.pilot.dawn()) { this.land(); const { briefing } = this.state; if (briefing) this.set({ briefing: { ...briefing, lines: [this.report(), ...briefing.lines] } }); }
@@ -497,14 +528,14 @@ export const AtlasPlay = React.memo(function AtlasPlay({ desk, game, match, you,
   // Somebody else at the wheel: what was agreed on is kept with the match.
   const { run, order } = pilotTold(match), playing = turn === 'copilot' && run !== null && !run.over, pilot = useMemo(() => ({ told: { run, order }, draft: open.draft }), [run, order, open.draft]);
   const cares = guardCare(kernelRecord(settings).moveCheck) !== 'off' && !that && wait === '', guard = useMemo(() => (cares ? guardMore(s, aim, dealPromises(deals, s)) : null), [cares, s, aim, deals]);
-  const scene = useMemo((): AtlasScene => ({ s, past, ui, stake, rival, level: game.level, wait, status: open.status, heading, that, ahead, foresee, words, voice: open.voice, aim, regional, extras, deals, pilot, guard, known, hoped: desk.morning }), [s, past, days, moves, ui, stake, rival, wait, open.status, heading, that, ahead, foresee, words, open.voice, aim, regional, extras, deals, pilot, guard, known]);
+  const scene = useMemo((): AtlasScene => ({ s, past, ui, stake, rival, level: game.level, wait, status: open.status, heading, that, ahead, foresee, words, voice: open.voice, aim, regional, extras, deals, pilot, guard, known, hoped: desk.morning, ending: open.ending }), [s, past, days, moves, ui, stake, rival, wait, open.status, heading, that, ahead, foresee, words, open.voice, aim, regional, extras, deals, pilot, guard, known, open.ending]);
   const best = useMemo(() => (wait === '' && !that ? atlasAdvice({ s, stake, ahead, foresee, aim }) : null), [s, stake, wait, that, ahead, foresee, aim]);
   const layer = atlasExtraLayer(ui.layer), map = useMemo(() => atlasMapView(scene, layer), [s, stake, wait, heading, days, moves, words?.claim, aim, layer]); // eslint-disable-line react-hooks/exhaustive-deps
   const summary = useMemo(() => atlasSummary(scene), [s, days, aim]); // eslint-disable-line react-hooks/exhaustive-deps
   // While a result is being told, the scores still stand as they were before it.
   const told = open.reveal?.key ?? '', held = useRef({ told: '', before: summary, now: summary }), scores = told === '' ? summary : held.current.told === told ? held.current.before : held.current.now;
   useLayoutEffect(() => { held.current = { told, before: held.current.told === told ? held.current.before : held.current.now, now: summary }; });
-  const dock = useMemo(() => { const bar = atlasDockView(scene, best); return turn === 'copilot' && !s.over && !that ? { ...bar, end: { key: 'take-over', title: 'Take over', spoken: 'Take back control from the Co-Pilot' } } : bar; }, [s, best, wait, open.status, turn, that, aim]); // eslint-disable-line react-hooks/exhaustive-deps
+  const dock = useMemo(() => { const bar = atlasDockView(scene, best); return turn === 'copilot' && !s.over && !that ? { ...bar, end: { key: 'take-over', title: 'Take over', spoken: 'Take back control from the Co-Pilot' } } : bar; }, [s, best, wait, open.status, turn, that, aim, open.ending?.kept]); // eslint-disable-line react-hooks/exhaustive-deps
   // A window whose rule is off in this match has no button anywhere.
   const real = useMemo(() => { const rows = new Set(hands().menu().map(entry => `menu:${entry.key}`)); return (move: AtlasMove): boolean => (move.key.startsWith('find:') ? hands().find !== null : !move.key.startsWith('menu:') || rows.has(move.key)); }, [hands, settings, s.over]);
   const asked = ui.question === ATLAS_TYPED && ui.tab === 'adviser' && !that ? open.asked : null, reply = useMemo(() => {
@@ -549,7 +580,7 @@ export const AtlasPlay = React.memo(function AtlasPlay({ desk, game, match, you,
   const races = goals?.tour != null, finished = ended && goals !== null;
   useEffect(() => (races ? subscribeGameFeel(event => { desk.feel(event); }) : undefined), [desk, races]);
   useEffect(() => { if (finished) desk.finish(); }, [desk, finished, round]);
-  useEffect(() => { if (ended) desk.learn(); }, [desk, ended, round]);
+  useEffect(() => { if (ended) { desk.learn(); desk.recall(hands(), chapter === ''); } }, [desk, ended, round]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The commands keep their identity, so a press redraws only what it changed; they read what is on the screen when they run.
   const screen = useRef({ s, turn });

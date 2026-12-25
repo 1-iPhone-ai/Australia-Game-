@@ -190,7 +190,7 @@ test('what the screens get never tells what it is really after', () => {
 });
 
 test('the levels are what the setup says they are', () => {
-  const minds = Object.values(g.MIND_MINDS), apart = Object.values(g.MIND_MINDS_APART), text = level => g.v120LevelText(1210, level), days = { two: 2, three: 3, four: 4 };
+  const minds = Object.values(g.MIND_MINDS), text = level => g.v120LevelText(1210, level), days = { two: 2, three: 3, four: 4 };
   for (const mind of minds) {
     assert.equal(mind.easy.sees, 'one'); assert.ok(mind.easy.shy && mind.easy.whims >= 0.5); assert.match(text('easy'), /only its next move, keeps out of your regions and often slips/);
     for (const level of ['medium', 'hard']) assert.equal(mind[level].sight.evenings.length, days[/Plans (\w+) days ahead/.exec(text(level))[1]], level);
@@ -199,7 +199,9 @@ test('the levels are what the setup says they are', () => {
     assert.ok(mind.hard.recalls > 0 && mind.hard.recalls < mind.expert.recalls && mind.hard.bluffs > 0 && mind.hard.bluffs < mind.expert.bluffs); assert.match(text('hard'), /learns your habits and bluffs now and then/); assert.match(text('expert'), /forgets little and bluffs more often/);
     for (const level of LEVELS.slice(1)) assert.ok(mind[level].whims === 0 && mind[level].style.blur === 0, `${level} never slips`);
   }
-  for (const mind of apart) { assert.ok(mind.easy.whims > 0); assert.equal(mind.expert.sees, 'tour'); assert.equal(mind.hard.sees, 'far'); for (const level of LEVELS) assert.ok(mind[level].bluffs === 0 && mind[level].holds === 0 && (level === 'easy' || mind[level].whims === 0)); }
+  for (const [goal, mind] of Object.entries(g.MIND_MINDS_APART)) { // where both sides reach for the same regions, Expert looks some evenings ahead instead of planning a tour
+    assert.ok(mind.easy.whims > 0); assert.equal(mind.expert.sees, goal === 'regions' ? 'far' : 'tour'); assert.equal(mind.expert.sight.evenings.length, goal === 'regions' ? 3 : 0); assert.equal(mind.hard.sees, 'far'); for (const level of LEVELS) assert.ok(mind[level].bluffs === 0 && mind[level].holds === 0 && (level === 'easy' || mind[level].whims === 0));
+  }
   assert.deepEqual([1150, 1200, 1130].map(stamp => g.v120LevelText(stamp, 'hard')), [null, null, null], 'older rivals keep their own description');
 });
 

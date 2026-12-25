@@ -6,6 +6,7 @@ import { type KernelState } from '../../kernel/state';
 import { type KernelMove } from '../../kernel/play';
 import { type KernelStep } from '../../kernel/journal';
 import { type KernelReader } from '../../kernel/chronicle';
+import { mindFights } from '../../mind/ground';
 import { atlasCash, atlasMany, atlasStakes, atlasTens } from './atlas-quotes';
 import { PILOT_DRAFT, type PilotDraft } from './atlas-pilot';
 // </imports>
@@ -88,7 +89,8 @@ export class KnownReader implements KernelReader {
   private less = [0, 0]; private more = [0, 0];
   private low = Infinity;
   private handed = 0; private lent = false;
-  private see(s: KernelState): void { const { options, value } = atlasStakes(s, null); this.bets = [options[0], value, options[options.length - 1]]; }
+  /** Where the adviser weighs the amount itself there is no usual button, and nothing is learned about stakes. */
+  private see(s: KernelState): void { const { options, value } = atlasStakes(s, null); this.bets = mindFights(s) ? [value, value, value] : [options[0], value, options[options.length - 1]]; }
   start(s: KernelState | null): void {
     this.counts = new Map(); this.less = [0, 0]; this.more = [0, 0]; this.low = Infinity; this.handed = 0; this.lent = false;
     if (s) this.see(s);

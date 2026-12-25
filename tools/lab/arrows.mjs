@@ -7,7 +7,7 @@
 import { flag, generator, inParts, lab, mean, option, PEOPLE } from './match.mjs';
 
 const games = Number(option('games', '60')), from = Number(option('from', '0')), levels = option('levels', 'easy,medium,hard,expert').split(','), goals = option('goals', 'money').split(',');
-const tries = JSON.parse(option('try', '[null]')), percent = x => `${(100 * x).toFixed(0)}%`, blurs = flag('fit') ? [0, 0.15, 0.3, 0.6, 0.9, 1.2, 1.6, 2.1] : [], looks = option('set', 'australia') === 'australia' ? [0, 0.2, 0.35, 0.5, 0.65, 0.8] : [0];
+const tries = JSON.parse(option('try', '[null]')), percent = x => `${(100 * x).toFixed(0)}%`, blurs = flag('fit') ? [0, 0.15, 0.3, 0.6, 0.9, 1.2, 1.6, 2.1] : [], looks = option('set', 'australia') === 'australia' || goals.join() === 'regions' ? [0, 0.2, 0.35, 0.5, 0.65, 0.8] : [0]; // where a level looks ahead, one whole look can count, too
 
 /** The squared error over all regions, as the map shows them, for every mixture of errors, guesses that believe it, one whole look, and trips that go anywhere. */
 function fit(level, matches) {

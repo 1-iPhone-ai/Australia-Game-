@@ -99,7 +99,7 @@ export function pageOfSaveFile(data: SaveGameData, o: { readonly file: string; r
       { key: 'match', blocks: [{ kind: 'facts', rows: [
         pageRow('kind', `${PAGE_KINDS[String(gameState.selectedMode)] ?? 'Match'}${level}`, `Day ${gameState.day} of ${days - 1}, ${gameState.season}, ${String(gameState.weather).toLowerCase()}`),
         pageRow('you', String(player.character?.name ?? 'You'), `${fmtMoney(Number(player.money))} in cash, level ${player.level}, in ${REGIONS[player.currentRegion as keyof typeof REGIONS]?.name ?? player.currentRegion}`),
-        pageRow('done', 'So far', `${gameWords(savePreviewChallengeLine(data)).replace(/^Challenges( Completed)?: */i, 'Challenges won: ')}; ${player.visitedRegions?.length ?? 0} of 8 regions visited`),
+        pageRow('done', 'So far', `${gameWords(savePreviewChallengeLine(data)).replace(/^Challenges( Completed| Won)?: */i, 'Challenges won: ')}; ${player.visitedRegions?.length ?? 0} of 8 regions visited`),
         pageRow('file', String(metadata.saveDescription || 'Saved match'), `${o.file === '' ? '' : `${o.file}, `}${new Date(metadata.timestamp).toLocaleString()}`)
       ] }] },
       ...(state + older === '' ? [] : [{ key: 'check', blocks: [...pageText([state, older].filter(Boolean).join(' ')), ...(health && small > 0 ? [{ kind: 'log' as const, rows: [...health.warnings.slice(0, 3), ...describeSaveRepairs(health)].map(gameWords) }] : [])] }]),

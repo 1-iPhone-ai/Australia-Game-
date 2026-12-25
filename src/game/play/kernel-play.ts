@@ -100,6 +100,8 @@ export interface KernelHands {
   done(move: KernelMove): void;
   /** Marks this moment in the recording, before a risky stake. */
   checkpoint(label: string): void;
+  /** The player is about to act: this morning is kept now, if it has not been yet (mornings.ts). */
+  keepMorning?(): void;
 }
 
 /** Colour, sound and place of a message, by what it is about. */
@@ -351,6 +353,7 @@ export class KernelPlay {
   /** Plays one move. `why` = the reason a computer gave for its own move; it is added to the message. */
   play(seat: KernelSeat, wanted: KernelMove, by: KernelBy, why = ''): KernelOutcome {
     const hands = this.hands(), live = this.source();
+    if (seat === 0) hands.keepMorning?.();
     const move: KernelMove = wanted.t === 'challenge' && !wanted.spare && hands.spare(seat) ? { ...wanted, spare: true } : wanted;
     if (seat === 0 && move.t === 'challenge') {
       const cash = kernelNumber(kernelRecord(live.player).money);
@@ -500,6 +503,7 @@ export class KernelPlay {
 
   /** Ends a side's turn in the journal. A turn that already ended is left alone. */
   endTurn(seat: KernelSeat): void {
+    if (seat === 0) this.hands().keepMorning?.();
     const live = this.source();
     if (this.thread && (this.thread.mark.plain as { turn: KernelSeat }).turn !== seat) return;
     const step = kernelCloseTurn(live, this.thread, seat, this.hands().dice());

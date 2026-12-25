@@ -94,6 +94,8 @@ export interface MatchJournalEntry {
   rules?: number;
   /** V12.0: the rival's character, by name, so that the match can be dealt again exactly; absent without a rival of one's own and in older entries. */
   rival?: string;
+  /** V12.0: a finished match that was taken up again on the morning of this day. Its first ending has been counted already, so it stands in the list but in no record and no best. */
+  playedOn?: number;
 }
 /** An entry before it is filed: everything but the id and the display timestamp. */
 export type MatchJournalDraft = Omit<MatchJournalEntry, 'id' | 'at'>;
@@ -225,9 +227,12 @@ export function sanitizeMatchJournalEntry(raw: unknown): MatchJournalEntry | nul
     ...(isV101DailyCode(r.dailyCode) && isMatchJournalDateKey(r.dailyKey) ? { dailyCode: r.dailyCode } : {}), // V10.1 (SECTION 20BJ): optional; only kept with a real date key
     campaign: r.campaign === true,
     ...(actionsPerDay !== null && actionsPerDay >= 1 ? { actionsPerDay: Math.min(50, Math.floor(actionsPerDay)) } : {}),
-    ...(rules !== null ? { rules } : {})
+    ...(rules !== null ? { rules } : {}),
+    ...matchPlayedOn(r.playedOn)
   };
 }
+/** The day on whose morning a finished match was taken up again: kept with the match and with its entry in the list. */
+export const matchPlayedOn = (day: unknown): { playedOn?: number } => (typeof day === 'number' && Number.isInteger(day) && day >= 1 ? { playedOn: day } : {});
 
 /** A well-formed journal from anything: garbage reads as an empty journal, damaged entries are dropped, the cap holds. */
 export function sanitizeMatchJournal(raw: unknown): MatchJournalRecord {
@@ -273,8 +278,8 @@ export function clearMatchJournal(storage: V99StorageLike | null): boolean {
  * results that hold no personal best: a simulation the player only watched, and scenarios (their records are the
  * scenario records of SECTION 20AS).
  */
-export function matchJournalBestKey(entry: Pick<MatchJournalEntry, 'mode' | 'difficulty' | 'character' | 'winMetric' | 'matchLength' | 'outcome'> & { actionsPerDay?: number; rules?: number }): string | null {
-  if (entry.outcome === 'watched' || entry.mode === 'scenario' || entry.mode === 'team_ai_vs_ai') return null;
+export function matchJournalBestKey(entry: Pick<MatchJournalEntry, 'mode' | 'difficulty' | 'character' | 'winMetric' | 'matchLength' | 'outcome' | 'playedOn'> & { actionsPerDay?: number; rules?: number }): string | null {
+  if (entry.playedOn !== undefined || entry.outcome === 'watched' || entry.mode === 'scenario' || entry.mode === 'team_ai_vs_ai') return null;
   // V10.1 (SECTION 20BD): a 2-action match and a 10-action match are not comparable; an entry filed before V10.1 has no figure and keeps its own bucket.
   const actions = typeof entry.actionsPerDay === 'number' && entry.actionsPerDay >= 1 ? [`a${entry.actionsPerDay}`] : [];
   const rules = (entry.rules ?? 0) >= V115_RULES_VERSION ? [`r${entry.rules}`] : []; // the characters were balanced anew, and a contested match pays more
@@ -301,7 +306,7 @@ export function matchJournalBests(entries: readonly MatchJournalEntry[]): MatchJ
 function matchJournalDailyBestIds(entries: readonly MatchJournalEntry[]): number[] {
   const best = new Map<string, MatchJournalEntry>();
   entries.forEach(entry => {
-    if (entry.dailyKey === null) return;
+    if (entry.dailyKey === null || entry.playedOn !== undefined) return;
     const key = `${entry.dailyKey}|${entry.winMetric}`;
     const held = best.get(key);
     if (!held || entry.playerScore > held.playerScore || (entry.playerScore === held.playerScore && entry.id < held.id)) best.set(key, entry);
@@ -379,6 +384,8 @@ export interface MatchJournalDraftInput {
   rules?: unknown;
   /** V12.0: the rival's character. */
   rivalName?: unknown;
+  /** V12.0: see MatchJournalEntry.playedOn. */
+  playedOn?: unknown;
 }
 const matchJournalRival = (name: unknown): { rival?: string } => { const rival = matchJournalText(name, 40); return rival === '' ? {} : { rival }; };
 
@@ -414,14 +421,15 @@ export function buildMatchJournalDraft(input: MatchJournalDraftInput): MatchJour
     campaign: input.campaignChapter === true,
     ...(typeof input.actionsPerDay === 'number' && Number.isFinite(input.actionsPerDay) && input.actionsPerDay >= 1 ? { actionsPerDay: Math.min(50, Math.floor(input.actionsPerDay)) } : {}),
     ...(rules !== null ? { rules } : {}),
-    ...(mode === 'ai' || mode === 'grand_tour' ? matchJournalRival(input.rivalName) : {})
+    ...(mode === 'ai' || mode === 'grand_tour' ? matchJournalRival(input.rivalName) : {}),
+    ...matchPlayedOn(input.playedOn)
   };
 }
 
 // ---- Derived views -------------------------------------------------------------------------------------------------------
 /** Counts in the win–loss record: a win or a loss against a rival (Single Player runs and watched simulations do not). */
-export function matchJournalCountsInRecord(entry: Pick<MatchJournalEntry, 'mode' | 'outcome'>): boolean {
-  return (entry.outcome === 'win' || entry.outcome === 'loss') && entry.mode !== 'single';
+export function matchJournalCountsInRecord(entry: Pick<MatchJournalEntry, 'mode' | 'outcome' | 'playedOn'>): boolean {
+  return (entry.outcome === 'win' || entry.outcome === 'loss') && entry.mode !== 'single' && entry.playedOn === undefined;
 }
 
 export interface MatchJournalStreak { kind: 'win' | 'loss' | null; length: number }
@@ -500,7 +508,7 @@ export interface MatchJournalDailySummary { dateKey: string; seed: number; runs:
 export function matchJournalDailySummary(entries: readonly MatchJournalEntry[], dateKey: unknown, winMetric: MatchJournalMetric, code?: string | null): MatchJournalDailySummary | null {
   const seed = dailySeedForDateKey(dateKey);
   if (seed === null || !isMatchJournalDateKey(dateKey)) return null;
-  const runs = entries.filter(e => e.dailyKey === dateKey && (code === undefined || (code === null ? e.dailyCode === undefined : e.dailyCode === code)));
+  const runs = entries.filter(e => e.dailyKey === dateKey && e.playedOn === undefined && (code === undefined || (code === null ? e.dailyCode === undefined : e.dailyCode === code)));
   const best = runs.filter(e => e.winMetric === winMetric).reduce<MatchJournalEntry | null>((held, e) => (!held || e.playerScore > held.playerScore ? e : held), null);
   return { dateKey, seed, runs: runs.length, best };
 }

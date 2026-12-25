@@ -26,6 +26,7 @@ npm run test:live
 | `a25` | one authority on the map: the older rescue, automation rules and Auto Mode rest there, a running older Co-Pilot gives the match back when the map opens, and its limits are where the first hand-over begins |
 | `a26` | a save holds facts only: what was left out is there again after loading, and two days later the match is the one that was never closed |
 | `a27` | the calm screen: a move is drawn once and thought through once, and what only the older page shows rests until that page is opened |
+| `a28` | the end of a match: every morning was kept, the turning day and the dearest choices are named, and a match is played on from an earlier morning: with the same moves it is the same match again, with others a new one that counts in no record |
 | `k01-save-file` | a save file in the middle of a match: loaded after something else was played, the match ends exactly as if nothing had happened |
 | `k02-replay-studio` | the older Replay Studio shows the live cash of every day |
 | `k03-optional-rules` | whole matches with every optional rule on: the replay agrees, every move has one ledger line, no move of the rival is refused |

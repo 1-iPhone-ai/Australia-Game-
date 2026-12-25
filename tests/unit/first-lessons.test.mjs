@@ -69,6 +69,7 @@ test('the first evening says how a day ends, and only then', () => {
   s.sides[0].used = 1; state = g.firstLessonsAfter(state, ['try'], s); assert.equal(g.firstLessonNow(state, s, 'Scientist', '').point, undefined);
   s.sides[0].used = 3; assert.equal(g.kernelActionsLeft(s, 0), 0); const evening = g.firstLessonNow(state, s, 'Scientist', '');
   assert.equal(evening.point, 'end'); assert.match(evening.text, /Scientist plays next/); assert.equal(g.firstLessonNow(state, s, 'Scientist', 'Scientist is playing').point, undefined);
+  s.sides[0].retry = { site: 4, stake: 500 }; assert.equal(g.firstLessonNow(state, s, 'Scientist', '').point, undefined, 'a free second try is open'); s.sides[0].retry = null;
 });
 
 test('a save keeps the lessons, and anything else in their place is dropped', () => {

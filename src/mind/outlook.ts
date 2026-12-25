@@ -3,11 +3,11 @@ import { kernelCopy, type KernelSeat, type KernelState } from '../kernel/state';
 import { kernelGoalValue, type KernelMove } from '../kernel/play';
 import { kernelLandPay } from '../kernel/night';
 import { kernelExpect, kernelExpectNight, type KernelSpread } from '../kernel/expect';
+import { mindLooksAhead } from './ground';
 import { MIND_STEADY, mindForage, type MindStyle } from './forage';
 import { MIND_SOLITARY } from './contend';
 import { mindTour } from './tour';
 import { MIND_FAR, mindLook } from './plan';
-import { mindPlans } from './rival';
 // </imports>
 // What a match is heading for. The rest of the match is played on averages (expect.ts) by sensible players, and the
 // spread of the dice is added up on the way. Not one random number is drawn: the same position always gets the same answer.
@@ -22,6 +22,8 @@ export interface MindToday {
   readonly evening: KernelState;
   /** And when the other side has finished the day too: on a contested map in every way to travel, by the older rules in one. */
   readonly dusks: readonly KernelState[];
+  /** What the player's day goes on with (mindOwnDay). */
+  readonly first: KernelMove | null;
 }
 /** The same for the days after today, added up: one entry per evening, from tonight (nothing yet) to the last. `owned` = the businesses each side has bought by the end (one bit per region), where they can be bought. */
 export interface MindLater { readonly gains: ReadonlyArray<readonly [number, number]>; readonly dice: ReadonlyArray<readonly [number, number]>; readonly owned?: readonly [number, number] }
@@ -50,9 +52,13 @@ export function mindValue(s: KernelState, seat: KernelSeat, evenings: number): n
 /** The rest of the match as both sides play it. */
 export interface MindCourse { readonly today: MindToday; readonly later: MindLater }
 
-/** One side's day. */
-function mindDay(s: KernelState, seat: KernelSeat, next: () => KernelMove | null, spread: KernelSpread): void {
-  for (let n = 0; n < 60; n++) { const move = next(); if (move === null) return; kernelExpect(s, seat, move, spread); }
+/** Selling, loans, one more action and a second try prepare or repeat something: they are nobody's first idea of the day. */
+export const mindAside = (move: KernelMove): boolean => move.t === 'sell' || move.t === 'repay' || move.t === 'borrow' || move.t === 'extra' || (move.t === 'challenge' && move.retry === true);
+/** One side's day. Gives its first idea back. */
+function mindDay(s: KernelState, seat: KernelSeat, next: () => KernelMove | null, spread: KernelSpread): KernelMove | null {
+  let first: KernelMove | null = null;
+  for (let n = 0; n < 60; n++) { const move = next(); if (move === null) break; if (first === null && !mindAside(move)) first = move; kernelExpect(s, seat, move, spread); }
+  return first;
 }
 /** The steady player of a forecast. On a contested map it counts what the land pays, but does not try to read the other side's mind: that would cost six times as long. */
 export const mindSteadily = (s: KernelState, seat: KernelSeat, style?: MindStyle): KernelMove | null => mindForage(s, seat, style, undefined, MIND_SOLITARY);
@@ -63,23 +69,26 @@ export function mindLastNight(s: KernelState): void {
 }
 
 /**
- * Finishes the player's own day on averages, as the adviser of this match says. Where it looks ahead (on a contested map, since V12.0),
+ * Finishes the player's own day on averages, as the adviser of this match says. Where it looks ahead (mindLooksAhead),
  * its next move comes first, and then the day goes on as it expects it to when it weighs that move. Another way to play (`style`) is
- * played as it is described.
+ * played as it is described. Gives the first idea of the day back (mindAside), null when there was none.
  */
-export function mindOwnDay(s: KernelState, style: MindStyle = MIND_STEADY, spread: KernelSpread = { v: [0, 0], strict: true }): void {
-  if (!s.rules.contest || style !== MIND_STEADY || !mindPlans(s)) { mindDay(s, 0, () => (s.rules.contest ? mindForage(s, 0, style) : mindTour(s, 0, style)), spread); return; }
+export function mindOwnDay(s: KernelState, style: MindStyle = MIND_STEADY, spread: KernelSpread = { v: [0, 0], strict: true }): KernelMove | null {
+  if (style !== MIND_STEADY || !mindLooksAhead(s)) return mindDay(s, 0, () => (s.rules.contest ? mindForage(s, 0, style) : mindTour(s, 0, style)), spread);
+  let first: KernelMove | null = null;
   for (let n = 0; n < 30; n++) { // selling and loans are no real choice: they come before it
-    const move = mindLook(s, 0, MIND_FAR, style); if (move === null) return;
+    const move = mindLook(s, 0, MIND_FAR, style); if (move === null) return first;
+    if (!mindAside(move)) first = move;
     kernelExpect(s, 0, move, spread); if (move.t !== 'sell' && move.t !== 'repay' && move.t !== 'borrow') break;
   }
-  mindDay(s, 0, () => mindSteadily(s, 0, style), spread);
+  const rest = mindDay(s, 0, () => mindSteadily(s, 0, style), spread);
+  return first ?? rest;
 }
 
 /** Finishes today on averages: the player as the adviser says, the other side in the style of `foe`. `s` is used up (pass a copy). */
 export function mindToday(s: KernelState, style: MindStyle = MIND_STEADY, foe: MindStyle = MIND_STEADY): MindToday {
   const goal = s.rules.goal, now = [kernelGoalValue(s, 0, goal), kernelGoalValue(s, 1, goal)], spread: KernelSpread = { v: [0, 0], strict: true };
-  if (s.turn === 0) { mindOwnDay(s, style, spread); s.turn = 1; }
+  const first = s.turn === 0 ? mindOwnDay(s, style, spread) : null; s.turn = 1;
   // On a contested map every move of the player can send the other side somewhere else today, so its ways are averaged from tonight on.
   const ways = s.rules.contest && s.rules.duel ? MIND_WAYS : [1], part = 1 / ways.length, gain: [number, number] = [-now[0], -now[1]], dice: [number, number] = [spread.v[0], 0];
   const dusks = ways.map(way => {
@@ -89,7 +98,7 @@ export function mindToday(s: KernelState, style: MindStyle = MIND_STEADY, foe: M
     gain[0] += part * mindValue(c, 0, 1); gain[1] += part * mindValue(c, 1, 1); dice[1] += part * own.v[1];
     return c;
   });
-  return { gain, dice, evening: s, dusks };
+  return { gain, dice, evening: s, dusks, first };
 }
 
 /** Plays from the end of today to the end of the match, in every way to travel, and averages what each side adds. */

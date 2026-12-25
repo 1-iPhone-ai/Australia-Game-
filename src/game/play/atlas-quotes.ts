@@ -5,6 +5,7 @@ import {
   kernelActionsLeft, kernelAttempt, kernelChance, type KernelMove, kernelMoveActions, kernelMoveCost, kernelPrize, kernelRefusal, kernelSale,
   kernelStakeLimit,
 } from '../../kernel/play';
+import { mindFights } from '../../mind/ground';
 import { atlasNamed } from './atlas-view';
 // </imports>
 // ============================================================================
@@ -43,12 +44,17 @@ export interface AtlasStakes {
   /** What one attempt puts at risk: the marked amount as far as the cash goes. Until the player has chosen, never more than half of the cash. */
   readonly bet: number;
 }
-/** `most` = no attempt may take more, whatever the buttons say: the limit of a mandate. */
+/**
+ * `most` = no attempt may take more, whatever the buttons say: the limit of a mandate.
+ * In a Classic match for regions the cash of today is the stake on a region tomorrow, and the other side answers every evening. So as long as the player has
+ * chosen nothing, the highest amount is marked there and an attempt takes up to half of the cash: with the next lower button instead, the adviser won 1 to 4
+ * matches of 100 less against Medium, Hard and Expert (tools/lab, 720 matches each). In every other match it makes no difference.
+ */
 export function atlasStakes(s: KernelState, chosen: number | null, most = Infinity): AtlasStakes {
   const limit = Math.max(...s.rules.tables.sites.map((_, k) => kernelStakeLimit(s, 0, k))), cash = s.sides[0].cash;
   const options = (limit < 500 ? [0.5, 1] : [0.4, 0.7, 1]).map(share => Math.max(MINIMUM_WAGER, atlasTens(limit * share)));
   if (chosen !== null && options.includes(chosen)) return { options, value: chosen, bet: Math.max(MINIMUM_WAGER, Math.min(chosen, atlasTens(cash), most)) };
-  const some = atlasTens(cash * 0.45), fits = options.filter(option => option <= some), value = fits.length > 0 ? fits[fits.length - 1] : options[0];
+  const fights = mindFights(s), some = atlasTens(cash * (fights ? 0.5 : 0.45)), fits = options.filter(option => fights || option <= some), value = fits.length > 0 ? fits[fits.length - 1] : options[0];
   return { options, value, bet: Math.max(MINIMUM_WAGER, Math.min(value, some, most)) };
 }
 

@@ -117,7 +117,7 @@ test('a save made while a question is open asks it again, and not the one that w
   const rejected = await question(); await t.press(/^Reject$/);
   const open = await question(), before = copyOf(mate());
   const save = JSON.parse(JSON.stringify(t.L().buildSaveData('a question is open')));
-  await t.act(l => l.applyLoadedState(save, {}));
+  await t.act(l => l.applyLoadedState(save));
   assert.equal(await question(), open, 'the open question is asked again'); assert.notEqual(open, rejected);
   assert.deepEqual(copyOf(mate()), before, 'nothing ran in the meantime');
   await t.press(/^Approve$/); await t.waitFor(myTurn, 8000);

@@ -4,6 +4,7 @@ import { kernelCopy, type KernelSeat, type KernelState } from '../kernel/state';
 import { kernelChance, kernelFare, kernelHolder, kernelPrize, kernelStakeToTake } from '../kernel/play';
 import { kernelMix } from '../kernel/dice';
 import { kernelExpect, kernelExpectNight, type KernelSpread } from '../kernel/expect';
+import { mindFights } from './ground';
 import { MIND_STEADY, type MindStyle } from './forage';
 import { MIND_FAR, type MindSight } from './plan';
 import { type MindAim, mindBent } from './campaign';
@@ -65,9 +66,10 @@ function mindShares(facts: readonly MindTripFacts[], level: MindLevel): number[]
  * the level's own mind without errors, as far as it sees, taking the rival at its word. Measured with tools/lab/arrows.mjs.
  */
 export interface MindGuess { readonly blur: number; readonly slip: number; readonly hears: number; readonly look?: number }
-export const MIND_GUESS: Readonly<Record<'contested' | 'apart' | 'meeting', Readonly<Record<MindLevel, MindGuess>>>> = {
+export const MIND_GUESS: Readonly<Record<'contested' | 'apart' | 'land' | 'meeting', Readonly<Record<MindLevel, MindGuess>>>> = {
   contested: { easy: { blur: 0.9, slip: 0.36, hears: 0 }, medium: { blur: 0.6, slip: 0.33, hears: 0 }, hard: { blur: 0.5, slip: 0.28, hears: 0 }, expert: { blur: 0.5, slip: 0.28, hears: 0 } },
   apart: { easy: { blur: 0.3, slip: 0.26, hears: 0 }, medium: { blur: 0, slip: 0.02, hears: 0 }, hard: { blur: 0, slip: 0.22, hears: 0 }, expert: { blur: 0, slip: 0.26, hears: 0 } },
+  land: { easy: { blur: 0.3, slip: 0.26, hears: 0 }, medium: { blur: 0, slip: 0.02, hears: 0 }, hard: { blur: 0.15, slip: 0.56, hears: 0, look: 0.8 }, expert: { blur: 0.3, slip: 0.26, hears: 0, look: 0.5 } }, // a Classic match for regions
   meeting: { easy: { blur: 0.9, slip: 0.6, hears: 0 }, medium: { blur: 1.2, slip: 0.4, hears: 0.5, look: 0.5 }, hard: { blur: 0.3, slip: 0.6, hears: 0.5, look: 0.5 }, expert: { blur: 0.3, slip: 0.6, hears: 0, look: 0.5 } }
 };
 const MIND_GUESSES = 16;
@@ -118,7 +120,7 @@ export function mindGuesses(s: KernelState, seat: KernelSeat, level: MindLevel, 
 /** The likeliest next stops, best first. Never more than 90%: measured, the surest guesses come true about nine times in ten. `claim` = what it said it is after. */
 export function mindHeading(s: KernelState, seat: KernelSeat, level: MindLevel = 'medium', claim: MindAim | null = null): MindHeading[] {
   if (s.over) return [];
-  if (s.rules.contest || mindPlans(s)) return mindShown(mindGuesses(s, seat, level, MIND_GUESS[mindPlans(s) ? (s.rules.contest ? 'meeting' : 'apart') : 'contested'][level], claim));
+  if (s.rules.contest || mindPlans(s)) return mindShown(mindGuesses(s, seat, level, MIND_GUESS[mindPlans(s) ? (s.rules.contest ? 'meeting' : mindFights(s) ? 'land' : 'apart') : 'contested'][level], claim));
   const left = s.rules.totalDays - s.day, any = MIND_TRIPS_LEFT[s.rules.goal === 'money' || s.rules.goal === 'netWorth' ? 0 : 1][left - 1] ?? 1;
   // On the last day of a season half of the trips only start the next morning, when every site is open again.
   const facts = mindTripFacts(s, seat), today = mindShares(facts, level), tomorrow = s.day % 7 === 0 && left > 1 ? mindShares(mindTripFacts(s, seat, true), level) : today;

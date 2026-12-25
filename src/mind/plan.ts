@@ -6,6 +6,7 @@ import { kernelAsked, kernelDecision } from '../kernel/decisions';
 import { kernelActionsLeft, kernelDebt, kernelGoalValue, type KernelMove, kernelPlay, kernelRefusal, kernelSale, kernelStakeLimit, kernelWorth } from '../kernel/play';
 import { kernelExpect, kernelExpectNight, type KernelSpread } from '../kernel/expect';
 import { MIND_GOAL, mindHoldWorth } from './goal';
+import { mindFights, mindGroundScore, mindGroundStakes } from './ground';
 import { MIND_STEADY, mindAgain, mindBet, mindBorrow, mindChallenge, mindForage, mindRepay, type MindStyle, mindSurvey } from './forage';
 import { MIND_SOLITARY, mindMapPays, mindOneStep, type MindReach } from './contend';
 import { mindLastNight, mindValue } from './outlook';
@@ -54,8 +55,9 @@ const MIND_DARING_DAYS = 2;
  */
 export const MIND_POOR = { worth: 2 };
 
-/** What an evening is worth to a side, in dollars: the lead in cash, what the map as it stands will still pay both, and what the match counts besides money. */
+/** What an evening is worth to a side, in dollars: the lead in cash, what the map as it stands will still pay both, and what the match counts besides money. Where the sides fight over regions with money there is a scale of its own: only which evening is better counts. */
 export function mindEvening(s: KernelState, seat: KernelSeat): number {
+  if (mindFights(s)) return 1e4 * mindGroundScore(s, seat);
   const other: KernelSeat = seat === 0 ? 1 : 0, mine = s.sides[seat], theirs = s.sides[other], left = s.rules.totalDays - s.day, over = left <= 1, { goal } = s.rules;
   let worth = (mine.cash - kernelDebt(mine) - theirs.cash + kernelDebt(theirs)) * (over ? 1 : MIND_GROWS[s.chapter] ?? 1);
   if (!over && s.rules.contest) { const pays = mindMapPays(s, left), last = pays[pays.length - 1]; worth += last[seat] - last[other]; }
@@ -66,7 +68,7 @@ export function mindEvening(s: KernelState, seat: KernelSeat): number {
   return worth;
 }
 
-const mindSame = (a: KernelMove | null, b: KernelMove | null): boolean => (a === null || b === null ? a === b : a.t === b.t && ('site' in a ? a.site === (b as typeof a).site : 'to' in a ? a.to === (b as typeof a).to : 'region' in a ? a.region === (b as typeof a).region : 'option' in a ? a.option === (b as typeof a).option : true));
+const mindSame = (a: KernelMove | null, b: KernelMove | null): boolean => (a === null || b === null ? a === b : a.t === b.t && ('site' in a ? a.site === (b as typeof a).site : 'to' in a ? a.to === (b as typeof a).to : 'region' in a ? a.region === (b as typeof a).region && ('amount' in a ? a.amount === (b as typeof a).amount : true) : 'option' in a ? a.option === (b as typeof a).option : true));
 
 /** Every first move worth a look, with the stake a steady player puts on it. Null = the day ends here; only when no action is left. */
 function mindMoves(s: KernelState, seat: KernelSeat, style: MindStyle): Array<KernelMove | null> {
@@ -78,6 +80,7 @@ function mindMoves(s: KernelState, seat: KernelSeat, style: MindStyle): Array<Ke
   if (!side.mods.grounded) for (let to = 0; to < t.regions.length; to++) if (to !== here && to !== style.avoid) list.push({ t: 'travel', to });
   if (c && c.lead > 0) list.push({ t: 'back', region: here });
   if (c && c.owners > 0) list.push({ t: 'invest', region: here });
+  list.push(...mindGroundStakes(s, seat));
   if (kernelActionsLeft(s, seat) < 1) list.push({ t: 'extra' }); else list.push({ t: 'work' });
   const open = list.filter(move => kernelRefusal(s, seat, move!) === null);
   if (kernelActionsLeft(s, seat) < 1) open.push(null);
@@ -130,7 +133,7 @@ export function mindLook(s: KernelState, seat: KernelSeat, sight: MindSight = MI
   });
   const points = s.rules.goal === 'challenges', own = found.find(x => mindSame(x.move, usual))!, unit = points ? MIND_GOAL.point : MIND_GROWS[s.chapter] ?? 1;
   // What the dice leave open until the end: about as much every day as today, for both sides. A move that leaves more open is worth more to a side that is behind.
-  const left = Math.max(1, s.rules.totalDays - s.day), open = 2 * left * Math.max(1, own.dice), tilt = left > MIND_DARING_DAYS ? 0 : -sight.risk * Math.max(-2, Math.min(2, own.worth / unit / Math.sqrt(open))) / (2 * Math.sqrt(open)) * unit;
+  const left = Math.max(1, s.rules.totalDays - s.day), open = 2 * left * Math.max(1, own.dice), tilt = left > MIND_DARING_DAYS || mindFights(s) ? 0 : -sight.risk * Math.max(-2, Math.min(2, own.worth / unit / Math.sqrt(open))) / (2 * Math.sqrt(open)) * unit;
   const value = (x: (typeof found)[number]): number => x.worth + tilt * (x.dice - own.dice);
   const may = never ? [...found].sort((a, b) => value(b) - value(a)).find(x => x.move === null || !never(x.move)) : undefined, best = may ?? found.reduce((a, b) => (value(b) > value(a) ? b : a)), margin = points ? Math.max(sight.sure, MIND_LAST.sure) : sight.sure;
   return value(best) > value(own) + margin * kernelStakeLimit(s, seat, 0) || (may && usual && never!(usual)) ? best.move : usual;

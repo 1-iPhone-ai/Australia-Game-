@@ -81,7 +81,7 @@ function AtlasRegionSheet({ region, nearSite, on }: { region: AtlasRegionPanel; 
     <AtlasPostcard region={region} />
     <div className="atlas-sign" data-group="region"><h3>{region.name}</h3><p>{region.sign}</p></div>
     <div className="atlas-pad">
-      {here && <div><b>{here.title}</b><div className={here.you + here.foe > 0 ? 'atlas-tug' : 'atlas-tug atlas-even'} aria-hidden="true"><i style={{ flex: Math.max(0.02, here.you) }} /><i style={{ flex: Math.max(0.02, here.foe) }} /></div><small className="atlas-soft">{here.note}</small></div>}
+      {here && <div><b>{here.title}</b><div className={here.you + here.foe > 0 ? 'atlas-tug' : 'atlas-tug atlas-even'} aria-hidden="true"><i style={{ flex: 1 + 50 * here.you }} /><i style={{ flex: 1 + 50 * here.foe }} /></div><small className="atlas-soft">{here.note}</small></div>}
       {region.note && <p>{region.note}</p>}
       <div className="atlas-row"><h4>{region.sitesTitle}</h4>{region.stake && <AtlasSegmented choice={region.stake} onChoose={on.choose} />}</div>
       <ul>{region.sites.map(site => <AtlasSiteRow key={site.key} site={site} near={site.key === nearSite} onPlay={on.play} />)}</ul>
@@ -170,7 +170,7 @@ function AtlasBlockView({ block, on }: { block: AtlasBlock; on: AtlasBlockComman
     case 'text': return <p>{block.text}</p>;
     case 'bars': {
       const top = Math.max(1, ...block.rows.map(r => Math.abs(r.value)));
-      return <ul className="atlas-bars">{block.rows.map(r => <li key={r.label}><span>{r.label}</span><span aria-hidden="true"><i data-sign={r.value < 0 ? 'minus' : 'plus'} style={{ width: `${Math.min(50, Math.abs(r.value) / top * 50)}%` }} /></span><b>{r.text}</b></li>)}</ul>;
+      return <ul className="atlas-bars" data-long={block.rows.some(r => r.text.replace(/\u2060/g, '').length > 8)}>{block.rows.map(r => <li key={r.label}><span>{r.label}</span><span aria-hidden="true"><i data-sign={r.value < 0 ? 'minus' : 'plus'} style={{ width: `${Math.min(50, Math.abs(r.value) / top * 50)}%` }} /></span><b>{r.text}</b></li>)}</ul>;
     }
     case 'odds': return <ul className="atlas-odds">{block.rows.map(r => <li key={r.label}><span>{r.label}</span><span className="atlas-track" aria-hidden="true"><i style={{ width: atlasPercent(r.share) }} /></span><b>{r.text}</b></li>)}</ul>;
     case 'plans': {
@@ -229,7 +229,7 @@ export const AtlasActionBar = React.memo(function AtlasActionBar({ dock, onPlay,
 });
 
 export function AtlasMorning({ briefing, onClose, onPlay }: { briefing: AtlasBriefing; onClose: () => void; onPlay: (key: string) => void }) {
-  return <section className="atlas-brief" role="status"><h3>{briefing.title}</h3><ul>{briefing.lines.map((line, i) => <li key={i}>{line}</li>)}{briefing.hint && <li className="atlas-hint"><span>{briefing.hint.text}</span><AtlasButton move={briefing.hint.move} style="plain" onPlay={onPlay} /></li>}</ul><button type="button" className="atlas-plain" onClick={onClose}>{briefing.close}</button></section>;
+  return <section className="atlas-brief" role="status"><h3>{briefing.title}</h3><ul>{briefing.hint && <li className="atlas-hint"><span>{briefing.hint.text}</span><AtlasButton move={briefing.hint.move} style="plain" onPlay={onPlay} /></li>}{briefing.lines.map((line, i) => <li key={i}>{line}</li>)}</ul><button type="button" className="atlas-plain" onClick={onClose}>{briefing.close}</button></section>;
 }
 
 export function AtlasResult({ reveal, onClose }: { reveal: AtlasReveal; onClose: () => void }) {

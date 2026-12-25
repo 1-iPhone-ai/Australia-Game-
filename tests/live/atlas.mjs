@@ -25,7 +25,7 @@ export function matchNow(t) {
 export const atlas = {
   root,
   /** Every button on the Atlas that can be pressed and changes the match. */
-  moves: () => [...shown().querySelectorAll('button[data-move]')].filter(b => !b.disabled && !/^(end-day|skip|take-over|new-match|results|leave|menu:|tell:|day:|pilot:|go:|known:|now$)/.test(b.dataset.move)),
+  moves: () => [...shown().querySelectorAll('button[data-move]')].filter(b => !b.disabled && !/^(end-day|skip|take-over|new-match|play-on:|results|leave|menu:|tell:|day:|pilot:|go:|known:|now$)/.test(b.dataset.move)),
   button: key => shown().querySelector(`button[data-move="${key}"]`),
   tab: () => shown().querySelector('[role=tab][aria-selected=true]')?.textContent,
   title: () => tidy(shown().querySelector('.atlas-body h3')?.textContent),

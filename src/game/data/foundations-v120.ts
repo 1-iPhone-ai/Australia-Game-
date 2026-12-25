@@ -40,7 +40,7 @@ export function migrateSaveTo1200(data: SaveGameData): SaveMigrationStepResult {
 const V120_LEVELS: Readonly<Record<'classic' | 'contested', Readonly<Record<string, string>>>> = {
   classic: {
     easy: 'Makes sensible moves, but slips now and then.', medium: 'Plays well from day to day, without a longer plan.',
-    hard: 'Weighs every move against the days that follow.', expert: 'Plans its whole journey through the season.'
+    hard: 'Weighs every move against the days that follow.', expert: 'Plans its journey several days ahead.'
   },
   contested: {
     easy: 'Sees only its next move, keeps out of your regions and often slips.', medium: 'Plans two days ahead. It tells you what it is after, and means it.',

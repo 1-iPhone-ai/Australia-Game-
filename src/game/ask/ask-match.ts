@@ -29,6 +29,7 @@ import { askSayGap, askSayOvernight, askSayPeak, askSaySoFar, askSayWhen } from 
 import { askSayComing } from './ask-land';
 import { askSayCatch, askSayTarget } from './ask-outlook';
 import { askChangedHands, askSayRecord } from './ask-record';
+import { endingLesson } from '../play/atlas-ending';
 // </imports>
 // ============================================================================
 // ASK: HOW IT STANDS, WHY, WHERE THE MONEY WENT, THE OTHER SIDE
@@ -108,6 +109,8 @@ export function askSayWhy(c: AskTable, r: AskRequest): AskSaid {
 /** What the player's own choices cost: judged by what they were worth when they were made, never by how the dice fell. */
 function askSayMistake(c: AskTable): AskSaid {
   const { s, scene } = c, { past } = scene, t = s.rules.tables, tries = askTries(past, 0), points = s.rules.goal === 'challenges', next = ['Was I unlucky?', 'What should I do now?', s.over ? 'Where did my money go?' : 'Which plan is best?'];
+  // A finished match has been read once more: every decision beside what the adviser would have done at that moment.
+  const lesson = s.over && scene.ending?.told?.done ? endingLesson(scene) : null;
   if (past.moves.every(({ out }) => out.seat !== 0) && past.unused.length === 0) return { title: 'You have not made a move yet, so there is no mistake to find.', blocks: [askText(askStanding(c))], next: ['What should I do now?', 'How do I win?', 'Which plan is best?'] };
   const poor = points ? [] : tries.filter(x => x.worth < 0), idle = atlasSum(past.unused.map(x => x.actions)), interest = atlasSum(past.nights.map(night => night.sides[0].interest)), lands = s.rules.goal === 'regions' || s.rules.contest || atlasWantsLand(scene.aim) ? 0 : -atlasSum(past.moves.filter(({ out }) => out.seat === 0 && out.move.t === 'stake').map(({ out }) => out.cash));
   const usual = tries.length > 0 ? Math.max(V101_WORK_WAGE, atlasSum(tries.map(x => x.worth)) / tries.length) : V101_WORK_WAGE;
@@ -118,6 +121,7 @@ function askSayMistake(c: AskTable): AskSaid {
     { cost: interest, name: `${atlasCash(interest)} of interest`, label: 'Loans', text: `${atlasCash(interest)} of interest` }
   ].filter(x => x.cost >= 50).sort((a, b) => b.cost - a.cost);
   const worst = tries.filter(x => !x.won).sort((a, b) => a.cash - b.cash)[0], loss = worst ? `Your largest loss was ${atlasCash(-worst.cash)} at ${t.sites[worst.site].name} on day ${worst.day}, at ${atlasPercent(worst.chance)}: ${worst.worth >= 0 || points ? 'bad luck, not a mistake' : 'the odds were poor, too'}. ` : '';
+  if (lesson) return { ...lesson, blocks: [...lesson.blocks, ...(loss === '' ? [] : [askText(loss.trim())])], next };
   return {
     title: found.length === 0 ? `I see no real mistake${s.over ? '' : ' so far'}.` : `What cost you most: ${found[0].name}.`,
     blocks: [...(found.length > 0 ? [askFacts(found.map(x => askRow(x.label, x.text)))] : []), askText(`${loss}A move counts as a mistake here when it was worth less than nothing at the time you made it, however it ended.`)], next

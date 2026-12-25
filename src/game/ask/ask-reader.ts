@@ -1,14 +1,16 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { ASK_LEXICON, type AskText } from './ask-words';
 import { ASK_CARDS } from './ask-cards';
+import { ASK_CORRECTIONS } from './ask-corrections';
 // </imports>
 // ============================================================================
 // ASK: WHICH OF THE THINGS A PLAYER MAY WANT TO KNOW IS IT?
 // ============================================================================
 // People put the same question in a thousand ways. So the game keeps some 55 ways to ask for each of the 173 things it
 // can answer (ask-cards.ts) and weighs a new question against all of them: which words, which pairs of words and which
-// meanings are typical of one topic and rare in the others. That is counting, done once, at the first question. Nothing
-// is learned from the player, nothing leaves the page, and the same question always finds the same topic.
+// meanings are typical of one topic and rare in the others. That is counting, done once, at the first question. Where the
+// counting is known to err, small corrections are added (ask-corrections.ts). Nothing is learned from the player, nothing
+// leaves the page, and the same question always finds the same topic.
 // ============================================================================
 
 /** Words that mean the same in this game. */
@@ -201,8 +203,14 @@ function askMarks(frame: string, mark: (key: number, remark: boolean) => void): 
   }
 }
 
+/** The marks of a sentence, each once with the most it counts for. */
+export function askMarked(frame: string): Map<number, number> {
+  const marks = new Map<number, number>(); askMarks(frame, (key, remark) => { const weight = ASK_WEIGHTS[Math.floor(key / ASK_KIND)] * (remark ? ASK_REMARK : 1); if (weight > (marks.get(key) ?? 0)) marks.set(key, weight); });
+  return marks;
+}
+
 /** What was counted: for every mark the topics it was seen in and how often. */
-export interface AskMemory { readonly topics: number; readonly keys: Float64Array; readonly from: Uint32Array; readonly topic: Uint8Array; readonly count: Float32Array; /** All marks of a topic together. */ readonly size: Float64Array }
+export interface AskMemory { readonly topics: number; readonly keys: Float64Array; readonly from: Uint32Array; readonly topic: Uint8Array; readonly count: Float32Array; /** All marks of a topic together. */ readonly size: Float64Array; /** What is added to the counting: for every mark some topics, and how much; and for every topic how often people ask for it. */ readonly more?: { readonly from: Uint32Array; readonly topic: Uint8Array; readonly much: Float32Array; readonly likes: Float32Array } }
 
 /** Counts the examples, [topic, frame], a few hundred at a time, so that nothing on the screen has to wait for it. */
 function* askCounting(examples: readonly (readonly [topic: number, frame: string])[], topics: number): Generator<void, AskMemory> {
@@ -240,18 +248,18 @@ export function askFind({ keys }: AskMemory, key: number): number {
 
 /** How well a question fits every topic. Only differences mean something. */
 export function askWeigh(memory: AskMemory, frame: string): Float64Array {
-  const { topics, from, topic, count, size } = memory, seen = 0.05, rare = 0.01, total = size.reduce((a, b) => a + b, 0), marks = new Map<number, number>(), fit = new Float64Array(topics);
-  askMarks(frame, (key, remark) => { const weight = ASK_WEIGHTS[Math.floor(key / ASK_KIND)] * (remark ? ASK_REMARK : 1); if (weight > (marks.get(key) ?? 0)) marks.set(key, weight); });
+  const { topics, from, topic, count, size, more } = memory, seen = 0.05, rare = 0.01, total = size.reduce((a, b) => a + b, 0), marks = askMarked(frame), fit = new Float64Array(topics);
   const length = Math.sqrt([...marks.values()].reduce((sum, x) => sum + x * x, 0)) || 1, all = rare * memory.keys.length; // `rare` small: a topic with few examples stands level with one that has many
   let weights = 0;
   for (const [key, weight] of marks) {
     const at = askFind(memory, key); if (at < 0) continue;
+    if (more) for (let i = more.from[at]; i < more.from[at + 1]; i++) fit[more.topic[i]] += weight / length * more.much[i];
     let sum = 0; for (let i = from[at]; i < from[at + 1]; i++) sum += count[i];
     // A mark of many topics tells less than one of a few.
     const w = weight / length * Math.min(1, Math.log(topics / (from[at + 1] - from[at])) / 3 + 0.2), none = Math.log(seen / (sum + seen)); weights += w;
     for (let i = from[at]; i < from[at + 1]; i++) fit[topic[i]] += w * (Math.log((count[i] + seen) / (sum - count[i] + seen)) - none);
   }
-  for (let i = 0; i < topics; i++) fit[i] += weights * Math.log((total - size[i] + all) / (size[i] + all));
+  for (let i = 0; i < topics; i++) fit[i] += weights * Math.log((total - size[i] + all) / (size[i] + all)) + (more ? more.likes[i] : 0);
   return fit;
 }
 
@@ -267,11 +275,27 @@ function askExact(memory: AskMemory, frame: string): number {
   return at >= 0 && memory.from[at + 1] - memory.from[at] === 1 ? memory.topic[memory.from[at]] : -1;
 }
 
+/** The 64 letters the corrections are written in. */
+export const ASK_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+/** The counting with its corrections. They are written mark by mark: how many marks further on (0: 63, and on), how many corrections (63: and more follow), and for each one two letters, 18 times the topic and one of nine steps down or up. They belong to one set of examples only: with any other the counting stays as it is. */
+export function askCorrected(memory: AskMemory, { marks, step, likes, text }: { readonly marks: number; readonly step: number; readonly likes: readonly number[]; readonly text: string }): AskMemory {
+  if (memory.keys.length !== marks) return memory;
+  const number = new Uint8Array(128), from = new Uint32Array(marks + 1), topic: number[] = [], much: number[] = []; for (let i = 0; i < 64; i++) number[ASK_LETTERS.charCodeAt(i)] = i;
+  let at = 0, mark = -1; const read = (): number => number[text.charCodeAt(at++)];
+  while (at < text.length) {
+    const far = read(); mark += far === 0 ? 63 : far; if (far === 0) continue;
+    for (let some = 63; some === 63;) { some = read(); for (let i = 0; i < some; i++) { const code = read() * 64 + read(), steps = code % 18; topic.push(Math.floor(code / 18)); much.push((steps > 8 ? steps - 8 : steps - 9) * step / ASK_SHARP); } }
+    from[mark + 1] = topic.length;
+  }
+  for (let i = 1; i <= marks; i++) if (from[i] < from[i - 1]) from[i] = from[i - 1];
+  return { ...memory, more: { from, topic: Uint8Array.from(topic), much: Float32Array.from(much), likes: Float32Array.from(likes, x => x / 100 / ASK_SHARP) } };
+}
+
 let askMemory: AskMemory | null = null, askWork: Generator<void, AskMemory> | null = null;
 function askCountOn(): boolean {
   if (askMemory) return true;
   askWork ??= askCounting(ASK_CARDS.flatMap(([, , examples], topic) => examples.split('|').map(frame => [topic, frame] as const)), ASK_CARDS.length);
-  const step = askWork.next(); if (step.done) { askMemory = step.value; askWork = null; }
+  const step = askWork.next(); if (step.done) { askMemory = askCorrected(step.value, ASK_CORRECTIONS); askWork = null; }
   return askMemory !== null;
 }
 /** The examples of the game, counted: some eighty milliseconds, unless askPrepare had the time to do it before. */
@@ -293,4 +317,4 @@ export function askRank(q: Pick<AskText, 'frames' | 'its'>, memory: AskMemory = 
   return heat.map((x, topic) => ({ topic, share: exact >= 0 ? (topic === exact ? 1 : 0) : x / sum })).sort((a, b) => b.share - a.share || fit[b.topic] - fit[a.topic]);
 }
 /** Turns differences of fit into shares; measured on writers whose sentences were left out. */
-const ASK_SHARP = 1.5;
+export const ASK_SHARP = 1.5;

@@ -28,9 +28,9 @@ await inParts(import.meta.url, Number(option('jobs', '4')), async (part, parts) 
   }
   return out;
 }, all => {
-  const rows = all.flat(), pct = x => `${(100 * x).toFixed(0)}%`;
+  const rows = all.flat(), pct = x => `${(100 * x).toFixed(1)}%`;
   for (const level of levels) {
-    const r = rows.filter(x => x[0] === level).map(x => x[2]), se = f => { const m = mean(r.map(f)); return `${pct(m)} ±${(100 * Math.sqrt(mean(r.map(x => (f(x) - m) ** 2)) / r.length)).toFixed(0)}`; };
+    const r = rows.filter(x => x[0] === level).map(x => x[2]), se = f => { const m = mean(r.map(f)); return `${pct(m)} ±${(100 * Math.sqrt(mean(r.map(x => (f(x) - m) ** 2)) / r.length)).toFixed(1)}`; };
     console.log(`${level.padEnd(8)} ${r.length} positions: another move when the player stands in one other region ${se(x => mean(x.moved))}, in some other region ${se(x => (x.moved.some(Boolean) ? 1 : 0))}; when its influence changes by 2 in one region ${se(x => mean(x.ground))}, in some region ${se(x => (x.ground.some(Boolean) ? 1 : 0))}; with a third of the cash ${se(x => x.poor)}, three times ${se(x => x.rich)}`);
   }
 });

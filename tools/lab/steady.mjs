@@ -13,7 +13,7 @@ async function work(part, parts) {
     const seed = 95000 + from + i, rnd = generator(seed), who = [PEOPLE[i % 4], PEOPLE[(i + 1 + Math.floor(rnd() * 3)) % 4]], level = LEVELS[(i >> 2) % 4], habits = new g.MindHabits(), contested = !['classic', 'balanced'].includes(set);
     const shown = s => Math.round(100 * Math.max(0.01, Math.min(0.99, g.mindForecast(s, level, habits).chance))), advice = player(`adviser:${level}`, { habits });
     let begun = false, was = 0;
-    play({ seed, who, rules: rules({ set, goal, mercy: !contested }), players: [s => { if (!begun) { begun = true; habits.start(s); } return advice(s, 0); }, player(`${contested ? 'rival' : 'old'}:${level}`, { seed })], watch: {
+    play({ seed, who, rules: rules({ set, goal, mercy: !contested }), players: [s => { if (!begun) { begun = true; habits.start(s); } return advice(s, 0); }, player(`${set === 'classic' ? 'old' : 'rival'}:${level}`, { seed })], watch: {
       before: (s, seat, move) => {
         if (seat !== 0 || s.over) return null;
         was = shown(s);

@@ -561,6 +561,7 @@ import {
   v99ToastTimerStep, v99TourStepMoved, v99TourStepPlacement, v99TurnPillClasses, V99TurnPillOverBoard, V99TurnRow, v99ValidateActionCost,
   v99WrapResetHandlers, v99YourTurnPillTone,
 } from '../screens/play-screen-v99';
+import { Mornings } from '../saves/mornings';
 import {
   autosaveLineShown, describeAutosaveLine, describeLeaveMatchWithRecovery, describeMatchSavesNote, describeRecoverySlots, matchChoiceWaitsForTurn,
   matchRecoveryNoFlush, type RecoveryFlushReason, recoveryMatchParts, useV99MatchRecovery, V99AutosaveLine, V99ResumeMatchCard,
@@ -1820,6 +1821,8 @@ export function AustraliaGame() {
   useEffect(() => { if (gameState.gameMode === 'end') kernelGame.settle(); }, [gameState, kernelGame]); // the journal ends where the match does, world events of the last night included
   // V11.3: the Atlas. The desk remembers what is open on it for as long as the game runs; what its buttons need from the rest of the game is written down as atlasHandsRef, below.
   const [atlasDesk] = useState(() => new AtlasDesk(kernelGame));
+  // V12.0 (SECTION 20BZ): every morning of the match is kept, so that a finished one can be played on from there.
+  const [mornings] = useState(() => new Mornings(() => (kernelGame.on ? { journal: kernelGame.journal(), seed: readMatchSeed(kernelGame.live) ?? 0, look: () => kernelGame.look() } : null)));
   // V12.0: the planner thinks through a practice match while the start page is idle, so that the first real one does not have to wait for it (warm-up.ts).
   const waitsAtSetup = gameState.gameMode === 'menu' && gameSettings.atlasPlayScreen === true;
   useEffect(() => (waitsAtSetup ? warmUpInIdle('match', () => warmUpMatches(gameSettings)) : undefined), [waitsAtSetup]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -11061,7 +11064,8 @@ function dispatchGameSettingsChange(
         firstRun: wp8Start?.firstRun && !wp8Start.lessons ? createFirstRunState(0) : undefined,
         firstLessons: wp8Start?.lessons ? firstLessonsBegin() : undefined, // V12.0: on the Atlas the first match teaches one idea a day
         delegation: undefined, // V12.0: nothing is handed over in a new match (explicit, like the journal)
-        knows: knownRead().known ?? undefined // V12.0: the player's habits, as this device knows them now: the same match keeps giving the same advice
+        knows: knownRead().known ?? undefined, // V12.0: the player's habits, as this device knows them now: the same match keeps giving the same advice
+        playedOn: undefined
       }
     });
     if (!atlasShownRef.current) atlasDesk.lay(v95MatchEpochRef.current, String(playerActor.currentRegion), pilotOlder(wpMfSettings)); // V12.0: the desk is laid before the map is drawn, so it is drawn once
@@ -11620,7 +11624,7 @@ function dispatchGameSettingsChange(
     if (!uiState.showSaveLoadModal) setV99LoadProblem(null);
   }, [uiState.showSaveLoadModal]);
 
-  const applyLoadedState = useCallback((data: SaveGameData): boolean => {
+  const applyLoadedState = useCallback((data: SaveGameData, said = `Loaded save from Day ${data.gameState?.day}`): boolean => {
     // V9.5 safe load transaction: verify + migrate the candidate BEFORE any live state, timer or AI session
     // is touched. A rejected load leaves the current match exactly as it was.
     const v95Verify = verifySaveLoadCandidate(data);
@@ -11934,7 +11938,7 @@ function dispatchGameSettingsChange(
 	    setV99LoadProblem(null);
 	    setV99LeaveMatchOpen(false);
 	    closeLoadPreview();
-	    addNotification(`Loaded save from Day ${data.gameState.day}`, 'success', true, 'system');
+	    addNotification(said, 'success', true, 'system');
 	    const loadedVersionStr = v95SourceVersion;
 	    if (compareSemVer(loadedVersionStr, "5.0.0") < 0) {
 	      addNotification(
@@ -12248,6 +12252,7 @@ function dispatchGameSettingsChange(
     aiThinkingRef: isAiThinkingRef,
     buildSaveDataRef: v99BuildSaveDataRef,
     applyLoadedState,
+    mornings,
     adoptLoadedCampaign: (data: SaveGameData) => {
       wp98AdoptLoadedCampaign(data);
       // The end screen offers no Rematch for a chapter match; a resumed chapter is one.
@@ -14849,7 +14854,8 @@ function dispatchGameSettingsChange(
     dailyChallenge: readV101DailyChallenge(gameState), // V10.1 (SECTION 20BJ): a match started as the fixed-rules Daily files under its rules code
     actionsPerDay: Number(gameSettings.playerActionsPerDay), // V10.1 (SECTION 20BD): bests compare like with like
     rules: gameState.rulesVersion,
-    rivalName: aiPlayer?.character?.name
+    rivalName: aiPlayer?.character?.name,
+    playedOn: kernelRecord(gameState).playedOn
   }) : null;
   const wpMjDraftText = wpMjDraft ? JSON.stringify(wpMjDraft) : '';
   useEffect(() => {
@@ -19494,7 +19500,8 @@ function dispatchGameSettingsChange(
         if (!gameSettings.aiReplayRecordingEnabled || replayPreRiskyActionLoggedRef.current[`player_${day}`] === day) return;
         replayPreRiskyActionLoggedRef.current[`player_${day}`] = day;
         appendReplayCheckpoint(label, { kind: 'pre_risky_action' });
-      }
+      },
+      keepMorning: () => { if (mornings.due()) v99mrFlushRef.current('turn'); }
     };
 
     const takeChallenge = useCallback((challengeInput: any, wager: any, approachPlan?: ChallengeApproachPlan | null, v99AbilityOverride?: string | null) => {
@@ -64502,6 +64509,11 @@ function dispatchGameSettingsChange(
     deal: pressDeal,
     newMatch: () => (chapterDone !== '' ? (leaveForMenu(), updateUiState({ startWindow: 'campaign' })) : gameState.selectedMode === 'scenario' ? v99RestartScenario(findActiveScenario(gameSettings.selectedScenarioId, gameState.customScenarioBuilder?.savedScenarios)) : startRematch()),
     results: () => setAtlasEndView({ round: v95MatchEpochRef.current, map: false }),
+    mornings: () => mornings.days(),
+    playOn: day => {
+      const epoch = v95MatchEpochRef.current;
+      void mornings.text(day).then(text => { if (epoch === v95MatchEpochRef.current && (text === null || !v99mr.playOn(day, text))) addNotification(`The morning of day ${day} could not be opened.`, 'error', true, 'system'); });
+    },
     leave: leaveForMenu,
     learn: keepLessons,
     find: v110Find.on ? v110Find.open : null,

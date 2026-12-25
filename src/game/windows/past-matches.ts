@@ -71,7 +71,7 @@ export function pageOfPastMatches(scene: PastMatchesScene, who: string, all: boo
     const date = pastDate(matchJournalEntryDateLabel(e, null), today), kept = matchJournalReplayStart(e);
     return {
       key: String(e.id), label: `${matchJournalOutcomeLabel(e.outcome)}, ${pastScore(e)}`,
-      text: [`${pastSetup(e)}.`, e.scenarioId ? '' : `${atlasMany(e.daysPlayed, 'day')}.`, (e.endCause && PAST_ENDS[e.endCause]) ?? '', date === '' ? '' : `${pastBig(date)}.`, e.seed === null ? '' : `Match number ${e.seed}.`].filter(part => part !== '').join(' '),
+      text: [`${pastSetup(e)}.`, e.scenarioId ? '' : `${atlasMany(e.daysPlayed, 'day')}.`, e.playedOn === undefined ? '' : `Played on from day ${e.playedOn}, so it counts in no record.`, (e.endCause && PAST_ENDS[e.endCause]) ?? '', date === '' ? '' : `${pastBig(date)}.`, e.seed === null ? '' : `Match number ${e.seed}.`].filter(part => part !== '').join(' '),
       ...(kept ? { move: { key: `again:${e.id}`, title: 'Play again', spoken: `Play match number ${e.seed} again` } } : {})
     };
   });

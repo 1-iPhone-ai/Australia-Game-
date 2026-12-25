@@ -34,7 +34,7 @@ function atlasShaky(s: KernelState): number {
 /** What the morning card points out by itself, or null. Only what everybody can see on the map goes into it. */
 export function atlasHint(s: KernelState, rival: string): AtlasHint | null {
   if (s.over || rival === '' || !s.rules.contest) return null;
-  const fading = atlasFading(s).sort((a, b) => kernelIncome(s, b) - kernelIncome(s, a) || a - b), names = fading.map(r => atlasRegionName(s, r)), show = (r: number): AtlasMove => ({ key: `go:${atlasRegionId(s, r)}`, title: `Show ${atlasRegionName(s, r)}` });
+  const fading = atlasFading(s).sort((a, b) => kernelIncome(s, b) - kernelIncome(s, a) || a - b), names = fading.map(r => atlasRegionName(s, r)), show = (r: number): AtlasMove => ({ key: `go:${atlasRegionId(s, r)}`, title: `Show ${atlasRegionId(s, r)}`, spoken: `Show ${atlasRegionId(s, r)}: ${atlasRegionName(s, r)}` });
   if (fading.length > 0) return { key: `fading ${s.day}`, text: `Tonight ${kernelFadingShare(s.rules.contest.keep)} of all influence is gone. Unless you strengthen ${fading.length === 1 ? 'it' : 'them'} today, you lose ${atlasList(names.length > 3 ? [...names.slice(0, 2), `${names.length - 2} more`] : names)}`, move: show(fading[0]), regions: fading };
   const shaky = atlasShaky(s);
   return shaky < 0 ? null : { key: `shaky ${shaky}`, text: `${rival} stands in ${atlasRegionName(s, shaky)}: one backing today, and you no longer hold it`, move: show(shaky), regions: [shaky] };

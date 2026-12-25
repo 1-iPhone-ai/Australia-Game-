@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { game } from '../../tools/lab/game.mjs';
 import { asked, build, frame, own, topics, writers } from '../../tools/ask/build.mjs';
+import { sealed, written } from '../../tools/ask/learn.mjs';
 import { CHARACTERS } from './sides.mjs';
 import { position } from './scenes.mjs';
 
@@ -18,6 +19,23 @@ test('the examples in the game are the ones their sources give', () => {
   const body = text => text.slice(text.indexOf('// </imports>'));
   assert.ok(body(readFileSync(new URL('../../src/game/ask/ask-cards.ts', import.meta.url), 'utf8')) === body(build(g)), 'out of date: run node tools/ask/build.mjs, then npm run imports');
   assert.equal(topics.length, 223); assert.equal(new Set(topics.map(([topic]) => topic)).size, 223);
+});
+
+test('the corrections were learned from exactly these examples, and are in use', () => {
+  const { marks, seal, likes } = g.ASK_CORRECTIONS, known = g.askKnown();
+  assert.equal(seal, sealed(g), 'out of date: run node tools/ask/learn.mjs, then npm run imports'); assert.equal(marks, known.keys.length); assert.equal(likes.length, topics.length);
+  assert.ok(known.more.much.length > 20000, `${known.more.much.length} corrections`); assert.equal(known.more.from[marks], known.more.much.length);
+  // With other examples the counting stays as it is.
+  const other = g.askLearn([[0, 'what now'], [1, 'how much']], topics.length); assert.equal(g.askCorrected(other, g.ASK_CORRECTIONS), other);
+});
+
+test('corrections come out of their text as they went in, however far apart and however many', () => {
+  const known = g.askKnown(), keys = known.keys, plain = { ...known, more: undefined }, many = Array.from({ length: 140 }, (_, t) => [t, t % 9 + 1]), wanted = new Map([[keys[0], [[3, -9], [222, 9]]], [keys[63], [[0, 1]]], [keys[64], many], [keys[65], many.slice(0, 63)], [keys[1000], [[7, -1]]]]);
+  const { more } = g.askCorrected(plain, written(g, plain, { corrections: wanted, step: 0.5, likes: topics.map((_, i) => i / 100) }));
+  for (const [at, list] of [[0, wanted.get(keys[0])], [1, []], [63, wanted.get(keys[63])], [64, many], [65, many.slice(0, 63)], [66, []], [1000, [[7, -1]]], [keys.length - 1, []]]) {
+    const got = []; for (let i = more.from[at]; i < more.from[at + 1]; i++) got.push([more.topic[i], Math.round(more.much[i] * g.ASK_SHARP / 0.5)]); assert.deepEqual(got, list, `mark ${at}`);
+  }
+  assert.ok(Math.abs(more.likes[50] - 0.5 / g.ASK_SHARP) < 1e-6);
 });
 
 test('every standing question is read as its own topic, whoever the rival is', () => {
@@ -50,7 +68,7 @@ test('a question about anything else gets no invented answer, and three question
 
 test('a question that can mean two things gets an answer for the other one, too, and offers it', () => {
   const scene = position(g, { day: 9, who: 0, foe: 3, n: 21 }), names = g.askNamesIn(scene.s, scene.rival), best = g.atlasBest(scene.s, g.atlasStakes(scene.s, null).bet), standing = new Map(topics); let unsure = 0, guesses = 0, close = 0;
-  for (const text of ['how does the percent money work', 'how much is this one', 'can i win more money with regions or loan', 'price of a trip or a loan', 'money going up how', 'what about the regions number', 'bad day what now', 'price of the region or loan', 'is the plan good or risky', 'the rival and my money']) {
+  for (const text of ['how does the percent money work', 'how much is this one', 'can i win more money with regions or loan', 'price of a trip or a loan', 'money going up how', 'what about the regions number', 'bad day what now', 'price of the region or loan', 'is the plan good or risky', 'the rival and my money', 'region percent action', 'how many is too many', 'is there more of it', 'is it the same as before']) {
     const r = g.askUnderstand(text, names, null), said = g.askAnswer(scene, r, best), notes = said.blocks.filter(b => /^If you meant “.+”/.test(b.text ?? '')), heads = said.blocks.flatMap((b, i) => (b.kind === 'title' ? [i] : []));
     assert.ok((r.maybe ?? []).length > 0, `"${text}" -> ${topicOf(r)} without a doubt`); assert.ok(notes.length > 0 || r.kind === 'unknown' && r.maybe.length < 2, `"${text}": ${said.title}`); assert.ok(notes.length <= 2, text); if (r.kind !== 'unknown') unsure++; else guesses++;
     // At least a fifth as likely: a heading, the sentence and the facts. Not understood: the best guess whole, the others in one line each. Otherwise one line.

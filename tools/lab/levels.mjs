@@ -2,7 +2,7 @@
 //   node tools/lab/levels.mjs [--set australia] [--goal money] [--matches 10 per pair of characters] [--from 0] [--players adviser,mostly,half,step,beginner,novice] [--rivals easy,medium,hard,expert]
 //        [--minds '{"medium":{"holds":4,"style":{"nerve":0.7},"sight":{"sure":0.5}}}' tries other numbers for a level]
 //        [--bend '{"inside":1.6}' how strongly campaigns bend] [--liking 1 (factor on what the characters like)] [--jobs 3]
-// adviser = plays what the adviser says; mostly = four times in five, half = every other time, and one step ahead otherwise; step = one step ahead;
+// adviser = plays as the adviser plans (some evenings ahead where the sides meet, a tour where they do not); mostly = four times in five, half = every other time, and one step ahead otherwise; step = one step ahead;
 // beginner, novice = one step ahead every other time, one time in four, and any sensible move otherwise; casual = any sensible move.
 // A rival can also be any other name of tools/lab/match.mjs, such as old:expert.
 import { generator, inParts, lab, mean, option, PEOPLE } from './match.mjs';
@@ -16,7 +16,7 @@ await inParts(import.meta.url, Number(option('jobs', '3')), async (part, parts) 
   for (const [level, { style, sight, ...rest }] of Object.entries(minds)) { table[level] = { ...table[level], ...rest, style: { ...table[level].style, ...style }, sight: { ...table[level].sight, ...sight } }; }
   Object.assign(g.MIND_BEND, JSON.parse(option('bend', '{}')));
   const liking = Number(option('liking', '1')); if (liking !== 1) for (const { likes } of Object.values(g.MIND_MANNERS)) for (const aim of Object.keys(likes)) likes[aim] *= liking;
-  const best = () => player(rule.contest ? 'look' : 'tour'), step = () => player('step'), any = seed => player('casual', { seed: seed + 1 });
+  const best = () => { const look = player('look'), tour = player('tour'); return (s, x) => (g.mindLooksAhead(s) ? look : tour)(s, x); }, step = () => player('step'), any = seed => player('casual', { seed: seed + 1 });
   const people = { adviser: best, mostly: seed => mixed(0.8, best(), step(), seed + 2), half: seed => mixed(0.5, best(), step(), seed + 2), step, beginner: seed => mixed(0.5, step(), any(seed), seed + 2), novice: seed => mixed(0.25, step(), any(seed), seed + 2), casual: any };
   for (let k = part; k < matches * 12; k += parts) {
     const a = Math.floor(k % 12 / 3), b = [0, 1, 2, 3].filter(x => x !== a)[k % 3], seed = 460000 + from + k;
@@ -33,8 +33,8 @@ await inParts(import.meta.url, Number(option('jobs', '3')), async (part, parts) 
   console.log(`${set}, ${goal}, ${matches * 12} matches a cell from ${from}: how often the player wins (±${(50 / Math.sqrt(matches * 12)).toFixed(1)} at 50%)`);
   console.log(''.padEnd(12), rivals.map(r => r.padStart(10)).join(''), '   steps between the levels', rivals.length === 4 ? '      second to fourth' : '');
   for (const p of players) {
-    const m = rivals.map(r => mean(won(p, r))), steps = m.slice(1).map((x, i) => { const was = won(p, rivals[i]), is = won(p, rivals[i + 1]), d = was.map((y, j) => y - is[j]), mid = mean(d); return `${(100 * mid).toFixed(0)} ±${(100 * Math.sqrt(mean(d.map(z => (z - mid) ** 2)) / d.length)).toFixed(0)}`; });
-    console.log(p.padEnd(12), m.map(x => pct(x).padStart(10)).join(''), '  ', steps.map(x => x.padStart(8)).join(''), rivals.length === 4 ? `${(100 * (m[1] - m[3])).toFixed(0)}`.padStart(16) : '');
+    const m = rivals.map(r => mean(won(p, r))), steps = m.slice(1).map((x, i) => { const was = won(p, rivals[i]), is = won(p, rivals[i + 1]), d = was.map((y, j) => y - is[j]), mid = mean(d); return `${(100 * mid).toFixed(1)} ±${(100 * Math.sqrt(mean(d.map(z => (z - mid) ** 2)) / d.length)).toFixed(1)}`; }), exact = x => `${(100 * x).toFixed(1)}%`;
+    console.log(p.padEnd(12), m.map(x => exact(x).padStart(10)).join(''), '  ', steps.map(x => x.padStart(12)).join(''), rivals.length === 4 ? `${(100 * (m[1] - m[3])).toFixed(1)}`.padStart(16) : '');
   }
   for (const [i, what] of [[2, 'the player is'], [4, 'the rival is']]) console.log(`${players[0]}, ${what}`, PEOPLE.map((name, w) => `${name} ${rivals.map(r => pct(mean(rows.filter(x => x[0] === players[0] && x[1] === r && x[i] === w).map(x => x[3])))).join('/')}`).join('   '));
   const t = all.map(x => x.time), sum = f => t.reduce((n, x) => n + f(x), 0);
