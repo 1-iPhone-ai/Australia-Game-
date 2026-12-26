@@ -189,7 +189,7 @@ export function mindAbilityWorth(s: KernelState, seat: KernelSeat, style: MindSt
 /** The actions still to come, each counted as many times as the stakes will have grown by then. Points do not grow with the stakes. */
 export function mindTriesLeft(s: KernelState, seat: KernelSeat): number {
   const cap = s.rules.goal === 'challenges' ? [1] : s.rules.contest!.cap, now = kernelRise(s.rules, cap, s.chapter);
-  let left = kernelActionsLeft(s, seat);
+  let left = s.rules.limited ? kernelActionsLeft(s, seat) : s.rules.actions[seat]; // without a limit today counts like every other day
   for (let day = s.day + 1; day < s.rules.totalDays; day++) left += s.rules.actions[seat] * kernelRise(s.rules, cap, kernelChapterOn(s.rules, day)) / now;
   return left;
 }

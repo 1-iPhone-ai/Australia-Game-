@@ -93,28 +93,66 @@ test('screens of whole matches: nothing changes, keys are moves, prices hold, re
 });
 
 test('a day in lines: tries that failed at one site are one line, and so are the sales', () => {
-  const { s } = position(g, { day: 9, n: 77, kind: 'contested' }), site = 6, name = s.rules.tables.sites[site].name, at = (move, cash, more = {}) => ({ after: s, out: { ok: true, seat: 1, move, cash, expected: 0, actions: 1, ...more } });
+  const { s } = position(g, { day: 9, n: 77, kind: 'contested' }), site = 6, name = g.atlasSiteAs(s.rules.tables.sites[site].name), at = (move, cash, more = {}) => ({ after: s, out: { ok: true, seat: 1, move, cash, expected: 0, actions: 1, ...more } });
   const lost = at({ t: 'challenge', site, stake: 400 }, -400, { won: false }), won = at({ t: 'challenge', site, stake: 400 }, 860, { won: true }), sale = at({ t: 'sell', good: 3, units: 1 }, 150);
   assert.deepEqual(g.atlasDayLines([lost, sale, lost], 'Explorer'), [`Explorer lost twice at ${name}: ${g.atlasPlus(-800)}`, 'Explorer sold goods for $150']);
   assert.deepEqual(g.atlasDayLines([lost, lost, lost, won, sale, sale], 'You'), [`You lost 3 times at ${name}: ${g.atlasPlus(-1200)}`, `You won ${name}: +$860`, 'You sold goods for $300']);
   assert.deepEqual(g.atlasDayLines([lost, won], 'You'), [`You lost at ${name}: ${g.atlasPlus(-400)}`, `You won ${name}: +$860`]);
 });
 
+test("the answer to a move of one's own uses the words of the map's buttons", () => {
+  const say = g.atlasOwnWords;
+  assert.equal(say('You deposited $310 in Canberra (ACT). You now control Canberra (ACT)!'), 'You staked $310 on Canberra (ACT) and hold it now.');
+  assert.equal(say('You deposited $20 in Victoria.'), 'You staked $20 on Victoria.');
+  assert.equal(say('You deposited $20 in Victoria. Level 6! Every ability +1.'), 'You staked $20 on Victoria. Level 6! Every ability +1.');
+  assert.equal(say('Traveled to Victoria for $221. Found Dairy!'), 'Travelled to Victoria for $221. Found Dairy!');
+  assert.equal(say('Bought 3x Wine for $540.'), 'Bought 3 × Wine for $540.');
+  // Every sentence the rulebook has about a stake, a trip and a purchase, for all regions.
+  for (let region = 0; region < T.regions.length; region++) for (const took of [false, true]) {
+    const name = g.kernelRegionName(T, region), told = say(`You deposited $20 in ${name}.${took ? ` You now control ${name}!` : ''}`);
+    assert.equal(told, `You staked $20 on ${name}${took ? ' and hold it now' : ''}.`); assert.ok(!/deposit|control|Traveled/.test(told), told);
+  }
+});
+
+test('inside a sentence every site has a noun, and a question with it means the same site', () => {
+  const { s } = position(g, { kind: 'meeting', goal: 'money', day: 12, n: 3 }), T = s.rules.tables, names = g.askNamesIn(s, 'Scientist'), said = T.sites.map(site => g.atlasSiteAs(site.name));
+  assert.deepEqual(Object.keys(g.ATLAS_SITE_WORDS).sort(), T.sites.map(site => site.name).sort(), 'one for each site and none too many'); assert.equal(new Set(said).size, T.sites.length, 'no two alike');
+  for (const [k, name] of said.entries()) {
+    assert.doesNotMatch(name, /^(visit|tour|explore|make|surf|swim|spot|dive|hike|feed|hot)\b/i, name);
+    for (const ask of [n => `What are my odds at ${n}?`, n => `Can Scientist take ${n} from me?`, n => `Try ${n} now`, n => `What is ${n} in real life?`, n => `Why not ${n}?`]) { const [old, now] = [T.sites[k].name, name].map(n => g.askUnderstand(ask(n), names)); assert.equal(now.site, k, ask(name)); assert.deepEqual([now.kind, now.about], [old.kind, old.about], ask(name)); }
+  }
+});
+
 test('the morning card tells the rival\'s turn in a few lines: attempts together, the way, what changed on the map', () => {
   const { s } = position(g, { day: 9, n: 77, kind: 'contested' }), at = (move, cash, more = {}) => ({ after: s, out: { ok: true, seat: 1, move, cash, expected: 0, actions: 1, ...more } }), T = s.rules.tables, region = T.sites[6].region, there = g.atlasRegionName(s, region);
   const win = (site, cash, more) => at({ t: 'challenge', site, stake: 400 }, cash, { won: true, ...more }), lost = site => at({ t: 'challenge', site, stake: 400 }, -400, { won: false }), sale = at({ t: 'sell', good: 3, units: 1 }, 150), more = at({ t: 'extra' }, -600), go = to => at({ t: 'travel', to }, -200), back = (r, holder = null) => at({ t: 'back', region: r }, -300, { holder });
   const near = T.sitesIn[region], other = T.sites.findIndex(one => one.region !== region), away = g.atlasRegionName(s, T.sites[other].region), say = moves => g.atlasTurnLines(moves, 'Explorer');
-  assert.deepEqual(say([win(near[0], 860), sale, more]), [`Explorer won ${T.sites[near[0]].name}: +$860`], 'one attempt keeps its name; sales and extra actions stay in the log');
+  assert.deepEqual(say([win(near[0], 860), sale, more]), [`Explorer won ${g.atlasSiteAs(T.sites[near[0]].name)}: +$860`], 'one attempt keeps its name; sales and extra actions stay in the log');
   assert.deepEqual(say([win(near[0], 860), win(near[1], 640)]), [`Explorer won both attempts in ${there}: +$1,500`]);
   assert.deepEqual(say([win(near[0], 860), lost(near[1]), win(near[2], 640, { took: true }), go(3)]), [`Explorer won 2 of 3 attempts in ${there}: +$1,100, and now holds ${there}`, `Explorer moved to ${g.atlasRegionName(s, 3)}`]);
   assert.deepEqual(say([lost(near[0]), lost(other), lost(near[1])]), [`Explorer lost all 3 attempts in ${there} and ${away}: ${g.atlasPlus(-1200)}`]);
-  assert.deepEqual(say([lost(near[0]), lost(near[0])]), [`Explorer lost twice at ${T.sites[near[0]].name}: ${g.atlasPlus(-800)}`]);
+  assert.deepEqual(say([lost(near[0]), lost(near[0])]), [`Explorer lost twice at ${g.atlasSiteAs(T.sites[near[0]].name)}: ${g.atlasPlus(-800)}`]);
   assert.deepEqual(say([go(region), win(near[0], 860), lost(near[1])]), [`Explorer moved to ${there}`, `Explorer won 1 of 2 attempts in ${there}: +$460`], 'in the order in which it happened');
   assert.deepEqual(say([go(3), go(4)]), [`Explorer moved to ${g.atlasRegionName(s, 3)}, then ${g.atlasRegionName(s, 4)}`]);
   assert.deepEqual(say([back(1)]), [`Explorer backed ${g.atlasRegionName(s, 1)}`]); assert.deepEqual(say([back(1, 1)]), [`Explorer backed ${g.atlasRegionName(s, 1)} and holds it`]);
   assert.deepEqual(say([back(1, 1), back(3)]), [`Explorer backed ${g.atlasRegionName(s, 1)} and ${g.atlasRegionName(s, 3)} and holds ${g.atlasRegionName(s, 1)}`]); assert.deepEqual(say([back(1, 1), back(3, 1)]), [`Explorer backed ${g.atlasRegionName(s, 1)} and ${g.atlasRegionName(s, 3)} and holds both`]);
   const put = (r, holder = null) => at({ t: 'stake', region: r, amount: 20 }, -20, { holder }); assert.deepEqual(say([put(1, 1), put(3, 1), put(4, 1)]), [`Explorer staked $60 on ${[1, 3, 4].map(r => g.atlasRegionName(s, r)).join(', ').replace(/, ([^,]*)$/, ' and $1')} and holds them all`]);
   assert.deepEqual(say([sale, sale, more]), ['Explorer paid $600 for one more action', 'Explorer sold goods for $300'], 'a day without anything else still says something'); assert.deepEqual(say([]), []);
+  // Backing or staking is told with the way.
+  const [a, b, c] = [1, 3, 4].map(r => g.atlasRegionName(s, r));
+  assert.deepEqual(say([go(1), back(1)]), [`Explorer moved to ${a} and backed it`]); assert.deepEqual(say([go(1), back(1, 1)]), [`Explorer moved to ${a}, backed it and holds it`]);
+  assert.deepEqual(say([go(1), back(1), go(3), back(3, 1)]), [`Explorer moved to ${a}, then ${b}, backed both and holds ${b}`]); assert.deepEqual(say([go(1), back(1, 1), go(3), back(3, 1)]), [`Explorer moved to ${a}, then ${b}, backed both and holds both`]);
+  assert.deepEqual(say([go(1), back(1), go(3), back(3)]), [`Explorer moved to ${a}, then ${b}, and backed both`]);
+  assert.deepEqual(say([back(1, 1), go(3), back(3)]), [`Explorer moved to ${b}, backed ${a} and ${b} and holds ${a}`]); assert.deepEqual(say([go(1), go(3), back(3)]), [`Explorer moved to ${a}, then ${b}, and backed ${b}`]);
+  assert.deepEqual(say([back(1), go(3), back(3)]), [`Explorer moved to ${b} and backed ${a} and ${b}`]); assert.deepEqual(say([put(1, 1), go(3)]), [`Explorer moved to ${b}, staked $20 on ${a} and holds it`]);
+  assert.deepEqual(say([go(1), put(1, 1), go(3), put(3), go(4), put(4, 1)]), [`Explorer moved to ${a}, then ${b}, then ${c}, staked $60 there and holds ${a} and ${c}`]);
+  assert.deepEqual(say([lost(near[0]), go(3), back(3, 1)]), [`Explorer lost at ${g.atlasSiteAs(T.sites[near[0]].name)}: ${g.atlasPlus(-400)}`, `Explorer moved to ${b}, backed it and holds it`], 'and the order stays');
+  assert.deepEqual(g.atlasTurnLines([go(1), back(1, 1)], 'You'), [`You moved to ${a}, backed it and hold it`]);
+  // A business and its next step.
+  const build = (r, step) => ({ after: { ...s, levels: s.levels.map((n, i) => (i === r ? step : n)) }, out: { ok: true, seat: 1, move: { t: 'invest', region: r }, cash: -900, expected: 0, actions: 1 } }), [x, y] = [1, 3].map(r => T.business[r].name);
+  assert.deepEqual(say([build(1, 1)]), [`Explorer bought ${x}`]); assert.deepEqual(say([build(1, 1), build(1, 2)]), [`Explorer bought ${x} and expanded it`]); assert.deepEqual(say([build(1, 2), build(1, 3), build(3, 1)]), [`Explorer expanded ${x}, expanded it and bought ${y}`]);
+  assert.deepEqual(say([build(1, 1), build(1, 2), build(1, 3)]), [`Explorer bought ${x} and expanded it twice`]);
+  assert.deepEqual(g.atlasDayLines([go(1), back(1, 1), build(1, 1), build(1, 2)], 'Explorer'), [`Explorer moved to ${a}`, `Explorer backed ${a} and holds it`, `Explorer bought ${x}`, `Explorer expanded ${x}`], 'the log keeps every step');
 });
 
 test('the last morning says what counts tonight', () => {
@@ -122,6 +160,21 @@ test('the last morning says what counts tonight', () => {
     const { s } = position(g, { day: 9, n: 77, kind: 'apart', goal }), last = g.kernelCopy(s), eve = g.kernelCopy(s); last.day = s.rules.totalDays - 1; eve.day = last.day - 1;
     assert.match(g.atlasMorningCard(eve, last, [{ text: 'Day' }], [], 'Explorer').lines[0], words); assert.ok(!g.atlasMorningCard(s, eve, [{ text: 'Day' }], [], 'Explorer').lines.some(line => /last day/.test(line)));
   }
+});
+
+test('the morning card says which regions the player lost, whatever took them', () => {
+  const { s } = position(g, { day: 9, n: 77, kind: 'meeting' }), dusk = g.kernelCopy(s), names = s.rules.tables.regions.map((_, r) => g.atlasRegionName(s, r)), lead = s.rules.contest.lead;
+  dusk.sides.forEach(side => side.influence.fill(0)); for (const r of [1, 3, 4, 6]) dusk.sides[0].influence[r] = lead;
+  const morning = (after, before = after) => g.atlasMorningCard(before, after, [{ text: 'Day' }], [], 'Explorer', undefined, [], dusk).lines, lost = after => morning(after).filter(line => line.startsWith('You no longer hold'));
+  const after = g.kernelCopy(dusk); assert.deepEqual(lost(after), [], 'nothing was lost');
+  after.sides[1].influence[3] = 1; assert.deepEqual(lost(after), [`You no longer hold ${names[3]}`], 'the rival does not hold it, but the player does not either');
+  after.sides[1].influence[1] = 2 * lead; assert.deepEqual(lost(after), [`You no longer hold ${names[1]} and ${names[3]}`]);
+  after.sides[0].influence.fill(0); assert.deepEqual(lost(after), [`You no longer hold ${names[1]}, ${names[3]} and 2 more`]); assert.equal(morning(after)[0], lost(after)[0], 'it stands first');
+  assert.deepEqual(g.atlasMorningCard(after, after, [{ text: 'Day' }], [], 'Explorer').lines.filter(line => /no longer/.test(line)), [], 'without a rival’s move the evening is the state before the night');
+  after.sides[0].influence[5] = lead; assert.ok(!lost(after)[0].includes(names[5]));
+  // Under the older rules the larger stake holds a region.
+  const old = position(g, { day: 9, n: 77, kind: 'apart', goal: 'regions' }).s, eve = g.kernelCopy(old), dawn = g.kernelCopy(old), n = old.rules.tables.regions.length; eve.stakes[2] = 400; eve.stakes[n + 2] = 0; dawn.stakes[2] = 400; dawn.stakes[n + 2] = 420;
+  assert.equal(g.kernelHolder(eve, 2), 0); assert.equal(g.kernelHolder(dawn, 2), 1); assert.equal(g.atlasMorningCard(eve, dawn, [{ text: 'Day' }], [], 'Explorer').lines[0], `You no longer hold ${names[2]}`);
 });
 
 test('a new season stands first on the morning card, before what the rival did', () => {

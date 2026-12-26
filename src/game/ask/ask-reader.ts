@@ -178,7 +178,7 @@ function askWord(word: string): AskWord {
 }
 
 /** The marks of a question, and how much each counts: a word's group, the word itself, two words side by side, two with one between them, a meaning. */
-const ASK_WEIGHTS = [1, 0.7, 0.7, 0.4, 0.6], ASK_KIND = 2 ** 32, ASK_WHOLE = 5 * ASK_KIND, ASK_EDGE = [askHash('^'), askHash('$')];
+const ASK_WEIGHTS = [1, 0.7, 0.7, 0.4, 0.6], ASK_KIND = 2 ** 32, ASK_WHOLE = 5 * ASK_KIND, ASK_DRAWERS = 32, ASK_EDGE = [askHash('^'), askHash('$')];
 /** A remark beside a question counts less than the question: "I have two opals. What now?" */
 const ASK_REMARK = 0.7;
 
@@ -212,26 +212,27 @@ export function askMarked(frame: string): Map<number, number> {
 /** What was counted: for every mark the topics it was seen in and how often. */
 export interface AskMemory { readonly topics: number; readonly keys: Float64Array; readonly from: Uint32Array; readonly topic: Uint8Array; readonly count: Float32Array; /** All marks of a topic together. */ readonly size: Float64Array; /** What is added to the counting: for every mark some topics, and how much; and for every topic how often people ask for it. */ readonly more?: { readonly from: Uint32Array; readonly topic: Uint8Array; readonly much: Float32Array; readonly likes: Float32Array } }
 
-/** Counts the examples, [topic, frame], a few hundred at a time, so that nothing on the screen has to wait for it. */
+/** Counts the examples, [topic, frame], a few at a time, so that nothing on the screen has to wait for it. */
 function* askCounting(examples: readonly (readonly [topic: number, frame: string])[], topics: number): Generator<void, AskMemory> {
-  // A mark, its topic and whether it stood in a remark, as one number: sorted, equal ones lie side by side.
-  const codes: number[] = [];
+  // A mark, its topic and whether it stood in a remark, as one number: sorted, equal ones lie side by side. Sorted drawer by drawer, the smallest numbers first: all of them at once would take a tenth of a second.
+  const drawers = Array.from({ length: 6 * ASK_DRAWERS }, (): number[] => []), put = (key: number, rest: number): void => { drawers[Math.floor(key / (ASK_KIND / ASK_DRAWERS))].push(key * 512 + rest); };
   for (let i = 0; i < examples.length; i++) {
     const [topic, frame] = examples[i];
-    askMarks(frame, (key, remark) => { codes.push((key * 256 + topic) * 2 + (remark ? 1 : 0)); });
-    codes.push((ASK_WHOLE + askHash(frame)) * 512 + topic * 2);
-    if (i % 200 === 199) yield;
+    askMarks(frame, (key, remark) => { put(key, topic * 2 + (remark ? 1 : 0)); });
+    put(ASK_WHOLE + askHash(frame), topic * 2);
+    if (i % 25 === 24) yield;
   }
-  const sorted = Float64Array.from(codes).sort(), keys: number[] = [], from: number[] = [], topic: number[] = [], count: number[] = [], size = new Float64Array(topics);
-  yield;
-  for (let i = 0; i < sorted.length; i++) {
-    const code = sorted[i], pair = Math.floor(code / 2), key = Math.floor(pair / 256), at = pair - key * 256, weight = key >= ASK_WHOLE ? 0 : ASK_WEIGHTS[Math.floor(key / ASK_KIND)] * (code % 2 === 1 ? ASK_REMARK : 1);
-    if (keys[keys.length - 1] !== key) { keys.push(key); from.push(topic.length); }
-    if (topic.length > from[from.length - 1] && topic[topic.length - 1] === at) count[count.length - 1] += weight; else { topic.push(at); count.push(weight); }
-    size[at] += weight;
-    if (i % 40000 === 39999) yield;
+  const keys: number[] = [], from: number[] = [], topic: number[] = [], count: number[] = [], size = new Float64Array(topics);
+  for (const drawer of drawers) {
+    yield;
+    for (const code of Float64Array.from(drawer).sort()) {
+      const pair = Math.floor(code / 2), key = Math.floor(pair / 256), at = pair - key * 256, weight = key >= ASK_WHOLE ? 0 : ASK_WEIGHTS[Math.floor(key / ASK_KIND)] * (code % 2 === 1 ? ASK_REMARK : 1);
+      if (keys[keys.length - 1] !== key) { keys.push(key); from.push(topic.length); }
+      if (topic.length > from[from.length - 1] && topic[topic.length - 1] === at) count[count.length - 1] += weight; else { topic.push(at); count.push(weight); }
+      size[at] += weight;
+    }
   }
-  from.push(topic.length);
+  yield; from.push(topic.length);
   return { topics, keys: Float64Array.from(keys), from: Uint32Array.from(from), topic: Uint8Array.from(topic), count: Float32Array.from(count), size };
 }
 /** The same in one go. */
@@ -292,19 +293,26 @@ export function askCorrected(memory: AskMemory, { marks, step, likes, text }: { 
 }
 
 let askMemory: AskMemory | null = null, askWork: Generator<void, AskMemory> | null = null;
+/** All of it: the examples are taken apart, counted and corrected. */
+function* askLearning(): Generator<void, AskMemory> {
+  const examples = ASK_CARDS.flatMap(([, , texts], topic) => texts.split('|').map(frame => [topic, frame] as const)); yield;
+  const counted = yield* askCounting(examples, ASK_CARDS.length); yield;
+  return askCorrected(counted, ASK_CORRECTIONS);
+}
 function askCountOn(): boolean {
   if (askMemory) return true;
-  askWork ??= askCounting(ASK_CARDS.flatMap(([, , examples], topic) => examples.split('|').map(frame => [topic, frame] as const)), ASK_CARDS.length);
-  const step = askWork.next(); if (step.done) { askMemory = askCorrected(step.value, ASK_CORRECTIONS); askWork = null; }
+  askWork ??= askLearning(); const step = askWork.next(); if (step.done) { askMemory = step.value; askWork = null; }
   return askMemory !== null;
 }
-/** The examples of the game, counted: some eighty milliseconds, unless askPrepare had the time to do it before. */
+/** The examples of the game, counted: some hundred milliseconds, unless it was done before in small steps, as soon as a match is on the screen. */
 export function askKnown(): AskMemory { while (!askCountOn()); return askMemory!; }
+/** The same counting as steps for an idle browser (warm-up.ts). */
+export function* askCounted(): Generator<void, void, void> { while (!askCountOn()) yield; }
 let askPreparing = false;
 /** Counts in small steps between other work. Called when somebody is about to type a question. */
 export function askPrepare(): void {
   if (askPreparing || askMemory) return;
-  askPreparing = true; const go = (): void => { if (!askCountOn()) setTimeout(go, 0); else askPreparing = false; }; setTimeout(go, 0);
+  askPreparing = true; const go = (): void => { const until = performance.now() + 12; while (!askCountOn()) if (performance.now() > until) { setTimeout(go, 0); return; } askPreparing = false; }; setTimeout(go, 0);
 }
 
 /** The rival's name can mean the rival or the character: both readings count, each as much as it is sure, and the rival a little more. */

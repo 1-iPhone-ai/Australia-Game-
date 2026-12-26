@@ -8,7 +8,7 @@ import {
   type AtlasMove, type AtlasPlan, type AtlasRegionId, type AtlasRegionPanel, type AtlasReveal, type AtlasRow, type AtlasScore, type AtlasSite,
   type AtlasStep, type AtlasSummary, type AtlasUi,
 } from '../../atlas/types';
-import { ATLAS_PLACES, ATLAS_REGION_NAMES } from '../../atlas/geo';
+import { ATLAS_PLACES, ATLAS_REGION_NAMES, atlasSiteAs } from '../../atlas/geo';
 import { atlasPercent } from '../../atlas/layout';
 import { atlasRegionKnown } from '../../atlas/panels';
 import { kernelSeasonOn } from '../../kernel/tables';
@@ -19,24 +19,28 @@ import {
   kernelRegionName, kernelSale, kernelStakeToTake, kernelUnitSale,
 } from '../../kernel/play';
 import { kernelCount, type KernelNight } from '../../kernel/night';
-import { type KernelJournal, KernelReplayer } from '../../kernel/journal';
+import { type KernelJournal, kernelPrint, KernelReplayer } from '../../kernel/journal';
 import { type KernelNote } from '../../kernel/story';
-import { KernelChronicle, kernelCounted, kernelReasons } from '../../kernel/chronicle';
+import { KernelChronicle, kernelCounted, type KernelPast, kernelReasons } from '../../kernel/chronicle';
 import { kernelExpect, kernelExpectNight, kernelMeanFind, type KernelSpread } from '../../kernel/expect';
 import { mindPointWorth } from '../../mind/goal';
-import { mindFights, mindLooksAhead } from '../../mind/ground';
+import { mindLooksAhead } from '../../mind/ground';
 import { MIND_STEADY, mindForage, mindOffer, mindOfferMove, mindStake, type MindStyle, mindSurvey, mindTrip, mindWorth } from '../../mind/forage';
 import { MIND_ASSET } from '../../mind/assets';
 import { MIND_REACH, MIND_SOLITARY, mindSurveyMap } from '../../mind/contend';
 import { mindTour } from '../../mind/tour';
 import { MIND_FAR, mindLook, mindStaysIn } from '../../mind/plan';
-import { mindForecast, type MindForecast, MindHabits, mindIf, type MindLevel } from '../../mind/forecast';
+import { mindIf } from '../../mind/news';
+import { mindForecast, type MindForecast, MindHabits, type MindLevel } from '../../mind/forecast';
 import { mindHeading, type MindHeading } from '../../mind/heading';
 import { mindPlans } from '../../mind/rival';
 import { type Delegation, type MandateStep } from '../../mind/mandate';
 import { type GuardMore, guardVain, mindGuard } from '../../mind/guard';
 import { type KernelWords } from './kernel-play';
-import { atlasBlocked, atlasCash, atlasKey, atlasList, atlasMany, atlasOffer, type AtlasOffer, atlasPlus, atlasSales, atlasShopping, atlasStakes, atlasValue } from './atlas-quotes';
+import {
+  atlasBlocked, atlasCash, atlasKey, atlasList, atlasMany, atlasOffer, type AtlasOffer, atlasPlus, atlasSales, atlasShopping, atlasStakes, atlasSureStake,
+  atlasValue, atlasWeighs,
+} from './atlas-quotes';
 import { atlasClaimed, atlasRivalSays, atlasSaysAndDoes, atlasTelling } from './atlas-rival';
 import {
   atlasAnswers, atlasAsked, atlasBackReason, atlasBeforeAll, atlasBusinessRow, atlasByInfluence, atlasDecideReason, atlasDecision, atlasEventAhead,
@@ -89,6 +93,8 @@ export interface AtlasScene {
   /** The forecast of this position, and the same forecast for a position or a way to go on that is only imagined. */
   readonly ahead: MindForecast;
   readonly foresee: AtlasForesight;
+  /** Works out something that takes long, once for this position under this name (thoughts.ts). Without it everything is worked out whenever somebody asks. */
+  readonly long?: <T>(name: string, work: () => T) => T;
   /** What was said across the table. Null or left out: the rival of this match says nothing. */
   readonly words?: KernelWords | null;
   /** A line the rival of a Classic match said on that morning. */
@@ -132,18 +138,26 @@ export const atlasRegionId = (s: KernelState, region: number): AtlasRegionId => 
 export const atlasGoods = (s: KernelState, goods: readonly (readonly [number, number])[]): string => atlasList(goods.map(([good, n]) => (n > 1 ? `${n} × ${s.rules.tables.goods[good]}` : s.rules.tables.goods[good])));
 export const atlasSum = (list: readonly number[]): number => list.reduce((sum, n) => sum + n, 0);
 export const atlasLead = (s: KernelState, rival: string): number => kernelGoalValue(s, 0, s.rules.goal) - (rival === '' ? 0 : kernelGoalValue(s, 1, s.rules.goal));
-/** Level in what counts, with something else that would decide it: who has more of that, in words. '' otherwise. */
-export function atlasTied(s: KernelState, rival: string): string {
-  const { winner, decidedBy } = kernelCount(s), more = { money: 'more money', netWorth: 'the higher net worth', regions: 'more regions', challenges: 'more points' }[decidedBy];
-  return rival === '' || decidedBy === s.rules.goal || Math.round(atlasLead(s, rival)) !== 0 ? '' : `${winner === 0 ? 'you have' : `${rival} has`} ${more}, which would decide it`;
+/** Level in what counts, with something else that decides it: who has more of that, in words. '' otherwise. `was` = on a day gone by, or at the end of a finished match. */
+export function atlasTied(s: KernelState, rival: string, was: boolean = s.over !== null): string {
+  const { winner, decidedBy } = s.over ?? kernelCount(s);
+  if (rival === '' || decidedBy === null || decidedBy === s.rules.goal || Math.round(atlasLead(s, rival)) !== 0) return '';
+  const more = { money: 'more money', netWorth: 'the higher net worth', regions: 'more regions', challenges: 'more points' }[decidedBy];
+  return `${winner === 0 ? 'you' : rival} ${was ? 'had' : winner === 0 ? 'have' : 'has'} ${more}, which ${s.over ? 'settled' : was ? 'would have decided' : 'would decide'} it`;
 }
 /** Who would win as it stands: a level match goes to the side with more of the next thing that counts. */
-export const atlasLeads = (s: KernelState, rival: string): boolean => (atlasTied(s, rival) === '' ? atlasLead(s, rival) >= 0 : kernelCount(s).winner === 0);
+export const atlasLeads = (s: KernelState, rival: string): boolean => (atlasTied(s, rival) === '' ? atlasLead(s, rival) >= 0 : (s.over ?? kernelCount(s)).winner === 0);
 /** What selling everything in the bag brings here. */
 export const atlasBagWorth = (s: KernelState): number => atlasSum(s.sides[0].goods.map((units, good) => (units >= 1 ? atlasSum(kernelSale(s, 0, good, Math.floor(units))) : 0)));
 
 /** Where the rival is likely to go next, given what it says it is after. It is the same answer all day unless the rival itself moves: the caller keeps it. */
-export const atlasHeading = (s: KernelState, level: MindLevel = 'medium', words: KernelWords | null = null): readonly MindHeading[] => mindHeading(s, 1, level, words?.claim?.aim ?? null);
+export function atlasHeading(s: KernelState, level: MindLevel = 'medium', words: KernelWords | null = null): readonly MindHeading[] {
+  const claim = words?.claim?.aim ?? null, name = `${kernelPrint(s)} ${level} ${JSON.stringify(claim)}`, known = ATLAS_HEADINGS.get(name); if (known) return known;
+  const list = mindHeading(s, 1, level, claim); if (ATLAS_HEADINGS.size >= 8) ATLAS_HEADINGS.clear();
+  ATLAS_HEADINGS.set(name, list); return list;
+}
+/** The last few positions it was worked out for: the map and the reading of a question ask for the same one. */
+const ATLAS_HEADINGS = new Map<string, readonly MindHeading[]>();
 /** What that answer depends on, in one line. */
 export const atlasHeadingKey = (s: KernelState): string => `${s.day} ${s.turn} ${s.sides[1].region} ${Math.round(s.sides[1].cash)} ${s.sides[1].used} ${s.sides[1].closed.join('')}${s.rules.contest ? ` ${s.sides[0].influence.join('')} ${s.sides[1].influence.join('')} ${s.owners.join('')}` : s.rules.goal === 'regions' ? ` ${s.stakes.join(' ')}` : ''}`;
 
@@ -202,7 +216,7 @@ export function atlasBest(s: KernelState, bet: number, extra = MIND_STEADY.extra
   const side = s.sides[0], again = side.retry && side.abilityLeft >= 1 && side.retry.site >= 0 ? atlasOffer(s, side.retry.site, bet) : null, stamp = again !== null && aim?.tour ? (atlasMissing(aim.tour) >> s.rules.tables.sites[again.site].region) & 1 : 0;
   if (again?.move.retry && (again.worth > 0 || stamp) && kernelRefusal(s, 0, again.move) === null) return again.move;
   // Where the adviser weighs the amount itself (atlasStakes), half of today's cash limits today and not the evenings it looks ahead: the planner never stakes more than half of the cash of the moment.
-  const how: MindStyle = { ...style, cap: mindFights(s) && bet >= atlasStakes(s, null).bet ? Math.max(bet, style.cap) : bet, extra };
+  const how: MindStyle = { ...style, cap: atlasWeighs(s) && bet >= atlasStakes(s, null).bet ? Math.max(bet, style.cap) : bet, sure: atlasSureStake(s, bet), extra };
   if (aim) { const next = atlasAimMove(s, aim, how); return next && next !== 'final' && kernelRefusal(s, 0, next) === null ? next : null; }
   const far = style === MIND_STEADY && mindLooksAhead(s);
   // What the safety check would have to ask about is not recommended while there is something else to do.
@@ -281,7 +295,7 @@ function atlasPlainReason(scene: AtlasGrounds, move: KernelMove | null): string 
     case 'extra': return s.rules.goal === 'challenges' ? `This match counts points: ${atlasCash(kernelExtraPrice(s, 0))} buys one more attempt today.` : `Another ${s.rules.goal === 'regions' ? 'move' : 'attempt'} here brings more on average than the ${atlasCash(kernelExtraPrice(s, 0))} it costs to go on today.`;
     case 'stake': {
       const holder = kernelHolder(s, move.region), name = atlasRegionName(s, move.region), need = atlasTake(s, move.region), counts = s.rules.goal === 'regions' ? 'This match counts regions. ' : '';
-      const more = move.amount >= need + 10 ? ` The other ${atlasCash(move.amount - need)} make it harder to take back.` : '';
+      const more = move.amount >= need + 10 ? ` You stake ${atlasCash(move.amount)}: the other ${atlasCash(move.amount - need)} make it harder to take back.` : '';
       return holder === 1 ? `${counts}${rival || 'The rival'} holds ${name}: ${atlasCash(need)} takes it over, one more for you and one less for ${rival || 'the rival'}.${more}` : `${counts}Nobody holds ${name} yet: ${atlasCash(need)} takes it.${more}`;
     }
     case 'back': return atlasBackReason(s, rival, move.region);
@@ -340,7 +354,7 @@ function atlasSites(scene: AtlasMapScene): readonly AtlasSite[] {
     const offer = atlasOffer(s, k, bet), theirs = rival !== '' && s.sides[1].closed[k] ? past.winner(k, 1) : null, blocked = atlasBlocked(s, [offer.move], wait);
     const warning = scene.guard && site.region === here && blocked === undefined ? guardNote(s, mindGuard(s, [offer.move], scene.guard)) : '', note = [offer.note, theirs ? `${rival} won it on day ${theirs.day}.` : '', warning].filter(x => x !== '').join(' ');
     out.push({
-      ...base, state: 'open', chance: offer.chance, win: `${atlasCash(offer.prize)}${atlasPoints(s, k) > 0 ? ` and ${atlasMany(atlasPoints(s, k), 'point')}` : ''}`, lose: atlasCash(offer.move.stake), ...(note === '' ? {} : { note }),
+      ...base, state: 'open', chance: offer.chance, win: `${atlasCash(offer.prize)}${atlasPoints(s, k) > 0 ? ` and ${atlasMany(atlasPoints(s, k), 'point')}` : ''}`, ...(offer.chance >= 1 ? {} : { lose: atlasCash(offer.move.stake) }), ...(note === '' ? {} : { note }),
       ...(site.region === here && !atlasStill(scene) ? { move: { key: atlasKey(offer.move), title: offer.move.retry ? 'Try again' : 'Try it', spoken: `${offer.move.retry ? 'Try again' : 'Try'}: ${site.name}, ${atlasPercent(offer.chance)} to win ${atlasCash(offer.prize)}`, ...(blocked === undefined ? {} : { blocked }) } } : {})
     });
   });
@@ -400,6 +414,10 @@ export function atlasMoveRow(s: KernelState, wait: string, key: string, label: s
 }
 export const atlasActions = (s: KernelState, move: KernelMove): string => { const n = kernelMoveActions(s, 0, move); return n > 0 ? atlasMany(n, 'action') : 'no action'; };
 
+/** Those the workshop shows at once: what pays better for each action than the day's wages, or can be made now. */
+const atlasPaying = <T extends { readonly ready: boolean; readonly rate: number },>(recipes: readonly T[]): readonly T[] => recipes.filter(r => r.ready || r.rate > V101_WORK_WAGE).slice(0, 4);
+/** The goods that stand on that short list now. */
+export const atlasWorkshopShows = (s: KernelState): number[] => atlasPaying(atlasRecipes(s, '')).map(({ row }) => s.rules.tables.recipes[Number(row.key.split(':')[1])].output);
 /** Every recipe with what it brings here on average, those that can be made at once first: its price times its chance, less the shopping, less what the ingredients in the bag would sell for. Shopping takes actions too, one for every good; `rate` counts them. */
 export function atlasRecipes(s: KernelState, wait: string): readonly { readonly row: AtlasRow; readonly ready: boolean; readonly rate: number; readonly takes: number }[] {
   const t = s.rules.tables, side = s.sides[0];
@@ -436,7 +454,7 @@ function atlasMore(scene: AtlasScene): readonly AtlasGroup[] {
 
   const recipes = atlasRecipes(s, wait);
   if (recipes.length > 0) {
-    const paying = recipes.filter(r => r.ready || r.rate > V101_WORK_WAGE).slice(0, 4), rest = recipes.filter(r => !paying.includes(r)); // below the day's wages it is not worth an action
+    const paying = atlasPaying(recipes), rest = recipes.filter(r => !paying.includes(r));
     out.push({ key: 'workshop', title: 'Workshop', ...(paying.length > 0 ? {} : { note: 'No recipe pays better here today than plain work.' }), rows: paying.map(r => r.row), ...(rest.length > 0 ? { rest: { title: paying.length > 0 ? atlasMany(rest.length, 'more recipe') : atlasMany(rest.length, 'recipe'), rows: rest.map(r => r.row) } } : {}) });
   }
 
@@ -478,15 +496,16 @@ export function atlasRegionView(scene: AtlasScene, sites: readonly AtlasSite[] =
 
 // ---- The adviser -----------------------------------------------------------------------------------------------------
 
-/** Why the player leads or trails. The three rows are rounded so that they still add up to the lead that is shown. */
+/** Why the player leads or trails. The rows are rounded so that they still add up to the lead that is shown. */
 export function atlasWhy(scene: AtlasScene): AtlasAnswer {
   const { s, past, rival, that, ahead } = scene, over = s.over !== null, all = kernelReasons(past, s), gone = over || that !== null, story = over ? endingBlocks(scene) : [];
   const close = ahead.chance !== null && ahead.chance >= 0.45 && ahead.chance <= 0.55 ? ' It is too close to call.' : '';
   const likely: AtlasBlock[] = gone ? [] : [{ kind: 'text', text: s.rules.goal === 'regions' ? `Forecast: at the end you are likely to hold ${atlasAbout(s, ahead.end[0])} and ${rival} ${atlasAbout(s, ahead.end[1])}.${close}`
     : `Forecast: from here on you are likely to add about ${atlasAbout(s, Math.max(0, ahead.end[0] - ahead.now[0]))}, and ${rival} about ${atlasAbout(s, Math.max(0, ahead.end[1] - ahead.now[1]))}.${close}` }];
   if (s.rules.goal === 'regions') {
-    const held = atlasMany(kernelGoalValue(s, 0, 'regions'), 'region'), theirs = atlasMany(kernelGoalValue(s, 1, 'regions'), 'region');
-    return { title: `You ${gone ? 'held' : 'hold'} ${held}, ${rival} ${gone ? 'held' : 'holds'} ${theirs}.`, blocks: [{ kind: 'text', text: `${atlasByInfluence(s) ? `A lead of ${s.rules.contest!.lead} influence` : 'The larger stake'} holds a region. This match counts the regions, not the money.${!over && atlasTied(s, rival) !== '' ? ` You are level, and ${atlasTied(s, rival)}.` : ''}` }, ...likely, ...story] };
+    const held = atlasMany(kernelGoalValue(s, 0, 'regions'), 'region'), theirs = atlasMany(kernelGoalValue(s, 1, 'regions'), 'region'), tied = atlasTied(s, rival, gone);
+    const counts = tied === '' ? 'This match counts the regions, not the money.' : over ? 'Something else counts only when the regions are level.' : `You ${gone ? 'were' : 'are'} level, and ${tied}.`; // the finished match says what settled it right under its headline
+    return { title: `You ${gone ? 'held' : 'hold'} ${held}, ${rival} ${gone ? 'held' : 'holds'} ${theirs}.`, blocks: [{ kind: 'text', text: `${atlasByInfluence(s) ? `A lead of ${s.rules.contest!.lead} influence` : 'The larger stake'} holds a region. ${counts}` }, ...likely, ...story] };
   }
   if (past.moves.length === 0) { // nobody has moved yet: only the cash both sides begin with can differ
     const begin = Math.round(all.lead);
@@ -495,9 +514,11 @@ export function atlasWhy(scene: AtlasScene): AtlasAnswer {
   }
   const begun = s.rules.goal === 'money' || s.rules.goal === 'netWorth' ? Math.round(past.cash[0] - past.cash[1]) : 0;
   const points = s.rules.goal === 'challenges', map = s.rules.contest !== null && !points, shops = !map && !points && (all.land !== 0 || s.sides.some(side => side.assets)); // a contested map has a row of its own, and so have businesses under the older rule
-  const lead = Math.round(all.lead), luck = Math.round(all.luck), tried = Math.round(all.tried), land = Math.round(all.land), rest = lead - luck - tried - land, leads = lead >= 0;
+  // Extra actions are often the dearest thing in a match, so they never hide among fares and wages.
+  const paid = ([0, 1] as const).map(seat => (points ? 0 : -Math.round(atlasSum(past.moves.filter(({ out }) => out.seat === seat && out.move.t === 'extra').map(({ out }) => out.cash))))), extra = paid[1] - paid[0], decided = map && past.moves.some(({ out }) => out.move.t === 'decide' && Math.round(out.cash) !== 0);
+  const lead = Math.round(all.lead), luck = Math.round(all.luck), tried = Math.round(all.tried), land = Math.round(all.land), rest = lead - luck - tried - land - extra, leads = lead >= 0;
   const rows: readonly (readonly [string, string, number])[] = [
-    ['Luck on sites', 'luck', luck], ['Sites tried', `the sites ${leads ? 'you' : rival} tried`, tried], ...(map ? [['Regions, businesses', 'regions and businesses', land] as const] : shops ? [['Businesses', 'businesses', land] as const] : []),
+    ['Luck on sites', 'luck', luck], ['Sites tried', `the sites ${leads ? 'you' : rival} tried`, tried], ...(map ? [['Regions, businesses', 'regions and businesses', land] as const] : shops ? [['Businesses', 'businesses', land] as const] : []), ...(paid[0] + paid[1] > 0 ? [['Extra actions', `what ${leads ? rival : 'you'} paid for extra actions`, extra] as const] : []),
     points ? ['Everything else', 'something else', rest] : map ? ['Fares, goods, wages', 'fares, goods and wages', rest] : ['Regions, fares, wages', 'regions, fares and wages', rest]
   ];
   const reason = [...rows].sort((a, b) => (leads ? b[2] - a[2] : a[2] - b[2]))[0][1], gap = atlasValue(s, Math.abs(lead));
@@ -506,7 +527,7 @@ export function atlasWhy(scene: AtlasScene): AtlasAnswer {
     title,
     blocks: [
       { kind: 'bars', rows: rows.map(([label, , value]) => ({ label, value, text: atlasValue(s, value, true) })) },
-      { kind: 'text', text: `Luck is what each attempt paid compared with its odds. Sites tried is what the attempts were worth on average, yours minus ${rival}’s.${map ? ' Regions and businesses: what they paid, less what backing and buying them cost.' : shops ? ` Businesses: what they paid${s.rules.goal === 'netWorth' ? '; their price still counts as net worth' : ', less what buying them cost'}.` : ''}${begun === 0 ? '' : ` The last row includes the ${atlasCash(Math.abs(begun))} more that ${begun > 0 ? 'you' : rival} began with.`}` },
+      { kind: 'text', text: `Luck is what each attempt paid compared with its odds. Sites tried is what the attempts were worth on average, yours minus ${rival}’s.${map ? ` Regions and businesses: what they paid, less what backing and buying them cost.${decided ? ' Decisions count there, too.' : ''}` : shops ? ` Businesses: what they paid${s.rules.goal === 'netWorth' ? '; their price still counts as net worth' : ', less what buying them cost'}.` : ''}${paid[0] + paid[1] > 0 ? ` Extra actions cost you ${paid[0] > 0 ? atlasCash(paid[0]) : 'nothing'} and ${rival} ${paid[1] > 0 ? atlasCash(paid[1]) : 'nothing'}.` : ''}${begun === 0 ? '' : ` The last row includes the ${atlasCash(Math.abs(begun))} more that ${begun > 0 ? 'you' : rival} began with.`}` },
       ...likely, ...story
     ]
   };
@@ -543,7 +564,7 @@ function atlasBackingHere(scene: AtlasScene): { readonly label: string; readonly
       const bet = atlasStakes(s, scene.stake).bet, sites = atlasOpen(s, region).map(site => atlasOffer(s, site, bet)).sort((a, b) => b.worth - a.worth), top = sites[0];
       return {
         title: atlasChange(scene, ahead, atlasImagine(scene, after, true)),
-        blocks: [{ kind: 'text', text: `${atlasBackReason(s, rival, region)}${top && top.worth > 0 ? ` The same action at ${s.rules.tables.sites[top.site].name} brings ${atlasPlus(top.worth)} on average.` : ''}` }]
+        blocks: [{ kind: 'text', text: `${atlasBackReason(s, rival, region)}${top && top.worth > 0 ? ` The same action at ${atlasSiteAs(s.rules.tables.sites[top.site].name)} brings ${atlasPlus(top.worth)} on average.` : ''}` }]
       };
     }
   };
@@ -599,7 +620,7 @@ export function atlasAdviserView(scene: AtlasScene, best: KernelMove | null = at
   ];
   const asked = questions.some(q => q.key === ui.question) ? ui.question : null, answer = asked === null ? null : (aim ? atlasAimAnswer(scene, asked) : null) ?? (asked === 'why' ? atlasWhy(scene) : asked === 'lesson' ? endingLesson(scene) : asked === 'foe' ? atlasNext(scene) : asked === 'best' ? atlasCompare(scene) : inHere!.answer());
   if (over) {
-    const on = endingOn(scene), reason = [endingReason(scene) || 'Start a new match to try another line.', endingAgain(scene)].filter(line => line !== '').join(' ');
+    const on = endingOn(scene), tied = atlasTied(s, rival), reason = [tied === '' ? '' : `You finished level, and ${tied}.`, endingReason(scene) || 'Start a new match to try another line.', endingAgain(scene)].filter(line => line !== '').join(' ');
     return { title: atlasEnding(scene), reason, move: { key: 'new-match', title: 'New match' }, others: [...(on ? [on] : []), { key: 'day:1', title: 'Look back' }, { key: 'results', title: 'Full results' }], questions, answer };
   }
   if (wait !== '') return { title: `${wait}.`, reason: 'Look around while you wait. Nothing you open here changes the match.', questions, answer };
@@ -623,24 +644,25 @@ export function atlasEnding({ s, rival, aim }: AtlasScene): string {
 // ---- The plan --------------------------------------------------------------------------------------------------------
 
 /** What the planner would do now and on the next days, played on average: `days` counted from today, at most `most` steps, and what they bring by then. `answer` = the recommended option of today's decision. */
-export function atlasSteps(s: KernelState, stake: number | null, days = 3, most = 7, style: MindStyle = MIND_STEADY, answer: KernelMove | null = null, aim: AtlasAim | null = null): { readonly steps: readonly AtlasStep[]; /** The part of today, move by move, with the terms it is shown with. */ readonly today: readonly MandateStep[]; /** How tomorrow would begin. */ readonly next: AtlasHoped | null; readonly brings: number; /** What of it went into regions and businesses: that comes back later. */ readonly lasting: number; readonly until: number; /** Where its trips lead, beginning where the player stands. */ readonly way: readonly number[] } {
-  let lasting = 0, next: AtlasHoped | null = null;
+export function atlasSteps(s: KernelState, stake: number | null, days = 3, most = 7, style: MindStyle = MIND_STEADY, answer: KernelMove | null = null, aim: AtlasAim | null = null, think = (_step: number, work: () => KernelMove | null): KernelMove | null => work()): { readonly steps: readonly AtlasStep[]; /** The part of today, move by move, with the terms it is shown with. */ readonly today: readonly MandateStep[]; /** How tomorrow would begin. */ readonly next: AtlasHoped | null; readonly brings: number; /** What of it went into regions and businesses: that comes back later. */ readonly lasting: number; readonly until: number; /** Where its trips lead, beginning where the player stands. */ readonly way: readonly number[] } {
+  let lasting = 0, repeats = 0, next: AtlasHoped | null = null;
   const way = [s.sides[0].region], agreed: MandateStep[] = [];
   // On a contested map tomorrow is thought through like today: as the adviser will recommend it, when the night brings what is expected.
   const far = s.turn === 0 && s.rules.contest !== null && mindPlans(s);
   const c = kernelCopy(s), spread: KernelSpread = { v: [0, 0], strict: true }, start = kernelGoalValue(s, 0, s.rules.goal === 'netWorth' ? 'money' : s.rules.goal), last = Math.min(s.day + days - 1, s.rules.totalDays - 1), out: Array<{ key: string; when: string; title: string; detail: string }> = [];
   if (s.turn !== 0) { kernelExpectNight(c); c.turn = 0; }
-  for (let n = 0; n < 4 * most && out.length < most; n++) {
-    const today = c.day === s.day && s.turn === 0, near = today || (far && c.day === s.day + 1), usual = atlasBest(c, atlasStakes(c, stake).bet, near ? undefined : 0, style, near, aim), move = answer && atlasAsked(c) && c.day === s.day && !(usual && atlasBeforeAll.has(usual.t)) ? answer : usual;
+  for (let n = 0; n < 4 * most && out.length < most + Math.min(repeats, 3); n++) {
+    const today = c.day === s.day && s.turn === 0, near = today || (far && c.day === s.day + 1), usual = think(n, () => atlasBest(c, atlasStakes(c, stake).bet, near ? undefined : 0, style, near, aim)), move = answer && atlasAsked(c) && c.day === s.day && !(usual && atlasBeforeAll.has(usual.t)) ? answer : usual;
     if (!move) { if (c.day >= last) break; kernelExpectNight(c); continue; }
     const key = `${c.day} ${move.t === 'challenge' ? `site ${move.site}` : atlasKey(move)}`, known = out.find(step => step.key === key);
     if (today && move.t === 'sell') agreed.push({ move, title: 'Sell everything', chance: 1, cost: 0, all: true });
     if (move.t === 'sell') { for (const sale of atlasSales(c)) kernelExpect(c, 0, sale, spread); if (c.day === s.day) out.push({ key, when: `Day ${c.day}`, title: 'Sell everything', detail: atlasCash(atlasBagWorth(s)) }); continue; }
-    if (known) { if (move.t === 'challenge' && !known.detail.includes('retry')) known.detail += ', retry if it fails'; }
+    if (known && move.t === 'challenge') { if (!known.detail.includes('retry')) known.detail += ', retry if it fails'; }
     else {
+      if (known) repeats++; // the same move a second time that day has a row and a price of its own: a second extra action is dearer than the first
       const button = atlasMoveOf(c, move, ''), later = move.t === 'travel' && c.day !== s.day ? kernelFare(c, 0, move.to) : 0; // nobody knows that day's weather: the fare is an average
       const again = move.t === 'challenge' && out.some(step => step.key.endsWith(` site ${move.site}`)); // tried on an earlier day of this plan
-      out.push({ key, when: `Day ${c.day}`, title: button.title, detail: move.t === 'challenge' ? `${atlasPercent(atlasOdds(c, move)[0])}${again ? ', if it failed before' : ''}` : later > 0 ? `about ${atlasCash(Math.round(later / 10) * 10)}` : button.detail ?? '' });
+      out.push({ key: known ? `${key} again ${repeats}` : key, when: `Day ${c.day}`, title: button.title, detail: move.t === 'challenge' ? `${atlasPercent(atlasOdds(c, move)[0])}${again ? ', if it failed before' : ''}` : later > 0 ? `about ${atlasCash(Math.round(later / 10) * 10)}` : button.detail ?? '' });
     }
     if (!next && s.turn === 0 && c.day === s.day + 1) next = { day: c.day, move, title: atlasMoveOf(c, move, '').title, chance: move.t === 'challenge' ? atlasOdds(c, move)[0] : 1, cost: Math.round(kernelMoveCost(c, 0, move)), after: agreed.map(step => step.move), state: kernelCopy(c) };
     if (today) agreed.push({ move, title: atlasMoveOf(c, move, '').title, chance: move.t === 'challenge' ? atlasOdds(c, move)[0] : 1, cost: Math.ceil(kernelMoveCost(c, 0, move)) });
@@ -651,22 +673,28 @@ export function atlasSteps(s: KernelState, stake: number | null, days = 3, most 
   return { steps: out, today: agreed, next, lasting, way, brings: kernelGoalValue(c, 0, s.rules.goal === 'netWorth' ? 'money' : s.rules.goal) - start, until: c.day };
 }
 
+export function atlasLong<T>(scene: Pick<AtlasScene, 'long'>, name: string, work: () => T): T { return scene.long ? scene.long(name, work) : work(); }
+/** The steps of a plan for this scene, worked out once, however many parts of an answer ask for them, and step by step: every step is a thought of its own. */
+export function atlasPlanned(scene: AtlasScene, days?: number, most?: number, { stake = scene.stake, style = MIND_STEADY, answer = null }: { readonly stake?: number | null; readonly style?: MindStyle; readonly answer?: KernelMove | null } = {}): ReturnType<typeof atlasSteps> {
+  const name = `plan ${days} ${most} ${stake} ${style === MIND_STEADY ? '' : JSON.stringify(style)} ${JSON.stringify(answer)}`;
+  return atlasLong(scene, name, () => atlasSteps(scene.s, stake, days, most, style, answer, scene.aim ?? null, (step, work) => atlasLong(scene, `${name}, step ${step}`, work)));
+}
 /** The same with the adviser's answer to today's decision. */
-export const atlasStepsOf = (scene: AtlasScene, days?: number, most?: number): ReturnType<typeof atlasSteps> => atlasSteps(scene.s, scene.stake, days, most, undefined, atlasAnswers(scene)?.best ?? null, scene.aim ?? null);
+export const atlasStepsOf = (scene: AtlasScene, days?: number, most?: number): ReturnType<typeof atlasSteps> => atlasPlanned(scene, days, most, { answer: atlasAnswers(scene)?.best ?? null });
 /** The recommended move of this scene when nobody worked it out yet. */
 const atlasBestOf = (scene: AtlasScene): KernelMove | null => atlasBest(scene.s, atlasStakes(scene.s, scene.stake).bet, undefined, undefined, undefined, scene.aim ?? null);
 
 /** A move that pays now: what it brings per action, and that in words. */
 export interface AtlasPaying { readonly move: KernelMove; readonly rate: number; readonly text: string }
-/** Every move that pays now, best first: the open sites here, this region (in a match for regions), and a trip to each other region. */
+/** Every move that pays now, best first: the open sites here, this region (in a match for regions), and a trip to each other region. Each says what it costs or puts at stake. */
 export function atlasChoices(s: KernelState, bet: number, rival: string): readonly AtlasPaying[] {
   const here = s.sides[0].region, style = { ...MIND_STEADY, cap: bet }, list: AtlasPaying[] = [], { contest } = s.rules; // every site with the stake that fits its odds, as the adviser would take it
   mindSurvey(s, 0, style, s.sides[0].abilityLeft >= 1 ? s.sides[0].who.talents.sure : 0);
   if (contest) mindSurveyMap(s, 0, style, MIND_REACH); // there a win is also worth what it does to the map
   const add = (rate: number, move: KernelMove, text: string): void => { if (rate > 0) list.push({ rate, move, text }); };
   for (const site of atlasOpen(s, here)) {
-    const stake = mindStake(s, 0, site, kernelChance(s, 0, site), style), offer = atlasOffer(s, site, stake > 0 ? stake : bet), points = atlasPoints(s, site);
-    add(contest ? mindWorth[site] : atlasWorth(s, offer), offer.move, points > 0 ? `${atlasPercent(offer.chance)} to win ${atlasCash(offer.prize)} and ${atlasMany(points, 'point')}` : `${atlasPercent(offer.chance)} to win ${atlasCash(offer.prize)}, worth ${atlasPlus(offer.worth)} on average`);
+    const stake = mindStake(s, 0, site, kernelChance(s, 0, site), style), offer = atlasOffer(s, site, stake > 0 ? stake : bet), points = atlasPoints(s, site), risk = offer.chance >= 1 ? '' : `, ${atlasCash(offer.move.stake)} at stake`;
+    add(contest ? mindWorth[site] : atlasWorth(s, offer), offer.move, `${atlasPercent(offer.chance)} to win ${atlasCash(offer.prize)}${points > 0 ? ` and ${atlasMany(points, 'point')}${risk}` : `${risk}, worth ${atlasPlus(offer.worth)} on average`}`);
   }
   const own = contest && mindOffer[here] > 0 ? mindOfferMove(s, 0, here) : null;
   if (own && kernelRefusal(s, 0, own) === null) add(mindOffer[here], own, atlasOfferWords(s, rival, own));
@@ -679,7 +707,7 @@ export function atlasChoices(s: KernelState, bet: number, rival: string): readon
     add(mindTrip(s, 0, r, kernelMeanFind(s, 0, r) - fare, kernelMoveActions(s, 0, move), 9, contest ? MIND_REACH : null), move, `${fare > 0 ? `${atlasCash(fare)} fare` : 'Free trip'}. ${land ? takes(r) : `${atlasThere(s, rival, r)}${sites}`}`);
   });
   const keep = s.sides[0].cash - MIND_ASSET.keep; // a purchase that leaves too little for stakes comes last
-  if (s.rules.goal !== 'challenges') for (const x of atlasAssets(s).filter(x => !x.own && x.gain > 0 && s.sides[0].cash >= x.price).sort((a, b) => Number(b.price <= keep) - Number(a.price <= keep)).slice(0, 2)) add(x.price <= keep ? x.gain : 1, { t: 'invest', region: x.region }, `${atlasRegionName(s, x.region)}. Pays about ${atlasCash(x.nightly)} a night${atlasAssetPays(s, x, null)}`);
+  if (s.rules.goal !== 'challenges') for (const x of atlasAssets(s).filter(x => !x.own && x.gain > 0 && s.sides[0].cash >= x.price).sort((a, b) => Number(b.price <= keep) - Number(a.price <= keep)).slice(0, 2)) add(x.price <= keep ? x.gain : 1, { t: 'invest', region: x.region }, `${atlasRegionName(s, x.region)}, for ${atlasCash(x.price)}. Pays about ${atlasCash(x.nightly)} a night${atlasAssetPays(s, x, null)}`);
   return list.sort((a, b) => b.rate - a.rate);
 }
 /** The same site, the same region staked or the same trip, whatever the amount. */
@@ -699,7 +727,7 @@ export interface AtlasPlanned extends AtlasPlan { readonly today?: readonly Mand
 function atlasApprove(today: readonly MandateStep[]): Pick<AtlasPlanned, 'act' | 'today'> {
   const stakes = today.filter(({ move }) => move.t === 'challenge').map(({ cost }) => cost), shown = today.filter(({ move }, n) => move.t !== 'challenge' || !today.slice(0, n).some(before => before.move.t === 'challenge' && before.move.site === move.site)).length; // a second try stands beside its first
   if (shown < 2) return {};
-  return { today, act: { move: { key: 'pilot:steps', title: `Play today’s ${atlasMany(shown, 'step')}` }, text: `Approves exactly these steps${stakes.length > 0 ? `, with ${atlasCash(Math.max(...stakes))} at stake at most` : ''}. Each one is checked again right before it is made. If one no longer holds, it stops and tells you why.` } };
+  return { today, act: { move: { key: 'pilot:steps', title: `Play today’s ${atlasMany(shown, 'step')}` }, text: `Approves exactly these steps${stakes.length > 0 ? `, with at most ${atlasCash(Math.max(...stakes))} on one try` : ''}. Each one is checked again right before it is made. If one no longer holds, it stops and tells you why.` } };
 }
 
 export function atlasPlanView(scene: AtlasScene, best: KernelMove | null = atlasBestOf(scene)): AtlasPlanned {
@@ -766,7 +794,7 @@ export function atlasDockView(scene: AtlasScene, best: KernelMove | null = atlas
 export function atlasRivalLine(after: KernelState, out: KernelOutcome, rival: string): string | null {
   const t = after.rules.tables, move = out.move, money = atlasCash(Math.abs(out.cash)), holds = out.holder === out.seat ? ` and ${rival === 'You' ? 'hold' : 'holds'} it` : '';
   switch (move.t) {
-    case 'challenge': return out.won ? `${rival} won ${t.sites[move.site].name}: ${atlasPlus(out.cash)}${out.took ? `, and now ${rival === 'You' ? 'hold' : 'holds'} ${atlasRegionName(after, t.sites[move.site].region)}` : ''}` : `${rival} lost at ${t.sites[move.site].name}: ${atlasPlus(out.cash)}`;
+    case 'challenge': return out.won ? `${rival} won ${atlasSiteAs(t.sites[move.site].name)}: ${atlasPlus(out.cash)}${out.took ? `, and now ${rival === 'You' ? 'hold' : 'holds'} ${atlasRegionName(after, t.sites[move.site].region)}` : ''}` : `${rival} lost at ${atlasSiteAs(t.sites[move.site].name)}: ${atlasPlus(out.cash)}`;
     case 'travel': return `${rival} moved to ${atlasRegionName(after, move.to)}`;
     case 'sell': return `${rival} sold ${atlasGoods(after, [[move.good, move.units]])} for ${money}`;
     case 'work': return `${rival} worked for ${money}`;
@@ -774,12 +802,15 @@ export function atlasRivalLine(after: KernelState, out: KernelOutcome, rival: st
     case 'back': return `${rival} backed ${atlasRegionName(after, move.region)}${holds}`;
     case 'invest': return `${rival} ${after.levels[move.region] > 1 ? 'expanded' : 'bought'} ${t.business[move.region].name}${after.rules.contest ? '' : ` in ${atlasRegionName(after, move.region)}`}`;
     case 'extra': return `${rival} paid ${money} for one more action`;
-    case 'decide': return `${rival} decided: ${atlasOptionName(after, move.option).replace(/^./, letter => letter.toLowerCase())}`;
+    case 'decide': return `${rival} chose “${atlasOptionName(after, move.option)}”`;
     case 'craft': return out.won ? `${rival} made ${t.goods[t.recipes[move.recipe].output]}` : null;
     case 'borrow': return `${rival} took a loan of ${money}`;
     default: return null;
   }
 }
+
+/** The match as a line about an earlier move has to read it: with the decision it answered, and the business as it was built then. */
+export const atlasThen = (s: KernelState, { out, asked, step }: Pick<KernelPast, 'out' | 'asked' | 'step'>): KernelState => (asked ? { ...s, asked } : step !== undefined && out.move.t === 'invest' ? { ...s, levels: s.levels.map((n, i) => (i === (out.move as { readonly region: number }).region ? step : n)) } : s);
 
 /** One side's moves of a day. Several sales are told in one line, and so are several tries that failed at one site. */
 export function atlasDayLines(moves: readonly { readonly out: KernelOutcome; readonly after: KernelState }[], who: string): string[] {
@@ -790,7 +821,7 @@ export function atlasDayLines(moves: readonly { readonly out: KernelOutcome; rea
     const line = atlasRivalLine(after, out, who), was = out.move.t === 'challenge' && !out.won ? failed.get(out.move.site) : undefined;
     if (out.move.t === 'challenge' && !out.won) {
       const now = { at: was?.at ?? lines.length, times: (was?.times ?? 0) + 1, cash: (was?.cash ?? 0) + out.cash }; failed.set(out.move.site, now);
-      if (was) { lines[now.at] = `${who} lost ${now.times === 2 ? 'twice' : `${now.times} times`} at ${after.rules.tables.sites[out.move.site].name}: ${atlasPlus(now.cash)}`; continue; }
+      if (was) { lines[now.at] = `${who} lost ${now.times === 2 ? 'twice' : `${now.times} times`} at ${atlasSiteAs(after.rules.tables.sites[out.move.site].name)}: ${atlasPlus(now.cash)}`; continue; }
     }
     if (line) lines.push(line);
   }
@@ -799,8 +830,9 @@ export function atlasDayLines(moves: readonly { readonly out: KernelOutcome; rea
 }
 
 /**
- * The rival's turn as the morning card tells it: what its attempts came to, where it went, and whatever changes the map. Sales, wages and
- * extra actions are everyday things: the match's log has them, and the card only when nothing else happened.
+ * The rival's turn as the morning card tells it: what its attempts came to, where it went, and whatever changes the map. Backing or staking
+ * is told with the way, and a business with its next step. Sales, wages and extra actions are everyday things: the match's log has them, and the card only when
+ * nothing else happened.
  */
 export function atlasTurnLines(moves: readonly { readonly out: KernelOutcome; readonly after: KernelState }[], who: string): string[] {
   const holds = who === 'You' ? 'hold' : 'holds';
@@ -811,13 +843,27 @@ export function atlasTurnLines(moves: readonly { readonly out: KernelOutcome; re
     const at = ({ out, after }: { out: KernelOutcome; after: KernelState }): number => after.rules.tables.sites[(out.move as { site: number }).site].region, won = tries.filter(({ out }) => out.won === true).length, n = tries.length, took = tries.filter(({ out }) => out.took).map(at), all = n === 2 ? 'both' : `all ${n}`;
     lines.push(`${who} ${won === 0 ? `lost ${all}` : won === n ? `won ${all}` : `won ${won} of ${n}`} attempts in ${places(tries.map(at))}: ${atlasPlus(atlasSum(tries.map(({ out }) => out.cash)))}${took.length > 0 ? `, and now ${holds} ${places(took)}` : ''}`);
   }
-  const trips = of('travel').map(({ out }) => atlasRegionName(moves[0].after, (out.move as { to: number }).to)), first = (kind: KernelMove['t']): number => moves.findIndex(({ out }) => out.move.t === kind);
-  if (trips.length > 0) lines.splice(first('travel') < first('challenge') ? 0 : lines.length, 0, `${who} moved to ${trips.join(', then ')}`);
+  const trips = of('travel').map(({ out }) => (out.move as { to: number }).to), first = (kind: KernelMove['t']): number => moves.findIndex(({ out }) => out.move.t === kind);
+  let way = trips.length === 0 ? '' : `${who} moved to ${trips.map(r => atlasRegionName(moves[0].after, r)).join(', then ')}`;
   for (const kind of ['back', 'stake'] as const) {
     const put = of(kind).map(({ out }) => [(out.move as { region: number }).region, out.holder === out.seat] as const), held = [...new Set(put.filter(([, own]) => own).map(([r]) => r))], all = [...new Set(put.map(([r]) => r))];
-    if (all.length > 0) lines.push(`${who} ${kind === 'back' ? 'backed' : `staked ${atlasCash(Math.abs(atlasSum(of(kind).map(({ out }) => out.cash))))} on`} ${places(all)}${held.length === 0 ? '' : held.length < all.length ? ` and ${holds} ${places(held)}` : ` and ${holds} ${all.length === 1 ? 'it' : all.length === 2 ? 'both' : 'them all'}`}`);
+    if (all.length === 0) continue;
+    const them = all.length === 1 ? 'it' : all.length === 2 ? 'both' : 'them all', there = all.length === new Set(trips).size && all.every(r => trips.includes(r)); // just where it went
+    const did = kind === 'back' ? `backed ${there ? them : places(all)}` : `staked ${atlasCash(Math.abs(atlasSum(of(kind).map(({ out }) => out.cash))))} ${there ? 'there' : `on ${places(all)}`}`, has = held.length === 0 ? '' : ` and ${holds} ${held.length < all.length ? places(held) : them}`;
+    if (way === '') lines.push(`${who} ${did}${has}`); else way += `${has !== '' ? ',' : trips.length > 1 ? ', and' : ' and'} ${did}${has}`;
   }
-  for (const { out, after } of moves) if (['invest', 'decide', 'borrow'].includes(out.move.t)) { const line = atlasRivalLine(after, out, who); if (line) lines.push(line); }
+  if (way !== '') lines.splice(first('travel') < first('challenge') ? 0 : told.length > 0 ? 1 : 0, 0, way);
+  const shops = of('invest'), shop = (i: number): number => (shops[i]?.out.move as { readonly region: number } | undefined)?.region ?? -1;
+  if (shops.length > 0) {
+    const built: string[] = [];
+    for (let i = 0; i < shops.length; i++) {
+      let more = 0; while (shop(i + more + 1) === shop(i)) more++;
+      built.push((atlasRivalLine(shops[i].after, shops[i].out, who) ?? '').slice(who.length + 1)); if (more > 0) built.push(`expanded it${more === 1 ? '' : more === 2 ? ' twice' : ` ${more} times`}`);
+      i += more;
+    }
+    lines.push(`${who} ${atlasList(built)}`);
+  }
+  for (const { out, after } of moves) if (out.move.t === 'decide' || out.move.t === 'borrow') { const line = atlasRivalLine(after, out, who); if (line) lines.push(line); }
   return lines.length > 0 ? lines : atlasDayLines(moves, who).slice(0, 2);
 }
 /** The match ends early when one side has five times what the other has for five nights in a row: the count, from its first night on. */
@@ -839,22 +885,34 @@ export function atlasDayOf(journal: KernelJournal, day: number, rival: string, l
   if (!s || !whole) return null;
   s = kernelCounted(s, counts);
   const of = (seat: KernelSeat): typeof moves => moves.filter(m => m.out.seat === seat);
-  const habits = new MindHabits(), past = new KernelChronicle(habits).follow({ ...journal, entries: journal.entries.slice(0, cut) }, counts), foresee: AtlasForesight = (state, style, anew) => mindForecast(state, level, habits, style, anew);
+  const until = { ...journal, entries: journal.entries.slice(0, cut) }, habits = new MindHabits(), past = new KernelChronicle(habits).follow(until, counts);
+  const foresee: AtlasForesight = (state, style, anew) => mindForecast(state, level, (state.day < day && habits.yesterday) || habits, style, anew);
   return { day, last: nights, s, past, ahead: foresee(s), foresee, lines: [...atlasDayLines(of(0), 'You'), ...(rival === '' ? [] : atlasDayLines(of(1), rival))] };
 }
 
+/** What a move of one's own did, in the words of the map's buttons. The rulebook's sentences still say "deposited", "control" and "Traveled", as V11.0's did; saves and recorded matches hold them. */
+export const atlasOwnWords = (text: string): string => text
+  .replace(/^You deposited (\S+) in (.+?)\. You now control \2!/, 'You staked $1 on $2 and hold it now.').replace(/^You deposited (\S+) in (.+?)\.(?= |$)/, 'You staked $1 on $2.')
+  .replace(/You now control /, 'You now hold ').replace(/You lost control of /, 'You no longer hold ').replace(/^Traveled to /, 'Travelled to ').replace(/^Bought (\d+)x /, 'Bought $1 × ');
 /** A text of the game with the map's own names for the regions. */
 export const atlasNamed = (s: KernelState, text: string): string => s.rules.tables.regions.reduce((told, _, r) => { const [long, name] = [kernelRegionName(s.rules.tables, r), atlasRegionName(s, r)]; return long === name ? told : told.replaceAll(long, name); }, text);
 
-/** The morning card: what the rival did, then what the night changed (`story` = kernelNightStory), then the days in sight and what the rival says about them. */
-export function atlasMorningCard(before: KernelState, after: KernelState, story: readonly KernelNote[], moves: readonly { readonly out: KernelOutcome; readonly after: KernelState }[], rival: string, night?: KernelNight, words: readonly string[] = []): AtlasBriefing {
+/** The regions the player held in the evening and does not hold in the morning, whoever or whatever took them: a move of the rival's, a decision or the fading of influence. */
+export function atlasLostLine(dusk: KernelState, after: KernelState): string {
+  const lost = after.rules.tables.regions.flatMap((_, r) => (kernelHolder(dusk, r) === 0 && kernelHolder(after, r) !== 0 ? [atlasRegionName(after, r)] : []));
+  return lost.length === 0 ? '' : `You no longer hold ${atlasList(lost.length > 3 ? [...lost.slice(0, 2), `${lost.length - 2} more`] : lost)}`;
+}
+
+/** The morning card: what the player lost, what the rival did, then what the night changed (`story` = kernelNightStory), then the days in sight and what the rival says about them. `dusk` = the match when the player ended the day. */
+export function atlasMorningCard(before: KernelState, after: KernelState, story: readonly KernelNote[], moves: readonly { readonly out: KernelOutcome; readonly after: KernelState }[], rival: string, night?: KernelNight, words: readonly string[] = [], dusk: KernelState = before): AtlasBriefing {
   const lines = atlasTurnLines(moves, rival), paid = night?.land && night.sides.every((side, i) => side.income === night.land![i]) ? atlasPaidLastNight(night, rival, after.rules.contest !== null) : ''; // one line for both sides' regions
   const sky = atlasSkies(after); // what is coming belongs to what is there
   if (before.weather !== after.weather) lines.push(`${after.rules.tables.weathers[after.weather]} today${sky === '' ? ': odds and fares have changed' : `; ${sky.replace(/^./, letter => letter.toLowerCase())}`}`);
   if (paid !== '') lines.push(paid);
   const today: string[] = []; // what changes today's choices stands above what the rival did
   for (const note of story.slice(1)) if ((note.kind !== 'rival' || rival !== '') && (paid === '' || !/^Overnight income|overnight\.$/.test(note.text))) (note.first ? today : lines).push(note.text.replace(/^🤖 /, '').replace(/[.!]$/, ''));
-  lines.unshift(...today);
+  const lost = atlasLostLine(dusk, after);
+  lines.unshift(...today, ...(lost === '' ? [] : [lost]));
   if (after.day === after.rules.totalDays - 1) lines.unshift(`The last day: ${{ money: 'sell what you carry, only cash counts tonight', netWorth: 'cash, goods and what you own count tonight', regions: 'the regions held tonight count', challenges: 'points won today still count' }[after.rules.goal]}`);
   for (const line of [atlasMercyLine(after, rival), before.weather === after.weather ? sky : '', atlasEventAhead(after), ...words]) if (line !== '') lines.push(line);
   return { title: `Morning, day ${after.day}`, lines: lines.length > 0 ? lines.map(line => atlasNamed(after, line)) : ['A quiet night'], close: 'Start the day' };

@@ -10,9 +10,10 @@ NODE_PATH=$(npm root -g):$PWD/node_modules node tools/atlas/compare.cjs
 
 | Size | Largest difference | Why it is not zero |
 |---|---|---|
-| Desktop 1360 | 0.3% | Tasmania's odds labels no longer cover each other |
+| Desktop 1360 | 0.4% | Tasmania's odds labels no longer cover each other, and the van stands beside the island |
 | Tablet 820 | 1.2% | The van stands beside Tasmania instead of on top of its four sites |
 | Phone 430 and 390 | 2.8% | Larger map text and markers, see below |
+| Phone 390, the result of a site | 50% | The card stands in the middle of the screen instead of 150 px below the top of the page (item 5) |
 | Phone 320 | 20% | The summary no longer overlaps itself, which moves everything below by 5 pixels |
 
 ## Differences made on purpose
@@ -21,7 +22,9 @@ NODE_PATH=$(npm root -g):$PWD/node_modules node tools/atlas/compare.cjs
    below 11 pixels, and the site markers and the ACT callout grow with them.
 2. **Odds labels and markers avoid each other.** The concept puts every label to the right of its site, so labels cover each other in
    Tasmania and a visitor's marker hides sites. A label now takes the free place nearest to its site. A marker keeps its usual place
-   unless sites are under it.
+   unless sites or another marker are under it. Tasmania is smaller than a marker: whoever is there stands in the sea west of it. On a
+   desktop and at 390 px no odds label covers a site, a name or a marker, wherever the two players are. An arrow into Victoria ends beside
+   its letters, not under them.
 3. **Summary at 320 px, and with long names or sums of six digits.** The win chance goes under its label and its small bar is left out.
 4. **A phone held sideways.** In the concept the action bar covers a third of the map there. The map and the panel now stand side by
    side, and everything needed for a turn is visible at once. Compared with our own approved pictures in `tests/atlas/own`.
@@ -33,6 +36,9 @@ NODE_PATH=$(npm root -g):$PWD/node_modules node tools/atlas/compare.cjs
 8. **Phone summary figures** are 16 px instead of 17 px, so that the whole interface keeps to seven text sizes.
 9. **Victoria can be pressed on the sea at its coast** as Tasmania can: on the small map of the setup its shape alone is a pixel too low
    for a finger.
+10. **Large text.** The concept has one text size, the game's settings go up to 150%. The arrangements for little room come as soon as
+   the text needs them: the score line stands in two rows, the recommended move in a row of its own, a comparison bar under its label
+   (on a phone held sideways always, where it was 13 pixels long beside it), and a message stands on the action bar however tall it is.
 
 ## What the real game adds or says differently
 
@@ -40,7 +46,7 @@ The concept plays a small match of its own. The real game has more rules, so som
 
 | In the game | Why |
 |---|---|
-| The adviser's title is the move itself: "Explore Daintree Rainforest.", not "Go for Daintree Rainforest." | The game's sites are named as activities. |
+| The adviser's title is the move itself: "Explore Daintree Rainforest.", not "Go for Daintree Rainforest." | The game's sites are named as activities. Inside a sentence they get a noun, as in the concept: "Scientist won the rock carving", not "won Make a rock carving". |
 | The morning's card tells first what changes today: a warning, a new season, a decision, the last day; then what the rival did (V12.0) | On a phone only its first lines are in view. Beside the map it never covers the filters: a long morning scrolls inside the card. |
 | "Win chance" is the concept's place and form; alone, it reads "Likely finish" (V11.4) | Without a rival there is nothing to win against. |
 | While the result of a move is shown, the summary keeps the numbers from before it | As in the concept: the change is seen when the card closes. |
@@ -49,13 +55,14 @@ The concept plays a small match of its own. The real game has more rules, so som
 | "Play for me" opens a short form with the limits, and the menu has a window with all of them (V12.0) | The concept only names the button. The plan asks for a mandate with limits, a preview and a way to take over. |
 | While the Plan tab is open the map shows the planned route, numbered, instead of the rival's arrows (V12.0) | Both at once cross each other. The arrows are back with the other tabs and on the rival's own layer. |
 | Four more map layers, chosen in the menu under "What the map shows": odds, goods, fares, events. A line under the filters says what is shown, with a cross that leads back (V12.0) | The plan asks for map layers that recolour the map. The three filters of the concept stay the only permanent ones. |
-| The words of a layer stand beside or above the letters of a region where a marker or a site is in the way, with an edge in the region's colour | They must be readable in every region at every width. |
+| The words of a layer stand beside or above the letters of a region where a marker, a site, the coast or a border is in the way, with an edge in the region's colour. On a phone Victoria has no room for them, they stand in the sea below it | They must be readable in every region at every width. |
+| A region's letters have the same edge where the planned route, an arrow or the rival's trail runs through them (V12.0) | The dashes of a route went right through "SA" and "NT". Everywhere else the letters stand on the land without an edge, as in the concept. |
 | The rival's last trip is a dotted line on its own layer; what it says it is after has a dashed outline (V12.0) | What was seen and what was only claimed are told apart. |
 | A quote of the rival in the Adviser tab in contested matches (V12.0) | The new rival announces what it is after. It is one line and only today's. |
 | A line with the idea of the day above the panel in the first match (V12.0) | The plan asks for a first match that teaches by playing. It has no button and goes away by itself. |
 | Setup, settings, help, saves, contracts, deals, market and the search in the same design (V12.0) | The concept shows the match only. They use its panel, its fields and its colours. |
 | "Why am I behind?" on the first morning has no bars | Nobody has moved yet. The only reason is the cash both sides begin with, and one sentence says so. |
-| The bars are "Luck on sites", "Sites tried" and "Regions, fares, wages"; on a contested map regions and businesses have a bar of their own | The corrected accounting of the concept. They add up to the lead to the dollar. |
+| The bars are "Luck on sites", "Sites tried" and "Regions, fares, wages"; on a contested map regions and businesses have a bar of their own, and extra actions have one as soon as somebody bought one | The corrected accounting of the concept. They add up to the lead to the dollar, and the largest cost of a match does not hide among the fares. |
 | A menu button beside the map filters | Messages, saving, settings, help and the old page need one way in. It opens a card over the map; nothing is added to the play screen. |
 | "More you can do here" in the region tab, closed until it is asked for | Wages, one more action, workshop, goods, stakes and loans exist in the real rules. |
 | The stake has three amounts that follow the cash and the match's limit | The concept always bets 45% of the cash. The adviser's bet is still never more than that, only in a Classic match for regions up to half (V12.0): there it decides matches. |

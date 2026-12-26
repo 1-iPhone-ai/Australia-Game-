@@ -1,8 +1,11 @@
 // Everything on the Atlas can be named, touched and read: on every screen and in every window each control has a name for a screen reader,
 // is at least 44 by 44 pixels on a touch screen, and each text stands out from its ground (WCAG AA: 4.5 to 1, large text 3 to 1).
 // On a touch screen, where no pointer rests on anything, a tap on a switched-off button says why it is off.
-//   node tests/browser/readable.cjs [phone|desktop]
+// Nothing is wider than the screen, no text lies on another one or runs out of its button or card, and the cards beside the map leave
+// each other free. The screens of the phone are tried at 320 pixels as well, and all of it once more with the largest text of the settings.
+//   node tests/browser/readable.cjs [phone|desktop|both] [text size: 1.5 = 150%]
 const { open, finish } = require('./open.cjs');
+const FORMS = ['phone', 'desktop'].includes(process.argv[2]) ? [process.argv[2]] : ['phone', 'desktop'], TEXT = Number(process.argv[3] ?? 1);
 const RULES = ['Businesses', 'Equipment', 'Sabotage', 'The bank', 'Regional contracts', 'Regions by agreement', 'Double or nothing'];
 
 /** In the page: which controls are too small to touch, and which texts are too faint. */
@@ -27,24 +30,48 @@ const look = touch => {
   const walk = document.createTreeWalker(top, NodeFilter.SHOW_TEXT); let texts = 0;
   while (walk.nextNode()) { const e = walk.currentNode.parentElement, words = walk.currentNode.data.replace(/\s+/g, ' ').trim(); if (words === '' || e.matches('style, script, option') || !shown(e)) continue; texts++; check(e, read(getComputedStyle(e).color), words); }
   for (const e of top.querySelectorAll('input[placeholder]')) if (shown(e) && e.value === '') check(e, read(getComputedStyle(e, '::placeholder').color), e.placeholder);
-  // Beside the map the morning's card leaves the score, the filters and the actions free, however much there is to tell.
-  const card = touch ? null : top.querySelector('.atlas-brief'); if (card && shown(card)) for (const name of ['.atlas-summary', '.atlas-strip', '.atlas-dock']) {
-    const e = top.querySelector(name), a = card.getBoundingClientRect(), b = e?.getBoundingClientRect(); if (b && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1) bad.add(`the morning's card covers ${name}`);
-  }
+  const crowd = () => { for (const what of window.crowded()) bad.add(what); }; crowd();
   const ids = [...document.querySelectorAll('[id]')].map(e => e.id), twice = ids.filter((id, i) => id !== '' && ids.indexOf(id) !== i); if (twice.length > 0) bad.add(`the id ${twice[0]} stands twice`);
-  return { bad: [...bad], texts, wide: document.documentElement.scrollWidth - innerWidth };
+  return { bad: [...bad], texts };
 };
+/** In the page, once: what stands in each other's way. The score, the filters, the panel, a message, the morning's card and the action bar are cards of their own. */
+const teach = () => { window.crowded = () => {
+  const bad = [], shown = e => e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && e.getBoundingClientRect().width > 1, top = [...document.querySelectorAll('[aria-modal=true]')].filter(shown).pop() ?? document.querySelector('.atlas-frame') ?? document.body;
+  const over = (a, b) => [Math.min(a.right, b.right) - Math.max(a.left, b.left), Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)], beside = innerWidth >= 980 || (innerHeight <= 520 && innerWidth >= 600);
+  const cards = (beside ? ['.atlas-title', '.atlas-summary', '.atlas-strip', '.atlas-brief', '.atlas-notice', '.atlas-dock', '.atlas-sheet'] : ['.atlas-summary', '.atlas-strip', '.atlas-notice', '.atlas-dock']).map(name => [name, top.querySelector(name)]).filter(([, e]) => e && shown(e)).map(([name, e]) => [name, e.getBoundingClientRect()]);
+  cards.forEach(([a, x], i) => cards.slice(i + 1).forEach(([b, y]) => { const [w, h] = over(x, y); if (w > 1 && h > 1 && !(innerWidth < 980 && [a, b].includes('.atlas-notice') && ![a, b].includes('.atlas-dock'))) bad.push(`${a} and ${b} lie on one another`); }));
+  // Each line of text as it is seen: cut off by whatever scrolls around it.
+  const LAYERS = '.atlas-title,.atlas-summary,.atlas-strip,.atlas-brief,.atlas-notice,.atlas-dock,.atlas-sheet,.atlas-lane,.atlas-window,.atlas-reveal', walk = document.createTreeWalker(top, NodeFilter.SHOW_TEXT), lines = [];
+  while (walk.nextNode()) {
+    const e = walk.currentNode.parentElement, words = walk.currentNode.data.replace(/\s+/g, ' ').trim(); if (words === '' || e.closest('svg,.atlas-hidden') || e.matches('style,script,option') || !shown(e)) continue;
+    let box = null, cut = { left: -1e6, right: 1e6, top: -1e6, bottom: 1e6 }; for (let x = e; x && x !== top.parentElement; x = x.parentElement) {
+      const s = getComputedStyle(x), r = x.getBoundingClientRect(); if (box === null && s.display !== 'inline' && (s.boxShadow !== 'none' || !/, 0\)$|transparent/.test(s.backgroundColor))) box = r;
+      if (box === null && s.overflowX === 'auto' && x.scrollWidth > x.clientWidth) box = { left: -1e6, right: 1e6 }; // a row that is moved sideways, as the tabs of a window
+      if (s.overflowX !== 'visible' || s.overflowY !== 'visible') cut = { left: Math.max(cut.left, r.left), right: Math.min(cut.right, r.right), top: Math.max(cut.top, r.top), bottom: Math.min(cut.bottom, r.bottom) };
+    }
+    const range = document.createRange(); range.selectNodeContents(walk.currentNode);
+    for (const r of range.getClientRects()) {
+      if (r.width < 1) continue; if (box && (r.right > box.right + 1 || r.left < box.left - 1)) bad.push(`"${words.slice(0, 40)}" runs ${Math.round(Math.max(r.right - box.right, box.left - r.left))} pixels out of its box`);
+      const seen = { left: Math.max(r.left, cut.left), right: Math.min(r.right, cut.right), top: Math.max(r.top, cut.top), bottom: Math.min(r.bottom, cut.bottom) }; if (seen.right - seen.left > 1 && seen.bottom - seen.top > 1) lines.push({ ...seen, high: r.height, words, node: walk.currentNode, layer: e.closest(LAYERS) });
+    }
+  }
+  lines.forEach((a, i) => { for (const b of lines.slice(i + 1)) { if (a.node === b.node || a.layer !== b.layer) continue; const [w, h] = over(a, b); if (w > 2 && h > 0.4 * Math.min(a.high, b.high)) bad.push(`"${a.words.slice(0, 30)}" and "${b.words.slice(0, 30)}" lie on one another`); } });
+  return [...new Set(bad)];
+}; };
+/** In the page: by how much it is wider than the screen, and what stands out. (innerWidth would grow with it on a phone.) */
+const width = () => { const page = document.documentElement, by = page.scrollWidth - page.clientWidth, out = by > 0 ? [...document.querySelectorAll('body *')].filter(e => !e.closest('svg') && e.getBoundingClientRect().right > page.clientWidth + 1).pop() : null; return { by, what: out ? `${out.tagName.toLowerCase()}.${String(out.className).split(' ')[0]} "${(out.textContent ?? '').trim().slice(0, 40)}"` : '' }; };
 const NAMED = new Set(['button', 'link', 'textbox', 'searchbox', 'combobox', 'listbox', 'option', 'switch', 'checkbox', 'radio', 'slider', 'tab', 'tablist', 'dialog', 'alertdialog', 'image', 'img', 'spinbutton', 'radiogroup']);
 
 (async () => {
   const found = new Map(), facts = [], problems = { push: (...list) => { for (const [where, what] of list) found.set(what, [...(found.get(what) ?? []), where]); } }; // each fault once, with the screens it stands on
-  for (const form of process.argv[2] ? [process.argv[2]] : ['phone', 'desktop']) {
-    const phone = form === 'phone', { browser, context, page, errors } = await open({ ...(phone ? { phone } : { width: 1366, height: 768 }), settings: { rivalTurnPace: 'instant' } }), ax = await context.newCDPSession(page); let screens = 0, texts = 0, controls = 0;
+  for (const kind of FORMS) {
+    const form = TEXT === 1 ? kind : `${kind}, text at ${Math.round(TEXT * 100)}%`, phone = kind === 'phone', { browser, context, page, errors } = await open({ ...(phone ? { phone } : { width: 1366, height: 768 }), settings: { rivalTurnPace: 'instant', ...(TEXT === 1 ? {} : { accessibilitySettings: { textScaleMultiplier: TEXT } }) } }), ax = await context.newCDPSession(page); await page.evaluate(teach); let screens = 0, texts = 0, controls = 0;
     const all = async (where, open = true) => {
       if (open) await page.evaluate(() => { for (const more of document.querySelectorAll('details')) more.open = true; }); await page.waitForTimeout(120);
       const { nodes } = await ax.send('Accessibility.getFullAXTree'), x = await page.evaluate(look, phone); screens++; texts += x.texts;
       for (const node of nodes) { if (node.ignored || !NAMED.has(node.role?.value)) continue; controls++; if ((node.name?.value ?? '').trim() === '') { const { node: dom } = await ax.send('DOM.describeNode', { backendNodeId: node.backendDOMNodeId }).catch(() => ({ node: {} })); problems.push([`${form}, ${where}`, `a ${node.role.value} without a name (${dom.localName} ${(dom.attributes ?? []).join(' ').slice(0, 80)})`]); } }
-      problems.push(...x.bad.map(one => [`${form}, ${where}`, one])); if (x.wide > 0) problems.push([`${form}, ${where}`, `${x.wide} pixels wider than the screen`]);
+      problems.push(...x.bad.map(one => [`${form}, ${where}`, one])); const wide = async name => { const w = await page.evaluate(width); if (w.by > 0) problems.push([`${name}, ${where}`, `${w.by} pixels wider than the screen: ${w.what}`]); }; await wide(form);
+      if (phone) { const size = page.viewportSize(); await page.setViewportSize({ width: 320, height: size.height }); await page.waitForTimeout(80); await wide(`${form}, at 320 pixels`); problems.push(...(await page.evaluate(() => window.crowded())).map(one => [`${form}, at 320 pixels, ${where}`, one])); await page.setViewportSize(size); await page.waitForTimeout(80); }
     };
     const press = async (selector, wait = 250) => { await page.locator(selector).first().click(); await page.waitForTimeout(wait); }, choose = async text => { await page.locator('.atlas-setup label', { hasText: text }).first().click(); await page.waitForTimeout(120); };
     /** Taps what is switched off, a few of each kind, and expects its reason in `told`. */
@@ -107,11 +134,11 @@ const NAMED = new Set(['button', 'link', 'textbox', 'searchbox', 'combobox', 'li
     if (phone) { const [line, bar] = await page.evaluate(() => { document.querySelector('.atlas-brief').scrollIntoView({ block: 'start', behavior: 'instant' }); return ['.atlas-hint', '.atlas-dock'].map(s => document.querySelector(s).getBoundingClientRect()).map(r => [r.top, r.bottom]); }); if (line[1] > bar[0]) problems.push([form, 'the warning is hidden behind the action bar']); }
     await press('.atlas-hint button', 350); await all('where the warning leads'); await press('.atlas-strip .atlas-menu'); await press('.atlas-menu-card [data-move="menu:copilot"]', 350);
     for (const task of ['Play my days', 'Win a region', 'Look after my money']) { const pick = page.locator('.atlas-window label', { hasText: task }).first(); if (await pick.count()) { await pick.click(); await page.waitForTimeout(150); } else problems.push([form, `the Co-Pilot's window has no "${task}"`]); await all(`the Co-Pilot's window, ${task}`); } await leave();
-    await press('.atlas-strip .atlas-menu'); await press('.atlas-menu-card [data-move="menu:leave"]', 350); await page.locator('.atlas-window footer button').first().click(); await page.waitForSelector('.atlas-setup'); await page.waitForTimeout(400);
-    await page.evaluate(() => document.querySelector('.atlas-setup [data-move=drop]')?.click()); await page.waitForTimeout(300); await agree(); await page.waitForTimeout(300);
+    /** Back to the setup, and the match is given up. */
+    const home = async () => { await press('.atlas-strip .atlas-menu'); await press('.atlas-menu-card [data-move="menu:leave"]', 350); await page.locator('.atlas-window footer button').first().click(); await page.waitForSelector('.atlas-setup'); await page.waitForTimeout(400); await page.evaluate(() => document.querySelector('.atlas-setup [data-move=drop]')?.click()); await page.waitForTimeout(300); await agree(); await page.waitForTimeout(300); await page.locator('.atlas-setup [role=tab]').first().click(); }; await home();
 
     // A day by hand, then the Co-Pilot plays to the end; and what a finished match says.
-    await page.locator('.atlas-setup [role=tab]').first().click(); await choose('Classic'); await press('.atlas-setup [data-move="start"]', 1200); await page.evaluate(() => document.querySelector('.atlas-window [data-move=confirm]')?.click()); await page.waitForSelector('[data-testid="atlas"]'); await page.waitForTimeout(500); const confirm = () => page.evaluate(() => { document.querySelector('.atlas-window [data-move=confirm]')?.click(); document.querySelector('.atlas-brief button.atlas-plain')?.click(); });
+    await choose('Classic'); await press('.atlas-setup [data-move="start"]', 1200); await page.evaluate(() => document.querySelector('.atlas-window [data-move=confirm]')?.click()); await page.waitForSelector('[data-testid="atlas"]'); await page.waitForTimeout(500); const confirm = () => page.evaluate(() => { document.querySelector('.atlas-window [data-move=confirm]')?.click(); document.querySelector('.atlas-brief button.atlas-plain')?.click(); });
     await page.keyboard.press('Space'); await page.waitForTimeout(300); await confirm(); await page.waitForFunction(() => /Day 2/.test(document.querySelector('.atlas-day')?.textContent ?? ''), null, { timeout: 30000 }); await page.waitForTimeout(500); await confirm();
     const over = () => page.evaluate(() => /won the match|ran out/.test(document.querySelector('.atlas-dock')?.textContent ?? '')); let flown = 0;
     for (let k = 0; k < 900 && !await over(); k++) {
@@ -123,7 +150,11 @@ const NAMED = new Set(['button', 'link', 'textbox', 'searchbox', 'combobox', 'li
     await page.waitForFunction(() => /decisions? (were|was) not/.test(document.querySelector('.atlas-body')?.textContent ?? ''), null, { timeout: 20000 }).catch(() => problems.push([form, 'the finished match is not read']));
     await tabs('the end', '.atlas-frame'); await page.locator('.atlas-frame [role=tab]').nth(1).click(); for (let q = 0; q < await page.locator('.atlas-questions button').count(); q++) { await page.locator('.atlas-questions button').nth(q).click(); await page.waitForTimeout(150); await all(`the end, question ${q + 1}`); }
     await press('.atlas-body [data-move="day:1"]', 400); await tabs('looking back from the end', '.atlas-frame'); await press('.atlas-dock [data-move^="play-on:"]', 900); await all('played on');
+
+    // The Grand Tour: the cash stands beside the name there, and this is the longest name.
+    await home(); await choose('Grand Tour'); await page.locator('.atlas-setup [role=tab]').nth(1).click(); await choose('Tourist'); await page.locator('.atlas-setup [role=tab]').nth(2).click(); await choose('Businessman'); await press('.atlas-setup [data-move="start"]', 1200); await agree(); await page.waitForSelector('[data-testid="atlas"]'); await page.waitForTimeout(500);
+    if (!/Businessman, \$/.test(await page.evaluate(() => document.querySelector('.atlas-summary').textContent))) problems.push([form, 'the Grand Tour does not say what the rival has']); await tabs('Grand Tour, day 1', '.atlas-frame');
     problems.push(...errors.slice(0, 3).map(e => [form, e])); facts.push(`${form}: ${screens} screens, ${controls} named controls, ${texts} texts${asked > 0 ? `, ${asked} switched-off buttons asked why` : ''}`); await browser.close();
   }
-  await finish({ close: async () => {} }, 'names, sizes and contrast', [...found].map(([what, where]) => `${what}: ${where[0]}${where.length > 1 ? ` and ${where.length - 1} more` : ''}`), facts.join('; '));
+  await finish({ close: async () => {} }, TEXT === 1 ? 'names, sizes and contrast' : 'large text', [...found].map(([what, where]) => `${what}: ${where[0]}${where.length > 1 ? ` and ${where.length - 1} more` : ''}`), facts.join('; '));
 })().catch(e => { console.log(`FAIL names, sizes and contrast: ${String(e.stack || e).slice(0, 700)}`); process.exit(1); });

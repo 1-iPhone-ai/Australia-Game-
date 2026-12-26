@@ -6,8 +6,7 @@ import { type KernelState } from '../../kernel/state';
 import { type KernelMove } from '../../kernel/play';
 import { type KernelStep } from '../../kernel/journal';
 import { type KernelReader } from '../../kernel/chronicle';
-import { mindFights } from '../../mind/ground';
-import { atlasCash, atlasMany, atlasStakes, atlasTens } from './atlas-quotes';
+import { atlasCash, atlasMany, atlasStakes, atlasTens, atlasWeighs } from './atlas-quotes';
 import { PILOT_DRAFT, type PilotDraft } from './atlas-pilot';
 // </imports>
 // ============================================================================
@@ -90,7 +89,7 @@ export class KnownReader implements KernelReader {
   private low = Infinity;
   private handed = 0; private lent = false;
   /** Where the adviser weighs the amount itself there is no usual button, and nothing is learned about stakes. */
-  private see(s: KernelState): void { const { options, value } = atlasStakes(s, null); this.bets = mindFights(s) ? [value, value, value] : [options[0], value, options[options.length - 1]]; }
+  private see(s: KernelState): void { const { options, value } = atlasStakes(s, null); this.bets = atlasWeighs(s) ? [value, value, value] : [options[0], value, options[options.length - 1]]; }
   start(s: KernelState | null): void {
     this.counts = new Map(); this.less = [0, 0]; this.more = [0, 0]; this.low = Infinity; this.handed = 0; this.lent = false;
     if (s) this.see(s);
@@ -102,8 +101,9 @@ export class KnownReader implements KernelReader {
       if (entry[1] === 'copilot') this.lent ||= kind !== undefined && kind !== 'wages'; // the standing order only sells, repays and works
       else {
         if (kind) this.counts.set(kind, (this.counts.get(kind) ?? 0) + 1);
-        if (move.t === 'challenge' && least < usual) { this.less[0]++; if (move.stake < usual) this.less[1]++; }
-        if (move.t === 'challenge' && most > usual) { this.more[0]++; if (move.stake > usual) this.more[1]++; }
+        const dares = move.t === 'challenge' && (out.chance ?? 0) < 1; // a certain win says nothing about daring
+        if (dares && least < usual) { this.less[0]++; if (move.stake < usual) this.less[1]++; }
+        if (dares && most > usual) { this.more[0]++; if (move.stake > usual) this.more[1]++; }
         this.low = Math.min(this.low, state.sides[0].cash);
       }
     }

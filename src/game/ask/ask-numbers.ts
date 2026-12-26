@@ -1,5 +1,7 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { LOAN_AMOUNT, LOAN_INTEREST_RATE } from '../data/regions-challenges-goods';
+import { type AtlasBlock, type AtlasRow } from '../../atlas/types';
+import { atlasSiteAs } from '../../atlas/geo';
 import { atlasPercent } from '../../atlas/layout';
 import { atlasRegionKnown } from '../../atlas/panels';
 import { kernelCopy } from '../../kernel/state';
@@ -9,7 +11,7 @@ import { atlasCash, atlasList, atlasOffer, atlasSales } from '../play/atlas-quot
 import { atlasBagWorth, atlasGoalWords, atlasLead, atlasOpen, atlasPoints, atlasRegionName, atlasStepsOf, atlasTenths, atlasWorth } from '../play/atlas-view';
 import { atlasAssets } from '../play/atlas-assets';
 import { type AskRequest } from './ask-request';
-import { askCountsMoney, askFacts, askHead, askMapped, askPoints, askRow, type AskSaid, type AskTable, askText, askUpper } from './ask-parts';
+import { askButton, askCountsMoney, askDo, askFacts, askHead, askMapped, askPoints, askRow, type AskSaid, type AskTable, askText, askUpper } from './ask-parts';
 import { askOddsList } from './ask-rules';
 import { askEasy, askHeld } from './ask-contest';
 import { askSayPlanTab } from './ask-screen';
@@ -23,7 +25,7 @@ import { askSayPlanTab } from './ask-screen';
 // ============================================================================
 
 /** One place on the screen where a number stands. */
-interface AskPlaceOf { readonly what: string; readonly more: string }
+interface AskPlaceOf { readonly what: string; readonly more: string; /** Its exact value, where somebody named it in round figures. */ readonly is?: number; /** What everybody knows by heart, or chose: said only when somebody asks for the number itself. */ readonly plain?: true }
 const ASK_LISTED = 3;
 
 /** Every percentage on the screen that reads like this. */
@@ -32,21 +34,27 @@ function askPercentOf(c: AskTable, n: number): AskPlaceOf[] {
   for (const h of scene.heading) if (like(h.chance)) out.push({ what: `how likely ${foe} is to travel to ${atlasRegionName(s, h.region)} next`, more: `The arrow on the map shows it. It is a guess from what everybody can see, not its plan: about ${Math.max(1, Math.round(h.chance * 10))} of 10 such guesses come true.` });
   if (!alone && scene.ahead.chance !== null && like(Math.max(0.01, Math.min(0.99, scene.ahead.chance)))) out.push({ what: 'your chance to win the match', more: `It stands at the top. The rest is ${foe}'s.` });
   const sites = t.sites.flatMap((site, k) => (s.sides[0].closed[k] || !atlasRegionKnown(t.regions[site.region]) ? [] : [atlasOffer(s, k, bet)])).filter(offer => like(offer.chance)).sort((a, b) => Number(t.sites[b.site].region === here) - Number(t.sites[a.site].region === here));
-  for (const offer of sites.slice(0, ASK_LISTED)) { const at = t.sites[offer.site].region; out.push({ what: `your odds at ${t.sites[offer.site].name}${at === here ? '' : ` in ${atlasRegionName(s, at)}`}`, more: offer.chance >= 1 ? 'A sure win: it cannot fail.' : `Of ten attempts at ${atlasPercent(offer.chance)}, about ${Math.round(offer.chance * 10)} work.` }); }
-  if (scene.wait === '' && !s.over) for (const step of atlasStepsOf(scene).steps) { const at = /^(\d+) site (\d+)$/.exec(step.key); if (at && step.detail.startsWith(`${Math.round(n)}%`)) out.push({ what: `your odds at ${t.sites[Number(at[2])].name} when the plan gets there, on day ${at[1]}`, more: 'The plan counts what changes until then, so it can differ from the odds of now.' }); }
+  for (const offer of sites.slice(0, ASK_LISTED)) { const at = t.sites[offer.site].region; out.push({ what: `your odds at ${atlasSiteAs(t.sites[offer.site].name)}${at === here ? '' : ` in ${atlasRegionName(s, at)}`}`, more: offer.chance >= 1 ? 'A sure win: it cannot fail.' : `Of ten attempts at ${atlasPercent(offer.chance)}, about ${Math.round(offer.chance * 10)} work.` }); }
+  if (scene.wait === '' && !s.over) for (const step of atlasStepsOf(scene).steps) { const at = /^(\d+) site (\d+)$/.exec(step.key); if (at && step.detail.startsWith(`${Math.round(n)}%`)) out.push({ what: `your odds at ${atlasSiteAs(t.sites[Number(at[2])].name)} when the plan gets there, on day ${at[1]}`, more: 'The plan counts what changes until then, so it can differ from the odds of now.' }); }
   if (Math.round(n) === Math.round(LOAN_INTEREST_RATE * 100)) out.push({ what: 'what a loan costs every night', more: `${atlasCash(LOAN_AMOUNT * LOAN_INTEREST_RATE)} for each loan of ${atlasCash(LOAN_AMOUNT)}.` });
   return out;
 }
 
-/** Every sum on the screen that reads like this. */
+/** Every sum on the screen that reads like this; a large round one ("43K", "nearly 9k") also stands for the cash or the lead that it is rounded from. */
 function askSumOf(c: AskTable, n: number): AskPlaceOf[] {
-  const { s, scene, foe, alone, bet } = c, t = s.rules.tables, here = s.sides[0].region, { contest } = s.rules, like = (x: number): boolean => Math.abs(Math.round(x) - n) < 1, out: AskPlaceOf[] = [], add = (x: number, what: string, more: string): void => { if (x > 0 && like(x)) out.push({ what, more }); };
-  add(s.sides[0].cash, 'your cash', ''); if (!alone) add(s.sides[1].cash, `the cash of ${foe}`, ''); if (!alone && askCountsMoney(s)) add(Math.abs(atlasLead(s, scene.rival)), `the lead of ${atlasLead(s, scene.rival) >= 0 ? 'yours' : foe}`, 'The difference between both sides now.');
+  const exact = askSumNear(c, n, 1), unit = n % 1000 === 0 ? 1000 : n % 100 === 0 ? 100 : 10;
+  return exact.length > 0 || n < 1000 || n % 10 !== 0 ? exact : askSumNear(c, n, unit / 2 + 0.5, true);
+}
+function askSumNear(c: AskTable, n: number, slack: number, purses = false): AskPlaceOf[] {
+  const { s, scene, foe, alone, bet } = c, t = s.rules.tables, here = s.sides[0].region, { contest } = s.rules, like = (x: number): boolean => Math.abs(Math.round(x) - n) < slack, out: AskPlaceOf[] = [], add = (x: number, what: string, more: string, plain?: true): void => { if (x > 0 && like(x)) out.push({ what, more, ...(Math.round(x) === n ? {} : { is: Math.round(x) }), ...(plain ? { plain } : {}) }); };
+  add(s.sides[0].cash, 'your cash', '', true); if (!alone) add(s.sides[1].cash, `the cash of ${foe}`, ''); if (!alone && askCountsMoney(s)) add(Math.abs(atlasLead(s, scene.rival)), `the lead of ${atlasLead(s, scene.rival) >= 0 ? 'yours' : foe}`, 'The difference between both sides now.');
+  if (purses) return out;
   for (const i of askMapped(s)) {
     const name = atlasRegionName(s, i), open = atlasOpen(s, i).map(site => atlasOffer(s, site, bet));
     if (i !== here) add(kernelFare(s, 0, i), `the fare to ${name}`, 'It takes an action, too.');
-    if (open.length > 0) add(Math.max(...open.map(offer => offer.worth)), `what the best open site in ${name} is worth on average`, 'Wins and losses together, by the odds. The map shows it under “Best value”; the fare is not counted in it.');
-    for (const offer of open) { add(offer.prize, `the prize at ${t.sites[offer.site].name}`, `At ${atlasPercent(offer.chance)}, for a stake of ${atlasCash(offer.move.stake)}.`); add(offer.worth, `what an attempt at ${t.sites[offer.site].name} is worth on average`, 'Wins and losses together, by the odds.'); }
+    if (open.length > 0) add(Math.max(...open.map(offer => offer.worth)), `what the best open site in ${name} is worth on average`, `You get it by trying that site, not by going there: wins and losses together, by the odds.${i === here ? '' : ` The trip costs ${atlasCash(kernelFare(s, 0, i))}, and that is not counted in it.`} The map shows it under “Best value”.`);
+    for (const offer of open) { add(offer.prize, `the prize at ${atlasSiteAs(t.sites[offer.site].name)}`, `At ${atlasPercent(offer.chance)}, for a stake of ${atlasCash(offer.move.stake)}.`); add(offer.worth, `what an attempt at ${atlasSiteAs(t.sites[offer.site].name)} is worth on average`, 'Wins and losses together, by the odds.'); }
+    if (c.best?.t === 'challenge' && t.sites[c.best.site].region === i) add(c.best.stake, `what I would stake at ${atlasSiteAs(t.sites[c.best.site].name)}`, `You lose it only when the attempt fails.${c.best.stake === bet ? '' : ` The tab of the region has ${atlasCash(bet)} instead: you choose that amount above the sites.`}`);
     if (contest) add(kernelIncome(s, i), `what ${name} pays every night`, `${askUpper(askHeld(c, i))}.`);
     if (contest && contest.owners > 0) { add(kernelBusinessPrice(s, i, 0), `the price of ${t.business[i].name}, the business in ${name}`, ''); add(kernelBusinessPay(s, i, 0), `what ${t.business[i].name}, the business in ${name}, pays every night`, ''); }
   }
@@ -54,8 +62,27 @@ function askSumOf(c: AskTable, n: number): AskPlaceOf[] {
   for (const x of atlasAssets(s)) { add(x.price, `the price of ${x.name}`, `A business in ${atlasRegionName(s, x.region)}.`); add(x.nightly, `what ${x.name} pays a night`, ''); }
   if (s.rules.limited && s.rules.extraAllowed) add(kernelExtraPrice(s, 0), 'the price of one more action today', 'Each further one is dearer.');
   if (atlasSales(s).length > 0) add(atlasBagWorth(s), 'what everything in your bag sells for here', '');
-  add(bet, 'the most you stake on one attempt now', 'You choose it above the sites.'); add(LOAN_AMOUNT, 'one loan', `It costs ${atlasCash(LOAN_AMOUNT * LOAN_INTEREST_RATE)} a night.`);
+  add(bet, 'the most you stake on one attempt now', 'You choose it above the sites.', true); add(LOAN_AMOUNT, 'one loan', `It costs ${atlasCash(LOAN_AMOUNT * LOAN_INTEREST_RATE)} a night.`, true);
   const seen = new Set<string>(); return out.filter(x => !seen.has(x.what) && (seen.add(x.what), true));
+}
+
+/** Words of somebody who reads a number off the screen, or asks what it is. */
+const ASK_QUOTES = / (say|says|said|saying|show|shows|showing|shown|mean|means|meaning|number|numbers|figure|figures|what is|why|how come|a night|per night|nightly|every night|his|its|their|button|tab|map|screen|plan|adviser|advisor|chart) /;
+/** A sum that somebody has, lacks or owes is no number of the screen: "got 180 bucks", "1200 up", "210 left". */
+function askOwnSum(words: string, sum: number): boolean {
+  const all = words.split(' '), is = (word: string): boolean => { const m = /^\$?(\d[\d,]*(?:\.\d+)?)(k?)$/.exec(word); return m !== null && Math.abs(Number(m[1].replace(/,/g, '')) * (m[2] === 'k' ? 1000 : 1) - sum) < 0.5; };
+  return all.some((word, i) => is(word) && (/^(got|have|having|with|left|only|down|up|behind|ahead|short|under|over|borrow|borrowed|owe|owing|has|had)$/.test(all[i - 1] ?? '') || /^(bucks|left|up|down|behind|ahead|short|dollars)$/.test(all[i + 1] ?? '')));
+}
+
+/** The numbers of the screen that a question quotes and the answer says nothing about, each with what it is. */
+export function askQuoted(c: AskTable, r: AskRequest, told: readonly AtlasBlock[]): AtlasBlock[] {
+  if (c.s.over || ['chat', 'do', 'pick', 'handover'].includes(r.kind) || (r.kind === 'explain' && r.about === 'number')) return [];
+  const { s } = c, t = s.rules.tables, said = JSON.stringify(told), quotes = ASK_QUOTES.test(` ${r.words} `), near = (x: AskPlaceOf): number => Number(r.region !== null && x.what.includes(atlasRegionName(s, r.region))) + 2 * Number(r.site !== null && x.what.includes(atlasSiteAs(t.sites[r.site].name)));
+  const rows = [...(r.percent === null ? [] : [{ text: `${Math.round(r.percent)}%`, found: askPercentOf(c, r.percent) }]), ...r.amounts.filter(n => !askOwnSum(r.words, n)).map(n => ({ text: atlasCash(n), found: askSumOf(c, n).filter(x => quotes || near(x) > 0) }))].flatMap(({ text, found }) => {
+    const [first] = found.filter(x => !x.plain).sort((a, b) => near(b) - near(a)); if (!first) return [];
+    const exact = first.is === undefined ? text : atlasCash(first.is); return said.includes(exact) ? [] : [askRow(exact, `${first.what}${first.more === '' ? '' : `. ${first.more}`}`)];
+  }).slice(0, 2);
+  return rows.length === 0 ? [] : [askHead(rows.length === 1 ? 'The number you named' : 'The numbers you named'), askFacts(rows)];
 }
 
 /** What a number means: where it stands on the screen now, or what the numbers there mean in general. */
@@ -79,7 +106,7 @@ export function askSayNumber(c: AskTable, r: AskRequest): AskSaid {
     ([0, 1] as const).forEach(seat => { if (seat === 1 && alone) return; const value = kernelGoalValue(s, seat, s.rules.goal); if (!askCountsMoney(s) && value === n) found.push({ what: seat === 0 ? `your ${atlasGoalWords(s)}` : `the ${atlasGoalWords(s)} of ${foe}`, more: '' }); if (lead > 0) for (const i of askMapped(s)) if (s.sides[seat].influence[i] === n && n > 0 && (r.region === i || (r.region === null && i === here))) found.push({ what: `the influence of ${seat === 0 ? 'you' : foe} in ${atlasRegionName(s, i)}`.replace('of you ', 'you have '), more: `A lead of ${lead} holds a region.` }); });
   }
   if (r.region !== null) found.sort((a, b) => Number(b.what.includes(atlasRegionName(s, r.region!))) - Number(a.what.includes(atlasRegionName(s, r.region!))));
-  if (r.site !== null) found.sort((a, b) => Number(b.what.includes(t.sites[r.site!].name)) - Number(a.what.includes(t.sites[r.site!].name)));
+  if (r.site !== null) found.sort((a, b) => Number(b.what.includes(atlasSiteAs(t.sites[r.site!].name))) - Number(a.what.includes(atlasSiteAs(t.sites[r.site!].name))));
   const [first, ...others] = found;
   const general = askFacts([
     askRow('A percentage at a site', 'your odds there: how often such an attempt works'), alone || s.over ? null : askRow('A percentage at an arrow', `how likely ${foe} is to go there next`), scene.ahead.chance === null ? null : askRow('The percentage at the top', 'your chance to win the match'),
@@ -87,7 +114,7 @@ export function askSayNumber(c: AskTable, r: AskRequest): AskSaid {
   ]);
   if (!first) return { title: said === '' ? 'Percentages are chances, sums with a plus are averages.' : `I do not find ${said} on the screen now.`, blocks: [...(said === '' ? [] : [askText('These are the numbers it shows:')]), general], next };
   return {
-    title: `${said} is ${first.what}.`,
+    title: `${first.is === undefined ? said : atlasCash(first.is)} is ${first.what}.`,
     blocks: [...(first.more === '' ? [] : [askText(first.more)]), ...(others.length > 0 ? [askText(`It also stands for ${atlasList(others.slice(0, ASK_LISTED).map(x => x.what))}.`)] : [])],
     next: r.percent !== null ? ['What do my odds depend on?', alone ? 'How do I win?' : `What will ${foe} do next?`, 'What should I do now?'] : next
   };
@@ -105,7 +132,7 @@ export function askSayCeiling(c: AskTable, r: AskRequest): AskSaid {
         sure > 0 ? askRow('Your sure win', s.over ? 'once a day' : ready ? `ready: the first attempt today at a site of ${askEasy(sure)}` : 'used up for today') : null, askRow(sure > 0 ? 'Every other attempt' : 'An attempt', `${top} at most, however strong you are`),
         ...(s.over ? [] : offers.slice(0, 4).map(offer => askRow(t.sites[offer.site].name, `${atlasPercent(offer.chance)}, wins ${atlasCash(offer.prize)}`))), !alone && s.sides[1].who.talents.sure > 0 ? askRow(foe, 'has a sure win once a day, too') : null
       ]),
-      askText(`${sure > 0 ? `Only ${side.who.ability} shows 100%, and a site at 100% cannot be lost. After it the others fall back to their own odds, so the plan shows less for them.` : `No character is certain of a site, except the one whose ability says so.`}${full.length >= 2 && best ? ` Where several sites show ${top}, the prize decides: ${t.sites[best.site].name} is worth most here.` : ''}`)
+      askText(`${sure > 0 ? `Only ${side.who.ability} shows 100%, and a site at 100% cannot be lost. After it the others fall back to their own odds, so the plan shows less for them.` : `No character is certain of a site, except the one whose ability says so.`}${full.length >= 2 && best ? ` Where several sites show ${top}, the prize decides: ${atlasSiteAs(t.sites[best.site].name)} is worth most here.` : ''}`)
     ], next
   };
 }
@@ -114,6 +141,15 @@ export function askSayCeiling(c: AskTable, r: AskRequest): AskSaid {
 export function askSayPlanOdds(c: AskTable, r: AskRequest): AskSaid {
   const { s, scene, bet } = c, t = s.rules.tables, next = ['What do my odds depend on?', 'What does the Plan tab show?', 'What should I do now?'];
   if (scene.wait !== '' || s.over) return askSayPlanTab(c);
+  const { best } = c, risked = r.percent === null && r.amounts.length > 0 && best?.t === 'challenge' && (r.site === null || r.site === best.site) ? best : null;
+  if (risked && risked.stake !== bet) { // "the adviser says $130, the tab says $200"
+    const [mine, tab] = [atlasOffer(s, risked.site, risked.stake), atlasOffer(s, risked.site, bet)], row = (label: string, offer: typeof mine): AtlasRow => askRow(label, `${atlasCash(offer.move.stake)} staked: ${atlasPercent(offer.chance)} to win ${atlasCash(offer.prize)}, and ${atlasCash(offer.move.stake)} lost if it fails`);
+    return {
+      title: `Both are right: a lost attempt costs its stake, and I would stake ${atlasCash(risked.stake)} where the tab has ${atlasCash(bet)}.`,
+      blocks: [askHead(t.sites[risked.site].name), askFacts([row('My recommendation', mine), row('The tab of the region', tab)]), askText('The odds are the same. The smaller stake loses less and wins less: I fit it to the odds and to the cash you have. What you lose or win is what stands beside the button that you press, and you choose the amount of the tab above its sites.'), askDo([askButton(c, risked)])],
+      offers: [askButton(c, risked)], next: ['How much should I stake?', ...next.slice(0, 1), next[2]]
+    };
+  }
   const plan = atlasStepsOf(scene), now = (site: number): number => atlasOffer(s, site, bet).chance;
   const steps = plan.steps.flatMap(step => { const at = /^(\d+) site (\d+)$/.exec(step.key), odds = /^(\d+)%/.exec(step.detail); return at && odds ? [{ day: Number(at[1]), site: Number(at[2]), odds: Number(odds[1]) }] : []; }), differs = steps.filter(x => x.odds !== Math.round(now(x.site) * 100));
   const step = steps.find(x => x.site === r.site) ?? differs.find(x => x.odds === r.percent || Math.round(now(x.site) * 100) === r.percent) ?? differs[0] ?? steps[0];

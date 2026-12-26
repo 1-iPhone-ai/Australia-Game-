@@ -67,15 +67,30 @@ test('a forecast knows that a loan will be paid back', () => {
   assert.ok(owed.end[0] < free.end[0], 'a loan costs something'); assert.ok(free.end[0] - owed.end[0] < forever, `but not the interest of every night to the end: ${Math.round(free.end[0] - owed.end[0])} of ${forever}`);
 });
 
+test('the plan shows every step of today that its button approves, in order and with its price', t => {
+  let plans = 0, twice = 0, tries = 0;
+  for (let n = 0; n < 96; n++) {
+    const kind = n % 3 === 2 ? 'apart' : 'meeting', scene = position(g, { kind, day: 3 + n % 26, spent: n % 4, who: n % 4, foe: (n + 1 + (n >> 2)) % 4, goal: ['money', 'challenges', 'regions', 'netWorth'][(n >> 2) % 4], n: 3000 + n }), { s } = scene, plan = g.atlasPlanView(scene), today = plan.today ?? [];
+    if (!plan.act) continue; plans++;
+    const again = (step, k) => step.move.t === 'challenge' && today.slice(0, k).some(x => x.move.t === 'challenge' && x.move.site === step.move.site), rows = plan.steps.filter(row => row.when === `Day ${s.day}`), told = today.filter((step, k) => !again(step, k));
+    assert.deepEqual(rows.map(row => row.title), told.map(step => step.title), `position ${n}`); assert.equal(plan.act.move.title, `Play today’s ${rows.length} steps`); assert.equal(new Set(plan.steps.map(row => row.key)).size, plan.steps.length, 'no two rows share a key');
+    told.forEach((step, k) => { if (step.move.t === 'extra' || step.move.t === 'back') assert.equal(rows[k].detail.split(' ')[0], step.cost > 0 ? g.atlasCash(step.cost) : 'free', `${step.title} on day ${s.day}`); });
+    today.forEach((step, k) => { if (again(step, k)) { tries++; assert.match(rows.find(row => row.key === `${s.day} site ${step.move.site}`).detail, /retry if it fails/); } });
+    if (new Set(rows.map(row => row.title)).size < rows.length) twice++;
+    assert.ok(plan.steps.length <= 10, `${plan.steps.length} rows`);
+  }
+  t.diagnostic(`${plans} plans, ${twice} with the same move twice a day, ${tries} second tries`); assert.ok(plans > 70 && twice > 10 && tries > 4);
+});
+
 test('who follows every recommendation is never told that the choices cost something, in 200 matches', t => {
-  const BLAME = /choice|mistake|should have|wrong|wasted|better move|lost through|missed/i, plain = text => Number(text.replace(/[\u2060$,+]/g, '').replace('−', '-').replace(/ .*$/, '')); let bars = 0, attempts = 0;
+  const BLAME = /choice|mistake|should have|wrong|wasted|better move|lost through|missed/i, plain = text => Number(text.replace(/[\u2060$,+]/g, '').replace('−', '-').replace(/ .*$/, '')); let bars = 0, attempts = 0, bought = 0;
   for (let n = 0; n < 200; n++) {
     const over = n % 4 !== 3, goal = ['money', 'netWorth', 'money', 'challenges', 'regions'][n % 5], scene = position(g, { adviser: true, over, day: 4 + n % 25, spent: 0, who: n % 4, foe: (n + 1 + (n >> 2)) % 4, goal, n: 2000 + n }), { s, past } = scene;
     const own = past.moves.filter(({ out }) => out.seat === 0 && out.move.t === 'challenge'), said = g.atlasWhy(scene), shown = said.blocks.find(b => b.kind === 'bars')?.rows ?? [];
     if (goal === 'money' || goal === 'netWorth') for (const { day, out } of own) { attempts++; assert.ok(out.expected > 0, `day ${day}: a recommended attempt was worth ${out.expected} on average`); }
     assert.ok(past.tried[0] >= 0, 'the sites tried are never a loss on average');
-    if (goal !== 'regions') { bars++; assert.equal(shown.length, 3); assert.equal(g.atlasSum(shown.map(r => r.value)), Math.round(g.kernelGoalValue(s, 0, goal) - g.kernelGoalValue(s, 1, goal)), 'the bars add up to the lead'); for (const r of shown) assert.equal(plain(r.text), r.value + 0, `${r.label}: ${r.text}`); }
+    if (goal !== 'regions') { bars++; const more = goal !== 'challenges' && past.moves.some(({ out }) => out.move.t === 'extra'); if (more) bought++; assert.equal(shown.some(r => r.label === 'Extra actions'), more, 'extra actions have a bar of their own as soon as somebody bought one, except where points decide'); assert.equal(shown.length, more ? 4 : 3); assert.equal(g.atlasSum(shown.map(r => r.value)), Math.round(g.kernelGoalValue(s, 0, goal) - g.kernelGoalValue(s, 1, goal)), 'the bars add up to the lead'); for (const r of shown) assert.equal(plain(r.text), r.value + 0, `${r.label}: ${r.text}`); }
     for (const text of [said.title, ...said.blocks.flatMap(b => (b.kind === 'bars' ? b.rows.map(r => r.label) : [b.text]))]) assert.doesNotMatch(text, BLAME);
   }
-  t.diagnostic(`${bars} explanations with bars, ${attempts} recommended attempts`); assert.ok(bars === 160 && attempts > 5000);
+  t.diagnostic(`${bars} explanations with bars, ${bought} of them with extra actions, ${attempts} recommended attempts`); assert.ok(bars === 160 && attempts > 5000 && bought > 20 && bought < 160);
 });

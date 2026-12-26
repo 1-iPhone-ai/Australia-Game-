@@ -24,6 +24,8 @@ export interface MindToday {
   readonly dusks: readonly KernelState[];
   /** What the player's day goes on with (mindOwnDay). */
   readonly first: KernelMove | null;
+  /** The very next move of this plan: selling, loans and second tries count here, too. */
+  readonly next: KernelMove | null;
 }
 /** The same for the days after today, added up: one entry per evening, from tonight (nothing yet) to the last. `owned` = the businesses each side has bought by the end (one bit per region), where they can be bought. */
 export interface MindLater { readonly gains: ReadonlyArray<readonly [number, number]>; readonly dice: ReadonlyArray<readonly [number, number]>; readonly owned?: readonly [number, number] }
@@ -55,9 +57,9 @@ export interface MindCourse { readonly today: MindToday; readonly later: MindLat
 /** Selling, loans, one more action and a second try prepare or repeat something: they are nobody's first idea of the day. */
 export const mindAside = (move: KernelMove): boolean => move.t === 'sell' || move.t === 'repay' || move.t === 'borrow' || move.t === 'extra' || (move.t === 'challenge' && move.retry === true);
 /** One side's day. Gives its first idea back. */
-function mindDay(s: KernelState, seat: KernelSeat, next: () => KernelMove | null, spread: KernelSpread): KernelMove | null {
+function mindDay(s: KernelState, seat: KernelSeat, next: () => KernelMove | null, spread: KernelSpread, made?: (move: KernelMove) => void): KernelMove | null {
   let first: KernelMove | null = null;
-  for (let n = 0; n < 60; n++) { const move = next(); if (move === null) break; if (first === null && !mindAside(move)) first = move; kernelExpect(s, seat, move, spread); }
+  for (let n = 0; n < 60; n++) { const move = next(); if (move === null) break; if (first === null && !mindAside(move)) first = move; made?.(move); kernelExpect(s, seat, move, spread); }
   return first;
 }
 /** The steady player of a forecast. On a contested map it counts what the land pays, but does not try to read the other side's mind: that would cost six times as long. */
@@ -71,24 +73,25 @@ export function mindLastNight(s: KernelState): void {
 /**
  * Finishes the player's own day on averages, as the adviser of this match says. Where it looks ahead (mindLooksAhead),
  * its next move comes first, and then the day goes on as it expects it to when it weighs that move. Another way to play (`style`) is
- * played as it is described. Gives the first idea of the day back (mindAside), null when there was none.
+ * played as it is described. Gives the first idea of the day back (mindAside), null when there was none; `made` hears of every move.
  */
-export function mindOwnDay(s: KernelState, style: MindStyle = MIND_STEADY, spread: KernelSpread = { v: [0, 0], strict: true }): KernelMove | null {
-  if (style !== MIND_STEADY || !mindLooksAhead(s)) return mindDay(s, 0, () => (s.rules.contest ? mindForage(s, 0, style) : mindTour(s, 0, style)), spread);
+export function mindOwnDay(s: KernelState, style: MindStyle = MIND_STEADY, spread: KernelSpread = { v: [0, 0], strict: true }, made?: (move: KernelMove) => void): KernelMove | null {
+  if (style !== MIND_STEADY || !mindLooksAhead(s)) return mindDay(s, 0, () => (s.rules.contest ? mindForage(s, 0, style) : mindTour(s, 0, style)), spread, made);
   let first: KernelMove | null = null;
   for (let n = 0; n < 30; n++) { // selling and loans are no real choice: they come before it
     const move = mindLook(s, 0, MIND_FAR, style); if (move === null) return first;
     if (!mindAside(move)) first = move;
-    kernelExpect(s, 0, move, spread); if (move.t !== 'sell' && move.t !== 'repay' && move.t !== 'borrow') break;
+    made?.(move); kernelExpect(s, 0, move, spread); if (move.t !== 'sell' && move.t !== 'repay' && move.t !== 'borrow') break;
   }
-  const rest = mindDay(s, 0, () => mindSteadily(s, 0, style), spread);
+  const rest = mindDay(s, 0, () => mindSteadily(s, 0, style), spread, made);
   return first ?? rest;
 }
 
 /** Finishes today on averages: the player as the adviser says, the other side in the style of `foe`. `s` is used up (pass a copy). */
 export function mindToday(s: KernelState, style: MindStyle = MIND_STEADY, foe: MindStyle = MIND_STEADY): MindToday {
   const goal = s.rules.goal, now = [kernelGoalValue(s, 0, goal), kernelGoalValue(s, 1, goal)], spread: KernelSpread = { v: [0, 0], strict: true };
-  const first = s.turn === 0 ? mindOwnDay(s, style, spread) : null; s.turn = 1;
+  let next: KernelMove | null = null;
+  const first = s.turn === 0 ? mindOwnDay(s, style, spread, move => { next ??= move; }) : null; s.turn = 1;
   // On a contested map every move of the player can send the other side somewhere else today, so its ways are averaged from tonight on.
   const ways = s.rules.contest && s.rules.duel ? MIND_WAYS : [1], part = 1 / ways.length, gain: [number, number] = [-now[0], -now[1]], dice: [number, number] = [spread.v[0], 0];
   const dusks = ways.map(way => {
@@ -98,7 +101,7 @@ export function mindToday(s: KernelState, style: MindStyle = MIND_STEADY, foe: M
     gain[0] += part * mindValue(c, 0, 1); gain[1] += part * mindValue(c, 1, 1); dice[1] += part * own.v[1];
     return c;
   });
-  return { gain, dice, evening: s, dusks, first };
+  return { gain, dice, evening: s, dusks, first, next };
 }
 
 /** Plays from the end of today to the end of the match, in every way to travel, and averages what each side adds. */

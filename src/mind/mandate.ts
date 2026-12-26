@@ -191,7 +191,7 @@ function mandateLandMove(s: KernelState, m: Mandate, gained: number): KernelMove
   for (const site of s.rules.tables.sitesIn[region]) {
     if (side.closed[site] >= 0.5) continue;
     const sure = side.abilityLeft >= 1 && side.who.talents.sure >= s.rules.tables.sites[site].difficulty, shown = kernelChance(s, 0, site), chance = sure ? 1 : shown;
-    const stake = Math.max(MINIMUM_WAGER, Math.floor(Math.min(m.stake, mandateLeft(m, gained), (side.cash - m.keep) * 0.45, kernelStakeLimit(s, 0, site)) / 10) * 10), move: KernelMove = { t: 'challenge', site, stake, ...(sure ? { ability: true } : {}) };
+    const stake = Math.max(MINIMUM_WAGER, Math.floor(Math.min(m.stake, mandateLeft(m, gained), (side.cash - m.keep) * (sure ? 1 : 0.45), kernelStakeLimit(s, 0, site)) / 10) * 10), move: KernelMove = { t: 'challenge', site, stake, ...(sure ? { ability: true } : {}) };
     if (chance > top && chance >= 0.4 && may(move)) { best = move; top = chance; }
   }
   return best;

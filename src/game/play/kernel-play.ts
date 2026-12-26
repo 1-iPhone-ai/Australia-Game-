@@ -284,6 +284,8 @@ export class KernelPlay {
 
   /** The match so far, read from its journal. Every screen that looks back asks here. */
   past(): KernelChronicle { return this.chronicle.follow(this.journal(), kernelCountsIn(this.hands().live().gameState)); }
+  /** Reads on in it for about so many milliseconds. True when nothing is left: a long match takes a third of a second in one go. */
+  readOn(ms: number): boolean { const until = performance.now() + ms; return this.chronicle.follow(this.journal(), kernelCountsIn(this.hands().live().gameState), () => performance.now() > until).whole; }
 
   /** The forecast of the match as it stands. It is worked out once for a position, so every screen that looks ahead shows the same numbers. What else changes in the match (a message, a setting of the screen) changes no position. */
   outlook(): MindForecast {
@@ -295,8 +297,11 @@ export class KernelPlay {
     return outlook;
   }
 
-  /** The same forecast for another position of this match (a move that was only imagined), or for another way to go on. */
-  foresee(s: KernelState, style?: MindStyle, anew?: boolean): MindForecast { if (!this.past().first) this.habits.begins(this.look()); return mindForecast(s, this.level, this.habits, style, anew); }
+  /** The same forecast for another position of this match (a move that was only imagined), or for another way to go on. A position of last evening is told as it was seen then. */
+  foresee(s: KernelState, style?: MindStyle, anew?: boolean): MindForecast {
+    const { first, dawn } = this.past(); if (!first) this.habits.begins(this.look());
+    return mindForecast(s, this.level, (dawn && s.day < dawn.day && this.habits.yesterday) || this.habits, style, anew);
+  }
 
   /** What the adviser recommends to the player now, for the stake that was chosen. Null = end the day. */
   advice(stake: number | null = null): KernelMove | null { return atlasAdvice({ s: this.look(), stake, ahead: this.outlook(), foresee: (state, style, anew) => this.foresee(state, style, anew), aim: this.aim() }); }

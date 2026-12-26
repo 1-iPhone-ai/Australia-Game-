@@ -1,5 +1,6 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { type AtlasMove, type AtlasRow } from '../../atlas/types';
+import { atlasSiteAs } from '../../atlas/geo';
 import { atlasPercent } from '../../atlas/layout';
 import { type KernelState } from '../../kernel/state';
 import { kernelHolder, type KernelMove } from '../../kernel/play';
@@ -24,15 +25,15 @@ import { askGripOf, askHeld } from './ask-contest';
 /** Every change of a region's holder, in order: by a move, by a decision of the region, or overnight. */
 export const askChangedHands = ({ scene }: AskTable, region: number): readonly KernelHold[] => scene.past.holds.filter(x => x.region === region);
 /** How somebody came to hold it. */
-function askTookBy(s: KernelState, { out, asked }: KernelHold): string {
+export function askTookBy(s: KernelState, { out, asked }: KernelHold): string {
   const move = out?.move;
-  return move?.t === 'challenge' ? ` by winning ${s.rules.tables.sites[move.site].name}` : move?.t === 'back' ? ' by backing it' : move?.t === 'stake' ? ` with a stake of ${atlasCash(move.amount)}` : move?.t === 'decide' ? ` when “${asked}” was decided` : '';
+  return move?.t === 'challenge' ? ` by winning ${atlasSiteAs(s.rules.tables.sites[move.site].name)}` : move?.t === 'back' ? ' by backing it' : move?.t === 'stake' ? ` with a stake of ${atlasCash(move.amount)}` : move?.t === 'decide' ? ` when “${asked}” was decided` : '';
 }
 /** What ended it: "until influence faded on day 8", "until day 9, when Explorer backed it". */
 function askLostBy(s: KernelState, { day, out, asked }: KernelHold, who: (seat: number) => string): string {
   if (out === null) return `until influence faded on day ${day}`;
   const { move, seat } = out, name = who(seat);
-  return `until day ${day}, when ${move.t === 'challenge' ? `${name} won ${s.rules.tables.sites[move.site].name}` : move.t === 'back' ? `${name} backed it` : move.t === 'stake' ? `${name} staked as much there` : move.t === 'cashout' ? `${name} gave it up` : `“${asked}” was decided`}`;
+  return `until day ${day}, when ${move.t === 'challenge' ? `${name} won ${atlasSiteAs(s.rules.tables.sites[move.site].name)}` : move.t === 'back' ? `${name} backed it` : move.t === 'stake' ? `${name} staked as much there` : move.t === 'cashout' ? `${name} gave it up` : `“${asked}” was decided`}`;
 }
 
 /** "Since when does he have Victoria? I didn't even notice." */

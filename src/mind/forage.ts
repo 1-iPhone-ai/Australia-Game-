@@ -31,6 +31,8 @@ export interface MindStyle {
   readonly blur: number;
   /** The most it ever stakes. */
   readonly cap: number;
+  /** The most it puts on a certain win, where nothing is at risk (`cap`, when left out). */
+  readonly sure?: number;
   /** Leaves a region when what is left there brings less than this share of the best average elsewhere. */
   readonly leave: number;
   /** A region it does not leave before nothing pays there any more. */
@@ -120,7 +122,7 @@ export function mindSurvey(s: KernelState, seat: KernelSeat, style: MindStyle, s
     const shown = mindChances[k], most = Math.min(style.cap, cash, limit < 0 ? kernelStakeLimit(s, seat, k) : limit), { reward, difficulty } = t.sites[k], part = curved ? rulePayShare(shown) : 1, mastery = kernelMeanMastery(side, k);
     const stake = mindShare(cash, most, reward * part * talents.prize * streak * mastery, shown, style); // the prize for a dollar: kernelMeanPrize, factor by factor
     if (stake <= 0) continue;
-    const p = difficulty <= sure ? 1 : shown, bet = p === 1 ? Math.floor(most / 10) * 10 : stake;
+    const p = difficulty <= sure ? 1 : shown, bet = p === 1 ? Math.floor((style.sure === undefined ? most : Math.min(style.sure, cash, limit < 0 ? kernelStakeLimit(s, seat, k) : limit)) / 10) * 10 : stake;
     const prize = bet * reward * part * talents.prize * streak * mastery;
     let gain = p * prize - (1 - p) * bet, wins = p;
     if (talents.second >= 0 && side.abilityLeft > 0) { const again = Math.min(0.95, shown + talents.second), use = Math.min(1, side.abilityLeft) * (1 - p); gain += use * (again * prize - (1 - again) * bet); wins += use * again; }

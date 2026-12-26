@@ -86,7 +86,7 @@ import { v99InventoryCategory, v99ResourceBasePrice } from '../screens/play-scre
 import { isV101Match } from '../data/foundations-v101';
 import { V101_COPILOT_CAP_DEFAULT, type V101CoPilotCapInput, v101CoPilotCapMarkTouched, v101CoPilotCapNote, v101CoPilotCapTouched, v101CoPilotShownCap } from '../screens/settings-truth';
 import { v101AskIntentLayerKind, v101ObjectiveTokenAlignment } from '../advice/advice-you-can-trust';
-import { V101_DOWNLOAD_REVOKE_MS } from '../core/engine-integrity';
+import { copyText, V101_DOWNLOAD_REVOKE_MS } from '../core/engine-integrity';
 import { type V113Hub } from '../screens/settings-layers';
 import { isV111Match, type V111AdviceMove, V111AdviceMoveRow, type V111ControlModeBefore, v111GuardianActions } from '../data/foundations-v111';
 import { MatchAdviceCard, type MatchOutlook } from '../play/match-outlook';
@@ -2527,7 +2527,7 @@ export const AutoModeDiagnosticsDrawerComponent: React.FC<AutoModeDiagnosticsDra
   const [selectedActorId, setSelectedActorId] = React.useState<number | string>(0);
   type DiagnosticsTab = 'traces' | 'hysteresis' | 'plans' | 'guardian' | 'packages' | 'export';
   const [activeTab, setActiveTab] = React.useState<DiagnosticsTab>('traces');
-  const [copyFeedback, setCopyFeedback] = React.useState<boolean>(false);
+  const [copyFeedback, setCopyFeedback] = React.useState('');
 
   React.useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -2673,11 +2673,10 @@ export const AutoModeDiagnosticsDrawerComponent: React.FC<AutoModeDiagnosticsDra
   };
 
   const handleCopyExportJson = () => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(JSON.stringify(diagExportBundle, null, 2));
-      setCopyFeedback(true);
-      setTimeout(() => setCopyFeedback(false), 2000);
-    }
+    copyText(JSON.stringify(diagExportBundle, null, 2)).then(copied => {
+      setCopyFeedback(copied ? '✓ Copied!' : 'The browser did not allow it');
+      setTimeout(() => setCopyFeedback(''), 2000);
+    });
   };
 
   return (
@@ -3094,7 +3093,7 @@ export const AutoModeDiagnosticsDrawerComponent: React.FC<AutoModeDiagnosticsDra
                     onClick={handleCopyExportJson}
                     className="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition cursor-pointer"
                   >
-                    {copyFeedback ? '✓ Copied!' : '📋 Copy JSON'}
+                    {copyFeedback || '📋 Copy JSON'}
                   </button>
                   <button
                     type="button"
@@ -5686,7 +5685,7 @@ export const CommandCenterDashboardModal: React.FC<CommandCenterDashboardModalPr
   const [previewedRecId, setPreviewedRecId] = safeUseState<string | null>(null);
   const [showWhyRecId, setShowWhyRecId] = safeUseState<string | null>(null);
   const [jsonSearchFilter, setJsonSearchFilter] = safeUseState('');
-  const [copiedJson, setCopiedJson] = safeUseState(false);
+  const [copiedJson, setCopiedJson] = safeUseState('');
 
   if (!isOpen) return null;
 
@@ -5711,9 +5710,10 @@ export const CommandCenterDashboardModal: React.FC<CommandCenterDashboardModalPr
   ];
 
   const handleCopyJson = () => {
-    navigator.clipboard.writeText(JSON.stringify(commandCenterState, null, 2));
-    setCopiedJson(true);
-    setTimeout(() => setCopiedJson(false), 2000);
+    copyText(JSON.stringify(commandCenterState, null, 2)).then(copied => {
+      setCopiedJson(copied ? 'Copied!' : 'The browser did not allow it');
+      setTimeout(() => setCopiedJson(''), 2000);
+    });
   };
 
   // Alternative Moves for Tab 2 (Next Move)
@@ -6616,7 +6616,7 @@ export const CommandCenterDashboardModal: React.FC<CommandCenterDashboardModalPr
                       onClick={handleCopyJson}
                       className="px-3 py-1 bg-purple-900 hover:bg-purple-800 text-purple-200 text-xs font-semibold rounded border border-purple-700 cursor-pointer"
                     >
-                      {copiedJson ? 'Copied!' : 'Copy JSON'}
+                      {copiedJson || 'Copy JSON'}
                     </button>
                   </div>
                 </div>

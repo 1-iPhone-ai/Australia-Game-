@@ -1,4 +1,5 @@
 // <imports> written by `npm run imports`: do not edit this block
+import { MINIMUM_WAGER } from '../data/regions-challenges-goods';
 import { REGION_MIN_CONTROL_STAKE } from '../assistants/command-center';
 import { type AtlasBlock, type AtlasRegionPanel, type AtlasRow } from '../../atlas/types';
 import { type KernelEvent, kernelSeasonOn } from '../../kernel/tables';
@@ -9,7 +10,7 @@ import { kernelFadingShare } from '../../kernel/night';
 import { kernelCapital } from '../../kernel/story';
 import { mindOptions } from '../../mind/contend';
 import { type MindForecast } from '../../mind/forecast';
-import { atlasCash, atlasList, atlasPlus, atlasStakes } from './atlas-quotes';
+import { atlasCash, atlasList, atlasPlus, atlasStakes, atlasTens } from './atlas-quotes';
 import { atlasAbout, atlasBest, atlasChance, atlasMoveOf, atlasMoveRow, atlasRegionName, type AtlasScene } from './atlas-view';
 import { askEventName } from '../ask/ask-parts';
 import { askFareOf, askOddsOf } from '../ask/ask-rules';
@@ -106,12 +107,12 @@ export function atlasInvestReason(s: KernelState, r: number): string {
   return `${s.levels[r] > 0 ? 'One more step pays' : 'It pays'} ${atlasCash(pay)} a night from tonight: ${atlasCash(pay * nights)} until the end, for ${atlasCash(kernelBusinessPrice(s, r, 0))}.${s.owners[r] === -1 ? ' Only one of you can own it.' : ''}`;
 }
 
-/** What the map offers here, in a few words beside its button. */
+/** What the map offers here and what it costs, in a few words beside its button. */
 export function atlasOfferWords(s: KernelState, rival: string, move: KernelMove): string {
-  if (move.t === 'invest') return `Pays ${atlasCash(kernelBusinessPay(s, move.region, 0))} a night from tonight, ${atlasCash(kernelBusinessPay(s, move.region, 0) * (s.rules.totalDays - s.day))} until the end`;
+  if (move.t === 'invest') return `${atlasCash(kernelBusinessPrice(s, move.region, 0))}. Pays ${atlasCash(kernelBusinessPay(s, move.region, 0))} a night from tonight, ${atlasCash(kernelBusinessPay(s, move.region, 0) * (s.rules.totalDays - s.day))} until the end`;
   if (move.t !== 'back') return '';
-  const push = s.rules.contest!.push, holds = atlasTakesHold(s, rival, move.region, push);
-  return `${push} more influence${holds === '' ? '' : ` ${holds}`}`;
+  const push = s.rules.contest!.push, price = kernelBackingPrice(s, 0), holds = atlasTakesHold(s, rival, move.region, push);
+  return `${price > 0 ? `${atlasCash(price)} for ` : 'Free: '}${push} more influence${holds === '' ? '' : `, which ${holds}`}`;
 }
 
 /** What the map adds to a trip there. */
@@ -182,11 +183,11 @@ export function atlasAnswers({ s, ahead, foresee }: AtlasOutlook): AtlasAnswers 
 }
 /** What the adviser recommends now. Today's decision goes to the option with the best forecast, which is what its tab shows beside it. `most` = no attempt may take more. */
 export function atlasAdvice(scene: AtlasOutlook & Pick<AtlasScene, 'stake' | 'aim'> & { readonly most?: number }): KernelMove | null {
-  const { s, aim } = scene, { bet } = atlasStakes(s, scene.stake, scene.most), move = atlasBest(s, bet, undefined, undefined, undefined, aim ?? null);
+  const { s, aim, most = Infinity } = scene, { bet } = atlasStakes(s, scene.stake, most), within = (move: KernelMove | null): KernelMove | null => (move?.t === 'challenge' && move.stake > most ? { ...move, stake: Math.max(MINIMUM_WAGER, atlasTens(most)) } : move), move = within(atlasBest(s, bet, undefined, undefined, undefined, aim ?? null)); // a certain win would take more
   if (!atlasAsked(s) || (move && atlasBeforeAll.has(move.t))) return move;
   const answer = atlasAnswers(scene)!.best;
   if (answer) return answer;
-  return atlasBest(atlasPassed(s), bet);
+  return within(atlasBest(atlasPassed(s), bet));
 }
 /** Moves that take no action and come before a decision: with the money in hand its options are easier to weigh. */
 export const atlasBeforeAll: ReadonlySet<KernelMove['t']> = new Set<KernelMove['t']>(['sell', 'repay', 'borrow']);

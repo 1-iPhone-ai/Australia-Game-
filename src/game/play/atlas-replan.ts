@@ -1,4 +1,5 @@
 // <imports> written by `npm run imports`: do not edit this block
+import { atlasSiteAs } from '../../atlas/geo';
 import { atlasPercent } from '../../atlas/layout';
 import { kernelCopy, type KernelState } from '../../kernel/state';
 import { kernelHolder, type KernelMove, kernelMoveCost, kernelRefusal } from '../../kernel/play';
@@ -48,7 +49,7 @@ function replanDeed({ s, past, rival }: AtlasScene, regions: readonly number[]):
   for (const r of [...regions, ...did.filter(out => out.took).map(out => replanPlace(s, out.move)), ...did.filter(out => out.move.t !== 'sell').map(out => replanPlace(s, out.move))]) {
     const name = atlasRegionName(s, r), there = did.filter(out => replanPlace(s, out.move) === r), won = there.find(out => out.move.t === 'challenge' && out.won === true)?.move;
     if (there.some(out => out.took) && kernelHolder(s, r) === 1) return `${rival} took ${name} last night`;
-    if (won?.t === 'challenge') return `${rival} won “${s.rules.tables.sites[won.site].name}” last night`;
+    if (won?.t === 'challenge') return `${rival} won ${atlasSiteAs(s.rules.tables.sites[won.site].name)} last night`;
     if (there.some(out => out.move.t === 'back')) return `${rival} backed ${name} last night`;
     if (there.some(out => out.move.t === 'travel') && s.sides[1].region === r) return `${rival} went to ${name} last night`;
   }

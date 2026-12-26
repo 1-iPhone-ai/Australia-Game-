@@ -3,7 +3,10 @@ import React, { useMemo, useState } from 'react';
 import { type AtlasArrow, type AtlasBadge, type AtlasLayer, type AtlasMapRegion, type AtlasMapView, type AtlasRegionId, type AtlasSite, type AtlasVisitor } from './types';
 import { atlasColour } from './theme';
 import { ATLAS_ACT_CALLOUT, ATLAS_HUBS, ATLAS_OUTLINES, ATLAS_REGION_IDS, atlasPoint } from './geo';
-import { ATLAS_CLEAR_SPACE, atlasArrowCurve, atlasArrowTags, type AtlasBox, atlasLayoutTags, atlasMarkerSpot, atlasPercent, atlasWordSpots } from './layout';
+import {
+  ATLAS_CLEAR_SPACE, atlasArrowCurve, atlasArrowTags, type AtlasBox, atlasInRegion, atlasLayoutTags, atlasMarkerSpot, atlasPercent, atlasRunsThrough,
+  atlasWordSpots,
+} from './layout';
 // </imports>
 // The map of Australia: the playing field of the Atlas. Drawn from data only; pressing a place selects it and does nothing else.
 
@@ -86,8 +89,8 @@ export const AtlasMap = React.memo(function AtlasMap({ view, layer, selected, ne
   const pale = (r: AtlasMapRegion): boolean => shaded ? r.worth >= 3 : layer === 'rival' ? r.rival > 0 : r.holder === 'foe';
   const lined = (r: AtlasMapRegion): boolean => layer === 'hold' ? r.holder === 'foe' : layer === 'rival' && r.rival > 0;
   const ink = (r: AtlasMapRegion): string => pale(r) ? atlasColour('on-dark') : atlasColour('label');
-  /** On two colours at once a label needs an edge of its own. */
-  const edge = (r: AtlasMapRegion) => (layer === 'hold' && r.both ? { stroke: atlasColour('on-dark'), strokeWidth: 7, strokeLinejoin: 'round', paintOrder: 'stroke' } as const : {});
+  /** On two colours at once a label needs an edge of its own. Where a line runs through the letters they get one in the colour of the region, so that the line stops short of them. */
+  const edge = (r: AtlasMapRegion, line = false) => { const two = layer === 'hold' && r.both; return two || line ? { stroke: two ? atlasColour('on-dark') : fill(r), strokeWidth: two ? 7 : 9, strokeLinejoin: 'round', paintOrder: 'stroke' } as const : {}; };
   const press = (to: AtlasRegionId) => (event: React.MouseEvent<SVGGElement>) => onSelect(to, nearestSite(event, to));
   const nearestSite = (event: React.MouseEvent<SVGGElement>, to: AtlasRegionId): string | null => {
     const svg = event.currentTarget.ownerSVGElement, matrix = svg?.getScreenCTM?.();
@@ -113,7 +116,7 @@ export const AtlasMap = React.memo(function AtlasMap({ view, layer, selected, ne
   const act = region.ACT, spot = { ...ATLAS_ACT_CALLOUT, r: ATLAS_ACT_CALLOUT.r * Math.min(1.45, Math.max(1, grow)) };
   const starred = view.regions.find(r => r.star)?.id ?? null;
   const route = layer === 'rival' || over ? undefined : view.route, legs = useMemo(() => (route ?? []).slice(1).map((to, i) => ({ from: route![i]!, to })), [route]);
-  const { markers, tags, signs, words } = useMemo(() => {
+  const { markers, tags, signs, words, crossed } = useMemo(() => {
     const labels: AtlasBox[] = ATLAS_REGION_IDS.filter(r => r !== 'ACT').map(r => { const [x, y] = ATLAS_OUTLINES[r].label, size = text(r === 'TAS' || r === 'VIC' ? 26 : 32); return { x: x - r.length * size * 0.36, y: y - size * 0.8, w: r.length * size * 0.72 + (r === starred ? size : 0), h: size }; });
     const points = view.sites.filter(s => s.region !== 'ACT').map(s => ({ key: s.key, region: s.region, at: atlasPoint(s.at), open: s.state === 'open', chance: s.chance }));
     const clear = narrow ? ATLAS_CLEAR_SPACE.narrow : ATLAS_CLEAR_SPACE.wide;
@@ -122,9 +125,9 @@ export const AtlasMap = React.memo(function AtlasMap({ view, layer, selected, ne
     const bodies = standing.map(m => ({ x: m.x - m.r, y: m.y - m.r, w: m.r * 2, h: m.r * 2 })), odds = atlasLayoutTags(shown, points, bodies, labels, grow, clear);
     const names = ATLAS_REGION_IDS.filter(r => r !== 'ACT'), told = shaded ? names.flatMap((r, i) => (region[r].worthText === '' ? [] : [{ id: r, text: region[r].worthText, label: labels[i]!, line: ATLAS_OUTLINES[r].label[1], below: r === 'TAS' }])) : [], spots = atlasWordSpots(told, text(21), [...bodies, ...odds], points, grow, clear);
     const beside = told.map(({ text: { length } }, i): AtlasBox => ({ x: spots[i]![0] - length * text(21) * 0.29, y: spots[i]![1] - text(21) * 0.78, w: length * text(21) * 0.58, h: text(21) * 0.86 }));
-    return { markers: standing, tags: odds, words: told.map((one, i) => ({ ...one, at: spots[i]! })), signs: atlasArrowTags(legs.length > 0 ? legs : view.arrows, [...labels, ...odds, ...bodies, ...beside], points, grow) };
+    return { markers: standing, tags: odds, words: told.map((one, i) => ({ ...one, at: spots[i]!, sea: one.below || !atlasInRegion(one.id, [spots[i]![0], spots[i]![1] - text(21) * 0.35]) })), signs: atlasArrowTags(legs.length > 0 ? legs : view.arrows, [...labels, ...odds, ...bodies, ...beside], points, grow), crossed: over ? [] : names.filter((_, i) => [...(legs.length > 0 ? legs : view.arrows), ...(layer === 'rival' && view.trail ? [view.trail] : [])].some(line => atlasRunsThrough(line.from, line.to, labels[i]!))) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view.sites, view.visitors, view.arrows, legs, selected, grow, narrow, starred, shaded, region]);
+  }, [view.sites, view.visitors, view.arrows, view.trail, legs, layer, over, selected, grow, narrow, starred, shaded, region]);
 
   const outline = (r: AtlasRegionId, colour: string, width: number, dash?: string) => r === 'ACT'
     ? <circle key={r} cx={spot.x} cy={spot.y} r={spot.r + 4} fill="none" stroke={colour} strokeWidth={width} strokeDasharray={dash} pointerEvents="none" />
@@ -167,10 +170,10 @@ export const AtlasMap = React.memo(function AtlasMap({ view, layer, selected, ne
       {view.sites.map(site => site.region === 'ACT' ? null : <AtlasSiteArt key={site.key} site={site} big={site.region === selected} near={site.key === nearSite} grow={grow} />)}
       {tags.map(tag => <g key={tag.key} transform={`translate(${tag.x} ${tag.y})`}><rect width={tag.w} height={tag.h} rx={6} fill={atlasColour('surface')} /><text x={tag.w / 2} y={tag.h * 0.75} textAnchor="middle" fontSize={tag.size} fill={atlasColour('ink')}>{atlasPercent(tag.chance)}</text></g>)}
       {ATLAS_REGION_IDS.map(r => { if (r === 'ACT') return null; const [x, y] = ATLAS_OUTLINES[r].label, colour = r === 'TAS' ? atlasColour('on-dark') : ink(region[r]); return <g key={r} transform={`translate(${x} ${y})`}>
-        <text textAnchor="middle" fontSize={labelSize(r)} fill={colour} {...(r === 'TAS' ? {} : edge(region[r]))}>{r}</text>
-        {r === starred && <AtlasStarArt x={(r.length * 0.36 + 0.5) * labelSize(r)} y={-0.35 * labelSize(r)} size={labelSize(r) / 24} />}
+        <text textAnchor="middle" fontSize={labelSize(r)} fill={colour} {...(r === 'TAS' ? {} : edge(region[r], crossed.includes(r)))}>{r}</text>
+        {r === starred && <AtlasStarArt x={(r.length * 0.36 + 0.6) * labelSize(r)} y={-0.35 * labelSize(r)} size={labelSize(r) / 24} />}
       </g>; })}
-      {words.map(({ id: r, text: told, at }) => <text key={r} x={at[0]} y={at[1]} textAnchor="middle" fontSize={text(21)} style={{ fontWeight: 600 }} {...(r === 'TAS' ? { fill: atlasColour('on-dark') } : { fill: ink(region[r]), stroke: fill(region[r]), strokeWidth: 6, strokeLinejoin: 'round', paintOrder: 'stroke' } as const)}>{told}</text>)}
+      {words.map(({ id: r, text: told, at, sea }) => <text key={r} x={at[0]} y={at[1]} textAnchor="middle" fontSize={text(21)} style={{ fontWeight: 600 }} fill={sea ? atlasColour('on-dark') : ink(region[r])} stroke={sea ? atlasColour('coast-1') : fill(region[r])} strokeWidth={6} strokeLinejoin="round" paintOrder="stroke">{told}</text>)}
       {[...markers].reverse().map(m => <AtlasVisitorArt key={m.visitor.key} visitor={m.visitor} x={m.x} y={m.y} size={m.r / 34} />)}
     </g>
   </svg>;
@@ -215,7 +218,7 @@ const AtlasSiteArt = React.memo(function AtlasSiteArt({ site, big, near, grow }:
 
 const AtlasVisitorArt = React.memo(function AtlasVisitorArt({ visitor, x, y, size }: { visitor: AtlasVisitor; x: number; y: number; size: number }) {
   return <g className="atlas-visitor" style={{ transform: `translate(${x}px,${y}px) scale(${size})` }}>
-    <ellipse cy={33} rx={22} ry={6} fill="#000" opacity={0.28} />
+    <ellipse cy={33} rx={22} ry={6} fill={atlasColour('cast')} opacity={0.28} />
     {visitor.tone === 'you'
       ? <path d="M0-34L34 0L0 34L-34 0Z" fill={atlasColour('you')} stroke={atlasColour('ink')} strokeWidth={5} strokeLinejoin="round" />
       : <circle r={26} fill={atlasColour('foe-ink')} stroke={atlasColour('surface')} strokeWidth={4} />}

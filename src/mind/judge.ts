@@ -3,6 +3,7 @@ import { V101_WORK_WAGE } from '../game/advice/advice-you-can-trust';
 import { v120PlanningRival } from '../game/data/foundations-v120';
 import { kernelCopy, type KernelState } from '../kernel/state';
 import { kernelActionsLeft, kernelFare, type KernelMove, type KernelOutcome, kernelWorth } from '../kernel/play';
+import { kernelPrint } from '../kernel/journal';
 import { kernelMeanFind } from '../kernel/expect';
 import { mindLooksAhead } from './ground';
 import { MIND_STEADY, mindBet, mindGain, mindOffer, mindSurvey, mindTries, mindTrip, mindWorth } from './forage';
@@ -17,6 +18,14 @@ import { mindLook } from './plan';
 
 /** What a move is about, without its amount. */
 const mindTarget = (move: KernelMove): string => `${move.t} ${'site' in move ? move.site : 'to' in move ? move.to : 'region' in move ? move.region : ''}`;
+
+/** What the adviser that looks ahead would do in a position the player went another way from. It takes some milliseconds, and a match is read more than once in a visit: taken back up, looked back at, played on. */
+const MIND_FAR_KNOWN = new Map<string, string>();
+function mindFarTarget(s: KernelState): string {
+  const name = kernelPrint(s), known = MIND_FAR_KNOWN.get(name); if (known !== undefined) return known;
+  const far = mindLook(s, 0), target = far ? mindTarget(far) : ''; if (MIND_FAR_KNOWN.size >= 2000) MIND_FAR_KNOWN.clear();
+  MIND_FAR_KNOWN.set(name, target); return target;
+}
 
 export class MindJudge {
   /** What the moves so far were worth to a steady player, and what the best ones at hand would have been. */
@@ -76,7 +85,7 @@ export class MindJudge {
     const advised = this.top * (move.t === 'challenge' ? (money + this.beyond[move.site]) / Math.max(1, this.money[move.site] + this.beyond[move.site]) : 1);
     let worth = mindTarget(move) === this.advice ? advised : move.t === 'challenge' ? money + this.beyond[move.site] : move.t === 'travel' ? this.trips[move.to] : move.t === 'back' ? this.offers.back[move.region] : move.t === 'invest' ? this.offers.invest[move.region]
       : move.t === 'work' ? V101_WORK_WAGE : kernelWorth(s, 0) - this.wealth;
-    if (this.before && worth < this.top) { const far = mindLook(this.before, 0); if (far && mindTarget(far) === mindTarget(move)) worth = Math.max(worth, advised); }
+    if (this.before && worth < this.top && mindFarTarget(this.before) === mindTarget(move)) worth = Math.max(worth, advised);
     this.made += Math.max(-this.top, Math.min(this.top, worth)); this.best += this.top;
   }
 

@@ -18,7 +18,16 @@
   "i have 4000, he has 5200, how bad is it",
   "Are we close or is it clear already?",
   "how do we stand after today",
-  "be honest how does it look for me"
+  "be honest how does it look for me",
+  "what are my chances",
+  "how much is he ahead",
+  "how far is he in front",
+  "is he better than me",
+  "how big is the gap",
+  "how risky is my position",
+  "am i in a bad spot",
+  "is my situation dangerous",
+  "how safe is my position right now"
  ],
  "why": [
   "Why am I ahead?",
@@ -49,7 +58,16 @@
   "why did the percent fall after my win",
   "what made my chances better",
   "the graph just crashed, why",
-  "why did i lose 10% overnight"
+  "why did i lose 10% overnight",
+  "why does the chance jump up and down",
+  "why does my win chance change so much",
+  "when did i lose the lead",
+  "since when am i behind",
+  "on which day did he overtake me",
+  "on day 3 i was ahead, what happened then",
+  "i was winning on day 6, why am i losing now",
+  "i was ahead all week, what happened",
+  "yesterday i was still leading, what happened"
  ],
  "because": [
   "Why this move?",
@@ -78,7 +96,17 @@
   "Why do you want me to buy one more action for 600 dollars?",
   "how come you say reef",
   "what is the thinking behind going to tassie now",
-  "why should i do this, it only brings 30 dollars more"
+  "why should i do this, it only brings 30 dollars more",
+  "what speaks for tasmania",
+  "explain that advice to me",
+  "thats odd, why that one",
+  "Why do you send me there?",
+  "whats so good about this move",
+  "give me one reason to do that",
+  "why sell now",
+  "why would i do that",
+  "why do you always say sell first",
+  "why should i sell before anything else"
  ],
  "because/sure": [
   "What could go wrong with it?",
@@ -132,7 +160,10 @@
   "why did the screen change",
   "what was the message",
   "what did my last move do",
-  "i looked away, what happened"
+  "i looked away, what happened",
+  "what did i find on my last trip",
+  "which good did the flight bring me",
+  "what did i pick up on the way here"
  ],
  "rival/next": [
   "What will my rival do next?",
@@ -154,7 +185,9 @@
   "the tourist has done nothing for two days, what is he planning",
   "Is he coming to my region tomorrow?",
   "what does he want in tasmania",
-  "where will he be tomorrow"
+  "where will he be tomorrow",
+  "how do you know what the rival will do",
+  "how sure are you about its next move"
  ],
  "rival/threat": [
   "Is the computer playing well?",
@@ -193,7 +226,11 @@
   "does the computer get more money than me",
   "he won five 50% ones in a row, is he cheating",
   "Does he know my cards?",
-  "is the rival allowed to do things i cant"
+  "is the rival allowed to do things i cant",
+  "can he see my cash",
+  "does he know how much money i have",
+  "can the businessman see where i am",
+  "does it see what i have in my bag"
  ],
  "region/who": [
   "Who holds Victoria?",
@@ -202,7 +239,11 @@
   "does he hold any regions",
   "who has tasmania",
   "how many regions have i got",
-  "who controls the map"
+  "who controls the map",
+  "why does he have more regions",
+  "how come the rival holds so many states",
+  "how many regions do i hold",
+  "how many states does the rival have"
  ],
  "region/go": [
   "Should I go there?",
@@ -229,7 +270,12 @@
   "is going back to queensland now that the sites are open again a good move",
   "if i leave now for SA what can i do when i arrive",
   "Would you send me to Tasmania?",
-  "do i lose much if i take the plane to darwin now"
+  "do i lose much if i take the plane to darwin now",
+  "how far is darwin from here",
+  "how far away is hobart",
+  "how do i get there",
+  "how can i travel to queensland",
+  "how do i reach uluru from here"
  ],
  "site/odds": [
   "What are my odds here?",
@@ -266,7 +312,18 @@
   "Prices are falling, should I sell quickly?",
   "it says sell everything, should i really",
   "is it smart to sell when the trend says rising",
-  "my bag is full of coal, what now"
+  "my bag is full of coal, what now",
+  "keep or sell",
+  "get rid of the wine now?",
+  "hold on to my gold or cash in",
+  "prices are low, sell anyway?",
+  "im carrying 5 wool, out with it?",
+  "Is it the right moment for selling my goods?",
+  "should i empty my bag before the night",
+  "sell the lot or wait for spring",
+  "do i let the opals go at this price",
+  "better sell before i fly?",
+  "cash in now or later"
  ],
  "goods/where": [
   "Where do my goods sell best?",
@@ -286,7 +343,18 @@
   "i want to sell 5 crocodile leather, where do i bring it",
   "is there a place that wants my iron",
   "Where should I carry these pearls to?",
-  "sell the wine in NSW or wait until i am in victoria"
+  "sell the wine in NSW or wait until i am in victoria",
+  "who pays most for wine",
+  "best place for selling opals",
+  "where do i get rid of my coal",
+  "is there a region that loves gold",
+  "which state buys wool for a good price",
+  "Where would I get more for these pearls?",
+  "does canberra pay extra for anything i have",
+  "can i sell uranium anywhere",
+  "i have 6 dairy, who wants them",
+  "where would this bring more",
+  "sell the leather in which region"
  ],
  "goods/trend": [
   "Will prices go up?",
@@ -296,7 +364,9 @@
   "coal price tomorrow",
   "is it going to get cheaper",
   "does wine become more expensive soon",
-  "hold the opals for a better price?"
+  "hold the opals for a better price?",
+  "do prices go up at the weekend",
+  "are prices higher at the weekend"
  ],
  "goods/worth": [
   "What are my goods worth here?",
@@ -314,7 +384,22 @@
   "whats the price of coal at the moment",
   "what does one opal cost",
   "Is my stuff worth more than 500?",
-  "how much is a designer bag"
+  "how much is a designer bag",
+  "how much for a gold here",
+  "what would my wool bring",
+  "price of wine?",
+  "what are 3 timber worth",
+  "is my bag worth anything",
+  "how much money is in my goods",
+  "what does one coral go for",
+  "whats the going rate for seafood",
+  "if i sold everything right now how much would i get",
+  "Can you tell me the value of my opals?",
+  "uranium price",
+  "4 dairy, how much is that",
+  "what is wine worth in the act",
+  "how much is coal worth in western australia",
+  "what would opals sell for in canberra"
  ],
  "explain/odds": [
   "What do these odds depend on?",
@@ -333,7 +418,27 @@
   "what is in the 57 percent",
   "how can i make my chance better",
   "why is my chance lower than yesterday",
-  "is 60% good or bad"
+  "is 60% good or bad",
+  "where does the 64% at the museum come from",
+  "what makes one site 85 and the other 40",
+  "who decides my chances at a site",
+  "does my level matter for the odds",
+  "why am i so bad at wildlife",
+  "are the odds different for the rival",
+  "why is my chance lower than yesterday at the same site",
+  "do the odds get better the longer i play",
+  "what has the weather to do with my chances",
+  "Which things influence the percentage at a site?",
+  "how is the success rate worked out",
+  "why do i have only 45 at the reef",
+  "do i get tired",
+  "why are my odds worse on the third try",
+  "does resting help",
+  "do my chances drop when i try a lot",
+  "why do i get worse every time i try",
+  "what does tired mean",
+  "why is my character tired",
+  "does it get harder when i am tired"
  ],
  "explain/character": [
   "Is my character a good choice?",
@@ -352,7 +457,17 @@
   "why would anyone play the tourist",
   "i feel like my character is trash",
   "does it matter who i play",
-  "whats the weakness of the businessman"
+  "whats the weakness of the businessman",
+  "what is the difference between the four",
+  "who should i play next time",
+  "is the tourist the beginner one",
+  "Was it wrong to take the Businessman?",
+  "who suits a careful player",
+  "best character for contested matches?",
+  "which one travels cheap",
+  "what do the others have that i dont",
+  "where is it best for my character",
+  "which sites suit my character"
  ],
  "explain/luck": [
   "Is the game rigged?",
@@ -374,7 +489,20 @@
   "is it still summer",
   "when do we get autumn",
   "why is everything open again",
-  "does a new season help me"
+  "does a new season help me",
+  "when does winter start",
+  "which season is best for me",
+  "how long does summer last",
+  "what season is it on day 20",
+  "how many days are there in a season",
+  "what season is it",
+  "what is a season",
+  "which season are we in",
+  "what season do we have now",
+  "in which season is surfing easiest",
+  "which season is best for wildlife",
+  "in what season are museums easier",
+  "which season suits the beach sites"
  ],
  "facts/goal": [
   "What decides who wins?",
@@ -384,7 +512,20 @@
   "what do i need to have the most of",
   "what is this match about",
   "does money decide it or points",
-  "what wins the game"
+  "what wins the game",
+  "what are we even playing for",
+  "money or regions, what counts in the end",
+  "so whoever has most cash wins?",
+  "do regions count for the win",
+  "What is the aim here?",
+  "how is it decided who wins on day 29",
+  "is it first to something or most at the end",
+  "what am i supposed to collect",
+  "does net worth matter in this match",
+  "what do i have to have more of than him",
+  "do businesses count at the end",
+  "does a region count at the end",
+  "do my goods matter for the final result"
  ],
  "facts/days": [
   "Which day is it?",
@@ -398,7 +539,15 @@
   "how much longer does this go",
   "is day 29 or 30 the last one",
   "how many days do i have",
-  "how long is a match"
+  "how long is a match",
+  "can the match end before day 29",
+  "could the game be over earlier",
+  "is there a bonus for finishing early",
+  "do i get something for winning early",
+  "can it end early",
+  "which day is it now",
+  "can i lose before the last day",
+  "how far are we"
  ],
  "facts/level": [
   "What level am I?",
@@ -406,7 +555,13 @@
   "how much xp do i need",
   "does levelling help",
   "what does experience do",
-  "when is my next level"
+  "when is my next level",
+  "how much xp until i level up",
+  "how does my level go up",
+  "when do i reach the next level",
+  "how do i get experience",
+  "how many points until level 4",
+  "what do i need for the next level"
  ],
  "explain/actions": [
   "Are unused actions lost?",
@@ -417,10 +572,30 @@
   "how do actions work",
   "can i save an action for tomorrow",
   "what costs an action and what doesnt",
-  "i did only two things and all actions are gone"
+  "i did only two things and all actions are gone",
+  "does selling cost me a move",
+  "is a loan an action",
+  "what costs an action and what does not",
+  "if i buy wine and wool is that two actions",
+  "do i need an action to back a region",
+  "how many actions does crafting take",
+  "can i save actions for tomorrow",
+  "does ending the day with actions left hurt",
+  "What can I do without using a move?",
+  "is the second try at a site free",
+  "why did that take two actions",
+  "how are actions counted",
+  "what does not cost an action",
+  "does selling need an action",
+  "which moves are free",
+  "does everything cost an action"
  ],
  "loan/end": [
-  "What happens if I do not pay the loan back?"
+  "What happens if I do not pay the loan back?",
+  "what if i cannot pay",
+  "what if i can't pay the interest",
+  "do i have to pay it back before the end",
+  "what happens when i have no money for the interest"
  ],
  "handover/on": [
   "Play the next days for me",
@@ -444,7 +619,12 @@
   "do the rest for me but keep 2000 in the bank",
   "please play my turn, im in a meeting",
   "Take over for three days, but don't risk my two regions.",
-  "can you just do my turns and wake me up when something happens"
+  "can you just do my turns and wake me up when something happens",
+  "play until i am ahead",
+  "play on until i lead",
+  "i only have 10 minutes, finish it quickly",
+  "finish the match for me, i have no time",
+  "i have to go, play the rest for me quickly"
  ],
  "chat/hello": [
   "Hello",
@@ -453,7 +633,18 @@
   "are you a robot",
   "cheers",
   "you are great",
-  "am i talking to a person"
+  "am i talking to a person",
+  "that worked, thank you",
+  "thanks, that helped a lot",
+  "you were right, thanks",
+  "cheers mate, spot on",
+  "ta, that was good advice",
+  "great tip, it worked",
+  "thank you so much, that was very helpful",
+  "nice one, thanks for that",
+  "wow, that really worked",
+  "thanks for the help",
+  "good advice, cheers"
  ],
  "why/problem": [
   "What should I worry about?",
@@ -506,7 +697,19 @@
   "what is this 6:4 thing",
   "i dont get how you own a region here",
   "How does it work with the influence? He has 5, I have 3.",
-  "do wins count for the region"
+  "do wins count for the region",
+  "what does influence 3 to 2 mean",
+  "how much influence do i need for victoria",
+  "how do i get more influence quickly",
+  "how much more influence do i need here",
+  "how much influence do i have in victoria",
+  "does influence cost money",
+  "what gives influence besides backing",
+  "which option gives influence",
+  "what can i do with influence in a region i dont hold",
+  "is my influence gone on day 8",
+  "where do i have the most influence",
+  "where did my influence go"
  ],
  "region/star": [
   "what is the star region",
@@ -531,7 +734,16 @@
   "is it worth taking the star region",
   "does the star go to another region",
   "star on the map",
-  "double pay region"
+  "double pay region",
+  "where will the star go next",
+  "will the star stay where it is",
+  "who has the star now",
+  "can i get the star from him",
+  "what happens to the star when the season turns",
+  "how much do i get for the star tonight",
+  "does the star move",
+  "is the star region mine",
+  "when does the star change place"
  ],
  "region/back": [
   "back this region",
@@ -568,7 +780,32 @@
   "how much influence do i get for one backing",
   "is it smart to put 650 into tasmania now",
   "should i back canberra once more to be on the safe side",
-  "backing or not backing, i have only 900"
+  "backing or not backing, i have only 900",
+  "put money on tasmania or not",
+  "is 420 for two points of influence fair",
+  "back it now or tomorrow",
+  "do i need to back queensland again or is it safe",
+  "would backing change who holds it",
+  "how many times must i back perth until it is mine",
+  "what does one backing do exactly",
+  "could i back it today and leave straight after",
+  "is backing better than winning the site there",
+  "he has 6 there and i have 5, one backing and its mine?",
+  "im rich, shall i back everything",
+  "back the star region, yes or no",
+  "does backing help me with the sites",
+  "can i back a region twice today",
+  "what is backing",
+  "why cant i back this region",
+  "what does backing cost tomorrow",
+  "is backing a region better than a challenge",
+  "why does backing cost more than yesterday",
+  "does backing get more expensive",
+  "is it better to back or to try a site",
+  "backing is free for me, why",
+  "why is backing free for me",
+  "why does backing cost me nothing",
+  "do i really pay nothing for backing"
  ],
  "region/business": [
   "should I buy the business here",
@@ -611,7 +848,18 @@
   "Eco Lodge?",
   "Mining Outpost?",
   "what is the Research Lab",
-  "do I own the Mining Outpost already"
+  "do I own the Mining Outpost already",
+  "how much does the winery bring per night",
+  "what does the surf school earn",
+  "is the mining outpost worth its price",
+  "should i buy the lodge",
+  "can i afford a business",
+  "how many businesses can i have",
+  "is a business safe from him",
+  "Harbor Apartments 3200, too much?",
+  "what does a business bring me",
+  "is the winery worth its price",
+  "do i need a business to win"
  ],
  "facts/decision": [
   "what should I choose",
@@ -660,7 +908,17 @@
   "do i pay the 600 or say no",
   "what happens if i pick the first one",
   "which answer is better for me in this question",
-  "the region asks me something, what should i say"
+  "the region asks me something, what should i say",
+  "should i pick conservation or growth",
+  "which answer should i choose for the decision",
+  "which option is better in the decision",
+  "how long do i have for the decision",
+  "what did he choose",
+  "will he get the same choice",
+  "which option gives the most money",
+  "1200 or the two influence, whats better",
+  "do i have to decide today",
+  "what did the scientist pick for the decision"
  ],
  "explain/decisions": [
   "how do decisions work",
@@ -686,7 +944,11 @@
   "why did I get a decision",
   "what is that yellow box in the adviser tab",
   "is there always a decision",
-  "who decides first"
+  "who decides first",
+  "what if i ignore the decision",
+  "does the decision cost an action",
+  "do i have to decide",
+  "can i skip the decision"
  ],
  "facts/goals": [
   "how far am I with the goals",
@@ -846,7 +1108,9 @@
   "3000 for the lab, that never comes back",
   "how fast does the Eco Lodge pay back",
   "is it still worth buying one with five days left",
-  "does it earn back what it costs"
+  "does it earn back what it costs",
+  "when do i get my money back from the business",
+  "how long until the winery pays for itself"
  ],
  "region/sellit": [
   "can I sell my business",
@@ -868,7 +1132,10 @@
   "resale value of a business",
   "can I cash in my regions",
   "take my stake back",
-  "can I get the 300 back from South Australia"
+  "can I get the 300 back from South Australia",
+  "can he take my business",
+  "can the rival steal my business",
+  "can i lose a business again"
  ],
  "region/fade": [
   "when does influence fade",
@@ -951,7 +1218,11 @@
   "is it too early to leave",
   "one more day here or go now",
   "stay here tonight?",
-  "nothing left here, should I go"
+  "nothing left here, should I go",
+  "why do you want me to leave when there are sites open",
+  "why should i leave while there are still sites here",
+  "why should i leave when he is not even near",
+  "why should i leave here"
  ],
  "region/pay": [
   "do I get paid for holding a region",
@@ -991,7 +1262,10 @@
   "i invested 300 in the region and what do i get back",
   "does the star region really pay double",
   "when does my region start to pay",
-  "yesterday i got 700 and today nothing, what's wrong"
+  "yesterday i got 700 and today nothing, what's wrong",
+  "do i get the money for a region if i leave it",
+  "does a region still pay me when i am somewhere else",
+  "do i have to stay in a region to get its money"
  ],
  "region/against": [
   "he has almost all regions, what can I do",
@@ -1040,7 +1314,10 @@
   "is he coming to take my sites",
   "should I be worried about him coming",
   "will he show up in Perth",
-  "is that bad that he comes to my region"
+  "is that bad that he comes to my region",
+  "what if he comes here",
+  "and if he comes to my region",
+  "what do i do when he comes here"
  ],
  "loan/invest": [
   "take loans and buy businesses",
@@ -1082,7 +1359,23 @@
   "what stands for +993",
   "where does the 1,474 come from",
   "what is that number behind it",
-  "what does 0.9 points mean on the map"
+  "what does 0.9 points mean on the map",
+  "what is the 136",
+  "the little number next to the arrow, what is it",
+  "+3 what",
+  "why is there a 47 on tasmania",
+  "what does 12.6k mean there",
+  "theres a 2 next to canberra",
+  "What do the figures on the map stand for?",
+  "it says 1,070 under the button, is that a price",
+  "the yellow number, good or bad",
+  "what does x2 mean",
+  "numbers everywhere, what do they mean",
+  "what does 6:4 mean",
+  "what does the 3 to 5 mean",
+  "what do the two numbers behind influence mean",
+  "what is that pink arrow with 47%",
+  "what does the percentage on the arrow stand for"
  ],
  "explain/ceiling": [
   "is 85 the max",
@@ -1180,7 +1473,23 @@
   "and what comes next after the reef",
   "whats the full programme for today",
   "tell me my moves for today in the right order",
-  "i do the first one, then what"
+  "i do the first one, then what",
+  "so first the museum and then?",
+  "I have done the trip. What follows?",
+  "which order should i do things in today",
+  "give me the whole day please, step by step",
+  "got all three actions left, lay it out for me",
+  "that one is done, next?",
+  "how would you use the two actions i have left",
+  "what is todays to do list",
+  "morning! how do we play this day",
+  "After the sale, what comes then?",
+  "if i follow you, what will i have done by tonight",
+  "is there a way to fit the reef and the trip into today",
+  "how do i fill this day best",
+  "what is the most money i can make today",
+  "how much can i still make today at best",
+  "what is the most i can earn this turn"
  ],
  "standing/catch": [
   "can he still catch me",
@@ -1218,7 +1527,10 @@
   "do i still have a shot with 5 days to go",
   "6000 behind on day 25, realistic?",
   "Is it still possible for me to win or can I stop here?",
-  "if i only end the days now, do i still win"
+  "if i only end the days now, do i still win",
+  "could i overtake him today",
+  "can i take the lead this turn",
+  "is it possible to catch up today"
  ],
  "standing/target": [
   "can I get to 100k",
@@ -1339,7 +1651,23 @@
   "80% sounds good but it pays peanuts, is that worth the risk",
   "is that gamble worth taking for me now",
   "would a sensible person try this with those odds",
-  "i lose the stake in 4 of 10 cases, still do it?"
+  "i lose the stake in 4 of 10 cases, still do it?",
+  "40% is that madness",
+  "would you dare the sharks",
+  "how dangerous is the great white dive",
+  "is it reckless to put 500 on a 55% shot",
+  "i only have 700, is the reef too much of a gamble",
+  "Do I risk too much with the Grampians?",
+  "could this attempt ruin me",
+  "feels risky, is it",
+  "what can go wrong at kakadu",
+  "cradle mountain is only 38, should i dare",
+  "the sharks pay a lot but fail a lot, what do you say",
+  "is that risky",
+  "is this risky",
+  "how risky is that",
+  "is it dangerous to do that",
+  "could that go wrong"
  ],
  "site/bother": [
   "99 if it works, 98 if not, so why even bother",
@@ -1387,7 +1715,9 @@
   "do i need the timber for anything later",
   "i found pearls, keep or sell",
   "should i hang on to my coral",
-  "is it useful to keep some coal"
+  "is it useful to keep some coal",
+  "when is the best time to sell",
+  "when should i sell my stuff"
  ],
  "move/button": [
   "which button do I press",
@@ -1443,7 +1773,9 @@
   "what about the wine tour, you dont even mention it",
   "if it is so good why is it only on place three",
   "why would i not take the safe one",
-  "Opals are at 200 today, why don't you tell me to sell?"
+  "Opals are at 200 today, why don't you tell me to sell?",
+  "why not queensland",
+  "whats wrong with tasmania"
  ],
  "region/cheap": [
   "575 for a flight to Perth is nuts, anything closer",
@@ -1505,7 +1837,15 @@
   "Can I repeat it at once or do I have to wait?",
   "should i give the crocodiles another go",
   "does my chance get worse when i try again",
-  "one more try or is that stupid"
+  "one more try or is that stupid",
+  "lost at the reef, one more go?",
+  "may i have another try at bondi today",
+  "can i do the same site twice in a day",
+  "missed it, straight back in or leave it",
+  "is the site still open after i failed",
+  "once more at the museum?",
+  "should i try again",
+  "i lost there, once more?"
  ],
  "site/pays": [
   "tomorrow the Opera House, how much money is possible there",
@@ -1524,7 +1864,15 @@
   "the same site paid 900 yesterday and now 500",
   "how is it that the hard ones pay double",
   "i staked 400 and won just 260??",
-  "does a higher stake bring a higher prize"
+  "does a higher stake bring a higher prize",
+  "how come i won but only got 300",
+  "why did my prize shrink",
+  "why did i get less for this win than for the last one",
+  "why was the prize smaller than yesterday",
+  "i won but the prize was tiny, why",
+  "why do i only get 280 for a win",
+  "what did the opera house give me",
+  "how much did that win bring me"
  ],
  "site/wait": [
   "snow tomorrow? maybe I wait with the mountain",
@@ -1553,7 +1901,21 @@
   "where do i find opals",
   "what do i find in Tasmania",
   "how come i got a gold for nothing",
-  "which region has the best finds"
+  "which region has the best finds",
+  "which region has gold",
+  "where does timber come from",
+  "how do i get hold of opals",
+  "do i ever find uranium",
+  "i need coral, where do i have to go",
+  "In which state can I pick up some wine?",
+  "where do the good goods turn up",
+  "never found gold so far, where is it",
+  "is there seafood in the west",
+  "yo where can i get me some gold",
+  "where does one find crocodile leather",
+  "which goods exist in only one region",
+  "is there anything that i can only find in tasmania",
+  "which things are found nowhere else"
  ],
  "goods/craft": [
   "the sampler sells for 2019, make one instead of flying",
@@ -1575,7 +1937,10 @@
   "i have opals and iron, can i make something good from it",
   "what is the best thing to make with what i have",
   "crafting looks like free money, is it",
-  "the sampler costs me 300 and sells for 700, do it?"
+  "the sampler costs me 300 and sells for 700, do it?",
+  "what do i need for a gourmet box",
+  "which parts does steel need",
+  "how many parts do i need for a designer bag"
  ],
  "loan/borrow": [
   "take the 500 loan and pay it back tomorrow, smart or dumb",
@@ -1609,7 +1974,17 @@
   "two good sites are open and im out of actions, do i pay for more",
   "Why is a further action so expensive?",
   "does it get dearer each time i buy one",
-  "what do i get for my 1800 dollars if i buy another action"
+  "what do i get for my 1800 dollars if i buy another action",
+  "600 for another action, sensible or not",
+  "could i do with a fourth action today",
+  "when does an extra action pay",
+  "buy a move, yes or no",
+  "extra action please, how much",
+  "i need one more go today, what does it cost",
+  "what does one more action cost",
+  "why is the second extra action so expensive",
+  "did he buy extra actions",
+  "how expensive is a fourth action"
  ],
  "compare/own": [
   "thinking of skipping Margaret River and going to Darwin tomorrow, ok",
@@ -1709,7 +2084,28 @@
   "foe?",
   "what does foe mean",
   "what does you mean next to a site",
-  "why does it say foe there"
+  "why does it say foe there",
+  "what is the arrow on the map",
+  "what is the pink circle",
+  "what do the rings mean",
+  "what does the cross on a site mean",
+  "what are the white numbers on the map",
+  "which one of the markers am i",
+  "what does the diamond stand for",
+  "what does the gold tick mean",
+  "what is the cross on that site",
+  "why is there a cross on uluru",
+  "why is victoria half pink",
+  "why is queensland striped",
+  "what are the pink stripes",
+  "what does the faint ring mean",
+  "why is one region gold and the other sand coloured",
+  "what does the dotted circle on the map mean",
+  "what is the little tick on the map",
+  "why is there a tick at the opera house",
+  "what does a thick arrow mean",
+  "where is the arrow coming from",
+  "why are some arrows thicker than others"
  ],
  "move": [
   "ok my turn, what do i do",
@@ -1758,7 +2154,11 @@
   "is it time to end the day",
   "one action left, worth using?",
   "have i forgotten something today",
-  "finish the day or keep going"
+  "finish the day or keep going",
+  "is there anything i am missing",
+  "am i forgetting something",
+  "did i overlook something today",
+  "is there anything else i could do now"
  ],
  "move/safe": [
   "i dont want to lose anything, what do i do",
@@ -1818,7 +2218,23 @@
   "i have 900 for a flight, where does it bring the most",
   "where would you be tomorrow if you were me",
   "which place has the best sites for a scientist",
-  "im stuck in the middle of nowhere, wheres good"
+  "im stuck in the middle of nowhere, wheres good",
+  "which way now",
+  "this place is empty, next stop?",
+  "pick a region for me",
+  "is there a better place than this one",
+  "where are the good sites at the moment",
+  "north or south from here",
+  "i want to get out of here, but where to",
+  "Which state do you recommend to me for the next days?",
+  "been here three days already, time to leave? where to",
+  "where would the trip pay most",
+  "whats the next stop on the tour",
+  "nowhere looks good, what do you say",
+  "send me somewhere nice that also pays",
+  "quickest way to visit all regions",
+  "what is the best route through all states",
+  "in what order should i visit the regions"
  ],
  "others": [
   "something else please",
@@ -1854,7 +2270,11 @@
   "who tells you what is best",
   "should i just always do what you say",
   "what is your advice based on",
-  "do you know what will happen"
+  "do you know what will happen",
+  "how often are you wrong",
+  "can i trust your advice",
+  "do you know the future",
+  "can you see what the dice will do"
  ],
  "plan/win": [
   "how do i win this thing",
@@ -1865,7 +2285,25 @@
   "what does it take to come first",
   "what is the secret",
   "how to be the winner at the end",
-  "im new, how do you win this"
+  "im new, how do you win this",
+  "tell me how to come out on top",
+  "what must i do to be ahead of him on the last day",
+  "whats the recipe for beating the businessman",
+  "I would love to win just once. How do I go about it?",
+  "how do good players win this",
+  "what is the road to victory from here",
+  "i want to crush him, how",
+  "What does it need so that I am first in the end?",
+  "how do i get more points than the explorer by the end",
+  "give me a strategy that wins",
+  "how can someone like me beat the computer",
+  "what should my big plan be",
+  "how do i beat the scientist",
+  "how can i beat the explorer",
+  "what is the way to beat this opponent",
+  "how do i win the most points",
+  "how do i get the most points",
+  "how do i make the most of this match"
  ],
  "plan/amount": [
   "how much will i finish with",
@@ -1883,7 +2321,9 @@
   "plan without the northern territory please",
   "what if i never set foot in queensland",
   "work out a route that avoids victoria",
-  "can we do it without going to perth"
+  "can we do it without going to perth",
+  "make a plan without flying",
+  "what is the plan if i do not travel at all"
  ],
  "compare/style": [
   "is it smarter to move around or stay put",
@@ -1902,7 +2342,19 @@
   "I like it slow and safe. Can I win like this?",
   "is a player who only collects regions any good",
   "is it better to specialise or do a bit of everything",
-  "playing it safe all the way, does that get me anywhere"
+  "playing it safe all the way, does that get me anywhere",
+  "do i grind sites or travel around",
+  "should i be a trader or a gambler",
+  "is it better to stay in one corner of the map",
+  "small steps or big bets, what wins here",
+  "does moving around a lot help",
+  "Is it wiser to concentrate on two regions only?",
+  "go for regions or go for cash",
+  "play it slow or fast",
+  "is a wandering style good for the tourist",
+  "specialise or do a bit of everything",
+  "settle down somewhere or keep going",
+  "sites all day long or also crafting"
  ],
  "recover": [
   "im way behind what now",
@@ -1925,7 +2377,20 @@
   "How do I come out of this hole?",
   "everything lost today, help me to recover",
   "down 5000, whats the best comeback plan",
-  "nothing left but 90 dollars, how do i start again from here"
+  "nothing left but 90 dollars, how do i start again from here",
+  "im getting smashed. what now",
+  "everything went wrong today, how do i fix it",
+  "down to my last 60 dollars, help",
+  "i am far behind and getting nervous, what can be done",
+  "whats the way out of this mess",
+  "He is running away from me. What do I do?",
+  "i need a miracle, what have you got",
+  "lost the region, lost the money, now what",
+  "how do i get back on my feet",
+  "two bad days in a row. how do i turn this around",
+  "What is the quickest way back into this match?",
+  "i messed up big time, can it be repaired",
+  "behind by 3000 with 8 days to go, what is the plan"
  ],
  "recover/risk": [
   "should i gamble more",
@@ -1943,7 +2408,13 @@
   "is it time to go all in",
   "lead of 8000 on day 27, just sit it out?",
   "Do I have to gamble more now that I am losing?",
-  "protect the lead or go for more"
+  "protect the lead or go for more",
+  "is today a good day to risk something",
+  "should i gamble today",
+  "is now the time to take a risk",
+  "how do i protect my lead",
+  "how do i keep my lead",
+  "how can i stay ahead"
  ],
  "standing/good": [
   "is 3000 on day 8 any good",
@@ -1953,14 +2424,24 @@
   "am i slow",
   "is my money ok for this stage",
   "do other players have more at this point",
-  "what is a good score by day 10"
+  "what is a good score by day 10",
+  "is 3000 on day 10 good",
+  "day 15 and 6k, am i on track",
+  "2400 after a week, ok or weak",
+  "is my money fine for this point of the match",
+  "am i playing well",
+  "am i doing well so far",
+  "is my game any good"
  ],
  "standing/need": [
   "how much do i have to make per day to pass him",
   "what do i need each day to catch him",
   "how much more do i need to win",
   "how many dollars am i short",
-  "what daily income would do it"
+  "what daily income would do it",
+  "how many points do i need to win",
+  "how much money do i need to win this",
+  "how many more regions do i need to win"
  ],
  "why/mistake": [
   "where did i go wrong",
@@ -1970,7 +2451,11 @@
   "what was stupid of me",
   "was going to tasmania a mistake",
   "what could i have done better",
-  "what went wrong this week"
+  "what went wrong this week",
+  "do you ever make mistakes",
+  "what would you have done differently",
+  "what would you do differently from me",
+  "what should i have done better"
  ],
  "why/luck": [
   "i lost three in a row, is that normal",
@@ -1988,7 +2473,16 @@
   "is it just me or do i lose too often",
   "feels like the dice hate me",
   "four misses in a row at 70%, really?",
-  "is the chance real or fake"
+  "is the chance real or fake",
+  "three misses in a row, is that still chance",
+  "70% and it failed, how",
+  "do i have bad luck or am i doing it wrong",
+  "was that unlucky or stupid",
+  "how likely is it to lose twice at 80",
+  "the dice hate me",
+  "fourth loss today, thats not normal",
+  "is somebody messing with the odds",
+  "i never win at 60%, never"
  ],
  "money": [
   "where is all my money",
@@ -2008,7 +2502,13 @@
   "i win all the time but have no cash, how",
   "what am i spending so much on",
   "my money is disappearing, on what",
-  "i made 2000 today and have less than yesterday?"
+  "i made 2000 today and have less than yesterday?",
+  "how much did i spend on flights",
+  "how much did i spend on extra actions",
+  "how much have lost stakes cost me",
+  "what have i paid in interest so far",
+  "how much did i earn by working",
+  "what did my goods bring in altogether"
  ],
  "rival/did": [
   "what did the other one do",
@@ -2021,7 +2521,14 @@
   "what has he done while i was away",
   "i skipped his turn, what happened",
   "he moved so fast, what did he do",
-  "Did he take something from me in his turn?"
+  "Did he take something from me in his turn?",
+  "how much did he earn on day 5",
+  "what did he win on day 3",
+  "what did the rival do on day 5",
+  "what was the rivals day 4 like",
+  "which regions did he back on day 6",
+  "what did he do the day before yesterday",
+  "show me his moves of day 3"
  ],
  "rival/where": [
   "wheres the other guy",
@@ -2029,12 +2536,18 @@
   "where did he go",
   "is he near me",
   "where on the map is the computer",
-  "in which region is the businessman"
+  "in which region is the businessman",
+  "where was he yesterday",
+  "where did he go last turn",
+  "which region did he come from"
  ],
  "rival/cash": [
   "is he broke",
   "how much cash does the ai have",
-  "does he have more money than me"
+  "does he have more money than me",
+  "does the rival have loans",
+  "does it owe anything",
+  "has the rival borrowed money"
  ],
  "rival/how": [
   "how did he get so rich",
@@ -2057,7 +2570,23 @@
   "what brings him so much every night",
   "is he crafting or how does he get so rich",
   "He was broke two days ago and now he leads. How did he do it?",
-  "which of his moves made him so much money"
+  "which of his moves made him so much money",
+  "where does all his cash come from",
+  "what is she doing better than me",
+  "he doubled his money in two days, how",
+  "what made the scientist so rich",
+  "how come the tourist is always ahead by a bit",
+  "his money jumps every morning, whats that",
+  "Can you explain me how he became so strong?",
+  "which tricks does the computer use to earn",
+  "i win more sites than him and he still has more, why",
+  "what pays for all his regions",
+  "he was poor on day 10. whats his secret",
+  "how can she afford all these trips",
+  "how much money did the rival make yesterday",
+  "how much did it earn last turn",
+  "how much did he spend on trips",
+  "what did it make on its last turn"
  ],
  "rival/site": [
   "can he win the opera house before me",
@@ -2074,7 +2603,10 @@
   "do i chase him or do my own thing",
   "avoid him or not",
   "should i copy him",
-  "is it bad to be next to the rival"
+  "is it bad to be next to the rival",
+  "he is in victoria at the star, should i go fight him",
+  "should i go where he is",
+  "is it good to be in the same region as him"
  ],
  "region/about": [
   "whats here",
@@ -2093,7 +2625,18 @@
   "is anything open in Canberra",
   "what can i win in the territory",
   "what's in NSW for me",
-  "who has more in Victoria, me or him"
+  "who has more in Victoria, me or him",
+  "whats adelaide got",
+  "anything i should know about tasmania",
+  "is perth a good place to be",
+  "what do people do in canberra",
+  "whats waiting for me in victoria",
+  "who holds queensland and what does it pay",
+  "describe western australia for me",
+  "What makes South Australia special?",
+  "i have never been to hobart, whats there",
+  "whats so great about sydney",
+  "give me the facts on NSW"
  ],
  "region/take": [
   "how do i get queensland",
@@ -2178,7 +2721,21 @@
   "i have the money for a region, but is it any use to me",
   "Does it bring something to hold Canberra?",
   "what is a region good for besides looking nice on the map",
-  "4 days left, does a region still pay"
+  "4 days left, does a region still pay",
+  "what do i gain from owning tasmania",
+  "is victoria worth the money",
+  "which region pays its price back",
+  "does a region bring more than a site",
+  "how much is queensland worth to me",
+  "would you buy into perth",
+  "Does it pay for me to own Canberra?",
+  "is it worth fighting for south australia",
+  "650 for the northern territory, do i see that again",
+  "what does the holder of NSW get",
+  "are regions worth it at all",
+  "what good is it to hold a region",
+  "is it worth taking a region for the last two days",
+  "is a region still worth it now"
  ],
  "site/good": [
   "is 50 percent ok",
@@ -2188,7 +2745,11 @@
   "should i try something with 40",
   "what percent is worth it",
   "is 70 a safe bet",
-  "from what chance on should i try"
+  "from what chance on should i try",
+  "how many times will a 70% site work out of ten",
+  "is 25% a lot",
+  "is 25% much",
+  "is 60% a good chance"
  ],
  "site/best": [
   "best site near me",
@@ -2208,7 +2769,10 @@
   "where do i have the best odds",
   "safest site here",
   "something easy please",
-  "which one is hardest to fail"
+  "which one is hardest to fail",
+  "what's the hardest site",
+  "which site has the worst odds",
+  "which challenge is the most difficult"
  ],
  "site/prize": [
   "which site pays most",
@@ -2235,7 +2799,9 @@
   "i always bet 200, is that too little",
   "minimum or maximum on this one",
   "should i raise my stake now that i have more money",
-  "what stake would you pick for a 60% chance"
+  "what stake would you pick for a 60% chance",
+  "is it better to bet small twice",
+  "one big bet or two small ones"
  ],
  "site/lose": [
   "do i lose everything if it goes wrong",
@@ -2243,7 +2809,19 @@
   "is my stake gone if i fail",
   "do i get kicked out if i lose",
   "whats the penalty for failing",
-  "if i lose can i go again"
+  "if i lose can i go again",
+  "what does a miss cost me",
+  "worst case if i try this",
+  "and if it goes wrong, what then",
+  "do i only lose the stake or more",
+  "What are the consequences of failing?",
+  "if the shark thing fails am i out of the game",
+  "so 600 gone just like that if i miss?",
+  "what is the damage when i fail at uluru",
+  "does a loss close the site",
+  "will i lose my regions too if i fail",
+  "is there any consolation prize",
+  "how bad would it be to lose this one"
  ],
  "site/closed": [
   "why is bondi closed",
@@ -2288,7 +2866,21 @@
   "what makes the prices move",
   "i sold ten and the price went down, why",
   "why do i get less for each one i sell",
-  "Yesterday it was worth more. What happened?"
+  "Yesterday it was worth more. What happened?",
+  "why is gold so dear today",
+  "who killed the wool price",
+  "seafood doubled, how come",
+  "what happened to the price of coal",
+  "why do i get so little for my wine",
+  "Why costs the timber more than yesterday?",
+  "iron ore dropped again. reason?",
+  "everything is cheap today, whats going on",
+  "did i ruin the price by selling so much",
+  "why 40 for sugar, it was 100",
+  "how can wheat be worth less every day",
+  "why did the price drop after i sold",
+  "does the price go down when i sell a lot",
+  "why do i get less for the second one"
  ],
  "goods/there": [
   "what should i bring to darwin",
@@ -2320,7 +2912,20 @@
   "i need two iron for the sampler, where do i get them",
   "how much would 5 timber cost me",
   "should i stock up on wine while its cheap",
-  "is it possible to buy goods at all"
+  "is it possible to buy goods at all",
+  "Should I put some money into goods or leave it?",
+  "got cash to burn, any goods worth having",
+  "everyone buys stuff in these games, should i",
+  "is shopping a waste of money here",
+  "do you ever recommend buying something",
+  "which good would you buy with 500 dollars",
+  "timber looks cheap, grab some?",
+  "cheap seafood today. yes or no",
+  "Would you purchase the wine at this price?",
+  "should i fill my bag before i leave",
+  "need anything from the market?",
+  "is 45 for wheat a bargain i should take",
+  "pearls, buy or leave them"
  ],
  "goods/with": [
   "what can i do with wood",
@@ -2342,7 +2947,13 @@
   "everything in the workshop is grey",
   "what do i need to craft something",
   "do i need the parts first or does it buy them",
-  "does crafting use an action"
+  "does crafting use an action",
+  "what happens to the parts when it fails",
+  "is making something always successful",
+  "can i lose my goods when i craft",
+  "do i lose the parts when it fails",
+  "are the parts gone if it does not work",
+  "do i get my ingredients back when making it fails"
  ],
  "loan/repay": [
   "pay the loan or keep the cash",
@@ -2360,7 +2971,9 @@
   "how big is my loan now",
   "what will i owe in 3 days",
   "how much to be debt free",
-  "what do i have to pay back"
+  "what do i have to pay back",
+  "how much would i have without the loan",
+  "what did the loan cost me so far"
  ],
  "explain/loan": [
   "how does borrowing work",
@@ -2376,7 +2989,10 @@
   "does the debt grow every day",
   "why did 125 disappear over night",
   "what happens if i cant pay the loan back",
-  "is the interest taken every night"
+  "is the interest taken every night",
+  "how long do i have to pay back",
+  "is there a deadline for the loan",
+  "when do i have to give the money back"
  ],
  "facts/actions": [
   "how many actions left",
@@ -2385,7 +3001,19 @@
   "out of actions?",
   "how many turns today",
   "have i used all three",
-  "why cant i do more today"
+  "why cant i do more today",
+  "am i out of moves",
+  "how many goes have i got",
+  "how much can i do today",
+  "i used two, is there one left",
+  "Have I still moves for today?",
+  "whats left for me today",
+  "is it one or two actions i have left",
+  "did buying that use my last action",
+  "do i get to do anything else before the night",
+  "how many things can i do before i have to sleep",
+  "how many actions does he have",
+  "does the explorer have more actions than me"
  ],
  "facts/broke": [
   "can i go broke",
@@ -2399,7 +3027,17 @@
   "can i go bankrupt",
   "i have 20 dollars, is the game over now",
   "how many nights can i survive without money",
-  "does he win at once when im broke"
+  "does he win at once when im broke",
+  "can i go into minus",
+  "can my money go negative",
+  "is 200 dollars enough to continue",
+  "how do i get out of tasmania without money",
+  "i am stuck here with no money for a flight",
+  "what if i cannot afford any trip",
+  "what if i cant pay for the flight back",
+  "do i win if he goes broke",
+  "what if i have no money for a ticket",
+  "what happens when he runs out of money"
  ],
  "facts/weather": [
   "what does the storm do",
@@ -2411,7 +3049,8 @@
   "what's the weather in Perth",
   "its stormy, should i stay inside or what does it do",
   "is sunshine good for me",
-  "rain today, which sites get worse"
+  "rain today, which sites get worse",
+  "what was the weather on day 4"
  ],
  "facts/tomorrow": [
   "will it rain tomorrow",
@@ -2465,7 +3104,19 @@
   "is that my chance to win the match",
   "how do you get the win chance",
   "what does the big percent say",
-  "whose chance is that"
+  "whose chance is that",
+  "54% what",
+  "is 41% good or bad, the one at the top",
+  "what does win chance 23% tell me",
+  "the percent under the scores, what is that",
+  "Who calculates this win chance and how?",
+  "how sure is that win percentage",
+  "does 80% mean i have won already",
+  "how do you know my chance to win",
+  "is the win chance a guess",
+  "the top says 61%. of what",
+  "what do you base the win chance on",
+  "does the win chance count what he will do"
  ],
  "explain/ability": [
   "what can i do as the tourist",
@@ -2485,7 +3136,25 @@
   "Which strengths has my character and how do I use them best?",
   "im the explorer, so should i travel all the time",
   "once a day something is sure, how do i use that",
-  "what kind of play fits the businessman"
+  "what kind of play fits the businessman",
+  "what am i good at",
+  "whats special about the explorer",
+  "whats my superpower",
+  "what does tourist luck do",
+  "how do i use my ability",
+  "did i already use my special today",
+  "what is calculate odds",
+  "What advantages has the Businessman?",
+  "do i have a talent",
+  "when can i use the sure win again",
+  "what do i get for being the scientist",
+  "which bonus do i have",
+  "how do i use my ability best",
+  "how do i make the most of my character",
+  "is my ability back tomorrow",
+  "which skill should i take",
+  "which ability should i improve",
+  "can i choose what to level up"
  ],
  "explain/travel": [
   "do i pay both ways when i travel",
@@ -2499,14 +3168,22 @@
   "can i stay put as long as i want",
   "is travel ever free",
   "what does flying cost",
-  "how much is a ticket normally"
+  "how much is a ticket normally",
+  "can i drive instead of flying",
+  "which regions are next to victoria",
+  "what are the neighbours of south australia",
+  "is there a cheaper way to travel than flying",
+  "which states border queensland"
  ],
  "explain/prices": [
   "who sets the prices",
   "if i sell a lot does the price go down",
   "when do new prices come",
   "do i get less if i sell ten at once",
-  "does selling many push the price down"
+  "does selling many push the price down",
+  "why does the price of opals differ between regions",
+  "are prices the same in every region",
+  "does each state have its own prices"
  ],
  "explain/sites": [
   "how do the challenges work",
@@ -2514,7 +3191,12 @@
   "what do i do at a site",
   "how do i play a challenge",
   "do i have to answer questions there",
-  "what are the challenges like"
+  "what are the challenges like",
+  "what is the difference between physical and wildlife sites",
+  "is there any difference between the kinds of challenges",
+  "what types of sites are there",
+  "what does educational mean",
+  "what does social mean on a site"
  ],
  "explain/chart": [
   "what is the graph",
@@ -2536,7 +3218,20 @@
   "is it bad to end my turn early",
   "would it hurt to rest a day",
   "if i stop playing now, do i still win",
-  "what if i end every day without a move"
+  "what if i end every day without a move",
+  "i'll just skip today, ok?",
+  "too tired to think, can i simply press end day",
+  "do i lose something by pressing end day right now",
+  "what if I do not touch anything until the end",
+  "Is it a mistake to go to bed with one action left?",
+  "suppose i only press end day from now on",
+  "im done for today. any harm in that",
+  "nothing appeals to me, may i pass",
+  "could i sit out the last week and still come first",
+  "what would it cost me to skip a day",
+  "let me guess, doing nothing is bad?",
+  "i have one action over and no idea. just end it?",
+  "can i lean back and let the days go by"
  ],
  "whatif/work": [
   "should i work",
@@ -2548,7 +3243,23 @@
   "50 dollars for an action, thats nothing, or?",
   "should i just work today",
   "can i work three times a day",
-  "what do i gain when i work instead of trying"
+  "what do i gain when i work instead of trying",
+  "fifty dollars, really? who does that",
+  "when does one take the job",
+  "if i do three shifts today what do i have",
+  "what do they pay for work here",
+  "would working get me out of this",
+  "Is honest work ever the right thing in this game?",
+  "i could just work every day, no risk, right?",
+  "work is boring but safe, should i",
+  "how much would i have if i worked until day 29",
+  "is it smarter to earn the 50 than to risk 200",
+  "one action left and nothing open, work then?",
+  "Is there more than 50 for the job later on?",
+  "what does work do",
+  "how often can i work",
+  "what happens when i press work",
+  "can i work more than once a day"
  ],
  "whatif/try": [
   "what if i do the opera house",
@@ -2604,7 +3315,10 @@
   "do i lose my game if i close this",
   "can i quit and come back later",
   "will it remember where i was",
-  "is my progress kept"
+  "is my progress kept",
+  "can i continue tomorrow on my phone",
+  "how do i move my match to another device",
+  "can i carry on on my tablet"
  ],
  "facts/undo": [
   "i pressed the wrong thing",
@@ -2626,7 +3340,15 @@
   "can the other one play faster",
   "too slow, can i speed it up",
   "change the colours",
-  "how do i switch off the hints"
+  "how do i switch off the hints",
+  "can i change the rules",
+  "can i change the length of the match",
+  "can i change what counts now",
+  "how do i switch you off",
+  "can you stop giving me hints",
+  "no more tips please",
+  "how do i turn off the morning hint",
+  "i dont want hints"
  ],
  "facts/difficulty": [
   "this is too hard",
@@ -2634,7 +3356,20 @@
   "how do i change the difficulty",
   "the ai is too strong for me",
   "too easy, can it be harder",
-  "turn down the computer"
+  "turn down the computer",
+  "is this the hard setting",
+  "which level is the computer on",
+  "the rival is too strong, can i turn it down",
+  "how strong is he supposed to be",
+  "what changes on expert",
+  "Is it possible to play against a weaker opponent?",
+  "am i playing on easy",
+  "make it easier for me",
+  "whats the difference between medium and hard",
+  "can i change the difficulty in the middle of the game",
+  "my kid wants to play, is there an easy mode",
+  "how do i make it easier",
+  "this is too hard, can i make it easier"
  ],
  "facts/new": [
   "start again",
@@ -2643,13 +3378,35 @@
   "how do i leave this match",
   "can i begin from the start",
   "quit this one and play another",
-  "start over with somebody else"
+  "start over with somebody else",
+  "i want to begin again",
+  "restart please",
+  "can i throw this match away and start fresh",
+  "this is lost, new game",
+  "how do i quit and start a new one",
+  "start from day one again",
+  "another round with a different character, how",
+  "where is the button for a new match",
+  "Let me begin from the beginning with the Scientist.",
+  "can i play again after this",
+  "what is contested australia",
+  "what is the difference between classic and contested",
+  "is there a campaign",
+  "what is the grand tour",
+  "what is a scenario",
+  "how do i play the same match again",
+  "what happens after i win",
+  "which kinds of matches are there",
+  "what is classic",
+  "whats the difference between classic and contested"
  ],
  "facts/help": [
   "how do i learn this",
   "any instructions",
   "is there a guide for beginners",
-  "where can i read the rules"
+  "where can i read the rules",
+  "what kind of questions can i ask here",
+  "what do you understand"
  ],
  "chat/else": [
   "do you like me",
@@ -2692,7 +3449,20 @@
   "came back to my save, where were we",
   "can you sum up the match for me",
   "What have I done until now and how do I stand?",
-  "my son played for me, what did he do and how is it going"
+  "my son played for me, what did he do and how is it going",
+  "my husband played the last three days, whats going on",
+  "i lost track, catch me up",
+  "what did i do all week",
+  "so what have we got so far",
+  "Just opened this again. Remind me please.",
+  "give me the story of this match in three sentences",
+  "how has it been going for me",
+  "where are we in the game and who did what",
+  "i forgot what i was doing here",
+  "how well did i play until now",
+  "Please sum up my last days for me.",
+  "picked up my sons phone, what is this situation",
+  "its been ages, bring me up to speed"
  ],
  "site/changed": [
   "why are the odds different today",
@@ -2700,7 +3470,11 @@
   "why did the chance at bondi change",
   "same site, lower chance, why",
   "why did uluru get harder",
-  "the percent went down at the museum"
+  "the percent went down at the museum",
+  "why was it 60 yesterday and 50 today",
+  "why are odds better in queensland today",
+  "why did the chance drop since yesterday",
+  "the odds were higher yesterday, why"
  ],
  "site/open": [
   "what is still open here",
@@ -2708,7 +3482,14 @@
   "what have i not won yet",
   "which ones are left in tassie",
   "where are open sites",
-  "how many sites are left"
+  "how many sites are left",
+  "how many sites are left this season",
+  "how many challenges are still open in all",
+  "where are the most open sites",
+  "which sites can he still do",
+  "only 1 point sites left everywhere??",
+  "which region has the most sites left",
+  "how many sites are still open for him"
  ],
  "explain/turns": [
   "when is it his turn",
@@ -2724,7 +3505,20 @@
   "does he play at the same time as me",
   "does he get more actions than me",
   "why does it take so long until its my turn",
-  "can i play two days in a row"
+  "can i play two days in a row",
+  "does he play while i think",
+  "is it my go",
+  "what happens in the night",
+  "can he move before i do",
+  "how does a day work here",
+  "After my three actions, what comes?",
+  "why do i have to wait",
+  "what does the computer do when i press end day",
+  "how often does he move per day",
+  "why is he taking so long",
+  "how do i skip his turn",
+  "can his turn go faster",
+  "do i have to watch all his moves"
  ],
  "explain/order": [
   "does the order matter",
@@ -2732,7 +3526,10 @@
   "first the site or first the trip",
   "is it better to travel first",
   "in what order should i do things",
-  "what do i do first and what last"
+  "what do i do first and what last",
+  "does it matter where i am at the end of the day",
+  "is it important where i sleep",
+  "does it make a difference which region i end the day in"
  ],
  "facts/history": [
   "where can i see my old moves",
@@ -2740,7 +3537,38 @@
   "can i look at the messages again",
   "what happened on the first days",
   "a list of everything i did",
-  "can i go back and look at yesterday"
+  "can i go back and look at yesterday",
+  "where are my past matches",
+  "where do i find old matches",
+  "what was that message",
+  "where can i read the news again",
+  "the message went away too fast, what did it say",
+  "i closed the window with the news, show it again",
+  "i accidentally closed the message, show me again",
+  "the card is gone, can i see it again",
+  "reopen the news of this morning",
+  "i clicked the message away by mistake",
+  "how much did i make on day 4",
+  "how much money did i earn on day 6",
+  "what did i lose on day 2",
+  "what did i win on day 3",
+  "which sites did i win on day 6",
+  "what happened on the third day",
+  "list my moves of day 5",
+  "what did i do on the first day",
+  "what did we both do on day 7",
+  "what have i done today",
+  "what did i do so far today",
+  "which moves have i made today",
+  "how much did i have on day 5",
+  "how many points did i have on day 6",
+  "what was my win chance on day 5",
+  "show me day 3",
+  "can i look at day 5 again",
+  "what happened today",
+  "what happened yesterday",
+  "what did i sell on day 7",
+  "what were the prices on day 2"
  ],
  "explain/screen": [
   "where do i travel",
@@ -2760,7 +3588,23 @@
   "i cant find how to travel",
   "where can i change the stake",
   "where is the end day button",
-  "on my phone i dont see the map any more"
+  "on my phone i dont see the map any more",
+  "how do i see my regions",
+  "what is the third tab for",
+  "cant find the workshop",
+  "where do i see the prices",
+  "what does the orange button do",
+  "what are all these little icons",
+  "where is my money shown",
+  "how do i open the market",
+  "the screen confuses me, whats where",
+  "can i zoom into the map",
+  "can i make the map bigger",
+  "can i move the map around",
+  "how do i close this window",
+  "can you close this for me, i cant see the map",
+  "how do i get rid of the card in the morning",
+  "this window comes back every day, how do i stop it"
  ],
  "explain/plan": [
   "what is the plan tab",
@@ -2965,7 +3809,9 @@
   "i had SA on day 10, now not any more, what happened",
   "Who took Victoria from me and when was it?",
   "since when is there his flag on tasmania",
-  "region changed colour and i didnt see it, when"
+  "region changed colour and i didnt see it, when",
+  "who held victoria on day 6",
+  "who had queensland on day 5"
  ],
  "facts/event": [
   "what does the seafood boom do",
@@ -3009,7 +3855,15 @@
   "should i sell my opals because of the boom",
   "Is there any event running right now?",
   "which event is on at the moment",
-  "explain the event in WA"
+  "explain the event in WA",
+  "does the event help him too",
+  "is there an event tomorrow",
+  "should i go to the event",
+  "what does tourism surge do",
+  "is the festival good for me",
+  "when does the wine festival end",
+  "will there be another event soon",
+  "is it worth going to the event"
  ],
  "plan/stop": [
   "when should i stop spending",
@@ -3051,7 +3905,15 @@
   "should i stop buying extra actions by now",
   "when does money sitting there beat money spent",
   "isnt it time to just keep what i have",
-  "Until what day will a business bring its price back in?"
+  "Until what day will a business bring its price back in?",
+  "how much should i keep in reserve",
+  "do i need to keep some money for tomorrow",
+  "how much money should i leave for tomorrow",
+  "should i keep something aside for emergencies",
+  "is it smart to save up",
+  "should i save up money",
+  "is it good to save my money for later",
+  "does saving money make sense here"
  ],
  "facts/before": [
   "what should i do before autumn",
@@ -3135,7 +3997,10 @@
   "are you against me",
   "who are you working for",
   "do you root for me",
-  "Does the Scientist hear what we talk about?"
+  "Does the Scientist hear what we talk about?",
+  "do you cheat",
+  "are you honest with me",
+  "do you see things i cant see"
  ],
  "explain/scores": [
   "what are the numbers on top",
@@ -3260,7 +4125,8 @@
   "what if i travel to where he is",
   "can i kick him out when we are in the same place",
   "i bumped into the rival in adelaide, and now",
-  "is it better when he is not in my region"
+  "is it better when he is not in my region",
+  "what if we both want the same site"
  ],
  "standing/record": [
   "how many did i win",
@@ -3302,7 +4168,20 @@
   "what was the most expensive failure",
   "count my wins",
   "do i win at least half of them",
-  "Did I win more often than the odds said?"
+  "Did I win more often than the odds said?",
+  "what have i lost at so far",
+  "which attempts did i lose",
+  "how many sites has he won",
+  "how many of its attempts has the rival won",
+  "which challenges did i fail",
+  "which site have i never tried",
+  "which challenges have i not done yet",
+  "which sites did i win already",
+  "how many sites have i won at",
+  "which challenges has the other player done",
+  "does he win more often than me",
+  "who wins more challenges, him or me",
+  "is my hit rate better than his"
  ],
  "why/chance": [
   "we both have 3 regions, how can i be at 16",
@@ -3327,7 +4206,18 @@
   "anything here i can flip somewhere else for a profit",
   "what can i buy here and sell for more in perth",
   "Can one get rich with trading?",
-  "is there money in moving goods around"
+  "is there money in moving goods around",
+  "buy here, sell there, does that pay",
+  "gold is 150 here and 180 in canberra, worth the trip",
+  "could i live off trading",
+  "how much can i make with 10 wine in victoria",
+  "if i take 5 opals along to canberra whats left after the ticket",
+  "is there a trade route that works",
+  "what sells for more than it costs",
+  "I would like to be a merchant. Is it possible?",
+  "buy coal now, sell it in sydney, do i win anything",
+  "any good deals between regions",
+  "which goods make a profit if i carry them to the next region"
  ],
  "facts/bag": [
   "where do i see what i carry",
@@ -3335,7 +4225,25 @@
   "it says i got a wool, where do i look",
   "is there a limit to what i can carry",
   "my bag is full what happens now",
-  "Where is the list of the things that belong to me?"
+  "Where is the list of the things that belong to me?",
+  "have i still got that wine or did it go",
+  "whats in my luggage",
+  "how many goods fit in the bag at most",
+  "do my goods rot",
+  "did i pick anything up in darwin",
+  "i thought i had three timber, where are they",
+  "show me my stuff",
+  "am i carrying too much",
+  "does it cost me something to carry things around",
+  "what was it that i found on the last trip",
+  "do i own any gold at all",
+  "wait i have coral? since when",
+  "is 12 things in the bag a lot",
+  "how much room is left in my bag",
+  "is my bag full",
+  "how much fits in my bag",
+  "how many things can i carry",
+  "is there still room in my bag"
  ],
  "region/fare": [
   "252 to go next door? is that normal",
@@ -3343,7 +4251,30 @@
   "what does it cost me to get to Perth and back",
   "how much is a ticket to darwin today",
   "trips were cheaper yesterday, why",
-  "which regions can i reach with 300 dollars"
+  "which regions can i reach with 300 dollars",
+  "who sets the ticket prices",
+  "how much does flying cost on average",
+  "do trips get cheaper later",
+  "why do i pay more than last time for the same trip",
+  "is it cheaper to go in spring",
+  "does the rain make flights dearer",
+  "tickets are killing me",
+  "a thousand bucks for tasmania, seriously?",
+  "whats the price of a flight to hobart made of",
+  "do i get a discount on trips",
+  "Are the trips always so dear?",
+  "next door should be cheap, why 300",
+  "how do i save money on travel",
+  "is it cheaper to fly tomorrow",
+  "will the fare to perth go down",
+  "are flights cheaper in another season",
+  "will the ticket cost less if i wait a day",
+  "can i fly for free",
+  "is it far to darwin",
+  "how do i get back from tasmania",
+  "how far is perth",
+  "what does it cost to leave tasmania again",
+  "is any trip free"
  ],
  "handover/region": [
   "can the copilot guard WA while i play somewhere else",
@@ -3358,7 +4289,13 @@
   "i dont want it to spend more than 1000",
   "can it lose all my money when im away",
   "does the co-pilot take loans",
-  "what can the autopilot do and what not"
+  "what can the autopilot do and what not",
+  "stop when i have less than 500",
+  "only stake 200 at most",
+  "never spend more than 300 at once",
+  "do not leave this region",
+  "how much can you spend",
+  "how much of my money may you use"
  ],
  "handover/off": [
   "ok thanks, i take it from here",
@@ -3388,5 +4325,91 @@
   "is there a story behind this region",
   "what do people really do in the Northern Territory",
   "have you got some facts about the real Queensland"
+ ],
+ "facts/load": [
+  "where did my old match go",
+  "i want my saved game back",
+  "how do i open the game from yesterday",
+  "can i continue my match on another computer",
+  "i closed the tab, is everything lost",
+  "where are the saves",
+  "load my last save",
+  "how do i get back to the match i played this morning",
+  "the match i had on sunday, can i still play it",
+  "import a saved file, how"
+ ],
+ "rival/bag": [
+  "what has he got in his bag",
+  "is she carrying anything valuable",
+  "how many goods does the rival have",
+  "what does the tourist own besides cash",
+  "does he have more stuff than me",
+  "can i see his goods",
+  "what did he pick up on his trips",
+  "Has my opponent something to sell?",
+  "what will he sell next",
+  "does the computer buy goods too",
+  "can i sell to the other player",
+  "can i give the rival my goods"
+ ],
+ "facts/records": [
+  "what is the best day i had",
+  "what was my worst day",
+  "which day did i earn the most",
+  "what was the best move i made",
+  "what was my best decision so far",
+  "my biggest win until now"
+ ],
+ "why/best": [
+  "how many days in a row have i been behind",
+  "since when am i ahead",
+  "how long have i been leading"
+ ],
+ "facts/players": [
+  "can i play this offline",
+  "do i need the internet for this",
+  "does it work without a connection"
+ ],
+ "rival/who": [
+  "does the rival remember earlier games",
+  "does the computer learn from game to game",
+  "does it know how i played last time"
+ ],
+ "facts/cash": [
+  "how much have i got",
+  "what do i have in the bank"
+ ],
+ "plan/last": [
+  "what should i do in the last three days",
+  "how do i play the last few days",
+  "what happens on the last day",
+  "how does the last day work"
+ ],
+ "site/max": [
+  "should i put all my money on one site",
+  "can i bet everything on one challenge",
+  "why cant i bet more",
+  "should i bet the maximum",
+  "is there a limit for my stake",
+  "why does it only let me stake 500"
+ ],
+ "explain/streak": [
+  "what is my winning streak worth",
+  "what do i get for five wins in a row"
+ ],
+ "site/points": [
+  "what do points do",
+  "what are points for",
+  "how many points is kakadu",
+  "do points matter here"
+ ],
+ "handover/money": [
+  "only do the shopping for me",
+  "just take care of selling for me",
+  "can you do only the money stuff"
+ ],
+ "explain/worth": [
+  "what do you mean by worth",
+  "what does worth +290 mean"
  ]
 }

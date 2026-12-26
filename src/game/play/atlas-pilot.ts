@@ -16,7 +16,7 @@ import {
 import { type Guard, type GuardPromise, mindGuard, mindGuardEvening } from '../../mind/guard';
 import { type KernelPlay } from './kernel-play';
 import { atlasCash, atlasList, atlasMany, atlasSales, atlasStakes } from './atlas-quotes';
-import { atlasChance, atlasDayLines, type AtlasForesight, atlasMoveOf, atlasNamed, atlasRegionName, type AtlasScene, atlasSum } from './atlas-view';
+import { atlasChance, atlasDayLines, type AtlasForesight, atlasMoveOf, atlasNamed, atlasRegionName, type AtlasScene, atlasSum, atlasThen } from './atlas-view';
 import { atlasAdvice } from './atlas-contest';
 import { type AtlasAim, atlasMissing, atlasWantsLand } from './atlas-aim';
 import { guardMore, guardSays } from './atlas-guard';
@@ -87,7 +87,9 @@ export class AtlasPilot {
       const next: MandateNext = mandate.task === 'money' ? ((move): MandateNext => (move ? { do: 'move', move } : { do: 'day' }))(mandateMoney(s, mandate, worked)) : mandateNext(s, run, cost, 0, () => null, this.thinks);
       if (next.do !== 'move') break;
       const { move } = next, { title, detail } = atlasMoveOf(s, move, ''), text = `${detail ?? ''}${move.t === 'challenge' ? `, with ${atlasCash(move.stake)} at stake` : ''}`, had = s.sides[0].cash;
-      if (!rows.some(row => row.label === title)) rows.push({ key: `${n}`, label: title, text: `${text}.` });
+      const known = move.t === 'challenge' ? rows.findIndex(row => row.label === title) : -1; // a second try stands beside its first; any other move made twice costs twice and has two rows
+      if (known < 0) rows.push({ key: `${n}`, label: title, text: `${text}.` });
+      else { const row = rows[known]!, said = row.text ?? ''; if (!said.includes('once more')) rows[known] = { ...row, text: said.replace(/\.$/, '; once more if it fails.') }; }
       if (move.t === 'work') worked++;
       for (const one of move.t === 'sell' ? atlasSales(s) : [move]) kernelExpect(s, 0, one, spread);
       cost += s.sides[0].cash - had;
@@ -232,7 +234,7 @@ export function pilotLog({ s, past }: Pick<AtlasScene, 's' | 'past'>, run: Manda
   let left = most;
   for (const day of days) {
     if (left < 1) break;
-    const rows = atlasDayLines(own.filter(move => move.day === day).map(({ out }) => ({ out, after: s })), 'You'), shown = rows.slice(-left);
+    const rows = atlasDayLines(own.filter(move => move.day === day).map(move => ({ out: move.out, after: atlasThen(s, move) })), 'You'), shown = rows.slice(-left);
     left -= shown.length;
     blocks.push({ kind: 'title', text: `Day ${day}` }, { kind: 'log', rows: shown });
   }

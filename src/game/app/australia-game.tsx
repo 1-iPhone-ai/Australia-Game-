@@ -687,8 +687,8 @@ import { KERNEL_NOTE_TYPES, KERNEL_READY_ABILITIES, type KernelHands, KernelPlay
 import { kernelChangedFields, kernelOptionalNight } from '../play/kernel-extras';
 import { KernelQuotes } from '../play/kernel-quotes';
 import { KERNEL_RIVAL_EXTRAS, kernelRivalHasExtras, kernelRivalPlans, kernelRivalSpeaks } from '../play/rival-turn';
-import { atlasDeal, atlasMoves } from '../play/atlas-quotes';
-import { atlasRegionName, type AtlasTurn } from '../play/atlas-view';
+import { atlasCash, atlasDeal, atlasMoves } from '../play/atlas-quotes';
+import { atlasHeading, atlasRegionName, type AtlasTurn } from '../play/atlas-view';
 import { ATLAS_ASK_BUSINESS, ATLAS_ASK_GEAR, ATLAS_ASK_HARM, ATLAS_ASK_LOAN, sabotageChance } from '../play/atlas-extras';
 import { matchOutlook, type MatchOutlook, MatchOutlookCard } from '../play/match-outlook';
 import { adviserForCoPilot, adviserKnows, adviserMoveOf, adviserMoves, type AdviserPromise, adviserRanked, adviserWhy } from '../play/adviser-moves';
@@ -57120,7 +57120,7 @@ function dispatchGameSettingsChange(
       lines={pageHowItGoes({
         goal: String(gameSettings.winCondition), rival: s ? s.rules.duel : true, actions: gameSettings.actionLimitsEnabled === false ? null : Number(gameSettings.playerActionsPerDay) || 3,
         lead: s ? s.rules.contest?.lead ?? null : gameSettings.contestedRules === true ? CONTEST_AUSTRALIA.lead : null, autosave: gameSettings.matchRecoveryEnabled === true
-      })} on={{ close, press: key => { if (key === 'rules') { close(); openMechanicsEntry('win'); } } }} />;
+      })} on={{ close, press: key => { if (key === 'rules') { close(); setTimeout(() => openMechanicsEntry('win'), 0); /* first this window goes, then the large older one comes: in one go the page stood still for some 120 ms */ } } }} />;
   };
 
   // Confirmation Dialog Component
@@ -58806,13 +58806,12 @@ function dispatchGameSettingsChange(
             {/* Tab 5: Actor & Team Profiles */}
             {activeLedgerTab === 'profiles' && (() => {
               const knownIds = Array.from(new Set([
-                'player',
-                ...(gameState?.actors ? Object.keys(gameState.actors) : []),
+                'player', 'ai',
                 ...(gameState?.actorsById ? Object.keys(gameState.actorsById) : []),
                 ...allEvents.map((e: any) => e.actorId || e.participants?.actorId).filter(Boolean) as string[]
-              ]));
-              const selectedActorId = ledgerDashboardActorFilter !== 'all' ? ledgerDashboardActorFilter : (knownIds[0] || 'player');
-              const profile = computeActorLedgerProfile(selectedActorId, allEvents, gameState);
+              ])).filter(id => id === 'player' || (gameState.selectedMode !== 'single' && getActorState(id) !== null));
+              const selectedActorId = knownIds.includes(ledgerDashboardActorFilter) ? ledgerDashboardActorFilter : 'player';
+              const profile = computeActorLedgerProfile(selectedActorId, allEvents), who = getActorState(selectedActorId), signed = (n: number) => `${n < 0 ? '−' : '+'}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`;
 
               return (
                 <div className="space-y-4">
@@ -58833,158 +58832,71 @@ function dispatchGameSettingsChange(
                       </select>
                     </div>
                     <div className="flex items-center gap-2 text-xs opacity-80">
-                      <span className="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-medium capitalize">
-                        {profile.kind} actor
+                      <span className="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-medium">
+                        {who?.kind === 'human' || selectedActorId === 'player' ? 'Human' : 'AI'}
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-medium capitalize">
-                        Role: {profile.role}
-                      </span>
-                      {profile.teamId && (
+                      {who?.teamId && (
                         <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-medium">
-                          Team: {profile.teamId}
+                          Team: {who.teamId}
                         </span>
                       )}
                     </div>
                   </div>
 
-                  {/* Profile Header Cards */}
+                  {/* What the ledger counted. Until V12.0 this tab showed made-up numbers, and stopped the game before anybody could read them. */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
-                    <div className={`${themeStyles.border} border rounded-lg p-3 bg-white/5`}>
-                      <div className="opacity-70">Decision Success Rate</div>
-                      <div className="text-xl font-extrabold text-emerald-400 mt-1">
-                        {profile.decisionMetrics.decisionSuccessRate}%
+                    {([
+                      ['Moves that worked', `${profile.decisionMetrics.decisionSuccessRate}%`, `${profile.decisionMetrics.successfulDecisions} of ${profile.decisionMetrics.totalDecisions}`],
+                      ['Net worth now', atlasCash(computeNetWorth(who)), 'cash, goods, businesses and equipment, less loans'],
+                      ['Sites won', `${profile.sites.won} of ${profile.sites.tried}`, profile.sites.averageChance === null ? 'no attempt yet' : `shown at ${profile.sites.averageChance}% on average`],
+                      ['Cash from moves', signed(profile.moneyTotal), 'what the recorded moves brought and cost']
+                    ] as const).map(([label, value, note]) => (
+                      <div key={label} className={`${themeStyles.border} border rounded-lg p-3 bg-white/5`}>
+                        <div className="opacity-70">{label}</div>
+                        <div className="text-xl font-extrabold mt-1">{value}</div>
+                        <div className="opacity-60 mt-0.5">{note}</div>
                       </div>
-                      <div className="opacity-60 text-[10px] mt-0.5">
-                        {profile.decisionMetrics.successfulDecisions} success / {profile.decisionMetrics.failedDecisions} failed ({profile.decisionMetrics.totalDecisions} total)
-                      </div>
-                    </div>
-
-                    <div className={`${themeStyles.border} border rounded-lg p-3 bg-white/5`}>
-                      <div className="opacity-70">Current Net Worth</div>
-                      <div className="text-xl font-extrabold text-blue-400 mt-1">
-                        ${profile.trajectory.currentNetWorth.toLocaleString('en-AU')}
-                      </div>
-                      <div className={`text-[10px] mt-0.5 font-semibold ${profile.trajectory.netGrowthRatePercent >= 0 ? 'text-green-400' : 'text-red-400'}`}>
-                        {profile.trajectory.netGrowthRatePercent >= 0 ? '+' : ''}{profile.trajectory.netGrowthRatePercent}% growth vs start
-                      </div>
-                    </div>
-
-                    <div className={`${themeStyles.border} border rounded-lg p-3 bg-white/5`}>
-                      <div className="opacity-70">Risk Propensity</div>
-                      <div className="text-xl font-extrabold mt-1 capitalize text-amber-300 flex items-center gap-1.5">
-                        {profile.preferences.riskCategory}
-                        <span className="text-xs text-amber-200/60">({profile.preferences.riskPropensityScore}/100)</span>
-                      </div>
-                      <div className="opacity-60 text-[10px] mt-0.5">
-                        {(profile.preferences as unknown as Record<string, any>).challengesAttempted || 0} challenges ({(profile.preferences as unknown as Record<string, any>).challengeWinRate || 0}% win rate)
-                      </div>
-                    </div>
-
-                    <div className={`${themeStyles.border} border rounded-lg p-3 bg-white/5`}>
-                      <div className="opacity-70">Team Synergy Rating</div>
-                      <div className="text-xl font-extrabold text-indigo-400 mt-1">
-                        {profile.teamContribution.teamSynergyScore}/100
-                      </div>
-                      <div className="opacity-60 text-[10px] mt-0.5">
-                        Net Treasury: {profile.teamContribution.netTreasuryContribution >= 0 ? '+' : ''}${profile.teamContribution.netTreasuryContribution.toLocaleString('en-AU')}
-                      </div>
-                    </div>
+                    ))}
                   </div>
 
-                  {/* Net Worth & Cash Trajectory Card */}
-                  <div className={`${themeStyles.border} border rounded-lg p-4 bg-white/5 space-y-3`}>
-                    <div className="flex justify-between items-center">
-                      <div className="font-bold text-sm flex items-center gap-2">
-                        <span>📈</span> Net Worth & Financial Trajectory
-                      </div>
-                      <div className="text-xs opacity-75">
-                        Peak: <span className="font-semibold text-green-400">${profile.trajectory?.peakNetWorth?.toLocaleString('en-AU') || '0'}</span> · Max Drawdown: <span className="font-semibold text-red-400">${(profile.trajectory as unknown as Record<string, any>)?.maxDrawdownAmount?.toLocaleString('en-AU') || '0'} ({(profile.trajectory as unknown as Record<string, any>)?.maxDrawdownPercent || 0}%)</span>
-                      </div>
-                    </div>
-
-                    {(profile.trajectory?.points || []).length === 0 ? (
-                      <div className="text-center opacity-60 py-4 text-xs">No financial transactions recorded for this actor yet.</div>
-                    ) : (
-                      <div className="max-h-48 overflow-y-auto space-y-1.5 text-xs pr-1">
-                        {(profile.trajectory?.points || []).slice().reverse().map((pt: any, idx: number) => (
-                          <div key={idx} className="flex items-center justify-between p-2 rounded bg-white/5 border border-white/5">
-                            <div className="flex items-center gap-2">
-                              <span className="px-1.5 py-0.5 rounded bg-blue-900/50 text-blue-300 font-mono text-[10px]">
-                                Day {pt.day} T{pt.turn}
-                              </span>
-                              <span className="opacity-90">{pt.triggerEventSummary}</span>
-                            </div>
-                            <div className="flex items-center gap-3 font-mono">
-                              <span className={pt.moneyDelta >= 0 ? 'text-green-400' : 'text-red-400'}>
-                                {pt.moneyDelta >= 0 ? '+' : ''}${pt.moneyDelta.toLocaleString('en-AU')}
-                              </span>
-                              <span className="opacity-75 font-semibold">
-                                NW: ${pt.netWorth.toLocaleString('en-AU')}
-                              </span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Action Preference & Team Synergy Breakdown Grid */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {/* Action Preferences */}
                     <div className={`${themeStyles.border} border rounded-lg p-4 bg-white/5 space-y-3`}>
-                      <div className="font-bold text-sm flex items-center gap-2">
-                        <span>📊</span> Action Preferences & Tactical Habits
-                      </div>
-                      {profile.preferences.topActionTypes.length === 0 ? (
-                        <div className="opacity-60 text-xs py-4 text-center">No action preferences computed yet.</div>
+                      <div className="font-bold text-sm">What they did</div>
+                      {profile.topActionTypes.length === 0 ? (
+                        <div className="opacity-60 text-xs py-4 text-center">No move recorded yet.</div>
                       ) : (
                         <div className="space-y-2 text-xs">
-                          {profile.preferences.topActionTypes.slice(0, 6).map((pref) => (
-                            <div key={pref.actionType} className="space-y-1">
-                              <div className="flex justify-between font-semibold capitalize">
-                                <span>{pref.actionType.replace(/_/g, ' ')}</span>
+                          {profile.topActionTypes.map(kind => (
+                            <div key={kind.actionType} className="space-y-1">
+                              <div className="flex justify-between gap-3 font-semibold">
+                                <span className="capitalize">{kind.actionType.replace(/_/g, ' ')}</span>
                                 <span className="opacity-80">
-                                  {pref.count} ({pref.percentage}%) · {pref.successCount}W-{pref.failCount}L
+                                  {kind.count} ({kind.percentage}%){kind.failCount > 0 ? `, ${kind.failCount} failed` : ''}{kind.netCashDelta !== 0 ? `, ${signed(kind.netCashDelta)}` : ''}
                                 </span>
                               </div>
                               <div className="w-full bg-gray-700/60 rounded-full h-1.5">
-                                <div className="bg-purple-500 h-1.5 rounded-full" style={{ width: `${pref.percentage}%` }} />
+                                <div className="bg-purple-500 h-1.5 rounded-full" style={{ width: `${kind.percentage}%` }} />
                               </div>
                             </div>
                           ))}
-                          {profile.preferences.favoriteResource && (
-                            <div className="pt-2 border-t border-white/10 text-xs opacity-80 flex justify-between">
-                              <span>Favorite Trade Resource:</span>
-                              <span className="font-bold text-amber-300 capitalize">{profile.preferences.favoriteResource} ({profile.preferences.resourceTransactionsCount} txns)</span>
-                            </div>
-                          )}
                         </div>
                       )}
                     </div>
 
-                    {/* Team Contribution & Synergy */}
                     <div className={`${themeStyles.border} border rounded-lg p-4 bg-white/5 space-y-3`}>
-                      <div className="font-bold text-sm flex items-center gap-2">
-                        <span>🤝</span> Team Contribution & Alignment
-                      </div>
-                      <div className="space-y-2 text-xs">
-                        <div className="flex justify-between items-center p-2 rounded bg-white/5">
-                          <span className="opacity-80">Treasury Deposits:</span>
-                          <span className="font-bold text-green-400">+${profile.teamContribution.treasuryDepositedTotal.toLocaleString('en-AU')}</span>
+                      <div className="font-bold text-sm">Money in and out</div>
+                      {profile.money.length === 0 ? (
+                        <div className="text-center opacity-60 py-4 text-xs">No move has brought or cost money yet.</div>
+                      ) : (
+                        <div className="max-h-48 overflow-y-auto space-y-1.5 text-xs pr-1">
+                          {profile.money.slice(-100).reverse().map((one, i) => (
+                            <div key={i} className="flex items-center justify-between gap-3 p-2 rounded bg-white/5">
+                              <span className="opacity-90">Day {one.day}: {one.summary}</span>
+                              <span className={`font-mono ${one.delta >= 0 ? 'text-green-400' : 'text-red-400'}`}>{signed(one.delta)}</span>
+                            </div>
+                          ))}
                         </div>
-                        <div className="flex justify-between items-center p-2 rounded bg-white/5">
-                          <span className="opacity-80">Treasury Withdrawals:</span>
-                          <span className="font-bold text-red-400">-${profile.teamContribution.treasuryWithdrawnTotal.toLocaleString('en-AU')}</span>
-                        </div>
-                        <div className="flex justify-between items-center p-2 rounded bg-white/5">
-                          <span className="opacity-80">Region Investment Deposits:</span>
-                          <span className="font-bold text-blue-400">${profile.teamContribution.regionDepositsTotal.toLocaleString('en-AU')}</span>
-                        </div>
-                        <div className="flex justify-between items-center p-2 rounded bg-white/5">
-                          <span className="opacity-80">Sabotage Defended / Executed:</span>
-                          <span className="font-bold text-amber-300">{profile.teamContribution.sabotageDefendedCount} defended / {profile.teamContribution.sabotageExecutedCount} executed</span>
-                        </div>
-                      </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -58993,7 +58905,7 @@ function dispatchGameSettingsChange(
 
             {/* Tab 6: Analytics & Metrics */}
             {activeLedgerTab === 'analytics' && (() => {
-              const analytics = computeGameActivityLedgerAnalytics(allEvents);
+              const analytics = computeGameActivityLedgerAnalytics(allEvents, gameState?.day || 1);
 
               return (
                 <div className="space-y-4">
@@ -59008,7 +58920,7 @@ function dispatchGameSettingsChange(
                     <div className={`${themeStyles.border} border rounded-lg p-3 bg-white/5`}>
                       <div className="opacity-70">Avg Velocity (Events/Day)</div>
                       <div className="text-xl font-extrabold text-cyan-400 mt-1">{analytics.throughput?.avgEventsPerDay || 0}</div>
-                      <div className="opacity-60 text-[10px] mt-0.5">Peak Day {analytics.throughput?.peakDay?.day || 1} ({analytics.throughput?.peakDay?.count || 0} ev)</div>
+                      <div className="opacity-60 text-[10px] mt-0.5">{analytics.throughput.peakDay ? `Most on day ${analytics.throughput.peakDay.day}: ${analytics.throughput.peakDay.count}` : 'nothing recorded yet'}</div>
                     </div>
 
                     <div className={`${themeStyles.border} border rounded-lg p-3 bg-white/5`}>
@@ -59021,14 +58933,14 @@ function dispatchGameSettingsChange(
 
                     <div className={`${themeStyles.border} border rounded-lg p-3 bg-white/5`}>
                       <div className="opacity-70">Auditor Incidents</div>
-                      <div className="text-xl font-extrabold text-red-400 mt-1">{analytics.auditorDensity?.totalIncidents || 0}</div>
-                      <div className="opacity-60 text-[10px] mt-0.5">{analytics.auditorDensity?.incidentsPerDay || 0} incidents / day</div>
+                      <div className="text-xl font-extrabold text-red-400 mt-1">{analytics.incidentMetrics.totalIncidents}</div>
+                      <div className="opacity-60 text-[10px] mt-0.5">{analytics.incidentMetrics.incidentsPerDay} incidents / day</div>
                     </div>
 
                     <div className={`${themeStyles.border} border rounded-lg p-3 bg-white/5`}>
-                      <div className="opacity-70">Expectation Accuracy</div>
-                      <div className="text-xl font-extrabold text-emerald-400 mt-1">{analytics.expectations?.avgAccuracyScore || 0}%</div>
-                      <div className="opacity-60 text-[10px] mt-0.5">{analytics.expectations?.totalEvaluated || 0} plans evaluated</div>
+                      <div className="opacity-70">Rule helpers, on average</div>
+                      <div className="text-xl font-extrabold text-emerald-400 mt-1">{analytics.systemInfluences.avgEconomyGovernorWeight === null ? '–' : `${analytics.systemInfluences.avgEconomyGovernorWeight}×`}</div>
+                      <div className="opacity-60 text-[10px] mt-0.5">economy governor; overseer priority {analytics.systemInfluences.avgOverseerPriority ?? '–'}</div>
                     </div>
                   </div>
 
@@ -59041,7 +58953,7 @@ function dispatchGameSettingsChange(
                         <span className="text-xs opacity-75 font-normal">{allEvents.length} total events</span>
                       </div>
                       <div className="space-y-2 text-xs">
-                        {Object.entries(analytics.categoryCounts).map(([cat, count]) => {
+                        {Object.entries(analytics.categoryDistribution).sort((a, b) => b[1] - a[1]).map(([cat, count]) => {
                           const pct = analytics.categoryPercentages?.[cat as GameActivityLedgerEventCategory] || 0;
                           if (count === 0) return null;
                           return (
@@ -59066,37 +58978,37 @@ function dispatchGameSettingsChange(
                         <div className="p-3 rounded bg-blue-900/30 border border-blue-500/20">
                           <div className="opacity-80">Informational</div>
                           <div className="text-lg font-bold text-blue-300 mt-1">
-                            {analytics.severityDistribution?.info} <span className="text-xs font-normal opacity-70">({analytics.severityPercentages?.info || 0}%)</span>
+                            {analytics.severityDistribution.info || 0} <span className="text-xs font-normal opacity-70">({analytics.severityPercentages?.info || 0}%)</span>
                           </div>
                         </div>
 
                         <div className="p-3 rounded bg-amber-900/30 border border-amber-500/20">
                           <div className="opacity-80">Warnings</div>
                           <div className="text-lg font-bold text-amber-300 mt-1">
-                            {analytics.severityDistribution?.warning} <span className="text-xs font-normal opacity-70">({analytics.severityPercentages?.warning || 0}%)</span>
+                            {analytics.severityDistribution.warning || 0} <span className="text-xs font-normal opacity-70">({analytics.severityPercentages?.warning || 0}%)</span>
                           </div>
                         </div>
 
                         <div className="p-3 rounded bg-red-900/30 border border-red-500/20">
                           <div className="opacity-80">Critical Incidents</div>
                           <div className="text-lg font-bold text-red-400 mt-1">
-                            {analytics.severityDistribution?.critical} <span className="text-xs font-normal opacity-70">({analytics.severityPercentages?.critical || 0}%)</span>
+                            {analytics.severityDistribution.critical || 0} <span className="text-xs font-normal opacity-70">({analytics.severityPercentages?.critical || 0}%)</span>
                           </div>
                         </div>
 
                         <div className="p-3 rounded bg-purple-900/30 border border-purple-500/20">
                           <div className="opacity-80">Diagnostic Events</div>
                           <div className="text-lg font-bold text-purple-300 mt-1">
-                            {analytics.severityDistribution?.diagnostic} <span className="text-xs font-normal opacity-70">({analytics.severityPercentages?.diagnostic || 0}%)</span>
+                            {analytics.severityDistribution.diagnostic || 0} <span className="text-xs font-normal opacity-70">({analytics.severityPercentages?.diagnostic || 0}%)</span>
                           </div>
                         </div>
                       </div>
 
                       {/* Auditor Signature Breakdown */}
-                      {(analytics.auditorDensity?.mostFrequentIncidentSignatures?.length || 0) > 0 && (
+                      {(analytics.incidentMetrics.mostFrequentIncidentSignatures?.length || 0) > 0 && (
                         <div className="pt-2 border-t border-white/10 space-y-1.5 text-xs">
                           <div className="font-bold opacity-80">Top Auditor Incident Signatures</div>
-                          {analytics.auditorDensity?.mostFrequentIncidentSignatures?.map((item: any, idx: number) => (
+                          {analytics.incidentMetrics.mostFrequentIncidentSignatures?.map((item, idx) => (
                             <div key={idx} className="flex justify-between items-center opacity-80">
                               <span className="truncate max-w-[240px] font-mono text-[11px]">{item.signature}</span>
                               <span className="font-bold text-red-300">{item.count}</span>
@@ -59107,34 +59019,6 @@ function dispatchGameSettingsChange(
                     </div>
                   </div>
 
-                  {/* System Influence & Expectation Performance Summaries */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                    <div className={`${themeStyles.border} border rounded-lg p-4 bg-white/5 space-y-2`}>
-                      <div className="font-bold text-sm">🎯 Expectation Engine Performance</div>
-                      <div className="flex justify-between p-2 rounded bg-white/5">
-                        <span className="opacity-80">Net Cash Projection Variance:</span>
-                        <span className={`font-bold ${analytics.expectations.netCashVariance >= 0 ? 'text-green-400' : 'text-red-400'}`}>
-                          {analytics.expectations.netCashVariance >= 0 ? '+' : ''}${analytics.expectations.netCashVariance.toLocaleString('en-AU')}
-                        </span>
-                      </div>
-                      <div className="flex justify-between p-2 rounded bg-white/5">
-                        <span className="opacity-80">Total Utility Generated:</span>
-                        <span className="font-bold text-blue-300">+{analytics.expectations.totalUtilityDelta.toFixed(1)} pts</span>
-                      </div>
-                    </div>
-
-                    <div className={`${themeStyles.border} border rounded-lg p-4 bg-white/5 space-y-2`}>
-                      <div className="font-bold text-sm">⚙️ System Influence Mechanics</div>
-                      <div className="flex justify-between p-2 rounded bg-white/5">
-                        <span className="opacity-80">Avg Economy Governor Weight:</span>
-                        <span className="font-bold text-cyan-300">{analytics.systemInfluences.avgEconomyGovernorWeight}x</span>
-                      </div>
-                      <div className="flex justify-between p-2 rounded bg-white/5">
-                        <span className="opacity-80">Avg Overseer Priority:</span>
-                        <span className="font-bold text-purple-300">{analytics.systemInfluences.avgOverseerPriority}x</span>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               );
             })()}
@@ -64526,12 +64410,12 @@ function dispatchGameSettingsChange(
     })
   };
   setupHandsRef.current = {
-    start: draft => v101GuardedStart(() => { clearTimeout(startTimerRef.current); startTimerRef.current = setTimeout(() => { // V12.0: in a task of its own: the press is answered at once, and what the map does after its first drawing no longer hangs on it
+    start: draft => gameState.gameMode === 'menu' && v101GuardedStart(() => { clearTimeout(startTimerRef.current); startTimerRef.current = setTimeout(() => { // V12.0: in a task of its own: the press is answered at once, and what the map does after its first drawing no longer hangs on it
       updateUiState({ selectedCharacter: draft.who });
       if (draft.kind === 'scenario') { const all = getUnifiedPlayableScenarios(builderState?.savedScenarios); startScenario((all.find(one => one.id === draft.scenario) ?? all[0]) as GameScenario, draft.who); return; }
       startAgainst(SETUP_MODES[draft.kind], draft.level, { character: draft.who, rival: draft.rival, seed: draft.deal === '' ? null : Number(draft.deal) || null });
     }, 0); }),
-    resume: v99mr.resume,
+    resume: () => { if (gameState.gameMode === 'menu') { clearTimeout(startTimerRef.current); startTimerRef.current = setTimeout(v99mr.resume, 0); } }, // the same: reading a long match and drawing it are two tasks
     drop: () => showConfirmation('campaignNew', 'Discard this match?', 'The autosaved match cannot be brought back.', 'Discard', v99mr.discard),
     seen: () => setMapNews(false),
     set: (key, value) => changePlayerSetting(key, value, 'Match setup'),
@@ -64573,6 +64457,22 @@ function dispatchGameSettingsChange(
     />
   );
 
+  // V12.0: a match that begins at the setup is thought through before the map is drawn, in tasks of their own. Until then (a few hundredths of a second) the setup stays as it
+  // was: the very same element, so React leaves it alone. Together with the drawing of the match and of the map the page stood still for a tenth of a second and more.
+  const setupKeptRef = useRef<React.ReactElement | null>(null), [, setThoughtThrough] = useState(0), thinksFirst = gameState.gameMode === 'game' && atlasShown && setupKeptRef.current !== null;
+  if (gameState.gameMode !== 'menu' && !thinksFirst) setupKeptRef.current = null;
+  useEffect(() => {
+    if (!thinksFirst) return undefined;
+    // The journal is read a little at a time, then come the forecast and the guess where the rival is heading. Each says whether it is done.
+    const jobs = [() => kernelGame.readOn(20), () => { kernelGame.outlook(); return true; }, () => { atlasHeading(kernelGame.look(), kernelGame.level, kernelGame.words()); return true; }];
+    let next = 0; const step = (): void => {
+      try { if (jobs[0]()) jobs.shift(); } catch { jobs.length = 0; /* the map works it out itself */ }
+      if (jobs.length > 0) next = window.setTimeout(step, 0); else { setupKeptRef.current = null; setThoughtThrough(n => n + 1); }
+    };
+    next = window.setTimeout(step, 0);
+    return () => { clearTimeout(next); };
+  }, [thinksFirst, kernelGame]);
+
   // =========================================
   // MAIN RENDER
   // =========================================
@@ -64613,12 +64513,12 @@ function dispatchGameSettingsChange(
           to { opacity: 1; }
         }
       `}</style>
-      {gameState.gameMode === "menu" && !uiState.showCampaignSelect && (gameSettings.atlasPlayScreen === true ? drawSetup() : renderMenu())}
+      {thinksFirst ? setupKeptRef.current : gameState.gameMode === "menu" && !uiState.showCampaignSelect && (gameSettings.atlasPlayScreen === true ? (setupKeptRef.current = drawSetup()) : renderMenu())}
       {gameState.gameMode === "menu" && uiState.showCampaignSelect && renderCampaignSelect()}
       {/* V9.9 (SECTION 20AT): the settings hub outside a match (a match mounts it inside renderGame). */}
       {gameState.gameMode === "menu" && renderSettingsModal()}
       {gameState.gameMode === "menu" && renderDependencyAutoFixModal()}
-      {atlasShown && drawAtlas()}
+      {atlasShown && !thinksFirst && drawAtlas()}
       {gameState.gameMode === "game" && renderGame()}
       {gameState.gameMode === "end" && !atlasShown && renderGameOver()}
       {/* V9.9 (SECTION 20AS): the Replay Studio was only mounted inside a match, so "Watch Replay" on the end screen showed nothing and the studio then opened over the next match. */}
@@ -65323,7 +65223,7 @@ function dispatchGameSettingsChange(
       <SafeAreaPreviewOverlay gameSettings={gameSettings} gameState={gameState} uiState={uiState} />
       {/* DIAG2: On-Screen Diagnostic Panel — off by default; gated by Settings → Replay/Diag. */}
       {gameSettings.diag2OverlayEnabled && <Diag2OverlayPanel />}
-      {gameSettings.aiReplayRecordingEnabled && replayRecordingRef.current && gameState.gameMode === 'game' && (
+      {gameSettings.aiReplayRecordingEnabled && replayRecordingRef.current && gameState.gameMode === 'game' && !atlasShown && ( // V12.0: on the map the action bar stands here
         <div className="fixed bottom-3 left-3 z-[80] space-y-1">
           <button
             type="button"

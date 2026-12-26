@@ -5,6 +5,7 @@ import { atlasRegionKnown } from '../../atlas/panels';
 import { type KernelPlay } from '../play/kernel-play';
 import { atlasDeal, atlasMoves } from '../play/atlas-quotes';
 import { atlasHeading, atlasMoveOf, type AtlasScene } from '../play/atlas-view';
+import { Thoughts } from '../play/thoughts';
 import { atlasFinalAdvised } from '../play/atlas-aim';
 import { askNamesIn } from './ask-words';
 import { askIsQuestion, type AskKind, type AskRequest, askUnderstand } from './ask-request';
@@ -55,9 +56,10 @@ export class AskTalk {
     const mine = ASK_OLD_PAGE.has(request.kind) ? !(request.kind === 'region' && request.about === 'safe') && request.about !== 'problem' && !(request.kind === 'facts' && ASK_OF_THE_PAGE.includes(request.about)) : request.kind === 'explain' && ASK_OLD_TOPICS.includes(request.about);
     if (!mine || !askIsQuestion(text) && !['pick', 'others'].includes(request.kind) && !(request.kind === 'because' && request.about === '')) return null; // "go for Victoria but not Tasmania" is a strategy, "because?" is not
     const best = wait === '' && !s.over ? this.game.advice() : null, region = s.rules.tables.regions[s.sides[0].region];
+    const { foresee, long } = new Thoughts((state, style, anew) => this.game.foresee(state, style, anew));
     const scene: AtlasScene = {
       s, past: this.game.past(), ui: { region: atlasRegionKnown(region) ? region : 'QLD', tab: 'adviser', layer: 'hold', question: null }, stake: null, rival, level: this.game.level, wait, status: '', heading: rival === '' || s.over ? [] : atlasHeading(s, this.game.level, this.game.words()), that: null,
-      ahead: s.over ? this.game.foresee(s) : this.game.outlook(), foresee: (state, style, anew) => this.game.foresee(state, style, anew), aim: this.game.aim()
+      ahead: s.over ? this.game.foresee(s) : this.game.outlook(), foresee, long, aim: this.game.aim()
     };
     const said = askAnswer(scene, request, best, this.offers.length > 0 ? this.offers : [atlasFinalAdvised(scene, best) ?? (best ? atlasMoveOf(s, best, wait) : null)].filter(move => move !== null), true), id = `ask_${++this.count}`;
     this.request = request; this.offers = said.offers;

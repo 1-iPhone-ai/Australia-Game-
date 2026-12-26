@@ -26,8 +26,8 @@ export function AtlasSegmented({ choice, onChoose }: { choice: AtlasSegments; on
 }
 
 export const AtlasSummaryBar = React.memo(function AtlasSummaryBar({ summary }: { summary: AtlasSummary }) {
-  const tight = summary.scores.some(score => score.name.length > 9 || score.text.length > 7);
-  return <section className="atlas-summary" aria-label="The match so far" data-tight={tight}>
+  const tight = summary.scores.some(score => score.name.length > 9 || score.text.length > 7), long = summary.scores.some(score => score.name.length > 17); // on the Grand Tour the cash stands beside the name
+  return <section className="atlas-summary" aria-label="The match so far" data-tight={tight} data-long={long || undefined}>
     <div className="atlas-day"><b>Day {summary.day}</b><span>of {summary.days}<span className="atlas-season">, {summary.season}</span></span></div>
     {summary.scores.map(score => <div className="atlas-score" data-tone={score.tone} key={score.name}><i aria-hidden="true" /><span>{score.name}</span><b>{score.text}</b></div>)}
     <div className="atlas-outlook"><span>{summary.outlook.label}</span><b>{summary.outlook.text}</b>{summary.outlook.share !== null && <span className="atlas-track" aria-hidden="true"><i style={{ width: atlasPercent(summary.outlook.share) }} /></span>}</div>
@@ -123,7 +123,7 @@ function AtlasAdviserSheet({ adviser, question, on }: { adviser: AtlasAdviser; q
   useEffect(() => {
     const box = place.current;
     const how = fresh.current;
-    if (!how || !box) return;
+    if (!how || !box || answer?.thinks) return;
     fresh.current = null;
     if (how === 'typed' && (document.activeElement === null || document.activeElement === document.body || window.matchMedia?.('(pointer: coarse)').matches)) box.focus({ preventScroll: true });
     if (answer) box.scrollIntoView?.({ block: 'nearest' });
@@ -137,7 +137,7 @@ function AtlasAdviserSheet({ adviser, question, on }: { adviser: AtlasAdviser; q
     {adviser.quote && <p className="atlas-quote">{adviser.quote}</p>}
     <div className="atlas-questions" role="group" aria-label="Ask the adviser">{adviser.questions.map(q => <button type="button" key={q.key} aria-pressed={question === q.key} onClick={() => { fresh.current = 'pressed'; on.ask(question === q.key ? null : q.key); }}>{q.label}</button>)}</div>
     {ask && on.askOwn && <AtlasAskField hint={ask} onAsk={own} onSoon={on.askSoon} />}
-    <div className="atlas-answer" data-group="answer" aria-live="polite" ref={place} tabIndex={-1}>{answer && <>
+    <div className="atlas-answer" data-group="answer" aria-live="polite" aria-busy={answer?.thinks === true} ref={place} tabIndex={-1}>{answer && <>
       {answer.asked && <p className="atlas-asked">{answer.asked}</p>}
       <h4>{answer.title}</h4><AtlasBlocks blocks={answer.blocks} on={on} />
       {answer.next && answer.next.length > 0 && <div className="atlas-questions" role="group" aria-label="Ask next">{answer.next.map(text => <button type="button" key={text} onClick={() => own(text)}>{text}</button>)}</div>}
@@ -182,7 +182,7 @@ function AtlasBlockView({ block, on }: { block: AtlasBlock; on: AtlasBlockComman
     case 'keys': return <dl className="atlas-keys">{block.rows.map(([key, text]) => <div key={key}><dt><kbd>{key}</kbd></dt><dd>{text}</dd></div>)}</dl>;
     case 'facts': return <AtlasFacts rows={block.rows} onPlay={on.play} />;
     case 'choices': return <div className="atlas-choices">{block.rows.map(c => <AtlasChoice key={c.key} choice={c} onChoose={on.choose} />)}</div>;
-    case 'moves': return <div className="atlas-moves">{block.rows.map(m => <AtlasButton key={m.key} move={m} style={m.style ?? 'main'} onPlay={on.play} />)}</div>;
+    case 'moves': return <div className="atlas-moves">{block.rows.map(m => <AtlasButton key={m.key} move={m} style={m.style ?? 'main'} onPlay={on.play}>{m.title}{m.detail && !m.spoken ? `, ${m.detail}` : ''}</AtlasButton>)}</div>;
   }
 }
 function AtlasChoice({ choice, onChoose }: { choice: AtlasSegments; onChoose: (key: string, value: string) => void }) {

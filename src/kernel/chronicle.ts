@@ -1,5 +1,5 @@
 // <imports> written by `npm run imports`: do not edit this block
-import { kernelCopy, type KernelGoal, type KernelSeat, type KernelState } from './state';
+import { type KernelAsked, kernelCopy, type KernelGoal, type KernelSeat, type KernelState } from './state';
 import { kernelDecision } from './decisions';
 import { kernelActionsLeft, kernelBusinessPrice, kernelGoalValue, kernelHolder, type KernelOutcome } from './play';
 import { type KernelNight } from './night';
@@ -9,8 +9,11 @@ import { type KernelBy, type KernelJournal, KernelReplayer, type KernelStep } fr
 // came from. It plays the journal again and only adds up, so it cannot disagree with the match. Every screen that looks
 // back asks here: the lead chart, "Why am I behind?", the recap.
 
-/** One move as it went. `day` is the day it was made on, `by` who made it: the player's own hand, the Co-Pilot in the player's place, or the rival. */
-export interface KernelPast { readonly day: number; readonly out: KernelOutcome; readonly by: KernelBy }
+/**
+ * One move as it went. `day` is the day it was made on, `by` who made it: the player's own hand, the Co-Pilot in the player's place, or the rival.
+ * What changes later is kept with it: `asked` = the decision an answer belongs to, `step` = how far a purchase built its business.
+ */
+export interface KernelPast { readonly day: number; readonly out: KernelOutcome; readonly by: KernelBy; readonly asked?: KernelAsked; readonly step?: number }
 
 /** A region that changed hands: on which day, who holds it since and who held it before (null = nobody), and by which move. `out` is null when it happened overnight, as influence faded; `asked` = the title of the region's decision when the move answered one. */
 export interface KernelHold { readonly day: number; readonly region: number; readonly holder: KernelSeat | null; readonly had: KernelSeat | null; readonly out: KernelOutcome | null; readonly asked: string }
@@ -41,23 +44,28 @@ export class KernelChronicle {
   first: KernelState | null = null;
   /** The match as it stood last evening, before the night changed the weather and the prices. Null on the first day. */
   evening: KernelState | null = null;
+  /** The match as it stood this morning, after the night and before the first move of the day. Null on the first day. */
+  dawn: KernelState | null = null;
   private dusk: KernelState | null = null;
   /** Per side, on the match goal: what its attempts were worth when they were made, and what the dice added to that. */
   readonly tried: [number, number] = [0, 0];
   readonly luck: [number, number] = [0, 0];
   /** Per side, in a contested match for money: what regions and businesses paid so far, less what holding and buying them cost. */
   readonly land: [number, number] = [0, 0];
+  /** Whether the last `follow` came to the end of the journal. */
+  whole = true;
   /** True while every night of the replay landed where the match did. */
   agrees = true;
   private readonly readers: readonly KernelReader[];
   constructor(...readers: readonly KernelReader[]) { this.readers = readers; }
 
-  /** Brings the chronicle up to the end of this journal. Another match starts it anew; the same match only adds what is new. */
-  follow(journal: KernelJournal | null, counts: KernelGoal | null = null): this {
+  /** Brings the chronicle up to the end of this journal. Another match starts it anew; the same match only adds what is new. `enough` ends this go early, for somebody who reads a long match a little at a time (`whole` = nothing is left). */
+  follow(journal: KernelJournal | null, counts: KernelGoal | null = null, enough: () => boolean = () => false): this {
+    this.whole = true;
     if (!journal) { if (this.replayer) this.clear(null); return this; }
     if (counts !== this.counts) { this.counts = counts; this.replayer = null; }
     if (!this.replayer?.follows(journal)) this.clear(new KernelReplayer(journal));
-    try { this.replayer!.play(journal, step => { this.note(step); }); }
+    try { this.replayer!.play(journal, step => { this.note(step); return enough(); }); this.whole = this.replayer!.left(journal) === 0; }
     catch { this.agrees = false; } // a journal somebody edited: what was read so far stays
     return this;
   }
@@ -79,7 +87,7 @@ export class KernelChronicle {
     const begun = replayer ? kernelCounted(replayer.state, this.counts) : null;
     this.first = begun ? kernelCopy(begun) : null;
     this.holding = begun ? begun.rules.tables.regions.map((_, region) => kernelHolder(begun, region)) : [];
-    this.evening = this.dusk = null;
+    this.evening = this.dawn = this.dusk = null;
     if (replayer) { this.values.push(kernelStanding(begun!)); this.cash[0] = replayer.state.sides[0].cash; this.cash[1] = replayer.state.sides[1].cash; }
     for (const reader of this.readers) reader.start(begun);
   }
@@ -89,7 +97,7 @@ export class KernelChronicle {
     if (entry[0] === 'e') this.dusk = kernelCopy(s);
     if (entry[0] === 'e' && entry[1] === 0 && s.rules.limited) { const left = kernelActionsLeft(s, 0); if (left >= 1) this.unused.push({ day: s.day, actions: Math.floor(left) }); }
     if (out?.ok) {
-      this.moves.push({ day: s.day, out, by: entry[0] === 'm' ? entry[1] : 'hand' });
+      this.moves.push({ day: s.day, out, by: entry[0] === 'm' ? entry[1] : 'hand', ...(out.move.t === 'decide' && s.asked ? { asked: s.asked } : {}), ...(out.move.t === 'invest' && s.rules.contest ? { step: s.levels[out.move.region] } : {}) });
       if (out.move.t === 'challenge') {
         const [worth, paid] = kernelAttemptOn(s, out);
         this.tried[out.seat] += worth;
@@ -103,7 +111,7 @@ export class KernelChronicle {
       if (holder === had) continue;
       this.holds.push({ day: s.day, region, holder, had, out: out?.ok ? out : null, asked: out?.move.t === 'decide' && s.asked ? kernelDecision(s.asked).title : '' }); this.holding[region] = holder;
     }
-    if (night) { this.evening = this.dusk; this.nights.push(night); this.values.push(kernelStanding(s)); if (step.agrees === false) this.agrees = false; }
+    if (night) { this.evening = this.dusk; this.dawn = kernelCopy(s); this.nights.push(night); this.values.push(kernelStanding(s)); if (step.agrees === false) this.agrees = false; }
     for (const reader of this.readers) reader.read(step);
   }
 }

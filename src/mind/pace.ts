@@ -72,7 +72,7 @@ const mindNoDay = ({ s }: MindMorning): boolean => s.over !== null || s.turn !==
 /** What the player did first on a day, in the words of mindAbout; null = nothing. */
 interface MindFirst { readonly at: MindMorning; own: string | null }
 /** What a move is about, without its amount: people who follow the adviser still choose their own stakes. */
-const mindAbout = (move: KernelMove): string => `${move.t} ${'site' in move ? move.site : 'to' in move ? move.to : 'region' in move ? move.region : 'recipe' in move ? move.recipe : 'good' in move ? move.good : ''}`;
+export const mindAbout = (move: KernelMove): string => `${move.t} ${'site' in move ? move.site : 'to' in move ? move.to : 'region' in move ? move.region : 'recipe' in move ? move.recipe : 'good' in move ? move.good : ''}`;
 /**
  * Does the player do what the adviser says? Good players of every kind make good days, so the days alone do not tell; but the first idea of a day does, because
  * in the morning the adviser's is the same for everybody. On a contested map somebody who follows has it on 90 mornings of 100, everybody else on 23; in a
@@ -81,15 +81,17 @@ const mindAbout = (move: KernelMove): string => `${move.t} ${'site' in move ? mo
  */
 export const MIND_LEAD = { prior: Math.log(0.1 / 0.9), contested: { same: Math.log(0.9 / 0.23), other: Math.log(0.1 / 0.77) }, classic: { same: Math.log(0.98 / 0.53), other: Math.log(0.02 / 0.47) } };
 export class MindTrail {
-  private readonly days: MindFirst[] = [];
   private day: MindFirst | null = null;
+  constructor(private readonly days: MindFirst[] = []) {}
+  /** What it knows now, for later. */
+  still(): MindTrail { return new MindTrail([...this.days]); }
 
   clear(): void { this.days.length = 0; this.day = null; }
   /** A day begins. */
   dawn(at: MindMorning): void { this.day = mindNoDay(at) ? null : { at, own: null }; }
   /** The player has made this move. */
   weigh(move: KernelMove): void { if (this.day && this.day.own === null && !mindAside(move) && move.t !== 'decide') this.day.own = mindAbout(move); }
-  /** The player has ended the day. */
+  /** The day is over, its night has come. */
   dusk(): void { if (!this.day) return; this.days.push(this.day); this.day = null; if (this.days.length > MIND_SPAN) this.days.shift(); }
 
   /** How sure it is that the player goes on as the adviser says: 0 = as for a stranger, 1 = certain. A day counts `fade` times as much as the one after it. */
@@ -113,15 +115,17 @@ interface MindDone { readonly at: MindMorning; readonly moves: KernelMove[]; wor
  * when somebody asks.
  */
 export class MindDays {
-  private readonly done: MindDone[] = [];
   private day: MindDone | null = null;
+  constructor(private readonly done: MindDone[] = []) {}
+  /** What it knows now, for later. */
+  still(): MindDays { return new MindDays([...this.done]); }
 
   clear(): void { this.done.length = 0; this.day = null; }
   /** A day begins. */
   dawn(at: MindMorning): void { this.day = mindNoDay(at) ? null : { at, moves: [], worth: null }; }
   /** The player has made this move. */
   weigh(move: KernelMove): void { this.day?.moves.push(move); }
-  /** The player has ended the day. */
+  /** The day is over, its night has come. */
   dusk(): void {
     if (!this.day) return;
     this.done.push(this.day); this.day = null;

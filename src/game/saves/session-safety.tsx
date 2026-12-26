@@ -182,7 +182,7 @@ export const V99_DEVICE_KEPT_SAVE_SCOPED_KEYS: readonly string[] = ['showDayTran
  * V12.0: what the settings window offers under "Rival", "Help" and "Saves" is a choice of the player's own and no match rule, although a
  * save carries it. It stays on this device, too, and a loaded save does not replace it.
  */
-export const V120_DEVICE_KEPT_KEYS: readonly string[] = ['opponentPersonalityEnabled', 'adaptiveAiTauntsEnabled', 'dailyFixedRulesEnabled'];
+export const V120_DEVICE_KEPT_KEYS: readonly string[] = ['opponentPersonalityEnabled', 'adaptiveAiTauntsEnabled', 'dailyFixedRulesEnabled', 'aiCommunicationProactiveEnabled'];
 
 /** The settings the profile store keeps: every profile-scoped key except the six above, plus the device-kept switches. */
 export const V99_PERSISTED_PROFILE_SETTING_KEYS: readonly string[] = [...V95_PROFILE_SCOPED_SETTING_KEYS.filter(k => !V99_PROFILE_KEYS_NOT_PERSISTED.includes(k)), ...V99_DEVICE_KEPT_SAVE_SCOPED_KEYS, ...V120_DEVICE_KEPT_KEYS];

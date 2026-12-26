@@ -61,13 +61,14 @@ export function* warmUpMatch(contested: boolean, settings: unknown): Generator<v
 export function* warmUpMatches(settings: unknown): Generator<void, void, void> { yield* warmUpMatch(false, settings); yield* warmUpMatch(true, settings); }
 
 const warmUpRuns = new Map<string, Generator<void, void, void>>();
-/** Goes through practice steps while the browser is idle, each `name` once a visit. Returns the way to stop, for the moment a real match begins; what is left follows when the start page is back. */
-export function warmUpInIdle(name: 'match' | 'country', begin: () => Generator<void, void, void>): () => void {
+/** Goes through practice steps while the browser is idle, each `name` once a visit. Returns the way to stop, for the moment the screen changes; what is left follows when it is back. */
+export function warmUpInIdle(name: 'match' | 'country' | 'questions', begin: () => Generator<void, void, void>): () => void {
   if (typeof document === 'undefined' || document.documentElement.clientWidth === 0) return () => undefined; // a page without a size is looked at by nobody
   const steps = warmUpRuns.get(name) ?? begin(), idle = (window as { requestIdleCallback?: (go: (left: { timeRemaining(): number }) => void) => number }).requestIdleCallback;
   warmUpRuns.set(name, steps); let on = true; const go = (left: () => number): void => {
     if (!on) return;
-    try { do { if (steps.next().done) return; } while (left() > 8); } catch { return; /* only a warm-up: a match works without it */ }
+    const until = performance.now() + 16; // a browser gives up to 50 ms: too long for somebody who presses something meanwhile
+    try { do { if (steps.next().done) return; } while (left() > 8 && performance.now() < until); } catch { return; /* only a warm-up: a match works without it */ }
     next();
   };
   const next = (): void => { if (idle) idle(left => { go(() => left.timeRemaining()); }); else setTimeout(() => { go(() => 0); }, 24); }, first = setTimeout(next, 500);

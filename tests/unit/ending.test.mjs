@@ -65,6 +65,22 @@ test('other choices are compared at the moment they were made, and the dearest a
   }
 });
 
+test('a match that ends level says what settled it, and a level day what would have', () => {
+  const words = { money: 'more money', netWorth: 'the higher net worth', regions: 'more regions', challenges: 'more points' }, met = new Set();
+  for (const kind of ['apart', 'meeting']) for (let n = 1, found = 0; n < 60 && found < 2; n++) {
+    const scene = position(g, { over: true, spent: 0, who: n % 4, goal: 'regions', kind, n }), { s, rival } = scene, { reason, winner, decidedBy } = s.over;
+    const view = adviser(ended(scene), 'why'), said = texts(view).join(' ');
+    if (reason !== 'days' || decidedBy === 'regions') { assert.doesNotMatch(said, /level|settled/, `${kind} ${n}: ${said}`); continue; }
+    found++; met.add(winner); assert.equal(g.kernelGoalValue(s, 0, 'regions'), g.kernelGoalValue(s, 1, 'regions'));
+    assert.ok(plain(view.reason).startsWith(`You finished level, and ${winner === 0 ? 'you' : rival} had ${words[decidedBy]}, which settled it.`), view.reason);
+    assert.match(said, /Something else counts only when the regions are level\./); assert.doesNotMatch(said, /not the money|would/);
+    // The same evening, looked at as a day gone by.
+    const back = g.atlasWhy({ ...ended(scene), s: { ...s, over: null }, that: { day: s.day } });
+    assert.match(texts(back).join(' '), new RegExp(`You were level, and ${winner === 0 ? 'you' : rival} had ${words[decidedBy]}, which would have decided it\\.`));
+  }
+  assert.ok(met.size > 0, 'some of these matches end level');
+});
+
 test('what is said while it is being read, and where there is nothing to read', () => {
   const scene = position(g, { over: true, spent: 0, kind: 'apart', n: 10 }), empty = new g.EndingReading(scene.journal(), 'medium').told, early = ended(scene, { reading: true, told: empty, kept: null });
   const reading = adviser(early, 'lesson');

@@ -162,6 +162,9 @@ export class KernelReplayer {
     return journal.start === this.journal.start && journal.entries.length >= this.at && (this.at === 0 || journal.entries[this.at - 1] === this.journal.entries[this.at - 1]);
   }
 
+  /** How many steps of `journal` have not been played yet. */
+  left(journal: KernelJournal): number { return journal.entries.length - this.at; }
+
   /** Plays the steps that are new and hands each one to `visit` (return true to stop there). */
   play(journal: KernelJournal, visit: (step: KernelStep) => boolean | void = () => {}): KernelState {
     this.journal = journal;

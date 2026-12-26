@@ -9,7 +9,7 @@ import {
 } from '../kernel/play';
 import { kernelForcedSale } from '../kernel/night';
 import { kernelExpectNight } from '../kernel/expect';
-import { mindIf } from './forecast';
+import { mindIf } from './news';
 // </imports>
 // THE SAFETY CHECK (P12). One look at a move right before it is made, whoever makes it: what is left tonight if it goes wrong, whether
 // there is a way on from there, whether it can still pay for itself, and what was promised. It forbids nothing, writes nothing and needs no

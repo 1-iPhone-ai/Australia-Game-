@@ -251,13 +251,13 @@ export function formatDiag2CompactLine(seq: number, name: string, p: Record<stri
     return `${seqStr} ${dupPrefix}ACTOR-RESOLVE keys=[${keysStr}] ${abpStr} ${pStr} isHu=${p.isHuman ? 'T' : 'F'} huId=${formatDiagField(p.humanPlayerId)}`;
   }
   if (name === 'GATE1-TICK') {
-    return `${seqStr} ${dupPrefix}GATE1-TICK can=${p.canCoPilotActNow ? 'T' : 'F'} act=${p.currentActorId} turn=${p.currentTurn} tc=${p.turnCounter} team=${p.isTeam ? 'T' : 'F'} sess=${p.sessionStatus} ap=${formatDiagField(p.apRemaining)} used=${formatDiagField(p.actionsUsedThisTurn)} stop=${p.manualStopLatched ? 'T' : 'F'} int=${p.isInterruptedByPlayer ? 'T' : 'F'} resumable=${p.autoResumable ? 'T' : 'F'}`;
+    return `${seqStr} ${dupPrefix}GATE1-TICK can=${p.canCoPilotActNow ? 'T' : 'F'} act=${p.currentActorId} turn=${p.currentTurn} tc=${p.turnCounter} team=${p.isTeam ? 'T' : 'F'} sess=${formatDiagField(p.sessionStatus)} ap=${formatDiagField(p.apRemaining)} used=${formatDiagField(p.actionsUsedThisTurn)} stop=${p.manualStopLatched ? 'T' : 'F'} int=${p.isInterruptedByPlayer ? 'T' : 'F'} resumable=${p.autoResumable ? 'T' : 'F'}`;
   }
   if (name === 'GATE1-WAIT') {
-    return `${seqStr} ${dupPrefix}GATE1-WAIT can=F act=${p.currentActorId} tc=${p.turnCounter} team=${p.isTeam ? 'T' : 'F'} sess=${p.sessionStatus} rsn=${p.reason || 'other_actor'}`;
+    return `${seqStr} ${dupPrefix}GATE1-WAIT can=F act=${p.currentActorId} tc=${p.turnCounter} team=${p.isTeam ? 'T' : 'F'} sess=${formatDiagField(p.sessionStatus)} rsn=${p.reason || 'other_actor'}`;
   }
   if (name === 'GATE1-BLOCK') {
-    return `${seqStr} ${dupPrefix}GATE1-BLOCK can=F act=${p.currentActorId} tc=${p.turnCounter} team=${p.isTeam ? 'T' : 'F'} mode=${p.selectedMode || p.gameMode} sess=${p.sessionStatus} why=${p.reason || 'unexpected'}`;
+    return `${seqStr} ${dupPrefix}GATE1-BLOCK can=F act=${p.currentActorId} tc=${p.turnCounter} team=${p.isTeam ? 'T' : 'F'} mode=${p.selectedMode || p.gameMode} sess=${formatDiagField(p.sessionStatus)} why=${p.reason || 'unexpected'}`;
   }
   if (name === 'GATE2-OWNERSHIP') {
     return `${seqStr} ${dupPrefix}GATE2-OWNERSHIP can=${p.canCoPilotActNow ? 'T' : 'F'} act=${p.currentActorId} tc=${p.turnCounter} mode=${p.selectedMode}`;
@@ -2730,7 +2730,7 @@ export const VERSION_CONSTANTS = {
 
 export const GAME_VERSION = VERSION_CONSTANTS.GAME_VERSION;
 /** What follows the version where the player reads it, while V12.0 is still being finished. */
-export const BUILD_STAGE: string = "beta 1";
+export const BUILD_STAGE: string = "";
 /** V9.9 (SECTION 20AQ): the short label shown to the player ("V9.9"), derived from GAME_VERSION so the two cannot drift. */
 
 /**

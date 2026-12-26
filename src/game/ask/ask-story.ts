@@ -1,5 +1,6 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { type AtlasBlock } from '../../atlas/types';
+import { atlasSiteAs } from '../../atlas/geo';
 import { atlasPercent } from '../../atlas/layout';
 import { atlasCash, atlasOffer } from '../play/atlas-quotes';
 import { atlasOpen, atlasRegionName } from '../play/atlas-view';
@@ -74,7 +75,7 @@ export function askSayStory(c: AskTable, r: AskRequest): AskSaid {
   const offer = free ? atlasOffer(s, site, c.bet) : null, button = offer && c.scene.wait === '' ? [askButton(c, region === here ? offer.move : { t: 'travel', to: region })] : [], any = r.site === null ? 'Every site of the game is a real place, or something you can really do in Australia. ' : '';
   return {
     title: story ? `${story.name}.` : `${name}, ${atlasRegionName(s, region)}.`,
-    blocks: [...(story ? tell(story) : []), askText(`${any}${offer ? `In the game ${name} is in ${atlasRegionName(s, region)}: ${atlasPercent(offer.chance)} to win ${atlasCash(offer.prize)} for a stake of ${atlasCash(offer.move.stake)}.` : `In the game ${name} is in ${atlasRegionName(s, region)}.`}`), ...(button.length > 0 ? [askDo(button)] : [])],
-    offers: button, next: [`What are my odds at ${name}?`, 'Which sites are open here?', 'Where am I?']
+    blocks: [...(story ? tell(story) : []), askText(`${any}${offer ? `In the game ${atlasSiteAs(name)} is in ${atlasRegionName(s, region)}: ${atlasPercent(offer.chance)} to win ${atlasCash(offer.prize)} for a stake of ${atlasCash(offer.move.stake)}.` : `In the game ${atlasSiteAs(name)} is in ${atlasRegionName(s, region)}.`}`), ...(button.length > 0 ? [askDo(button)] : [])],
+    offers: button, next: [`What are my odds at ${atlasSiteAs(name)}?`, 'Which sites are open here?', 'Where am I?']
   };
 }

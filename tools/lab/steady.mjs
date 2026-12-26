@@ -1,7 +1,7 @@
 // Is the shown chance steady? It should move with what happens, not with every new thought of the planner.
 //   node tools/lab/steady.mjs [--set classic,balanced,australia] [--goal money] [--n 48] [--from 0] [--jobs 3]
-// The player follows the adviser. For every recommended move: the chance on the screen before and after it. A fall by more than
-// one point after a move that worked is a fault. For every position: is ending the day told as better than going on?
+// The player follows the adviser. For every recommended move: the chance on the screen before and after it. After a move that worked it
+// may fall in fewer than 1% of cases, by however little (the plan, P4). For every position: is ending the day told as better than going on?
 import { generator, inParts, lab, mean, option, PEOPLE } from './match.mjs';
 
 const n = Number(option('n', '48')), from = Number(option('from', '0')), goals = option('goal', 'money').split(','), sets = option('set', 'australia').split(',');

@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { game } from '../../tools/lab/game.mjs';
+import { position } from './scenes.mjs';
 import { CHARACTERS, generator, makers } from './sides.mjs';
 
 const g = await game(), T = g.kernelTables(false), { person, match, settings, table } = makers(g);
@@ -126,4 +127,18 @@ test('the quick answer to "what if" is the one the older engine gives', t => {
     assert.equal(JSON.stringify([gameState, you, foe]), untouched, 'nothing of the match is touched');
   }
   t.diagnostic(`${told.same} moves told alike, ${told.refused} refused alike, ${told.chains} of them two moves in a row`);
+});
+
+test('what extra actions cost has a row and a sentence of its own, and never hides among fares and wages', () => {
+  let shown = 0, none = 0, reason = 0;
+  for (let n = 0; n < 60; n++) {
+    const goal = ['money', 'netWorth', 'challenges'][n % 3], x = position(g, { kind: n % 2 === 0 ? 'meeting' : 'apart', goal, day: 2 + (n % 27), n: 700 + n, who: n % 4, adviser: n % 5 !== 0 }), { s, past } = x, why = g.atlasWhy(x);
+    const paid = seat => past.moves.reduce((sum, { out }) => sum - (out.seat === seat && out.move.t === 'extra' ? out.cash : 0), 0), both = paid(0) + paid(1), rows = why.blocks.find(block => block.kind === 'bars')?.rows, row = rows?.find(one => one.label === 'Extra actions'), words = why.blocks.filter(block => block.kind === 'text').map(block => block.text.replace(/\u2060/g, '')).join(' ');
+    if (!rows) continue;
+    assert.equal(rows.reduce((sum, one) => sum + one.value, 0), Math.round(g.kernelReasons(past, s).lead), 'the rows add up to the lead');
+    if (goal === 'challenges' || both === 0) { none++; assert.equal(row, undefined); assert.doesNotMatch(words, /Extra actions/); continue; }
+    shown++; assert.equal(row.value, Math.round(paid(1)) - Math.round(paid(0))); assert.ok(words.includes(`Extra actions cost you ${paid(0) > 0 ? g.atlasCash(paid(0)) : 'nothing'} and ${x.rival} ${paid(1) > 0 ? g.atlasCash(paid(1)) : 'nothing'}.`), words);
+    if (/extra actions\.$/.test(why.title)) { reason++; assert.match(why.title, row.value > 0 ? new RegExp(`what ${x.rival} paid for extra actions`) : /what you paid for extra actions/); }
+  }
+  assert.ok(shown >= 20 && none >= 15 && reason >= 1, `${shown} with, ${none} without, ${reason} times the biggest reason`);
 });

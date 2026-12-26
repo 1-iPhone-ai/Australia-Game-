@@ -6,7 +6,7 @@ import { game } from '../../tools/lab/game.mjs';
 import { newRules } from './scenes.mjs';
 import { CHARACTERS, generator } from './sides.mjs';
 
-const g = await game(), T = g.kernelTables(false), region = name => T.regions.findIndex((_, r) => g.ATLAS_REGION_NAMES[T.regions[r]] === name), site = name => T.sites.findIndex(one => one.name === name);
+const g = await game(), T = g.kernelTables(false), region = name => T.regions.findIndex((_, r) => g.ATLAS_REGION_NAMES[T.regions[r]] === name), site = name => T.sites.findIndex(one => g.atlasSiteAs(one.name) === name);
 
 /** Follows the plan for a whole match; `read` sees every morning with what the plan had said. */
 function follow(kind, n, read, goal = 'money') {
@@ -30,7 +30,7 @@ function check({ s, past, rival, view, hoped }, seen) {
   seen.mornings++; const { news = '' } = view, first = view.today?.find(({ move }) => move.t !== 'sell')?.move;
   if (news === '') { if (first) assert.ok(view.today.some(({ move }) => g.atlasSameMove(move, hoped.move)), 'nothing is said only when the step still comes today'); return; }
   seen.told++; const said = /^Yesterday this day was to begin with “(.+?)”\. (.+)$/.exec(news); assert.ok(said, news); assert.equal(said[1], hoped.title); assert.doesNotMatch(news, /NaN|undefined|null|\$-/); const why = said[2], last = past.moves.filter(m => m.out.seat === 1 && m.day === s.day - 1).map(m => m.out);
-  const won = /^(.+) won it on day (\d+)\.$/.exec(why), took = new RegExp(`${rival} took (.+?) last night`).exec(why), theirs = new RegExp(`${rival} won “(.+?)” last night`).exec(why), backed = new RegExp(`${rival} backed (.+?) last night`).exec(why), star = /^(?:.* last night and )?([A-Z][\w ()]*) is the star region now/.exec(why);
+  const won = /^(.+) won it on day (\d+)\.$/.exec(why), took = new RegExp(`${rival} took (.+?) last night`).exec(why), theirs = new RegExp(`${rival} won (.+?) last night`).exec(why), backed = new RegExp(`${rival} backed (.+?) last night`).exec(why), star = /^(?:.* last night and )?([A-Z][\w ()]*) is the star region now/.exec(why);
   if (won) { seen.won++; const k = hoped.move.site; assert.ok(s.sides[0].closed[k]); assert.deepEqual(past.winner(k), { seat: won[1] === rival ? 1 : 0, day: Number(won[2]) }); }
   if (took) { seen.took++; assert.equal(g.kernelHolder(s, region(took[1])), 1, news); assert.ok(last.some(out => out.took), news); }
   if (theirs) { seen.theirs++; assert.ok(last.some(out => out.move.t === 'challenge' && out.move.site === site(theirs[1]) && out.won), news); }

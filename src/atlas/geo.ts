@@ -22,6 +22,19 @@ export const ATLAS_PLACES: Readonly<Record<string, readonly [number, number]>> =
   'Tour Parliament House': [-35.3, 149.1], 'Visit Australian War Memorial': [-35.3, 149.1], 'Explore Tidbinbilla Nature Reserve': [-35.3, 149.1], 'Hot air ballooning over Canberra': [-35.3, 149.1]
 };
 
+/** The names of the sites are what one does there ("Make a rock carving"). Inside a sentence they need a noun: "won the rock carving". One thing each, so that "is open" fits. */
+export const ATLAS_SITE_WORDS: Readonly<Record<string, string>> = {
+  'Surf at Gold Coast': 'the Gold Coast', 'Feed kangaroos': 'the kangaroo feeding', 'Tour Great Barrier Reef': 'the Great Barrier Reef', 'Explore Daintree Rainforest': 'the Daintree Rainforest',
+  'Visit Sydney Opera House': 'the Sydney Opera House', 'Make a rock carving': 'the rock carving', 'Tour the Blue Mountains': 'the Blue Mountains tour', 'Surf at Bondi Beach': 'Bondi Beach',
+  'Tour Great Ocean Road': 'the Great Ocean Road', 'Visit Melbourne Museum': 'Melbourne Museum', 'Wine tasting tour': 'the wine tasting tour', 'Explore Grampians National Park': 'Grampians National Park',
+  'Hike Cradle Mountain': 'Cradle Mountain', 'Visit Port Arthur': 'Port Arthur', 'Spot Tasmanian Devils': 'the Tasmanian devil spotting', 'Tour MONA Art Museum': 'the MONA Art Museum',
+  'Wine tour in Barossa Valley': 'the wine tour in Barossa Valley', 'Explore Adelaide Central Market': 'Adelaide Central Market', 'Visit Kangaroo Island': 'Kangaroo Island', 'Dive with Great White Sharks': 'the dive with great white sharks',
+  'Explore Pinnacles Desert': 'the Pinnacles Desert', 'Swim with whale sharks': 'the swim with whale sharks', 'Tour Margaret River': 'Margaret River', 'Visit the pink Lake Hillier': 'the pink Lake Hillier',
+  'Visit Uluru': 'Uluru', 'Crocodile spotting': 'the crocodile spotting', 'Explore Kakadu National Park': 'Kakadu National Park', 'Swim at Florence Falls': 'the swim at Florence Falls',
+  'Tour Parliament House': 'Parliament House', 'Visit Australian War Memorial': 'the Australian War Memorial', 'Explore Tidbinbilla Nature Reserve': 'Tidbinbilla Nature Reserve', 'Hot air ballooning over Canberra': 'the balloon ride over Canberra'
+};
+export const atlasSiteAs = (site: string): string => ATLAS_SITE_WORDS[site] ?? site;
+
 /** Where a visitor's marker stands in each region. */
 export const ATLAS_HUBS: Readonly<Record<AtlasRegionId, readonly [number, number]>> = { ACT: [-35.3, 149.1], NSW: [-32.6, 147.6], NT: [-19.6, 133.5], QLD: [-22.4, 146.2], SA: [-31.2, 137.4], TAS: [-42.2, 146.7], VIC: [-36.9, 144.2], WA: [-27.6, 121.2] };
 /** The callout that stands for the ACT, which is too small to press on the map itself. */

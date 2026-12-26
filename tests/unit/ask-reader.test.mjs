@@ -66,19 +66,24 @@ test('a question about anything else gets no invented answer, and three question
   }
 });
 
-test('a question that can mean two things gets an answer for the other one, too, and offers it', () => {
-  const scene = position(g, { day: 9, who: 0, foe: 3, n: 21 }), names = g.askNamesIn(scene.s, scene.rival), best = g.atlasBest(scene.s, g.atlasStakes(scene.s, null).bet), standing = new Map(topics); let unsure = 0, guesses = 0, close = 0;
-  for (const text of ['how does the percent money work', 'how much is this one', 'can i win more money with regions or loan', 'price of a trip or a loan', 'money going up how', 'what about the regions number', 'bad day what now', 'price of the region or loan', 'is the plan good or risky', 'the rival and my money', 'region percent action', 'how many is too many', 'is there more of it', 'is it the same as before']) {
-    const r = g.askUnderstand(text, names, null), said = g.askAnswer(scene, r, best), notes = said.blocks.filter(b => /^If you meant “.+”/.test(b.text ?? '')), heads = said.blocks.flatMap((b, i) => (b.kind === 'title' ? [i] : []));
-    assert.ok((r.maybe ?? []).length > 0, `"${text}" -> ${topicOf(r)} without a doubt`); assert.ok(notes.length > 0 || r.kind === 'unknown' && r.maybe.length < 2, `"${text}": ${said.title}`); assert.ok(notes.length <= 2, text); if (r.kind !== 'unknown') unsure++; else guesses++;
-    // At least a fifth as likely: a heading, the sentence and the facts. Not understood: the best guess whole, the others in one line each. Otherwise one line.
-    if (r.close && notes.some(b => b.kind === 'title')) { close++; const at = said.blocks.findIndex(b => b.kind === 'title' && /^If you meant/.test(b.text)); assert.equal(said.blocks[at + 1].kind, 'text', text); assert.ok(said.blocks.length > at + 2, text); }
-    if (r.kind === 'unknown') { assert.match(said.title, /My best guess:$/, text); assert.ok(heads.length > 0, `"${text}": no best guess`); for (const i of heads) assert.ok(/at a glance$/.test(said.blocks[i].text) ? said.blocks[i + 1]?.kind === 'facts' : said.blocks[i + 1]?.kind === 'text' && said.blocks[i + 1].text.length > 5, text); }
-    const start = question => question.split('{')[0].trim(); // "What will {rival} do next?" is asked with the rival's name
-    const stands = topic => g.askStandsFor({ s: scene.s, scene, bet: g.atlasStakes(scene.s, null).bet, best, alone: false, own: false, foe: scene.rival, offered: [], old: false }, topic, r) !== null; // a topic of the contested rules is not offered in a classic match
-    for (const topic of r.maybe.filter(stands).slice(r.kind === 'unknown' ? 1 : 0, 3)) assert.ok(said.next.some(next => next.startsWith(start(standing.get(topic)))), `"${text}": ${topic} is not offered, only ${said.next.join(' | ')}`);
+test('a question that can mean two things is answered for both; what is less likely gets a line and a question to press', () => {
+  const scene = position(g, { day: 9, who: 0, foe: 3, n: 21 }), names = g.askNamesIn(scene.s, scene.rival), best = g.atlasBest(scene.s, g.atlasStakes(scene.s, null).bet), table = { s: scene.s, scene, bet: g.atlasStakes(scene.s, null).bet, best, alone: false, own: false, foe: scene.rival, offered: [], old: false }; let unsure = 0, guesses = 0, whole = 0, lines = 0;
+  for (const text of ['how does the percent money work', 'how much is this one', 'can i win more money with regions or loan', 'price of a trip or a loan', 'money going up how', 'what about the regions number', 'what about tomorrow and my money', 'price of the region or loan', 'is the plan good or risky', 'the rival and my money', 'region percent action', 'how many is too many', 'is there more of it', 'is it the same as before']) {
+    const r = g.askUnderstand(text, names, null), said = g.askAnswer(scene, r, best), notes = said.blocks.filter(b => /^If you meant “.+”/.test(b.text ?? '')).map(b => b.text), heads = said.blocks.flatMap((b, i) => (b.kind === 'title' ? [i] : []));
+    assert.ok((r.maybe ?? []).length > 0, `"${text}" -> ${topicOf(r)} without a doubt`); assert.ok((r.whole ?? []).every(topic => r.maybe.includes(topic)), text); assert.ok(notes.length <= 2, text); if (r.kind !== 'unknown') unsure++; else guesses++;
+    // Not understood: the best guess whole, and it says that it is one.
+    if (r.kind === 'unknown') { assert.match(said.title, /My best guess:$/, text); assert.ok(heads.length > 0, `"${text}": no best guess`); }
+    for (const i of heads) assert.ok(['text', 'facts', 'moves', 'log', 'odds', 'bars'].includes(said.blocks[i + 1]?.kind), `"${text}": nothing under "${said.blocks[i].text}"`);
+    for (const topic of r.maybe) {
+      const question = g.askStandsFor(table, topic, r); if (question === null) continue; // a topic of the contested rules is not offered in a classic match
+      const at = heads.find(i => said.blocks[i].text === question);
+      if (at !== undefined) { whole++; assert.equal(said.blocks[at + 1].kind, 'text', text); assert.ok(!said.next.includes(question), `"${text}": ${question} is offered although it is answered`); continue; }
+      const note = notes.find(line => line.startsWith(`If you meant “${question}” `)); if (r.whole?.includes(topic) && !note) continue; // it says the same as the first answer
+      if (g.ASK_ONLY_WHOLE.test(topic)) { assert.ok(!note && said.next.includes(question), `"${text}": ${question} is neither offered nor kept for a whole answer`); continue; } // one line of it would say nothing
+      assert.ok(note, `"${text}": nothing about ${question}`); assert.ok(said.next.includes(question), `"${text}": ${question} is not offered, only ${said.next.join(' | ')}`); lines++;
+    }
   }
-  assert.ok(unsure >= 3 && guesses >= 3 && close >= 1, `${unsure} doubtful (${close} close), ${guesses} not understood`);
+  assert.ok(unsure >= 3 && guesses >= 3 && whole >= 5 && lines >= 5, `${unsure} doubtful, ${guesses} not understood; ${whole} other meanings answered whole, ${lines} in a line`);
 });
 
 test('counting the examples goes in small steps, so typing never waits for it', () => {

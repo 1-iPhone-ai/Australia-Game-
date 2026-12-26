@@ -46,3 +46,17 @@ test('a surprise rival is never your own character, and the answers of one kind 
   }
   assert.ok(met.size >= 2, `met ${[...met].join(', ')}`); assert.deepEqual(t.errors, []);
 });
+
+test('the setup stays until the first morning is thought through; pressing Start once more in that moment starts no second match', async () => {
+  for (const contested of ['yes', 'no']) {
+    await toMenu(t); if (await t.waitFor(() => setup()?.querySelector('[data-move="drop"]') != null, 700)) { await click(t, setup().querySelector('[data-move="drop"]'), 20); await agree(t); await t.settle(20); }
+    await ask('Match'); await choose('kind', 'rival'); await choose('contested', contested); await ask('Rival'); await choose('level', 'medium');
+    const press = () => { const start = setup()?.querySelector('[data-move="start"]'); assert.ok(start); t.m.flushSync(() => { start.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true })); }); };
+    press(); if (t.L().confirmationDialog?.isOpen) t.m.flushSync(() => { t.L().handleConfirm(); }); // an autosaved match gives way
+    assert.ok(await t.waitFor(() => t.L().gameState.gameMode === 'game', 2000), 'the match is on');
+    assert.ok(setup() !== null && at('[data-testid="atlas"]') === null, 'the setup is still on the screen, and nothing else'); const { matchSeed } = t.L().gameState; press();
+    assert.ok(await t.waitFor(() => at('[data-testid="atlas"]') !== null, 2000), 'then the map'); assert.equal(setup(), null, 'and the setup is gone'); await t.settle(40);
+    assert.equal(t.L().confirmationDialog?.isOpen ?? false, false, 'no question'); assert.equal(t.L().gameState.matchSeed, matchSeed, 'one match'); assert.equal(t.L().gameState.day, 1); assert.equal(t.m.__all.isContestedMatch(t.L().gameState), contested === 'yes');
+  }
+  assert.deepEqual(t.errors, []);
+});

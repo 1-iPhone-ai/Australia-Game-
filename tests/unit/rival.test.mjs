@@ -166,6 +166,18 @@ test('its notes are the same after the journal was read back, as they are after 
   }
 });
 
+test('notes that were made before the first move go on with it, and another level or another match makes its own', () => {
+  let level = 'expert'; const notes = new g.MindNotes(() => level), plain = x => ({ aim: x.aim, since: x.since, taken: x.taken, said: x.said, claim: x.claim, told: x.told, trips: x.memory.trips, sure: x.memory.sure() });
+  for (const [i, own] of ['expert', 'hard', 'medium', 'easy', 'expert'].entries()) {
+    level = own; const journal = position(g, { day: 9, n: 30 + i, who: i % 4, level, kind: 'meeting', goal: GOALS[i % 4] }).journal(), morning = g.kernelUnpack(journal.start), part = n => ({ ...journal, entries: journal.entries.slice(0, n) });
+    notes.begins(morning); const words = [...notes.said]; assert.equal(words.length, own === 'easy' ? 0 : 1, own); notes.begins(morning); assert.equal(notes.said[0], words[0], 'asked twice, said once');
+    const past = new g.KernelChronicle(notes), fresh = new g.MindNotes(own), read = new g.KernelChronicle(fresh);
+    for (const n of [1, 2, 9, journal.entries.length]) { past.follow(part(n)); read.follow(part(n)); assert.equal(notes.said[0], words[0], 'the same thought, not a new one'); assert.deepEqual(plain(notes), plain(fresh), `${own}, ${n} entries`); }
+  }
+  // The same deal once more, against another rival: before anybody has moved, the position looks the same.
+  const morning = g.kernelUnpack(position(g, { day: 2, n: 41, kind: 'meeting' }).journal().start); level = 'easy'; notes.begins(morning); assert.equal(notes.said.length, 0); level = 'medium'; notes.begins(morning); assert.equal(notes.said.length, 1, 'Medium says what it is after');
+});
+
 test('Easy keeps quiet, Medium means what it says, and above it a claim is a bluff now and then, on the first day too', t => {
   const bluffs = { easy: [0, 0, 0], medium: [0, 0, 0], hard: [0, 0, 0], expert: [0, 0, 0] }, first = new Map(), rule = rules({ set: 'australia' }), talents = Object.fromEntries(PEOPLE.map(name => [name, g.kernelNewTalents(name, true)]));
   for (const level of LEVELS) for (let n = 0; n < (level === 'easy' ? 8 : 80); n++) {

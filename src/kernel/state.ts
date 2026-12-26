@@ -371,8 +371,9 @@ export const KERNEL_COSTS: KernelCosts = { challenge: 1, travel: 1, sell: 0, buy
 
 /** The rules of an ordinary match; `change` overrides single entries. */
 export function kernelRules(change: Partial<KernelRules> = {}): KernelRules {
+  const ties = [...new Set<KernelGoal>([change.goal ?? 'money', 'money', 'netWorth', 'regions', 'challenges'])]; // the goal itself comes first
   return {
-    version: V113_RULES_VERSION, tables: kernelTables(false), totalDays: 30, goal: 'money', ties: ['money', 'netWorth', 'regions', 'challenges'], duel: true, mercy: true,
+    version: V113_RULES_VERSION, tables: kernelTables(false), totalDays: 30, goal: 'money', ties, duel: true, mercy: true,
     limited: true, actions: [3, 3], costs: [KERNEL_COSTS, KERNEL_COSTS], extraAllowed: true, extraPrice: OVERRIDE_BASE_COST, extraMax: OVERRIDE_DAILY_CAP, stakeCap: 500,
     ceiling: V101_ODDS_CEILING, payCurve: true, handicap: false, cashOut: false, contest: null, forecast: 0, ...change
   };

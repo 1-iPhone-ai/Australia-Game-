@@ -36,7 +36,7 @@ for (const [who, name, mode, goal] of [[0, 'Tourist', 'ai', 'money'], [1, 'Busin
       assert.match(says, lead > 0 ? /You won the match/ : lead < 0 ? /\S+ won the match/ : /won the match/, `${says} at ${you} to ${foe}`);
       assert.match(atlas.text('.atlas-questions [aria-pressed=true]'), lead > 0 ? /^Why did you win\?$/ : lead < 0 ? /^Why did you lose\?$/ : /^Why did you (win|lose)\?$/);
       const bars = [...root.querySelectorAll('.atlas-answer .atlas-bars li b')].map(b => signed(b.textContent));
-      if (goal === 'money') { assert.equal(bars.length, 3); assert.equal(bars.reduce((a, b) => a + b, 0), lead, `${bars.join(' + ')} is the lead of ${lead}`); }
+      if (goal === 'money') { const names = [...root.querySelectorAll('.atlas-answer .atlas-bars li span:first-child')].map(e => tidy(e.textContent)); assert.equal(bars.length, names.includes('Extra actions') ? 4 : 3, names.join(', ')); assert.equal(bars.reduce((a, b) => a + b, 0), lead, `${bars.join(' + ')} is the lead of ${lead}`); }
     }
     const before = matchNow(t);
     await lookAround(t);

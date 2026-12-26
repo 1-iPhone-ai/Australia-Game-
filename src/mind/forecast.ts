@@ -1,7 +1,7 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { V115_RULES_VERSION } from '../game/data/foundations-v115';
 import { kernelCopy, type KernelSeat, type KernelState } from '../kernel/state';
-import { kernelActionsLeft, kernelGoalValue, type KernelMove, kernelPlay } from '../kernel/play';
+import { kernelActionsLeft, kernelGoalValue } from '../kernel/play';
 import { kernelPrint, type KernelStep } from '../kernel/journal';
 import { type KernelReader } from '../kernel/chronicle';
 import { mindFights, mindGroundSigns } from './ground';
@@ -12,6 +12,7 @@ import { mindCourse, type MindCourse, mindLater, type MindLater, mindNormal, min
 import { mindOnTheseTerms } from './gear';
 import { MindJudge } from './judge';
 import { MindDays, mindMorning, type MindMorning, MindPace, MindTrail } from './pace';
+import { MIND_NO_NEWS, type MindFinish, MindNews, type MindPlanner } from './news';
 import { mindPlans } from './rival';
 // </imports>
 // The one forecast. Every screen, every answer and every comparison that looks ahead reads it, so they cannot disagree.
@@ -21,8 +22,9 @@ import { mindPlans } from './rival';
 // much of it this kind of player really makes. For the rival that depends on the difficulty the player chose. For the player
 // it follows from how good the moves of the finished days were (judge.ts), without counting luck.
 //
-// The days after today are worked out once, in the morning; during the day only what today still brings is worked out again.
-// So the chance moves with what happens, not with every new route the planner thinks of.
+// The days after today are worked out once, in the morning; during the day only what today still brings is worked out again, and
+// a move that was planned anyway is no news (news.ts). So the chance moves with what happens, not with every new route the
+// planner thinks of.
 //
 // It knows only what is on the table: the position, the difficulty and the moves both sides have made. It draws nothing from
 // the match's dice and never sees the rival's plan, memory or mood. The numbers below come from tools/lab/calibrate.mjs, which
@@ -179,28 +181,41 @@ export class MindHabits implements KernelReader {
   private morning: KernelState | null = null;
   private usual: MindCourse | null = null;
   private foe: MindStyle = MIND_STEADY;
+  private level: MindLevel | null = null;
+  /** What of today's moves is news, and what the plan had counted on. */
+  news = new MindNews();
+  /** Everything as it was known on the day before, with that day's plan and moves: for a chance that was on the screen last evening. Null on the first day. */
+  yesterday: MindHabits | null = null;
 
   start(s: KernelState | null): void {
-    this.days = 0; this.quality = 1; this.follows = 0; this.morning = null;
+    const { morning, usual } = this;
+    this.days = 0; this.quality = 1; this.follows = 0; this.morning = null; this.yesterday = null; this.news.dawn(null);
     this.judge.clear(); this.pace.clear(); this.whole.clear(); this.trail.clear(); this.trails = s !== null && s.rules.duel && mindRowOf(s).led !== undefined;
     this.by = s === null ? 'moves' : s.rules.contest ? (mindPlans(s) && s.rules.goal !== 'regions' ? 'days' : 'moves') : s.rules.goal === 'challenges' ? 'points' : 'moves';
     if (s) this.dawn(s);
+    // The first move of a match begins its journal, and with it all this. Its morning is the one that was planned before the move: nobody thinks it through twice.
+    if (s && morning && usual && kernelPrint(morning) === kernelPrint(s)) this.usual = usual;
   }
 
   read({ state, outcome: out, entry, night }: KernelStep): void {
     const { by } = this;
+    if (state.turn === 0 && !night) this.news.goesOn(state, out?.ok ? out.move : null);
     if (out?.ok && out.seat === 0) { if (this.trails) this.trail.weigh(out.move); if (by === 'days') this.whole.weigh(out.move); else if (by === 'points') this.pace.weigh(out.move); else { this.judge.weigh(state, out); this.judge.look(state); } }
-    if (entry[0] === 'e' && entry[1] === 0) { if (this.at && this.usual) Object.assign(this.at, { evening: this.usual.today.evening, first: this.usual.today.first }); if (this.trails) this.trail.dusk(); if (by === 'days') this.whole.dusk(); else if (by === 'points') this.pace.dusk(); else this.judge.rest(kernelActionsLeft(state, 0)); }
+    if (entry[0] === 'e' && entry[1] === 0) { if (this.at && this.usual) Object.assign(this.at, { evening: this.usual.today.evening, first: this.usual.today.first }); if (by === 'points') this.pace.dusk(); else if (by === 'moves') this.judge.rest(kernelActionsLeft(state, 0)); }
     if (!night) return;
+    this.yesterday = this.kept(); this.news = new MindNews();
+    if (this.trails) this.trail.dusk(); if (by === 'days') this.whole.dusk(); // not before: until the night the player is known as in the morning
     this.days = this.days * MIND_FADE + 1; this.led = this.trails ? null : 0;
     if (by === 'days') this.told = null;
     else { const seen = by === 'points' ? this.pace : this.judge; this.told = seen.best > 0 ? Math.max(0, Math.min(1, seen.made / seen.best)) : 1; seen.fade(MIND_FADE); }
     this.dawn(state);
   }
 
-  private dawn(s: KernelState): void { const at = this.at = mindMorning(s); this.morning = at.s; this.usual = null; if (this.trails) this.trail.dawn(at); if (this.by === 'days') this.whole.dawn(at); else if (this.by === 'points') this.pace.dawn(s); else this.judge.look(s); }
+  private dawn(s: KernelState): void { const at = this.at = mindMorning(s); this.morning = at.s; this.usual = null; this.news.dawn(at.s); if (this.trails) this.trail.dawn(at); if (this.by === 'days') this.whole.dawn(at); else if (this.by === 'points') this.pace.dawn(s); else this.judge.look(s); }
+  /** Everything as it is now. What nobody has asked for yet is worked out when somebody does. */
+  private kept(): MindHabits { const at = new MindHabits(), { days, told, led, morning, usual, foe, level, news } = this; Object.assign(at, { days, told, led, morning, usual, foe, level, news, whole: this.whole.still(), trail: this.trail.still() }); return at; }
   /** This morning, and the player as known now (or as told), for somebody who looks back: what comes later does not change it. */
-  still(days = this.days, quality = this.quality, follows = this.follows): MindHabits { return Object.assign(new MindHabits(), { days, quality, follows, morning: this.morning, usual: this.usual, foe: this.foe }); }
+  still(days = this.days, quality = this.quality, follows = this.follows): MindHabits { const at = new MindHabits(); Object.assign(at, { days, quality, follows, morning: this.morning, usual: this.usual, foe: this.foe }); at.news.dawn(this.morning); return at; }
   /** Before the first move there is no journal: the match as it stands is its own morning. */
   begins(s: KernelState): void { if (!this.morning || kernelPrint(this.morning) !== kernelPrint(s)) this.dawn(s); }
 
@@ -211,6 +226,7 @@ export class MindHabits implements KernelReader {
     if (!this.morning || this.morning.day !== s.day || this.morning.over) return null;
     const foe = mindFoe(s, level);
     if (this.foe !== foe) { this.foe = foe; this.usual = null; }
+    if (this.level !== level) { this.level = level; this.news.forget(); }
     return this.usual ??= mindCourse(this.morning, MIND_STEADY, foe);
   }
 }
@@ -244,13 +260,15 @@ export interface MindFacts {
   readonly ground?: readonly number[];
 }
 /** One evening: what each side is likely to have, and how far the lead may stray from that. */
-export interface MindEvening { readonly side: MindPair; readonly wide: number; /** The same for what the player has, whatever the other side does. */ readonly mine?: number }
+export interface MindEvening { readonly side: MindPair; readonly wide: number; /** The same for what the player has, whatever the other side does. */ readonly mine?: number; /** In a match for regions the lead as it was worked out: a side cannot hold more of them than there are. */ readonly lead?: number }
 
-/** The chance to win. Regions and points are whole numbers and can end level: then the side that is ahead on the next thing that counts wins, and now it is ahead by this much of it. */
-export function mindToWin(lead: number, wide: number, whole: boolean, f: Pick<MindFacts, 'spare' | 'evenings'>): number {
-  const spread = Math.max(1e-6, wide), [mine, theirs] = f.spare;
+/** Which way a level match leans: how much more one side has of the next thing that counts, beside how much of that may still change. */
+const mindLean = ({ spare: [mine, theirs], evenings }: Pick<MindFacts, 'spare' | 'evenings'>): number => (mine - theirs) / Math.max(1, Math.abs(mine) + Math.abs(theirs)) / (0.1 * Math.sqrt(evenings));
+/** The chance to win. Regions and points are whole numbers and can end level: then the side that is ahead on the next thing that counts wins. */
+export function mindToWin(lead: number, wide: number, whole: boolean, f: Pick<MindFacts, 'spare' | 'evenings'>, lean = 0): number {
+  const spread = Math.max(1e-6, wide);
   if (!whole) return mindNormal(lead / spread);
-  const tie = mindNormal((mine - theirs) / Math.max(1, Math.abs(mine) + Math.abs(theirs)) / (0.1 * Math.sqrt(f.evenings)));
+  const tie = mindNormal(mindLean(f) + lean);
   return (1 - tie) * mindNormal((lead - 0.5) / spread) + tie * mindNormal((lead + 0.5) / spread);
 }
 
@@ -283,16 +301,34 @@ function mindSpare(s: KernelState): MindPair {
   return [kernelGoalValue(s, 0, count), kernelGoalValue(s, 1, count)];
 }
 
-/** Every evening from tonight to the last. */
-function mindEvenings(s: KernelState, level: MindLevel, habits: MindHabits | null, today: MindToday, later: MindLater): MindEvening[] {
-  const { goal, duel } = s.rules, now: MindPair = [kernelGoalValue(s, 0, goal), kernelGoalValue(s, 1, goal)], days = later.gains.length, who: MindFacts['who'] = [s.sides[0].who.name, s.sides[1].who.name];
-  const facts = (i: number): MindFacts => ({ who, level, duel, now, today: today.gain, dice: today.dice, later: later.gains[i], laterDice: later.dice[i], spare: mindSpare(s), evenings: i + 1, days: habits?.days ?? 0, quality: habits?.quality ?? 1, follows: habits?.follows ?? 0, ...(mindFights(s) ? { ground: mindGroundSigns(s) } : {}) });
-  if (goal !== 'regions') { const N = MIND_RACES[mindEra(s)][goal === 'challenges' ? 'points' : 'cash']; return later.gains.map((_, i) => mindRace(N, facts(i))); }
-  const N = MIND_LANDS[mindEra(s)], all = s.rules.tables.regions.length, lead = now[0] - now[1], last = facts(days - 1), end = mindLand(N, last), held = [0, 1].map(k => now[k] + last.today[k] + last.later[k]);
-  if (!duel) return later.gains.map((gain, i) => ({ side: [Math.min(all, now[0] + today.gain[0] + gain[0]), 0], wide: Math.min(N.most, N.spread * (i + 1) ** N.grow) }));
+/** What a side has besides the goal (who wins a level match, what the ground says) is read from tonight as it is planned, not from the purse of the moment: money the plan spends today anyway must not count as lost at the moment it is spent. */
+function mindTonight({ dusks }: MindToday, read: (s: KernelState) => readonly number[]): readonly number[] {
+  const all = dusks.map(read);
+  return all[0].map((_, i) => all.reduce((sum, list) => sum + list[i], 0) / all.length);
+}
+/** What is known about every evening from tonight (0) to the last. */
+function mindKnown(s: KernelState, level: MindLevel, habits: MindHabits | null, { today, later }: MindCourse): (evening: number) => MindFacts {
+  const { goal, duel } = s.rules, now: MindPair = [kernelGoalValue(s, 0, goal), kernelGoalValue(s, 1, goal)], who: MindFacts['who'] = [s.sides[0].who.name, s.sides[1].who.name];
+  const [mine, theirs] = mindTonight(today, mindSpare), ground = mindFights(s) ? mindTonight(today, mindGroundSigns) : null;
+  return i => ({ who, level, duel, now, today: today.gain, dice: today.dice, later: later.gains[i], laterDice: later.dice[i], spare: [mine, theirs], evenings: i + 1, days: habits?.days ?? 0, quality: habits?.quality ?? 1, follows: habits?.follows ?? 0, ...(ground ? { ground } : {}) });
+}
+/** What this course comes to on the last evening. */
+function mindFinish(s: KernelState, level: MindLevel, habits: MindHabits | null, course: MindCourse): MindFinish {
+  const N = mindRowOf(s), last = mindKnown(s, level, habits, course)(course.later.gains.length - 1), lean = mindLean(last);
+  if ('you' in N) { const { side, wide } = mindRace(N, last); return { side, stray: wide * wide, lean }; }
+  const { lead, wide } = mindLand(N, last), [mine, theirs] = [0, 1].map(k => last.now[k] + last.today[k] + last.later[k]); return { side: s.rules.duel ? [(mine + theirs + lead) / 2, (mine + theirs - lead) / 2] : [mine, 0], stray: wide * wide, lean };
+}
+
+/** Every evening from tonight to the last. `silent` = what is no news and left out (news.ts): all of it on the last evening, and the nearer an evening is, the less, because tonight is nearly known. */
+function mindEvenings(s: KernelState, level: MindLevel, habits: MindHabits | null, course: MindCourse, { side: [mine, theirs], stray }: MindFinish): MindEvening[] {
+  const { today, later } = course, { goal, duel } = s.rules, now: MindPair = [kernelGoalValue(s, 0, goal), kernelGoalValue(s, 1, goal)], days = later.gains.length, facts = mindKnown(s, level, habits, course), N = mindRowOf(s);
+  const far = (wide: number, part: number): number => Math.sqrt(Math.max(1e-12, wide * wide + part * stray));
+  if ('you' in N) return later.gains.map((_, i) => { const part = (i + 1) / days, evening = mindRace(N, facts(i)); return { ...evening, side: [evening.side[0] + part * mine, evening.side[1] + part * theirs], wide: far(evening.wide, part) }; });
+  const all = s.rules.tables.regions.length, lead = now[0] - now[1], last = facts(days - 1), then = mindLand(N, last), end = { lead: then.lead + mine - theirs, wide: far(then.wide, 1) }, held = [0, 1].map(k => now[k] + last.today[k] + last.later[k]);
+  if (!duel) return later.gains.map((gain, i) => ({ side: [Math.max(0, Math.min(all, now[0] + today.gain[0] + gain[0] + mine * (i + 1) / days)), 0], wide: Math.min(N.most, N.spread * (i + 1) ** N.grow) }));
   return later.gains.map((_, i) => { // what one side does not hold, the other one may
-    const part = (i + 1) / days, mid = lead + (end.lead - lead) * part, both = Math.min(all, (now[0] + now[1]) * (1 - part) + (held[0] + held[1]) * part), mine = Math.max(0, Math.min(all, (both + mid) / 2));
-    return { side: [mine, Math.max(0, Math.min(all - mine, mine - mid))], wide: i === days - 1 ? end.wide : Math.min(end.wide, N.spread * (i + 1) ** N.grow + (end.wide - Math.min(N.most, N.spread * days ** N.grow)) * part) };
+    const part = (i + 1) / days, mid = lead + (end.lead - lead) * part, both = Math.min(all, (now[0] + now[1]) * (1 - part) + (held[0] + held[1] + mine + theirs) * part), own = Math.max(0, Math.min(all, (both + mid) / 2)), side: MindPair = [own, Math.max(0, Math.min(all - own, own - mid))];
+    return i === days - 1 ? { side, wide: end.wide, lead: end.lead } : { side, wide: Math.min(end.wide, N.spread * (i + 1) ** N.grow + (end.wide - Math.min(N.most, N.spread * days ** N.grow)) * part) };
   });
 }
 
@@ -343,27 +379,22 @@ const mindBetween = (a: MindPair, b: MindPair, part: number): MindPair => [a[0] 
 export function mindForecast(s: KernelState, level: MindLevel, habits: MindHabits | null = null, style: MindStyle = MIND_STEADY, anew = false): MindForecast {
   const { goal, duel } = s.rules, now: readonly [number, number] = [kernelGoalValue(s, 0, goal), kernelGoalValue(s, 1, goal)];
   if (s.over) return { chance: duel ? (s.over.winner === 0 ? 1 : 0) : null, now, end: now, sides: [], ahead: [] };
-  const usual = habits?.course(s, level) ?? null, course = mindGoingOn(s, level, usual, habits, style, anew), lead = ({ side }: MindEvening): number => side[0] - (duel ? side[1] : 0);
-  const chance = (list: readonly MindEvening[]): number | null => (duel ? mindToWin(lead(list[list.length - 1]), list[list.length - 1].wide, goal === 'regions' || goal === 'challenges', { spare: mindSpare(s), evenings: list.length }) : null);
-  let days = mindEvenings(s, level, habits, course.today, course.later);
-  if (s.rules.contest && duel && usual && !anew && style !== MIND_STEADY) {
-    const { today, later } = mindGoingOn(s, level, usual, habits, MIND_STEADY, false);
-    if (chance(days)! > chance(mindEvenings(s, level, habits, today, later))!) {
+  const usual = habits?.course(s, level) ?? null, news = usual && habits && !anew ? habits.news : null, steady: MindPlanner = x => { const course = mindGoingOn(x, level, usual, habits, MIND_STEADY, false); return { course, end: mindFinish(x, level, habits, course) }; };
+  const course = news && style === MIND_STEADY ? news.course(s, steady) : mindGoingOn(s, level, usual, habits, style, anew), silent = news ? news.silent(s, steady) : MIND_NO_NEWS, lead = ({ side }: MindEvening): number => side[0] - (duel ? side[1] : 0);
+  const chance = (list: readonly MindEvening[], today: MindToday): number | null => { if (!duel) return null; const [mine, theirs] = mindTonight(today, mindSpare), last = list[list.length - 1]; return mindToWin(last.lead ?? lead(last), last.wide, goal === 'regions' || goal === 'challenges', { spare: [mine, theirs], evenings: list.length }, silent.lean); };
+  let days = mindEvenings(s, level, habits, course, silent);
+  if (s.rules.contest && duel && news && style !== MIND_STEADY) {
+    const { today, later } = news.course(s, steady);
+    if (chance(days, course.today)! > chance(mindEvenings(s, level, habits, { today, later }, silent), today)!) {
       const part = <T extends { readonly gain: MindPair; readonly dice: MindPair }>(a: T, b: T): T => ({ ...a, gain: mindBetween(a.gain, b.gain, MIND_BELIEVED), dice: mindBetween(a.dice, b.dice, MIND_BELIEVED) });
       const all = (a: readonly MindPair[], b: readonly MindPair[]): MindPair[] => a.map((pair, i) => mindBetween(pair, b[i], MIND_BELIEVED));
-      days = mindEvenings(s, level, habits, part(today, course.today), { gains: all(later.gains, course.later.gains), dice: all(later.dice, course.later.dice) });
+      days = mindEvenings(s, level, habits, { today: part(today, course.today), later: { gains: all(later.gains, course.later.gains), dice: all(later.dice, course.later.dice) } }, silent);
     }
   }
   const last = days[days.length - 1];
   return {
-    chance: chance(days), now, end: last.side, sides: days.map(day => day.side),
+    chance: chance(days, course.today), now, end: last.side, sides: days.map(day => day.side),
     ahead: days.map(day => [lead(day) - MIND_EIGHT_IN_TEN * day.wide, lead(day), lead(day) + MIND_EIGHT_IN_TEN * day.wide] as const),
     ...(last.mine === undefined ? {} : { own: [last.side[0] - MIND_EIGHT_IN_TEN * last.mine, last.side[0], last.side[0] + MIND_EIGHT_IN_TEN * last.mine] as const })
   };
-}
-
-/** The match after an attempt that goes the given way: for "if it works" and "if not". Nothing is rolled. */
-export function mindIf(s: KernelState, move: KernelMove, works: boolean): KernelState | null {
-  const c = kernelCopy(s), out = kernelPlay(c, 0, move, () => (works ? 0 : 0.999999));
-  return out.ok ? c : null;
 }

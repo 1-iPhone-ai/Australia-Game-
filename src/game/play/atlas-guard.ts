@@ -4,7 +4,7 @@ import { type AtlasMove } from '../../atlas/types';
 import { atlasPercent } from '../../atlas/layout';
 import { type KernelState } from '../../kernel/state';
 import { kernelLoanDue, type KernelMove, kernelMoveActions } from '../../kernel/play';
-import { mindIf } from '../../mind/forecast';
+import { mindIf } from '../../mind/news';
 import { mandateLands } from '../../mind/mandate';
 import { type Guard, guardBag, type GuardMore, type GuardPromise, guardTonight, type GuardWhy } from '../../mind/guard';
 import { atlasBlocked, atlasCash, atlasKey, atlasMany, atlasTens } from './atlas-quotes';
@@ -51,7 +51,7 @@ export function guardSays(s: KernelState, g: Guard): { readonly title: string; r
     case 'vain': return g.back < 1 ? { title: 'Too little would be left', text: `The action costs ${price}. The ${left} that are left are too little for a stake.` } : g.day > 0 ? { title: 'Nothing is left to do', text: 'The match ends tonight, and one more action can do nothing that still counts.' }
       : g.risk < 1 ? { title: 'It costs more than it brings', text: `The action costs ${price}. With the ${left} that are left, one action here brings about ${atlasCash(atlasTens(g.back))} on average.` }
       : { title: 'It cannot pay for itself', text: `The action costs ${price}. With the ${left} that are left, one action wins ${atlasCash(Math.floor(g.back))} at the very best.` };
-    case 'unused': return { title: 'The match ends tonight', text: `You still have ${atlasMany(g.day, 'action')}, and there is something here worth using ${g.day === 1 ? 'it' : 'them'} for.` };
+    case 'unused': return { title: 'The match ends tonight', text: Number.isFinite(g.day) ? `You still have ${atlasMany(g.day, 'action')}, and there is something here worth using ${g.day === 1 ? 'it' : 'them'} for.` : 'You can still act, and there is something here worth doing.' };
     case 'unsold': return { title: 'You still carry goods', text: s.rules.goal === 'money' ? `Goods count nothing when the match is over. Sold here, they bring ${atlasCash(Math.round(g.back))}.` : `Sold here, they bring ${atlasCash(Math.round(g.price))}: ${atlasCash(Math.round(g.back))} more than they count in your net worth.` };
     case 'needed': return { title: 'You still need this money', text: `Debts do not count in this match. ${g.day > 0 ? `The ${left} that are left pay for ${atlasMany(g.day, 'more attempt')}, and you have ${atlasMany(g.back, 'action')}.` : `The ${left} that are left are too little for anything here that still counts.`}` };
     case 'night': return g.back > 0 ? { title: 'Tonight your goods are sold cheaply', text: `Below ${atlasCash(BANKRUPTCY_THRESHOLD)} the night sells what you carry for three quarters of its price. Sold here today, it brings the whole price.` } : g.price > 0 ? { title: 'Little is left tonight', text: `Your loans take ${price} tonight. That leaves ${left}.` }

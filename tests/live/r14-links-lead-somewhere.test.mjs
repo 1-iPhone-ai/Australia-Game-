@@ -91,3 +91,20 @@ test('the region log is offered only when there is one, and shows that region', 
   const shown = [...document.querySelectorAll('div')].find(d => d.textContent.trim() === 'Filtered Events').nextElementSibling.textContent;
   assert.equal(Number(shown), there.length);
 });
+
+test('every tab of the activity ledger opens, and a profile tells what was recorded', async () => {
+  await start('full', { gameActivityLedgerEnabled: true });
+  const known = [...document.querySelectorAll('button')].length; assert.ok(known > 0);
+  for (let day = 0; day < 3; day++) { for (let n = 0; n < 3; n++) { const game = L().kernelGame, s = game.look(), move = t.g.atlasBest(s, t.g.atlasStakes(s, null).bet); if (move) await t.act(l => { l.kernelGame.press(move); }, 12); } await t.endDay(); }
+  await t.act(l => l.updateUiState({ showGameActivityLedgerDashboard: true }), 12);
+  const first = t.buttons(/Activity Overview/).at(-1), bar = first.parentElement, tabs = [...bar.querySelectorAll('button')].map(b => b.textContent.trim()); assert.equal(tabs.length, 10);
+  for (const tab of tabs) { [...bar.querySelectorAll('button')].find(b => b.textContent.trim() === tab).click(); await t.settle(12); assert.ok(bar.isConnected, `"${tab}" broke the page`); assert.doesNotMatch(bar.parentElement.parentElement.textContent, /NaN|undefined|\[object/, tab); }
+  const events = L().gameState.gameActivityLedger.events, moves = who => events.filter(e => e.category === 'action' && e.actorId === who); [...bar.querySelectorAll('button')].find(b => /Actor Profiles/.test(b.textContent)).click(); await t.settle(12);
+  const box = bar.parentElement.parentElement, who = [...box.querySelectorAll('select')].find(s => [...s.options].some(o => o.value === 'ai')); assert.deepEqual([...who.options].map(o => o.value), ['player', 'ai']);
+  for (const id of ['player', 'ai']) {
+    who.value = id; who.dispatchEvent(new window.Event('change', { bubbles: true })); await t.settle(12);
+    const all = moves(id), worked = all.filter(e => e.payload.success !== false).length, sites = all.filter(e => e.actionType === 'challenge'), text = box.textContent; assert.ok(all.length > 0, id);
+    assert.ok(text.includes(`${worked} of ${all.length}`), `${id}: ${worked} of ${all.length}`); assert.ok(text.includes(`${sites.filter(e => e.payload.success !== false).length} of ${sites.length}`), id);
+    const money = all.reduce((sum, e) => sum + (e.payload.stateDelta?.numericDeltas?.moneyDelta ?? 0), 0); assert.ok(text.includes(`${money < 0 ? '−' : '+'}$${Math.abs(Math.round(money)).toLocaleString('en-AU')}`), `${id}: ${money}`);
+  }
+});

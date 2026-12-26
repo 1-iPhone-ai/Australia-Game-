@@ -1,5 +1,6 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { type AtlasAnswer, type AtlasBlock, type AtlasMove } from '../../atlas/types';
+import { atlasSiteAs } from '../../atlas/geo';
 import { type KernelSeat, type KernelState } from '../../kernel/state';
 import { kernelActionsLeft, kernelGoalValue, type KernelMove } from '../../kernel/play';
 import { atlasCash, atlasMany } from './atlas-quotes';
@@ -76,7 +77,7 @@ export function endingDeed(s: KernelState, move: KernelMove | null, done = false
   const t = s.rules.tables, there = (r: number): string => atlasRegionName(s, r), left = kernelActionsLeft(s, 0);
   switch (move?.t) {
     case undefined: return `ended the day${left > 0 && Number.isFinite(left) ? ` with ${atlasMany(left, 'action')} left` : ''}`;
-    case 'challenge': return `tried ${t.sites[move.site].name} for ${atlasCash(move.stake)}`;
+    case 'challenge': return `tried ${atlasSiteAs(t.sites[move.site].name)} for ${atlasCash(move.stake)}`;
     case 'travel': return `${done ? 'gone' : 'went'} to ${there(move.to)}`;
     case 'sell': return 'sold goods';
     case 'buy': return `bought ${atlasGoods(s, [[move.good, move.units]])}`;

@@ -30,7 +30,7 @@ if (file) {
   process.exit(0);
 }
 
-const sets = option('set', 'balanced,australia').split(','), goals = option('goal', 'money,netWorth,challenges,regions').split(','), people = option('players', 'adviser,half,step,beginner,novice').split(','), matches = Number(option('matches', 24)), from = Number(option('from', 0)), level = option('level', 'medium');
+const sets = option('set', 'balanced,australia').split(','), goals = option('goal', 'money,netWorth,challenges,regions').split(','), people = option('players', 'adviser,careful,bold,casual').split(','), matches = Number(option('matches', 24)), from = Number(option('from', 0)), level = option('level', 'medium');
 const cells = sets.flatMap(set => goals.flatMap(goal => people.map(who => ({ set, goal, who }))));
 await inParts(import.meta.url, Number(option('jobs', 3)), (index, count) => cells.map(({ set, goal, who }) => {
   const rows = [];

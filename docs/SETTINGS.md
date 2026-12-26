@@ -4,7 +4,7 @@ Written by `node tools/settings-table.mjs` from the running game (607 names in `
 
 A save keeps every one of these names. Loading reads them all, whatever became of their place on the screen, so a save made by any version loads and its match goes on by the rules it began with.
 
-## 1. In the settings window and the setup (33)
+## 1. In the settings window and the setup (34)
 
 Each of them is proven to change something by `tests/live/a19-settings-work.test.mjs`.
 
@@ -31,6 +31,7 @@ Each of them is proven to change something by `tests/live/a19-settings-work.test
 | Rival | It teases you | `adaptiveAiTauntsEnabled` | false | at any time |
 | Rival | It comments on the match | `opponentPersonalityEnabled` | false | at any time |
 | Rival | The rival’s turn | `rivalTurnPace` | normal | at any time |
+| Help | A hint in the morning | `aiCommunicationProactiveEnabled` | true | at any time |
 | Help | Questions before risky moves | `moveCheck` | quiet | at any time |
 | Display | Text size | `accessibilitySettings.textScaleMultiplier` | 1 | at any time |
 | Display | Strong keyboard frame | `accessibilitySettings.highContrastFocusRings` | true | at any time |
@@ -44,7 +45,7 @@ Each of them is proven to change something by `tests/live/a19-settings-work.test
 | Saves | Ask before the page closes | `warnBeforeUnloadEnabled` | false | at any time |
 | Saves | Match of the day with set rules | `dailyFixedRulesEnabled` | false | at any time |
 
-## 2. Only on the older settings page (540)
+## 2. Only on the older settings page (539)
 
 Reached through Settings, "All older settings". They belong to the older play page, to team matches and to the systems of "Nation" and "Everything". They go together with the older page (planned for V12.1); until then nothing about them changes.
 
@@ -133,7 +134,6 @@ Reached through Settings, "All older settings". They belong to the older play pa
 | AI Assistant Surfaces | `askGameAiUiEnabled` | Ask the Game AI UI | false |
 | AI Assistant Surfaces | `aiTuningLabUiEnabled` | AI Tuning Lab UI | false |
 | AI Communication | `aiCommunicationEnabled` | AI Communication | true |
-| AI Communication | `aiCommunicationProactiveEnabled` | Proactive Intelligence | true |
 | AI Communication | `aiCommunicationProactiveFrequency` | Proactive Frequency | normal |
 | AI Communication | `aiCommunicationAutonomyLevel` | Communication Autonomy | advisory |
 | AI Difficulty | `aiUsesMarketModifiers` | AI follows market price swings | false |

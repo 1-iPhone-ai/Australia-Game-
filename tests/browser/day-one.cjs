@@ -12,7 +12,7 @@ const look = page => {
   const root = document.querySelector(`[data-testid="${page}"]`), seen = e => e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && e.getBoundingClientRect().width > 0;
   const controls = [...root.querySelectorAll('button, a[href], select, input, textarea, summary, [role=button], [tabindex="0"]')].filter(e => seen(e) && !e.disabled);
   const places = [...root.querySelectorAll('[data-place]')].map(e => { const r = e.querySelector('.atlas-fill').getBoundingClientRect(); /* the shape itself: the area that can be touched is larger */ return { place: e.dataset.place, in: r.left >= -1 && r.top >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1 }; });
-  return { controls: controls.length, words: root.innerText.split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length, places: places.length, hidden: places.filter(x => !x.in).map(x => x.place), wide: document.documentElement.scrollWidth - innerWidth };
+  return { controls: controls.length, words: root.innerText.split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length, places: places.length, hidden: places.filter(x => !x.in).map(x => x.place), wide: document.documentElement.scrollWidth - document.documentElement.clientWidth }; // on an emulated phone innerWidth grows with what sticks out
 };
 
 (async () => {

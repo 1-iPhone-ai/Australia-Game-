@@ -72,10 +72,10 @@ test('a region is backed once a day: the answers say so, and what the other side
 test('what a preview says about backing or a business is what the screen shows after that move', () => {
   let seen = 0;
   for (let k = 0; k < 16; k++) for (const kind of ['back', 'invest']) {
-    const x = scene(k, { day: 3 + k, spent: k % 2 }), { s } = x, move = { t: kind, region: s.sides[0].region }; s.sides[0].cash += 4000; x.ahead = x.foresee(s);
-    s.sides[0].perks = 0; // no luck with a free action
+    const x = scene(k, { day: 3 + k, spent: k % 2, rich: 6000 }), { s } = x, move = { t: kind, region: s.sides[0].region };
     if (g.kernelRefusal(s, 0, move) !== null) continue;
-    const told = g.askPlayed(table(x), '', [move], true).said, after = x.play(move); seen++;
+    const { said: told, after: expected } = g.askPlayed(table(x), '', [move], true), after = x.play(move); if (g.kernelPrint(expected) !== g.kernelPrint(s)) continue; // an action that was free by luck
+    seen++;
     if (told.chance !== null) assert.ok(Math.abs(told.chance - after.chance) < 0.005, `${kind} in ${T.regions[move.region]}: told ${told.chance}, shown ${after.chance}`);
     assert.ok(Math.abs(told.end[0] - after.end[0]) <= Math.max(5, 0.005 * Math.abs(after.end[0])), `${kind}: told ${told.end[0]}, shown ${after.end[0]}`);
   }

@@ -1,5 +1,6 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { type AtlasMove, type AtlasRow } from '../../atlas/types';
+import { atlasSiteAs } from '../../atlas/geo';
 import { atlasPercent } from '../../atlas/layout';
 import { RULE_FARE_FAR, RULE_FARE_FAST, RULE_FARE_NEAR, RULE_FARE_TASMANIA } from '../../kernel/arithmetic';
 import { KERNEL_ANY_WEATHER, type KernelEvent } from '../../kernel/tables';
@@ -210,8 +211,8 @@ export function askSayWay(c: AskTable, r: AskRequest): AskSaid | null {
 export function askSayWait(c: AskTable, r: AskRequest): AskSaid {
   const { s, scene, best } = c, t = s.rules.tables, site = askSite(c, r), next = ['What will the weather be tomorrow?', 'Which site is best?', 'What should I do now?'], button = best && scene.wait === '' ? [askButton(c, best)] : [], now = button.length > 0 ? [askText('This is what I would do now:'), askDo(button)] : [];
   if (s.day >= s.rules.totalDays - 1) return { title: 'There is no tomorrow to wait for: this is the last day.', blocks: [askText('What you do not use today is lost.'), ...now], offers: button, next: [next[1], 'What should I do on the last day?', next[2]] };
-  if (site === null || s.sides[0].closed[site]) { const day = askNextSeason(s); return { title: site === null ? 'No site is open for you here, so there is nothing to wait for.' : `${t.sites[site].name} is closed: you have won it.`, blocks: [askText(day === null ? 'It stays that way until the end of the match.' : `Waiting would take until day ${day}, when the season turns.`), ...now], offers: button, next }; }
-  const sky = s.skies[0], morning = kernelCopy(s), { name } = t.sites[site], is = kernelChance(s, 0, site), turn = askNextSeason(s); kernelExpectNight(morning);
+  if (site === null || s.sides[0].closed[site]) { const day = askNextSeason(s); return { title: site === null ? 'No site is open for you here, so there is nothing to wait for.' : `${askUpper(atlasSiteAs(t.sites[site].name))} is closed: you have won it.`, blocks: [askText(day === null ? 'It stays that way until the end of the match.' : `Waiting would take until day ${day}, when the season turns.`), ...now], offers: button, next }; }
+  const sky = s.skies[0], morning = kernelCopy(s), name = atlasSiteAs(t.sites[site].name), is = kernelChance(s, 0, site), turn = askNextSeason(s); kernelExpectNight(morning);
   const odds = (sky ? [sky.weather] : [0, 1, 2, 3]).map(weather => ({ weather, chance: kernelChance({ ...morning, weather }, 0, site) })), mean = atlasSum(odds.map(x => x.chance)) / odds.length, gain = mean - is, offer = atlasOffer(s, site, c.bet), good = gain > 0.05;
   const later = turn !== null && turn > s.day + 1 ? { ...morning, season: (s.season + 1) % t.seasons.length, weather: KERNEL_ANY_WEATHER } : null;
   return {

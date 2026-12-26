@@ -43,10 +43,13 @@ import {
   V101_PRESET_PROFILE_NOTE, v101ForgetSessionPreset, v101MergeSessionPresets, v101NoteSessionOnlyPreset, v101PresetCountLine, v101PresetDeltaFromDefaults,
   v101PresetEffectiveSettings, v101PresetSaveMessage,
 } from './settings-truth';
-import { V101_DOWNLOAD_REVOKE_MS } from '../core/engine-integrity';
+import { copyText, V101_DOWNLOAD_REVOKE_MS } from '../core/engine-integrity';
 import { v113ActiveGroup, v113LayersOn, v113SectionGroupLabel } from './settings-layers';
 import { v116ClassicOn } from './switch-over';
 // </imports>
+
+/** What a preview says about the value a setting has now. */
+const settingNow = (value: unknown): string => (value === undefined || value === null ? 'not set' : String(value));
 // ============================================================================
 // SECTION 19: SETTINGS HUB COMPONENTS
 // ============================================================================
@@ -313,7 +316,7 @@ export const IntentFeedbackModalComponent: React.FC<IntentFeedbackModalProps> = 
             <div key={c.settingKey} className="text-xs px-2 py-1 flex justify-between items-center hover:bg-slate-900 rounded">
               <span className="text-sky-300 font-mono">{c.settingKey}</span>
               <span className="text-slate-300">
-                <span className="text-slate-500 line-through mr-1">{String(c.previousValue)}</span>
+                <span className="text-slate-500 line-through mr-1">{settingNow(c.previousValue)}</span>
                 &rarr; <span className="text-emerald-400 font-bold ml-1">{String(c.proposedValue)}</span>
               </span>
             </div>
@@ -720,7 +723,7 @@ export const ExperiencePlanPreview: React.FC<ExperiencePlanPreviewProps> = ({
                     </div>
                     <div className="text-right shrink-0">
                       <div className="font-mono text-xs">
-                        <span className="opacity-60 line-through mr-1">{String(prevVal)}</span>
+                        <span className="opacity-60 line-through mr-1">{settingNow(prevVal)}</span>
                         <span className="text-emerald-400 font-bold">→ {String(propVal)}</span>
                       </div>
                       {isLiveMatch && status && (
@@ -4198,16 +4201,17 @@ export const SettingsImportExportModal: React.FC<SettingsImportExportModalProps>
   const [activeTab, setActiveTab] = React.useState<'export' | 'import'>('export');
   const [importJsonText, setImportJsonText] = React.useState<string>('');
   const [importResult, setImportResult] = React.useState<{ success: boolean; settings?: Partial<GameSettingsState>; error?: string; diffCount?: number; repaired?: string[] } | null>(null);
-  const [copyFeedback, setCopyFeedback] = React.useState<boolean>(false);
+  const [copyFeedback, setCopyFeedback] = React.useState('');
 
   if (!isOpen) return null;
 
   const exportJsonStr = exportSettingsToJson(currentSettings);
 
   const handleCopyExport = () => {
-    navigator.clipboard.writeText(exportJsonStr);
-    setCopyFeedback(true);
-    setTimeout(() => setCopyFeedback(false), 2500);
+    copyText(exportJsonStr).then(copied => {
+      setCopyFeedback(copied ? '✅ Copied to Clipboard!' : 'The browser did not allow it: select the text above');
+      setTimeout(() => setCopyFeedback(''), 2500);
+    });
   };
 
   const handleDownloadExport = () => {
@@ -4287,7 +4291,7 @@ export const SettingsImportExportModal: React.FC<SettingsImportExportModalProps>
                   onClick={handleCopyExport}
                   className="px-4 py-2 rounded text-xs font-bold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/30 flex items-center gap-1.5"
                 >
-                  <span>{copyFeedback ? '✅ Copied to Clipboard!' : '📋 Copy JSON'}</span>
+                  <span>{copyFeedback || '📋 Copy JSON'}</span>
                 </button>
                 <button
                   type="button"

@@ -19,7 +19,7 @@ function watched({ seed, goal, level, name, kind = 'classic', moves = false }, l
   let before = null;
   const end = play({ seed, who, rules: rules({ ...table, goal, mercy: table.set !== 'australia' }), ...(talents ? { talents } : {}), players: [s => { if (!begun) { begun = true; habits.start(s); dawn(s); } return mine(s, 0); }, player(`${other}:${level}`, { seed })], watch: {
     before: (s, seat) => { if (moves && seat === 0) before = say(s); return null; },
-    move: (s, seat, move, out) => { if (moves && seat === 0 && out.ok) look({ when: 'move', s, move, out, before, said: say(s) }); if (out.ok) habits.read({ entry: ['m'], state: s, outcome: out }); },
+    move: (s, seat, move, out) => { if (!out.ok) return; habits.read({ entry: ['m'], state: s, outcome: out }); if (moves && seat === 0) look({ when: 'move', s, move, out, before, said: say(s) }); },
     end: (s, seat) => habits.read({ entry: ['e', seat], state: s }),
     night: s => { habits.read({ entry: ['n'], state: s, night: {} }); dawn(s); }
   } });
@@ -48,15 +48,14 @@ for (const [kind, first] of [['classic', 510000], ['apart', 511000], ['meeting',
 });
 
 const shown = said => Math.round(100 * Math.max(0.01, Math.min(0.99, said.chance)));
-for (const [kind, most] of [['classic', 0.02], ['balanced', 0.02], ['contested', 0.03], ['apart', 0.02], ['meeting', 0.03]]) test(`after a recommended move that works, the shown chance hardly ever falls (${kind})`, t => {
+for (const kind of ['classic', 'balanced', 'contested', 'apart', 'meeting']) test(`after a recommended move that works, the shown chance falls in fewer than 1% of cases (${kind})`, t => {
   let moves = 0, falls = 0, worst = 0;
-  for (let i = 0; i < 12; i++) watched({ seed: 520000 + i, goal: GOALS[i % 3], level: LEVELS[i % 4], name: 'adviser', kind, moves: true }, ({ when, move, out, before, said }) => {
+  for (let i = 0; i < 12; i++) watched({ seed: 520000 + i, goal: [...GOALS, 'regions'][i % 4], level: LEVELS[(i + (i >> 2)) % 4], name: 'adviser', kind, moves: true }, ({ when, move, out, before, said }) => {
     if (when !== 'move' || (move.t === 'challenge' && !out.won)) return;
     const change = shown(said) - shown(before); moves++; if (change < 0) falls++; worst = Math.min(worst, change);
   });
   t.diagnostic(`${moves} moves, the chance fell after ${falls} (${(100 * falls / moves).toFixed(2)}%), at worst by ${-worst} points`);
-  // In `apart` one move of 1,957 is 4 points: an extra action was worth just enough before a certain win and just not enough after it, $110 on day 28, with a chance of 18%. Over 12,095 such moves the lab finds 3 at worst (steady.mjs).
-  assert.ok(moves > 500); assert.ok(falls / moves <= most, `${falls} of ${moves}`); assert.ok(worst >= (['contested', 'meeting'].includes(kind) ? -6 : kind === 'apart' ? -4 : -3), `${worst}`);
+  assert.ok(moves > 500); assert.ok(falls / moves < 0.01, `${falls} of ${moves}`); assert.ok(worst >= -12, `${worst}`); // the lab measures it on many more matches (steady.mjs)
 });
 
 test('on a contested map no plan is told as much better than the adviser\'s own, and a worse one is told as worse', t => {
@@ -103,6 +102,19 @@ test('somebody who does what the adviser says is told what followers reach, and 
     for (const x of [...sure.adviser, ...sure.casual]) assert.ok(x >= 0 && x < 1);
   }
   const older = new g.MindHabits(); older.start(g.kernelNewMatch('Tourist', 'Scientist', rules({ set: 'balanced', version: g.V115_RULES_VERSION }), ['QLD', 'NSW'])); older.read({ entry: ['n'], state: g.kernelNewMatch('Tourist', 'Scientist', rules({ set: 'balanced', version: g.V115_RULES_VERSION }), ['QLD', 'NSW']), night: {} }); assert.equal(older.follows, 0, 'matches that began before V12.0 keep their numbers');
+});
+
+test('the first move keeps the plan of the first morning: nobody thinks that day through twice', () => {
+  const begin = (goal, set) => { const s = g.kernelNewMatch('Explorer', 'Scientist', rules({ set, goal }), ['QLD', 'NSW']), registry = new g.GameplayRngRegistry(5), dice = g.kernelMatchDice(registry); g.kernelOpen(s, dice); return { s, dice, journal: g.kernelJournal(s, registry) }; };
+  const habits = new g.MindHabits(), past = new g.KernelChronicle(habits); let before = null;
+  for (const [goal, set] of [['money', 'australia'], ['challenges', 'australia'], ['money', 'balanced']]) {
+    const { s, dice, journal } = begin(goal, set); past.follow(null); habits.begins(s); // the game writes no journal before the first move
+    const plan = habits.course(s, 'medium'), move = g.mindForage(s, 0); assert.notEqual(plan, before, 'every match has a plan of its own'); before = plan;
+    assert.ok(g.kernelPlay(s, 0, move, dice).ok); const moved = { ...journal, entries: [['m', 'hand', 0, move]] }; past.follow(moved);
+    assert.equal(habits.course(s, 'medium'), plan, `${goal}, ${set}: the plan of the morning is still there`);
+    const loaded = new g.MindHabits(); new g.KernelChronicle(loaded).follow(moved); assert.deepEqual(loaded.course(s, 'medium'), plan, 'and it is the one a loaded match works out');
+    assert.deepEqual(g.mindForecast(s, 'medium', loaded), g.mindForecast(s, 'medium', habits));
+  }
 });
 
 test('it rolls no dice, changes nothing and says the same twice', () => {

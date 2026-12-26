@@ -220,7 +220,7 @@ Newest milestone last. Each entry says what changed, where, and how it was check
 - In matches for regions about 5% end level and are decided by cash.
 - Above a chance of about 70% the prize falls faster than the chance grows (the pay curve of V10.1), so a better ability is not worth money for everybody.
 
-## V12.0 beta 1, The rival (in progress)
+## V12.0 beta 1, The rival
 
 **A rival that plans** (`src/mind/plan.ts`). Every sensible first move is carried out on averages, then both sides play on in averages for two to four evenings like steady players, and those evenings are valued: cash, what the map will pay, what the other side is kept from. The best move of that comparison is played, and the next one is worked out anew. It counts simulated moves and never milliseconds, so a slow computer plays the same match as a fast one. On Classic maps the Expert keeps the season-tour planner of V11.3 (`tour.ts`), which stays the strongest there.
 
@@ -267,7 +267,7 @@ Newest milestone last. Each entry says what changed, where, and how it was check
 - An Explorer rival often travels back and forth between two regions all day and sells what it finds. That is allowed and strong, and looks odd.
 - Against a player who does almost nothing the rival's cash in a contested match runs away to $230,000 and more.
 
-## V12.0 beta 2, The Atlas for the whole game (in progress)
+## V12.0 beta 2, The Atlas for the whole game
 
 Everything a match needs now happens in the one look of the Atlas, on desktop and phone. The older page stays available for what the map cannot show yet.
 
@@ -312,7 +312,7 @@ Everything a match needs now happens in the one look of the Atlas, on desktop an
 - "Outback Siege" switches sabotage on, which scenarios never allowed.
 - The labels of some scenarios do not fit their difficulty ("Regional Cold War" is Hard and won around day 4).
 
-## V12.0 beta 3, The Co-Pilot (in progress)
+## V12.0 beta 3, The Co-Pilot
 
 What an assistant may do now has one form, one place and one check, whoever asks for it and however.
 
@@ -351,9 +351,9 @@ What an assistant may do now has one form, one place and one check, whoever asks
 - Planning tomorrow with the quicker player: in 45 of 105 mornings the plan had changed without any cause in the match.
 - Fitting the safety check to what single writers thought: right with one writer, wrong with the next.
 
-## V12.0, Final integration (in progress)
+## V12.0, Final integration
 
-**Quick, small, and never lost (P17).** The numbers are in `V12_TEST_RESULTS.md` when the milestone is finished; the way it works is in `docs/ARCHITECTURE.md`, "What keeps it quick and small".
+**Quick, small, and never lost (P17).** The numbers are in `V12_TEST_RESULTS.md`; the way it works is in `docs/ARCHITECTURE.md`, "What keeps it quick and small".
 
 - *End Turn.* Most of the wait was not thinking but waiting: between the rival's steps the game asked every 16 ms whether the page had come to rest, now every 4 ms. Then came what was worked out for nothing: the older page's adviser, ranking and teaching cards behind the map, a forecast that was made again for a position it already knew (three to five times for a move), and national systems that came to the result they had. A result is now compared by what it says.
 - *Standing still.* A match starts in a task of its own, its size on the screen is known before it is drawn, and it sets only what is not clean already. The start page uses its idle time to play three days of a practice match, on tables and dice of its own, so the browser has translated the planner before it counts.
@@ -420,3 +420,103 @@ What an assistant may do now has one form, one place and one check, whoever asks
 **Tools.** `tools/lab/ground.mjs` learns what an evening is worth in Classic matches for regions. `calibrate.mjs` can record positions and fit again without playing (`--rows`), and weigh what each side ends with (`--sides`). `levels.mjs` and all others play Classic matches with the early end. New checks: `tests/unit/ending`, `tests/unit/ground`, `tests/live/a28`, `tests/browser/play-on.cjs`; `readable.cjs` walks through 19 more screens on each form.
 
 **Changed expectations.** Recorded matches: `planning` recorded again, 6 of 8 were the same. In the contested match against Medium the adviser's own answer to a regional decision compares forecasts, whose numbers are new; the contested match against Hard is played for points, where Hard has a new number. `tests/live/atlas.mjs` counts "Play on from day N" as a way on, not as a move. `tests/live/r09` handed an empty object where a loaded match now takes its message. `tests/unit/first-lessons`, `atlas-texts`, `hint`, `ask-reader` and `player-settings` follow the changes above. `tests/unit/rival.test.mjs`: the Expert in Classic matches for regions looks ahead three evenings instead of planning a tour. `tests/unit/judge.test.mjs`: a new test that caution on the first day hardly counts. `tests/unit/forecast.test.mjs`: in new Classic matches one recommended move may lower the shown chance by 4 points instead of 3. It is one move of 1,957, on day 28 with a chance of 18%: an extra action was worth its price just before a sure win and just not after it. Over 12,095 such moves the lab finds 3 points at worst.
+
+### The last part: judged, looked through again, delivered
+
+**Judged on unseen seeds.** Everything the plan asks of the rival, the adviser, the forecast and the Co-Pilot was judged once on seeds nobody had used (`V12_TEST_RESULTS.md` has commands and numbers). Two things failed and were changed on tuning seeds, then judged again on others: Hard was only 7.9 points stronger than Medium in contested matches for points, and now weighs an extra action at 3.1 times its price instead of 2.8 (8.3, 9.5 and 9.4 points); and in Classic matches for points the adviser kept to the marked stake where the rival's Expert weighed it freely, which cost it the comparison in the same seat. It weighs every stake now until the player has chosen one. A button the player presses stays pressed.
+
+**Certain wins.** Some abilities make a site certain. The adviser put only the marked amount on it. It takes the largest stake the match allows there, and the row for such a site names no loss, because there is none.
+
+**"Ask" answers the question that was asked.** The first of two judgements by an independent reader gave 62 of 100. What was missing was nearly always the same: the answer was true, but it answered the topic and not the question. Nine files under `src/game/ask/` changed that.
+
+- `ask-angles.ts` recognises the side a question comes from ("worth it?", "for a Businessman", "with little money") and holds the table of all direct replies. `ask-replies.ts` has those about what counts, the way to a place, buying and selling, the characters and the screen.
+- `ask-everyday.ts` answers the everyday questions first, `ask-plain.ts` says the one sentence about a rule that was asked for.
+- `ask-point.ts` takes up what a question brings along ("… if the Scientist is there", "I thought 300"), `ask-mentions.ts` what it names on the way, `ask-asides.ts` what an answer would leave open.
+- `ask-past.ts` knows every earlier day in numbers, for both sides ("What did I do on day 4?"). Decisions of an earlier season are named as they were then. `ask-moment.ts` answers about this very moment.
+
+The last round, on 40 new questions, gave 28 in full, 11 in part and 1 not at all. The thirteen weak answers were repaired afterwards and not judged again. **The aim of 80% is missed.** Two of the plain answers were really wrong and not only incomplete ("When is spring?", "What's the hardest site?"), and a far site was called worth it without its fare; all three are repaired and tested.
+
+**The first morning.** A match that begins or goes on is thought through before the map is drawn, in tasks of their own (`play/warm-world.ts`), so no press waits for it. Before, the start of a contested match stood still for 84 to 154 ms, continuing a Full match on day 20 for 110 ms, and the first move planned the first morning a second time.
+
+**Presses at random** (`tests/browser/anything.cjs`, now part of `npm test`) press whatever can be seen, on the map and on the older pages. They found:
+
+- "Why?" crashed in a match with businesses when only the player owned one; when only the rival did, its income stood in the wrong row. Both sides have the same rows now.
+- Two tabs of the older activity ledger, "Actor Profiles" and "Analytics & Metrics", took the game down whenever they were opened, in V11.0 as well. They read numbers nobody computed, and invented others. They count the recorded events now.
+- Three "Copy" buttons of the older pages said "Copied!" when the browser had refused.
+- At 320 px the stakes in "Play for me" ran 20 pixels out of the screen. `readable.cjs` had measured the wrong width on phones; it measures the right one now and tries every phone screen at 320 px as well.
+- With the text at 150%, a size the settings offer, the scores overlapped, the menu button covered the rival's name, the comparison bars had no length left, and a message covered "End day". The arrangements for little room now come as soon as the text needs them. `readable.cjs` looks for text that lies on other text or runs out of its box, and walks every screen once more with the largest text.
+- Under rules hardly anybody plays the texts met numbers nobody had thought of. Without a limit on actions (an older setting) a contested decision that raises an ability said "Win chance NaN%", because infinitely many tries times zero is no number, and the question on the last evening said "You still have Infinity actions". Both say real numbers or none now, and a new test looks at every screen, the answers and the safety check under seven such rule sets.
+- In the Grand Tour the rival's cash stands beside its name; with the longest name the line ran 5 pixels out of a 320 px screen. It takes two rows there.
+- The red badge of the older replay recording ("Recording Healthy") lay on the map's action bar. It stays on the older page.
+- The older ledger wrote a negative net worth as "$-295".
+
+**Whole matches looked at, picture by picture.** Two things were wrong that no test had asked about:
+
+- "Play today's 7 steps" stood under six rows. A second "Buy one more action", which is dearer than the first, was agreed to and counted but had no row and no price. The same was true of the Co-Pilot's "What it would do first". It concerned 85 of 221 plans in a test. Every purchase has its own row and price now, a second try at a site says "retry if it fails", and the approval names the largest stake ("with at most $600 on one try"). A new test compares the rows with the agreed steps one by one.
+- The dashes of the planned route ran right through the letters "SA" and "NT". Letters that a line crosses have an edge in the region's colour now, and the star beside them stands a little further away.
+
+Two Classic matches looked at the same way showed that the crowded south-east was not always readable:
+
+- The words of a layer ("+1.7" beside NSW, "+0.9" above VIC) ran over the coast or a border: 18% of them on a phone, 8% on a desktop. The coast and the borders count now when a place is chosen, and Victoria's words may stand in the strait below it: 0.1% are left on a desktop, on a phone Victoria's in crowded cases.
+- With both players in Tasmania an odds label covered the letters "TAS" on a phone; on a desktop a label covered half of the neighbouring site as soon as one player was there. Markers in Tasmania stand in the sea to the west now. A test walks through all 64 pairs of places and seven selected regions at three sizes: no odds label lies on a site, a name or a marker on a desktop and at 390 px, 1.1% do at 320 px.
+- With both players in New South Wales one marker covered a third of the other. The second makes room now.
+- The head of an arrow into Victoria lay under its letters. It ends beside them.
+- "Scientist won Make a rock carving: +$860": the sites are named as activities, and sentences about them sounded wrong every day of every match, in the action bar, on the morning's card, in the day's log and in about sixty answers. Each of the 32 sites has a noun now ("the rock carving", "Uluru", "the dive with great white sharks"). The buttons and lists keep the names of V11.0. The reader of questions understands both alike (352 of 352 questions tried).
+
+**Whole matches in the real game, line by line.** `tools/live/whole-match.mjs` plays complete matches in the mounted game with nothing but the button of the action bar, prints how they end, and with `--say` every line the player gets to read. 708 matches ended as often in a win as the lab had said, without an error (numbers in `V12_TEST_RESULTS.md`). Reading them showed what was missing or clumsy:
+
+- A match for regions that ended 4 to 4 said who had won, but not why; it even added "This match counts the regions, not the money". It says now "You finished level, and Scientist had the higher net worth, which settled it", for every goal, and a level day that is looked back at says it in the past tense.
+- When the rival's backing or the fading of influence took a region from the player overnight, only the map's colour changed. The morning card's first line says so now ("You no longer hold Canberra (ACT)"). It compares the map of the evening with the one of the morning, so no cause can be forgotten.
+- To keep the card short, the rival's way and what it backed or staked stand in one sentence ("Scientist moved to Victoria, backed it and holds it"), and so do a business and its next step. The match's log still has every step.
+- The answers to the player's own moves still used V11.0's words "deposited" and "control" beside a button that says "Raise your stake". They say "You staked $310 on Victoria and hold it now". The rulebook's own sentences are unchanged, because saves and recorded matches hold them.
+- After a match "Can I still win?" gave the same sentence twice. It names both scores now.
+- "Scientist decided: give a talk yourself" quotes the option now: "Scientist chose “Give a talk yourself”".
+
+The unit tests' own positions had a fault as well: the standard rules (`kernelRules`) put money first among the tie-breakers even when the match counted something else. The game and the lab always put the goal first, so no measured number is concerned; the standard rules do it now, too.
+
+**A finger.** `tests/browser/touch.cjs` taps, on six emulated screens, the middle of the largest free square and the letters of every region, scrolls with real touch events over the map and sideways in the panel, looks whether the end of every tab stands clear of the action bar, and plays a day with taps. Nothing was wrong in the game. `day-one.cjs` measures the width of a phone's page with `clientWidth` now, because `innerWidth` grows along with an overflow.
+
+**Why a side is ahead.** Extra actions have a bar and a sentence of their own. They hid under "Fares, goods, wages" and are often the largest cost of a match.
+
+**Every button says what it takes.** `tests/live/a29` presses 1,940 buttons of all three tabs in sixteen matches, with every goal, character and rule set, and holds the words on each against what the rulebook then did. Before the first press it found that some words were missing: a price or a stake stood on the button in the region tab, but not on the Plan tab under "Other good moves now" (backing 9 of 9, attempts 45 of 51), not in the adviser's sentence about a Classic business, and nowhere in many answers of "Ask" (backing 167 of 300, attempts 750 of 1,725, businesses 64 of 166). A button without a price reads as free. Now each names what the press takes, on itself, in its row or in the sentence beside it (`atlasPlainReason`, `askPriced`), and `tests/unit/prices` looks through every kind of offer. The same reading found "that is $0 a day more than Scientist makes" and "backing it has a fixed price, $0 now"; both are gone.
+
+**A chance that moves only when something has happened.** The plan asks that the shown chance falls after fewer than 1% of the recommended moves that work. The records of V11.5 and the drafts of V12.0 gave another, looser number instead: falls of *more than one point*. Counted as the plan says, V12.0 missed it in seven of eight cells: 0.97 to 2.0% for money, net worth and points, 6.5 to 7.8% for regions. Two causes were found, and a third thing nobody had measured:
+
+- During a day the rest of the day is planned again after every move. In matches for regions the lead still open that evening was told as larger than on the next morning, because the other side had not answered yet: the chance climbed about 4 points during the player's own day, 6 in the last week, and dropped overnight. The evening's number was less true than the morning's. Only mornings had ever been compared with results.
+- What counts besides the goal (which way a level match leans, what the ground says) was read from the cash of the moment. Money the plan was going to spend anyway counted as lost when it was spent.
+- "How did my chance change since last evening?" worked out yesterday's chance with what is known today, so it could differ from what the screen had shown.
+
+The new part `src/mind/news.ts` keeps the morning's expectation and lets only news move the chance: how an attempt ends, what the other side did, what comes from outside, and moves the plan did not contain (in matches for regions three tenths at once, the rest the next morning). The share, and the rule that nothing waits on the last day except in contested matches for regions, were measured on tuning seeds; four other rules were tried and were worse, and the first version of this one would have made the last evening less true and was corrected before it went in. On unseen seeds the chance fell after 0.04 to 0.51% of the moves in all eight cells, and the evening is as true as the morning (`tools/lab/evening.mjs`, numbers in `V12_TEST_RESULTS.md`). Previews go by the same rule, so what a button promises is what the screen shows afterwards. The advice for an offer compares these chances, too. In contested matches for regions and points it changed for about one offer in seven, only where two answers are nearly equal (within two points for regions, a tenth of a point for points). The judged comparison with the rival's own brain in the same seat was therefore played again on the same matches: 61.8% won for regions (60.8% before) and 82.4% for points (82.2%), every character still ahead.
+
+**No press stops the page.** The budget for freezes (100 ms) had been kept in whole matches, in which somebody takes the recommended move and ends the day. `tools/presses.cjs` presses what such a match does not: every tab and layer, the adviser's questions and typed ones on every day, the end of the day under an open answer, and at the end the page is loaded again. It found five things that no earlier measurement had seen:
+
+- **Questions about hope.** "Is it lost?" and "Is it still doable? How?" weigh several ways to play to the last evening: 128 to 374 ms in one go, and again after every move while the answer stood open. They are thought in goes of 20 ms now (`src/game/play/thoughts.ts`). Every finished piece is kept, and the panel says "One moment…" until the answer is there. The tests answer every question they ask both ways, in one go and in many, and compare.
+- **The first question of a visit** counts 16,099 examples. Asked by a key, the menu or the search, it waited some 170 ms for that. The counting happens while nobody presses anything, and in small steps: sorting the marks in one go had held the page for up to 106 ms by itself.
+- **The older rules window**, opened from the help window, needed 110 to 137 ms, because the help window was taken away in the same moment. One after the other it is 80 ms at most.
+- **Late contested matches for regions.** Taking one back up needed 326 ms, looking at a past day up to 455 ms, the question about yesterday's chance 340 ms: every past move was weighed again against the planner that looks far ahead. The journal is read in goes of 20 ms while the setup still stands, the planner's word on a position is remembered, and what was known on the evening before is kept instead of worked out again. Now 64, 89 and 87 ms.
+- **A new morning under an open answer** worked out the day's forecast and the answer in the same moment, 136 ms. The morning is drawn first, then the answer begins.
+
+Three smaller delays went with them: the guess where the rival is heading follows a press in a task of its own, a question no longer works it out a second time, and the rival's first morning is thought through once instead of twice. The numbers stand in `V12_TEST_RESULTS.md`.
+
+**What "since last evening" compared with.** While the slow question about yesterday was repaired, its number was held against what had been on the screen, in 270 evenings of 18 matches. It differed in 166 of them, by up to 19 points: the day that had just ended counted already for how well the player plays, although it had not when the player looked. The earlier test had asked for the evening after both sides had finished, not for the moment the player saw. The evening is kept as it was known now, a day counts once its night has come, and a new test watches six matches day by day: every chance is the same after loading, and every morning says about last evening what stood on the screen.
+
+**The plan read once more, strictly.** Every acceptance test of section C was held against its own evidence, not against the summary. It found the looser measure above and two rows that claimed more than had been measured: before `a29` only 175 presses had covered the buttons of the Atlas, and the step from Medium to Expert lies between 15 and 25 points for contested points and net worth (18.9 and 25.0) and for Classic money and net worth (20.7) only; for the other goals it is 25.1 to 26.3 points, and 43 in Classic matches for regions. The report has the whole list ("The plan, part by part"). The last fixed colour of the Atlas outside its theme file, the shadow under a marker, moved there.
+
+**Smaller repairs.** The morning's hint can be switched off in the new settings, not only on the older page. The label "beta 3" is gone. `tools/speed.cjs` plays V11.0's page with a match number. Two older settings previews said "undefined" where a setting had no value; they say "not set".
+
+**Changed expectations.**
+
+- Recorded matches: three of the eight in `planning` were recorded again. In `rivalHard` Hard has its new number, in `apartExpert` the Scientist's certain win takes $500 instead of $350, in `apartEasy` only the list of possible moves differs because the marked stake is another. `older`, `rulebook` and `balanced` are untouched. In `contested` one of four was recorded again, `mapTraveller`: its scripted player follows the advice, and on day 19 two answers to an offer have the same win chance (98.5%). The tie goes to the planner's favourite, which is the other answer now.
+- `tests/unit/ask-reader`: the test of doubtful questions was rewritten, because topics that are only ever answered as a whole are no longer offered as a choice.
+- `tests/live/a02` and `a07` read only the prize where a win is certain. `a03` accepts a fourth bar when extra actions were bought. `a19` has a proof for the hint's row.
+- `tests/atlas/own/landscape-667-x-final-tas-adviser.png` was approved again: the comparison bar stands under its label there. Later ten of the twelve own pictures were approved once more for the markers' place at Tasmania and an arrow's sign that moved by a few pixels. The limits are unchanged.
+- `atlas-texts`, `plan-news` and `ask-point` quote a site by its noun.
+- `tests/live/a15` expects "Bought 3 × Wool" where the rulebook's own sentence says "3x".
+- `tests/unit/adviser-moves` expects the bar "Extra actions" exactly when somebody bought one and the match is about money.
+- `tests/unit/forecast` asks what the plan asks: falls of any size, in fewer than 1% of the recommended moves that worked, in all five kinds of matches and for all four goals. It lets the habits read a move before it asks for the chance, as the game does.
+- `tests/unit/ask-contested`: a richer player begins the match richer. Before, the test put cash into a position by hand, which no journal knows.
+- Self-test `v99ps_e51` counts at least 90 instead of 100 numbers with a fixed format on the older page: two tabs of the ledger no longer print a dozen made-up figures.
+
+- `tests/browser/anything.cjs` closes the older settings page, too, before it asks whether the day can still end. It had left the page open once and called it a fault that the Co-Pilot did not go on. The Co-Pilot waits while a window of the older page is open; as soon as it is closed the day ends.
+
+**New tests.** `ask-angles`, `ask-everyday`, `ask-point`, `ask-mentions`, `sure-wins`, `marked-stake`, `prices`, `calm-forecast`, `thoughts`; `unusual-rules`; the mounted tests `a29` and `a30`; one more each in `forecast`, `businesses`, `looking-back`, `adviser-moves`, `ending`, `rival`, `a21`, `a23` and `r14`; three more in `atlas-map` and in `atlas-texts`; the browser checks "large text", "presses at random" and "touch". New tools: `tools/live/whole-match.mjs` (whole matches in the mounted game), `tools/atlas/match.cjs` (pictures of one), `tools/presses.cjs` (how long the page stands still after every kind of press, and with `--why` what it does then) and `tools/lab/evening.mjs` (is the chance as true in the evening as in the morning?). `docs/evaluation/ASK_JUDGED.md` has all 140 judged questions with the marks and the judge's reasons.

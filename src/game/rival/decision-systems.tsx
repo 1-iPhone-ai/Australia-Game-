@@ -2007,20 +2007,19 @@ export interface AuditorIncidentDensityMetrics {
   mostFrequentIncidentSignatures?: Array<{ signature: string; count: number }>;
 }
 
+/** What the activity ledger adds up to: counted from its events, nothing estimated. */
 interface GameActivityLedgerAnalytics {
-  totalEvents?: number;
-  uniqueDaysRecorded?: number;
+  totalEvents: number;
+  uniqueDaysRecorded: number;
   throughputByDay: GameActivityLedgerDailyThroughput[];
-  throughput?: any;
+  throughput: { avgEventsPerDay: number; peakDay: { day: number; count: number } | null; throughputVelocityTrend: 'accelerating' | 'decelerating' | 'stable' };
   incidentMetrics: AuditorIncidentDensityMetrics;
-  auditorDensity?: any;
   categoryDistribution: Record<string, number>;
-  categoryCounts: Record<string, number>;
-  categoryPercentages?: Record<string, number>;
-  severityDistribution?: Record<string, number>;
-  severityPercentages?: Record<string, number>;
-  expectations?: any;
-  systemInfluences?: any;
+  categoryPercentages: Record<string, number>;
+  severityDistribution: Record<string, number>;
+  severityPercentages: Record<string, number>;
+  /** Averages over the events that carry them; null without any. */
+  systemInfluences: { avgEconomyGovernorWeight: number | null; avgOverseerPriority: number | null };
 }
 
 export function computeGameActivityLedgerAnalytics(
@@ -2028,95 +2027,84 @@ export function computeGameActivityLedgerAnalytics(
   currentDay: number = 1
 ): GameActivityLedgerAnalytics {
   const throughputMap: Record<number, GameActivityLedgerDailyThroughput> = {};
-  const categoryDist: Record<string, number> = {};
-  const severityDist: Record<string, number> = {};
+  const categoryDistribution: Record<string, number> = {};
+  const severityDistribution: Record<string, number> = {};
   const incidentsByDay: Record<number, number> = {};
+  const signatures: Record<string, number> = {};
+  const weights: number[] = [], priorities: number[] = [];
   let totalIncidents = 0;
-  let totalCashDelta = 0;
 
   (events || []).forEach(e => {
     const day = e.day || Math.floor(e.timestamp / 10000) || 1;
-    if (!throughputMap[day]) {
-      throughputMap[day] = { day, eventCount: 0, auditorIncidentCount: 0, totalCashDelta: 0 };
-    }
-    throughputMap[day].eventCount++;
-
-    categoryDist[e.category] = (categoryDist[e.category] || 0) + 1;
-    if (e.severity) {
-      severityDist[e.severity] = (severityDist[e.severity] || 0) + 1;
-    }
-
+    const row = throughputMap[day] ??= { day, eventCount: 0, auditorIncidentCount: 0, totalCashDelta: 0 };
+    row.eventCount++;
+    row.totalCashDelta += Number(e.delta?.moneyDelta ?? (e.payload as { stateDelta?: { numericDeltas?: { moneyDelta?: unknown } } })?.stateDelta?.numericDeltas?.moneyDelta) || 0;
+    categoryDistribution[e.category] = (categoryDistribution[e.category] || 0) + 1;
+    if (e.severity) severityDistribution[e.severity] = (severityDistribution[e.severity] || 0) + 1;
     if ((e.category as string) === 'EXCEPTION_AUDIT' || (e.category as string) === 'SECURITY_AUDIT' || e.category === 'auditor_incident') {
-      throughputMap[day].auditorIncidentCount++;
+      row.auditorIncidentCount++;
       incidentsByDay[day] = (incidentsByDay[day] || 0) + 1;
+      signatures[e.summary] = (signatures[e.summary] || 0) + 1;
       totalIncidents++;
     }
-
-    if (e.delta?.moneyDelta) {
-      throughputMap[day].totalCashDelta += e.delta.moneyDelta;
-      totalCashDelta += e.delta.moneyDelta;
-    }
+    const influence = e.systemInfluences ?? e.systemInfluence;
+    if (typeof influence?.economyGovernorWeight === 'number') weights.push(influence.economyGovernorWeight);
+    if (typeof influence?.overseerPriority === 'number') priorities.push(influence.overseerPriority);
   });
 
-  const categoryCounts = {
-    ...categoryDist,
-    anomaly: categoryDist['anomaly'] ?? categoryDist['EXCEPTION_AUDIT'] ?? 1,
-    auditor_incident: categoryDist['auditor_incident'] ?? categoryDist['EXCEPTION_AUDIT'] ?? 1
-  };
-
-  const throughputByDay = Object.values(throughputMap).sort((a, b) => a.day - b.day);
-  const daysCount = Math.max(1, currentDay);
-  const incidentMetrics: AuditorIncidentDensityMetrics = {
-    totalIncidents,
-    incidentsPerDay: Number((totalIncidents / daysCount).toFixed(2)),
-    incidentsPerTurn: Number((totalIncidents / Math.max(1, daysCount * 3)).toFixed(2)),
-    severityWeightedScore: totalIncidents * 10,
-    incidentsByDay,
-    mostFrequentIncidentSignatures: []
-  };
-
+  const total = (events || []).length, shares = (counts: Record<string, number>) => Object.fromEntries(Object.entries(counts).map(([key, n]) => [key, Math.round((n / total) * 1000) / 10]));
+  const average = (list: number[]) => (list.length > 0 ? Math.round((list.reduce((sum, n) => sum + n, 0) / list.length) * 100) / 100 : null);
+  const throughputByDay = Object.values(throughputMap).sort((a, b) => a.day - b.day), half = Math.floor(throughputByDay.length / 2);
+  const early = average(throughputByDay.slice(0, half).map(d => d.eventCount)) ?? 0, late = average(throughputByDay.slice(throughputByDay.length - half).map(d => d.eventCount)) ?? 0;
+  const peak = throughputByDay.reduce<GameActivityLedgerDailyThroughput | null>((best, d) => (best === null || d.eventCount > best.eventCount ? d : best), null);
+  const daysCount = Math.max(1, currentDay, throughputByDay.length);
   return {
+    totalEvents: total,
+    uniqueDaysRecorded: throughputByDay.length,
     throughputByDay,
-    throughput: throughputByDay,
-    incidentMetrics,
-    auditorDensity: incidentMetrics,
-    categoryDistribution: categoryDist,
-    categoryCounts,
-    categoryPercentages: categoryDist,
-    severityDistribution: severityDist,
-    severityPercentages: severityDist,
-    expectations: [],
-    systemInfluences: []
+    throughput: {
+      avgEventsPerDay: throughputByDay.length > 0 ? Math.round((total / throughputByDay.length) * 10) / 10 : 0,
+      peakDay: peak ? { day: peak.day, count: peak.eventCount } : null,
+      throughputVelocityTrend: half === 0 ? 'stable' : late > early * 1.2 ? 'accelerating' : late < early / 1.2 ? 'decelerating' : 'stable'
+    },
+    incidentMetrics: {
+      totalIncidents,
+      incidentsPerDay: Number((totalIncidents / daysCount).toFixed(2)),
+      incidentsPerTurn: Number((totalIncidents / Math.max(1, daysCount * 3)).toFixed(2)),
+      severityWeightedScore: totalIncidents * 10,
+      incidentsByDay,
+      mostFrequentIncidentSignatures: Object.entries(signatures).map(([signature, count]) => ({ signature, count })).sort((a, b) => b.count - a.count).slice(0, 5)
+    },
+    categoryDistribution,
+    categoryPercentages: shares(categoryDistribution),
+    severityDistribution,
+    severityPercentages: shares(severityDistribution),
+    systemInfluences: { avgEconomyGovernorWeight: average(weights), avgOverseerPriority: average(priorities) }
   };
 }
 export function generateLedgerAnalyticsReport(
   events: GameActivityLedgerEvent[],
   currentDay: number = 1
-): any {
+): GameActivityLedgerAnalytics {
   return computeGameActivityLedgerAnalytics(events, currentDay);
 }
 
 // PHASE 9: ACTOR & TEAM PROFILE INTELLIGENCE ENGINE TYPES & HELPERS
 
 
+/** What one kind of move brought: how often, how often it worked, and the money it moved. */
 export interface ActorActionPreference {
   actionType: string;
-  totalAttempts: number;
+  count: number;
+  percentage: number;
   successCount: number;
-  successRate: number;
+  failCount: number;
   netCashDelta: number;
-  count?: number;
-  percentage?: number;
-  failCount?: number;
 }
 
+/** What the activity ledger knows about one player: counted from its events, nothing estimated. */
 export interface ActorLedgerProfile {
-  maximumAdjustmentStrength?: number;
   actorId: string;
-  displayName: string;
-  teamId: string | null;
-  role: string;
-  kind: 'human' | 'ai';
   decisionMetrics: {
     totalEvents: number;
     totalDecisions: number;
@@ -2124,81 +2112,32 @@ export interface ActorLedgerProfile {
     failedDecisions: number;
     decisionSuccessRate: number;
   };
-  trajectory: {
-    startingMoney: number;
-    currentMoney: number;
-    startingNetWorth: number;
-    currentNetWorth: number;
-    netGrowthRatePercent: number;
-    peakNetWorth: number;
-    maxDrawdownAmount?: number;
-    maxDrawdownPercent?: number;
-    points?: any[];
-  };
-  preferences: {
-    topActionTypes: ActorActionPreference[];
-    riskPropensityScore: number;
-    riskCategory: 'conservative' | 'moderate' | 'aggressive' | 'reckless';
-    favoriteResource?: string;
-    resourceTransactionsCount?: number;
-  };
-  expectationPerformance: {
-    evaluatedCount: number;
-    avgAccuracyScore: number;
-  };
-  teamContribution?: any;
+  /** Attempts at sites; the average of the chances they were shown at, in per cent. */
+  sites: { tried: number; won: number; averageChance: number | null };
+  /** Moves that brought or cost money, oldest first, and what they add up to. */
+  money: { day: number; turn: number; summary: string; delta: number }[];
+  moneyTotal: number;
+  topActionTypes: ActorActionPreference[];
 }
 
-export function computeActorLedgerProfile(
-  actorId: string,
-  events: GameActivityLedgerEvent[],
-  gameState: any
-): ActorLedgerProfile {
-  const actor = gameState?.actorsById?.[actorId] || (actorId === 'player' ? gameState?.player : null);
-  const actorEvents = (events || []).filter(e => e.actorId === actorId || e.participants?.actorId === actorId);
-  const money = actor?.money || 1000;
-  const netWorth = actor?.netWorth || money;
-
+export function computeActorLedgerProfile(actorId: string, events: readonly GameActivityLedgerEvent[]): ActorLedgerProfile {
+  const own = (events || []).filter(e => e.actorId === actorId || e.participants?.actorId === actorId), kinds = new Map<string, ActorActionPreference>(), money: ActorLedgerProfile['money'] = [];
+  let worked = 0, moves = 0, won = 0, chances = 0, shown = 0, tried = 0;
+  for (const event of own) {
+    if (event.category !== 'action') continue;
+    const said = event.payload as { success?: unknown; parameters?: { successChance?: unknown }; stateDelta?: { numericDeltas?: { moneyDelta?: unknown } } }, kind = event.actionType || event.eventType || 'other', ok = said?.success !== false, delta = Number(said?.stateDelta?.numericDeltas?.moneyDelta) || 0;
+    const row = kinds.get(kind) ?? { actionType: kind, count: 0, percentage: 0, successCount: 0, failCount: 0, netCashDelta: 0 }; kinds.set(kind, row);
+    moves++; row.count++; row.netCashDelta += delta; if (ok) { worked++; row.successCount++; } else row.failCount++;
+    if (delta !== 0) money.push({ day: event.day, turn: event.turn, summary: event.summary, delta });
+    if (kind === 'challenge') { tried++; if (ok) won++; const chance = said?.parameters?.successChance; if (typeof chance === 'number') { chances += chance; shown++; } }
+  }
+  const share = (n: number, of: number) => (of > 0 ? Math.round((n / of) * 100) : 0);
   return {
     actorId,
-    maximumAdjustmentStrength: 1.0,
-    displayName: actor?.displayName || actor?.name || actorId,
-    teamId: actor?.teamId || null,
-    role: actor?.role || 'member',
-    kind: actor?.kind || 'ai',
-    decisionMetrics: {
-      totalEvents: actorEvents.length,
-      totalDecisions: actorEvents.length,
-      successfulDecisions: actorEvents.length,
-      failedDecisions: 0,
-      decisionSuccessRate: 100
-    },
-    trajectory: {
-      startingMoney: 1000,
-      currentMoney: money,
-      startingNetWorth: 1000,
-      currentNetWorth: netWorth,
-      netGrowthRatePercent: Math.round(((netWorth - 1000) / 1000) * 100),
-      peakNetWorth: Math.max(1000, netWorth),
-      maxDrawdownAmount: 0,
-      maxDrawdownPercent: 0,
-      points: []
-    },
-    preferences: {
-      topActionTypes: [],
-      riskPropensityScore: 50,
-      riskCategory: 'moderate',
-      favoriteResource: 'ore',
-      resourceTransactionsCount: 0
-    },
-    expectationPerformance: {
-      evaluatedCount: 0,
-      avgAccuracyScore: 100
-    },
-    teamContribution: {
-      moneyContributed: 0,
-      netWorthShare: 50
-    }
+    decisionMetrics: { totalEvents: own.length, totalDecisions: moves, successfulDecisions: worked, failedDecisions: moves - worked, decisionSuccessRate: share(worked, moves) },
+    sites: { tried, won, averageChance: shown > 0 ? share(chances, shown) : null },
+    money, moneyTotal: money.reduce((sum, one) => sum + one.delta, 0),
+    topActionTypes: [...kinds.values()].map(row => ({ ...row, percentage: share(row.count, moves) })).sort((a, b) => b.count - a.count)
   };
 }
 

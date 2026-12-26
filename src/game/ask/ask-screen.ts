@@ -2,6 +2,7 @@
 import { LOAN_AMOUNT, MINIMUM_WAGER } from '../data/regions-challenges-goods';
 import { V101_WORK_WAGE } from '../advice/advice-you-can-trust';
 import { type AtlasBlock, type AtlasMove } from '../../atlas/types';
+import { atlasSiteAs } from '../../atlas/geo';
 import { atlasPercent } from '../../atlas/layout';
 import { atlasRegionKnown } from '../../atlas/panels';
 import { type KernelState } from '../../kernel/state';
@@ -16,6 +17,7 @@ import {
 } from './ask-parts';
 import { ASK_END_DAY, ASK_PILOT, ASK_TAKE_OVER } from './ask-moves';
 import { ASK_MENU, askStart } from './ask-rules';
+import { ASK_OFF_LISTED, askOffNow, askStillHere } from './ask-asides';
 import { SETUP_KINDS } from '../setup/match-setup';
 // </imports>
 // ============================================================================
@@ -31,7 +33,7 @@ interface AskSpot { readonly words: RegExp; readonly title: string; readonly tex
 export const ASK_MORE_HERE = 'In the tab of the region where you stand, under "More you can do here"', askSeek = (words: string, title: string): AtlasMove => ({ key: `find:${words}`, title });
 /** The first one that fits answers. */
 const ASK_SPOTS: readonly AskSpot[] = [
-  { words: / (skip\w*|faster|speed|slow\w*) /, title: 'At the bottom: "Skip", while the other side plays.', text: 'How fast its turn is shown in general is a setting: "Rival turn speed".', move: () => askSeek('Rival turn speed', 'Set the speed') },
+  { words: / (skip\w*|faster|speed|slow|slower|(too|so|very) slowly) /, title: 'At the bottom: "Skip", while the other side plays.', text: 'How fast its turn is shown in general is a setting: "Rival turn speed".', move: () => askSeek('Rival turn speed', 'Set the speed') },
   { words: / (end|ending|finish\w*|done with) (\w+ )?(day|turn|go|round) | (next day|sleep) /, title: 'At the bottom: "End day".', text: 'Actions you do not use are lost overnight, so the game asks before it ends a day with some left.', move: () => ASK_END_DAY },
   { words: / (loans?|borrow\w*|repay\w*|pay (it |them )?back|debts?) /, title: `${ASK_MORE_HERE}: "Loans".`, text: 'Borrowing and paying back take no action.' },
   { words: / (extra|another|more|additional|fourth) (action|move|turn|go)s? /, title: `${ASK_MORE_HERE}: "One more action today".`, text: 'The price goes up each time you buy one.', move: c => askButton(c, { t: 'extra' }) },
@@ -204,7 +206,7 @@ function askWorksAgain(c: AskTable, move: KernelMove): string {
   return 'Something else is possible right now:';
 }
 export function askSayStuck(c: AskTable, r: AskRequest): AskSaid {
-  const { s, scene, best, old } = c, side = s.sides[0], cash = Math.floor(side.cash), open = atlasOpen(s, side.region).length, next = ['What should I do now?', 'Where do I press to do something?', 'How do I save the match?'];
+  const { s, scene, best, old } = c, side = s.sides[0], cash = Math.floor(side.cash), open = atlasOpen(s, side.region).length, next = ['What should I do now?', 'Where do I press to do something?', 'How do I save the match?'], off = s.over || scene.wait !== '' || old ? [] : askOffNow(c), still = s.over || scene.wait !== '' || old || open > 0 ? [] : askStillHere(c);
   const found = ((): readonly [string, string, AtlasMove | null] => {
     if (s.over) return ['The match is over, so nothing can be played any more.', 'You can look at every day once more, or start another match.', { key: 'new-match', title: 'New match' }];
     if (scene.wait === ASK_PILOT) return ['The Co-Pilot plays for you, so your own buttons wait.', 'Take over, and it stops at once.', ASK_TAKE_OVER];
@@ -215,12 +217,14 @@ export function askSayStuck(c: AskTable, r: AskRequest): AskSaid {
     if (s.rules.limited && kernelActionsLeft(s, 0) < 1) return ['You have no actions left today.', `You can still sell and pay back loans. ${askLastDay(s) ? (s.rules.extraAllowed ? 'Everything else takes one more action, which you can buy.' : 'Then end the day, and with it the match.') : `Everything else waits for tomorrow${s.rules.extraAllowed ? ', or for one more action that you buy' : ''}.`}`, best ? askButton(c, best) : ASK_END_DAY];
     if (cash < MINIMUM_WAGER) return [`You have ${atlasCash(cash)}: too little for a stake or a trip.`, `The smallest stake is ${atlasCash(MINIMUM_WAGER)}. Selling takes no action, work brings ${atlasCash(V101_WORK_WAGE)}, and a loan brings ${atlasCash(LOAN_AMOUNT)} at once.`, best ? askButton(c, best) : null];
     if (!old && r.region !== null && r.region !== side.region) return ['A tap on the map only shows a region.', 'The trip itself is the button "Travel here" in its tab, below the sites.', askButton(c, { t: 'travel', to: r.region })];
+    if (open === 0 && still.length > 0) return [`The sites in ${atlasRegionName(s, side.region)} are ${s.rules.contest?.shared ? 'closed' : 'won'}, but ${still[0].label === 'Work for wages' ? 'you can still work here' : still[0].label.startsWith('Back ') ? 'you can still back the region' : still[0].label.startsWith('Sell') ? 'you can still sell here' : 'there is still something to do here'}.`, `The sites open again when the season turns${askNextSeason(s) === null ? ', and that does not happen any more' : `, on day ${askNextSeason(s)}`}. What I would do now:`, best ? askButton(c, best) : ASK_END_DAY];
     if (open === 0) return [`${s.rules.contest?.shared ? 'Every site is closed' : 'You have won every site'} in ${atlasRegionName(s, side.region)}, so there is nothing left to try here.`, 'Travel to another region.', best ? askButton(c, best) : null];
+    if (off.length > 0) return [off.length === 1 ? `Off now: ${off[0].label}.` : 'These buttons are off now, each for a reason of its own.', off.length > ASK_OFF_LISTED ? 'More trips cost too much for now as well. What I would do:' : 'Everything else can be pressed. What I would do:', best ? askButton(c, best) : ASK_END_DAY];
     return ['It is your turn, and I see nothing that blocks you.', `You have ${s.rules.limited ? `${atlasMany(Math.floor(kernelActionsLeft(s, 0)), 'action')} and ` : ''}${atlasCash(cash)}.`, best ? askButton(c, best) : ASK_END_DAY];
   })(), [title, text, move] = found;
   return {
     title, blocks: [
-      askText(text), ...(move ? [askDo([move])] : []),
+      ...(title.startsWith('Off now') || title.startsWith('These buttons') ? [askFacts(off.slice(0, ASK_OFF_LISTED))] : title.startsWith('The sites in ') ? [askFacts(still.slice(0, 4))] : []), askText(text), ...(move ? [askDo([move])] : []),
       askText(`${old ? '' : 'Point at a button that is off to read why, or ask me: "Why can I not go to Tasmania?" A window over the map closes with Escape. '}If nothing reacts at all, load the page again: ${s.over ? 'a finished match is kept only when you save it as a file' : 'the match is saved as you play, and "Resume match" goes on from here'}.`)
     ],
     offers: move ? [move] : [], next
@@ -259,7 +263,7 @@ export function askSayRecords(c: AskTable): AskSaid {
   const sold = scene.past.moves.filter(({ out }) => out.seat === 0 && out.move.t === 'sell').map(({ day, out }) => ({ day, cash: out.cash, good: out.move.t === 'sell' ? out.move.good : 0, units: out.move.t === 'sell' ? out.move.units : 0 })).sort((a, b) => b.cash - a.cash)[0];
   const had = scene.past.values.map((v, i) => ({ day: i, n: v[0] })), most = money && had.length > 1 ? had.reduce((a, b) => (b.n > a.n ? b : a)) : null, progress = askSeek('Progress', 'Open "Progress"');
   return {
-    title: top ? `Your best win in this match: ${atlasCash(top.cash)} at ${t.sites[top.site].name}.` : 'You have not won a site in this match yet.',
+    title: top ? `Your best win in this match: ${atlasCash(top.cash)} at ${atlasSiteAs(t.sites[top.site].name)}.` : 'You have not won a site in this match yet.',
     blocks: [
       askFacts([
         top ? askRow('Best win', `${atlasCash(top.cash)} on day ${top.day}, at ${atlasPercent(top.chance)}`) : null, longest > 0 ? askRow('Longest row of wins', String(longest)) : null, askRow('Sites won', `${won.length} of ${atlasMany(tries.length, 'attempt')}`),

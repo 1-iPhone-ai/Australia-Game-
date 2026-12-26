@@ -494,6 +494,8 @@ function V101ErrorNetBanner(): React.ReactElement | null {
 // ---- 4. Small fixes a player can feel ------------------------------------------------------------------------------------------
 /** Where the downloaded blob link is revoked: after this long, not at once (a browser that had not started the download yet lost the file). */
 export const V101_DOWNLOAD_REVOKE_MS = 4000;
+/** Copies a text and says whether the browser allowed it. */
+export const copyText = async (text: string): Promise<boolean> => { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } };
 export interface V101DownloadAnchor { href: string; download: string; click: () => void }
 export interface V101DownloadEnv {
   createObjectURL: (blob: Blob) => string;

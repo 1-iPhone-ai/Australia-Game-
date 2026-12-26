@@ -103,7 +103,7 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
   const freezes = list => (list.length ? `${[...list].sort((a, b) => b - a).slice(0, 8).join(', ')} ms` : 'none');
   console.log(`  longest freezes: in play ${freezes(long)}; when the match starts ${freezes(before[1])}; while the page opens ${freezes(before[0])}`); console.log(`  memory after a collection: ${heaps.map(([d, mb]) => `day ${d}: ${mb} MB`).join(', ')}`);
   console.log(`  stored: ${stored.map(([k, n]) => `${k.replace('aussie-adventure.', '')} ${Math.round(n / 1024)} KB`).join(', ')}`); if (errors.length) console.log(`  errors: ${errors.slice(0, 3).join(' | ')}`);
-  if (option('deal')) console.log(`  trail ${require('crypto').createHash('sha256').update(JSON.stringify(trail)).digest('hex').slice(0, 16)}: ${trail.at(-1).join(' / ')}`);
+  if (option('deal') && trail.length) console.log(`  trail ${require('crypto').createHash('sha256').update(JSON.stringify(trail)).digest('hex').slice(0, 16)}: ${trail.at(-1).join(' / ')}`);
   if (option('json')) fs.writeFileSync(option('json'), JSON.stringify({ ...all, perDay: days, perMove: moves }, null, 1));
   await browser.close(); if (server) server.close();
 })().catch(e => { console.log(`failed: ${String(e.message).split('\n')[0]}`); process.exit(1); });

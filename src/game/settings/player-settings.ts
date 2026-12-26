@@ -71,6 +71,7 @@ export const PLAYER_SETTINGS: readonly PlayerSetting[] = [
   { key: 'adaptiveAiTauntsEnabled', group: 'rival', kind: 'switch', label: 'It teases you', text: 'In a Classic match, short and cheeky lines when it feels ahead.', words: 'taunts jokes trash talk' },
   // ---- Help from the AI
   { key: 'moveCheck', group: 'help', kind: 'segments', label: 'Questions before risky moves', text: 'It asks once, with the numbers and a safer move, and never stops you.', options: [{ value: 'off', label: 'Never' }, { value: 'quiet', label: 'Real danger' }, { value: 'careful', label: 'Every cost' }], words: 'guardian warning protect safety mistakes confirm ask risk' },
+  { key: 'aiCommunicationProactiveEnabled', group: 'help', kind: 'switch', label: 'A hint in the morning', text: 'In a contested match, one line on a day on which you are about to lose a region and can still keep it.', words: 'hints tips advice adviser unasked warning quiet silent proactive' },
   // ---- Display
   { key: 'accessibilitySettings.textScaleMultiplier', group: 'display', kind: 'range', label: 'Text size', min: 0.8, max: 1.5, step: 0.05, shown: playerShare, words: 'font bigger larger zoom accessibility' },
   { key: 'reducedMotion', group: 'display', kind: 'segments', label: 'Movement', text: 'Trips, dice and the turn of a day can stand still.', options: [{ value: 'system', label: 'Like this device' }, { value: 'on', label: 'Less' }, { value: 'off', label: 'Full' }], words: 'reduced motion animation accessibility' },

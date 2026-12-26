@@ -138,6 +138,20 @@ test('the reasons for a lead, the money of the match and the plan name them, and
   assert.ok(shown > 20 && paid > 15 && put > 5, `${shown} reasons, ${paid} incomes, ${put} plans`);
 });
 
+test('"why" puts both sides\' money side by side, also when only one of them owns a business', () => {
+  let alone = [0, 0];
+  for (let n = 0; n < 60; n++) {
+    const x = position(g, { kind: 'apart', assets: true, goal: n % 2 ? 'netWorth' : 'money', day: 4 + (n % 25), n: 300 + n, who: n % 4, adviser: n % 4 === 0 }), { s, past } = x, got = [0, 1].map(seat => past.nights.reduce((sum, night) => sum + (night.land?.[seat] ?? 0), 0));
+    // Somebody who never bought one, on either side of the table.
+    if (n % 3 > 0) { const none = n % 3 - 1; for (const night of past.nights) if (night.land) night.land = night.land.map((pay, seat) => (seat === none ? 0 : pay)); got[none] = 0; }
+    if (got[0] > 0 && got[1] === 0) alone[0]++; if (got[1] > 0 && got[0] === 0) alone[1]++;
+    const both = [0, 1].map(seat => g.askMoney(past, s, seat)); assert.deepEqual(both[0].map(([label]) => label), both[1].map(([label]) => label));
+    const { said } = ask(x, 'Why?'), at = said.blocks.findIndex(b => b.text === 'Where the money came from'); if (at < 0) continue;
+    for (const row of said.blocks[at + 1].rows) { const [mine, its] = both.map(list => list.find(([label]) => label === row.label)[1]); assert.equal(tidy(row.text), tidy(`you ${g.atlasPlus(mine)}, ${x.rival} ${g.atlasPlus(its)}`), row.label); }
+  }
+  assert.ok(alone[0] > 8 && alone[1] > 8, `only one side was paid: ${alone}`);
+});
+
 test('the forecast follows what was bought today: a business left out, bought early or never planned', () => {
   for (const goal of ['money', 'netWorth']) {
     const { s } = position(g, { kind: 'apart', assets: true, goal, day: 9, n: 7 }), gains = [[100, 80], [300, 260], [700, 640], [1500, 1400]], nights = s.rules.totalDays - s.day, bit = r => 1 << r;

@@ -1,6 +1,7 @@
 // <imports> written by `npm run imports`: do not edit this block
 import { V101_WORK_WAGE } from '../advice/advice-you-can-trust';
 import { type AtlasMove, type AtlasRow } from '../../atlas/types';
+import { atlasSiteAs } from '../../atlas/geo';
 import { atlasPercent } from '../../atlas/layout';
 import { RULE_STREAK_PAY } from '../../kernel/arithmetic';
 import { kernelCopy, kernelNightsLeft, type KernelState } from '../../kernel/state';
@@ -14,7 +15,7 @@ import {
 import { type AskRequest } from './ask-request';
 import {
   askAttempted, askButton, askCountsMoney, askDo, askFacts, askLastDay, askLower, askMapped, askMoved, askNextSeason, askOffers, askPlayed, askPriceIn,
-  askRow, type AskSaid, askSaleIn, askShort, type AskTable, askText, askTrial, type AskTrial,
+  askRow, type AskSaid, askSaleIn, askShort, type AskTable, askText, askTrial, type AskTrial, askUpper, askWould,
 } from './ask-parts';
 import { ASK_END_DAY, askFree, askMain, askSaleButton, askSayBecause, askSayLeft, askWaiting } from './ask-moves';
 import { askSayGoods, askSayMake, askSayRegion, askSaySite } from './ask-map';
@@ -45,36 +46,36 @@ export const askMeanSays = (s: KernelState, offer: AtlasOffer): string => (s.rul
 /** The open sites of a region, best first. */
 export const askOpenOffers = (c: AskTable, region: number): AtlasOffer[] => atlasOpen(c.s, region).map(site => atlasOffer(c.s, site, c.bet)).sort((a, b) => askMean(c.s, b) - askMean(c.s, a));
 /** What a region has to offer: "3 open sites, the best worth +$993; pays $1,400 a night". */
-function askPlaceSays(c: AskTable, region: number, land = true): string {
+export function askPlaceSays(c: AskTable, region: number, land = true): string {
   const { s, foe } = c, open = askOpenOffers(c, region), pays = s.rules.contest && s.rules.contest.lead > 0 ? kernelIncome(s, region) : 0, holder = kernelHolder(s, region);
   return `${open.length === 0 ? 'no open site' : `${atlasMany(open.length, 'open site')}, the best worth ${askMeanSays(s, open[0])}`}${land && pays > 0 ? `; ${holder === null ? 'nobody gets its' : `pays ${holder === 0 ? 'you' : foe}`} ${atlasCash(pays)} a night${holder === null ? ' yet' : ''}` : ''}`;
 }
 /** One of the two as a row with its button. */
-function askThingRow(c: AskTable, choices: readonly AtlasPaying[], x: AskThing, main: boolean): AtlasRow {
+function askThingRow(c: AskTable, choices: readonly AtlasPaying[], x: AskThing, main: boolean, quiet = false): AtlasRow {
   const { s } = c, offer = askThingOffer(c, x), points = s.rules.goal === 'challenges', fare = x.region === s.sides[0].region ? 0 : kernelFare(s, 0, x.region), rate = choices.find(y => atlasSameMove(y.move, x.move))?.rate;
-  const trip = x.region === s.sides[0].region ? '' : `; the trip ${fare > 0 ? `costs ${atlasCash(fare)}` : 'is free'}`, each = rate === undefined || points || (offer && x.region === s.sides[0].region && !s.rules.contest) ? '' : `; about ${atlasPlus(rate)} for each action`;
+  const trip = x.region === s.sides[0].region ? '' : `; the trip ${fare > 0 ? `costs ${atlasCash(fare)}` : 'is free'}`, each = quiet || rate === undefined || points || (offer && x.region === s.sides[0].region && !s.rules.contest) ? '' : `; about ${atlasPlus(rate)} for each action`;
   const text = offer ? `${atlasPercent(offer.chance)} to win ${atlasCash(offer.prize)}${points ? ` and ${atlasMany(atlasPoints(s, offer.site), 'point')}` : ''}: ${askMeanSays(s, offer)} on average` : askPlaceSays(c, x.region);
   return askRow(x.name, `${text}${trip}${each}`, kernelRefusal(s, 0, x.move) === null ? askShort(c, x.move, main ? 'Do it' : x.move.t === 'travel' ? 'Travel' : 'Try it') : undefined);
 }
 
-/** The match after some moves, on average; null when the rulebook refuses one of them. */
-function askAfterAll(s: KernelState, moves: readonly KernelMove[]): KernelState | null {
+/** The match after both attempts, on average; null when the rulebook refuses one of them. An ability that helped the first one is used up: the second is looked at again. */
+function askAfterBoth(s: KernelState, first: AtlasOffer, second: AtlasOffer): KernelState | null {
   const x = kernelCopy(s);
-  for (const move of moves) { if (kernelRefusal(x, 0, move) !== null) return null; kernelExpect(x, 0, move, { v: [0, 0], strict: true }); }
+  for (const { site, move: { stake } } of [first, second]) { const { move } = atlasOffer(x, site, stake); if (kernelRefusal(x, 0, move) !== null) return null; kernelExpect(x, 0, move, { v: [0, 0], strict: true }); }
   return x;
 }
 /** Two sites where the player stands: what speaks for the first one, and whether only the order differs. */
 function askTwoHere(c: AskTable, a: AtlasOffer, b: AtlasOffer): { readonly both: boolean; readonly more: boolean; readonly text: string } {
-  const { s } = c, t = s.rules.tables, side = s.sides[0], left = Math.floor(Math.min(99, kernelActionsLeft(s, 0))), [A, B] = [t.sites[a.site].name, t.sites[b.site].name], points = s.rules.goal === 'challenges', more = askMean(s, a) > askMean(s, b) * 1.02 + (points ? 0.02 : 2);
-  const orders = left >= 2 ? [askAfterAll(s, [a.move, b.move]), askAfterAll(s, [b.move, a.move])] : [null, null], value = (x: KernelState): number => (points ? x.sides[0].points : x.sides[0].cash), gain = orders[0] && orders[1] ? value(orders[0]) - value(orders[1]) : 0, both = orders[0] !== null || orders[1] !== null;
+  const { s } = c, t = s.rules.tables, side = s.sides[0], left = Math.floor(Math.min(99, kernelActionsLeft(s, 0))), [A, B] = [atlasSiteAs(t.sites[a.site].name), atlasSiteAs(t.sites[b.site].name)], points = s.rules.goal === 'challenges', more = askMean(s, a) > askMean(s, b) * 1.02 + (points ? 0.02 : 2);
+  const orders = left >= 2 ? [askAfterBoth(s, a, b), askAfterBoth(s, b, a)] : [null, null], value = (x: KernelState): number => (points ? x.sides[0].points : x.sides[0].cash), gain = orders[0] && orders[1] ? value(orders[0]) - value(orders[1]) : 0, both = orders[0] !== null || orders[1] !== null;
   const row = side.streak, rises = (RULE_STREAK_PAY[Math.min(10, row + 2)] ?? 0) > (RULE_STREAK_PAY[Math.min(10, row + 1)] ?? 0);
   const why = b.chance >= 1 && a.chance < 1 && both ? `${side.who.ability} stays ready while you try ${A}, because it only counts for a site of ${askEasy(side.who.talents.sure)}. And it makes only one site a day certain: after the first one the others fall back to their own odds.`
     : a.chance < 1 && b.chance < 1 && a.chance < b.chance - 0.005 && more ? `The lower the odds, the more a win pays: ${A} fails more often and still brings more on average.`
       : !more && both && rises && b.prize > a.prize ? 'You are winning in a row, and each further win pays a little more. So the larger prize comes last.'
-        : more ? `${A} brings more, so it comes first: every attempt tires you a little, and that costs the larger one more.` : both ? 'They are worth about the same, so hardly anything hangs on the order.' : `${A} is the better use of the action you have left.`;
-  const order = !both ? ` You have ${left < 1 ? 'no action' : 'one action'} left today, so only one of them fits. ${s.rules.contest?.shared ? 'The other one stays open unless the other side wins it.' : 'The other one stays open for you.'}` : ` Both are open here, and you have ${atlasMany(left, 'action')} left: you can try both today.`;
+        : more ? `${askUpper(A)} brings more, so it comes first: every attempt tires you a little, and that costs the larger one more.` : both ? 'They are worth about the same, so hardly anything hangs on the order.' : `${askUpper(A)} is the better use of ${left >= 2 ? 'your cash' : 'the action you have left'}.`;
+  const order = !both ? ` ${left >= 2 ? 'Your cash is not enough for both stakes today.' : `You have ${left < 1 ? 'no action' : 'one action'} left today, so only one of them fits.`} ${s.rules.contest?.shared ? 'The other one stays open unless the other side wins it.' : 'The other one stays open for you.'}` : ` Both are open here, and you have ${atlasMany(left, 'action')} left: you can try both today.`;
   const show = (n: number): string => (points ? `${atlasTenths(n)} points` : atlasCash(n)), worthIt = points ? 0.05 : 5;
-  return { both, more, text: `${why}${order}${!both ? '' : gain >= worthIt ? ` ${A} first brings about ${show(gain)} more in all than the other way round.` : gain <= -worthIt ? ` Your order is as good: ${B} first even brings about ${show(-gain)} more in all today.` : ' In all, either order brings the same.'}` };
+  return { both, more, text: `${why}${order}${!both ? '' : gain >= worthIt ? ` ${askUpper(A)} first brings about ${show(gain)} more in all than the other way round.` : gain <= -worthIt ? ` Your order is as good: ${B} first even brings about ${show(-gain)} more in all today.` : ' In all, either order brings the same.'}` };
 }
 /** Two trips, or a trip and something here: what speaks for the first one. */
 function askTwoPlaces(c: AskTable, a: AskThing, b: AskThing): string {
@@ -102,6 +103,7 @@ export function askSayNot(c: AskTable, r: AskRequest): AskSaid {
   const named = [...sites.filter(site => !side.closed[site]).map(site => askThing(c, choices, site, t.sites[site].region)), ...regions.filter(region => region !== here).map(region => askThing(c, choices, null, region))];
   const isMain = (x: AskThing): boolean => main !== null && (main.t === 'challenge' ? x.site === main.site : main.t === 'travel' && main.to === x.region), others = named.filter(x => !isMain(x)), button = main ? askButton(c, main) : null, before = free ? ` ${askButton(c, best).title} first: that uses no action.` : '';
   const own = !main ? null : main.t === 'challenge' ? askThing(c, choices, main.site, here) : main.t === 'travel' ? askThing(c, choices, named.find(isMain)?.site ?? null, main.to) : null;
+  const agreed = others.length === 0 && main !== null && own !== null; // "why not Queensland?", when that is what I recommend
   if (others.length === 0 && main && own) { // only the recommended move is named: it stands against the runner-up
     if (main.t === 'travel' && atlasOpen(s, main.to).length === 0) return askForLand(c, main.to);
     for (const { move } of choices) if (others.length < 2 && !atlasSameMove(move, main) && (main.t === 'challenge' ? move.t === 'challenge' : move.t === 'travel' || move.t === 'challenge')) others.push(move.t === 'challenge' ? askThing(c, choices, move.site, here) : askThing(c, choices, null, (move as Extract<KernelMove, { t: 'travel' }>).to));
@@ -109,14 +111,15 @@ export function askSayNot(c: AskTable, r: AskRequest): AskSaid {
   }
   const other = others[0];
   if (!other) return askSayBecause(c, { ...r, about: '', of: null });
-  const rows = [own && main ? askThingRow(c, choices, own, true) : button ? askRow(button.title, main!.t === 'extra' ? 'one more move today' : `about ${atlasPlus(choices.find(x => atlasSameMove(x.move, main!))?.rate ?? 0)} for each action`, { ...button, title: 'Do it' }) : null, ...others.slice(0, 2).map(x => askThingRow(c, choices, x, false))].filter((row): row is AtlasRow => row !== null);
+  const rateOf = (move: KernelMove): number => choices.find(x => atlasSameMove(x.move, move))?.rate ?? 0, clash = main !== null && others.slice(0, 2).some(x => rateOf(x.move) > rateOf(main)); // what comes at once is not what the look ahead goes by: two numbers that say the opposite help nobody
+  const rows = [own && main ? askThingRow(c, choices, own, true, clash) : button ? askRow(button.title, main!.t === 'extra' ? 'one more move today' : `about ${atlasPlus(choices.find(x => atlasSameMove(x.move, main!))?.rate ?? 0)} for each action`, { ...button, title: 'Do it' }) : null, ...others.slice(0, 2).map(x => askThingRow(c, choices, x, false, clash))].filter((row): row is AtlasRow => row !== null);
   const trial = other.region !== here && other.site !== null ? askAttempted(c, other.site) : askPlayed(c, '', [other.move]), now = main ? askPlayed(c, '', [main]) : null, plain = !scene.aim?.tour && trial.said !== null && now?.said != null;
-  const compared = plain ? ` After ${own?.name ?? button!.title} ${askMoved(c, now!.said!)}; after ${other.name} ${askMoved(c, trial.said!).replace(/^your (win chance|likely finish) /, 'it ')}.` : '';
+  const compared = plain ? ` After ${atlasSiteAs(own?.name ?? button!.title)} ${askWould(c, now!.said!)}; after ${atlasSiteAs(other.name)} ${askWould(c, trial.said!)}.` : '';
   const [mine, theirs] = [own ? askThingOffer(c, own) : null, askThingOffer(c, other)], two = own && mine && theirs && own.region === here && other.region === here ? askTwoHere(c, mine, theirs) : null;
   return {
-    title: trial.why !== '' && !two ? `${other.name}: not possible today.` : !main ? `${other.name} costs more than it brings today.`
-      : two && mine && theirs ? (two.more ? `${own!.name} brings more on average: ${askMeanSays(s, mine)} against ${askMeanSays(s, theirs)}.` : two.both ? `Only the order differs: ${own!.name} first, then ${other.name}.` : `${own!.name} and ${other.name} are worth about the same.`)
-        : `${own ? own.name : button!.title} brings more ${main.t === 'travel' ? 'over the next days' : 'now'}.`,
+    title: trial.why !== '' && !two && !agreed ? `${other.name}: not possible today.` : !main ? `${askUpper(atlasSiteAs(other.name))} costs more than it brings today.`
+      : two && mine && theirs ? (two.more ? `${askUpper(atlasSiteAs(own!.name))} brings more on average: ${askMeanSays(s, mine)} against ${askMeanSays(s, theirs)}.` : two.both ? `Only the order differs: ${own!.name} first, then ${other.name}.` : `${askUpper(atlasSiteAs(own!.name))} and ${atlasSiteAs(other.name)} are worth about the same.`)
+        : `${agreed ? `That is ${main.t === 'travel' ? 'where I would go' : 'what I would do'}: ` : ''}${(agreed ? String : askUpper)(atlasSiteAs(own ? own.name : button!.title))} brings more ${main.t === 'travel' ? 'over the next days' : 'now'}${agreed ? ` than ${atlasSiteAs(other.name)}` : ''}.`,
     blocks: [askFacts(rows), askText(`${trial.why !== '' && !two ? trial.why : two ? two.text : own ? askTwoPlaces(c, own, other) : main ? atlasReason(scene, main) : 'It is not a bad move, only not the best one.'}${before}`), ...(compared === '' ? [] : [askText(compared.trim())])],
     offers: askOffers(rows), next
   };

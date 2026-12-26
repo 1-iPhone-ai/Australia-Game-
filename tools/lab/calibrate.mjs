@@ -25,7 +25,7 @@ async function work(part, parts) {
   const { g, rules, player, play } = await lab(), rows = [];
   const say = (match, s, habits) => {
     const t0 = performance.now(), said = g.mindForecast(s, match.level, habits), ms = performance.now() - t0, foe = g.mindFoe(s, match.level), today = g.mindToday(g.kernelCopy(s), g.MIND_STEADY, foe), later = g.mindLater(today, g.MIND_STEADY, foe), add = i => [0, 1].map(k => s.over ? 0 : g.kernelGoalValue(s, k, match.goal) + today.gain[k] + later.gains.at(i)[k]);
-    return { ...match, era: g.mindEra(s), day: s.day, now: said.now, chance: said.chance, end: said.end, ahead: said.ahead.map(x => x.map(v => Math.round(v * 100) / 100)), tonight: add(0), raw: add(-1), dice: [today.dice, [0, 1].map(k => today.dice[k] + later.dice.at(-1)[k])], ...(g.mindFights(s) ? { ground: g.mindGroundSigns(s) } : {}), known: { days: habits.days, quality: habits.quality, follows: habits.follows }, spare: g.mindSpare(s), cash: s.sides.map(x => x.cash), ms };
+    return { ...match, era: g.mindEra(s), day: s.day, now: said.now, chance: said.chance, end: said.end, ahead: said.ahead.map(x => x.map(v => Math.round(v * 100) / 100)), tonight: add(0), raw: add(-1), dice: [today.dice, [0, 1].map(k => today.dice[k] + later.dice.at(-1)[k])], ...(g.mindFights(s) ? { ground: g.mindTonight(today, g.mindGroundSigns) } : {}), known: { days: habits.days, quality: habits.quality, follows: habits.follows }, spare: g.mindTonight(today, g.mindSpare), cash: s.sides.map(x => x.cash), ms };
   };
   const finish = (list, s, leads, goal) => { for (const row of list) rows.push({ ...row, won: s.over.winner === 0 ? 1 : 0, early: s.over.reason !== 'days', real: [0, 1].map(seat => g.kernelGoalValue(s, seat, goal)), then: leads.slice(row.day + 1) }); };
   if (kept) {

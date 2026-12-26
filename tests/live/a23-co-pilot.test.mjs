@@ -41,6 +41,18 @@ test('two days handed over: the limits hold, nothing else can be pressed, everyt
   assert.ok(!at('.atlas-dock [data-move="end-day"]').disabled); assert.ok(atlas.moves().length > 0, 'the player plays on'); note(); replayAgrees(t, cash); assert.deepEqual(t.errors, []);
 });
 
+test('what it would do first: every purchase has a line and a price of its own, and a second try stands beside its first', async () => {
+  let dear = 0, tries = 0;
+  for (const [seed, who] of [[85, 0], [86, 3], [87, 1]]) {
+    await begin({ seed, who, settings: { contestedRules: true } }); await change({ money: 30000 }); const before = matchNow(t); await menu('copilot'); await set('extra', '2'); assert.deepEqual(matchNow(t), before, 'looking changes nothing');
+    const lines = all('.atlas-window .atlas-facts > *').map(row => tidy(row.textContent)); start(foot('go')); const { mandate } = pilot().run, rows = pilot().preview(mandate, 40), more = rows.filter(row => row.label === 'Buy one more action');
+    assert.equal(new Set(rows.map(row => row.key)).size, rows.length); assert.ok(lines.length === 0 || rows.slice(0, 5).every(row => lines.some(line => line.includes(row.label))), lines.join(' | '));
+    if (more.length === 2) { dear++; const [a, b] = more.map(row => Number(/\$([\d,]+)/.exec(row.text)[1].replace(',', ''))); assert.ok(b > a, `${a} and then ${b}`); } assert.ok(more.length <= 2); tries += rows.filter(row => /once more if it fails\.$/.test(row.text)).length;
+    const sites = rows.filter(row => /at stake/.test(row.text)).map(row => row.label); assert.equal(new Set(sites).size, sites.length, 'a site is named once'); start(at('.atlas-body [data-move="take-over"]')); assert.deepEqual(t.errors, []);
+  }
+  assert.ok(dear >= 2, `${dear} days with two purchases`); assert.ok(tries >= 1, `${tries} second tries`);
+});
+
 test('the player takes over at any moment: with the button, with the space bar, and by asking', async () => {
   for (const how of ['button', 'space', 'question']) {
     await begin({ seed: 78 }); await form(); await choose('Play for', '3 days'); start(at('[data-move="pilot:go"]')); assert.ok(await until(() => mine().length >= 2, 30000)); let made = mine().length;

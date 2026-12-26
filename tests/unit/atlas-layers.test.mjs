@@ -52,23 +52,24 @@ test('the way of the plan leads where the plan travels, and the dotted line show
   assert.ok(ways >= 10, `${ways} plans with a trip`); assert.ok(trails >= 15, `${trails} trips of the rival`);
 });
 
-test('the words of a layer stand where no marker and no site hides them, and inside the picture', t => {
+test('the words of a layer stand where no marker, no site, no coast and no border runs over them, and inside the picture', t => {
   const points = T.sites.filter(s => T.regions[s.region] !== 'ACT').map((s, k) => ({ key: String(k), region: T.regions[s.region], at: g.atlasPoint(g.ATLAS_PLACES[s.name]), open: true, chance: 0.5 })), names = IDS.filter(r => r !== 'ACT');
-  const wide = { x: -74, y: -96, w: 1346, h: 1080 }, tall = { x: -20, y: -46, w: 1100, h: 1000 }; let all = 0, covered = 0, out = 0;
-  for (const [grow, clear, seen] of [[1, g.ATLAS_CLEAR_SPACE.wide, wide], [1.35, g.ATLAS_CLEAR_SPACE.narrow, tall], [1.8, g.ATLAS_CLEAR_SPACE.narrow, tall]]) for (const me of names) for (const foe of names) {
+  const wide = { x: -74, y: -96, w: 1346, h: 1080 }, tall = { x: -20, y: -46, w: 1100, h: 1000 }; let all = 0, covered = 0, out = 0, crossed = 0;
+  for (const [grow, clear, seen] of [[1, g.ATLAS_CLEAR_SPACE.wide, wide], [1.35, g.ATLAS_CLEAR_SPACE.narrow, tall], [1.8, g.ATLAS_CLEAR_SPACE.narrow, tall]]) for (const text of ['+0.9', '$1,240']) for (const me of names) for (const foe of names) {
     const size = 21 * Math.min(1.8, grow), visitors = [{ key: 'you', region: me, me: true, tone: 'you' }, { key: 'foe', region: foe, me: false, tone: 'foe' }];
     const labels = names.map(r => { const [x, y] = g.ATLAS_OUTLINES[r].label, letters = (r === 'TAS' || r === 'VIC' ? 26 : 32) * Math.min(1.5, grow); return { x: x - r.length * letters * 0.36, y: y - letters * 0.8, w: r.length * letters * 0.72, h: letters }; });
     const bodies = visitors.map(v => { const m = g.atlasMarkerSpot(v, visitors, points, labels, grow, { x: 1026, y: 756, r: 31 }, clear); return { x: m.x - m.r, y: m.y - m.r, w: 2 * m.r, h: 2 * m.r }; });
-    const text = '$1,240', spots = g.atlasWordSpots(names.map((r, i) => ({ text, label: labels[i], line: g.ATLAS_OUTLINES[r].label[1], below: r === 'TAS' })), size, bodies, points, grow, clear);
+    const spots = g.atlasWordSpots(names.map((r, i) => ({ id: r, text, label: labels[i], line: g.ATLAS_OUTLINES[r].label[1], below: r === 'TAS' })), size, bodies, points, grow, clear);
     const tas = names.indexOf('TAS'); assert.ok(spots[tas][1] >= g.ATLAS_OUTLINES.TAS.label[1], 'the words for Tasmania stay in the sea');
-    for (const [x, y] of spots) {
+    for (const [i, [x, y]] of spots.entries()) {
       const w = text.length * size * 0.56, box = { x: x - w / 2, y: y - size * 0.78, w, h: size * 0.86 }; all++;
-      if (bodies.some(b => hit(box, b) > 0.12 * w * size)) covered++;
+      if (bodies.some(b => hit(box, b) > 0.12 * w * size)) covered++; if (g.atlasShoreIn(names[i], box) > size / 3) crossed++;
+      if (!['TAS', 'VIC'].includes(names[i]) && grow < 1.8) assert.ok(g.atlasInRegion(names[i], [x, y - size * 0.35]), `the words for ${names[i]} stand in it`);
       if (box.x < seen.x || box.y < seen.y || box.x + box.w > seen.x + seen.w || box.y + box.h > seen.y + seen.h) out++;
     }
   }
-  t.diagnostic(`${all} words: ${covered} under a marker, ${out} outside the picture`);
-  assert.ok(covered <= all * 0.02, `${covered} of ${all} under a marker`); assert.equal(out, 0);
+  t.diagnostic(`${all} words: ${covered} under a marker, ${crossed} over a coast or a border, ${out} outside the picture`);
+  assert.ok(covered <= all * 0.02, `${covered} of ${all} under a marker`); assert.ok(crossed <= all * 0.04, `${crossed} of ${all} over a coast or a border`); assert.equal(out, 0);
 });
 
 test('buying goods: the button is the move, and it costs and brings what the window says', () => {

@@ -149,6 +149,10 @@ width wield wife wig wiggle wild wildcard wilderness wildfire wildlife willow wi
 wizard wobble woke woken wolf woman wombat women won wonder wonderful wondrous wood wooden word wore work workable worker workload world worldwide worm worn worse worsen worship worst worth worthless worthwhile would
 wound wow wrap wreck wrest wrestle wretched wrinkle wrist write writer written wrong wrote yacht yak yakka yard yeah year yell yellow yes yesterday yet yield yikes yonder you young youngster your yourself youth yummy
 zap zebra zero zigzag zilch zip zombie zone zoo zoom
+doable undoable cousin nephew niece uncle aunt grandson granddaughter grandpa grandma resale budge kill intro outro crate hung parlay averse afresh whereas sitrep nerf cark lavender fraser summary
+monday tuesday wednesday thursday friday saturday sunday january february march april june july august september october november december christmas easter
+influence business today after anywhere been maximum aggressive necessary remember disappeared suddenly unfortunately everybody everywhere sometimes important immediate especially
+consequence consequences drought bushfire flood festival heatwave
 `;
 /** Words people use when they ask, the most frequent first: with the words of the game, what a misspelled word may be mended to. */
 export const askUsual: readonly string[] = `
@@ -172,7 +176,9 @@ reasoning receive reckless remains repeating returned rewind sink skips smallest
 bankrupt based beats becomes believe below blunder breaker buttons called came cannot chose clock coin convinced counted counter country dark dear define double dumb during either entirely feel figures flops flying
 forget further games grateful grown hardly hate heaps hoping hurry ignoring immediately included keen largest latest leaves legit load logic main marks maybe mute offers outbid past picture plant plays plus prizes
 process projected reaching report richer ride rise roughly rubbish savings schedule settling shadow simplest slept slow snatch somebody soonest sort spots stage steering stick stronger succeeding surely survive swap
-symbols system talk terms thrown tomorrows trouble true twenty view watch winnings word wrap
+symbols system talk terms thrown tomorrows trouble true twenty view watch winnings word wrap today after influence business businesses anywhere maximum minimum been aggressive necessary
+remember disappeared together because between finally suddenly unfortunately difference difficult available everybody everywhere someone sometimes tonights todays yesterdays opponents opponent important percentage
+strategy strategies recommend recommended recommendation explanation original usually immediate especially definitely
 `.trim().split(/\s+/);
 /** Spelled right. */
 export const askEveryday: ReadonlySet<string> = new Set(ASK_EVERYDAY.trim().split(/\s+/));

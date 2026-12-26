@@ -1282,7 +1282,7 @@ export function runV99PlayScreenRulesSelfTests(): V9SelfTestResult[] {
       if (!/new Date\([^()]*\)$/.test(before)) bare.push(before.slice(-40));
     }
     const pinned = (e2ComponentSource.match(/\.toLocaleString\(['"]en-AU['"]\)/g) || []).length;
-    return (bare.length === 0 && pinned >= 100) || J({ bare: bare.slice(0, 4), pinned });
+    return (bare.length === 0 && pinned >= 90) || J({ bare: bare.slice(0, 4), pinned }); // V12.0: 90 instead of 100, because two tabs of the activity ledger no longer print a dozen made-up figures
   });
 
   // c4-12 — one money format

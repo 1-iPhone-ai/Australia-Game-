@@ -64,5 +64,5 @@ export function atlasAssetGroup({ s, rival, wait, aim }: Pick<AtlasScene, 's' | 
 /** Why the adviser wants to buy it. */
 export function atlasAssetReason(s: KernelState, region: number, aim: AtlasAim | null | undefined): string {
   const x = atlasAsset(s, region), idle = aim || s.rules.goal === 'netWorth' ? '' : ' Stakes are limited, so cash beyond them would lie idle.';
-  return `The business of ${atlasRegionName(s, region)}: about ${atlasCash(x.nightly)} a night from tonight, wherever you are${atlasAssetPays(s, x, aim)}${idle}`;
+  return `The business of ${atlasRegionName(s, region)} costs ${atlasCash(x.price)} and pays about ${atlasCash(x.nightly)} a night from tonight, wherever you are${atlasAssetPays(s, x, aim)}${idle}`;
 }

@@ -130,7 +130,7 @@ export type AtlasBlock =
 export interface AtlasPlanRow { readonly label: string; readonly text: string; readonly low: number; readonly mid: number; readonly high: number; readonly note: string; readonly move?: AtlasMove }
 
 /** `asked` = the question in the reader's own words, `next` = questions that can follow it. The answers behind the buttons have neither. */
-export interface AtlasAnswer { readonly title: string; readonly blocks: readonly AtlasBlock[]; readonly asked?: string; readonly next?: readonly string[] }
+export interface AtlasAnswer { readonly title: string; readonly blocks: readonly AtlasBlock[]; readonly asked?: string; readonly next?: readonly string[]; /** The answer is still being worked out: this stands there until it comes. */ readonly thinks?: boolean }
 export interface AtlasAdviser {
   readonly title: string;
   readonly reason: string;

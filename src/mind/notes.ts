@@ -84,9 +84,12 @@ export class MindNotes implements KernelReader {
   private first = '';
   /** `level` may change between matches, never within one. */
   constructor(private readonly level: MindLevel | (() => MindLevel), private readonly seat: KernelSeat = 1) { this.memory = new MindMemory(seat === 0 ? 1 : 0); }
-  private mind(s: KernelState): MindRivalMind { return mindRivalMind(s, typeof this.level === 'function' ? this.level() : this.level); }
+  private get plays(): MindLevel { return typeof this.level === 'function' ? this.level() : this.level; }
+  private mind(s: KernelState): MindRivalMind { return mindRivalMind(s, this.plays); }
 
   start(s: KernelState | null): void {
+    // The first move of a match begins its journal, and with it these notes. What was thought about that morning before the move still holds.
+    if (s && this.first !== '' && this.first === this.name(s)) { this.first = ''; return; }
     this.aim = this.taken = this.claim = this.known = null; this.since = 0; this.season = this.broke = -1; this.held = []; this.said.length = this.told.length = 0;
     this.on = s !== null && s.rules.duel && mindPlans(s);
     if (s) { const { half, sure } = mindManner(s, this.seat), span = half * this.mind(s).recalls; this.memory.recall = { ...MIND_RECALL, fade: span > 0 ? 0.5 ** (1 / span) : 0, sure }; }
@@ -94,7 +97,8 @@ export class MindNotes implements KernelReader {
     if (this.on) this.dawn(s!);
   }
   /** Before the first move there is no journal: the match as it stands is its own beginning. */
-  begins(s: KernelState): void { const print = kernelPrint(s); if (this.first !== print) { this.start(s); this.first = print; } }
+  begins(s: KernelState): void { const name = this.name(s); if (this.first !== name) { this.start(s); this.first = name; } }
+  private name(s: KernelState): string { return `${this.plays} ${kernelPrint(s)}`; }
 
   read(step: KernelStep): void {
     if (!this.on) return;

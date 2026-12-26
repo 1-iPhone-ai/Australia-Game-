@@ -56,7 +56,7 @@ test('remarks of the older assistants stay in the message history', async () => 
 
 test('challenges: points stand beside the money, and the adviser collects them', async () => {
   await toMenu(t); await startOnAtlas(t, { who: 3, seed: 7302, settings: { winCondition: 'challenges' } });
-  assert.match(tidy(atlas.root().querySelector('.atlas-site-text').textContent), /^\d+% win \$[\d,]+ and \d points?, lose \$[\d,]+/);
+  assert.match(tidy(atlas.root().querySelector('.atlas-site-text').textContent), /^(100% win \$[\d,]+ and \d points?(?!, lose)|\d+% win \$[\d,]+ and \d points?, lose \$[\d,]+)/); // the Scientist's first site here is a certain win, and that risks nothing
   for (let day = 0; day < 5; day++) {
     for (let n = 0; n < 24; n++) {
       const button = go(); if (!button) break;
